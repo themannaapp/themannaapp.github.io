@@ -1861,6 +1861,50 @@ button[data-sure="1"]{background:#E5484D!important;color:#fff!important;border-c
 /* one colour per nutrient, everywhere */
 :root{--c-p:#ff5d5d;--c-c:#3fbf6a;--c-f:#4a9dff}
 </style>
+<style id="coach-style">
+/* ---- Coach: calmer header, welcome screen with suggestion cards, chat bubbles and a pill composer ---- */
+#coach .cocard{gap:.5rem;padding-top:1rem}
+#coach .co-head{display:flex;align-items:center;gap:.65rem;padding-bottom:.6rem;border-bottom:1px solid color-mix(in srgb,var(--line) 80%,transparent)}
+#coach .co-av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--accent) 14%,var(--surface));color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 25%,transparent)}
+#coach .co-av svg{width:22px;height:22px}
+#coach .co-hd{flex:1;min-width:0}
+#coach .co-hd h3{margin:0;font-size:1.15rem!important;font-style:normal!important}
+#coach .co-hd p{margin:0;display:flex;align-items:center;gap:.35rem;font-size:.78rem}
+#coach .co-on{width:7px;height:7px;border-radius:50%;background:#34A853;flex:none}
+#coach .co-ib{appearance:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;flex:none;padding:0}
+#coach .co-ib svg{width:17px;height:17px}
+#coach .co-ib:hover{background:var(--field)}
+#coach .co-list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:.55rem;padding:.4rem .1rem;scrollbar-width:thin}
+#coach .co-hello{margin:auto 0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.4rem;padding:1rem .3rem}
+#coach .co-av.big{width:56px;height:56px}
+#coach .co-av.big svg{width:30px;height:30px}
+#coach .co-hello h4{margin:.3rem 0 0;font:600 1.25rem/1.25 var(--f-display);color:var(--ink)}
+#coach .co-hello>p{margin:0;max-width:30ch}
+#coach .co-sugg{display:grid;gap:.45rem;width:100%;margin-top:.8rem}
+#coach .co-sg{appearance:none;display:flex;align-items:center;gap:.7rem;width:100%;text-align:left;padding:.7rem .85rem;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:.92rem;font-weight:500;cursor:pointer;transition:background-color .15s,border-color .15s,transform .12s}
+#coach .co-sg:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--line));background:color-mix(in srgb,var(--accent) 6%,var(--surface))}
+#coach .co-sg:active{transform:scale(.98)}
+#coach .co-sgi{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--accent) 10%,transparent)}
+#coach .co-sgi .emi{width:18px;height:18px}
+#coach .co-sg>span:nth-child(2){flex:1}
+#coach .co-sga{color:var(--muted);font-size:1.2rem}
+#coach .cb{max-width:86%;border-radius:18px;padding:.65rem .9rem;line-height:1.5;font-size:.95rem}
+#coach .cb p{margin:0}
+#coach .cb p+p{margin-top:.5rem}
+#coach .cb-ai{align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:6px}
+#coach .cb-me{align-self:flex-end;background:var(--accent);color:var(--accent-ink);border:0;border-bottom-right-radius:6px}
+#coach .cb-err{border-color:color-mix(in srgb,#E5484D 45%,var(--line))}
+#coach .co-chips{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:.4rem;scrollbar-width:none;padding-bottom:.1rem}
+#coach .co-chips:empty{display:none}
+#coach .co-chips .chip{flex:none;font-size:.82rem}
+#coach .co-form{display:flex;align-items:flex-end;gap:.4rem;padding:.35rem .35rem .35rem .9rem;border-radius:24px;border:1px solid var(--line);background:var(--field)}
+#coach .co-form:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent)}
+#coach .co-form textarea{flex:1;border:0!important;background:transparent!important;box-shadow:none!important;outline:none;resize:none;min-height:0!important;padding:.5rem 0!important;font:inherit;font-size:1rem;color:var(--ink);max-height:8rem}
+#coach .co-send{appearance:none;width:38px;height:38px;border-radius:50%;border:0;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);cursor:pointer;flex:none}
+#coach .co-send svg{width:18px;height:18px}
+#coach .co-send:disabled{opacity:.45;cursor:default}
+#coach .co-note{text-align:center;font-size:.72rem;margin:0}
+</style>
 <style id="fix2-style">
 /* ---- phone: page content slides under the top icons instead of colliding with them ---- */
 @media (max-width:860px){
@@ -1909,6 +1953,33 @@ html body :is(#w-types,#w-sports) .chip .emi{width:1.75em;height:1.75em;vertical
 html body :is(.subnav,.sctabs){flex-wrap:nowrap;gap:2px;padding:3px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);border:1px solid color-mix(in srgb,var(--ink) 9%,transparent);width:100%;max-width:520px;overflow:hidden}
 html body .subnav a,html body .sctabs .sctab{flex:1 1 0;min-width:0;text-align:center;border:0!important;background:transparent;padding:.45rem .4rem;font-size:.88rem;line-height:1.2;opacity:.78;white-space:nowrap;box-shadow:none;margin:0}
 html body .subnav a[aria-current=page],html body .sctabs .sctab[aria-selected=true]{opacity:1;background:var(--accent);color:var(--accent-ink);font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+/* tab bar: exactly the width of the page content, centred, same gap on both sides */
+html body :is(.subnav,.sctabs){margin-left:0!important;margin-right:0!important;width:100%!important;max-width:none!important;box-sizing:border-box;padding:3px!important;justify-content:space-between}
+@media (min-width:861px){html body :is(.subnav,.sctabs){max-width:560px!important}}
+@media (max-width:860px){html body :is(.subnav,.sctabs){margin-top:.65rem!important}}
+/* ---- phones, every page except Home: settings, coach and music stack down the right side,
+        and the tab bar moves up to the very top ---- */
+@media (max-width:860px){
+  html body:not(:has(#v-today:not([hidden]))) .topl{left:auto!important;right:10px;flex-direction:column;gap:.4rem;top:calc(env(safe-area-inset-top,0px) + 8px)!important}
+  html body:not(:has(#v-today:not([hidden]))) .topl::before{display:none}
+  html body:not(:has(#v-today:not([hidden]))) .clockbar{height:0!important;min-height:0!important;padding:0!important;margin:0!important;overflow:visible;border:0!important}
+  html body:not(:has(#v-today:not([hidden]))) :is(.subnav,.sctabs){margin-top:.4rem!important;width:calc(100% - 46px)!important}
+  html body:not(:has(#v-today:not([hidden]))) main>section>.vh,html body:not(:has(#v-today:not([hidden]))) main>section>header.vh{padding-right:46px}
+  /* a soft band behind the status bar so content scrolls under it cleanly */
+  html body:not(:has(#v-today:not([hidden])))::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:29;pointer-events:none}
+  /* ---- Eat and Workouts: each card fills the screen and its contents spread out evenly ---- */
+  html body :is(#v-eat,#v-workouts) .vsec>.card:not([hidden]){min-height:calc(100% - 10px)!important;display:flex!important;flex-direction:column}
+  html body #t-targets>.trings{flex:1 1 auto!important;display:flex!important;flex-direction:column;justify-content:space-evenly;gap:.6rem}
+  html body #e-more>:last-child{flex:1 1 auto}
+  html body #e-more{justify-content:flex-start}
+  html body #e-more details{padding-block:.35rem}
+  html body :is(#e-quick,#e-qadd,#w-saved,#w-recent)>:first-child{margin-bottom:auto!important}
+  html body :is(#e-quick,#e-qadd,#w-saved,#w-recent)::after{content:"";display:block;margin-top:auto;flex:0 0 1px}
+  /* the daily verse starts below the right-hand buttons */
+  html body:not(:has(#v-today:not([hidden]))) #v-scripture .vfeed{margin-top:50px}
+  /* workout cards in Recent and Saved use the full width */
+  html body #v-workouts .wgrid{grid-template-columns:1fr!important}
+}
 /* top icons get a little breathing room below the status bar */
 @media (max-width:860px){html body .topl{top:calc(env(safe-area-inset-top,0px) + 6px)}}
 /* ---- Change theme: a compact row in the theme's own colours ---- */
@@ -1949,6 +2020,33 @@ html:not(.toon) .pgb b,html:not(.toon) .pg-big{font-family:var(--f-body,system-u
 html:not(.toon) :is(input[type=text],input[type=url],input[type=search],input[type=email],input[type=number],input[type=password],input:not([type])):not(.chip):not([hidden]){min-height:42px}
 /* history rows: a gentler category tint */
 html body .hrow{background:color-mix(in srgb,var(--cc,#888) 6%,var(--surface))!important;border-left-width:4px!important}
+/* ---- Google Health card on Stats ---- */
+.ghs-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}
+.ghs-tiles>div{display:flex;flex-direction:column;gap:.05rem;padding:.6rem .7rem;border-radius:12px;background:color-mix(in srgb,#1A73E8 8%,var(--surface));border:1px solid color-mix(in srgb,#1A73E8 16%,var(--line))}
+.ghs-tiles b{font-size:1.1rem;line-height:1.15;font-variant-numeric:tabular-nums}
+.ghs-tiles small{font-size:.72rem;color:var(--muted)}
+.ghs-steps{display:grid;grid-template-columns:repeat(14,1fr);gap:3px;align-items:end}
+.ghs-steps>div{display:flex;flex-direction:column;align-items:center;gap:3px}
+.ghs-steps .bx{height:64px;display:flex;align-items:flex-end;justify-content:center;width:100%}
+.ghs-steps i{display:block;width:100%;max-width:20px;border-radius:4px 4px 2px 2px;background:linear-gradient(#8DB8FA,#1A73E8);opacity:.75}
+.ghs-steps i.best{opacity:1}
+.ghs-steps em{font-style:normal;font-size:.66rem;color:var(--muted)}
+.ghs-list{list-style:none;margin:0;padding:0;display:grid}
+.ghs-list li{display:flex;flex-direction:column;gap:.15rem;padding:.6rem 0;border-top:1px solid color-mix(in srgb,var(--line) 80%,transparent)}
+.ghs-list li:first-child{border-top:0}
+.ghs-n{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .45rem}
+.ghs-n small{flex-basis:100%;font-size:.76rem;color:var(--muted)}
+.ghs-m{font-size:.66rem;font-weight:700;padding:.05rem .4rem;border-radius:99px;background:color-mix(in srgb,#34A853 18%,transparent);color:color-mix(in srgb,#34A853 70%,var(--ink))}
+.ghs-v{font-size:.85rem;font-variant-numeric:tabular-nums}
+html body #st-gh .sh{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;text-align:left!important;gap:.6rem}
+html body #st-gh .sh .apphd{margin:0}
+.ghs-hr{color:#E9365E}
+@media (min-width:1100px){#v-stats>#st-gh{grid-column:1/-1}.ghs-tiles{grid-template-columns:repeat(6,minmax(0,1fr))}}
+/* ---- swipe-down sections: cards use the full width, so their edges line up with the cards above;
+        the little page dots sit just inside the card's right edge ---- */
+html body .vsec{padding-right:0!important}
+html body .vpg>.vbar{right:4px!important}
+html body .vsec>.card{padding-right:2.1rem!important}
 /* ---- Friends & groups ---- */
 html body :is(#gr-name,#gr-code){min-height:44px;font-size:1rem;padding:.55rem .8rem;border-radius:12px;flex:1;min-width:0;text-transform:none;letter-spacing:normal}
 html body #gr-code::placeholder{text-transform:none}
@@ -2762,7 +2860,7 @@ html:not(.toon) .is-add{background:var(--accent)!important;color:var(--accent-in
         <p class="lede"></p></header>
       <div class="card stack" id="st-body"></div>
       <div class="grid2"><div class="card stack" id="st-burn"></div><div class="card stack" id="st-bmi"></div></div>
-      <div class="card stack" id="st-train"></div>
+      <div class="card stack" id="st-train"></div><div class="card stack" id="st-gh" hidden></div>
       <div class="card stack" id="st-wt"></div>
     </section>
     <!-- SCHEDULE -->
@@ -3068,11 +3166,11 @@ html:not(.toon) .is-add{background:var(--accent)!important;color:var(--accent-in
 <div class="modal" id="up" role="dialog" aria-modal="true" aria-labelledby="up-t" hidden><div class="mback" data-act="uplater"></div><div class="mcard upcard" id="up-card"></div></div>
 <div class="modal" id="fp" role="dialog" aria-modal="true" aria-labelledby="fp-t" hidden><div class="mback" data-act="fpclose"></div><div class="mcard fpcard" id="fp-card"></div></div>
 <div class="modal" id="coach" role="dialog" aria-modal="true" aria-labelledby="co-t" hidden><div class="mback" data-act="coachclose"></div><div class="mcard cocard">
-  <div class="co-head"><span class="co-av" aria-hidden="true">🏅</span><div class="co-hd"><h3 id="co-t">Coach</h3><p class="small muted">Workouts, food or faith.</p></div><button type="button" class="btn sm" data-act="coachnew">New chat</button><button type="button" class="btn sm co-x" data-act="coachclose" aria-label="Close">✕</button></div>
+  <div class="co-head"><span class="co-av noemi" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M13 40.5V27.6C8.4 25.9 5.6 22.3 5.6 18.1 5.6 11.7 11.7 7 19.1 7h9.8c7.4 0 13.5 4.7 13.5 11.1 0 4.2-2.8 7.8-7.4 9.5v12.9a3.5 3.5 0 0 1-3.5 3.5H16.5a3.5 3.5 0 0 1-3.5-3.5zM22.25 14.6a1.75 1.75 0 0 1 3.5 0v3.9h3.9a1.75 1.75 0 0 1 0 3.5h-3.9v9.4a1.75 1.75 0 0 1-3.5 0V22h-3.9a1.75 1.75 0 0 1 0-3.5h3.9z" fill="currentColor" fill-rule="evenodd"/></svg></span><div class="co-hd"><h3 id="co-t">Coach</h3><p class="small muted"><span class="co-on"></span>Workouts, food and faith</p></div><button type="button" class="co-ib" data-act="coachnew" aria-label="New chat" title="New chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="co-ib co-x" data-act="coachclose" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
   <div class="co-list" id="co-list" role="log" aria-live="polite" aria-label="Chat with your coach"></div>
   <div class="co-chips chips" id="co-chips"></div>
-  <form class="co-form" id="co-form" autocomplete="off"><textarea id="co-in" rows="1" maxlength="600" placeholder="Ask your coach…" aria-label="Message your coach" enterkeyhint="send"></textarea><button class="btn primary" type="submit" id="co-send" aria-label="Send">Send</button></form>
-  <p class="small muted co-note"><span class="aicost">1 AI use per message. </span>Coach can get things wrong. For health worries, talk to a doctor.</p>
+  <form class="co-form" id="co-form" autocomplete="off"><textarea id="co-in" rows="1" maxlength="600" placeholder="Ask your coach…" aria-label="Message your coach" enterkeyhint="send"></textarea><button class="co-send" type="submit" id="co-send" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form>
+  <p class="small muted co-note"><span class="aicost">1 AI use per message · </span>Coach can make mistakes. For health worries, see a doctor.</p>
 </div></div>
 <div class="modal" id="wn" role="dialog" aria-modal="true" aria-labelledby="wn-t" hidden><div class="mback" data-act="wnclose"></div><div class="mcard wncard" id="wn-card"></div></div>
 <div class="modal" id="mpt" role="dialog" aria-modal="true" aria-labelledby="mpt-t" hidden><div class="mback" data-act="mptclose"></div><div class="mcard stack mptcard" id="mpt-card"></div></div>
@@ -4012,6 +4110,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+ {v:181,d:'Nov 28, 2026',t:'Tidier phone layout',s:['The tab bar at the top of each page now lines up evenly, with the same space on both sides.','On every page except Home, the settings, coach and music buttons now sit in a column on the right, so the tab bar can move right to the top.','Eat and Workouts fill the screen better: each card stretches to fit and its contents spread out evenly, and workout cards use the full width.','Cards in swipe-down sections now line up with the cards above them instead of stopping short on the right.','The coach is refined: a cleaner header with the Manna logo, a welcome screen with tappable suggestions, softer chat bubbles, and a rounded message box with a send arrow.','New Google Health card on Stats: your last 14 days at a glance (workouts, active minutes, distance, calories, heart rate and steps), a 14-day steps chart with your best day, and a list of your imported workouts with all their details.']},
  {v:180,d:'Nov 28, 2026',t:'A calmer Manna',s:['The Style setting is gone: Manna now has one calm look everywhere. The Font setting is still there.','A new Home: the Manna header, Today\'s word, Your day for workouts and food, and a daily reflection you can answer right there.','Manna has a new calm look: cream and forest green, the Classic font, softer cards, clearer buttons and a simpler icon bar. Prefer the cartoon look? Pick Cartoon in Settings, Look.','New welcome page for first-time visitors, with what Manna does, Free and Pro, questions and a plain-words privacy summary. Find it any time in Settings, Your data.','This week on Home: your workouts, food days, protein and steps for the last 7 days, with one tip for today.','A reflection question on Home you can answer. Answers save to your private notes.','After a workout: a short verse for the cooldown, and a place to note how it felt. Notes show in your history.','Faith prompts switch in Settings and setup, if you\'d rather keep Manna to food and fitness.','Bible reading plans: John, Mark, Proverbs, Philippians, Psalms for hard days and the Sermon on the Mount. Mark chapters as read and see your progress.','Google Health: bring in workouts and daily steps from Fitbit, Pixel Watch and other apps (Settings, Connected apps).','Import a workout file (.gpx or .tcx) from Strava, Garmin Connect and similar apps.','Groups: start a small group of up to 12 with an invite code, see each other\'s workouts and encourage one another. Meals and weight stay private.','Friends: report someone who\'s bothering you. Reporting also blocks them.','Under 18? Manna no longer sets a calorie deficit, and Coach won\'t suggest weight loss.','When AI can\'t be reached, Manna logs the foods it knows and tells you which words it skipped.','Anonymous usage counts (just daily totals per page) help decide what to improve. Switch them off in Settings, Your data.','Fixed: workouts imported on an earlier day no longer count toward today\'s plan.','Settings is now the first button at the top left, and Coach lives only there (and in the side menu on computers).','The bottom bar on phones now sits right at the bottom of the screen.','Eat the same again in Today\'s plan is a tidy row you can swipe, and Things to know hides when there\'s nothing to flag.','Coach now knows the time and date.','New custom icons all through Manna: foods, streak flames, cheers, the ways to log and more, in one matching style.','Google Health now checks for new workouts by itself (with a Manna account), gives workouts proper names, adds heart rate, distance and steps, and adds Google\'s numbers to a workout you already logged instead of making a copy. Today\'s steps show on Home.','Compare your workouts is gone from History.','On phones the bottom bar is now a floating pill near the bottom of the screen.','A new layout on computers: a sidebar with icons, a wider page, a two-column Home with a greeting, and side-by-side Eat and Diary.','A refreshed Manna logo: the same bread and cross, softer and rounder, cream on forest green. New app icons too.','Apple Health and Apple Watch: import a year of workouts from the Health app\'s export file (Settings, Connected apps).','Favourite foods: tap ☆ Favourite on any food and it shows at the top of Quick add.','Setup now asks which reminders you want.','Invite friends with a link that fills in your username for them, and add people from your groups as friends.','A reports screen for whoever runs Manna, to review reports and remove people from Friends.','Password reset links now always come back to Manna.','The bloodwork page is gone for good.','Progress circles are now simple bars all through Manna: calories, protein, carbs, fat and the rest.','The sidebar on computers is a tidier panel.','The top of Home now shows the Manna bread logo instead of the Faith · Fitness · Fuel line.','On computers the sidebar now stays in place when you scroll, and runs the full height of the window.','Progress bars are easier to see on dark colour themes, even at 0%.','The goals card on Eat no longer stretches with big gaps. Goal bars now stack in one column, with the name on the left and the amount on the right.','Less clutter: shorter, clearer text across every page, and the "need 120 g" lines under small bars are gone.','Colours now match everywhere: protein is red, carbs green and fat blue in every list, bar and dot, including Macros today on Home.','Connected apps are tidier: each app has its own coloured badge, Google Health shows a simple sync status, and the Apple Health steps fold away.','Delete and remove buttons are a calm red outline, and only turn solid red when you tap to confirm.','On phones, pages now slide neatly under the top icons instead of overlapping them.','Picking a template workout is easier: types and sports are tidy tiles, and each sport has its own icon (soccer, football, baseball, tennis, volleyball, hockey, wrestling, jiu jitsu, running and yoga).','History is cleaner: workout name on top, time underneath, and the length on the right, all on one tidy row.','Home\'s This week tiles sit in a neat 2 by 2 grid, and Stats\' Training card is more compact.','Groups on Friends has shorter text and proper-sized boxes for the group name and code.','Page tabs (like Workouts, Schedule, History, Stats) are now one neat segmented switch, and the top icons have more room below the status bar.','The Change theme button in Settings is a smaller, calmer row in your theme\'s own colours.','On phones, the Manna wordmark now sits neatly on the top row beside the icons, in an elegant italic.','The daily verse is cleaner: the verse sits in the middle with its reference right under it, and Save, Chapter and Share are a neat row at the bottom.','Every card title now uses the same upright style, numbers use the same clean font everywhere, and all text boxes are a comfortable height.','History rows have a softer colour tint, and a few more messages are shorter (backup reminder, water goal, empty schedule).','30 more fixes on computers: cards side by side now line up evenly on Home, Eat, Diary, Recipes, Schedule, History, Stats, Settings and Friends, Stats uses the full width, the sidebar shows which page you are on, and very wide screens get a three-column Home.','Icons redrawn in a full-colour, glossy style for workouts, badges, faith and tools. Foods keep their earlier icons.','A brand-new streak flame.','30 small touches all over: smoother buttons and chips, clearer text boxes, tidier lists, badges, notes and pop-ups, and numbers that line up.','On computers, more pages put cards side by side: Schedule, Stats, History, Recipes and Friends. The daily verse feed is bigger too.']},
  {v:178,d:'Nov 27, 2026',t:'Coach',s:['Meet Coach: tap the speech bubble at the top to chat with an AI coach about your workouts, food or faith. It knows your goals, this week\'s workouts and what you ate today, and it can ask you questions back.','New font setting in Settings, Look: keep the chunky Hoop Havoc letters, or switch back to the Classic font.','Every text bubble has the cartoon look now: pop-up messages, hints, the tutorial (which now points at what it\'s talking about) and the coach chat.']},
  {v:177,d:'Nov 23, 2026',t:'Cartoon Manna',s:['Manna has a new cartoon look, like Hoop Havoc: chunky letters, thick outlines, bold drop shadows and buttons that press down when you tap them. Every theme gets it, in light and dark.','Fixed sharing a food, meal or recipe: the share button did nothing, and opening a shared link showed an empty pop-up.','Fixed the water bottle\'s Save button, which saved a workout instead of your water.','Fixed tapping a rest time before a workout, which opened the backup file picker.','Fixed jumping between exercises from the list during a workout.','If Manna stays open overnight, it now starts the new day by itself instead of showing yesterday\'s food and water.','Water now shows in millilitres if you use kilograms, with 250 mL glasses, 330 mL cans and 500 mL bottles. Pounds still use ounces.','Pro members no longer see Pro badges, AI-use counts or free-plan limits.','The menu on computers now matches the phone bar: Home, Fitness, Fuel, Friends, Faith.','The workout streak week now starts on Monday, like the rest of Manna.','Times everywhere follow your 24-hour clock setting.','Sodium is labeled Sodium again (the 2,300 mg limit is for sodium, not salt). Calories always say kcal, and numbers in the Diary are whole numbers like on Home.','Cards in Settings and elsewhere fit what\'s in them, so there are no big empty boxes.','Page tabs fit on one row, even on small phones.','In More ways to log, opening one option now closes the others.','Lots of wording fixes: old page names, the theme switch, the tutorial and plain error messages.','American spelling throughout: fiber, color, customize.','Removed a few leftover bits: the Frosted Surfaces switch, the AI prompt panel and a photo demo note.','Switching back to English now changes every page back, not just the ones you had open.','Shortcuts go to the right place: Edit your details opens Settings, Body; Log weight opens your weight log; Log food on Home opens the Log it box.','The Bible reader\'s arrows are switched off on Genesis 1 and Revelation 22, where there\'s no chapter to go to.','Today\'s progress uses your plan\'s workout length instead of always 45 minutes, and Stats says goal 3 instead of 5 of 3 when you beat your week.','The workout spreadsheet shows times in your time zone.','Fixed rows and boxes spilling past the edge on small phones and with large text, like the Home Screen order list and the Log it box.','The browser tab now shows which page you\'re on.','Empty boxes now tell you what to type, like adding a blank checklist item or building a workout with nothing written.']},
@@ -4383,7 +4482,7 @@ function onbInput(e){
   o.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();e.target.blur();if(ONB.step!==4&&e.target.id!=='onb-wq')ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='180';
+var heroLast='',APPV='181';
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
 function renderToday(){
   renderHeroArt();
@@ -7211,8 +7310,39 @@ function stRender(){var c=$('#st-body');if(!c)return;var B=bodyStats(),hid=S.hid
     +(ck.length?'<div class="stt-cats"><span class="stt-k">What you train</span>'+ck.map(function(k){return '<div class="stt-cat"><span>'+(CATEMO[k]||'•')+' '+esc(CATS[k]||k)+'</span><i><b style="width:'+Math.round(cats[k]/H.length*100)+'%"></b></i><em>'+cats[k]+'</em></div>'}).join('')+'</div>':'')
     :'<p class="muted">No training data yet.</p><div class="row"><a class="btn sm" href="#workouts">Find a workout</a></div>'));
   var wl=(Array.isArray(S.wlog)?S.wlog:[]).slice().sort(function(a,b){return a.t-b.t}),f0=wl[0],l0=wl[wl.length-1];
+  try{ghStatsPaint()}catch(e){try{console.warn('gh stats',e)}catch(_){}}
   put('st-wt','<div class="sh"><h3>Weight</h3><a class="small" href="#history" data-act="gowt">Log weight</a></div>'+(wl.length>1&&!hid?'<div class="st-tiles"><div><span>Started</span><b>'+fw(f0.kg)+'</b></div><div><span>Now</span><b>'+fw(l0.kg)+'</b></div><div><span>Change</span><b>'+(l0.kg-f0.kg>0?'+':'')+fw(l0.kg-f0.kg).replace('-','−')+'</b></div><div><span>Weigh-ins</span><b>'+wl.length+'</b></div></div><p class="small muted" style="margin:0">Since '+esc(new Date(f0.t).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}))+'. Your BMR updates each time you log a new weight.</p>':'<p class="muted">'+(hid?'Hidden because you turned on hide numbers in Settings.':'Log your weight to see a trend.')+'</p>'));
 }
+
+/* Stats: everything Manna has brought in from Google Health, in one place */
+function ghStatsPaint(){var e=$('#st-gh');if(!e)return;var g=S.gh,G=S.hist.filter(function(h){return h&&h.gid});
+  if(!g&&!G.length){e.hidden=true;return}e.hidden=false;
+  var now=Date.now(),D14=now-14*864e5,r=G.filter(function(h){return h.ts>D14}),mi=S.units==='lb',
+    dist=function(km){return mi?(Math.round(km*0.621371*10)/10)+' mi':(Math.round(km*10)/10)+' km'},
+    mins=Math.round(r.reduce(function(a,h){return a+(h.ms||0)},0)/6e4),km=r.reduce(function(a,h){return a+(+h.km||0)},0),
+    kcal=Math.round(r.reduce(function(a,h){return a+(+h.kcal||0)},0)),hrs=r.filter(function(h){return h.hr}),hr=hrs.length?Math.round(hrs.reduce(function(a,h){return a+h.hr},0)/hrs.length):0,
+    st=(g&&g.steps)||{},days=[],mx=1,t=new Date();
+  for(var i=13;i>=0;i--){var d=new Date(t.getFullYear(),t.getMonth(),t.getDate()-i),k=ghYmd(d),n=st[k];days.push([d,n]);if(n>mx)mx=n}
+  var sv=days.filter(function(x){return x[1]!=null}),avg=sv.length?Math.round(sv.reduce(function(a,x){return a+x[1]},0)/sv.length):0,
+    best=sv.reduce(function(a,x){return x[1]>(a?a[1]:-1)?x:a},null),hide=S.hideNums;
+  var GHB='<span class="appb appb-gh" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.5l-1.3-1.2C6 15.1 3 12.4 3 9.1 3 6.4 5.1 4.3 7.8 4.3c1.6 0 3.1.7 4.2 1.9 1.1-1.2 2.6-1.9 4.2-1.9C18.9 4.3 21 6.4 21 9.1c0 3.3-3 6-7.7 10.2z" fill="#fff" opacity=".95"/><path d="M5.5 11.6h3l1.4-2.6 2.4 5 1.6-2.4h4.6" fill="none" stroke="#1A73E8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+  var h='<div class="sh"><div class="apphd">'+GHB+'<h3 style="margin:0">Google Health</h3></div><a class="small" href="#settings" data-act="gogh">Manage</a></div>';
+  h+='<p class="small gh-stat" style="margin:0"><span class="gh-dot'+(g&&g.linked?' on':'')+'"></span>'+(g&&g.linked?'Auto-sync on':'Not syncing automatically')+(g&&g.at?' · last sync '+new Date(g.at).toLocaleString(undefined,{weekday:'short',hour:'numeric',minute:'2-digit'}):'')+'</p>';
+  h+='<span class="stt-k">Last 14 days</span><div class="ghs-tiles">'
+    +'<div><b>'+r.length+'</b><small>workout'+(r.length===1?'':'s')+'</small></div>'
+    +'<div><b>'+(hide?'•••':mins)+'</b><small>active min</small></div>'
+    +'<div><b>'+(km?dist(km):'–')+'</b><small>distance</small></div>'
+    +'<div><b>'+(hide||!kcal?'–':kcal.toLocaleString())+'</b><small>kcal burned</small></div>'
+    +'<div><b>'+(hr?hr:'–')+'</b><small>avg heart rate</small></div>'
+    +'<div><b>'+(avg?avg.toLocaleString():'–')+'</b><small>steps a day</small></div></div>';
+  if(sv.length)h+='<div class="ghs-steps" role="img" aria-label="Steps for the last 14 days">'+days.map(function(x){var n=x[1]||0;return '<div title="'+x[0].toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})+': '+n.toLocaleString()+' steps"><span class="bx"><i style="height:'+Math.max(3,Math.round(n/mx*64))+'px"'+(best&&x===best?' class="best"':'')+'></i></span><em>'+x[0].toLocaleDateString(undefined,{weekday:'narrow'})+'</em></div>'}).join('')+'</div>'
+    +(best?'<p class="small muted" style="margin:0">Best day: '+best[0].toLocaleDateString(undefined,{weekday:'long'})+', '+best[1].toLocaleString()+' steps</p>':'');
+  var L=G.slice().sort(function(a,b){return b.ts-a.ts}).slice(0,8);
+  if(L.length)h+='<span class="stt-k">Imported workouts</span><ul class="ghs-list">'+L.map(function(x){var m=[];m.push(Math.max(1,Math.round((x.ms||0)/6e4))+' min');if(x.km)m.push(dist(x.km));if(x.kcal&&!hide)m.push(Math.round(x.kcal)+' kcal');if(x.hr)m.push('<span class="ghs-hr noemi">♥</span> '+x.hr+' bpm');if(x.steps)m.push(x.steps.toLocaleString()+' steps');
+      return '<li><span class="ghs-n"><b>'+esc(x.name||'Workout')+'</b>'+(x.src2?' <span class="ghs-m">Matched</span>':'')+'<small>'+new Date(x.ts).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})+' · '+new Date(x.ts).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})+'</small></span><span class="ghs-v">'+m.join(' · ')+'</span></li>'}).join('')+'</ul>'
+    +(G.length>8?'<a class="small" href="#history">All '+G.length+' in History ›</a>':'');
+  else h+='<p class="small muted" style="margin:0">No workouts imported yet. Steps still show above.</p>';
+  if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h}}
 /* Preview a locked (Pro) theme across the whole site without unlocking it */
 function thPreview(id,inSetup){var t=THEMES.filter(function(x){return x.id===id})[0];if(!t)return;S.thPrev=id;applyPrefs();try{renderThemes()}catch(e){}try{sfxTap()}catch(e){}
   var bar=$('#thpv');if(!bar){bar=document.createElement('div');bar.id='thpv';bar.setAttribute('role','status');document.body.appendChild(bar)}
@@ -8205,7 +8335,8 @@ Object.assign(ACT,{
 });
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('#ap').hidden)apHide()});
 /* Delete all my data clears this device only: sign out first so the account keeps its copy */
-var _resetAll=ACT.reset;ACT.reset=function(b){if(delConfirm&&signedIn()){authSet(null);syncMetaSet({});ACC.usage=null}return _resetAll(b)};
+var _resetAll=ACT.reset;ACT.gogh=function(b,ev){if(ev&&ev.preventDefault)ev.preventDefault();location.hash='#settings';setTimeout(function(){var c=document.getElementById('int-card');if(!c)return;var pg=c.closest('.swpage');if(pg&&pg.scrollIntoView)pg.scrollIntoView({inline:'start',block:'nearest'});c.scrollIntoView({block:'start'})},400)};
+ACT.reset=function(b){if(delConfirm&&signedIn()){authSet(null);syncMetaSet({});ACC.usage=null}return _resetAll(b)};
 function setDay(i,t){S.plans[S.planId][i]=t.value||null;if(!t.value)dayXSet(S.planId,i,[]);syncSched()}
 document.addEventListener('change',function(e){var t=e.target;if(!t||!t.dataset||t.dataset.schx==null)return;var di=+t.dataset.schx,v=t.value;if(!v||!isPro())return;var L=(S.plansX&&S.plansX[S.planId]&&S.plansX[S.planId][di]||[]).slice();if(L.indexOf(v)<0&&S.plans[S.planId][di]!==v)L.push(v);dayXSet(S.planId,di,L);syncSched();var w=wById(v);toast('Added '+(w?w.name:'workout')+' to '+DAYN[di]+'.');refresh();prefSave()});
 var INPUT={
@@ -8350,10 +8481,12 @@ function coPrompt(){var hist=(S.coach||[]).filter(function(m){return !m.err}).sl
     'The chat so far:',hist.map(function(m){return (m.r==='me'?'Person: ':'Coach: ')+String(m.t).slice(0,700)}).join('\n'),
     'Reply with JSON only: {"reply": "your message (use \\n for new lines and - for list items)", "chips": [up to 3 short follow-up questions the person might tap next, each under 7 words]}'].join('\n').slice(-7800)}
 function coachRender(){var L=$('#co-list');if(!L)return;var h='',nm=(S.name&&S.name!=='Friend')?S.name:'';
-  h+='<div class="cb cb-ai"><p>Hey'+(nm?' '+esc(nm):'')+'! I\'m your coach. Ask me anything about your workouts, food or faith, or tap an idea below.</p></div>';
+  var empty=!(S.coach||[]).length;
+  if(empty)h+='<div class="co-hello"><span class="co-av big noemi" aria-hidden="true">'+(($('.co-head .co-av')||{}).innerHTML||'')+'</span><h4>Hi'+(nm?' '+esc(nm):'')+', how can I help?</h4><p class="small muted">Ask about your training, your meals or your faith. I can see your recent workouts and food.</p><div class="co-sugg">'+CO_CHIPS.map(function(c,i){return '<button type="button" class="co-sg" data-act="coachchip" data-q="'+esc(c)+'"><span class="co-sgi">'+['🏋️','🍽️','⏱️','📖'][i%4]+'</span><span>'+esc(c)+'</span><span class="co-sga" aria-hidden="true">›</span></button>'}).join('')+'</div></div>';
+  else h+='<div class="cb cb-ai"><p>Hey'+(nm?' '+esc(nm):'')+'! I\'m your coach. Ask me anything about your workouts, food or faith.</p></div>';
   (S.coach||[]).forEach(function(m){h+='<div class="cb '+(m.r==='me'?'cb-me':'cb-ai')+(m.err?' cb-err':'')+'">'+(m.r==='me'?'<p>'+esc(m.t).replace(/\n/g,'<br>')+'</p>':coFmt(m.t))+'</div>'});
   if(S.coachBusy)h+='<div class="cb cb-ai cb-typing" aria-label="Coach is typing"><i></i><i></i><i></i></div>';
-  L.innerHTML=h;var last=(S.coach||[]).slice(-1)[0],ch=S.coachBusy?[]:(last&&last.r==='ai'&&!last.err&&last.chips&&last.chips.length?last.chips:(!(S.coach||[]).length?CO_CHIPS:[]));
+  L.innerHTML=h;var last=(S.coach||[]).slice(-1)[0],ch=S.coachBusy?[]:(last&&last.r==='ai'&&!last.err&&last.chips&&last.chips.length?last.chips:[]);
   var C=$('#co-chips');if(C)C.innerHTML=ch.map(function(c){return '<button type="button" class="chip" data-act="coachchip" data-q="'+esc(c)+'">'+esc(c)+'</button>'}).join('');
   var sb=$('#co-send');if(sb)sb.disabled=!!S.coachBusy;
   requestAnimationFrame(function(){L.scrollTop=L.scrollHeight})}
