@@ -1692,7 +1692,8 @@ input::placeholder,textarea::placeholder{color:color-mix(in srgb,var(--muted) 85
 <style id="bk-style">.bknudge{border:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}.bknudge .bki{font-size:1.5rem;line-height:1}#rest-box b{display:block}</style>
 <style id="home-calm">
 /* Home rehaul (calm style): wordmark header, Today's word, Your day, Daily reflection */
-.mhead,.tw-eye,.tw-note,.yd-h,.yd-cat,.yd-t,.yd-s{display:none}
+.mhead,.tw-eye,.tw-note,.yd-h,.yd-cat,.yd-t,.yd-s,.mh-greet{display:none}
+.mh-greet{margin:0;font:600 clamp(1.8rem,2.6vw,2.4rem)/1.1 var(--f-display);color:var(--ink);letter-spacing:-.01em}
 html:not(.toon) #v-today .mhead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:.2rem .2rem .4rem}
 html:not(.toon) .mh-word{margin:0;font:700 1.75rem/1.1 var(--f-display);color:var(--accent);letter-spacing:-.02em}
 html:not(.toon) .mh-word span{color:var(--accent)}
@@ -1736,6 +1737,53 @@ html:not(.toon) .rail .brand b{color:var(--accent)}
 @media (min-width:1000px){html:not(.toon) #v-today .mh-word{display:none}html:not(.toon) #v-today .mh-sub{margin:0;font-size:1.05rem}}
 </style>
 <style id="grp-style">.grp{display:flex;flex-direction:column;gap:.5rem;padding:.85rem .95rem;border:1px solid var(--line);border-radius:14px;background:var(--field)}.grp .list li{gap:.6rem;align-items:center}.grcode{font:600 .95rem ui-monospace,Menlo,monospace;letter-spacing:.12em;padding:.15rem .45rem;border-radius:7px;background:var(--surface);border:1px solid var(--line);user-select:all}.grow2{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}@media (max-width:620px){.grow2{grid-template-columns:1fr}}.grow2 input{flex:1;min-width:0}</style>
+<style id="desk-style">
+/* ===== Computers (wider than 860px): a sidebar panel, a wider page, and a two-column Home ===== */
+@media (min-width:861px){
+  .shell{max-width:1320px;grid-template-columns:256px minmax(0,1fr);gap:28px;padding-block:18px 48px}
+  .side{top:18px;height:calc(100vh - 36px);height:calc(100dvh - 36px);padding:18px 14px;border-radius:22px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--soft-sh,0 1px 2px rgba(0,0,0,.05));gap:10px;overflow:auto}
+  .side .brand{padding:.2rem .5rem .6rem}
+  .side .brand b{font-size:1.75rem}
+  .side-coach{margin:.1rem 0 .4rem;justify-content:flex-start;padding:.7rem .85rem;border-radius:14px;background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+  .side-coach:hover{border-color:var(--accent)}
+  .nav{gap:4px}
+  .nav a{display:flex;align-items:center;gap:.75rem;padding:.7rem .85rem;border-radius:14px;color:var(--ink);font:500 1rem var(--f-ui);opacity:.82}
+  .nav a:hover{background:var(--field);opacity:1}
+  .nav a[aria-current=page]{background:var(--accent-soft);color:var(--accent);font-weight:600;opacity:1}
+  .nav a .nic{display:grid;place-items:center;width:22px;height:22px;flex:none}
+  .nav a .nic svg{width:22px;height:22px}
+  .side-foot{margin-top:auto;padding:.8rem .6rem 0;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted);display:flex;flex-direction:column;gap:.35rem}
+  .side-foot button{background:none;border:0;padding:0;color:var(--muted);font:inherit;text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  main{padding-top:2px}
+  .view{gap:18px}
+  .vh h2{font-size:clamp(2.2rem,3vw,2.8rem)}
+  .clockbar{border-radius:16px;margin:0 0 10px}
+  html:not(.toon) .mh-greet{display:block}
+}
+@media (min-width:1100px){
+  /* Home as a dashboard */
+  #v-today:not([hidden]){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start;grid-auto-flow:row dense}
+  #v-today>*{min-width:0;margin:0!important}
+  #v-today>.mhead,#v-today>.updchip,#v-today>#t-reorder,#v-today>#t-bk,#v-today>[data-w="strip"],#v-today>[data-w="tf"],#v-today>[data-w="plan"]{grid-column:1/-1}
+  #v-today>.hero{grid-column:1}
+  #v-today>[data-w="actions"]{grid-column:2;align-self:stretch;align-content:start}
+  #v-today>#t-reorder:empty,#v-today>#t-bk:empty,#v-today>[hidden]{display:none!important}
+  html:not(.toon) #v-today .hero{height:100%}
+  html:not(.toon) #v-today .actions{grid-template-columns:1fr 1fr!important;align-content:start}
+  html:not(.toon) #v-today .actions .action{min-height:150px!important}
+  /* Settings and Friends use the extra width */
+  #v-settings .grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:1100px){
+  #v-eat:not([hidden]),#v-meals:not([hidden]){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+  #v-eat>*,#v-meals>*{min-width:0;margin:0!important}
+  #v-eat>.vh,#v-meals>.vh,#v-eat>#e-more,#v-meals>#m-plan,#v-meals>#m-trend{grid-column:1/-1}
+  #v-eat>#t-targets{grid-column:1;grid-row:span 2}
+  #v-eat>#e-quick,#v-eat>#e-qadd{grid-column:2}
+  #v-eat>[hidden],#v-meals>[hidden]{display:none!important}
+}
+@media (min-width:1400px){#v-today:not([hidden]){grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+</style>
 <style id="emi-style">.emi{display:inline-block;width:1.18em;height:1.18em;vertical-align:-.22em;flex:none;overflow:visible}.femo .emi{width:1.35em;height:1.35em;vertical-align:middle}.femo i .emi{width:1.1em;height:1.1em;vertical-align:middle}button .emi,.chip .emi{vertical-align:-.24em}</style>
 <style id="dock-style">
 #t-plan .tplrep{display:flex;gap:.6rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.15rem .1rem .45rem;margin-right:-.2rem;scrollbar-width:thin}
@@ -1745,12 +1793,15 @@ html:not(.toon) .rail .brand b{color:var(--accent)}
 .side-coach{display:flex;align-items:center;gap:.55rem;margin:.2rem .6rem .5rem;padding:.55rem .8rem;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 .92rem var(--f-ui);cursor:pointer}
 .side-coach svg{width:18px;height:18px;color:var(--accent)}
 .side-coach:hover{border-color:var(--accent)}
-@media (max-width:999px){.side-coach{display:none}}
-/* Phones: the bottom bar sits right at the bottom edge, full width, with room for the home indicator */
-@media (max-width:999px){
-  html[data-vtheme] .tabs{left:0!important;right:0!important;bottom:0!important;border-radius:22px 22px 0 0!important;border-left:0!important;border-right:0!important;border-bottom:0!important;padding:.35rem max(.5rem,env(safe-area-inset-right,0px)) calc(.25rem + env(safe-area-inset-bottom,0px)) max(.5rem,env(safe-area-inset-left,0px))!important;box-shadow:0 -6px 24px rgba(0,0,0,.10)!important}
-  html.toon[data-vtheme] .tabs{border-top-width:3px!important;box-shadow:0 -2px 0 var(--edge)!important}
-  html[data-vtheme] .tabs a{padding-block:.35rem!important}
+@media (max-width:860px){.side-coach{display:none}}
+/* Phones: the bottom bar is a floating pill, low on the screen and clear of the home indicator */
+@media (max-width:860px){
+  html[data-vtheme] .tabs{left:max(14px,env(safe-area-inset-left,0px))!important;right:max(14px,env(safe-area-inset-right,0px))!important;bottom:max(10px,calc(env(safe-area-inset-bottom,0px) - 14px))!important;border-radius:999px!important;border:1px solid var(--line)!important;padding:5px 6px!important;box-shadow:0 10px 30px -8px rgba(20,30,22,.28),0 2px 6px rgba(20,30,22,.08)!important;-webkit-backdrop-filter:blur(18px) saturate(1.4)!important;backdrop-filter:blur(18px) saturate(1.4)!important;background:color-mix(in srgb,var(--tabbar,var(--surface)) 88%,transparent)!important}
+  html[data-vtheme] .tabs a{padding:.42rem .2rem!important;border-radius:999px!important;min-height:0!important}
+  html:not(.toon)[data-vtheme] .tabs a{min-height:46px!important;justify-content:center}
+  html:not(.toon)[data-vtheme] .tabs a svg{width:25px!important;height:25px!important}
+  html:not(.toon)[data-vtheme] .tabs [aria-current=page]{background:var(--accent-soft)!important;color:var(--accent)!important}
+  html.toon[data-vtheme] .tabs{border:3px solid var(--edge)!important;box-shadow:var(--rim),0 5px 0 var(--edge)!important;background:var(--surface)!important}
 }
 </style>
 <style id="rpl-style">.rpl{display:flex;flex-direction:column;gap:.5rem;padding:.85rem 1rem;border:1px solid var(--line);border-radius:14px;background:var(--surface);margin:.6rem 0}.rpl-bar{height:6px;border-radius:99px;background:var(--field);overflow:hidden}.rpl-bar i{display:block;height:100%;background:var(--accent);border-radius:inherit}.rpl-row{display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:.55rem 0;border-top:1px solid var(--line)}.rpl-row>div{display:flex;flex-direction:column;min-width:0}</style>
@@ -2162,7 +2213,7 @@ html:not(.toon)[data-vtheme] :is(input,select,textarea):focus-visible{outline:2p
   html:not(.toon)[data-vtheme] .tabs{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--tabbar);background-image:none;border:1px solid var(--line);box-shadow:var(--soft-sh2);border-radius:24px}
   html:not(.toon)[data-vtheme] .tabs [aria-current=page]{background:var(--accent-soft);color:var(--accent);border-radius:16px;box-shadow:none}
 /* Bottom dock: icons only, the current one in green */
-@media (max-width:999px){html:not(.toon)[data-vtheme] .tabs{border-radius:22px}html:not(.toon)[data-vtheme] .tabs a>span{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}html:not(.toon)[data-vtheme] .tabs a{min-height:54px;color:var(--ink)}html:not(.toon)[data-vtheme] .tabs a svg{width:26px!important;height:26px!important}html:not(.toon)[data-vtheme] .tabs [aria-current=page]{background:none!important;color:var(--accent)!important}html:not(.toon)[data-vtheme] .tabs [aria-current=page] svg{stroke-width:2.1}}
+@media (max-width:860px){html:not(.toon)[data-vtheme] .tabs{border-radius:999px}html:not(.toon)[data-vtheme] .tabs a>span{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}html:not(.toon)[data-vtheme] .tabs a{min-height:54px;color:var(--ink)}html:not(.toon)[data-vtheme] .tabs a svg{width:26px!important;height:26px!important}html:not(.toon)[data-vtheme] .tabs [aria-current=page] svg{stroke-width:2.1}}
 }
 html:not(.toon)[data-vtheme] .nav a[aria-current=page]{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--accent-soft);color:var(--accent);border:0;box-shadow:none;border-radius:12px}
 html:not(.toon)[data-vtheme] :is(.setfab,.ambbtn){border:1px solid var(--line)!important;box-shadow:0 1px 3px rgba(25,35,25,.08)!important;-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--surface)!important;color:var(--accent)!important}
@@ -2253,7 +2304,7 @@ html:not(.toon) .is-add{background:var(--accent)!important;color:var(--accent-in
     <!-- TODAY -->
     <section class="view" id="v-today" hidden>
       <button type="button" class="updchip" id="t-upd" data-act="uprelaunch" hidden></button>
-      <header class="mhead"><div class="mh-l"><p class="mh-word">Manna<span>.</span></p><p class="mh-sub" id="mh-sub">Faith · Fitness · Fuel</p></div></header>
+      <header class="mhead"><div class="mh-l"><p class="mh-word">Manna<span>.</span></p><p class="mh-greet" id="mh-greet"></p><p class="mh-sub" id="mh-sub">Faith · Fitness · Fuel</p></div></header>
       <div class="hero">
         <div class="heart" id="hero-art"></div>
         <div class="scrap" aria-hidden="true"></div>
@@ -3664,7 +3715,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
- {v:179,d:'Nov 28, 2026',t:'A calmer Manna',s:['A new Home: the Manna header, Today\'s word, Your day for workouts and food, and a daily reflection you can answer right there.','Manna has a new calm look: cream and forest green, the Classic font, softer cards, clearer buttons and a simpler icon bar. Prefer the cartoon look? Pick Cartoon in Settings, Look.','New welcome page for first-time visitors, with what Manna does, Free and Pro, questions and a plain-words privacy summary. Find it any time in Settings, Your data.','This week on Home: your workouts, food days, protein and steps for the last 7 days, with one tip for today.','A reflection question on Home you can answer. Answers save to your private notes.','After a workout: a short verse for the cooldown, and a place to note how it felt. Notes show in your history.','Faith prompts switch in Settings and setup, if you\'d rather keep Manna to food and fitness.','Bible reading plans: John, Mark, Proverbs, Philippians, Psalms for hard days and the Sermon on the Mount. Mark chapters as read and see your progress.','Google Health: bring in workouts and daily steps from Fitbit, Pixel Watch and other apps (Settings, Connected apps).','Import a workout file (.gpx or .tcx) from Strava, Garmin Connect and similar apps.','Groups: start a small group of up to 12 with an invite code, see each other\'s workouts and encourage one another. Meals and weight stay private.','Friends: report someone who\'s bothering you. Reporting also blocks them.','Under 18? Manna no longer sets a calorie deficit, and Coach won\'t suggest weight loss.','When AI can\'t be reached, Manna logs the foods it knows and tells you which words it skipped.','Anonymous usage counts (just daily totals per page) help decide what to improve. Switch them off in Settings, Your data.','Fixed: workouts imported on an earlier day no longer count toward today\'s plan.','Settings is now the first button at the top left, and Coach lives only there (and in the side menu on computers).','The bottom bar on phones now sits right at the bottom of the screen.','Eat the same again in Today\'s plan is a tidy row you can swipe, and Things to know hides when there\'s nothing to flag.','Coach now knows the time and date.','New custom icons all through Manna: foods, streak flames, cheers, the ways to log and more, in one matching style.','Google Health now checks for new workouts by itself (with a Manna account), gives workouts proper names, adds heart rate, distance and steps, and adds Google\'s numbers to a workout you already logged instead of making a copy. Today\'s steps show on Home.','Compare your workouts is gone from History.']},
+ {v:179,d:'Nov 28, 2026',t:'A calmer Manna',s:['A new Home: the Manna header, Today\'s word, Your day for workouts and food, and a daily reflection you can answer right there.','Manna has a new calm look: cream and forest green, the Classic font, softer cards, clearer buttons and a simpler icon bar. Prefer the cartoon look? Pick Cartoon in Settings, Look.','New welcome page for first-time visitors, with what Manna does, Free and Pro, questions and a plain-words privacy summary. Find it any time in Settings, Your data.','This week on Home: your workouts, food days, protein and steps for the last 7 days, with one tip for today.','A reflection question on Home you can answer. Answers save to your private notes.','After a workout: a short verse for the cooldown, and a place to note how it felt. Notes show in your history.','Faith prompts switch in Settings and setup, if you\'d rather keep Manna to food and fitness.','Bible reading plans: John, Mark, Proverbs, Philippians, Psalms for hard days and the Sermon on the Mount. Mark chapters as read and see your progress.','Google Health: bring in workouts and daily steps from Fitbit, Pixel Watch and other apps (Settings, Connected apps).','Import a workout file (.gpx or .tcx) from Strava, Garmin Connect and similar apps.','Groups: start a small group of up to 12 with an invite code, see each other\'s workouts and encourage one another. Meals and weight stay private.','Friends: report someone who\'s bothering you. Reporting also blocks them.','Under 18? Manna no longer sets a calorie deficit, and Coach won\'t suggest weight loss.','When AI can\'t be reached, Manna logs the foods it knows and tells you which words it skipped.','Anonymous usage counts (just daily totals per page) help decide what to improve. Switch them off in Settings, Your data.','Fixed: workouts imported on an earlier day no longer count toward today\'s plan.','Settings is now the first button at the top left, and Coach lives only there (and in the side menu on computers).','The bottom bar on phones now sits right at the bottom of the screen.','Eat the same again in Today\'s plan is a tidy row you can swipe, and Things to know hides when there\'s nothing to flag.','Coach now knows the time and date.','New custom icons all through Manna: foods, streak flames, cheers, the ways to log and more, in one matching style.','Google Health now checks for new workouts by itself (with a Manna account), gives workouts proper names, adds heart rate, distance and steps, and adds Google\'s numbers to a workout you already logged instead of making a copy. Today\'s steps show on Home.','Compare your workouts is gone from History.','On phones the bottom bar is now a floating pill near the bottom of the screen.','A new layout on computers: a sidebar with icons, a wider page, a two-column Home with a greeting, and side-by-side Eat and Diary.']},
  {v:178,d:'Nov 27, 2026',t:'Coach',s:['Meet Coach: tap the speech bubble at the top to chat with an AI coach about your workouts, food or faith. It knows your goals, this week\'s workouts and what you ate today, and it can ask you questions back.','New font setting in Settings, Look: keep the chunky Hoop Havoc letters, or switch back to the Classic font.','Every text bubble has the cartoon look now: pop-up messages, hints, the tutorial (which now points at what it\'s talking about) and the coach chat.']},
  {v:177,d:'Nov 23, 2026',t:'Cartoon Manna',s:['Manna has a new cartoon look, like Hoop Havoc: chunky letters, thick outlines, bold drop shadows and buttons that press down when you tap them. Every theme gets it, in light and dark.','Fixed sharing a food, meal or recipe: the share button did nothing, and opening a shared link showed an empty pop-up.','Fixed the water bottle\'s Save button, which saved a workout instead of your water.','Fixed tapping a rest time before a workout, which opened the backup file picker.','Fixed jumping between exercises from the list during a workout.','If Manna stays open overnight, it now starts the new day by itself instead of showing yesterday\'s food and water.','Water now shows in millilitres if you use kilograms, with 250 mL glasses, 330 mL cans and 500 mL bottles. Pounds still use ounces.','Pro members no longer see Pro badges, AI-use counts or free-plan limits.','The menu on computers now matches the phone bar: Home, Fitness, Fuel, Friends, Faith.','The workout streak week now starts on Monday, like the rest of Manna.','Times everywhere follow your 24-hour clock setting.','Sodium is labeled Sodium again (the 2,300 mg limit is for sodium, not salt). Calories always say kcal, and numbers in the Diary are whole numbers like on Home.','Cards in Settings and elsewhere fit what\'s in them, so there are no big empty boxes.','Page tabs fit on one row, even on small phones.','In More ways to log, opening one option now closes the others.','Lots of wording fixes: old page names, the theme switch, the tutorial and plain error messages.','American spelling throughout: fiber, color, customize.','Removed a few leftover bits: the Frosted Surfaces switch, the AI prompt panel and a photo demo note.','Switching back to English now changes every page back, not just the ones you had open.','Shortcuts go to the right place: Edit your details opens Settings, Body; Log weight opens your weight log; Log food on Home opens the Log it box.','The Bible reader\'s arrows are switched off on Genesis 1 and Revelation 22, where there\'s no chapter to go to.','Today\'s progress uses your plan\'s workout length instead of always 45 minutes, and Stats says goal 3 instead of 5 of 3 when you beat your week.','The workout spreadsheet shows times in your time zone.','Fixed rows and boxes spilling past the edge on small phones and with large text, like the Home Screen order list and the Log it box.','The browser tab now shows which page you\'re on.','Empty boxes now tell you what to type, like adding a blank checklist item or building a workout with nothing written.']},
  {v:176,d:'Nov 21, 2026',t:'A friendlier Manna',s:['Manna now speaks your language. Pick from 15 in Settings, Look, Language, including Español, Français, Português, Deutsch, Tagalog, Kiswahili, Yorùbá, हिन्दी, 中文, 한국어 and 日本語. The whole app switches over. Bible verses and your own notes stay as they are.','A little bounce everywhere: buttons spring when you tap them and pages pop in. It turns off with Reduce motion.','When a section has more below, you now see a soft fade and a More below button, so nothing hides off the bottom.','Food icons made of a few emoji, like 🍳🥓🍞, now sit neatly inside their circle.','Fitness History charts are easier to read: hours show as 0, 3, 6 … 21, the week shows Mon, Tue, Wed, the month shows 1st, 8th, 15th, 22nd, and the year shows Jan, Feb, Mar.','Your goals for today rings are bigger and fill the card.','Log it has a new Upload button to pick a photo you already took.','More ways to log is cleaner, with plain icons.','Diary: the calories ring and water bottle sit centred, without the labels underneath.','Food trends got a tidy-up: simpler switches for what to show and how many days, shorter labels and a chart that fits better.','Meal plan and your 7-day reading plan now stay tucked behind a button until you want them.','Removed reading aloud from the Bible reader.','Bible search has a shorter search box hint.','Removed top 3 workouts everywhere, the Manna Pro blurb in Settings, and the Plain words switch, since everything uses plain words now.','The Change theme button is simpler, and Describe your goal to AI and Build it by hand now look like proper buttons.','Lots of extra text at the bottom of cards is gone, and the rest is friendlier and more casual.']},
@@ -8347,7 +8398,10 @@ var VLABEL={friends:'Friends',today:'Home',workouts:'Workouts',schedule:'Schedul
 var VGROUP={more:'more'},VALID={more:1};
 GROUPS.forEach(function(g){g[2].forEach(function(v){VGROUP[v]=g[0];VALID[v]=1})});
 if($('#more-list'))$('#more-list').innerHTML='<h3 class="eyebrow" style="margin-top:.5rem">All pages</h3>'+GROUPS.filter(function(g){return g[0]!=='today'}).map(function(g){return '<div class="card stack"><h3>'+g[1]+'</h3><div class="morerows">'+g[2].filter(function(v){return v!=='session'&&v!=='settings'}).map(function(v){return '<a class="morerow" href="#'+v+'"><span>'+VLABEL[v]+'</span><span aria-hidden="true">›</span></a>'}).join('')+'</div></div>'}).join('');
-$('#nav').innerHTML=GROUPS.map(function(g){return '<a href="#'+g[2][0]+'" data-group="'+g[0]+'">'+g[1]+'</a>'}).join('');
+var NAVIC={settings:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>'};
+function navIcon(g){if(NAVIC[g[0]])return NAVIC[g[0]];var t=null;try{g[2].some(function(v){t=document.querySelector('#tabs [data-tab="'+v+'"] svg');return !!t})}catch(e){}return t?t.outerHTML:''}
+$('#nav').innerHTML=GROUPS.map(function(g){return '<a href="#'+g[2][0]+'" data-group="'+g[0]+'"><span class="nic" aria-hidden="true">'+navIcon(g)+'</span>'+g[1]+'</a>'}).join('');
+(function(){var f=document.createElement('div');f.className='side-foot';f.innerHTML='<span>Manna \u00b7 Faith, Fitness, Fuel</span><span><button type="button" data-act="landopen">About</button> \u00b7 <button type="button" data-act="landopen" data-k="ld-privacy">Privacy</button></span>';var sd=document.querySelector('.side');if(sd)sd.appendChild(f)})();
 
 /* ---------- Swipe pages: Workouts and Settings ----------
    Native scroll-snap does the swiping (smooth on every phone). On top of it the
@@ -8711,7 +8765,7 @@ function reflRender(){var e=$('#t-refl');if(!e)return;var on=S.faithPrompts!==fa
   if(mine&&!WKREF.open)h='<h3>Daily reflection</h3><p class="rf-q">'+esc(q)+'</p><blockquote class="rf-a">'+esc(mine.t)+'</blockquote><p class="small muted" style="margin:0">Saved to your notes. <button type="button" class="linkbtn" data-act="reftog">Write another</button></p>';
   else h='<h3>Daily reflection</h3><label class="rf-q" for="wk-in">'+esc(q)+'</label><textarea id="wk-in" class="rf-in" rows="2" maxlength="1000" placeholder="Write your reflection…"></textarea><div class="row rf-row"><span class="small muted">Only you can see this.</span><button class="btn sm primary" data-act="refsave">Save</button></div>';
   if(e.dataset.h!==h){var ae=document.activeElement;if(ae&&ae.id==='wk-in'&&ae.value)return;var keep=$('#wk-in')?$('#wk-in').value:'';e.dataset.h=h;e.innerHTML=h;if(keep&&$('#wk-in'))$('#wk-in').value=keep}}
-function ydRender(){var w=$('#yd-w'),f=$('#yd-f');if(!w||!f)return;var td=new Date().toDateString(),dn=S.hist.filter(function(h){return !h.sample&&new Date(h.ts).toDateString()===td}).pop();
+function ydRender(){var w=$('#yd-w'),f=$('#yd-f');if(!w||!f)return;try{var mg=$('#mh-greet');if(mg){var gl=($('#t-glory')||{}).textContent||'',nm=($('#t-name')||{}).textContent||'';mg.textContent=(gl.replace(/,\s*$/,'')+(nm&&nm!=='Friend'?', '+nm:'')).trim()}}catch(e){}var td=new Date().toDateString(),dn=S.hist.filter(function(h){return !h.sample&&new Date(h.ts).toDateString()===td}).pop();
   var stp=S.gh&&S.gh.steps&&S.gh.steps[ghYmd(new Date())];w.textContent=(dn?'Done today: '+dn.name:'View today\'s plan')+(stp!=null?' · '+stp.toLocaleString()+' steps':'');
   var n=(S.meals||[]).length;if(!n)f.textContent='Log a meal';else if(S.hideNums)f.textContent=n+' item'+(n===1?'':'s')+' logged today';else{var T=targets(),t=totals();f.textContent=Math.round(t.kcal).toLocaleString()+' of '+T.kcal.toLocaleString()+' kcal'}}
 function weekRender(){var e=$('#t-week');if(!e)return;var now=Date.now(),D=864e5,wf=weekFacts(),T=targets(),fit=focusOn('fit'),food=focusOn('food');
