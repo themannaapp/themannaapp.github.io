@@ -12,5 +12,6 @@ export default function handler(req, res) {
     url: env.ready ? env.url : null,
     anonKey: env.ready ? env.anon : null,
     aiNeedsLogin: process.env.AI_REQUIRE_LOGIN === '1',
+    ghealth: !!(process.env.GOOGLE_HEALTH_CLIENT_ID && process.env.GOOGLE_HEALTH_CLIENT_SECRET),
   });
 }
