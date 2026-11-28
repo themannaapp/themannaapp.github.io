@@ -938,7 +938,7 @@ html.lite .a2step.cur .hi::after,html.lite .a2step.cur .a2tap,html.lite .a2step.
 html.lite .mkorb i,html.lite .mkorb b,html.lite .mkorb s,html.lite .mkres{animation:none}html.lite .mkorb s{display:none}html.gfx-med .mkorb s{display:none}
 @media (prefers-reduced-motion:reduce){.mkorb i,.mkorb b,.mkorb s,.mkres{animation:none}}
 .frc{display:grid;gap:.6rem}.frc .fh{display:flex;align-items:center;gap:.7rem}.frc .av{flex:none;width:2.6rem;height:2.6rem;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:var(--acc,#6b8)}.frc .fh .nm{flex:1;min-width:0}.frc .fh .nm b{display:block}.frc .fl{margin:0;padding:0;list-style:none;display:grid;gap:.3rem}.frc .fl li{display:flex;justify-content:space-between;gap:.5rem;font-size:.92rem}.frc .cheer{display:flex;gap:.4rem;flex-wrap:wrap}.frc .cheer button[aria-pressed=true]{opacity:.55}.frsec{display:grid;gap:.45rem;padding:.6rem .75rem;border-radius:12px;background:color-mix(in srgb,currentColor 4%,transparent)}.frsec .eyebrow{margin:0}
-html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{overflow-x:hidden;max-width:100%}
+html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{overflow-x:hidden;max-width:100%}@supports (overflow:clip){html,body{overflow-x:clip}}
 .bbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 104px);z-index:60;width:min(32rem,calc(100vw - 24px));display:grid;gap:.55rem;padding:.8rem;border-radius:20px;background:var(--card,#fff);color:var(--ink,#111);box-shadow:0 12px 40px rgba(0,0,0,.25);animation:bbin .25s ease-out}@keyframes bbin{from{opacity:0;transform:translate(-50%,14px)}}html.lite .bbar{animation:none}.bbar .hlsw{display:flex;flex-direction:row;gap:.6rem;align-items:center;flex-wrap:wrap}.bbar .dot{flex:none;display:inline-block;width:2.1rem;height:2.1rem;min-width:0;min-height:0;padding:0;border-radius:50%;border:3px solid transparent;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);cursor:pointer}.bbar .dot.on{border-color:currentColor}.bbar textarea{width:100%;min-height:4rem}
 .bpcard .bpg{display:grid;grid-template-columns:repeat(auto-fill,minmax(7.2rem,1fr));gap:.4rem}.bpcard .bpc{display:grid;grid-template-columns:repeat(auto-fill,minmax(3rem,1fr));gap:.4rem}.bpcard .bpg button,.bpcard .bpc button{padding:.6rem .4rem;border-radius:10px;border:0;cursor:pointer;color:inherit;background:color-mix(in srgb,currentColor 6%,transparent);font:inherit;text-align:center}.bpcard button.on{background:var(--acc,#6b8);color:#fff}.bpcard{max-height:80vh;overflow:auto}
 .wtrend svg{width:100%;height:56px;display:block}.wtrend path{fill:none;stroke:var(--acc,#6b8);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}[data-cat=cycle]{--cc:#E27BC9}
@@ -1695,8 +1695,8 @@ input::placeholder,textarea::placeholder{color:color-mix(in srgb,var(--muted) 85
 html:not(.toon) #v-today .mhead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:.2rem .2rem .4rem}
 html:not(.toon) .mh-word{margin:0;font:700 1.75rem/1.1 var(--f-display);color:var(--accent);letter-spacing:-.02em}
 html:not(.toon) .mh-word span{color:var(--accent)}
-html:not(.toon) .mh-word{display:flex;align-items:center;gap:.45rem}
-html:not(.toon) .mh-logo{width:1.9rem;height:1.9rem;flex:none;color:var(--accent)}
+html:not(.toon) .mh-word{display:flex;align-items:center;gap:0}
+html:not(.toon) .mh-logo{width:1.9rem;height:1.9rem;flex:none;color:var(--accent);margin-right:.45rem}
 html:not(.toon) .mh-sub{margin:.15rem 0 0;color:var(--muted);font-size:.98rem}
 html:not(.toon) .mh-me{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;color:var(--ink)}
 html:not(.toon) .mh-me svg{width:28px;height:28px}
@@ -1740,7 +1740,7 @@ html:not(.toon) .rail .brand b{color:var(--accent)}
 <style id="desk-style">
 /* ===== Computers (wider than 860px): a sidebar panel, a wider page, and a two-column Home ===== */
 @media (min-width:861px){
-  .shell{max-width:1320px;grid-template-columns:256px minmax(0,1fr);gap:28px;padding-block:18px 48px}
+  .shell{max-width:1320px;grid-template-columns:256px minmax(0,1fr);gap:28px;padding-block:18px 18px}
   .side{top:18px;height:auto;max-height:calc(100vh - 36px);max-height:calc(100dvh - 36px);padding:18px 14px;border-radius:22px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--soft-sh,0 1px 2px rgba(0,0,0,.05));gap:10px;overflow:auto}
   .side .brand{padding:.2rem .5rem .6rem}
   .side .brand b{font-size:1.75rem}
@@ -1826,6 +1826,81 @@ html:not(.toon) .rail .brand b{color:var(--accent)}
 .pgb .pb-t i.over{background:var(--warn,#e0a030)}
 .ringwrap:has(.pgb){width:auto!important;height:auto!important;min-width:6rem;flex:1 1 6rem;align-self:center}
 @media (prefers-reduced-motion:reduce){.pb-t i{transition:none}}
+</style>
+<style id="desk2-style">
+/* Version 179: computer layout fixes, round 2 */
+/* 1 sidebar stays put when you scroll (fix is the overflow-x:clip rule) */
+/* 2 jumps to a section leave room for the sticky time bar */
+html{scroll-padding-top:64px}
+@media (min-width:861px){
+  /* 3 sidebar runs the full height of the window, footer at the bottom */
+  .side{height:calc(100vh - 36px);height:calc(100dvh - 36px);scrollbar-width:none}
+  .side::-webkit-scrollbar{display:none}
+  .side .side-foot{margin-top:auto}
+  /* 4 current page gets a green marker on the left */
+  .side .nav a{position:relative;transition:background-color .15s ease,opacity .15s ease}
+  .side .nav a[aria-current=page]{opacity:1;font-weight:650}
+  .side .nav a[aria-current=page]::before{content:"";position:absolute;left:-14px;top:22%;bottom:22%;width:4px;border-radius:0 4px 4px 0;background:var(--accent)}
+  /* 5 soft hover on sidebar links */
+  .side .nav a:not([aria-current=page]):hover{background:color-mix(in srgb,var(--accent) 7%,transparent);opacity:1}
+  /* 6 coach button fills in on hover */
+  .side .side-coach{transition:background-color .15s ease,color .15s ease}
+  .side .side-coach:hover{background:var(--accent);color:var(--accent-ink,#fff)}
+  /* 7 time bar blends into the page while it follows you */
+  .clockbar{background:linear-gradient(var(--bg) 60%,color-mix(in srgb,var(--bg) 0%,transparent))}
+  /* 8 page titles a little larger */
+  html:not(.toon) .vh h2{font-size:clamp(2.2rem,2.6vw,2.7rem)}
+  /* 9 page tabs get a hover state */
+  .subnav a:not([aria-current=page]):hover,.subnav button:not([aria-pressed=true]):hover{background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
+  /* 10 nothing in a grid can push the page wider */
+  :is(#v-today,#v-eat,#v-meals,#v-foods,#v-schedule,#v-stats,#v-history,#fr-body)>*{min-width:0}
+  /* 11 long words and links wrap inside cards instead of spilling out */
+  main .card{overflow-wrap:break-word}
+}
+@media (min-width:1100px){
+  /* 12 Home: cards side by side line up top and bottom */
+  #v-today:not([hidden]){align-items:stretch}
+  /* 13 Home: the two Your day cards fill their column */
+  #v-today>[data-w="actions"]{display:grid}
+  html:not(.toon) #v-today .actions{grid-template-rows:auto 1fr}
+  html:not(.toon) #v-today .actions>.fcard,html:not(.toon) #v-today .actions>.action{height:100%}
+  /* 14 Home: closing verse spans the full width */
+  #v-today>.dverse,#v-today>:last-child{grid-column:1/-1}
+  /* 15 Eat: Quick add lines up with your goals card */
+  #v-eat:not([hidden]){align-items:stretch}
+  /* 16 Diary: food list lines up with the summary card */
+  #v-meals:not([hidden]){align-items:stretch}
+  /* 17 Recipes: the two cards are the same height */
+  /* 18 Schedule: AI and import cards are the same height */
+  /* 19 History: Weekly recap and Progress are the same height */
+  #v-foods:not([hidden]),#v-schedule:not([hidden]),#v-history:not([hidden]){align-items:stretch}
+  /* 20 Stats: Training and Weight use the full width instead of leaving a gap */
+  #v-stats>#st-train,#v-stats>#st-wt{grid-column:1/-1}
+  /* 21 Stats: daily calories and BMI line up */
+  #v-stats>.grid2{align-items:stretch}
+  /* 22 Stats: training numbers sit in one row */
+  #st-train .st-tiles,#st-train .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+  /* 23 Bible verse at the bottom of pages spans the full width */
+  :is(#v-foods,#v-schedule,#v-stats,#v-history,#v-eat,#v-meals)>.dverse{grid-column:1/-1}
+  /* 24 Settings: cards side by side line up */
+  #v-settings .grid2{align-items:stretch}
+  /* 25 Friends: cards side by side line up */
+  #fr-body:not(:empty){align-items:stretch}
+  /* 26 stretched cards keep their content at the top */
+  :is(#v-today,#v-eat,#v-meals,#v-foods,#v-schedule,#v-history,#fr-body)>.card{align-self:stretch}
+  /* 27 Workouts and Drink use the same width as other pages */
+  main #v-drink>.card{max-width:none}
+}
+@media (min-width:1600px){
+  /* 28 very wide screens get a little more room */
+  .shell{max-width:1440px}
+  /* 29 and three columns on Home */
+  #v-today:not([hidden]){grid-template-columns:repeat(3,minmax(0,1fr))}
+  #v-today>.hero{grid-column:1/span 2}
+  #v-today>[data-w="actions"]{grid-column:3}
+}
+/* 30 keyboard focus is visible in the sidebar too */
+.side .nav a:focus-visible,.side .side-coach:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 <style id="polish-style">
 /* Version 179 polish: 30 small refinements across Manna */
@@ -3812,7 +3887,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
- {v:179,d:'Nov 28, 2026',t:'A calmer Manna',s:['The Style setting is gone: Manna now has one calm look everywhere. The Font setting is still there.','A new Home: the Manna header, Today\'s word, Your day for workouts and food, and a daily reflection you can answer right there.','Manna has a new calm look: cream and forest green, the Classic font, softer cards, clearer buttons and a simpler icon bar. Prefer the cartoon look? Pick Cartoon in Settings, Look.','New welcome page for first-time visitors, with what Manna does, Free and Pro, questions and a plain-words privacy summary. Find it any time in Settings, Your data.','This week on Home: your workouts, food days, protein and steps for the last 7 days, with one tip for today.','A reflection question on Home you can answer. Answers save to your private notes.','After a workout: a short verse for the cooldown, and a place to note how it felt. Notes show in your history.','Faith prompts switch in Settings and setup, if you\'d rather keep Manna to food and fitness.','Bible reading plans: John, Mark, Proverbs, Philippians, Psalms for hard days and the Sermon on the Mount. Mark chapters as read and see your progress.','Google Health: bring in workouts and daily steps from Fitbit, Pixel Watch and other apps (Settings, Connected apps).','Import a workout file (.gpx or .tcx) from Strava, Garmin Connect and similar apps.','Groups: start a small group of up to 12 with an invite code, see each other\'s workouts and encourage one another. Meals and weight stay private.','Friends: report someone who\'s bothering you. Reporting also blocks them.','Under 18? Manna no longer sets a calorie deficit, and Coach won\'t suggest weight loss.','When AI can\'t be reached, Manna logs the foods it knows and tells you which words it skipped.','Anonymous usage counts (just daily totals per page) help decide what to improve. Switch them off in Settings, Your data.','Fixed: workouts imported on an earlier day no longer count toward today\'s plan.','Settings is now the first button at the top left, and Coach lives only there (and in the side menu on computers).','The bottom bar on phones now sits right at the bottom of the screen.','Eat the same again in Today\'s plan is a tidy row you can swipe, and Things to know hides when there\'s nothing to flag.','Coach now knows the time and date.','New custom icons all through Manna: foods, streak flames, cheers, the ways to log and more, in one matching style.','Google Health now checks for new workouts by itself (with a Manna account), gives workouts proper names, adds heart rate, distance and steps, and adds Google\'s numbers to a workout you already logged instead of making a copy. Today\'s steps show on Home.','Compare your workouts is gone from History.','On phones the bottom bar is now a floating pill near the bottom of the screen.','A new layout on computers: a sidebar with icons, a wider page, a two-column Home with a greeting, and side-by-side Eat and Diary.','A refreshed Manna logo: the same bread and cross, softer and rounder, cream on forest green. New app icons too.','Apple Health and Apple Watch: import a year of workouts from the Health app\'s export file (Settings, Connected apps).','Favourite foods: tap ☆ Favourite on any food and it shows at the top of Quick add.','Setup now asks which reminders you want.','Invite friends with a link that fills in your username for them, and add people from your groups as friends.','A reports screen for whoever runs Manna, to review reports and remove people from Friends.','Password reset links now always come back to Manna.','The bloodwork page is gone for good.','Progress circles are now simple bars all through Manna: calories, protein, carbs, fat and the rest.','The sidebar on computers is a tidier panel.','The top of Home now shows the Manna bread logo instead of the Faith · Fitness · Fuel line.','Richer icons everywhere: soft colour gradients and outlines in each icon\'s own colour, so they look great in light and dark.','A brand-new streak flame.','30 small touches all over: smoother buttons and chips, clearer text boxes, tidier lists, badges, notes and pop-ups, and numbers that line up.','On computers, more pages put cards side by side: Schedule, Stats, History, Recipes and Friends. The daily verse feed is bigger too.']},
+ {v:179,d:'Nov 28, 2026',t:'A calmer Manna',s:['The Style setting is gone: Manna now has one calm look everywhere. The Font setting is still there.','A new Home: the Manna header, Today\'s word, Your day for workouts and food, and a daily reflection you can answer right there.','Manna has a new calm look: cream and forest green, the Classic font, softer cards, clearer buttons and a simpler icon bar. Prefer the cartoon look? Pick Cartoon in Settings, Look.','New welcome page for first-time visitors, with what Manna does, Free and Pro, questions and a plain-words privacy summary. Find it any time in Settings, Your data.','This week on Home: your workouts, food days, protein and steps for the last 7 days, with one tip for today.','A reflection question on Home you can answer. Answers save to your private notes.','After a workout: a short verse for the cooldown, and a place to note how it felt. Notes show in your history.','Faith prompts switch in Settings and setup, if you\'d rather keep Manna to food and fitness.','Bible reading plans: John, Mark, Proverbs, Philippians, Psalms for hard days and the Sermon on the Mount. Mark chapters as read and see your progress.','Google Health: bring in workouts and daily steps from Fitbit, Pixel Watch and other apps (Settings, Connected apps).','Import a workout file (.gpx or .tcx) from Strava, Garmin Connect and similar apps.','Groups: start a small group of up to 12 with an invite code, see each other\'s workouts and encourage one another. Meals and weight stay private.','Friends: report someone who\'s bothering you. Reporting also blocks them.','Under 18? Manna no longer sets a calorie deficit, and Coach won\'t suggest weight loss.','When AI can\'t be reached, Manna logs the foods it knows and tells you which words it skipped.','Anonymous usage counts (just daily totals per page) help decide what to improve. Switch them off in Settings, Your data.','Fixed: workouts imported on an earlier day no longer count toward today\'s plan.','Settings is now the first button at the top left, and Coach lives only there (and in the side menu on computers).','The bottom bar on phones now sits right at the bottom of the screen.','Eat the same again in Today\'s plan is a tidy row you can swipe, and Things to know hides when there\'s nothing to flag.','Coach now knows the time and date.','New custom icons all through Manna: foods, streak flames, cheers, the ways to log and more, in one matching style.','Google Health now checks for new workouts by itself (with a Manna account), gives workouts proper names, adds heart rate, distance and steps, and adds Google\'s numbers to a workout you already logged instead of making a copy. Today\'s steps show on Home.','Compare your workouts is gone from History.','On phones the bottom bar is now a floating pill near the bottom of the screen.','A new layout on computers: a sidebar with icons, a wider page, a two-column Home with a greeting, and side-by-side Eat and Diary.','A refreshed Manna logo: the same bread and cross, softer and rounder, cream on forest green. New app icons too.','Apple Health and Apple Watch: import a year of workouts from the Health app\'s export file (Settings, Connected apps).','Favourite foods: tap ☆ Favourite on any food and it shows at the top of Quick add.','Setup now asks which reminders you want.','Invite friends with a link that fills in your username for them, and add people from your groups as friends.','A reports screen for whoever runs Manna, to review reports and remove people from Friends.','Password reset links now always come back to Manna.','The bloodwork page is gone for good.','Progress circles are now simple bars all through Manna: calories, protein, carbs, fat and the rest.','The sidebar on computers is a tidier panel.','The top of Home now shows the Manna bread logo instead of the Faith · Fitness · Fuel line.','On computers the sidebar now stays in place when you scroll, and runs the full height of the window.','30 more fixes on computers: cards side by side now line up evenly on Home, Eat, Diary, Recipes, Schedule, History, Stats, Settings and Friends, Stats uses the full width, the sidebar shows which page you are on, and very wide screens get a three-column Home.','Richer icons everywhere: soft colour gradients and outlines in each icon\'s own colour, so they look great in light and dark.','A brand-new streak flame.','30 small touches all over: smoother buttons and chips, clearer text boxes, tidier lists, badges, notes and pop-ups, and numbers that line up.','On computers, more pages put cards side by side: Schedule, Stats, History, Recipes and Friends. The daily verse feed is bigger too.']},
  {v:178,d:'Nov 27, 2026',t:'Coach',s:['Meet Coach: tap the speech bubble at the top to chat with an AI coach about your workouts, food or faith. It knows your goals, this week\'s workouts and what you ate today, and it can ask you questions back.','New font setting in Settings, Look: keep the chunky Hoop Havoc letters, or switch back to the Classic font.','Every text bubble has the cartoon look now: pop-up messages, hints, the tutorial (which now points at what it\'s talking about) and the coach chat.']},
  {v:177,d:'Nov 23, 2026',t:'Cartoon Manna',s:['Manna has a new cartoon look, like Hoop Havoc: chunky letters, thick outlines, bold drop shadows and buttons that press down when you tap them. Every theme gets it, in light and dark.','Fixed sharing a food, meal or recipe: the share button did nothing, and opening a shared link showed an empty pop-up.','Fixed the water bottle\'s Save button, which saved a workout instead of your water.','Fixed tapping a rest time before a workout, which opened the backup file picker.','Fixed jumping between exercises from the list during a workout.','If Manna stays open overnight, it now starts the new day by itself instead of showing yesterday\'s food and water.','Water now shows in millilitres if you use kilograms, with 250 mL glasses, 330 mL cans and 500 mL bottles. Pounds still use ounces.','Pro members no longer see Pro badges, AI-use counts or free-plan limits.','The menu on computers now matches the phone bar: Home, Fitness, Fuel, Friends, Faith.','The workout streak week now starts on Monday, like the rest of Manna.','Times everywhere follow your 24-hour clock setting.','Sodium is labeled Sodium again (the 2,300 mg limit is for sodium, not salt). Calories always say kcal, and numbers in the Diary are whole numbers like on Home.','Cards in Settings and elsewhere fit what\'s in them, so there are no big empty boxes.','Page tabs fit on one row, even on small phones.','In More ways to log, opening one option now closes the others.','Lots of wording fixes: old page names, the theme switch, the tutorial and plain error messages.','American spelling throughout: fiber, color, customize.','Removed a few leftover bits: the Frosted Surfaces switch, the AI prompt panel and a photo demo note.','Switching back to English now changes every page back, not just the ones you had open.','Shortcuts go to the right place: Edit your details opens Settings, Body; Log weight opens your weight log; Log food on Home opens the Log it box.','The Bible reader\'s arrows are switched off on Genesis 1 and Revelation 22, where there\'s no chapter to go to.','Today\'s progress uses your plan\'s workout length instead of always 45 minutes, and Stats says goal 3 instead of 5 of 3 when you beat your week.','The workout spreadsheet shows times in your time zone.','Fixed rows and boxes spilling past the edge on small phones and with large text, like the Home Screen order list and the Log it box.','The browser tab now shows which page you\'re on.','Empty boxes now tell you what to type, like adding a blank checklist item or building a workout with nothing written.']},
  {v:176,d:'Nov 21, 2026',t:'A friendlier Manna',s:['Manna now speaks your language. Pick from 15 in Settings, Look, Language, including Español, Français, Português, Deutsch, Tagalog, Kiswahili, Yorùbá, हिन्दी, 中文, 한국어 and 日本語. The whole app switches over. Bible verses and your own notes stay as they are.','A little bounce everywhere: buttons spring when you tap them and pages pop in. It turns off with Reduce motion.','When a section has more below, you now see a soft fade and a More below button, so nothing hides off the bottom.','Food icons made of a few emoji, like 🍳🥓🍞, now sit neatly inside their circle.','Fitness History charts are easier to read: hours show as 0, 3, 6 … 21, the week shows Mon, Tue, Wed, the month shows 1st, 8th, 15th, 22nd, and the year shows Jan, Feb, Mar.','Your goals for today rings are bigger and fill the card.','Log it has a new Upload button to pick a photo you already took.','More ways to log is cleaner, with plain icons.','Diary: the calories ring and water bottle sit centred, without the labels underneath.','Food trends got a tidy-up: simpler switches for what to show and how many days, shorter labels and a chart that fits better.','Meal plan and your 7-day reading plan now stay tucked behind a button until you want them.','Removed reading aloud from the Bible reader.','Bible search has a shorter search box hint.','Removed top 3 workouts everywhere, the Manna Pro blurb in Settings, and the Plain words switch, since everything uses plain words now.','The Change theme button is simpler, and Describe your goal to AI and Build it by hand now look like proper buttons.','Lots of extra text at the bottom of cards is gone, and the rest is friendlier and more casual.']},
