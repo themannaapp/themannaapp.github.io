@@ -574,7 +574,6 @@ input[type=text],input[type=number],select,textarea{
 .clockbar{transition:background-color .25s ease,box-shadow .25s ease,padding .25s ease,opacity .25s ease,border-color .25s ease}
 .clockbar.under{background:color-mix(in srgb,var(--bg) 62%,transparent)!important;-webkit-backdrop-filter:blur(18px) saturate(1.6)!important;backdrop-filter:blur(18px) saturate(1.6)!important;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent)!important;border-radius:999px!important;padding:.22rem .7rem!important;opacity:1;box-shadow:0 4px 16px rgba(0,0,0,.14)!important}
 .clockbar.under,.clockbar.under *{color:var(--ink)!important}
-#v-labs{display:none!important}
 /* onboarding */
 #onb{position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);padding:max(14px,env(safe-area-inset-top)) 18px max(16px,env(safe-area-inset-bottom));overflow:auto;opacity:1;transition:opacity .5s ease,transform .5s ease}
 #onb[hidden]{display:none}
@@ -1483,7 +1482,6 @@ html.lite body .clockbar .clk{-webkit-backdrop-filter:none;backdrop-filter:none}
 .prolock{display:flex;align-items:center;gap:.7rem;width:100%;text-align:left;padding:.75rem .9rem;border-radius:16px;border:1px dashed color-mix(in srgb,var(--accent) 45%,transparent);background:color-mix(in srgb,var(--accent) 8%,transparent);color:var(--ink);cursor:pointer;margin-top:.5rem}
 .prolock span:nth-child(2){flex:1;display:flex;flex-direction:column}.prolock small{color:var(--muted)}
 .prolock.big{margin:0 0 .8rem}
-#v-labs.prolocked>.grid2,#v-labs.prolocked>.card{opacity:.35;pointer-events:none;filter:blur(1.5px)}
 .proset{background:linear-gradient(135deg,color-mix(in srgb,#bf5af2 14%,var(--surface)),color-mix(in srgb,#0a84ff 12%,var(--surface)))!important}
 @media (prefers-reduced-motion:reduce){.proglow{animation:none}}
 </style>
@@ -2490,24 +2488,6 @@ html:not(.toon) .is-add{background:var(--accent)!important;color:var(--accent-in
     <!-- Version 160: the Safety page was removed. These hidden fields keep its saved settings working. -->
     <div hidden aria-hidden="true"><input type="checkbox" id="sg-hide"><input type="checkbox" id="sg-burn"><input type="number" id="sg-goal" inputmode="numeric"><div id="sg-msg"></div><div id="sg-weeks"></div><div id="sg-out"></div></div>
 
-    <!-- 04 LABS -->
-    <section class="view" id="v-labs" hidden>
-      <header class="vh"><p class="eyebrow">Fuel</p><h2>Nutrients</h2>
-        <p class="lede">Iron, B12, vitamin D and sodium often matter more than calories. Enter bloodwork and the app connects it to what you actually eat.</p></header>
-      <div class="grid2">
-        <div class="card stack"><h3>Today so far</h3><div id="lb-nut" class="stack"></div></div>
-        <div class="card stack">
-          <h3>Your latest bloodwork</h3>
-          <div class="grid2">
-            <label class="f" for="lab-fe">Ferritin (ng/mL)<input type="number" id="lab-fe" min="0" step="1"></label>
-            <label class="f" for="lab-vd">Vitamin D (ng/mL)<input type="number" id="lab-vd" min="0" step="1"></label>
-            <label class="f" for="lab-b12">Vitamin B12 (pg/mL)<input type="number" id="lab-b12" min="0" step="10"></label>
-          </div>
-          <div id="lb-labs" class="stack"></div>
-        </div>
-      </div>
-      <div class="card" id="lb-foods"></div>
-    </section>
 
     <!-- 05 FOODS -->
     <section class="view" id="v-more" hidden>
@@ -3460,7 +3440,6 @@ var COND_FX={
 };
 var NUM={a:1,an:1,one:1,two:2,three:3,four:4,five:5,six:6,half:.5};
 var PHOTOS=[{id:'pho',conf:84,alt:null},{id:'jollof',conf:71,alt:'rice'},{id:'bibimbap',conf:78,alt:null}];
-var LABS={fe:{name:'Ferritin',unit:'ng/mL',lo:30,hi:300,nut:'fe',nl:'iron'},vd:{name:'Vitamin D',unit:'ng/mL',lo:20,bl:30,hi:100,nut:'vd',nl:'vitamin D'},b12:{name:'Vitamin B12',unit:'pg/mL',lo:200,hi:900,nut:'b12',nl:'vitamin B12'}};
 var WEEKS={normal:{label:'Typical week',kcal:[2100,2250,2050,2300,2180,2400,2200],ex:[1,0,1,1,0,1,0]},restrict:{label:'Low-intake week',kcal:[1150,1000,1200,950,1100,900,1050],ex:[1,1,1,1,1,1,1]}};
 var SLEEPW=[7.4,6.1,7.8,5.9,6.6,8.0,6.2];
 var KCALW=[2150,2480,2100,2560,2390,2050,2440];
@@ -3505,7 +3484,7 @@ function defaults(){var d=defaults0();try{var p=JSON.parse(localStorage.getItem(
   try{dayLogTrim(d)}catch(e){}
   d.hist=(Array.isArray(d.hist)?d.hist:[]).filter(function(x){return x&&!x.sample});
   /* Version 131: clear sample health data that earlier versions gave everyone, only where it was never changed */
-  try{if(d.labs&&d.labs.fe===22&&d.labs.vd===24&&d.labs.b12===410)d.labs={fe:null,vd:null,b12:null};
+  try{delete d.labs;
     if(d.sleep===6.2&&d.hrv===48&&d.sore===3){d.sleep=8;d.hrv=55;d.sore=1}
     if(d.area==='knee'&&d.pain===4&&d.free===2){d.area='none';d.pain=0;d.free=0}
     if(Array.isArray(d.thread)&&d.thread.length===1&&!d.thread[0].me&&/^Your sleep was short two nights/.test(d.thread[0].text))d.thread=[];
@@ -3538,7 +3517,7 @@ function defaults0(){
     allergy:{peanut:false,treenut:false,dairy:false,egg:false,gluten:false,shellfish:false,fish:false,soy:false,sesame:false},
     hideNums:false,showBurn:false,goalKcal:null,goalMsg:null,goals:[],age:30,sex:'other',height:175,activity:'light',macroOv:{p:null,c:null,f:null},onboarded:false,toured:false,topW:[],vsaved:[],sctab:'feed',savedW:[],savedSeen:[],useSched:true,addPlan:'',keepRun:false,hEdit:false,hSel:[],hDelArm:false,wdays:{},shaFreeWk:'',wlog:[],foodDays:{},dayLogs:{},focus:{faith:true,food:true,fit:true},bkAt:0,bkNo:0,aiLog:{},ftM:'k',ftR:14,push:{on:false},plansX:{},rem:{verse:{on:true,t:'07:00'},breakfast:{on:false,t:'08:00'},lunch:{on:false,t:'12:30'},dinner:{on:false,t:'18:30'},log:{on:true,t:'20:00'}},mday:'',recap:null,mplan:null,bai:null,dayTgt:false,progEx:'',progTab:'str',seenV:'',acctAsked:false,restDef:90,restPick:90,stkSeen:0,_mt:{},favVerse:'',
     sleep:8,hrv:55,sore:1,
-    meals:[],labs:{fe:null,vd:null,b12:null},
+    meals:[],
     override:false,coachMsg:null,imported:[],
     area:'none',pain:0,free:0,
     mens:false,phase:'none',stress:3,mood:3,ill:false,
@@ -3644,7 +3623,6 @@ function flags(){
   if(S.cond.bb)out.push(['','Beta blocker','Use effort (RPE) instead of heart-rate zones.']);
   return out;
 }
-function labStatus(k){var l=LABS[k],v=S.labs[k];if(v==null||v===''||isNaN(v))return ['','Not entered'];if(v<l.lo)return ['warn','Low'];if(l.bl&&v<l.bl)return ['warn','Borderline'];if(v>l.hi)return ['warn','High'];return ['ok','In range']}
 /* No schedule set up: Today's plan nudges you to train instead of calling it a rest day */
 function hasSchedule(){return S.useSched!==false&&(S.sched||[]).some(function(d){return d&&d.w})}
 function trainNudge(){var t=new Date(),y=new Date();y.setDate(y.getDate()-1);var W=wdaysSync();
@@ -4172,31 +4150,6 @@ function renderSafe(){
   }
   $('#sg-out').innerHTML=h;
   var gm=S.goalMsg;$('#sg-msg').innerHTML=gm?'<div class="note '+gm[0]+'">'+esc(gm[1])+'</div>':'<p class="small muted">Goals below the minimum are held at the minimum. A clinician can set a different floor.</p>';
-}
-function renderLabs(){
-  var lk=$('#lb-lock');if(!lk){var v=$('#v-labs .vh');if(v){lk=document.createElement('div');lk.id='lb-lock';v.parentNode.insertBefore(lk,v.nextSibling)}}
-  if(lk){var pro=isPro();lk.hidden=pro;$('#v-labs').classList.toggle('prolocked',!pro);if(!pro&&!lk.innerHTML)lk.innerHTML='<button type="button" class="prolock big" data-act="proopen"><span>🔒</span><span><b>Bloodwork and nutrients is part of Pro</b><small>Track iron, B12, vitamin D and more, and see how your food connects to your lab results.</small></span>'+proBadge()+'</button>'}
-  var T=targets(),tot=totals();
-  var rows=[['Iron',tot.fe,T.iron,'mg',false],['Vitamin B12',tot.b12,T.b12,'µg',false],['Vitamin D',tot.vd,T.vd,'µg',false],['Potassium',tot.k,T.k,'mg',false],['Fiber',tot.fib,T.fiber,'g',false],['Sodium (max)',tot.na,T.sodium,'mg',true]];
-  $('#lb-nut').innerHTML=rows.map(function(r){
-    var p=r[1]/r[2]*100,cls=r[4]?(p>100?'warn':''):(p>=100?'ok':'');
-    return '<div class="mrow"><span>'+r[0]+'</span>'+bar(p,cls)+'<span class="mono">'+(r[3]==='µg'?r[1].toFixed(1):fmt(r[1]))+' / '+(r[3]==='µg'?r[2]:fmt(r[2]))+'</span></div>';
-  }).join('')+'';
-  var avg={fe:6.1,vd:4.2,b12:3.0},tgt={fe:T.iron,vd:T.vd,b12:T.b12},low=[];
-  $('#lb-labs').innerHTML=Object.keys(LABS).map(function(k){
-    var l=LABS[k],st=labStatus(k),a=avg[k],t=tgt[k],under=a<t*0.8;
-    if(st[0]==='warn')low.push(k);
-    return '<div class="stack" style="gap:.2rem"><div class="row spread"><b>'+l.name+'</b><span class="badge '+st[0]+'">'+st[1]+'</span></div><span class="small muted">Your 14-day average intake is '+a+' '+(k==='fe'?'mg':'µg')+' against a target of '+t+'.'+(st[1]==='Low'||st[1]==='Borderline'?(under?' Intake is consistently under target, which may fit this result.':' Intake is near target, so another cause is worth asking about.'):'')+'</span></div>';
-  }).join('')+'<p class="small muted">Reference ranges differ by lab, age and sex. Compare with the range on your own report.</p>';
-  var h='<h3>Foods that could help</h3>';
-  if(!low.length)h+=(Object.keys(LABS).some(function(k){return labStatus(k)[1]==='Not entered'})?'<p class="muted">Enter your results to see foods that could help.</p>':'<p class="muted">All three results are in range. Nothing to suggest.</p>');
-  else{
-    h+=low.map(function(k){
-      var l=LABS[k],pool=allFoods().filter(function(f){return f[l.nut]>0&&!f.al.some(function(a){return S.allergy[a]})}).sort(function(a,b){return b[l.nut]-a[l.nut]}).slice(0,3);
-      return '<div class="stack" style="margin-top:.6rem"><b>For '+l.nl+'</b><div class="chips">'+pool.map(function(f){return '<button class="chip" data-act="addfood" data-id="'+f.id+'">'+esc(f.name)+' · '+f[l.nut]+(k==='fe'?' mg':' µg')+'</button>'}).join('')+'</div></div>';
-    }).join('')+'';
-  }
-  $('#lb-foods').innerHTML=h;
 }
 var FEMO={bigmac:'🍔',qpc:'🍔',mcchicken:'🥪',mcnug10:'🍗',mcfries:'🍟',eggmcm:'🍳',filet:'🐟',whopper:'🍔',bkfries:'🍗',daves:'🍔',wspicy:'🥪',cfa:'🥪',cfaspicy:'🥪',cfanug:'🍗',cfawaf:'🍟',tbcw:'🌯',tb5:'🌯',tbtaco:'🌮',tbquesa:'🧀',kfc:'🍗',popeyes:'🥪',subway:'🥖',arbys:'🥪',jitb:'🍔',pizzahut:'🍕',fiveguys:'🍔',panda:'🍊',dunkin:'🍩',shack:'🍔',sonic:'🍔',egg:'🥚',toast:'🍞',butter:'🧈',yogurt:'🥛',oats:'🥣',banana:'🍌',chicken:'🍗',rice:'🍚',spinach:'🥗',pb:'🥜',whey:'🥤',salmon:'🐟',beans:'🫘',tofu:'🍱',almonds:'🌰',cereal:'🥣',jollof:'🍛',dal:'🍛',pho:'🍜',bibimbap:'🍚',injera:'🫓',tamale:'🌽',burger:'🍔',shrimp:'🍤'};
 function femo(f){return FEMO[f.id]||(f&&f.em)||(f&&f.src==='recipe'?emojiFor(f.name+' '+(f.parts||[]).map(partName).join(' '),f):emojiFor(f&&f.name,f))}
@@ -5555,7 +5508,7 @@ function renderPrivacy(){
   var thh='<span class="thb-sw" style="background:'+swbg+'"></span><span class="thb-t"><b>Change theme</b></span><span class="thb-go" aria-hidden="true">›</span><span class="thb-strip" aria-hidden="true">'+THEMES.map(function(t){return '<i style="background:'+t.sw+'"></i>'}).join('')+'</span>';
   if($('#p-theme').dataset.h!==thh){$('#p-theme').dataset.h=thh;$('#p-theme').innerHTML=thh;$('#p-theme').style.setProperty('--thsw',plainTh?'#9b7cf0':sw)}
   if($('#p-share'))$('#p-share').innerHTML=[['workouts','Workouts'],['meals','Meals'],['weight','Weight']].map(function(x){return '<div class="row spread"><span>'+x[1]+'</span><span class="badge">'+esc(S.share[x[0]])+'</span></div>'}).join('');
-  var ex={settings:{bible_version:ver(),theme:th.id,theme_mode:S.themeMode,units:S.units,language:S.lang,text_size:S.scale},profile:{goals:goalSet(),weight_kg:S.weight,conditions:Object.keys(S.cond).filter(function(k){return S.cond[k]}),allergies:Object.keys(S.allergy).filter(function(k){return S.allergy[k]})},meals:S.meals.map(function(m){return {name:m.name,qty:m.q,time:m.t}}),labs:S.labs,sharing:S.share};
+  var ex={settings:{bible_version:ver(),theme:th.id,theme_mode:S.themeMode,units:S.units,language:S.lang,text_size:S.scale},profile:{goals:goalSet(),weight_kg:S.weight,conditions:Object.keys(S.cond).filter(function(k){return S.cond[k]}),allergies:Object.keys(S.allergy).filter(function(k){return S.allergy[k]})},meals:S.meals.map(function(m){return {name:m.name,qty:m.q,time:m.t}}),sharing:S.share};
   $('#p-json').textContent=JSON.stringify(ex,null,2);
 }
 /* ----- scripture ----- */
@@ -6788,13 +6741,13 @@ function trApply(full){var l=S.lang&&S.lang!=='en'?S.lang:'en';if(TR.lang!==l)TR
 function refresh(){try{renderStreaks();upPaint();gfxPaint();ambPaint();aiOptPaint();goalPaint();shaRender();setfabPaint();a2SetPaint();intPaint();weekRender();reflRender();ydRender();if(GL)glRender();mkTick();mkRender()}catch(e){}setTimeout(function(){try{vpSyncAll()}catch(e){}},0);setTimeout(aiLeftPaint,0);setTimeout(dvPaint,40);setTimeout(function(){if(typeof accRender==='function'){accRender();obAcct()}},0);
   if(S.votd.stamp!==todayStamp())S.votd=dayVerse();
   try{var ps=$('#pro-set');if(ps){var ph=proSettingsHtml();if(ps.dataset.h!==ph){ps.dataset.h=ph;ps.innerHTML=ph}}}catch(e){}
-  applyPrefs();try{themeColorSync()}catch(e){}renderToday();try{renderFriends()}catch(e){}try{mkTick();mkRender()}catch(e){}renderScripture();renderReader();try{renderProExtras()}catch(e){}renderWorkouts();renderSchedule();renderHistory();try{stRender()}catch(e){}renderSession();renderAI();renderNotes();renderMedical();renderSafe();renderLabs();renderFoods();renderLog();renderMeals();renderExtras();renderXSettings();renderCommunity();renderPrivacy();renderThemes();
+  applyPrefs();try{themeColorSync()}catch(e){}renderToday();try{renderFriends()}catch(e){}try{mkTick();mkRender()}catch(e){}renderScripture();renderReader();try{renderProExtras()}catch(e){}renderWorkouts();renderSchedule();renderHistory();try{stRender()}catch(e){}renderSession();renderAI();renderNotes();renderMedical();renderSafe();renderFoods();renderLog();renderMeals();renderExtras();renderXSettings();renderCommunity();renderPrivacy();renderThemes();
   syncBody();prefSave();try{emixFix()}catch(e){}try{setTimeout(vpMoreAll,60)}catch(e){}
 }
 function syncInputs(){
 
   $('#sg-hide').checked=S.hideNums;$('#sg-burn').checked=S.showBurn;$('#sg-goal').value=targets().kcal;
-  $('#lab-fe').value=S.labs.fe==null?'':S.labs.fe;$('#lab-vd').value=S.labs.vd==null?'':S.labs.vd;$('#lab-b12').value=S.labs.b12==null?'':S.labs.b12;
+
   $('#p-name').value=S.name;$('#ai-text').value='';$('#nt-text').value='';$('#p-scale').value=S.scale;$('#p-scaled').value=scaleD();$('#p-hc').checked=S.hc;var kr=$('#p-keeprun');if(kr)kr.checked=!!S.keepRun;$('#p-h24').checked=S.h24;if($('#p-fprompt'))$('#p-fprompt').checked=S.faithPrompts!==false;if($('#p-usage'))$('#p-usage').checked=!S.usageOff;$('#p-glass').checked=S.glass;$('#p-rm').checked=S.rm;if($('#p-sched'))$('#p-sched').checked=S.useSched!==false;$('#p-lang').value=S.lang;$('#p-units').value=S.units;
   $('#f-q').value='';$('#b-q').value='';$('#e-ai').value='';$('#r-name').value='';$('#r-serv').value=2;$('#l-text').value='';
 }
@@ -7929,9 +7882,6 @@ var INPUT={
   'm-weight':function(t){var v=parseFloat(t.value);if(v>=35&&v<=250)S.weight=v},
   'sg-hide':function(t){S.hideNums=t.checked},
   'sg-burn':function(t){S.showBurn=t.checked},
-  'lab-fe':function(t){var v=parseFloat(t.value);if(!isNaN(v))S.labs.fe=v},
-  'lab-vd':function(t){var v=parseFloat(t.value);if(!isNaN(v))S.labs.vd=v},
-  'lab-b12':function(t){var v=parseFloat(t.value);if(!isNaN(v))S.labs.b12=v},
   'f-q':function(){},'b-q':function(){},'e-ai':function(){},
   't-goal':function(t){setGoal(parseFloat(t.value))},
   't-p':function(t){var v=Math.round(parseFloat(t.value));if(v>=20&&v<=500)S.macroOv.p=v},
@@ -8394,7 +8344,7 @@ if($('#cm-form'))$('#cm-form').addEventListener('submit',function(e){
 
 /* ---------- navigation ---------- */
 var GROUPS=[['today','Home',['today']],['train','Fitness',['workouts','schedule','history','stats','session']],['fuel','Fuel',['eat','drink','meals','foods']],['friends','Friends',['friends']],['faith','Faith',['scripture']],['settings','Settings',['settings','themes']]];
-var VLABEL={friends:'Friends',today:'Home',workouts:'Workouts',schedule:'Schedule',history:'History',stats:'Stats',session:'Session',log:'Quick',eat:'Eat',drink:'Drink',meals:'Diary',foods:'Recipes',labs:'Nutrients',safeguards:'Safety',sleep:'Sleep and recovery',injury:'Injury and rehab',mind:'Mind and hormones',medical:'Medical context',coach:'Adaptive coaching',scripture:'Verse of the day',themes:'Themes',community:'Community',settings:'Settings'};
+var VLABEL={friends:'Friends',today:'Home',workouts:'Workouts',schedule:'Schedule',history:'History',stats:'Stats',session:'Session',log:'Quick',eat:'Eat',drink:'Drink',meals:'Diary',foods:'Recipes',safeguards:'Safety',sleep:'Sleep and recovery',injury:'Injury and rehab',mind:'Mind and hormones',medical:'Medical context',coach:'Adaptive coaching',scripture:'Verse of the day',themes:'Themes',community:'Community',settings:'Settings'};
 var VGROUP={more:'more'},VALID={more:1};
 GROUPS.forEach(function(g){g[2].forEach(function(v){VGROUP[v]=g[0];VALID[v]=1})});
 if($('#more-list'))$('#more-list').innerHTML='<h3 class="eyebrow" style="margin-top:.5rem">All pages</h3>'+GROUPS.filter(function(g){return g[0]!=='today'}).map(function(g){return '<div class="card stack"><h3>'+g[1]+'</h3><div class="morerows">'+g[2].filter(function(v){return v!=='session'&&v!=='settings'}).map(function(v){return '<a class="morerow" href="#'+v+'"><span>'+VLABEL[v]+'</span><span aria-hidden="true">›</span></a>'}).join('')+'</div></div>'}).join('');
@@ -8528,7 +8478,7 @@ function vpAuto(){
     var cards=[].filter.call(host.children,function(c){return c.classList.contains('card')});
     if(host!==pg)host.classList.add('vgrid');
     vpWrap(cards,'vp-p'+k)});
-  ['v-eat','v-schedule','v-safeguards','v-labs','v-community','v-foods'].forEach(function(vid){var v=$('#'+vid);if(!v)return;
+  ['v-eat','v-schedule','v-safeguards','v-community','v-foods'].forEach(function(vid){var v=$('#'+vid);if(!v)return;
     vpWrap([].filter.call(v.children,function(c){return c.classList.contains('card')&&!c.classList.contains('fcatalog')}),'vp-'+vid)});
 }
 function vpReveal(el){var sc=el&&el.closest&&el.closest('.vsec');if(!sc)return;var root=sc.closest('.vpg'),v=root&&VPG[root.id];if(!v)return;v.touched=1;var k=v.secs.indexOf(sc);if(k>-1&&k!==v.i)vpGo(v,k,true)}
