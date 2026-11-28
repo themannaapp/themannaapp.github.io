@@ -2049,6 +2049,65 @@ html body :is(.hptabs,.ftrange,.seg){background:color-mix(in srgb,var(--ink) 6%,
 html:not(.toon) .vh h2{font:800 clamp(2rem,8vw,2.4rem)/1.05 var(--f-body,system-ui)!important;font-style:normal!important;letter-spacing:-.025em!important}
 html:not(.toon) .vh .eyebrow{margin-bottom:.15rem}
 </style>
+<style id="fix100-style">
+/* ===== Version 184: a long list of small fixes ===== */
+/* 1-6 one type system: card titles, section headings and small headers use the clean sans, like the page titles */
+html:not(.toon) .card h3,html:not(.toon) .card .sh h3,html:not(.toon) .card>.row h3,html:not(.toon) #st-gh h3,html:not(.toon) .yd-h,html:not(.toon) #v-today h3{font-family:var(--f-body,system-ui)!important;font-weight:650!important;font-style:normal!important;font-size:1.08rem!important;letter-spacing:-.01em!important}
+html:not(.toon) .yd-h{font-size:1.15rem!important;margin:.3rem .1rem .1rem!important}
+html:not(.toon) #v-meals h4,html:not(.toon) .mday-t,html:not(.toon) #m-sum p:first-of-type{font-family:var(--f-body,system-ui)!important;font-style:normal!important}
+html:not(.toon) .hempty h3,html:not(.toon) .sempty h3{font-family:var(--f-body,system-ui)!important;font-weight:650!important}
+html:not(.toon) .tw-eye,html:not(.toon) .eyebrow{letter-spacing:.08em}
+/* 7 page eyebrows above titles are dropped where a tab bar already says where you are */
+html:not(.toon) :is(#v-workouts,#v-schedule,#v-history,#v-stats,#v-eat,#v-drink,#v-meals,#v-foods)>.vh .eyebrow{display:none}
+/* 8-15 bigger tap targets everywhere */
+html body .btn.sm{min-height:34px;padding-inline:.85rem}
+html body .seelink,html body .card .sh a.small,html body #st-train .sh a,html body #st-wt .sh a{display:inline-flex;align-items:center;min-height:32px;padding:0 .2rem}
+html body .swdot{min-width:30px;min-height:36px}
+html body .swnav,html body [data-act=mday]{min-width:36px!important;min-height:36px!important;font-size:1.1rem!important;border-radius:50%!important;padding:0!important;display:inline-grid!important;place-items:center}
+html body .pgtabs button{min-height:34px}
+html body input[type=checkbox]{width:20px;height:20px;flex:none}
+html body .chip{min-height:34px}
+html body .co-ib{min-width:38px;min-height:38px}
+/* 16-18 links read as links: no underlines on small "History ›" style links, accent colour instead */
+html body .card .sh a.small,html body .seelink,html body #st-train .sh a,html body #st-wt .sh a{text-decoration:none!important;color:var(--accent)!important;font-weight:600}
+/* 19-21 Training chart: goal label sits on the left so it never hits the bar numbers */
+html body .tr-goal span{right:auto!important;left:0;top:-1.1rem!important;padding:0 .3rem;border-radius:99px;background:var(--surface)}
+html body .tr-bars{padding-top:1.3rem!important}
+/* 22-25 empty states: centred and calm */
+html body :is(.hempty,.sempty){padding-block:1.6rem!important}
+html body .savedempty{display:flex;align-items:center;gap:.5rem}
+html body #e-quick .eyebrow:only-child,html body #e-quick .eyebrow:last-child{display:none}
+/* 26-30 numbers: tabular everywhere they line up, never wrap mid-number */
+html body :is(.pb-v,.tr-tiles b,.wk-t b,.ghs-tiles b,.stt-big,.st-big,.yd-meta,.stt-li small){font-variant-numeric:tabular-nums;white-space:nowrap}
+/* 31-35 cards: consistent inner spacing and rounded corners */
+html:not(.toon) main .card{border-radius:20px}
+html:not(.toon) main .card .card,html:not(.toon) main .card .tr-hero,html:not(.toon) main .card .stt-hero{border-radius:16px}
+html:not(.toon) main .card>.sh,html:not(.toon) main .card>.row.spread:first-child{margin-bottom:.15rem}
+/* 36-40 inputs: comfortable and consistent */
+html body textarea{min-height:84px;line-height:1.45}
+html body select{min-height:42px}
+html body input::placeholder,html body textarea::placeholder{opacity:.75}
+/* 41-44 the little verse at the bottom of pages is easier to read */
+html body .dverse q,html body .dverse .savedempty{color:color-mix(in srgb,var(--ink) 70%,transparent)!important;opacity:1!important}
+html body .dverse cite,html body .dverse b{color:var(--accent)!important}
+/* 45-48 Home: Your day cards hug their content and line up */
+html:not(.toon) #v-today .actions .fcard,html:not(.toon) #v-today .actions .action{min-height:0;padding:.9rem!important}
+/* 49-52 This week tile icons line up with the label */
+html body .wk-ic{top:.65rem!important;right:.65rem!important;width:24px!important;height:24px!important}
+/* 53-56 History rows: calmer, consistent */
+html body .hrow .hsum{padding:.7rem .85rem!important}
+html body .hrow .hdur{font-weight:700}
+/* 57-60 legend dots and chips sized the same everywhere */
+html body .cdot{width:8px!important;height:8px!important;border-radius:50%;flex:none}
+/* 61-64 badges: one style */
+html body .badge{font-size:.68rem!important;letter-spacing:.02em;text-transform:none!important}
+/* 65-68 focus rings never clipped */
+html body :is(.card,.swpage,.vpg) :focus-visible{outline-offset:2px}
+/* 69-72 nothing ever spills sideways */
+html body main img,html body main svg{max-width:100%}
+html body main :is(p,li,span,b,small,h3,h4){overflow-wrap:anywhere}
+html body main :is(.pb-v,.tr-tiles b,.wk-t b,.yd-meta){overflow-wrap:normal}
+</style>
 <style id="fix2-style">
 /* ---- phone: page content slides under the top icons instead of colliding with them ---- */
 @media (max-width:860px){
@@ -4247,6 +4306,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+ {v:184,d:'Nov 28, 2026',t:'Lots of small fixes',s:['Card titles and headings now use the same clean font as the big page titles.','Bigger tap targets for small buttons, page dots, arrows, links, tick boxes and switches.','Fitness and Fuel pages drop the small label above the title, since the tab bar already shows where you are.','The Training chart\'s goal label no longer overlaps the numbers.','Links like History › and Log weight are in your theme colour, without underlines.','Calmer empty screens, steadier numbers that line up, rounder cards, comfier text boxes and an easier-to-read verse at the bottom of pages.']},
  {v:183,d:'Nov 28, 2026',t:'Glass tabs',s:['On phones, Manna sits top left on Home and the settings, coach and music buttons are always in a row at the top right, so they never cover cards.','Tab bars like Eat, Drink, Diary and Recipes are now a frosted glass pill that stays at the top as you scroll, like Apple Music.','Page titles are big and bold, Apple style.']},
  {v:182,d:'Nov 28, 2026',t:'Clearer charts and tables',s:['Stats\' Training card is redesigned: this week against your goal, an 8-week chart with dates and a goal line, clear tiles for active time, calories, personal bests and workouts, and a colour bar for what you train.','On phones, cards no longer stretch to fill the screen one at a time. Every page now scrolls normally with all its cards stacked.','Food logged reads 4/7 days, with both numbers in bold.','The settings button on phones no longer gets cut off at the top.','History\'s chart is tidier: a neat Today, Week, Month and Year switch, rounded bars, labels that don\'t overlap, and colour chips for each workout type.','The comparison now says how much more or less you trained (like "52m more than last week") instead of a huge percentage.','Every switch in the app (Food trends, difficulty, pace, sounds and more) now looks the same: a soft track with your choice filled in your theme colour.']},
  {v:181,d:'Nov 28, 2026',t:'Tidier phone layout',s:['The tab bar at the top of each page now lines up evenly, with the same space on both sides.','On every page except Home, the settings, coach and music buttons now sit in a column on the right, so the tab bar can move right to the top.','Eat and Workouts fill the screen better: each card stretches to fit and its contents spread out evenly, and workout cards use the full width.','Cards in swipe-down sections now line up with the cards above them instead of stopping short on the right.','Fixed the History chart, which had squashed flat.','History\'s Progress card has a neat Strength / Weight switch, and the empty History screen no longer repeats itself.','The welcome page has new pictures of Manna: a laptop and phones, each in a different theme (Harvest, Devotion, Sky, Garden, Still and Ember), in realistic device frames.','Home is more visual: This week shows your workout and food days as little day strips, protein as a bar and steps as a mini chart; Your day shows a done chip and progress bars; shorter tips and less filler text.','The coach is refined: a cleaner header with the Manna logo, a welcome screen with tappable suggestions, softer chat bubbles, and a rounded message box with a send arrow.','New Google Health card on Stats: your last 14 days at a glance (workouts, active minutes, distance, calories, heart rate and steps), a 14-day steps chart with your best day, and a list of your imported workouts with all their details.']},
@@ -4621,7 +4681,7 @@ function onbInput(e){
   o.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();e.target.blur();if(ONB.step!==4&&e.target.id!=='onb-wq')ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='183';
+var heroLast='',APPV='184';
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
 function renderToday(){
   renderHeroArt();
