@@ -9,7 +9,14 @@
 // The client secret lives only in Vercel environment variables (GOOGLE_HEALTH_CLIENT_ID and
 // GOOGLE_HEALTH_CLIENT_SECRET). We never ask for offline access, so there is no long-lived token to
 // store or leak: the access token lasts about an hour and Manna only keeps the numbers it imported.
-import { cors } from './_supa.js';
+//
+// Automatic checking (signed-in Manna accounts only): the app asks for a short ticket first, so the
+// Google sign-in can be tied to the account. Google then gives a long-lasting refresh token, which is
+// encrypted here (AES-256-GCM, key from server secrets) and kept in the gh_links table. Nobody can read
+// that table except this server. The app then calls {action:'sync'} with its Manna sign-in, and the server
+// gets a fresh Google access token each time. {action:'unlink'} deletes it and tells Google to forget it.
+import crypto from 'node:crypto';
+import { cors, supaEnv, bearer, getUser, rpc } from './_supa.js';
 
 const SCOPE = 'https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly';
 const BASE = 'https://health.googleapis.com/v4/users/me/dataTypes/';
@@ -91,6 +98,48 @@ async function readSteps(token, days) {
   return out;
 }
 
+
+function secret() { return process.env.GH_LINK_SECRET || process.env.SUPABASE_JWT_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY || ''; }
+function sign(obj) {
+  const body = Buffer.from(JSON.stringify(obj)).toString('base64url');
+  const mac = crypto.createHmac('sha256', secret()).update(body).digest('base64url');
+  return body + '.' + mac;
+}
+function unsign(t) {
+  const [body, mac] = String(t || '').split('.');
+  if (!body || !mac || !secret()) return null;
+  const want = crypto.createHmac('sha256', secret()).update(body).digest('base64url');
+  if (want.length !== mac.length || !crypto.timingSafeEqual(Buffer.from(want), Buffer.from(mac))) return null;
+  try { const o = JSON.parse(Buffer.from(body, 'base64url').toString()); return o.exp > Date.now() ? o : null; } catch (e) { return null; }
+}
+function encKey() { return crypto.createHash('sha256').update('manna-gh-link:' + secret()).digest(); }
+function enc(text) {
+  const iv = crypto.randomBytes(12), c = crypto.createCipheriv('aes-256-gcm', encKey(), iv);
+  const out = Buffer.concat([c.update(text, 'utf8'), c.final()]);
+  return [iv, c.getAuthTag(), out].map((b) => b.toString('base64url')).join('.');
+}
+function dec(blob) {
+  const [iv, tag, out] = String(blob || '').split('.').map((x) => Buffer.from(x || '', 'base64url'));
+  const d = crypto.createDecipheriv('aes-256-gcm', encKey(), iv); d.setAuthTag(tag);
+  return Buffer.concat([d.update(out), d.final()]).toString('utf8');
+}
+async function accessFromRefresh(E, rt) {
+  const r = await fetch('https://oauth2.googleapis.com/token', {
+    method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ client_id: E.id, client_secret: E.secret, refresh_token: rt, grant_type: 'refresh_token' }).toString(),
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.access_token) { const e = new Error(j.error || 'refresh'); e.code = j.error === 'invalid_grant' ? 'relink' : 'refresh'; throw e; }
+  return j.access_token;
+}
+async function readAll(token, days) {
+  const result = { ok: true, workouts: [], steps: {}, notes: [] };
+  try { result.workouts = await readWorkouts(token, days); } catch (e) { if (e.code === 401) throw Object.assign(new Error('expired'), { expired: true }); result.notes.push('workouts:' + e.message); }
+  try { result.steps = await readSteps(token, days); } catch (e) { if (e.code === 401) throw Object.assign(new Error('expired'), { expired: true }); result.notes.push('steps:' + e.message); }
+  if (result.notes.length === 2) result.ok = false;
+  return result;
+}
+
 export default async function handler(req, res) {
   if (cors(req, res)) return;
   const E = env();
@@ -102,13 +151,15 @@ export default async function handler(req, res) {
     if (!E.id || !E.secret) return res.status(503).send('Google Health is not set up on this server yet.');
     if (!BACK_OK.test(back)) return res.status(400).send('Unknown return address.');
     const nonce = String(q.nonce || '').replace(/[^a-z0-9]/gi, '').slice(0, 40);
-    const state = Buffer.from(JSON.stringify({ b: back, n: nonce })).toString('base64url');
+    const tk = unsign(q.t);
+    const state = Buffer.from(JSON.stringify({ b: back, n: nonce, t: tk ? String(q.t) : '' })).toString('base64url');
     const u = new URL('https://accounts.google.com/o/oauth2/v2/auth');
     u.searchParams.set('client_id', E.id);
     u.searchParams.set('redirect_uri', selfUrl(req));
     u.searchParams.set('response_type', 'code');
     u.searchParams.set('scope', SCOPE);
-    u.searchParams.set('access_type', 'online');
+    u.searchParams.set('access_type', tk ? 'offline' : 'online');
+    if (tk) u.searchParams.set('prompt', 'consent');
     u.searchParams.set('include_granted_scopes', 'true');
     u.searchParams.set('state', state);
     res.setHeader('cache-control', 'no-store');
@@ -131,6 +182,10 @@ export default async function handler(req, res) {
       });
       const j = await r.json();
       if (!r.ok || !j.access_token) return backTo(res, back, 'ghealth=err.token.' + n);
+      const tk = unsign(st.t), env = supaEnv();
+      if (tk && j.refresh_token && env.ready) {
+        try { await rpc(env, 'gh_link_set', { p_user: tk.u, p_rt: enc(j.refresh_token) }); return backTo(res, back, 'ghealth=ok.linked.' + n); } catch (e) { /* fall back to the one-hour token */ }
+      }
       return backTo(res, back, 'ghealth=ok.' + encodeURIComponent(j.access_token) + '.' + n);
     } catch (e) {
       return backTo(res, back, 'ghealth=err.network.' + n);
@@ -141,6 +196,38 @@ export default async function handler(req, res) {
   if (req.method === 'POST') {
     let b = req.body || {};
     if (typeof b === 'string') { try { b = JSON.parse(b); } catch (e) { b = {}; } }
+    res.setHeader('cache-control', 'no-store');
+    if (b.action) {
+      const env = supaEnv();
+      const user = await getUser(env, bearer(req)).catch(() => null);
+      if (!user) return res.status(401).json({ ok: false, error: 'signin' });
+      if (b.action === 'ticket') {
+        if (!E.id || !E.secret || !secret()) return res.status(503).json({ ok: false, error: 'off' });
+        return res.status(200).json({ ok: true, t: sign({ u: user.id, exp: Date.now() + 10 * 60000 }) });
+      }
+      if (b.action === 'status') {
+        const blob = await rpc(env, 'gh_link_get', { p_user: user.id }).catch(() => null);
+        return res.status(200).json({ ok: true, linked: !!blob });
+      }
+      if (b.action === 'unlink') {
+        const blob = await rpc(env, 'gh_link_get', { p_user: user.id }).catch(() => null);
+        if (blob) { try { await fetch('https://oauth2.googleapis.com/revoke?token=' + encodeURIComponent(dec(blob)), { method: 'POST' }); } catch (e) {} }
+        await rpc(env, 'gh_link_del', { p_user: user.id }).catch(() => null);
+        return res.status(200).json({ ok: true });
+      }
+      if (b.action === 'sync') {
+        const days = Math.max(1, Math.min(30, parseInt(b.days, 10) || 14));
+        const blob = await rpc(env, 'gh_link_get', { p_user: user.id }).catch(() => null);
+        if (!blob) return res.status(200).json({ ok: false, error: 'not_linked' });
+        let at;
+        try { at = await accessFromRefresh(E, dec(blob)); } catch (e) {
+          if (e.code === 'relink') { await rpc(env, 'gh_link_del', { p_user: user.id }).catch(() => null); return res.status(200).json({ ok: false, error: 'relink' }); }
+          return res.status(200).json({ ok: false, error: 'google' });
+        }
+        try { return res.status(200).json(await readAll(at, days)); } catch (e) { return res.status(200).json({ ok: false, error: 'google' }); }
+      }
+      return res.status(400).json({ ok: false, error: 'action' });
+    }
     const token = String(b.token || '');
     const days = Math.max(1, Math.min(30, parseInt(b.days, 10) || 14));
     if (!token || token.length > 4096) return res.status(400).json({ ok: false, error: 'no_token' });

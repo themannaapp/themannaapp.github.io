@@ -250,3 +250,38 @@ begin
   end loop;
 end $$;
 revoke execute on function public.usage_bump(text[]) from public, anon, authenticated;
+
+
+-- =====================================================================================
+-- Google Health automatic checking
+-- Holds each person's Google refresh token, encrypted by the server before it gets here.
+-- Only the server can use these functions; the app can never read the table.
+-- =====================================================================================
+create table if not exists public.gh_links (
+  user_id     uuid primary key references auth.users(id) on delete cascade,
+  rt          text not null,
+  updated_at  timestamptz not null default now()
+);
+alter table public.gh_links enable row level security;
+revoke all on public.gh_links from anon, authenticated;
+
+create or replace function public.gh_link_set(p_user uuid, p_rt text)
+returns void language sql security definer set search_path = public as $$
+  insert into gh_links (user_id, rt, updated_at) values (p_user, p_rt, now())
+  on conflict (user_id) do update set rt = excluded.rt, updated_at = now();
+$$;
+create or replace function public.gh_link_get(p_user uuid)
+returns text language sql stable security definer set search_path = public as $$
+  select rt from gh_links where user_id = p_user;
+$$;
+create or replace function public.gh_link_del(p_user uuid)
+returns void language sql security definer set search_path = public as $$
+  delete from gh_links where user_id = p_user;
+$$;
+revoke execute on function public.gh_link_set(uuid, text) from public, anon, authenticated;
+revoke execute on function public.gh_link_get(uuid)       from public, anon, authenticated;
+revoke execute on function public.gh_link_del(uuid)       from public, anon, authenticated;
+grant execute on function public.gh_link_set(uuid, text) to service_role;
+grant execute on function public.gh_link_get(uuid)       to service_role;
+grant execute on function public.gh_link_del(uuid)       to service_role;
+grant execute on function public.usage_bump(text[])      to service_role;
