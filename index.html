@@ -2001,6 +2001,43 @@ html body .pb-big .pb-v,html body .pb-big .pb-v b{font-family:var(--f-body,syste
 /* ---- table-style rows (Daily calories and similar): even spacing, numbers aligned right ---- */
 html body :is(#st-cal,#st-kcal) .row.spread{padding-block:.45rem;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
 </style>
+<style id="train-style">
+/* ---- Stats: Training card ---- */
+#st-train .tr-hero{display:flex;align-items:center;gap:1rem;padding:.85rem 1rem;border-radius:18px;background:color-mix(in srgb,var(--accent) 12%,transparent);border:1px solid color-mix(in srgb,var(--accent) 22%,transparent)}
+#st-train .stt-ring{width:4.4rem!important;height:4.4rem!important}
+#st-train .stt-ring b{font:700 1.35rem/1 var(--f-body)!important}
+#st-train .stt-ring span{font-size:.68rem}
+.tr-hl{display:flex;flex-direction:column;gap:.15rem;min-width:0}
+.tr-hl>b{font:700 1.25rem/1.15 var(--f-body)}
+.tr-k{font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tr-sub{font-size:.82rem;color:var(--muted)}
+.tr-fire .emi{width:1em;height:1em;vertical-align:-.12em}
+.tr-chart{display:flex;flex-direction:column;gap:.5rem;margin-top:.2rem}
+.tr-bars{position:relative;display:grid;grid-template-columns:repeat(8,1fr);gap:6px;height:7rem;padding-top:1rem}
+.tr-goal{position:absolute;left:0;right:0;border-top:1.5px dashed color-mix(in srgb,var(--accent) 60%,transparent);margin-bottom:1.3rem;z-index:1;pointer-events:none}
+.tr-goal span{position:absolute;right:0;top:-1.05rem;font-size:.62rem;font-weight:600;color:var(--accent)}
+.tr-col{display:flex;flex-direction:column;align-items:center;gap:.3rem;min-width:0}
+.tr-bt{flex:1;width:100%;display:flex;align-items:flex-end;border-radius:8px;background:color-mix(in srgb,var(--ink) 3%,transparent)}
+.tr-bt i{position:relative;display:block;width:100%;border-radius:8px;background:color-mix(in srgb,var(--accent) 45%,transparent)}
+.tr-col.now .tr-bt i{background:var(--accent)}
+.tr-bt em{position:absolute;top:-1.05rem;left:0;right:0;text-align:center;font:700 .66rem var(--f-body);font-style:normal;color:var(--ink)}
+.tr-col>span{font-size:.6rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tr-col.now>span{color:var(--ink);font-weight:700}
+.tr-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.tr-tiles>div{position:relative;display:flex;flex-direction:column;gap:.05rem;padding:.75rem .8rem;border-radius:14px;background:color-mix(in srgb,var(--ink) 5%,transparent);border:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+.tr-tiles small{font-size:.74rem;color:var(--muted)}
+.tr-tiles b{font:700 1.35rem/1.15 var(--f-body);font-variant-numeric:tabular-nums}
+.tr-tiles em{font-style:normal;font-size:.68rem;color:var(--muted)}
+.tr-ti{position:absolute;top:.6rem;right:.6rem;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 16%,transparent)}
+.tr-ti .emi{width:15px;height:15px}
+.tr-mix{display:flex;flex-direction:column;gap:.45rem}
+.tr-stack{display:flex;height:10px;border-radius:99px;overflow:hidden;gap:2px}
+.tr-stack i{display:block;background:var(--cc,var(--accent));min-width:4px}
+.tr-legend{display:flex;flex-wrap:wrap;gap:.35rem .9rem;font-size:.8rem}
+.tr-legend span{display:inline-flex;align-items:center;gap:.35rem}
+.tr-legend b{font-weight:700}
+.tr-legend .cdot{width:8px;height:8px}
+</style>
 <style id="fix2-style">
 /* ---- phone: page content slides under the top icons instead of colliding with them ---- */
 @media (max-width:860px){
@@ -2062,17 +2099,9 @@ html body :is(.subnav,.sctabs){margin-left:0!important;margin-right:0!important;
   html body:not(:has(#v-today:not([hidden]))) :is(.subnav,.sctabs){margin-top:.4rem!important;width:calc(100% - 46px)!important}
   html body:not(:has(#v-today:not([hidden]))) main>section>.vh,html body:not(:has(#v-today:not([hidden]))) main>section>header.vh{padding-right:46px}
   /* a soft band behind the status bar so content scrolls under it cleanly */
-  html body:not(:has(#v-today:not([hidden])))::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:29;pointer-events:none}
-  /* ---- Eat and Workouts: each card fills the screen and its contents spread out evenly ---- */
-  html body :is(#v-eat,#v-workouts) .vsec>.card:not([hidden]){min-height:calc(100% - 10px)!important;display:flex!important;flex-direction:column}
-  html body #t-targets>.trings{flex:1 1 auto!important;display:flex!important;flex-direction:column;justify-content:space-evenly;gap:.6rem}
-  html body #e-more>:last-child{flex:1 1 auto}
-  html body #e-more{justify-content:flex-start}
-  html body #e-more details{padding-block:.35rem}
-  html body :is(#e-quick,#e-qadd,#w-saved,#w-recent)>:first-child{margin-bottom:auto!important}
-  html body :is(#e-quick,#e-qadd,#w-saved,#w-recent)::after{content:"";display:block;margin-top:auto;flex:0 0 1px}
-  /* the daily verse starts below the right-hand buttons */
-  html body:not(:has(#v-today:not([hidden]))) #v-scripture .vfeed{margin-top:50px}
+  html body:not(:has(#v-today:not([hidden]))) .topl{z-index:60!important}
+  html body:not(:has(#v-today:not([hidden]))) .clockbar{display:none!important}
+  html body:not(:has(#v-today:not([hidden]))) main .swbar{margin-right:42px}
   /* workout cards in Recent and Saved use the full width */
   html body #v-workouts .wgrid{grid-template-columns:1fr!important}
 }
@@ -4209,7 +4238,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
- {v:182,d:'Nov 28, 2026',t:'Clearer charts and tables',s:['History\'s chart is tidier: a neat Today, Week, Month and Year switch, rounded bars, labels that don\'t overlap, and colour chips for each workout type.','The comparison now says how much more or less you trained (like "52m more than last week") instead of a huge percentage.','Every switch in the app (Food trends, difficulty, pace, sounds and more) now looks the same: a soft track with your choice filled in your theme colour.']},
+ {v:182,d:'Nov 28, 2026',t:'Clearer charts and tables',s:['Stats\' Training card is redesigned: this week against your goal, an 8-week chart with dates and a goal line, clear tiles for active time, calories, personal bests and workouts, and a colour bar for what you train.','On phones, cards no longer stretch to fill the screen one at a time. Every page now scrolls normally with all its cards stacked.','Food logged reads 4/7 days, with both numbers in bold.','The settings button on phones no longer gets cut off at the top.','History\'s chart is tidier: a neat Today, Week, Month and Year switch, rounded bars, labels that don\'t overlap, and colour chips for each workout type.','The comparison now says how much more or less you trained (like "52m more than last week") instead of a huge percentage.','Every switch in the app (Food trends, difficulty, pace, sounds and more) now looks the same: a soft track with your choice filled in your theme colour.']},
  {v:181,d:'Nov 28, 2026',t:'Tidier phone layout',s:['The tab bar at the top of each page now lines up evenly, with the same space on both sides.','On every page except Home, the settings, coach and music buttons now sit in a column on the right, so the tab bar can move right to the top.','Eat and Workouts fill the screen better: each card stretches to fit and its contents spread out evenly, and workout cards use the full width.','Cards in swipe-down sections now line up with the cards above them instead of stopping short on the right.','Fixed the History chart, which had squashed flat.','History\'s Progress card has a neat Strength / Weight switch, and the empty History screen no longer repeats itself.','The welcome page has new pictures of Manna: a laptop and phones, each in a different theme (Harvest, Devotion, Sky, Garden, Still and Ember), in realistic device frames.','Home is more visual: This week shows your workout and food days as little day strips, protein as a bar and steps as a mini chart; Your day shows a done chip and progress bars; shorter tips and less filler text.','The coach is refined: a cleaner header with the Manna logo, a welcome screen with tappable suggestions, softer chat bubbles, and a rounded message box with a send arrow.','New Google Health card on Stats: your last 14 days at a glance (workouts, active minutes, distance, calories, heart rate and steps), a 14-day steps chart with your best day, and a list of your imported workouts with all their details.']},
  {v:180,d:'Nov 28, 2026',t:'A calmer Manna',s:['The Style setting is gone: Manna now has one calm look everywhere. The Font setting is still there.','A new Home: the Manna header, Today\'s word, Your day for workouts and food, and a daily reflection you can answer right there.','Manna has a new calm look: cream and forest green, the Classic font, softer cards, clearer buttons and a simpler icon bar. Prefer the cartoon look? Pick Cartoon in Settings, Look.','New welcome page for first-time visitors, with what Manna does, Free and Pro, questions and a plain-words privacy summary. Find it any time in Settings, Your data.','This week on Home: your workouts, food days, protein and steps for the last 7 days, with one tip for today.','A reflection question on Home you can answer. Answers save to your private notes.','After a workout: a short verse for the cooldown, and a place to note how it felt. Notes show in your history.','Faith prompts switch in Settings and setup, if you\'d rather keep Manna to food and fitness.','Bible reading plans: John, Mark, Proverbs, Philippians, Psalms for hard days and the Sermon on the Mount. Mark chapters as read and see your progress.','Google Health: bring in workouts and daily steps from Fitbit, Pixel Watch and other apps (Settings, Connected apps).','Import a workout file (.gpx or .tcx) from Strava, Garmin Connect and similar apps.','Groups: start a small group of up to 12 with an invite code, see each other\'s workouts and encourage one another. Meals and weight stay private.','Friends: report someone who\'s bothering you. Reporting also blocks them.','Under 18? Manna no longer sets a calorie deficit, and Coach won\'t suggest weight loss.','When AI can\'t be reached, Manna logs the foods it knows and tells you which words it skipped.','Anonymous usage counts (just daily totals per page) help decide what to improve. Switch them off in Settings, Your data.','Fixed: workouts imported on an earlier day no longer count toward today\'s plan.','Settings is now the first button at the top left, and Coach lives only there (and in the side menu on computers).','The bottom bar on phones now sits right at the bottom of the screen.','Eat the same again in Today\'s plan is a tidy row you can swipe, and Things to know hides when there\'s nothing to flag.','Coach now knows the time and date.','New custom icons all through Manna: foods, streak flames, cheers, the ways to log and more, in one matching style.','Google Health now checks for new workouts by itself (with a Manna account), gives workouts proper names, adds heart rate, distance and steps, and adds Google\'s numbers to a workout you already logged instead of making a copy. Today\'s steps show on Home.','Compare your workouts is gone from History.','On phones the bottom bar is now a floating pill near the bottom of the screen.','A new layout on computers: a sidebar with icons, a wider page, a two-column Home with a greeting, and side-by-side Eat and Diary.','A refreshed Manna logo: the same bread and cross, softer and rounder, cream on forest green. New app icons too.','Apple Health and Apple Watch: import a year of workouts from the Health app\'s export file (Settings, Connected apps).','Favourite foods: tap ☆ Favourite on any food and it shows at the top of Quick add.','Setup now asks which reminders you want.','Invite friends with a link that fills in your username for them, and add people from your groups as friends.','A reports screen for whoever runs Manna, to review reports and remove people from Friends.','Password reset links now always come back to Manna.','The bloodwork page is gone for good.','Progress circles are now simple bars all through Manna: calories, protein, carbs, fat and the rest.','The sidebar on computers is a tidier panel.','The top of Home now shows the Manna bread logo instead of the Faith · Fitness · Fuel line.','On computers the sidebar now stays in place when you scroll, and runs the full height of the window.','Progress bars are easier to see on dark colour themes, even at 0%.','The goals card on Eat no longer stretches with big gaps. Goal bars now stack in one column, with the name on the left and the amount on the right.','Less clutter: shorter, clearer text across every page, and the "need 120 g" lines under small bars are gone.','Colours now match everywhere: protein is red, carbs green and fat blue in every list, bar and dot, including Macros today on Home.','Connected apps are tidier: each app has its own coloured badge, Google Health shows a simple sync status, and the Apple Health steps fold away.','Delete and remove buttons are a calm red outline, and only turn solid red when you tap to confirm.','On phones, pages now slide neatly under the top icons instead of overlapping them.','Picking a template workout is easier: types and sports are tidy tiles, and each sport has its own icon (soccer, football, baseball, tennis, volleyball, hockey, wrestling, jiu jitsu, running and yoga).','History is cleaner: workout name on top, time underneath, and the length on the right, all on one tidy row.','Home\'s This week tiles sit in a neat 2 by 2 grid, and Stats\' Training card is more compact.','Groups on Friends has shorter text and proper-sized boxes for the group name and code.','Page tabs (like Workouts, Schedule, History, Stats) are now one neat segmented switch, and the top icons have more room below the status bar.','The Change theme button in Settings is a smaller, calmer row in your theme\'s own colours.','On phones, the Manna wordmark now sits neatly on the top row beside the icons, in an elegant italic.','The daily verse is cleaner: the verse sits in the middle with its reference right under it, and Save, Chapter and Share are a neat row at the bottom.','Every card title now uses the same upright style, numbers use the same clean font everywhere, and all text boxes are a comfortable height.','History rows have a softer colour tint, and a few more messages are shorter (backup reminder, water goal, empty schedule).','30 more fixes on computers: cards side by side now line up evenly on Home, Eat, Diary, Recipes, Schedule, History, Stats, Settings and Friends, Stats uses the full width, the sidebar shows which page you are on, and very wide screens get a three-column Home.','Icons redrawn in a full-colour, glossy style for workouts, badges, faith and tools. Foods keep their earlier icons.','A brand-new streak flame.','30 small touches all over: smoother buttons and chips, clearer text boxes, tidier lists, badges, notes and pop-ups, and numbers that line up.','On computers, more pages put cards side by side: Schedule, Stats, History, Recipes and Friends. The daily verse feed is bigger too.']},
  {v:178,d:'Nov 27, 2026',t:'Coach',s:['Meet Coach: tap the speech bubble at the top to chat with an AI coach about your workouts, food or faith. It knows your goals, this week\'s workouts and what you ate today, and it can ask you questions back.','New font setting in Settings, Look: keep the chunky Hoop Havoc letters, or switch back to the Classic font.','Every text bubble has the cartoon look now: pop-up messages, hints, the tutorial (which now points at what it\'s talking about) and the coach chat.']},
@@ -7402,12 +7431,21 @@ function stRender(){var c=$('#st-body');if(!c)return;var B=bodyStats(),hid=S.hid
   var wkGoal=Math.max(1,((S.plans&&S.plans[S.planId])||[]).filter(Boolean).length||3),wkFr=Math.min(1,wk.length/wkGoal),R=34,CI=2*Math.PI*R,
     ws=[];for(var wi=7;wi>=0;wi--){var a0=now-(wi+1)*7*864e5,a1=now-wi*7*864e5;ws.push(H.filter(function(x){return x.ts>a0&&x.ts<=a1}).length)}var wmax=Math.max(1,Math.max.apply(null,ws)),
     ck=Object.keys(cats).sort(function(a,b){return cats[b]-cats[a]}).slice(0,4);
-  put('st-train','<div class="sh"><h3>Training</h3><a class="small" href="#history">See history</a></div>'+(H.length?
-    '<div class="stt-hero"><div class="stt-ring" role="img" aria-label="'+wk.length+' of '+wkGoal+' workouts this week"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="'+R+'" class="bg"/><circle cx="40" cy="40" r="'+R+'" class="fg" stroke-dasharray="'+(CI*wkFr).toFixed(1)+' '+CI.toFixed(1)+'"/></svg><div><b>'+wk.length+'</b><span>'+(wk.length>wkGoal?'goal '+wkGoal:'of '+wkGoal)+'</span></div></div>'
-    +'<div class="stt-hl"><span class="stt-k">This week</span><b class="stt-big">'+(wk.length>=wkGoal?'Week done':wk.length?(wkGoal-wk.length)+' to go':'LET\'S START')+'</b>'+(sd?'<span class="stt-streak">🔥 '+sd+'-day streak</span>':'')+'</div></div>'
-    +'<div class="stt-chart"><div class="stt-ch" role="img" aria-label="Workouts per week for the last 8 weeks: '+ws.join(', ')+'">'+ws.map(function(v,k){return '<i class="'+(k===7?'now':'')+'" style="--h:'+Math.max(4,Math.round(v/wmax*100))+'%"><em>'+(v||'')+'</em></i>'}).join('')+'</div><div class="stt-cl small muted"><span>8 weeks ago</span><span>This week</span></div></div>'
-    +'<div class="stt-tiles"><div><span>⏱️</span><b>'+fmt(mins)+'</b><small>minutes · 30 days</small></div><div><span>🔥</span><b>'+N(kc)+'</b><small>kcal · 30 days</small></div><div><span>🏆</span><b>'+pr+'</b><small>personal bests</small></div><div><span>📅</span><b>'+H.length+'</b><small>workouts all time</small></div></div>'
-    +(ck.length?'<div class="stt-cats"><span class="stt-k">What you train</span>'+ck.map(function(k){return '<div class="stt-cat"><span>'+(CATEMO[k]||'•')+' '+esc(CATS[k]||k)+'</span><i><b style="width:'+Math.round(cats[k]/H.length*100)+'%"></b></i><em>'+cats[k]+'</em></div>'}).join('')+'</div>':'')
+  var hm=function(m){m=Math.round(m||0);return m>=60?Math.floor(m/60)+'h'+(m%60?' '+(m%60)+'m':''):m+'m'},
+    wkLab=function(k){if(k===7)return 'Now';var d=new Date(now-(7-k)*7*864e5);return d.toLocaleDateString(undefined,{month:'short',day:'numeric'})},
+    gTop=Math.max(wmax,wkGoal),wkMin=Math.round(wk.reduce(function(a,x){return a+(x.ms||0)},0)/6e4);
+  put('st-train','<div class="sh"><h3>Training</h3><a class="small" href="#history">History ›</a></div>'+(H.length?
+    '<div class="tr-hero"><div class="stt-ring" role="img" aria-label="'+wk.length+' of '+wkGoal+' workouts this week"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="'+R+'" class="bg"/><circle cx="40" cy="40" r="'+R+'" class="fg" stroke-dasharray="'+(CI*wkFr).toFixed(1)+' '+CI.toFixed(1)+'"/></svg><div><b>'+wk.length+'</b><span>/ '+wkGoal+'</span></div></div>'
+    +'<div class="tr-hl"><span class="tr-k">This week</span><b>'+(wk.length>=wkGoal?'Goal reached':wk.length?(wkGoal-wk.length)+' more to go':'Let\'s start')+'</b><span class="tr-sub">'+hm(wkMin)+' active'+(sd?' · <span class="tr-fire noemi">🔥</span> '+sd+'-day streak':'')+'</span></div></div>'
+    +'<div class="tr-chart" role="img" aria-label="Workouts per week for the last 8 weeks: '+ws.join(', ')+'"><span class="tr-k">Last 8 weeks</span><div class="tr-bars">'
+      +'<div class="tr-goal" style="bottom:'+(wkGoal/gTop*100).toFixed(1)+'%"><span>goal '+wkGoal+'</span></div>'
+      +ws.map(function(v,k){return '<div class="tr-col'+(k===7?' now':'')+'"><div class="tr-bt"><i style="height:'+(v?Math.max(8,Math.round(v/gTop*100)):0)+'%">'+(v?'<em>'+v+'</em>':'')+'</i></div><span>'+wkLab(k)+'</span></div>'}).join('')+'</div></div>'
+    +'<div class="tr-tiles">'
+      +'<div><span class="tr-ti" style="--c:#4a9dff">⏱️</span><small>Active time</small><b>'+hm(mins)+'</b><em>last 30 days</em></div>'
+      +'<div><span class="tr-ti" style="--c:#ff7a3d">🔥</span><small>Calories burned</small><b>'+(S.hideNums?'•••':N(kc))+'</b><em>last 30 days</em></div>'
+      +'<div><span class="tr-ti" style="--c:#f2b705">🏆</span><small>Personal bests</small><b>'+pr+'</b><em>all time</em></div>'
+      +'<div><span class="tr-ti" style="--c:#3fbf6a">📅</span><small>Workouts</small><b>'+H.length+'</b><em>all time</em></div></div>'
+    +(ck.length?'<div class="tr-mix"><span class="tr-k">What you train</span><div class="tr-stack" aria-hidden="true">'+ck.map(function(k){return '<i data-cat="'+esc(k)+'" style="flex:'+cats[k]+'"></i>'}).join('')+'</div><div class="tr-legend">'+ck.map(function(k){return '<span data-cat="'+esc(k)+'"><i class="cdot"></i>'+esc(CATS[k]||k)+' <b>'+Math.round(cats[k]/H.length*100)+'%</b></span>'}).join('')+'</div></div>':'')
     :'<p class="muted">No training data yet.</p><div class="row"><a class="btn sm" href="#workouts">Find a workout</a></div>'));
   var wl=(Array.isArray(S.wlog)?S.wlog:[]).slice().sort(function(a,b){return a.t-b.t}),f0=wl[0],l0=wl[wl.length-1];
   try{ghStatsPaint()}catch(e){try{console.warn('gh stats',e)}catch(_){}}
@@ -9044,6 +9082,7 @@ function vpWrap(cards,id){
   return root;
 }
 function vpAuto(){
+  return; /* Version 182: sections stack normally on phones, no one-card-per-screen pager */
   if(!isPhone())return;
   $$('.swpage').forEach(function(pg,k){if(pg.querySelector('.vpg'))return;var host=pg.querySelector(':scope > .grid2')||pg;
     var cards=[].filter.call(host.children,function(c){return c.classList.contains('card')});
@@ -9296,7 +9335,7 @@ function weekRender(){var e=$('#t-week');if(!e)return;var now=Date.now(),D=864e5
   var dots=function(key){return '<span class="wk-dots" aria-hidden="true">'+DAYS.map(function(x){return '<i class="'+(x[key]?'on':'')+'">'+x.d.toLocaleDateString(undefined,{weekday:'narrow'})+'</i>'}).join('')+'</span>'};
   var ic=function(e){return '<span class="wk-ic" aria-hidden="true">'+e+'</span>'};
   if(fit)t+='<div class="wk-t wk-fit">'+ic('🏋️')+'<span>Workouts</span><b>'+wk.length+'<small> · '+mins+' min</small></b>'+dots('w')+'</div>';
-  if(food)t+='<div class="wk-t wk-food">'+ic('🍽️')+'<span>Food logged</span><b>'+wf.foodDaysLogged+'<small>/7 days</small></b>'+dots('f')+'</div>';
+  if(food)t+='<div class="wk-t wk-food">'+ic('🍽️')+'<span>Food logged</span><b>'+wf.foodDaysLogged+'/7<small> days</small></b>'+dots('f')+'</div>';
   if(food&&!S.hideNums&&wf.foodDaysLogged){var pf=Math.min(100,Math.round(wf.avgProtein/T.protein*100));t+='<div class="wk-t wk-pro">'+ic('💪')+'<span>Protein a day</span><b>'+wf.avgProtein+'<small> / '+T.protein+' g</small></b><span class="wk-bar" aria-hidden="true"><i style="width:'+pf+'%"></i></span></div>'}
   var st=S.gh&&S.gh.steps;if(st){var sv=DAYS.map(function(x){return st[x.k]}),vals=sv.filter(function(v){return v!=null});if(vals.length){var smx=Math.max.apply(null,vals.concat([1]));t+='<div class="wk-t wk-steps">'+ic('👟')+'<span>Steps a day</span><b>'+Math.round(vals.reduce(function(a,b){return a+b},0)/vals.length).toLocaleString()+'</b><span class="wk-spark" aria-hidden="true">'+sv.map(function(v){return '<i style="height:'+Math.max(8,Math.round((v||0)/smx*100))+'%"'+(v==null?' class="no"':'')+'></i>'}).join('')+'</span></div>'}}
   var tip,btn='';
