@@ -52,6 +52,14 @@ html:not(.toon) body main .stack>.card+.card{margin-top:0}
 html:not(.toon) body main .card p:not(.small):not(.muted):not([class*=big]){font-size:var(--t-md);line-height:1.5}
 /* links: accent colour, no underline, semi-bold */
 html:not(.toon) body main a:not(.btn):not(.chip):not(.fcard):not(.action):not(.thbtn):not([class*=tab]):not(.subnav a){color:var(--accent);text-decoration:none;font-weight:600}
+/* inner panels inside cards (tiles, hero strips, stat boxes): one soft look */
+html:not(.toon) body main .card :is(.wk-t,.tr-tiles>div,.ghs-tiles>div,.st-tile,.st-cell,.stt-tiles>div,.ft-stat,.ftst>div){background:color-mix(in srgb,var(--ink) 5%,transparent)!important;border:1px solid color-mix(in srgb,var(--ink) 8%,transparent)!important;box-shadow:none!important}
+/* grey helper text: one colour */
+html:not(.toon) body main :is(.muted,.small.muted,small.muted){color:var(--muted)!important;opacity:1!important}
+/* list rows inside cards: same divider and spacing */
+html:not(.toon) body main .card ul:not(.tr-legend):not(.wk-dots)>li+li{border-top-color:color-mix(in srgb,var(--ink) 8%,transparent)}
+/* pop-ups and sheets: same corners and padding as cards */
+html:not(.toon) body .modal>.card,html:not(.toon) body .modal .mcard,html:not(.toon) body .sheet{border-radius:24px!important}
 /* the verse feed buttons match the other pills */
 html:not(.toon) body .vs-btn{min-height:var(--h-btn-sm)!important}
 </style>
@@ -4366,6 +4374,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+ {v:188,d:'Nov 28, 2026',t:'Final matching pass',s:['Tiles and stat boxes inside cards share one soft background and outline.','Grey helper text is one colour everywhere.','List dividers and pop-up corners match the cards.']},
  {v:187,d:'Nov 28, 2026',t:'Even more matching',s:['Big numbers use three sizes only: the streak, section totals (like your daily average, BMI or water %) and tile numbers.','Icons inside buttons and chips are all the same size.','Cards are always the same distance apart, and body text inside cards is one size.','Links are all in your theme colour, without underlines.']},
  {v:186,d:'Nov 28, 2026',t:'Everything matches',s:['Every button is now the same rounded pill shape, in just two sizes, with the same font.','Every card title is the same size, including on Home, and pop-up titles match too.','Small labels (like THIS WEEK or DAILY AVERAGE) share one style, and secondary text is one size everywhere.','All text boxes and dropdowns are the same height and shape, and on iPhone they no longer zoom the page when you tap them.','Chips, tiles and cards share the same rounded corners.']},
  {v:185,d:'Nov 28, 2026',t:'More fixes',s:['The greeting on computers uses the same clean bold font as page titles.','This week tiles are always two across, so they never get squashed.','Quick add no longer shows an empty "Recently logged" heading.','Links on Home are in your theme colour, and the faint "Swipe up for more" hint on the daily verse is gone.']},
@@ -4744,7 +4753,7 @@ function onbInput(e){
   o.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();e.target.blur();if(ONB.step!==4&&e.target.id!=='onb-wq')ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='187';
+var heroLast='',APPV='188';
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
 function renderToday(){
   renderHeroArt();
