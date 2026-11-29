@@ -33,6 +33,25 @@ html:not(.toon) body main .card{border-radius:var(--r-card)!important}
 html:not(.toon) body main .card :is(.tr-hero,.stt-hero,.tr-tiles>div,.wk-t,.ghs-tiles>div,.wk-tip){border-radius:var(--r-in)!important}
 html:not(.toon) body main h3:not(#_):not(.vs-x),html:not(.toon) body .modal h3:not(#_){font-family:var(--f-body,system-ui)!important;font-size:var(--t-h3)!important;font-weight:650!important;font-style:normal!important;letter-spacing:-.01em!important}
 @media (max-width:860px){html body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea):not(#_){font-size:16px!important}}
+/* big numbers: three sizes only (hero, section, tile), all bold in the clean font */
+html:not(.toon) body main :is(.stt-head .stt-big,.st-bmi-n,.pgb b,.pg-big,.win,.st-hero b,#st-gh .ghs-tiles b.big){font:700 1.75rem/1.1 var(--f-body,system-ui)!important;letter-spacing:-.015em!important;font-style:normal!important}
+html:not(.toon) body main :is(.wk-t>b,.tr-tiles b,.ghs-tiles b,.st-tile b,.stt-tiles>div>b,.st-cell b){font:700 1.35rem/1.15 var(--f-body,system-ui)!important;letter-spacing:-.01em!important}
+html:not(.toon) body main .pb-big .pb-v b{font-size:1.5rem!important}
+html:not(.toon) body main :is(.wpct,.win,.st-bmi-n) b,html:not(.toon) body main :is(.win,.st-bmi-n):not(:has(b)){font:700 1.75rem/1.1 var(--f-body,system-ui)!important;letter-spacing:-.015em!important}
+html:not(.toon) body main .pb-big .pb-v b{font-size:1.75rem!important}
+html:not(.toon) body main .wpct{font:500 var(--t-md)/1.2 var(--f-body,system-ui)!important;display:flex;align-items:baseline;gap:.35rem;color:var(--muted)}
+html:not(.toon) body #v-history>.card{margin-block:0!important}html:not(.toon) body #v-history{display:flex;flex-direction:column;gap:16px}
+html:not(.toon) body main .stk-n b{font-weight:800!important}
+/* icons inside buttons and chips: one size that follows the text */
+html:not(.toon) body :is(.btn,.chip,.badge,.vs-btn) svg.emi{width:1.1em!important;height:1.1em!important;vertical-align:-.15em}
+/* cards in a page are always 16px apart */
+html:not(.toon) body main>section{row-gap:16px}
+html:not(.toon) body main>section>.card+.card,html:not(.toon) body #v-history>.card+.card{margin-top:0}
+html:not(.toon) body main .stack>.card+.card{margin-top:0}
+/* body text inside cards: one size and line height */
+html:not(.toon) body main .card p:not(.small):not(.muted):not([class*=big]){font-size:var(--t-md);line-height:1.5}
+/* links: accent colour, no underline, semi-bold */
+html:not(.toon) body main a:not(.btn):not(.chip):not(.fcard):not(.action):not(.thbtn):not([class*=tab]):not(.subnav a){color:var(--accent);text-decoration:none;font-weight:600}
 /* the verse feed buttons match the other pills */
 html:not(.toon) body .vs-btn{min-height:var(--h-btn-sm)!important}
 </style>
@@ -4347,6 +4366,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+ {v:187,d:'Nov 28, 2026',t:'Even more matching',s:['Big numbers use three sizes only: the streak, section totals (like your daily average, BMI or water %) and tile numbers.','Icons inside buttons and chips are all the same size.','Cards are always the same distance apart, and body text inside cards is one size.','Links are all in your theme colour, without underlines.']},
  {v:186,d:'Nov 28, 2026',t:'Everything matches',s:['Every button is now the same rounded pill shape, in just two sizes, with the same font.','Every card title is the same size, including on Home, and pop-up titles match too.','Small labels (like THIS WEEK or DAILY AVERAGE) share one style, and secondary text is one size everywhere.','All text boxes and dropdowns are the same height and shape, and on iPhone they no longer zoom the page when you tap them.','Chips, tiles and cards share the same rounded corners.']},
  {v:185,d:'Nov 28, 2026',t:'More fixes',s:['The greeting on computers uses the same clean bold font as page titles.','This week tiles are always two across, so they never get squashed.','Quick add no longer shows an empty "Recently logged" heading.','Links on Home are in your theme colour, and the faint "Swipe up for more" hint on the daily verse is gone.']},
  {v:184,d:'Nov 28, 2026',t:'Lots of small fixes',s:['Card titles and headings now use the same clean font as the big page titles.','Bigger tap targets for small buttons, page dots, arrows, links, tick boxes and switches.','Fitness and Fuel pages drop the small label above the title, since the tab bar already shows where you are.','The Training chart\'s goal label no longer overlaps the numbers.','Links like History › and Log weight are in your theme colour, without underlines.','Calmer empty screens, steadier numbers that line up, rounder cards, comfier text boxes and an easier-to-read verse at the bottom of pages.']},
@@ -4724,7 +4744,7 @@ function onbInput(e){
   o.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();e.target.blur();if(ONB.step!==4&&e.target.id!=='onb-wq')ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='186';
+var heroLast='',APPV='187';
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
 function renderToday(){
   renderHeroArt();
