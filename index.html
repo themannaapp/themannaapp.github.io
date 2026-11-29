@@ -259,6 +259,21 @@ html body:not(#_) #t-week div.wk-grid .wk-dots{display:flex!important;gap:3px!im
 html body:not(#_) #t-week div.wk-grid .wk-dots i{flex:1 1 0!important;min-width:0!important;max-width:28px;height:20px!important;font-size:.62rem!important;line-height:1;padding:0!important;overflow:hidden}
 html body:not(#_) #t-week div.wk-grid .wk-t>b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
+<style id="hrc-style">
+.hrc{margin:.55rem 0 .1rem;max-width:460px;display:flex;flex-direction:column;gap:.3rem}
+.hrc figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;font-size:.78rem;color:var(--muted)}
+.hrc figcaption .noemi{color:#E5484D}
+.hrc-k b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.hrc-plot{position:relative;height:96px;margin-top:.75rem}
+.hrc-plot svg{display:block;width:100%;height:100%;overflow:visible}
+.hrc-g{stroke:color-mix(in srgb,var(--ink) 9%,transparent);stroke-width:1;vector-effect:non-scaling-stroke;stroke-dasharray:3 4}
+.hrc-l{fill:none;stroke:#E5484D;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.hrc-pk{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#E5484D;box-shadow:0 0 0 3px color-mix(in srgb,#E5484D 25%,transparent)}
+.hrc-y{position:absolute;right:0;transform:translateY(-120%);font-size:.66rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.hrc-x{display:flex;justify-content:space-between;font-size:.68rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.gh-hrnote{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.6rem .75rem;border-radius:12px;background:color-mix(in srgb,#E5484D 8%,var(--surface));font-size:.82rem}
+.gh-hrnote p{margin:0;flex:1;min-width:12rem}
+</style>
 </head><body><title>Manna</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preload" href="fonts/changa-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/changa-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -4600,6 +4615,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+ {v:197,d:'Nov 29, 2026',t:'Heart rate graphs',s:['Workouts from Google Health now show a graph of your heart rate from start to finish, with your average and highest heart rate. It appears after the workout once your watch has synced. It isn\'t live.','If you connected Google Health before this update, tap Reconnect on the Google Health card once so Manna can read heart rate.']},
  {v:196,d:'Nov 29, 2026',t:'Coach gets chats and attachments',s:['Coach looks and works more like Claude. You can keep several chats, switch between them, rename them and delete them. On a computer the chats sit in a list on the left. On a phone, tap the menu button at the top left of Coach.','You can send Coach photos, voice notes or other audio, PDFs and text files with the + button, or by dragging or pasting them in. Coach reads, looks at or listens to each one before it answers, and points out the details it noticed. Try a photo of your plate, a food label or a workout plan.','Workouts from Google Health now show how many minutes you spent in each heart rate zone (Light, Moderate, Hard, Peak), plus Active Zone Minutes, climb and VO2 max when your watch records them. Coach can see your heart rate too.','The This week card on Home is a tidy 2 by 2 grid. Labels like Food logged and Steps a day show in full, and the day letters always fit inside their tile.','On phones, the Settings, Coach and Music buttons at the top are now the same size, line up with the Manna title and the edge of the screen, and no longer crowd the Workouts tabs.','The Free and Pro section on the welcome page is clearer about what stays free.','The tutorial on computers: each Next up step can also be done with a Take me there button, so it never gets stuck, and the Settings steps point at the page tabs at the top.','In the tutorial, the Faith highlights fit what they describe: the Bible\'s book picker, the search box, your notes and your saved verses.','On the welcome page, each feature\'s detail now sits on its own line as a proper sentence.','On computers, Settings shows every page by name (You, Look, Body, Data, About) as tabs you can click, instead of dots and arrows. Workouts\' pages work the same way.','The Faith prompts button is gone from setup. You can still turn them on in Settings.','Run setup, Take the tour and What\'s new now sit together in a Getting started card at the very top of Settings, instead of tucked away on different pages.']},
  {v:195,d:'Nov 29, 2026',t:'Faster food logging',s:['Logging food with AI is much faster and more reliable: Manna now asks the quickest AI first and stops waiting on a slow one after a few seconds.']},
  {v:194,d:'Nov 29, 2026',t:'Nicer goal picker',s:['Picking your goals in setup looks better: each goal has its own icon, a tick shows what you chose, and the pace switch and Pick with AI box are tidier.','Foods show regular food emoji again (🍎 🥑 🍳 🍕) instead of drawn icons.','The This week tiles on Home now stretch to fill the card, so labels like Workouts and Food logged stay on one line and the day letters under each tile have room to breathe.']},
@@ -4988,7 +5004,7 @@ function onbInput(e){
   o.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();e.target.blur();if(ONB.step!==4&&e.target.id!=='onb-wq')ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='196';
+var heroLast='',APPV='197';
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
 function renderToday(){
   renderHeroArt();
@@ -7845,6 +7861,7 @@ function ghStatsPaint(){var e=$('#st-gh');if(!e)return;var g=S.gh,G=S.hist.filte
   var GHB='<span class="appb appb-gh" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.5l-1.3-1.2C6 15.1 3 12.4 3 9.1 3 6.4 5.1 4.3 7.8 4.3c1.6 0 3.1.7 4.2 1.9 1.1-1.2 2.6-1.9 4.2-1.9C18.9 4.3 21 6.4 21 9.1c0 3.3-3 6-7.7 10.2z" fill="#fff" opacity=".95"/><path d="M5.5 11.6h3l1.4-2.6 2.4 5 1.6-2.4h4.6" fill="none" stroke="#1A73E8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
   var h='<div class="sh"><div class="apphd">'+GHB+'<h3 style="margin:0">Google Health</h3></div><a class="small" href="#settings" data-act="gogh">Manage</a></div>';
   h+='<p class="small gh-stat" style="margin:0"><span class="gh-dot'+(g&&g.linked?' on':'')+'"></span>'+(g&&g.linked?'Auto-sync on':'Not syncing automatically')+(g&&g.at?' · last sync '+new Date(g.at).toLocaleString(undefined,{weekday:'short',hour:'numeric',minute:'2-digit'}):'')+'</p>';
+  h+=(g&&g.needHr?'<div class="gh-hrnote"><p><b>New:</b> heart rate graphs for each workout. Reconnect Google Health once to allow heart rate.</p><button type="button" class="btn sm" data-act="ghrelink">Reconnect</button></div>':'');
   h+='<span class="stt-k">Last 14 days</span><div class="ghs-tiles">'
     +'<div><b>'+r.length+'</b><small>workout'+(r.length===1?'':'s')+'</small></div>'
     +'<div><b>'+(hide?'•••':mins)+'</b><small>active min</small></div>'
@@ -7856,7 +7873,7 @@ function ghStatsPaint(){var e=$('#st-gh');if(!e)return;var g=S.gh,G=S.hist.filte
     +(best?'<p class="small muted" style="margin:0">Best day: '+best[0].toLocaleDateString(undefined,{weekday:'long'})+', '+best[1].toLocaleString()+' steps</p>':'');
   var L=G.slice().sort(function(a,b){return b.ts-a.ts}).slice(0,8);
   if(L.length)h+='<span class="stt-k">Imported workouts</span><ul class="ghs-list">'+L.map(function(x){var m=[];m.push(Math.max(1,Math.round((x.ms||0)/6e4))+' min');if(x.km)m.push(dist(x.km));if(x.kcal&&!hide)m.push(Math.round(x.kcal)+' kcal');if(x.hr)m.push('<span class="ghs-hr noemi">♥</span> '+x.hr+' bpm');if(x.azm)m.push(x.azm+' AZM');if(x.steps)m.push(x.steps.toLocaleString()+' steps');
-      return '<li><span class="ghs-n"><b>'+esc(x.name||'Workout')+'</b>'+(x.src2?' <span class="ghs-m">Matched</span>':'')+'<small>'+new Date(x.ts).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})+' · '+new Date(x.ts).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})+'</small></span><span class="ghs-v">'+m.join(' · ')+'</span>'+(x.zones?'<span class="ghs-z">'+hrZoneBar(x.zones)+'</span>':'')+'</li>'}).join('')+'</ul>'
+      return '<li><span class="ghs-n"><b>'+esc(x.name||'Workout')+'</b>'+(x.src2?' <span class="ghs-m">Matched</span>':'')+'<small>'+new Date(x.ts).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})+' · '+new Date(x.ts).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})+'</small></span><span class="ghs-v">'+m.join(' · ')+'</span>'+(x.hrs||x.zones?'<span class="ghs-z">'+hrChart(x)+hrZoneBar(x.zones)+'</span>':'')+'</li>'}).join('')+'</ul>'
     +(G.length>8?'<a class="small" href="#history">All '+G.length+' in History ›</a>':'');
   else h+='<p class="small muted" style="margin:0">No workouts imported yet. Steps still show above.</p>';
   if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h}}
@@ -8330,6 +8347,7 @@ var ACT={
   rplpick:function(b){var k=b.dataset.k;if(S.rplan&&S.rplan.id===k){S.rplan=null;toast('Plan stopped. The chapters you read stay marked.');return}S.rplan={id:k,start:todayStamp()};S.rplOpen=false;var P=rplanGet(),n=P.ch.filter(function(x){return !(S.chRead||{})[x]})[0]||P.ch[0];ACT.bbgo({dataset:{ref:n+':1'}});toast('Started '+P.name+'. Today: '+n+'.',{kind:'ok',title:'Reading plan'})},
   chread:function(){if(!S.chRead||typeof S.chRead!=='object')S.chRead={};var k=S.rb+' '+S.rc;if(S.chRead[k]){delete S.chRead[k];return}S.chRead[k]=todayStamp();var P=rplanGet();if(P&&P.ch.indexOf(k)>-1){var left=P.ch.filter(function(x){return !S.chRead[x]}).length;toast(left?k+' read. '+left+' to go in '+P.name+'.':'You finished '+P.name+'!',{kind:'ok',icon:left?'📖':'🎉'})}else toast(k+' marked as read.',{kind:'ok',icon:'📖'})},
   ghconnect:function(){ghConnect()},
+  ghrelink:function(){ghConnect(true)},
   ghforget:function(b){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to remove';setTimeout(function(){b.dataset.sure='';intPaint()},4000);return}if(S.gh&&S.gh.linked&&ghAcct())authToken().then(function(at){if(at)fetch(API+'/api/ghealth',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+at},body:JSON.stringify({action:'unlink'})})}).catch(function(){});try{sessionStorage.removeItem('manna.gh.tok')}catch(e){}S.hist=S.hist.filter(function(h){return !h.gid});S.imported=S.imported.filter(function(w){return w.src!=='Google Health'});S.gh=null;refresh();toast('Removed the workouts and steps that came from Google Health.')},
   landgo:function(b){var e=document.getElementById(b.dataset.k),L=$('#land');if(e&&L){var top=e.getBoundingClientRect().top-L.getBoundingClientRect().top+L.scrollTop-64;L.scrollTo({top:top,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}},
   landopen:function(b){landOpen(b&&b.dataset&&b.dataset.k)},
@@ -9855,24 +9873,42 @@ function intPaint(){var e=$('#gh-box');if(!e)return;var g=S.gh,h='<div class="ap
   if(!ghReady()){h+='<p class="small muted" style="margin:0">'+(typeof ACC!=='undefined'&&ACC.cfg?'Not switched on for this site yet.':'Checking…')+'</p>'}
   else{if(!(g&&g.at))h+='<p class="small muted" style="margin:0">Workouts and steps from Fitbit, Pixel Watch and more. Read-only.</p>';
     if(g&&g.at){var days=[],mx=1,t=new Date();for(var i=6;i>=0;i--){var d=new Date(t.getFullYear(),t.getMonth(),t.getDate()-i),k=ghYmd(d),n=(g.steps||{})[k];days.push([d,n]);if(n>mx)mx=n}
-      h+='<p class="small gh-stat" style="margin:0"><span class="gh-dot'+(g.linked?' on':'')+'"></span>'+(g.linked?'Auto-sync on':'Synced')+' · '+new Date(g.at).toLocaleString(undefined,{weekday:'short',hour:'numeric',minute:'2-digit'})+' · '+(g.tot||0)+' workout'+((g.tot||0)===1?'':'s')+'</p>'+(!g.linked&&!ghAcct()&&!ghTok()?'<p class="small muted" style="margin:0">Sign in to a Manna account for automatic syncing.</p>':'');
+      h+='<p class="small gh-stat" style="margin:0"><span class="gh-dot'+(g.linked?' on':'')+'"></span>'+(g.linked?'Auto-sync on':'Synced')+' · '+new Date(g.at).toLocaleString(undefined,{weekday:'short',hour:'numeric',minute:'2-digit'})+' · '+(g.tot||0)+' workout'+((g.tot||0)===1?'':'s')+'</p>'+(g&&g.needHr?'<div class="gh-hrnote"><p><b>New:</b> heart rate graphs for each workout. Reconnect Google Health once to allow heart rate.</p><button type="button" class="btn sm" data-act="ghrelink">Reconnect</button></div>':'')+(!g.linked&&!ghAcct()&&!ghTok()?'<p class="small muted" style="margin:0">Sign in to a Manna account for automatic syncing.</p>':'');
       if(days.some(function(x){return x[1]!=null}))h+='<div class="gh-steps" role="img" aria-label="Steps for the last 7 days">'+days.map(function(x){var n=x[1]||0;return '<div><b>'+(n>=1000?(Math.round(n/100)/10)+'k':n)+'</b><span class="bx"><i style="height:'+Math.max(3,Math.round(n/mx*56))+'px"></i></span>'+x[0].toLocaleDateString(undefined,{weekday:'narrow'})+'</div>'}).join('')+'</div>'}
     h+='<div class="row"><button class="btn primary" data-act="ghconnect"'+(GH.busy?' disabled':'')+'>'+(GH.busy?'Importing…':g&&g.linked?'Check now':g&&g.at?(ghTok()?'Check for new workouts':'Import again'):'Connect and import')+'</button>'+(g&&g.at?'<button class="btn" data-act="ghforget">Disconnect</button>':'')+'</div>'}
   if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h}}
 function hrZoneBar(z){if(!z)return '';var t=(z.light||0)+(z.mod||0)+(z.vig||0)+(z.peak||0);if(!t)return '';var P=[['light','Light',z.light],['mod','Moderate',z.mod],['vig','Hard',z.vig],['peak','Peak',z.peak]].filter(function(p){return p[2]>0});
   return '<span class="hrz" role="img" aria-label="Heart rate zones: '+P.map(function(p){return p[2]+' min '+p[1].toLowerCase()}).join(', ')+'"><span class="hrz-bar">'+P.map(function(p){return '<i class="hrz-'+p[0]+'" style="flex:'+p[2]+'"></i>'}).join('')+'</span><span class="hrz-k">'+P.map(function(p){return '<span><i class="hrz-'+p[0]+'"></i>'+p[1]+' '+p[2]+'m</span>'}).join('')+'</span></span>'}
-function ghMetrics(x){var b=[];if(x.km)b.push((S.units==='lb'?(Math.round(x.km*0.621371*100)/100)+' mi':x.km+' km'));if(x.kcal&&!S.hideNums)b.push(Math.round(x.kcal)+' kcal');if(x.hr)b.push('avg heart rate '+x.hr+' bpm');if(x.azm)b.push(x.azm+' Active Zone Minutes');if(x.climb)b.push((S.units==='lb'?Math.round(x.climb*3.281)+' ft':x.climb+' m')+' climbed');if(x.vo2)b.push('VO2 max '+x.vo2);if(x.steps)b.push(x.steps.toLocaleString()+' steps');return b.length||x.zones?'<p class="small" style="margin:.2rem 0 0">'+(x.src2?'From '+esc(x.src2)+': ':'')+b.join(' · ')+'</p>'+hrZoneBar(x.zones):''}
+/* Version 197: heart rate over the workout, drawn after it is over (never live). */
+function hrChart(x){var v=x.hrs;if(!Array.isArray(v)||v.filter(function(n){return n>0}).length<3)return '';
+  var W=320,H=96,P=4,lo=Math.max(40,Math.floor(((x.hrMin||Math.min.apply(null,v.filter(function(n){return n>0})))-8)/10)*10),hi=Math.ceil(((x.hrMax||Math.max.apply(null,v))+6)/10)*10,n=v.length,mins=Math.max(1,Math.round((x.ms||0)/60000));
+  var X=function(i){return P+(n<2?0:i/(n-1))*(W-2*P)},Y=function(b){return H-P-(b-lo)/(hi-lo)*(H-2*P)},segs=[],cur=[],pk=-1;
+  v.forEach(function(b,i){if(b>0){cur.push([X(i),Y(b)]);if(pk<0||b>v[pk])pk=i}else if(cur.length){segs.push(cur);cur=[]}});if(cur.length)segs.push(cur);
+  var line=segs.map(function(sg){return 'M'+sg.map(function(p){return p[0].toFixed(1)+' '+p[1].toFixed(1)}).join(' L')}).join(' '),
+    area=segs.filter(function(sg){return sg.length>1}).map(function(sg){return 'M'+sg[0][0].toFixed(1)+' '+(H-P)+' L'+sg.map(function(p){return p[0].toFixed(1)+' '+p[1].toFixed(1)}).join(' L')+' L'+sg[sg.length-1][0].toFixed(1)+' '+(H-P)+'Z'}).join(' '),
+    gid='hrg'+String(x.id||Math.random()).replace(/[^a-z0-9]/gi,'');
+  var t=function(f){var m=Math.round(f*mins);return m+' min'};
+  return '<figure class="hrc" aria-label="Heart rate during this workout: average '+(x.hr||'')+', highest '+(x.hrMax||'')+' beats per minute">'+
+    '<figcaption><span><span class="noemi" aria-hidden="true">♥</span> Heart rate</span><span class="hrc-k">avg <b>'+(x.hr||'–')+'</b> · max <b>'+(x.hrMax||v[pk])+'</b> bpm</span></figcaption>'+
+    '<div class="hrc-plot"><svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E5484D" stop-opacity=".28"/><stop offset="1" stop-color="#E5484D" stop-opacity="0"/></linearGradient></defs>'+
+    [hi,Math.round((hi+lo)/2),lo].map(function(b){return '<line x1="0" x2="'+W+'" y1="'+Y(b).toFixed(1)+'" y2="'+Y(b).toFixed(1)+'" class="hrc-g"/>'}).join('')+
+    '<path d="'+area+'" fill="url(#'+gid+')"/><path d="'+line+'" class="hrc-l" vector-effect="non-scaling-stroke"/></svg>'+
+    '<span class="hrc-pk" style="left:'+(X(pk)/W*100).toFixed(1)+'%;top:'+(Y(v[pk])/H*100).toFixed(1)+'%"></span>'+
+    '<span class="hrc-y" style="top:'+(Y(hi)/H*100).toFixed(1)+'%">'+hi+'</span><span class="hrc-y" style="top:'+(Y(lo)/H*100).toFixed(1)+'%">'+lo+'</span></div>'+
+    '<div class="hrc-x"><span>0 min</span><span>'+t(.5)+'</span><span>'+t(1)+'</span></div></figure>'}
+function ghMetrics(x){var b=[];if(x.km)b.push((S.units==='lb'?(Math.round(x.km*0.621371*100)/100)+' mi':x.km+' km'));if(x.kcal&&!S.hideNums)b.push(Math.round(x.kcal)+' kcal');if(x.hr)b.push('avg heart rate '+x.hr+' bpm');if(x.azm)b.push(x.azm+' Active Zone Minutes');if(x.climb)b.push((S.units==='lb'?Math.round(x.climb*3.281)+' ft':x.climb+' m')+' climbed');if(x.vo2)b.push('VO2 max '+x.vo2);if(x.steps)b.push(x.steps.toLocaleString()+' steps');return b.length||x.zones||x.hrs?'<p class="small" style="margin:.2rem 0 0">'+(x.src2?'From '+esc(x.src2)+': ':'')+b.join(' · ')+'</p>'+hrChart(x)+hrZoneBar(x.zones):''}
 function ghTok(){try{var t=JSON.parse(sessionStorage.getItem('manna.gh.tok')||'null');if(t&&t.exp>Date.now()+60000)return t.at}catch(e){}return null}
-function ghConnect(){if(!ghReady()){toast('Google Health isn\'t switched on for this site yet.');return}
-  if(S.gh&&S.gh.linked){ghSync(false);return}
-  var tk=ghTok();if(tk&&!ghAcct()){ghImport(tk);return}
+function ghHrHave(){return S.hist.filter(function(h){return h.gid&&h.hrs}).map(function(h){return h.gid}).slice(-300)}
+function ghConnect(force){if(!ghReady()){toast('Google Health isn\'t switched on for this site yet.');return}
+  if(S.gh&&S.gh.linked&&!force){ghSync(false);return}
+  var tk=ghTok();if(tk&&!ghAcct()&&!force){ghImport(tk);return}
   var n=Math.random().toString(36).slice(2)+Date.now().toString(36);lsSet('manna.gh.nonce',n);
   var go=function(t){location.href=API+'/api/ghealth?go=1&nonce='+n+(t?'&t='+encodeURIComponent(t):'')+'&back='+encodeURIComponent(location.origin+location.pathname)};
   if(!ghAcct()){go('');return}
   authToken().then(function(at){if(!at)return go('');return fetch(API+'/api/ghealth',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+at},body:JSON.stringify({action:'ticket'})}).then(function(r){return r.json()}).then(function(j){go(j&&j.ok?j.t:'')})}).catch(function(){go('')})}
 function ghAcct(){try{var a=authGet();return !!(ACC.cfg&&ACC.cfg.accounts&&a&&a.id)}catch(e){return false}}
 function ghSync(quiet){if(GH.busy||!ghAcct())return;GH.busy=true;intPaint();if(!quiet)toast('Checking Google Health…',{icon:'⏳'});
-  authToken().then(function(at){if(!at)throw 0;return fetch(API+'/api/ghealth',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+at},body:JSON.stringify({action:'sync',days:14})}).then(function(r){return r.json()})}).then(function(j){ghApply(j,quiet)}).catch(function(){GH.busy=false;intPaint();if(!quiet)toast('Couldn\'t reach Google Health. Manna will try again soon.',{kind:'warn'})})}
+  authToken().then(function(at){if(!at)throw 0;return fetch(API+'/api/ghealth',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+at},body:JSON.stringify({action:'sync',days:14,hrHave:ghHrHave()})}).then(function(r){return r.json()})}).then(function(j){ghApply(j,quiet)}).catch(function(){GH.busy=false;intPaint();if(!quiet)toast('Couldn\'t reach Google Health. Manna will try again soon.',{kind:'warn'})})}
 /* Automatic checks: when Manna opens, when it comes back to the screen, and every 10 minutes while it's open */
 function ghAuto(minGap){try{if(!S.gh||!S.gh.linked||!ghReady()||document.visibilityState!=='visible')return;if(Date.now()-(S.gh.at||0)<minGap)return;ghSync(true)}catch(e){}}
 setInterval(function(){ghAuto(9*60000)},60000);
@@ -9882,23 +9918,23 @@ var GHT=[[/RUN|JOG/,'Run','cardio'],[/TREADMILL/,'Treadmill','cardio'],[/WALK/,'
 function ghName(w){var t=String(w.type||'').toUpperCase();for(var i=0;i<GHT.length;i++)if(GHT[i][0].test(t))return {n:w.name&&!/^[A-Z_]+$/.test(w.name)?w.name:GHT[i][1],cat:GHT[i][2]};var nm=w.name||(t?t.charAt(0)+t.slice(1).toLowerCase().replace(/_/g,' '):'Workout');return {n:nm,cat:'cardio'}}
 function ghImport(token,quiet){if(GH.busy)return;GH.busy=true;intPaint();if(!quiet)toast('Importing from Google Health…',{icon:'⏳'});
   try{sessionStorage.setItem('manna.gh.tok',JSON.stringify({at:token,exp:(ghTokExp(token))}))}catch(e){}
-  fetch(API+'/api/ghealth',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:token,days:14})}).then(function(r){return r.json().then(function(j){j._s=r.status;return j})}).then(function(j){ghApply(j,quiet)}).catch(function(){GH.busy=false;intPaint();if(!quiet)toast('You look offline. Try again when you\'re connected.',{kind:'warn'})})}
+  fetch(API+'/api/ghealth',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:token,days:14,hrHave:ghHrHave()})}).then(function(r){return r.json().then(function(j){j._s=r.status;return j})}).then(function(j){ghApply(j,quiet)}).catch(function(){GH.busy=false;intPaint();if(!quiet)toast('You look offline. Try again when you\'re connected.',{kind:'warn'})})}
 function ghApply(j,quiet){
     GH.busy=false;if(j&&(j.error==='relink'||j.error==='not_linked')){if(S.gh)S.gh.linked=false;intPaint();if(!quiet||j.error==='relink')toast('Google Health needs you to connect again. Tap Connect in Settings, Connected apps.',{kind:'warn',title:'Google Health'});return}
     if(!j||!j.ok){if(j&&j.error==='expired'){try{sessionStorage.removeItem('manna.gh.tok')}catch(e){}}intPaint();if(!quiet)toast(j&&j.error==='expired'?'Google sign-in ran out. Tap Connect and import again.':'Google Health didn\'t send anything back. Please try again later.',{kind:'warn'});return}
     var add=0,merged=0,today=new Date().toDateString(),g=S.gh||{tot:0,steps:{}};
     (j.workouts||[]).forEach(function(w){if(!w.start)return;var ms=w.ms||0,end=w.start+ms;
       var have=S.hist.filter(function(h){return h.gid===w.id})[0];
-      if(have){have.hr=w.hr||have.hr;have.kcal=w.kcal||have.kcal;have.km=w.km||have.km;have.steps=w.steps||have.steps;if(w.zones)have.zones=w.zones;if(w.azm)have.azm=w.azm;if(w.climb)have.climb=w.climb;if(w.vo2)have.vo2=w.vo2;return}
+      if(have){have.hr=w.hr||have.hr;have.kcal=w.kcal||have.kcal;have.km=w.km||have.km;have.steps=w.steps||have.steps;if(w.zones)have.zones=w.zones;if(w.azm)have.azm=w.azm;if(w.climb)have.climb=w.climb;if(w.vo2)have.vo2=w.vo2;if(w.hrs){have.hrs=w.hrs;have.hrMax=w.hrMax;have.hrMin=w.hrMin}return}
       /* Already logged in Manna at the same time? Add Google's numbers to it instead of making a copy */
       var twin=S.hist.filter(function(h){if(h.gid||h.sample)return false;var e2=h.ts,s2=h.ts-(h.ms||0),ov=Math.min(end,e2)-Math.max(w.start,s2);return ov>0&&ov>=0.5*Math.min(Math.max(ms,60000),Math.max(h.ms||0,60000))})[0];
-      if(twin){twin.gid=w.id;twin.hr=w.hr||twin.hr;twin.kcal=twin.kcal||w.kcal||undefined;twin.km=twin.km||w.km||0;twin.steps=w.steps||twin.steps;if(w.zones)twin.zones=w.zones;if(w.azm)twin.azm=w.azm;if(w.climb)twin.climb=w.climb;if(w.vo2)twin.vo2=w.vo2;twin.src2='Google Health';merged++;return}
+      if(twin){twin.gid=w.id;twin.hr=w.hr||twin.hr;twin.kcal=twin.kcal||w.kcal||undefined;twin.km=twin.km||w.km||0;twin.steps=w.steps||twin.steps;if(w.zones)twin.zones=w.zones;if(w.azm)twin.azm=w.azm;if(w.climb)twin.climb=w.climb;if(w.vo2)twin.vo2=w.vo2;if(w.hrs){twin.hrs=w.hrs;twin.hrMax=w.hrMax;twin.hrMin=w.hrMin}twin.src2='Google Health';merged++;return}
       var nm=ghName(w);
-      S.hist.push({id:'g'+(uid++)+Date.now().toString(36),wid:null,name:nm.n,cat:nm.cat,ts:end||w.start,ms:ms,sets:0,vol:0,unit:S.units,km:w.km||0,kcal:w.kcal||undefined,hr:w.hr||0,steps:w.steps||0,zones:w.zones||undefined,azm:w.azm||undefined,climb:w.climb||undefined,vo2:w.vo2||undefined,src:'Google Health',gid:w.id,imported:true});add++;
+      S.hist.push({id:'g'+(uid++)+Date.now().toString(36),wid:null,name:nm.n,cat:nm.cat,ts:end||w.start,ms:ms,sets:0,vol:0,unit:S.units,km:w.km||0,kcal:w.kcal||undefined,hr:w.hr||0,steps:w.steps||0,zones:w.zones||undefined,azm:w.azm||undefined,climb:w.climb||undefined,vo2:w.vo2||undefined,hrs:w.hrs||undefined,hrMax:w.hrMax||undefined,hrMin:w.hrMin||undefined,src:'Google Health',gid:w.id,imported:true});add++;
       if(new Date(end).toDateString()===today)S.imported.push({d:todayStamp(),name:nm.n,min:Math.max(1,Math.round(ms/60000)),kcal:w.kcal||0,src:'Google Health'})});
     S.hist.sort(function(a,b){return a.ts-b.ts});
     var st=Object.assign({},g.steps||{},j.steps||{}),keys=Object.keys(st).sort().slice(-60),st2={};keys.forEach(function(k){st2[k]=st[k]});
-    S.gh={at:Date.now(),tot:(g.tot||0)+add,steps:st2,linked:!!g.linked};refresh();
+    var needHr=(j.notes||[]).indexOf('hr:needs_permission')>-1;S.gh={at:Date.now(),tot:(g.tot||0)+add,steps:st2,linked:!!g.linked,needHr:needHr};refresh();
     var ns=Object.keys(j.steps||{}).length,msg=[];if(add)msg.push(add+' new workout'+(add===1?'':'s'));if(merged)msg.push(merged+' matched to workouts you logged here');
     if(!quiet||add)toast(msg.length?'Imported '+msg.join(' and ')+'.':(ns?'No new workouts. Steps are up to date.':'Connected. Google Health had nothing new from the last 14 days.'),{kind:'ok',title:'Google Health'})
 }

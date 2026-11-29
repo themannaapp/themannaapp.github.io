@@ -18,7 +18,8 @@
 import crypto from 'node:crypto';
 import { cors, supaEnv, bearer, getUser, rpc } from './_supa.js';
 
-const SCOPE = 'https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly';
+// Version 197: also asks for health metrics, so each workout can show a heart rate graph afterwards.
+const SCOPE = 'https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly https://www.googleapis.com/auth/googlehealth.health_metrics_and_measurements.readonly';
 const BASE = 'https://health.googleapis.com/v4/users/me/dataTypes/';
 const BACK_OK = /^https:\/\/(manna-beta-five\.vercel\.app|themannaapp\.github\.io|fimstqrs\.github\.io|[a-z0-9-]+-morningfalls\.vercel\.app)(\/[^#?]*)?$/i;
 
@@ -77,6 +78,7 @@ async function readWorkouts(token, days) {
         type: x.exerciseType || '',
         name: x.displayName || '',
         start,
+        endAt: end || 0,
         ms: Math.round((secs(x.activeDuration) * 1000) || (end > start ? end - start : 0)),
         kcal: Math.round(Number(m.caloriesKcal) || 0),
         km: Math.round((Number(m.distanceMillimeters) || 0) / 1e4) / 100,
@@ -93,6 +95,53 @@ async function readWorkouts(token, days) {
     if (!page) break;
   }
   return out;
+}
+
+// Heart rate during one workout, squeezed into up to 60 evenly spaced points (0 = no reading then).
+// Not live: it is read after the watch has synced, the same as everything else here.
+const HR_POINTS = 60;
+async function readHeartDuring(token, w) {
+  const end = w.start + (w.endAt > w.start ? w.endAt - w.start : w.ms);
+  if (!(end > w.start)) return null;
+  const f = 'heart_rate.sample_time.physical_time >= "' + new Date(w.start).toISOString() + '" AND heart_rate.sample_time.physical_time < "' + new Date(end).toISOString() + '"';
+  const pts = [];
+  let page = '';
+  for (let i = 0; i < 4; i++) {
+    const j = await gget(token, BASE + 'heart-rate/dataPoints?pageSize=5000&filter=' + encodeURIComponent(f) + (page ? '&pageToken=' + encodeURIComponent(page) : ''));
+    for (const p of j.dataPoints || []) {
+      const h = p.heartRate || {};
+      const t = Date.parse((h.sampleTime || {}).physicalTime || '');
+      const bpm = Number(h.beatsPerMinute);
+      if (t && bpm > 0 && bpm < 260) pts.push([t, bpm]);
+    }
+    page = j.nextPageToken;
+    if (!page) break;
+  }
+  if (pts.length < 3) return null;
+  const span = end - w.start, n = Math.min(HR_POINTS, pts.length), sum = new Array(n).fill(0), cnt = new Array(n).fill(0);
+  let max = 0, min = 999, tot = 0;
+  for (const [t, b] of pts) {
+    const k = Math.min(n - 1, Math.max(0, Math.floor((t - w.start) / span * n)));
+    sum[k] += b; cnt[k]++; tot += b;
+    if (b > max) max = b; if (b < min) min = b;
+  }
+  return { hrs: sum.map((x, i) => (cnt[i] ? Math.round(x / cnt[i]) : 0)), hrMax: max, hrMin: min, hrAvg: Math.round(tot / pts.length) };
+}
+async function addHeart(token, workouts, have, notes) {
+  const skip = new Set(Array.isArray(have) ? have.slice(0, 300).map(String) : []);
+  const todo = workouts.filter((w) => !skip.has(w.id)).sort((a, b) => b.start - a.start).slice(0, 15);
+  for (let i = 0; i < todo.length; i += 4) {
+    const res = await Promise.allSettled(todo.slice(i, i + 4).map((w) => readHeartDuring(token, w)));
+    for (let k = 0; k < res.length; k++) {
+      const r = res[k], w = todo[i + k];
+      if (r.status === 'fulfilled' && r.value) { Object.assign(w, r.value); if (!w.hr) w.hr = r.value.hrAvg; }
+      else if (r.status === 'rejected') {
+        // 403 means this sign-in was made before the heart rate permission existed: the app asks to reconnect.
+        if (r.reason && r.reason.code === 403) { notes.push('hr:needs_permission'); return; }
+        notes.push('hr:' + (r.reason && r.reason.message));
+      }
+    }
+  }
 }
 
 async function readSteps(token, days) {
@@ -143,11 +192,12 @@ async function accessFromRefresh(E, rt) {
   if (!r.ok || !j.access_token) { const e = new Error(j.error || 'refresh'); e.code = j.error === 'invalid_grant' ? 'relink' : 'refresh'; throw e; }
   return j.access_token;
 }
-async function readAll(token, days) {
+async function readAll(token, days, have) {
   const result = { ok: true, workouts: [], steps: {}, notes: [] };
   try { result.workouts = await readWorkouts(token, days); } catch (e) { if (e.code === 401) throw Object.assign(new Error('expired'), { expired: true }); result.notes.push('workouts:' + e.message); }
+  try { await addHeart(token, result.workouts, have, result.notes); } catch (e) { result.notes.push('hr:' + e.message); }
   try { result.steps = await readSteps(token, days); } catch (e) { if (e.code === 401) throw Object.assign(new Error('expired'), { expired: true }); result.notes.push('steps:' + e.message); }
-  if (result.notes.length === 2) result.ok = false;
+  if (result.notes.filter((n) => !n.startsWith('hr:')).length === 2) result.ok = false;
   return result;
 }
 
@@ -235,7 +285,7 @@ export default async function handler(req, res) {
           if (e.code === 'relink') { await rpc(env, 'gh_link_del', { p_user: user.id }).catch(() => null); return res.status(200).json({ ok: false, error: 'relink' }); }
           return res.status(200).json({ ok: false, error: 'google' });
         }
-        try { return res.status(200).json(await readAll(at, days)); } catch (e) { return res.status(200).json({ ok: false, error: 'google' }); }
+        try { return res.status(200).json(await readAll(at, days, b.hrHave)); } catch (e) { return res.status(200).json({ ok: false, error: 'google' }); }
       }
       return res.status(400).json({ ok: false, error: 'action' });
     }
@@ -245,8 +295,9 @@ export default async function handler(req, res) {
     res.setHeader('cache-control', 'no-store');
     const result = { ok: true, workouts: [], steps: {}, notes: [] };
     try { result.workouts = await readWorkouts(token, days); } catch (e) { if (e.code === 401) return res.status(401).json({ ok: false, error: 'expired' }); result.notes.push('workouts:' + e.message); }
+    try { await addHeart(token, result.workouts, b.hrHave, result.notes); } catch (e) { result.notes.push('hr:' + e.message); }
     try { result.steps = await readSteps(token, days); } catch (e) { if (e.code === 401) return res.status(401).json({ ok: false, error: 'expired' }); result.notes.push('steps:' + e.message); }
-    if (result.notes.length === 2) result.ok = false;
+    if (result.notes.filter((n) => !n.startsWith('hr:')).length === 2) result.ok = false;
     return res.status(200).json(result);
   }
 
