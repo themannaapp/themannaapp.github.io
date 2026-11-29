@@ -3017,7 +3017,7 @@ html:not(.toon) .is-add{background:var(--accent)!important;color:var(--accent-in
 </div></div></section>
 <section class="ld-end"><div class="ld-w"><h2>Start with today.</h2><p style="margin:0 auto 1.4rem">Setup takes about a minute.</p><div class="ld-cta"><button type="button" class="ld-btn pri" data-act="landstart"><span class="ld-st">Start free</span></button></div></div></section>
 </main>
-<footer class="ld-foot"><div class="ld-w"><span>© 2026 Manna</span><span><button type="button" data-act="landgo" data-k="ld-privacy">Privacy</button> · Support: <span class="ld-mail">themorningfallcorp@gmail.com</span></span></div></footer>
+<footer class="ld-foot"><div class="ld-w"><span id="ld-copy">© 2026 Morningfall Corp.</span><script>(function(){var e=document.getElementById('ld-copy');if(e)e.textContent='© '+new Date().getFullYear()+' Morningfall Corp.'})()</script><span><button type="button" data-act="landgo" data-k="ld-privacy">Privacy</button> · Support: <span class="ld-mail">themorningfallcorp@gmail.com</span></span></div></footer>
 </div>
 <div id="splash" aria-hidden="true"><div class="sp-in"><svg class="sp-ic" viewBox="0 0 48 48"><path fill="currentColor" fill-rule="evenodd" d="M13 40.5V27.6C8.4 25.9 5.6 22.3 5.6 18.1 5.6 11.7 11.7 7 19.1 7h9.8c7.4 0 13.5 4.7 13.5 11.1 0 4.2-2.8 7.8-7.4 9.5v12.9a3.5 3.5 0 0 1-3.5 3.5H16.5a3.5 3.5 0 0 1-3.5-3.5zM22.25 14.6a1.75 1.75 0 0 1 3.5 0v3.9h3.9a1.75 1.75 0 0 1 0 3.5h-3.9v9.4a1.75 1.75 0 0 1-3.5 0V22h-3.9a1.75 1.75 0 0 1 0-3.5h3.9z"/></svg><div class="sp-t">Manna</div><div class="sp-s" id="sp-s">Welcome</div></div></div>
     <div class="topl"><a class="setfab" id="setfab" href="#settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a><button type="button" class="setfab cobtn" data-act="coachopen" aria-label="Ask your coach" title="Coach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18.5 3.5 21l.6-4A8 8 0 1 1 7.4 19.4Z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></svg></button><button type="button" class="ambbtn ambtop" data-act="ambtog" aria-pressed="true" aria-label="Turn background music off" title="Background music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5.5l10-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></button></div>
@@ -4418,6 +4418,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+ {v:190,d:'Nov 29, 2026',t:'Footer update',s:['The welcome page footer now says © Morningfall Corp. instead of Manna.','The year in every footer now updates on its own each new year.']},
  {v:189,d:'Nov 28, 2026',t:'A calmer, car-inspired look',s:['Inspired by the Rivian and Tesla apps: flat cards with fine edges and no heavy shadows.','Tiles look like car control tiles: soft fills, big rounded corners and round icons.','Switches show your choice as a raised tile, like Tesla\'s controls.','Big numbers are lighter and larger, progress bars are thin and flat, and buttons are flat fills.','The bottom bar is minimal, with a small dot under the page you\'re on.','Same fonts as before.']},
  {v:188,d:'Nov 28, 2026',t:'Final matching pass',s:['Tiles and stat boxes inside cards share one soft background and outline.','Grey helper text is one colour everywhere.','List dividers and pop-up corners match the cards.']},
  {v:187,d:'Nov 28, 2026',t:'Even more matching',s:['Big numbers use three sizes only: the streak, section totals (like your daily average, BMI or water %) and tile numbers.','Icons inside buttons and chips are all the same size.','Cards are always the same distance apart, and body text inside cards is one size.','Links are all in your theme colour, without underlines.']},
@@ -4798,7 +4799,7 @@ function onbInput(e){
   o.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();e.target.blur();if(ONB.step!==4&&e.target.id!=='onb-wq')ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='189';
+var heroLast='',APPV='190';
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
 function renderToday(){
   renderHeroArt();
@@ -7587,7 +7588,7 @@ function renderOrder(){
   var v=$('#v-today'),cur=$$('#v-today > [data-w]').map(function(e){return e.dataset.w}).filter(function(k){return dom.indexOf(k)>-1}).join();
   if(cur!==dom.join())dom.forEach(function(k){var e=v.querySelector(':scope > [data-w="'+k+'"]');if(e)v.appendChild(e)});
   v.classList.toggle('reordering',!!S.tedit);
-  var ft=$('#appfoot');if(ft){ft.textContent='Manna · Version '+APPV+(TESTV?' (test)':'')+' · © 2026 Morningfall Corp.';var mv=$('#v-settings');if(mv&&mv.nextElementSibling!==ft)mv.parentNode.insertBefore(ft,mv.nextElementSibling)}
+  var ft=$('#appfoot');if(ft){ft.textContent='Manna · Version '+APPV+(TESTV?' (test)':'')+' · © '+new Date().getFullYear()+' Morningfall Corp.';var mv=$('#v-settings');if(mv&&mv.nextElementSibling!==ft)mv.parentNode.insertBefore(ft,mv.nextElementSibling)}
   ord.forEach(function(k){var e=v.querySelector(':scope > [data-w="'+k+'"]');if(e)e.classList.toggle('whid',!!S.thide[k])});
   var r=$('#t-reorder'),h;
   S.tedit=false;hsRender(ord);
