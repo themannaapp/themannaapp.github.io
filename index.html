@@ -506,6 +506,8 @@ html body:not(#_) #v-session .setform input[type=number]{font-variant-numeric:ta
 [tabindex="-1"]:focus:not(:focus-visible),h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus,h3[tabindex="-1"]:focus{outline:none!important}
 /* Setup shows the real Manna logo */
 .onb-brand svg{width:56px;height:56px;color:var(--accent)}
+.side-coach:has(.pol-kbd){display:flex!important;align-items:center;gap:.55rem;white-space:nowrap}.side-coach .pol-kbd{white-space:nowrap;flex:none;margin-left:auto;padding:.1rem .4rem;border-radius:6px;border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 4%,transparent);color:var(--muted);font:600 .7rem/1.4 var(--f-ui,var(--f-body));letter-spacing:.02em}
+@media (hover:none){.side-coach .pol-kbd{display:none}}
 </style>
 </head><body><title>Manna</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -10654,7 +10656,7 @@ setTimeout(scan,1200);addEventListener('pointerdown',function(e){var b=e.target.
 addEventListener('offline',function(){show(true)});addEventListener('online',function(){show(false)});if(navigator.onLine===false)setTimeout(function(){show(true)},1500)})();</script>
 <script>/* Version 199: keyboard shortcuts on computers. Ctrl+K or Cmd+K opens Coach. / jumps to the search or log box on the page you're on */
 (function(){var mac=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent);
-document.querySelectorAll('[data-act=coachopen]').forEach(function(b){var t=b.getAttribute('title');if(t&&t.indexOf('⌘')<0&&t.indexOf('Ctrl')<0)b.setAttribute('title',t+' ('+(mac?'⌘K':'Ctrl+K')+')')});
+document.querySelectorAll('[data-act=coachopen]').forEach(function(b){var t=b.getAttribute('title');if(t&&t.indexOf('⌘')<0&&t.indexOf('Ctrl')<0)b.setAttribute('title',t+' ('+(mac?'⌘K':'Ctrl+K')+')')});var sc=document.querySelector('.side-coach');if(sc&&!sc.querySelector('kbd')){var k=document.createElement('kbd');k.className='pol-kbd';k.setAttribute('aria-hidden','true');k.textContent=mac?'⌘K':'Ctrl K';sc.appendChild(k)}
 document.addEventListener('keydown',function(e){var t=e.target,typing=t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable);
   if((e.metaKey||e.ctrlKey)&&!e.shiftKey&&!e.altKey&&(e.key==='k'||e.key==='K')){var c=document.getElementById('coach');if(c&&!c.hidden){var i=document.getElementById('co-in');if(i)i.focus()}else{var b=document.querySelector('[data-act=coachopen]');if(b)b.click()}e.preventDefault();return}
   if(e.key==='/'&&!typing&&!e.metaKey&&!e.ctrlKey&&!document.querySelector('.modal:not([hidden])')){var v=[].slice.call(document.querySelectorAll('main>section')).filter(function(x){return !x.hidden&&x.offsetParent})[0];if(!v)return;
