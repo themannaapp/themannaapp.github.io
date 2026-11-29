@@ -52,6 +52,12 @@ async function gpost(token, url, body) {
   return j;
 }
 
+function zoneMins(z) {
+  if (!z || typeof z !== 'object') return null;
+  const o = { light: Math.round(secs(z.lightTime) / 60), mod: Math.round(secs(z.moderateTime) / 60), vig: Math.round(secs(z.vigorousTime) / 60), peak: Math.round(secs(z.peakTime) / 60) };
+  return o.light + o.mod + o.vig + o.peak > 0 ? o : null;
+}
+
 async function readWorkouts(token, days) {
   const from = new Date(Date.now() - days * 864e5);
   const f = 'exercise.interval.civil_start_time >= "' + from.toISOString().slice(0, 10) + 'T00:00:00"';
@@ -76,6 +82,11 @@ async function readWorkouts(token, days) {
         km: Math.round((Number(m.distanceMillimeters) || 0) / 1e4) / 100,
         steps: Math.round(Number(m.steps) || 0),
         hr: Math.round(Number(m.averageHeartRateBeatsPerMinute) || 0),
+        // Version 196: heart rate zones (minutes in each), Active Zone Minutes, climb and VO2 max
+        zones: zoneMins(m.heartRateZoneDurations),
+        azm: Math.round(Number(m.activeZoneMinutes) || 0),
+        climb: Math.round((Number(m.elevationGainMillimeters) || 0) / 1000),
+        vo2: Math.round((Number(m.runVo2Max) || 0) * 10) / 10,
       });
     }
     page = j.nextPageToken;

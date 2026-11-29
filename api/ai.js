@@ -15,6 +15,7 @@ import { lookup } from 'node:dns/promises';
 
 const MAX_PROMPT = 8000;          // characters
 const MAX_IMAGE = 1_600_000;      // characters of base64 (about 1.2 MB)
+const MAX_FILES = 3_400_000;      // all Coach attachments together, base64 (about 2.5 MB; Vercel caps a request near 4.5 MB)
 const PER_IP_DAY = 40;
 const TIMEOUT_MS = 15_000;      // per model call; then the next model is tried            // safety net per server instance, not the user-facing limit
 const hits = new Map();
@@ -165,6 +166,19 @@ function parseJson(text) {
   throw new Error('reply was not JSON');
 }
 
+// Coach attachments: photos, audio, PDFs and plain text.
+const FILE_RE = /^data:(image\/(?:jpeg|png|webp|gif|heic|heif)|audio\/(?:mpeg|mp3|wav|x-wav|aac|ogg|flac|webm|mp4|x-m4a|m4a)|application\/pdf|text\/(?:plain|csv|markdown));base64,([A-Za-z0-9+/=]+)$/;
+function splitFile(dataUrl) {
+  const m = FILE_RE.exec(dataUrl || '');
+  if (!m) return null;
+  let type = m[1];
+  if (type === 'audio/mp3') type = 'audio/mpeg';
+  if (type === 'audio/x-wav') type = 'audio/wav';
+  if (type === 'audio/x-m4a' || type === 'audio/m4a') type = 'audio/mp4';
+  if (type === 'text/csv' || type === 'text/markdown') type = 'text/plain';
+  return { type, data: m[2] };
+}
+
 function splitImage(dataUrl) {
   const m = /^data:(image\/(?:jpeg|png|webp|gif));base64,([A-Za-z0-9+/=]+)$/.exec(dataUrl || '');
   return m ? { type: m[1], data: m[2] } : null;
@@ -177,7 +191,7 @@ const FOOD_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-3.8-fl
 async function askGemini(key, prompt, img, opt) {
   opt = opt || {};
   const parts = [{ text: prompt }];
-  if (img) parts.push({ inline_data: { mime_type: img.type, data: img.data } });
+  for (const f of [].concat(img || [])) parts.push({ inline_data: { mime_type: f.type, data: f.data } });
   const models = process.env.AI_MODEL ? [process.env.AI_MODEL] : (opt.models || GEMINI_MODELS);
   let last;
   for (const model of models) {
@@ -202,14 +216,20 @@ async function askGemini(key, prompt, img, opt) {
   throw last;
 }
 
-async function askClaude(key, prompt, img) {
+async function askClaude(key, prompt, img, opt) {
+  opt = opt || {};
   const model = process.env.AI_MODEL || 'claude-haiku-5-5';
   const content = [];
-  if (img) content.push({ type: 'image', source: { type: 'base64', media_type: img.type, data: img.data } });
+  for (const f of [].concat(img || [])) {
+    if (f.type.startsWith('image/')) content.push({ type: 'image', source: { type: 'base64', media_type: f.type, data: f.data } });
+    else if (f.type === 'application/pdf') content.push({ type: 'document', source: { type: 'base64', media_type: f.type, data: f.data } });
+    else if (f.type === 'text/plain') content.push({ type: 'text', text: 'Attached file:\n' + Buffer.from(f.data, 'base64').toString('utf8').slice(0, 60000) });
+    else throw Object.assign(new Error('audio not supported by Claude'), { code: 'no_audio' });
+  }
   content.push({ type: 'text', text: prompt });
   const r = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
-    signal: AbortSignal.timeout(TIMEOUT_MS),
+    signal: AbortSignal.timeout(opt.timeout || TIMEOUT_MS),
     headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' },
     body: JSON.stringify({ model, max_tokens: 2000, system: SYSTEM, messages: [{ role: 'user', content }] }),
   });
@@ -335,6 +355,16 @@ export default async function handler(req, res) {
     img = splitImage(String(body.image));
     if (!img) return res.status(400).json({ ok: false, code: 'bad_image' });
   }
+  if (Array.isArray(body?.files) && body.files.length) {
+    const list = body.files.slice(0, 4).map(String);
+    if (list.reduce((n, f) => n + f.length, 0) > MAX_FILES) return res.status(413).json({ ok: false, code: 'too_big' });
+    const parts = list.map(splitFile);
+    if (parts.some(p => !p)) return res.status(400).json({ ok: false, code: 'bad_file' });
+    img = (img ? [img] : []).concat(parts);
+  }
+  const hasAudio = [].concat(img || []).some(f => f.type.startsWith('audio/'));
+  const bigJob = Array.isArray(img) ? { timeout: 30_000 } : undefined;
+  if (hasAudio && !gem) return res.status(400).json({ ok: false, code: 'no_audio' });
 
   // Count this use against the person's account before calling the AI.
   let usage = null;
@@ -346,7 +376,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const text = ant ? await askClaude(ant, prompt, img) : await askGemini(gem, prompt, img);
+    const text = ant && !hasAudio ? await askClaude(ant, prompt, img, bigJob) : await askGemini(gem, prompt, img, bigJob);
     const data = parseJson(text);
     return res.status(200).json({ ok: true, data, usage });
   } catch (e) {

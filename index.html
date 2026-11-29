@@ -145,6 +145,108 @@ html:not(.toon) body :is(main,.modal,.sheet) :is(input,select,textarea):focus{bo
 .ld-list li span::first-letter{text-transform:uppercase}
 .ld-list li span::after{content:"."}
 </style>
+<style id="coach2-style">
+/* ---- Version 196: Coach with a chat list (like Claude) and attachments ---- */
+#coach:not(#_) .co-main{display:flex;flex-direction:column;gap:.5rem;flex:1;min-width:0;min-height:0}
+#coach:not(#_) .co-head{gap:.55rem}
+#coach:not(#_) .co-hd p{white-space:nowrap;overflow:hidden}
+#coach:not(#_) #co-sub{overflow:hidden;text-overflow:ellipsis;min-width:0}
+#coach:not(#_) .co-side{display:flex;flex-direction:column;gap:.4rem;min-height:0;background:color-mix(in srgb,var(--field) 55%,var(--surface))}
+#coach:not(#_) .co-sh{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.1rem .2rem .2rem .35rem}
+#coach:not(#_) .co-sh b{font:600 1.05rem/1.2 var(--f-display);color:var(--ink)}
+#coach:not(#_) .co-newb{appearance:none;display:flex;align-items:center;gap:.55rem;width:100%;padding:.62rem .75rem;border-radius:12px;border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));background:var(--surface);color:var(--accent);font:inherit;font-weight:600;font-size:.93rem;cursor:pointer;text-align:left}
+#coach:not(#_) .co-newb svg{width:18px;height:18px;flex:none}
+#coach:not(#_) .co-newb:hover{background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
+#coach:not(#_) .co-rl{margin:.7rem .35rem .15rem;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+#coach:not(#_) .co-cl{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:2px;scrollbar-width:thin;margin:0 -.2rem;padding:0 .2rem}
+#coach:not(#_) .co-none{margin:.3rem .4rem}
+#coach:not(#_) .co-ci{display:flex;align-items:center;gap:2px;border-radius:10px;padding-right:.2rem}
+#coach:not(#_) .co-ci:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+#coach:not(#_) .co-ci.on{background:color-mix(in srgb,var(--accent) 13%,var(--surface))}
+#coach:not(#_) .co-cb{appearance:none;flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:.5rem .55rem;border:0;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer;border-radius:10px}
+#coach:not(#_) .co-ct{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.9rem;font-weight:500}
+#coach:not(#_) .co-ci.on .co-ct{font-weight:600}
+#coach:not(#_) .co-cb small{font-size:.72rem;color:var(--muted)}
+#coach:not(#_) .co-cm{appearance:none;flex:none;min-width:30px;height:30px;padding:0 .3rem;border-radius:8px;border:0;background:transparent;color:var(--muted);display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .15s}
+#coach:not(#_) .co-cm svg{width:15px;height:15px}
+#coach:not(#_) .co-cm:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+#coach:not(#_) .co-ci:hover .co-cm,#coach:not(#_) .co-ci.on .co-cm,#coach:not(#_) .co-cm:focus-visible,#coach:not(#_) .co-cm.sure{opacity:1}
+#coach:not(#_) .co-cm.sure{color:#fff;background:#D93F3F;font-size:.74rem}
+#coach:not(#_) .co-ci.ren{padding:.25rem}
+#coach:not(#_) .co-rin{width:100%;min-width:0;padding:.42rem .55rem;border-radius:8px;border:1px solid var(--accent);background:var(--surface);color:var(--ink);font:inherit;font-size:.9rem;outline:none}
+/* composer, like Claude: text on top, + and send underneath */
+#coach:not(#_) .co-form{flex-direction:column;align-items:stretch;gap:.25rem;padding:.55rem .55rem .5rem;border-radius:22px;flex:none}
+#coach:not(#_) .co-form textarea{padding:.3rem .4rem!important;min-height:2.2rem!important;max-height:10rem;line-height:1.4}
+#coach:not(#_) .co-row{display:flex;align-items:center;gap:.5rem}
+#coach:not(#_) .co-plus{appearance:none;width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;padding:0}
+#coach:not(#_) .co-plus svg{width:18px;height:18px}
+#coach:not(#_) .co-plus:hover{border-color:var(--accent);color:var(--accent)}
+#coach:not(#_) .co-hint{flex:1;min-width:0;font-size:.75rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#coach:not(#_) .co-send{margin-left:auto}
+#coach:not(#_) .co-atts{display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;padding:.1rem .1rem .2rem}
+#coach:not(#_) .co-ac{display:inline-flex;align-items:center;gap:.5rem;flex:none;max-width:230px;padding:.3rem .35rem .3rem .3rem;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:.8rem}
+#coach:not(#_) .co-ac img{width:40px;height:40px;border-radius:8px;object-fit:cover;flex:none;display:block}
+#coach:not(#_) .co-aci{width:40px;height:40px;border-radius:8px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--accent) 12%,var(--surface));color:var(--accent)}
+#coach:not(#_) .co-aci svg{width:20px;height:20px}
+#coach:not(#_) .co-acn{display:flex;flex-direction:column;min-width:0;line-height:1.25;font-weight:500}
+#coach:not(#_) .co-acn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#coach:not(#_) .co-acn small{font-weight:400;color:var(--muted);font-size:.7rem}
+#coach:not(#_) .co-acx{appearance:none;width:24px;height:24px;border-radius:50%;border:0;background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink);cursor:pointer;flex:none;font-size:1rem;line-height:1;padding:0}
+#coach:not(#_) .co-me{align-self:flex-end;display:flex;flex-direction:column;align-items:flex-end;gap:.35rem;max-width:86%}
+#coach:not(#_) .co-me .cb-me{max-width:100%}
+#coach:not(#_) .co-mat{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:flex-end;gap:.35rem}
+#coach:not(#_) .co-mat .co-ac.pic{padding:0;border:0;background:transparent}
+#coach:not(#_) .co-mat .co-ac.pic img{width:132px;height:132px;border-radius:14px;border:1px solid var(--line)}
+#coach:not(#_) .co-mat .co-ac.pic .co-acn{display:none}
+#coach:not(#_) .cocard.co-drop{outline:2px dashed var(--accent);outline-offset:-6px}
+@media (min-width:861px){
+  #coach:not(#_) .cocard{display:grid;grid-template-columns:268px minmax(0,1fr);width:min(1120px,95vw);max-width:none;height:min(86vh,880px);max-height:none;padding:0;gap:0;overflow:hidden}
+  #coach:not(#_) .co-side{padding:1rem .75rem;border-right:1px solid var(--line)}
+  #coach:not(#_) .co-main{padding:.9rem 1.25rem 1rem}
+  #coach:not(#_) .co-list,#coach:not(#_) .co-chips,#coach:not(#_) .co-form,#coach:not(#_) .co-note{width:100%;max-width:760px;margin-inline:auto}
+  #coach:not(#_) .co-list{padding-inline:.3rem}
+  #coach:not(#_) .co-menu,#coach:not(#_) .co-sx,#coach:not(#_) .co-scrim{display:none}
+  #coach:not(#_) .co-hello .co-sugg{grid-template-columns:1fr 1fr;max-width:620px}
+}
+@media (max-width:860px){
+  #coach:not(#_) .cocard{position:relative}
+  #coach:not(#_) .co-side{position:absolute;top:0;bottom:0;left:0;width:min(84%,330px);z-index:6;padding:calc(1rem + env(safe-area-inset-top,0px)) .8rem calc(1rem + env(safe-area-inset-bottom,0px));border-right:1px solid var(--line);box-shadow:8px 0 30px rgba(0,0,0,.18);transform:translateX(-105%);visibility:hidden;transition:transform .28s cubic-bezier(.3,.8,.3,1),visibility 0s .28s;background:var(--surface)}
+  #coach:not(#_) .cocard.side-on .co-side{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.3,.8,.3,1)}
+  #coach:not(#_) .co-scrim{position:absolute;inset:0;z-index:5;background:rgba(10,14,12,.32);opacity:0;pointer-events:none;transition:opacity .2s}
+  #coach:not(#_) .cocard.side-on .co-scrim{opacity:1;pointer-events:auto}
+  #coach:not(#_) .co-cm{opacity:1}
+  #coach:not(#_) .co-hint{font-size:.72rem}
+}
+@media (max-width:380px){#coach:not(#_) .co-hint{display:none}}
+html.rm #coach .co-side,html.rm #coach .co-scrim{transition:none!important}
+</style>
+<style id="topl2-style">
+/* ---- Version 196: the three round buttons at the top (settings, coach, music) on phones: same size, same look, lined up with the page edge and the Manna title ---- */
+@media (max-width:860px){
+  html body:not(#_) .topl{top:calc(env(safe-area-inset-top,0px) + 14px)!important;right:max(16px,calc(env(safe-area-inset-right,0px) + 10px))!important;left:auto!important;gap:8px!important;align-items:center!important}
+  html body:not(#_) .topl::before{height:calc(env(safe-area-inset-top,0px) + 62px)!important}
+  html body:not(#_) .topl :is(.setfab,.ambbtn.ambtop){width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;padding:0!important;margin:0!important;border-radius:50%!important;display:grid!important;place-items:center!important;box-sizing:border-box!important;
+    background:color-mix(in srgb,var(--surface) 88%,transparent)!important;border:1px solid color-mix(in srgb,var(--ink) 11%,transparent)!important;box-shadow:0 1px 2px rgba(20,30,20,.06),0 4px 12px rgba(20,30,20,.06)!important;color:var(--accent)!important;-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3)}
+  html body:not(#_) .topl :is(.setfab,.ambbtn.ambtop) svg{width:19px!important;height:19px!important;display:block}
+  html body:not(#_) .topl .setfab[aria-current=page]{background:var(--accent-soft,color-mix(in srgb,var(--accent) 14%,var(--surface)))!important;border-color:color-mix(in srgb,var(--accent) 35%,transparent)!important}
+  html body:not(#_) .topl .ambbtn.ambtop.off{color:var(--muted)!important}
+  html body:not(#_) .topl .ambbtn.ambtop[aria-pressed=true]{background:color-mix(in srgb,var(--surface) 88%,transparent)!important}
+  html:not(.toon) body:not(#_) #v-today .mhead{min-height:40px!important;padding-top:10px!important;align-items:center!important}
+  html body:not(#_) :is(.subnav,.sctabs){top:calc(env(safe-area-inset-top,0px) + 62px)}
+}
+@media (max-width:360px){html body:not(#_) .topl{gap:6px!important}html body:not(#_) .topl :is(.setfab,.ambbtn.ambtop){width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important}}
+html.toon body:not(#_) .topl :is(.setfab,.ambbtn.ambtop){border:2px solid var(--edge)!important;box-shadow:0 2.5px 0 var(--edge)!important;background:var(--surface)!important}
+</style>
+<style id="hrz-style">
+.hrz{display:flex;flex-direction:column;gap:.3rem;margin-top:.45rem;max-width:420px}
+.hrz-bar{display:flex;height:8px;border-radius:99px;overflow:hidden;gap:2px;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.hrz-bar i{display:block;min-width:4px}
+.hrz-k{display:flex;flex-wrap:wrap;gap:.25rem .75rem;font-size:.72rem;color:var(--muted)}
+.hrz-k span{display:inline-flex;align-items:center;gap:.3rem}
+.hrz-k i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.ghs-z{display:block;width:100%;margin-top:.1rem}
+.hrz-light{background:#9CCB8E}.hrz-mod{background:#F2C14E}.hrz-vig{background:#F08A4B}.hrz-peak{background:#D94848}
+</style>
 </head><body><title>Manna</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preload" href="fonts/changa-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/changa-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -3538,11 +3640,12 @@ html:not(.toon) .is-add{background:var(--accent)!important;color:var(--accent-in
 <div class="modal" id="up" role="dialog" aria-modal="true" aria-labelledby="up-t" hidden><div class="mback" data-act="uplater"></div><div class="mcard upcard" id="up-card"></div></div>
 <div class="modal" id="fp" role="dialog" aria-modal="true" aria-labelledby="fp-t" hidden><div class="mback" data-act="fpclose"></div><div class="mcard fpcard" id="fp-card"></div></div>
 <div class="modal" id="coach" role="dialog" aria-modal="true" aria-labelledby="co-t" hidden><div class="mback" data-act="coachclose"></div><div class="mcard cocard">
-  <div class="co-head"><span class="co-av noemi" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M13 40.5V27.6C8.4 25.9 5.6 22.3 5.6 18.1 5.6 11.7 11.7 7 19.1 7h9.8c7.4 0 13.5 4.7 13.5 11.1 0 4.2-2.8 7.8-7.4 9.5v12.9a3.5 3.5 0 0 1-3.5 3.5H16.5a3.5 3.5 0 0 1-3.5-3.5zM22.25 14.6a1.75 1.75 0 0 1 3.5 0v3.9h3.9a1.75 1.75 0 0 1 0 3.5h-3.9v9.4a1.75 1.75 0 0 1-3.5 0V22h-3.9a1.75 1.75 0 0 1 0-3.5h3.9z" fill="currentColor" fill-rule="evenodd"/></svg></span><div class="co-hd"><h3 id="co-t">Coach</h3><p class="small muted"><span class="co-on"></span>Workouts, food and faith</p></div><button type="button" class="co-ib" data-act="coachnew" aria-label="New chat" title="New chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="co-ib co-x" data-act="coachclose" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+  <aside class="co-side" id="co-side" aria-label="Your chats"><div class="co-sh"><b>Chats</b><button type="button" class="co-ib co-sx" data-act="coside" aria-label="Close chats" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><button type="button" class="co-newb" data-act="coachnew"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>New chat</button><p class="co-rl">Recents</p><div class="co-cl" id="co-cl"></div></aside><div class="co-scrim" data-act="coside" aria-hidden="true"></div><div class="co-main">
+  <div class="co-head"><button type="button" class="co-ib co-menu" data-act="coside" aria-label="Your chats" title="Your chats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button><span class="co-av noemi" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M13 40.5V27.6C8.4 25.9 5.6 22.3 5.6 18.1 5.6 11.7 11.7 7 19.1 7h9.8c7.4 0 13.5 4.7 13.5 11.1 0 4.2-2.8 7.8-7.4 9.5v12.9a3.5 3.5 0 0 1-3.5 3.5H16.5a3.5 3.5 0 0 1-3.5-3.5zM22.25 14.6a1.75 1.75 0 0 1 3.5 0v3.9h3.9a1.75 1.75 0 0 1 0 3.5h-3.9v9.4a1.75 1.75 0 0 1-3.5 0V22h-3.9a1.75 1.75 0 0 1 0-3.5h3.9z" fill="currentColor" fill-rule="evenodd"/></svg></span><div class="co-hd"><h3 id="co-t">Coach</h3><p class="small muted"><span class="co-on"></span><span id="co-sub">Workouts, food and faith</span></p></div><button type="button" class="co-ib" data-act="coachnew" aria-label="New chat" title="New chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="co-ib co-x" data-act="coachclose" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
   <div class="co-list" id="co-list" role="log" aria-live="polite" aria-label="Chat with your coach"></div>
   <div class="co-chips chips" id="co-chips"></div>
-  <form class="co-form" id="co-form" autocomplete="off"><textarea id="co-in" rows="1" maxlength="600" placeholder="Ask your coach…" aria-label="Message your coach" enterkeyhint="send"></textarea><button class="co-send" type="submit" id="co-send" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form>
-  <p class="small muted co-note"><span class="aicost">1 AI use per message · </span>Coach can make mistakes. For health worries, see a doctor.</p>
+  <form class="co-form" id="co-form" autocomplete="off"><div class="co-atts" id="co-atts" hidden></div><textarea id="co-in" rows="1" maxlength="600" placeholder="Ask your coach…" aria-label="Message your coach" enterkeyhint="send"></textarea><div class="co-row"><button type="button" class="co-plus" data-act="coattach" aria-label="Add a photo, audio or file" title="Add a photo, audio or file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><span class="co-hint">Photos, audio, PDFs and notes</span><button class="co-send" type="submit" id="co-send" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><input type="file" id="co-file" multiple accept="image/*,audio/*,.m4a,.mp3,.wav,.pdf,application/pdf,.txt,.csv,.md,text/plain" hidden tabindex="-1" aria-hidden="true"></form>
+  <p class="small muted co-note"><span class="aicost">1 AI use per message · </span>Coach can make mistakes. For health worries, see a doctor.</p></div>
 </div></div>
 <div class="modal" id="wn" role="dialog" aria-modal="true" aria-labelledby="wn-t" hidden><div class="mback" data-act="wnclose"></div><div class="mcard wncard" id="wn-card"></div></div>
 <div class="modal" id="mpt" role="dialog" aria-modal="true" aria-labelledby="mpt-t" hidden><div class="mback" data-act="mptclose"></div><div class="mcard stack mptcard" id="mpt-card"></div></div>
@@ -4268,7 +4371,7 @@ function mkMeal(f,q,via,t){var n={};KEYS.forEach(function(k){n[k]=+(f[k]*q).toFi
 function fmtT(t){if(S.h24||!/^\d\d:\d\d$/.test(t))return t;var h=+t.slice(0,2);return (h%12||12)+':'+t.slice(3)+' '+(h<12?'AM':'PM')}
 function nowTime(){return new Date().toTimeString().slice(0,5)}
 function find(id){return allFoods().filter(function(f){return f.id===id})[0]}
-var PSKIP=['frPending','rplOpen','coachBusy','coachOpen','mpOpen','bpOpen','gSel','raBusy','raMsg','schBusy','schMsg','thPrev','gStep','hsLast','ftSel','mday','goV','recClr','bpAsk','bpAskQ','hEdit','hSel','hDelArm','ntDelArm','gaiBusy','gaiMsg','shaBusy','shaMsg','frConfirm','frEditName','bsel','bpBook','rset','bnote','rplay','shIn','pnOpen','ntBusy','ntMsg','siBusy','siMsg','sdelAsk','siRes','est','aiBusy','aiMsg','cl','sched','votd','photo','ai','pasted','prep','prepMsg','pd','pw','wz','wq','fsel','fq','fshow','msel','edit','wedit','tedit','pedit','goalMsg','coachMsg','rest','fcat','hf','wf','addDay','selW','meals'],prefLast='';
+var PSKIP=['coAtt','coRen','coSide','coDel','frPending','rplOpen','coachBusy','coachOpen','mpOpen','bpOpen','gSel','raBusy','raMsg','schBusy','schMsg','thPrev','gStep','hsLast','ftSel','mday','goV','recClr','bpAsk','bpAskQ','hEdit','hSel','hDelArm','ntDelArm','gaiBusy','gaiMsg','shaBusy','shaMsg','frConfirm','frEditName','bsel','bpBook','rset','bnote','rplay','shIn','pnOpen','ntBusy','ntMsg','siBusy','siMsg','sdelAsk','siRes','est','aiBusy','aiMsg','cl','sched','votd','photo','ai','pasted','prep','prepMsg','pd','pw','wz','wq','fsel','fq','fshow','msel','edit','wedit','tedit','pedit','goalMsg','coachMsg','rest','fcat','hf','wf','addDay','selW','meals'],prefLast='';
 function defaults(){var d=defaults0();try{var p=JSON.parse(localStorage.getItem('manna.prefs.v1')||'null');if(p&&typeof p==='object'){Object.keys(p).forEach(function(k){if(PSKIP.indexOf(k)>-1||!(k in d))return;var a=d[k],b=p[k];if(a===null||b!==null&&typeof a===typeof b&&Array.isArray(a)===Array.isArray(b))d[k]=b});if(p.mealsD===todayStamp()&&Array.isArray(p.meals))d.meals=p.meals;else if(p.mealsD&&Array.isArray(p.meals)&&p.meals.length){d.prevMeals={d:p.mealsD,m:p.meals};if(!d.dayLogs||typeof d.dayLogs!=='object'||Array.isArray(d.dayLogs))d.dayLogs={};if(!d.dayLogs[p.mealsD])d.dayLogs[p.mealsD]=p.meals}}}catch(e){}
   try{dayLogTrim(d)}catch(e){}
   d.hist=(Array.isArray(d.hist)?d.hist:[]).filter(function(x){return x&&!x.sample});
@@ -4318,7 +4421,7 @@ function defaults0(){
     week:'normal',photo:null,verOnly:false,recipe:[],recipes:[],est:estLoad(),cl:clLoad(),
     name:'Friend',uname:'',myPic:'',remFr:true,shaPerDay:'auto',qwOff:0,pnTie:'votd',schAdj:null,schRes:null,saved:{},votd:dayVerse(),pasted:{},themeMode:'plain',version:'BSB',kjv:false,rb:'John',rc:3,waterGoal:64,prevMeals:{d:'',m:[]},hl:{},howC:{},aiLvl:'mid',aiMins:30,gTarget:null,gPace:'steady',gPlan:null,gNote:'',fshare:{workouts:true,meals:false,weight:false},rsz:1,rfont:'serif',rdays:[],pnotes:[],checkin:{d:'',v:''},pnOpen:false,wedit:false,tord:['actions','energy','streak','macros','check','tf','train','strip'],tedit:false,xp:{water:true,streak:true,macros:true,check:true,greet:true,rest:true,wake:true,favs:true,resume:true,top:true},water:{d:'',n:0},favs:{},bm:null,rest:null,readD:'',sess:null,prep:null,pd:{},pw:{},prepMsg:'',wz:0,fu:'g',track:{protein:true,fiber:true,micro:true,sodium:true,fat:true,sugar:false,cal:true},
     sets:{},hist:[],customW:[],selW:'g1',ai:null,notes:null,
-    plans:{},planId:'S1',planNames:{S1:'',S2:'',S3:''},schedList:null,have:['bodyweight','dumbbells'],wf:{access:'all',cat:'all',mu:'all'},addDay:todayIdx(),edit:null,hf:'all',fcat:'all',fsel:null,fq:1,fshow:60,thide:{},pshow:['kcal','workout','protein'],pedit:false,h24:true,glass:true,font:'toon',fontPicked:false,style:'calm',coach:[],gh:null,favs:[],faithPrompts:false,fpV:0,homeV:0,usageOff:false,chRead:{},rplan:null,msel:[]
+    plans:{},planId:'S1',planNames:{S1:'',S2:'',S3:''},schedList:null,have:['bodyweight','dumbbells'],wf:{access:'all',cat:'all',mu:'all'},addDay:todayIdx(),edit:null,hf:'all',fcat:'all',fsel:null,fq:1,fshow:60,thide:{},pshow:['kcal','workout','protein'],pedit:false,h24:true,glass:true,font:'toon',fontPicked:false,style:'calm',coach:null,chats:null,chatId:null,gh:null,favs:[],faithPrompts:false,fpV:0,homeV:0,usageOff:false,chRead:{},rplan:null,msel:[]
   };
   SCHED_T.forEach(function(t){s.plans[t.id]=t.days.slice()});
   s.sched=schedFrom(s);
@@ -4485,7 +4588,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
- {v:196,d:'Nov 29, 2026',t:'Easier to find',s:['The Free and Pro section on the welcome page is clearer about what stays free.','The tutorial on computers: each Next up step can also be done with a Take me there button, so it never gets stuck, and the Settings steps point at the page tabs at the top.','In the tutorial, the Faith highlights fit what they describe: the Bible\'s book picker, the search box, your notes and your saved verses.','On the welcome page, each feature\'s detail now sits on its own line as a proper sentence.','On computers, Settings shows every page by name (You, Look, Body, Data, About) as tabs you can click, instead of dots and arrows. Workouts\' pages work the same way.','The Faith prompts button is gone from setup. You can still turn them on in Settings.','Run setup, Take the tour and What\'s new now sit together in a Getting started card at the very top of Settings, instead of tucked away on different pages.']},
+ {v:196,d:'Nov 29, 2026',t:'Coach gets chats and attachments',s:['Coach looks and works more like Claude. You can keep several chats, switch between them, rename them and delete them. On a computer the chats sit in a list on the left. On a phone, tap the menu button at the top left of Coach.','You can send Coach photos, voice notes or other audio, PDFs and text files with the + button, or by dragging or pasting them in. Coach reads, looks at or listens to each one before it answers, and points out the details it noticed. Try a photo of your plate, a food label or a workout plan.','Workouts from Google Health now show how many minutes you spent in each heart rate zone (Light, Moderate, Hard, Peak), plus Active Zone Minutes, climb and VO2 max when your watch records them. Coach can see your heart rate too.','On phones, the Settings, Coach and Music buttons at the top are now the same size, line up with the Manna title and the edge of the screen, and no longer crowd the Workouts tabs.','The Free and Pro section on the welcome page is clearer about what stays free.','The tutorial on computers: each Next up step can also be done with a Take me there button, so it never gets stuck, and the Settings steps point at the page tabs at the top.','In the tutorial, the Faith highlights fit what they describe: the Bible\'s book picker, the search box, your notes and your saved verses.','On the welcome page, each feature\'s detail now sits on its own line as a proper sentence.','On computers, Settings shows every page by name (You, Look, Body, Data, About) as tabs you can click, instead of dots and arrows. Workouts\' pages work the same way.','The Faith prompts button is gone from setup. You can still turn them on in Settings.','Run setup, Take the tour and What\'s new now sit together in a Getting started card at the very top of Settings, instead of tucked away on different pages.']},
  {v:195,d:'Nov 29, 2026',t:'Faster food logging',s:['Logging food with AI is much faster and more reliable: Manna now asks the quickest AI first and stops waiting on a slow one after a few seconds.']},
  {v:194,d:'Nov 29, 2026',t:'Nicer goal picker',s:['Picking your goals in setup looks better: each goal has its own icon, a tick shows what you chose, and the pace switch and Pick with AI box are tidier.','Foods show regular food emoji again (🍎 🥑 🍳 🍕) instead of drawn icons.','The This week tiles on Home now stretch to fill the card, so labels like Workouts and Food logged stay on one line and the day letters under each tile have room to breathe.']},
  {v:193,d:'Nov 29, 2026',t:'No popup over the tutorial',s:['The new version popup no longer covers the tutorial. It waits until you finish or exit the tutorial, then shows.']},
@@ -5100,7 +5203,8 @@ var SERVER_AI={
     var tokP=accOn()&&typeof authToken==='function'?authToken():Promise.resolve(null);
     return tokP.then(function(t){tok=t;return img?blobUrl(img):null}).then(function(u){
       var h={'content-type':'application/json'};if(tok)h.authorization='Bearer '+tok;
-      return fetch(API+'/api/ai',{method:'POST',headers:h,body:JSON.stringify({prompt:inst,image:u||undefined})});
+      var fl=opts&&Array.isArray(opts.files)&&opts.files.length?opts.files:undefined;
+      return fetch(API+'/api/ai',{method:'POST',headers:h,body:JSON.stringify({prompt:inst,image:u||undefined,files:fl})});
     }).then(function(r){return r.json().catch(function(){return {ok:false,code:'failed'}})}).then(function(j){
       if(j&&j.usage&&accOn())ACC.usage=j.usage;
       if(!j||!j.ok)throw {code:(j&&j.code)||'failed'};
@@ -5110,7 +5214,7 @@ var SERVER_AI={
   },
   limits:function(){return {images:true}}
 };
-function aiErr(code){return code==='food_limit'?'You\'ve logged a lot of food with AI today. Search the food list instead, and AI typing comes back tomorrow.':code==='login'?'Log in under Settings › Account to use AI.':code==='limit'?'You\'ve used today’s '+AI_DAY+' AI uses. They reset at midnight.':code==='nokey'?'AI isn\'t switched on for Manna yet.':code==='rate_limited'?'AI is busy right now. Try again in a minute.':code==='offline'?'You seem to be offline.':code==='too_big'?'That photo is too large. Try another.':code==='timeout'?'AI took too long to answer. Try again.':'AI couldn\'t do that right now. Try again.'}
+function aiErr(code){return code==='food_limit'?'You\'ve logged a lot of food with AI today. Search the food list instead, and AI typing comes back tomorrow.':code==='login'?'Log in under Settings › Account to use AI.':code==='limit'?'You\'ve used today’s '+AI_DAY+' AI uses. They reset at midnight.':code==='nokey'?'AI isn\'t switched on for Manna yet.':code==='rate_limited'?'AI is busy right now. Try again in a minute.':code==='offline'?'You seem to be offline.':code==='too_big'?'That file is too large. Try a smaller one.':code==='no_audio'?'Coach can\'t listen to audio right now. Try a photo or a file.':code==='bad_file'?'Coach can\'t open that kind of file. Try a photo, audio, PDF or text file.':code==='timeout'?'AI took too long to answer. Try again.':'AI couldn\'t do that right now. Try again.'}
 function getSample(){return getSample0().then(aiWrap)}
 function getSample0(){
   try{if(typeof claude!=='undefined'&&claude.use)return Promise.resolve(claude.use('sample')).catch(function(){return location.protocol==='file:'?null:SERVER_AI})}catch(e){}
@@ -7739,8 +7843,8 @@ function ghStatsPaint(){var e=$('#st-gh');if(!e)return;var g=S.gh,G=S.hist.filte
   if(sv.length)h+='<div class="ghs-steps" role="img" aria-label="Steps for the last 14 days">'+days.map(function(x){var n=x[1]||0;return '<div title="'+x[0].toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})+': '+n.toLocaleString()+' steps"><span class="bx"><i style="height:'+Math.max(3,Math.round(n/mx*64))+'px"'+(best&&x===best?' class="best"':'')+'></i></span><em>'+x[0].toLocaleDateString(undefined,{weekday:'narrow'})+'</em></div>'}).join('')+'</div>'
     +(best?'<p class="small muted" style="margin:0">Best day: '+best[0].toLocaleDateString(undefined,{weekday:'long'})+', '+best[1].toLocaleString()+' steps</p>':'');
   var L=G.slice().sort(function(a,b){return b.ts-a.ts}).slice(0,8);
-  if(L.length)h+='<span class="stt-k">Imported workouts</span><ul class="ghs-list">'+L.map(function(x){var m=[];m.push(Math.max(1,Math.round((x.ms||0)/6e4))+' min');if(x.km)m.push(dist(x.km));if(x.kcal&&!hide)m.push(Math.round(x.kcal)+' kcal');if(x.hr)m.push('<span class="ghs-hr noemi">♥</span> '+x.hr+' bpm');if(x.steps)m.push(x.steps.toLocaleString()+' steps');
-      return '<li><span class="ghs-n"><b>'+esc(x.name||'Workout')+'</b>'+(x.src2?' <span class="ghs-m">Matched</span>':'')+'<small>'+new Date(x.ts).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})+' · '+new Date(x.ts).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})+'</small></span><span class="ghs-v">'+m.join(' · ')+'</span></li>'}).join('')+'</ul>'
+  if(L.length)h+='<span class="stt-k">Imported workouts</span><ul class="ghs-list">'+L.map(function(x){var m=[];m.push(Math.max(1,Math.round((x.ms||0)/6e4))+' min');if(x.km)m.push(dist(x.km));if(x.kcal&&!hide)m.push(Math.round(x.kcal)+' kcal');if(x.hr)m.push('<span class="ghs-hr noemi">♥</span> '+x.hr+' bpm');if(x.azm)m.push(x.azm+' AZM');if(x.steps)m.push(x.steps.toLocaleString()+' steps');
+      return '<li><span class="ghs-n"><b>'+esc(x.name||'Workout')+'</b>'+(x.src2?' <span class="ghs-m">Matched</span>':'')+'<small>'+new Date(x.ts).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})+' · '+new Date(x.ts).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})+'</small></span><span class="ghs-v">'+m.join(' · ')+'</span>'+(x.zones?'<span class="ghs-z">'+hrZoneBar(x.zones)+'</span>':'')+'</li>'}).join('')+'</ul>'
     +(G.length>8?'<a class="small" href="#history">All '+G.length+' in History ›</a>':'');
   else h+='<p class="small muted" style="margin:0">No workouts imported yet. Steps still show above.</p>';
   if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h}}
@@ -8319,8 +8423,15 @@ var ACT={
   fpfav:function(b){var id=b.dataset.id;if(!Array.isArray(S.favs))S.favs=[];var i=S.favs.indexOf(id);if(i>-1){S.favs.splice(i,1);toast('Removed from favourites.')}else{S.favs.unshift(id);S.favs=S.favs.slice(0,24);toast('Added to favourites. Find it in Quick add.',{kind:'ok',icon:'⭐'})}fpRender()},
   fpsavemeal:function(){var ms=FP.list.map(fpFind).filter(Boolean);if(!ms.length||FP.saved)return;var nm=ms.length===1?ms[0].name:'';if(saveMealFrom(ms,nm)){FP.saved=true;fpRender()}},
   coachopen:function(){coachOpen()},
-  coachclose:function(){S.coachOpen=false;modalHide($('#coach'));document.body.classList.remove('modal-open')},
-  coachnew:function(){if(S.coachBusy)return;S.coach=[];coachRender();toast('Started a new chat.')},
+  coachclose:function(){if(S.coSide&&matchMedia('(max-width:860px)').matches){S.coSide=false;coSideRender();return}S.coachOpen=false;modalHide($('#coach'));document.body.classList.remove('modal-open')},
+  coachnew:function(){var c=coCur();S.coSide=false;S.coRen=null;if(c.msgs.length){var n={id:coId(),title:'',msgs:[],at:Date.now()};coChats().unshift(n);S.chatId=n.id}coachRender();prefSave();setTimeout(function(){var i=$('#co-in');if(i)i.focus({preventScroll:true})},60)},
+  coachpick:function(b){S.chatId=b.dataset.id;S.coSide=false;S.coRen=null;S.coDel=null;coachRender();prefSave()},
+  coachren:function(b){S.coRen=b.dataset.id;S.coDel=null;coSideRender()},
+  coachdel:function(b){var id=b.dataset.id;if(S.coDel!==id){S.coDel=id;coSideRender();setTimeout(function(){if(S.coDel===id){S.coDel=null;coSideRender()}},4000);return}
+    if(S.coachBusy===id)return;S.coDel=null;S.chats=coChats().filter(function(c){return c.id!==id});if(S.chatId===id)S.chatId=null;coachRender();prefSave();toast('Chat deleted.')},
+  coside:function(){S.coSide=!S.coSide;coSideRender()},
+  coattach:function(){var f=$('#co-file');if(f)f.click()},
+  coattrm:function(b){S.coAtt=(S.coAtt||[]).filter(function(a){return a.id!==b.dataset.id});coAttRender()},
   coachchip:function(b){coachSend(b.dataset.q)},
   styleset:function(b){S.style=b.dataset.k==='cartoon'?'cartoon':'calm';toast(S.style==='cartoon'?'Cartoon style is on.':'Calm style is on.')},
   fontset:function(b){var k=b.dataset.k;S.font=k==='classic'?'classic':'toon';S.fontPicked=true;toast(S.font==='classic'?'Classic font is on.':'Hoop Havoc font is on.')},
@@ -8877,13 +8988,13 @@ function coFacts(){var f={};try{var T=targets(),t=totals();f.name=(S.name&&S.nam
   f.age=S.age||null;f.sex=S.sex||null;f.heightCm=S.height||null;f.weightKg=S.weight||null;f.targets={kcal:T.kcal,protein_g:T.protein,carbs_g:T.carb,fat_g:T.fat};
   f.today={date:new Date().toDateString(),local_time:new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}),eaten_kcal:Math.round(t.kcal||0),protein_g:Math.round(t.p||0),foods:(S.meals||[]).slice(-12).map(function(m){return m.name+(m.q&&m.q!==1?' x'+m.q:'')}),water:wQ(waterN())+' of '+wQ(S.waterGoal||64)};
   try{var pl=remPlan(),ti=todayIdx();f.today.scheduledWorkout=pl[ti]||'rest or nothing planned'}catch(e){}
-  f.last7days=weekFacts();f.recentWorkouts=(S.hist||[]).filter(function(h){return !h.sample}).slice(-5).map(function(h){return {name:h.name,date:new Date(h.ts).toDateString(),minutes:Math.round((h.ms||0)/60000),sets:h.sets||0}});
+  f.last7days=weekFacts();f.recentWorkouts=(S.hist||[]).filter(function(h){return !h.sample}).slice(-5).map(function(h){var o={name:h.name,date:new Date(h.ts).toDateString(),minutes:Math.round((h.ms||0)/60000),sets:h.sets||0};if(h.hr)o.avgHeartRate=h.hr;if(h.zones)o.heartRateZoneMinutes=h.zones;if(h.azm)o.activeZoneMinutes=h.azm;if(h.kcal)o.kcal=Math.round(h.kcal);if(h.km)o.km=h.km;return o});
   f.injury=S.area&&S.area!=='none'?(function(){try{var a=AREAS.filter(function(x){return x[0]===S.area})[0];return (a?a[1]:S.area)+', pain '+(S.pain||0)+'/10'}catch(e){return S.area}})():'none';
   f.ill=!!S.ill;f.allergies=Object.keys(S.allergy||{}).filter(function(k){return S.allergy[k]});f.usesManna=S.focus&&typeof S.focus==='object'?Object.keys(S.focus).filter(function(k){return S.focus[k]}):null}catch(e){}return f}
-function coPrompt(){var hist=(S.coach||[]).filter(function(m){return !m.err}).slice(-12);
+function coPrompt(att){var hist=(coCur().msgs||[]).filter(function(m){return !m.err}).slice(-12);att=att||[];
   return ['You\'re Coach, the friendly personal coach inside Manna, a faith-friendly app for workouts, food and Bible reading.',
     'Talk like a warm, upbeat friend who knows training and nutrition well. Plain everyday words, short sentences, no jargon.',
-    'Keep replies short: usually 2 to 5 sentences, or a short list when steps help. Never more than about 150 words.',
+    att.length?'The person attached '+att.map(function(a){return 'a '+({image:'photo',audio:'voice or audio recording',pdf:'PDF',text:'text file'}[a.kind]||'file')+' ("'+String(a.name).slice(0,60)+'")'}).join(', ')+' to their last message. Look at every attachment carefully before answering and base your advice on what is actually in it: read the text, numbers, labels and portions in photos; listen to the whole recording and answer what is said; read documents fully. Mention the specific details you saw or heard. If something can\'t be made out, say so plainly instead of guessing. Keep it under about 250 words.':'Keep replies short: usually 2 to 5 sentences, or a short list when steps help. Never more than about 150 words.',
     'Use what you know about the person below to make answers specific. If you need more to answer well, ask one short question back.',
     'Faith: you can share a fitting Bible verse (Berean Standard Bible wording, with the reference) when it helps or when asked, without preaching.',
     'Safety: never diagnose, never give medicine doses, and suggest a doctor for pain, injury, illness or anything worrying. Never push extreme diets, very low calories, fasting for weight loss or exercising through sharp pain. Never shame food or bodies.'+(S.hideNums?' This person hides food numbers: don\'t mention calories or grams.':'')+(S.age>0&&S.age<18?' This person is under 18: never suggest weight loss, calorie cutting or body changes. Focus on fun, strength, sleep, eating enough and feeling good, and suggest they talk with a parent or doctor about health worries.':'')+(S.faithPrompts!==true?' They turned faith prompts off: only bring up the Bible if they ask.':''),
@@ -8891,32 +9002,88 @@ function coPrompt(){var hist=(S.coach||[]).filter(function(m){return !m.err}).sl
     'If someone talks about hurting themselves or being in crisis, answer with care and urge them to call or text 988 (US) or their local emergency number right away.',
     'Use the person\'s units ('+(S.units==='lb'?'pounds, ounces':'kilograms, millilitres')+').',
     'About the person (JSON): '+JSON.stringify(coFacts()),
-    'The chat so far:',hist.map(function(m){return (m.r==='me'?'Person: ':'Coach: ')+String(m.t).slice(0,700)}).join('\n'),
+    'The chat so far:',hist.map(function(m){return (m.r==='me'?'Person: ':'Coach: ')+(m.att&&m.att.length?'['+m.att.map(function(a){return 'attached '+a.k+': '+String(a.n).slice(0,40)}).join(', ')+'] ':'')+String(m.t).slice(0,700)}).join('\n'),
     'Reply with JSON only: {"reply": "your message (use \\n for new lines and - for list items)", "chips": [up to 3 short follow-up questions the person might tap next, each under 7 words]}'].join('\n').slice(-7800)}
-function coachRender(){var L=$('#co-list');if(!L)return;var h='',nm=(S.name&&S.name!=='Friend')?S.name:'';
-  var empty=!(S.coach||[]).length;
-  if(empty)h+='<div class="co-hello"><span class="co-av big noemi" aria-hidden="true">'+(($('.co-head .co-av')||{}).innerHTML||'')+'</span><h4>Hi'+(nm?' '+esc(nm):'')+', how can I help?</h4><p class="small muted">Ask about your training, your meals or your faith. I can see your recent workouts and food.</p><div class="co-sugg">'+CO_CHIPS.map(function(c,i){return '<button type="button" class="co-sg" data-act="coachchip" data-q="'+esc(c)+'"><span class="co-sgi">'+['🏋️','🍽️','⏱️','📖'][i%4]+'</span><span>'+esc(c)+'</span><span class="co-sga" aria-hidden="true">›</span></button>'}).join('')+'</div></div>';
-  else h+='<div class="cb cb-ai"><p>Hey'+(nm?' '+esc(nm):'')+'! I\'m your coach. Ask me anything about your workouts, food or faith.</p></div>';
-  (S.coach||[]).forEach(function(m){h+='<div class="cb '+(m.r==='me'?'cb-me':'cb-ai')+(m.err?' cb-err':'')+'">'+(m.r==='me'?'<p>'+esc(m.t).replace(/\n/g,'<br>')+'</p>':coFmt(m.t))+'</div>'});
-  if(S.coachBusy)h+='<div class="cb cb-ai cb-typing" aria-label="Coach is typing"><i></i><i></i><i></i></div>';
-  L.innerHTML=h;var last=(S.coach||[]).slice(-1)[0],ch=S.coachBusy?[]:(last&&last.r==='ai'&&!last.err&&last.chips&&last.chips.length?last.chips:[]);
-  var C=$('#co-chips');if(C)C.innerHTML=ch.map(function(c){return '<button type="button" class="chip" data-act="coachchip" data-q="'+esc(c)+'">'+esc(c)+'</button>'}).join('');
-  var sb=$('#co-send');if(sb)sb.disabled=!!S.coachBusy;
+/* Version 196: Coach keeps several chats, like Claude, and takes photos, audio, PDFs and text files. */
+function coId(){return 'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function coChats(){if(!Array.isArray(S.chats))S.chats=[];var old=S.coach;if(Array.isArray(old)&&!old.length)S.coach=null;
+  /* the single chat from before Version 196 becomes the first saved chat */
+  if(Array.isArray(old)&&old.length&&!S.chats.some(function(c){return c.msgs===old})){S.chats.push({id:coId(),title:coAutoTitle(old),msgs:old.slice(),at:(old[old.length-1]||{}).at||Date.now()});S.coach=null}
+  S.chats=S.chats.filter(function(c){return c&&c.id&&Array.isArray(c.msgs)});return S.chats}
+function coAutoTitle(msgs){var m=(msgs||[]).filter(function(x){return x.r==='me'})[0];if(!m)return '';var t=String(m.t||'').replace(/\s+/g,' ').trim();if(!t&&m.att&&m.att[0])t=m.att[0].n||'Attachment';t=t.replace(/^(hey|hi|hello)( coach)?[,!. ]+/i,'');t=t.charAt(0).toUpperCase()+t.slice(1);return t.length>38?t.slice(0,36).replace(/\s+\S*$/,'')+'…':t}
+function coCur(){var L=coChats(),c=null;for(var i=0;i<L.length;i++)if(L[i].id===S.chatId){c=L[i];break}
+  if(!c){c=L.slice().sort(function(x,y){return (y.at||0)-(x.at||0)})[0]||null;if(!c){c={id:coId(),title:'',msgs:[],at:Date.now()};L.unshift(c)}S.chatId=c.id}
+  return c}
+function coAgo(t){var d=(Date.now()-(t||0))/6e4;if(d<1)return 'Just now';if(d<60)return Math.round(d)+' min ago';d/=60;if(d<24)return Math.round(d)+' h ago';d/=24;if(d<2)return 'Yesterday';if(d<7)return Math.round(d)+' days ago';try{return new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric'})}catch(e){return ''}}
+var CO_IC={image:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="10" r="2" fill="currentColor"/><path d="M4 18l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',audio:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',pdf:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v5h5M9.5 13h6M9.5 16.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'};CO_IC.text=CO_IC.pdf;
+function coAttHtml(a,rm){return '<span class="co-ac'+(a.thumb||a.th?' pic':'')+'">'+((a.thumb||a.th)?'<img src="'+esc(a.thumb||a.th)+'" alt="">':'<span class="co-aci">'+(CO_IC[a.kind||a.k]||CO_IC.pdf)+'</span>')+'<span class="co-acn">'+esc(a.name||a.n||'File')+(a.size?'<small>'+(a.size>1048576?(a.size/1048576).toFixed(1)+' MB':Math.max(1,Math.round(a.size/1024))+' KB')+'</small>':'')+'</span>'+(rm?'<button type="button" class="co-acx" data-act="coattrm" data-id="'+esc(a.id)+'" aria-label="Remove '+esc(a.name)+'">×</button>':'')+'</span>'}
+function coSideRender(){var E=$('#co-cl');if(!E)return;var cur=coCur(),L=coChats().filter(function(c){return c.msgs.length||c.id===cur.id}).sort(function(x,y){return (y.at||0)-(x.at||0)});
+  var shown=L.filter(function(c){return c.msgs.length});
+  E.innerHTML=shown.length?shown.map(function(c){var on=c.id===cur.id,t=c.title||coAutoTitle(c.msgs)||'New chat';
+    if(S.coRen===c.id)return '<div class="co-ci on ren"><input class="co-rin" data-id="'+esc(c.id)+'" value="'+esc(t)+'" maxlength="60" aria-label="Chat name"></div>';
+    return '<div class="co-ci'+(on?' on':'')+'"><button type="button" class="co-cb" data-act="coachpick" data-id="'+esc(c.id)+'"'+(on?' aria-current="true"':'')+'><span class="co-ct">'+esc(t)+'</span><small>'+esc(coAgo(c.at))+'</small></button>'+
+      '<button type="button" class="co-cm" data-act="coachren" data-id="'+esc(c.id)+'" aria-label="Rename chat" title="Rename"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>'+
+      '<button type="button" class="co-cm'+(S.coDel===c.id?' sure':'')+'" data-act="coachdel" data-id="'+esc(c.id)+'" aria-label="'+(S.coDel===c.id?'Tap again to delete':'Delete chat')+'" title="'+(S.coDel===c.id?'Tap again to delete':'Delete')+'">'+(S.coDel===c.id?'<b>Delete?</b>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>')+'</button></div>'}).join(''):'<p class="co-none small muted">Your chats show up here.</p>';
+  var ri=E.querySelector('.co-rin');if(ri){ri.focus();ri.select()}
+  var T=$('#co-sub');if(T)T.textContent=cur.msgs.length?(cur.title||coAutoTitle(cur.msgs)||'New chat'):'Workouts, food and faith';
+  var cc=$('#coach .cocard');if(cc)cc.classList.toggle('side-on',!!S.coSide)}
+function coAttRender(){var A=$('#co-atts');if(!A)return;var L=S.coAtt||[];A.innerHTML=L.map(function(a){return coAttHtml(a,true)}).join('');A.hidden=!L.length;
+  var sb=$('#co-send'),i=$('#co-in');if(sb)sb.disabled=!!S.coachBusy;if(i)i.placeholder=L.length?'Ask about '+(L.length>1?'these':'this')+'…':'Ask your coach…'}
+function coachRender(){var L=$('#co-list');if(!L)return;var c=coCur(),M=c.msgs,h='',nm=(S.name&&S.name!=='Friend')?S.name:'';
+  var empty=!M.length;
+  if(empty)h+='<div class="co-hello"><span class="co-av big noemi" aria-hidden="true">'+(($('.co-head .co-av')||{}).innerHTML||'')+'</span><h4>Hi'+(nm?' '+esc(nm):'')+', how can I help?</h4><p class="small muted">Ask about your training, your meals or your faith. Add a photo of your plate, a food label, a workout plan or a voice note with <b>+</b>.</p><div class="co-sugg">'+CO_CHIPS.map(function(q,i){return '<button type="button" class="co-sg" data-act="coachchip" data-q="'+esc(q)+'"><span class="co-sgi">'+['🏋️','🍽️','⏱️','📖'][i%4]+'</span><span>'+esc(q)+'</span><span class="co-sga" aria-hidden="true">›</span></button>'}).join('')+'</div></div>';
+  M.forEach(function(m){var at=m.att&&m.att.length?'<div class="co-mat">'+m.att.map(function(a){return coAttHtml(a,false)}).join('')+'</div>':'';
+    if(m.r==='me')h+='<div class="co-me">'+at+(m.t?'<div class="cb cb-me"><p>'+esc(m.t).replace(/\n/g,'<br>')+'</p></div>':'')+'</div>';
+    else h+='<div class="cb cb-ai'+(m.err?' cb-err':'')+'">'+coFmt(m.t)+'</div>'});
+  if(S.coachBusy===c.id)h+='<div class="cb cb-ai cb-typing" aria-label="Coach is typing"><i></i><i></i><i></i></div>';
+  L.innerHTML=h;var last=M.slice(-1)[0],ch=S.coachBusy?[]:(last&&last.r==='ai'&&!last.err&&last.chips&&last.chips.length?last.chips:[]);
+  var C=$('#co-chips');if(C)C.innerHTML=ch.map(function(q){return '<button type="button" class="chip" data-act="coachchip" data-q="'+esc(q)+'">'+esc(q)+'</button>'}).join('');
+  coAttRender();coSideRender();
   requestAnimationFrame(function(){L.scrollTop=L.scrollHeight})}
-function coachSend(text){text=String(text||'').trim().slice(0,600);if(!text||S.coachBusy)return;
-  if(!Array.isArray(S.coach))S.coach=[];S.coach.push({r:'me',t:text,at:Date.now()});S.coachBusy=true;var inp=$('#co-in');if(inp){inp.value='';inp.style.height=''}coachRender();prefSave();
-  var t0=Date.now();
-  getSample().then(function(sm){if(!sm)throw {code:'nokey'};return sm.json(coPrompt(),{modelTier:'quick'})}).then(function(r){
+function coachSend(text){text=String(text||'').trim().slice(0,600);var att=(S.coAtt||[]).slice();if((!text&&!att.length)||S.coachBusy)return;
+  var c=coCur();if(!text)text='';
+  c.msgs.push({r:'me',t:text,att:att.length?att.map(function(a){return {k:a.kind,n:a.name,th:a.thumb||''}}):undefined,at:Date.now()});c.at=Date.now();if(!c.title)c.title=coAutoTitle(c.msgs);
+  S.coAtt=[];S.coachBusy=c.id;var inp=$('#co-in');if(inp){inp.value='';inp.style.height=''}coachRender();prefSave();
+  var t0=Date.now(),img=null,files=[];att.forEach(function(a){if(a.kind==='image'&&!img&&a.blob)img=a.blob;else files.push(a.url)});
+  var pr=coPrompt(att);
+  getSample().then(function(sm){if(!sm)throw {code:'nokey'};return sm.json(pr,{modelTier:att.length?'smart':'quick',images:img?[img]:undefined,files:files.length?files:undefined})}).then(function(r){
     var rep=String(r&&(r.reply||r.message||r.text)||'').trim();if(!rep)throw {code:'failed'};
-    S.coach.push({r:'ai',t:rep.slice(0,1500),chips:(Array.isArray(r.chips)?r.chips:[]).slice(0,3).map(function(x){return String(x).slice(0,60)}).filter(Boolean),at:Date.now()});
-    try{aiLogAdd('coach',true,'',Date.now()-t0)}catch(e){}
-  }).catch(function(e){S.coach.push({r:'ai',t:aiErr(e&&e.code),err:1,at:Date.now()});try{aiLogAdd('coach',false,e&&e.code,Date.now()-t0)}catch(x){}})
-  .then(function(){S.coach=S.coach.slice(-40);S.coachBusy=false;coachRender();prefSave();try{sfxPop&&sfxPop('more')}catch(e){}})}
-function coachOpen(q){S.coachOpen=true;coachRender();modalOpen($('#coach'));document.body.classList.add('modal-open');if(q)coachSend(q);else setTimeout(function(){var i=$('#co-in');if(i&&matchMedia('(hover:hover)').matches)i.focus({preventScroll:true})},120)}
-(function(){var f=document.getElementById('co-form'),i=document.getElementById('co-in');if(!f||!i)return;
+    c.msgs.push({r:'ai',t:rep.slice(0,2200),chips:(Array.isArray(r.chips)?r.chips:[]).slice(0,3).map(function(x){return String(x).slice(0,60)}).filter(Boolean),at:Date.now()});
+    try{aiLogAdd('coach',true,att.length?att.map(function(a){return a.kind}).join('+'):'',Date.now()-t0)}catch(e){}
+  }).catch(function(e){c.msgs.push({r:'ai',t:aiErr(e&&e.code),err:1,at:Date.now()});if(att.length&&!(S.coAtt||[]).length)S.coAtt=att;try{aiLogAdd('coach',false,e&&e.code,Date.now()-t0)}catch(x){}})
+  .then(function(){var k=c.msgs.slice(-40);c.msgs.length=0;Array.prototype.push.apply(c.msgs,k);c.at=Date.now();S.coachBusy=false;coChats().sort(function(x,y){return (y.at||0)-(x.at||0)});S.chats=S.chats.slice(0,30);S.chats.forEach(function(ch,ci){if(ci>=5)ch.msgs.forEach(function(m){if(m.att)m.att.forEach(function(x){if(x.th)x.th=''})})});coachRender();prefSave();try{sfxPop&&sfxPop('more')}catch(e){}})}
+/* Attachments: photos are shrunk on the phone first, text files are read as text, audio and PDFs go as they are. */
+var CO_MAXB=3300000;
+function coKind(f){var t=(f.type||'').toLowerCase(),n=(f.name||'').toLowerCase();
+  if(/^image\//.test(t)||/\.(jpe?g|png|webp|gif|heic|heif)$/.test(n))return 'image';
+  if(/^audio\//.test(t)||/\.(mp3|m4a|wav|aac|ogg|oga|flac|webm|opus)$/.test(n))return 'audio';
+  if(t==='application/pdf'||/\.pdf$/.test(n))return 'pdf';
+  if(/^text\//.test(t)||/\.(txt|csv|md|json|tsv)$/.test(n))return 'text';return ''}
+function coAudioType(f){var t=(f.type||'').toLowerCase(),n=(f.name||'').toLowerCase();if(/m4a|mp4|aac/.test(t)||/\.m4a$/.test(n))return /aac/.test(t)||/\.aac$/.test(n)?'audio/aac':'audio/mp4';if(/mpeg|mp3/.test(t)||/\.mp3$/.test(n))return 'audio/mpeg';if(/wav/.test(t)||/\.wav$/.test(n))return 'audio/wav';if(/ogg|opus/.test(t)||/\.(ogg|oga|opus)$/.test(n))return 'audio/ogg';if(/flac/.test(t)||/\.flac$/.test(n))return 'audio/flac';if(/webm/.test(t)||/\.webm$/.test(n))return 'audio/webm';return 'audio/mpeg'}
+function coShrink(f,max,q){return new Promise(function(ok,no){var u=URL.createObjectURL(f),im=new Image();im.onload=function(){var w=im.naturalWidth,h=im.naturalHeight,k=Math.min(1,max/Math.max(w,h));var cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(w*k));cv.height=Math.max(1,Math.round(h*k));var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);cv.toBlob(function(b){b?ok(b):no()},'image/jpeg',q)};im.onerror=function(){URL.revokeObjectURL(u);no()};im.src=u})}
+function coB64Text(t){try{return 'data:text/plain;base64,'+btoa(unescape(encodeURIComponent(t)))}catch(e){return ''}}
+function coAddFiles(list){if(!Array.isArray(S.coAtt))S.coAtt=[];var room=3-S.coAtt.length;list=Array.prototype.slice.call(list||[]);
+  if(!list.length)return;if(room<=0){toast('You can add up to 3 files to one message.',{kind:'warn'});return}
+  if(list.length>room)toast('Only the first '+room+' were added. You can add up to 3 files to one message.',{kind:'warn'});
+  list.slice(0,room).forEach(function(f){var k=coKind(f),id=coId(),nm=String(f.name||({image:'Photo',audio:'Recording',pdf:'Document',text:'Notes'}[k]||'File')).slice(0,80);
+    if(!k){toast('Coach can\'t open '+nm+'. Try a photo, audio, PDF or text file.',{kind:'warn'});return}
+    var used=S.coAtt.reduce(function(n,a){return n+(a.url||'').length},0);
+    var fail=function(msg){toast(msg||('Couldn\'t read '+nm+'.'),{kind:'warn'})},add=function(a){a.id=id;a.kind=k;a.name=nm;a.size=a.size||f.size;if(used+(a.url||'').length>CO_MAXB)return fail('That’s too much to send at once. Try a smaller or shorter file.');S.coAtt.push(a);coAttRender()};
+    if(k==='image')coShrink(f,1400,.85).then(function(b){return Promise.all([blobUrl(b),coShrink(b,160,.7).then(blobUrl)]).then(function(r){add({url:r[0],thumb:r[1],blob:b,size:b.size})})}).catch(function(){if(f.size>2400000)return fail(nm+' is too large. Try a smaller photo.');blobUrl(f).then(function(u){add({url:u.replace(/^data:[^;]*;/,'data:'+(/heic|heif/i.test(f.type+f.name)?'image/heic':'image/jpeg')+';')})}).catch(function(){fail()})});
+    else if(k==='text'){if(f.size>400000)return fail(nm+' is too long. Try a shorter file.');f.text().then(function(t){add({url:coB64Text(String(t).slice(0,60000))})}).catch(function(){fail()})}
+    else{if(f.size>2400000)return fail(nm+' is too large. Coach can take '+(k==='audio'?'recordings up to about 2 minutes':'files up to 2.4 MB')+'.');blobUrl(f).then(function(u){add({url:u.replace(/^data:[^;]*;/,'data:'+(k==='pdf'?'application/pdf':coAudioType(f))+';')})}).catch(function(){fail()})}})}
+function coachOpen(q){S.coachOpen=true;S.coSide=false;coachRender();modalOpen($('#coach'));document.body.classList.add('modal-open');if(q)coachSend(q);else setTimeout(function(){var i=$('#co-in');if(i&&matchMedia('(hover:hover)').matches)i.focus({preventScroll:true})},120)}
+(function(){var f=document.getElementById('co-form'),i=document.getElementById('co-in'),fi=document.getElementById('co-file'),cl=document.getElementById('co-cl');if(!f||!i)return;
   f.addEventListener('submit',function(e){e.preventDefault();coachSend(i.value)});
-  i.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();coachSend(i.value)}});
-  i.addEventListener('input',function(){i.style.height='';i.style.height=Math.min(120,i.scrollHeight)+'px'})})();
+  i.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(hover:hover)').matches){e.preventDefault();coachSend(i.value)}});
+  i.addEventListener('input',function(){i.style.height='';i.style.height=Math.min(160,i.scrollHeight)+'px'});
+  i.addEventListener('paste',function(e){var it=e.clipboardData&&e.clipboardData.files;if(it&&it.length){e.preventDefault();coAddFiles(it)}});
+  if(fi)fi.addEventListener('change',function(){coAddFiles(fi.files);fi.value=''});
+  var card=document.querySelector('#coach .cocard');if(card){['dragenter','dragover'].forEach(function(ev){card.addEventListener(ev,function(e){if(e.dataTransfer&&Array.prototype.indexOf.call(e.dataTransfer.types||[],'Files')>-1){e.preventDefault();card.classList.add('co-drop')}})});
+    card.addEventListener('dragleave',function(e){if(e.target===card)card.classList.remove('co-drop')});card.addEventListener('drop',function(e){card.classList.remove('co-drop');if(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files.length){e.preventDefault();coAddFiles(e.dataTransfer.files)}})}
+  if(cl){var done=function(inp,keep){var id=inp.dataset.id,v=inp.value.replace(/\s+/g,' ').trim().slice(0,60);S.coRen=null;if(keep&&v)coChats().forEach(function(c){if(c.id===id)c.title=v});coSideRender();prefSave()};
+    cl.addEventListener('keydown',function(e){var t=e.target;if(!t.classList||!t.classList.contains('co-rin'))return;if(e.key==='Enter'){e.preventDefault();done(t,true)}else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();done(t,false)}});
+    cl.addEventListener('focusout',function(e){var t=e.target;if(t.classList&&t.classList.contains('co-rin')&&S.coRen)done(t,true)})}})();
 function recapMake(){if(RCP.busy)return;RCP={busy:true,msg:''};mkOpen('recap','Your week',function(){return {done:!RCP.busy,err:RCP.msg}});
   getSample().then(function(sm){if(!sm)throw {code:'nokey'};
     var f=weekFacts(),pr='You\'re a warm, encouraging fitness and nutrition coach in a faith-friendly app. Here is the person\'s last 7 days as JSON:\n'+JSON.stringify(f)+'\nWrite a short weekly recap. Be specific to the numbers, kind and honest, never shaming. Return JSON only: {"headline": string (max 8 words), "wins": [2 or 3 short strings], "watch": string (one thing to work on, or empty), "tip": string (one practical tip for next week, one sentence)}.';
@@ -9680,7 +9847,9 @@ function intPaint(){var e=$('#gh-box');if(!e)return;var g=S.gh,h='<div class="ap
       if(days.some(function(x){return x[1]!=null}))h+='<div class="gh-steps" role="img" aria-label="Steps for the last 7 days">'+days.map(function(x){var n=x[1]||0;return '<div><b>'+(n>=1000?(Math.round(n/100)/10)+'k':n)+'</b><span class="bx"><i style="height:'+Math.max(3,Math.round(n/mx*56))+'px"></i></span>'+x[0].toLocaleDateString(undefined,{weekday:'narrow'})+'</div>'}).join('')+'</div>'}
     h+='<div class="row"><button class="btn primary" data-act="ghconnect"'+(GH.busy?' disabled':'')+'>'+(GH.busy?'Importing…':g&&g.linked?'Check now':g&&g.at?(ghTok()?'Check for new workouts':'Import again'):'Connect and import')+'</button>'+(g&&g.at?'<button class="btn" data-act="ghforget">Disconnect</button>':'')+'</div>'}
   if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h}}
-function ghMetrics(x){var b=[];if(x.km)b.push((S.units==='lb'?(Math.round(x.km*0.621371*100)/100)+' mi':x.km+' km'));if(x.kcal&&!S.hideNums)b.push(Math.round(x.kcal)+' kcal');if(x.hr)b.push('avg heart rate '+x.hr+' bpm');if(x.steps)b.push(x.steps.toLocaleString()+' steps');return b.length?'<p class="small" style="margin:.2rem 0 0">'+(x.src2?'From '+esc(x.src2)+': ':'')+b.join(' · ')+'</p>':''}
+function hrZoneBar(z){if(!z)return '';var t=(z.light||0)+(z.mod||0)+(z.vig||0)+(z.peak||0);if(!t)return '';var P=[['light','Light',z.light],['mod','Moderate',z.mod],['vig','Hard',z.vig],['peak','Peak',z.peak]].filter(function(p){return p[2]>0});
+  return '<span class="hrz" role="img" aria-label="Heart rate zones: '+P.map(function(p){return p[2]+' min '+p[1].toLowerCase()}).join(', ')+'"><span class="hrz-bar">'+P.map(function(p){return '<i class="hrz-'+p[0]+'" style="flex:'+p[2]+'"></i>'}).join('')+'</span><span class="hrz-k">'+P.map(function(p){return '<span><i class="hrz-'+p[0]+'"></i>'+p[1]+' '+p[2]+'m</span>'}).join('')+'</span></span>'}
+function ghMetrics(x){var b=[];if(x.km)b.push((S.units==='lb'?(Math.round(x.km*0.621371*100)/100)+' mi':x.km+' km'));if(x.kcal&&!S.hideNums)b.push(Math.round(x.kcal)+' kcal');if(x.hr)b.push('avg heart rate '+x.hr+' bpm');if(x.azm)b.push(x.azm+' Active Zone Minutes');if(x.climb)b.push((S.units==='lb'?Math.round(x.climb*3.281)+' ft':x.climb+' m')+' climbed');if(x.vo2)b.push('VO2 max '+x.vo2);if(x.steps)b.push(x.steps.toLocaleString()+' steps');return b.length||x.zones?'<p class="small" style="margin:.2rem 0 0">'+(x.src2?'From '+esc(x.src2)+': ':'')+b.join(' · ')+'</p>'+hrZoneBar(x.zones):''}
 function ghTok(){try{var t=JSON.parse(sessionStorage.getItem('manna.gh.tok')||'null');if(t&&t.exp>Date.now()+60000)return t.at}catch(e){}return null}
 function ghConnect(){if(!ghReady()){toast('Google Health isn\'t switched on for this site yet.');return}
   if(S.gh&&S.gh.linked){ghSync(false);return}
@@ -9708,12 +9877,12 @@ function ghApply(j,quiet){
     var add=0,merged=0,today=new Date().toDateString(),g=S.gh||{tot:0,steps:{}};
     (j.workouts||[]).forEach(function(w){if(!w.start)return;var ms=w.ms||0,end=w.start+ms;
       var have=S.hist.filter(function(h){return h.gid===w.id})[0];
-      if(have){have.hr=w.hr||have.hr;have.kcal=w.kcal||have.kcal;have.km=w.km||have.km;have.steps=w.steps||have.steps;return}
+      if(have){have.hr=w.hr||have.hr;have.kcal=w.kcal||have.kcal;have.km=w.km||have.km;have.steps=w.steps||have.steps;if(w.zones)have.zones=w.zones;if(w.azm)have.azm=w.azm;if(w.climb)have.climb=w.climb;if(w.vo2)have.vo2=w.vo2;return}
       /* Already logged in Manna at the same time? Add Google's numbers to it instead of making a copy */
       var twin=S.hist.filter(function(h){if(h.gid||h.sample)return false;var e2=h.ts,s2=h.ts-(h.ms||0),ov=Math.min(end,e2)-Math.max(w.start,s2);return ov>0&&ov>=0.5*Math.min(Math.max(ms,60000),Math.max(h.ms||0,60000))})[0];
-      if(twin){twin.gid=w.id;twin.hr=w.hr||twin.hr;twin.kcal=twin.kcal||w.kcal||undefined;twin.km=twin.km||w.km||0;twin.steps=w.steps||twin.steps;twin.src2='Google Health';merged++;return}
+      if(twin){twin.gid=w.id;twin.hr=w.hr||twin.hr;twin.kcal=twin.kcal||w.kcal||undefined;twin.km=twin.km||w.km||0;twin.steps=w.steps||twin.steps;if(w.zones)twin.zones=w.zones;if(w.azm)twin.azm=w.azm;if(w.climb)twin.climb=w.climb;if(w.vo2)twin.vo2=w.vo2;twin.src2='Google Health';merged++;return}
       var nm=ghName(w);
-      S.hist.push({id:'g'+(uid++)+Date.now().toString(36),wid:null,name:nm.n,cat:nm.cat,ts:end||w.start,ms:ms,sets:0,vol:0,unit:S.units,km:w.km||0,kcal:w.kcal||undefined,hr:w.hr||0,steps:w.steps||0,src:'Google Health',gid:w.id,imported:true});add++;
+      S.hist.push({id:'g'+(uid++)+Date.now().toString(36),wid:null,name:nm.n,cat:nm.cat,ts:end||w.start,ms:ms,sets:0,vol:0,unit:S.units,km:w.km||0,kcal:w.kcal||undefined,hr:w.hr||0,steps:w.steps||0,zones:w.zones||undefined,azm:w.azm||undefined,climb:w.climb||undefined,vo2:w.vo2||undefined,src:'Google Health',gid:w.id,imported:true});add++;
       if(new Date(end).toDateString()===today)S.imported.push({d:todayStamp(),name:nm.n,min:Math.max(1,Math.round(ms/60000)),kcal:w.kcal||0,src:'Google Health'})});
     S.hist.sort(function(a,b){return a.ts-b.ts});
     var st=Object.assign({},g.steps||{},j.steps||{}),keys=Object.keys(st).sort().slice(-60),st2={};keys.forEach(function(k){st2[k]=st[k]});
