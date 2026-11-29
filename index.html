@@ -452,9 +452,9 @@ html:not(.rm) .pol-bump{animation:polBump .45s cubic-bezier(.3,1.5,.5,1)}
 @keyframes polBump{40%{transform:scale(1.08)}}
 .wk-t>b,.yd-meta>b,.ghs-tiles b{display:inline-block;transform-origin:left center}
 /* Week in review link on the This week card: a small soft pill, like Read the chapter */
-html body:not(#_) :is(.wkr-open,.card .row.spread>.seelink){appearance:none;border:0;display:inline-flex;align-items:center;min-height:32px;padding:0 .8rem;border-radius:999px;background:color-mix(in srgb,var(--accent) 12%,var(--surface));color:var(--accent);font:600 .82rem var(--f-ui,var(--f-body));cursor:pointer}
-@media (hover:hover){html body:not(#_) :is(.wkr-open,.card .row.spread>.seelink):hover{background:color-mix(in srgb,var(--accent) 20%,var(--surface))}}
-@media (pointer:coarse){html body:not(#_) :is(.wkr-open,.card .row.spread>.seelink){min-height:38px}}
+html body:not(#_) :is(.wkr-open,#t-energy .seelink,.card .row.spread .seelink,.card .sh>a.small,.card .row.spread>a.small){appearance:none;text-decoration:none!important;gap:.25rem;white-space:nowrap;border:0!important;display:inline-flex;align-items:center;min-height:32px;padding:0 .8rem;border-radius:999px;background:color-mix(in srgb,var(--accent) 12%,var(--surface))!important;opacity:1!important;color:var(--accent);font:600 .82rem var(--f-ui,var(--f-body))!important;cursor:pointer}
+@media (hover:hover){html body:not(#_) :is(.wkr-open,#t-energy .seelink,.card .row.spread .seelink,.card .sh>a.small,.card .row.spread>a.small):hover{background:color-mix(in srgb,var(--accent) 20%,var(--surface))!important}}
+@media (pointer:coarse){html body:not(#_) :is(.wkr-open,.card .row.spread .seelink){min-height:38px}}
 /* Today's progress and the streak card: content sits in the middle of the card when it's taller than it needs to be */
 @media (min-width:861px){html body:not(#_) #t-energy{display:flex;flex-direction:column}html body:not(#_) #t-energy>.prog{margin-block:auto}
   html body:not(#_) #t-streak{justify-content:center}}
@@ -3764,7 +3764,7 @@ html:not(.toon) .is-add{background:var(--accent)!important;color:var(--accent-in
       </div></div>
       <div class="swpage" data-name="Body" data-ic="body"><div class="grid2">
         <div class="card stack" id="g-goals">
-          <div class="row spread"><h3 style="margin:0" id="g-h">Goals</h3><span class="badge">🎯</span></div>
+          <div class="row spread"><h3 style="margin:0" id="g-h">Goals</h3></div>
           <div class="stack" id="g-pick"></div>
           <div class="stack" id="g-opts">
           <div id="g-cur"></div>
