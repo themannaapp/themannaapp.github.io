@@ -418,6 +418,34 @@ html body:not(#_) .card .savedempty .bmk{display:inline-flex;opacity:.7}
 /* 20. Hover lift for tappable tiles on computers */
 @media (hover:hover){html:not(.rm) :is(.gs-tile,.co-sg,.mrow,.hsum):hover{transform:translateY(-1px)}}
 </style>
+<style id="wkr-style">
+#wkr .wkrcard{max-width:460px;display:flex;flex-direction:column;gap:.85rem}
+.wkr-top{display:flex;justify-content:space-between;align-items:flex-start;gap:.6rem}
+.wkr-top h3{margin:.15rem 0 0;font-size:1.45rem}
+.wkr-top .co-ib{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
+.wkr-tiles{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+.wkr-tiles>div{display:flex;flex-direction:column;gap:.1rem;padding:.8rem .9rem;border-radius:16px;background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.wkr-tiles b{font:700 1.7rem/1.1 var(--f-ui,var(--f-body));font-variant-numeric:tabular-nums}
+.wkr-tiles span{font-size:.8rem;color:var(--muted)}
+.wkr-d{font-size:.72rem;color:var(--muted);margin-top:.15rem}.wkr-d.up{color:var(--ok,#2E7D46)}.wkr-d.dn{color:#C0573E}
+.wkr-bars{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;height:118px;align-items:end;padding:.2rem 0}
+.wkr-bars>span{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px}
+.wkr-bars i{display:block;width:100%;max-width:30px;border-radius:8px 8px 4px 4px;background:color-mix(in srgb,var(--ink) 10%,transparent);flex:none}
+.wkr-bars .on i{background:color-mix(in srgb,var(--accent) 70%,transparent)}
+.wkr-bars .best i{background:var(--accent)}
+.wkr-bars b{font-size:.72rem;color:var(--muted);font-weight:600}
+.wkr-bars em{position:absolute;bottom:-2px;right:calc(50% - 15px);width:7px;height:7px;border-radius:50%;background:#3fbf6a}
+html:not(.rm) #wkr:not([hidden]) .wkr-bars i{animation:wkrGrow .7s cubic-bezier(.2,.8,.2,1) both;transform-origin:bottom}
+html:not(.rm) #wkr:not([hidden]) .wkr-bars span:nth-child(2) i{animation-delay:.04s}html:not(.rm) #wkr:not([hidden]) .wkr-bars span:nth-child(3) i{animation-delay:.08s}html:not(.rm) #wkr:not([hidden]) .wkr-bars span:nth-child(4) i{animation-delay:.12s}html:not(.rm) #wkr:not([hidden]) .wkr-bars span:nth-child(5) i{animation-delay:.16s}html:not(.rm) #wkr:not([hidden]) .wkr-bars span:nth-child(6) i{animation-delay:.2s}html:not(.rm) #wkr:not([hidden]) .wkr-bars span:nth-child(7) i{animation-delay:.24s}
+@keyframes wkrGrow{from{transform:scaleY(0)}to{transform:none}}
+.wkr-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.5rem}
+.wkr-l li{display:flex;gap:.6rem;align-items:flex-start;font-size:.9rem;line-height:1.45}
+.wkr-l li>span{flex:none;width:1.4rem;text-align:center}.wkr-l li>p{margin:0;flex:1;min-width:0}
+.wkr-v{margin:0;padding:.8rem 1rem;border-radius:14px;background:color-mix(in srgb,var(--accent) 9%,var(--surface));font:italic 1rem/1.5 var(--f-display,Georgia,serif);color:var(--ink)}
+.wkr-v cite{display:block;margin-top:.3rem;font:600 .78rem var(--f-ui,var(--f-body));font-style:normal;color:var(--accent)}
+.wkr-b{display:flex;gap:.5rem;flex-wrap:wrap}.wkr-b .btn.primary{flex:1}
+.wkr-open{white-space:nowrap}
+</style>
 </head><body><title>Manna</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preload" href="fonts/changa-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/changa-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -3823,6 +3851,7 @@ html:not(.toon) .is-add{background:var(--accent)!important;color:var(--accent-in
 <div class="modal" id="rpk" role="dialog" aria-modal="true" aria-labelledby="rpk-t" hidden><div class="mback" data-act="rpclose"></div><div class="mcard stack rpkcard" id="rpk-card"></div></div>
 <div class="modal" id="svm" role="dialog" aria-modal="true" aria-labelledby="svm-t" hidden><div class="mback" data-act="svmclose"></div><div class="mcard stack svmcard"><div class="row spread"><h3 id="svm-t" style="margin:0">Save as a meal</h3><button class="btn sm" data-act="svmclose">Close</button></div><p class="small muted" style="margin:0">Tick what's in it. Next time it's one tap.</p><ul class="list" id="svm-list"></ul><label class="vh-only" for="svm-name">Meal name</label><input type="text" id="svm-name" placeholder="Name it, like Usual breakfast" autocomplete="off"><div class="row"><button class="btn primary" data-act="svmsave" id="svm-go">Save meal</button><span class="small muted" id="svm-sum"></span></div></div></div>
 <div class="modal" id="bcm" role="dialog" aria-modal="true" aria-labelledby="bcm-t" hidden><div class="mback" data-act="bcclose"></div><div class="mcard bccard"><div class="row spread"><h3 id="bcm-t" style="margin:0">Scan a barcode</h3><button class="btn sm" data-act="bcclose">Close</button></div><div class="bcview"><video id="bc-vid" playsinline muted></video><div class="bcframe" aria-hidden="true"><i></i></div></div><p class="small muted" id="bc-msg" aria-live="polite" style="margin:0;text-align:center">Point your camera at the barcode.</p><div class="row"><label class="vh-only" for="bc-num">Barcode number</label><input type="text" id="bc-num" inputmode="numeric" pattern="[0-9]*" maxlength="14" placeholder="Or type the barcode number" style="flex:1;min-width:min(10rem,100%)"><button class="btn primary" data-act="bcfind">Look up</button></div><p class="small muted" style="margin:0">Food facts from Open Food Facts, a free food database.</p></div></div>
+<div class="modal" id="wkr" role="dialog" aria-modal="true" aria-labelledby="wkr-t" hidden><div class="mback" data-act="wkrclose"></div><div class="mcard wkrcard" id="wkr-card"></div></div>
 <div class="modal" id="shortm" role="dialog" aria-modal="true" aria-labelledby="shortm-t" hidden><div class="mback" data-act="shortclose"></div><div class="mcard shortcard" id="shortm-card"></div></div>
 <div class="modal" id="prom" role="dialog" aria-modal="true" aria-labelledby="prom-t" hidden><div class="mback" data-act="proclose"></div><div class="mcard procard" id="prom-card"></div></div>
 <div class="modal" id="shm" role="dialog" aria-modal="true" aria-labelledby="shm-t" hidden><div class="mback" data-act="shmclose"></div><div class="mcard shcard" id="shm-card"></div></div>
@@ -4759,6 +4788,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+ {v:198,d:'Nov 29, 2026',t:'Week in review',s:['New: Week in review. Tap Recap on the This week card on Home (it says Week in review on Sundays and Mondays) to see your workouts and active minutes compared with last week, a chart of each day, your best day, food, protein, heart rate and steps, plus a verse for the week.','From the recap, tap Plan next week with Coach and Coach will help you set 3 simple goals for next week.']},
  {v:197,d:'Nov 29, 2026',t:'Heart rate graphs and Log in',s:['A big polish pass across the whole app. Buttons and chips press in gently when you tap them, the page tab highlight glides to the tab you pick, and open-and-close sections slide in.','On phones, Eat / Drink / Diary / Recipes and the other page tabs slide away when you scroll down and come back when you scroll up.','On phones, small buttons, chips, tabs and links are easier to tap, and iPhone no longer flashes grey when you tap.','Small text is never tiny anymore, and grey helper text is a little darker so it\'s easier to read.','Getting started in Settings is a tidy list on phones. The This week tiles fill the card on tablets and computers.','Upload now has a picture icon and Scan barcode has a barcode icon. On computers, the music button matches the phone one.','Empty sections, like Saved workouts and Quick add, all look the same. Section dots no longer cover buttons, and Coach\'s message box has one clean outline.','Focus outlines only show when you use a keyboard, not after you tap.','Workouts from Google Health now show a graph of your heart rate from start to finish, with your average and highest heart rate. It appears after the workout once your watch has synced. It isn\'t live.','If you connected Google Health before this update, tap Reconnect on the Google Health card once so Manna can read heart rate.','You can log in from the welcome page: tap Log in at the top, or under Start free. In the app, a Sign in tile sits in the Getting started card at the top of Settings until you\'re signed in.']},
  {v:196,d:'Nov 29, 2026',t:'Coach gets chats and attachments',s:['Coach looks and works more like Claude. You can keep several chats, switch between them, rename them and delete them. On a computer the chats sit in a list on the left. On a phone, tap the menu button at the top left of Coach.','You can send Coach photos, voice notes or other audio, PDFs and text files with the + button, or by dragging or pasting them in. Coach reads, looks at or listens to each one before it answers, and points out the details it noticed. Try a photo of your plate, a food label or a workout plan.','Workouts from Google Health now show how many minutes you spent in each heart rate zone (Light, Moderate, Hard, Peak), plus Active Zone Minutes, climb and VO2 max when your watch records them. Coach can see your heart rate too.','The This week card on Home is a tidy 2 by 2 grid. Labels like Food logged and Steps a day show in full, and the day letters always fit inside their tile.','On phones, the Settings, Coach and Music buttons at the top are now the same size, line up with the Manna title and the edge of the screen, and no longer crowd the Workouts tabs.','The Free and Pro section on the welcome page is clearer about what stays free.','The tutorial on computers: each Next up step can also be done with a Take me there button, so it never gets stuck, and the Settings steps point at the page tabs at the top.','In the tutorial, the Faith highlights fit what they describe: the Bible\'s book picker, the search box, your notes and your saved verses.','On the welcome page, each feature\'s detail now sits on its own line as a proper sentence.','On computers, Settings shows every page by name (You, Look, Body, Data, About) as tabs you can click, instead of dots and arrows. Workouts\' pages work the same way.','The Faith prompts button is gone from setup. You can still turn them on in Settings.','Run setup, Take the tour and What\'s new now sit together in a Getting started card at the very top of Settings, instead of tucked away on different pages.']},
  {v:195,d:'Nov 29, 2026',t:'Faster food logging',s:['Logging food with AI is much faster and more reliable: Manna now asks the quickest AI first and stops waiting on a slow one after a few seconds.']},
@@ -5148,7 +5178,7 @@ function onbInput(e){
   o.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();e.target.blur();if(ONB.step!==4&&e.target.id!=='onb-wq')ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='197';
+var heroLast='',APPV='198';
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
 function renderToday(){
   renderHeroArt();
@@ -9164,6 +9194,37 @@ function weekFacts(){var now=Date.now(),wk=S.hist.filter(function(h){return !h.s
   var avg=function(f){return days.length?Math.round(days.reduce(function(a,x){return a+(x[f]||0)},0)/days.length):0};
   return {workouts:wk.map(function(h){return {day:new Date(h.ts).toLocaleDateString('en-US',{weekday:'short'}),name:h.name,mins:Math.round((h.ms||0)/60000),cat:h.cat||'',prs:(h.prs||[]).length}}),
     foodDaysLogged:days.length,avgCalories:avg('k'),avgProtein:avg('p'),calorieTarget:T.kcal,proteinTarget:T.protein,streak:streakDays(),goal:S.goal}}
+/* ---------- Version 198: Week in review ---------- */
+function wkrData(){var now=Date.now(),D=864e5,ymd=function(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)};
+  var H=S.hist.filter(function(h){return !h.sample}),wk=H.filter(function(h){return h.ts>now-7*D}),pw=H.filter(function(h){return h.ts>now-14*D&&h.ts<=now-7*D});
+  var mins=function(L){return L.reduce(function(a,h){return a+Math.round((h.ms||0)/6e4)},0)},FD=S.foodDays||{},days=[],best=null,steps=[];
+  for(var i=6;i>=0;i--){var d=new Date(now-i*D),k=ymd(d),d0=new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime(),m=wk.filter(function(h){return h.ts>=d0&&h.ts<d0+D}).reduce(function(a,h){return a+Math.round((h.ms||0)/6e4)},0);
+    days.push({d:d,m:m,f:FD[k]&&FD[k].k>0?FD[k]:null});if(m&&(!best||m>best.m))best={d:d,m:m};var st=S.gh&&S.gh.steps&&S.gh.steps[k];if(st)steps.push(st)}
+  var fd=days.filter(function(x){return x.f}),avg=function(f){return fd.length?Math.round(fd.reduce(function(a,x){return a+(x.f[f]||0)},0)/fd.length):0},hr=wk.filter(function(h){return h.hr>0});
+  return {wk:wk,n:wk.length,pn:pw.length,mins:mins(wk),pmins:mins(pw),days:days,best:best,food:fd.length,kcal:avg('k'),prot:avg('p'),T:targets(),streak:streakDays(),
+    hr:hr.length?Math.round(hr.reduce(function(a,h){return a+h.hr},0)/hr.length):0,steps:steps.length?Math.round(steps.reduce(function(a,b){return a+b},0)/steps.length):0}}
+function wkrRender(){var e=$('#wkr-card');if(!e)return;var w=wkrData(),hide=S.hideNums,now=new Date(),st=new Date(now.getTime()-6*864e5),fmt=function(d){return d.toLocaleDateString(undefined,{month:'short',day:'numeric'})};
+  var delta=function(a,b,u){if(!b&&!a)return '';var d=a-b;return '<small class="wkr-d '+(d>0?'up':d<0?'dn':'')+'">'+(d>0?'▲ '+d:d<0?'▼ '+(-d):'Same as')+(d?' '+u+' vs last week':' last week')+'</small>'};
+  var mx=Math.max.apply(null,w.days.map(function(x){return x.m}).concat([1]));
+  var bars='<div class="wkr-bars" role="img" aria-label="Active minutes each day">'+w.days.map(function(x){return '<span class="'+(x.m?'on':'')+(w.best&&x.d===w.best.d?' best':'')+'"><i style="height:'+Math.max(6,Math.round(x.m/mx*100))+'%"></i><b>'+x.d.toLocaleDateString(undefined,{weekday:'narrow'})+'</b>'+(x.f?'<em title="Food logged"></em>':'')+'</span>'}).join('')+'</div>';
+  var lines=[];
+  if(w.best)lines.push('<li><span aria-hidden="true">🏅</span><p>Best day: <b>'+w.best.d.toLocaleDateString(undefined,{weekday:'long'})+'</b>, '+w.best.m+' active minutes.</p></li>');
+  if(focusOn('food')&&!hide)lines.push('<li><span aria-hidden="true">🍽️</span><p>'+(w.food?'You logged food on <b>'+w.food+' of 7 days</b>. Average <b>'+w.kcal.toLocaleString()+' kcal</b> (goal '+w.T.kcal.toLocaleString()+') and <b>'+w.prot+' g protein</b> (goal '+w.T.protein+' g).':'No food logged this week. Even one meal a day helps you see patterns.')+'</p></li>');
+  if(w.hr)lines.push('<li><span aria-hidden="true">❤️</span><p>Average workout heart rate: <b>'+w.hr+' bpm</b>.</p></li>');
+  if(w.steps)lines.push('<li><span aria-hidden="true">👟</span><p>About <b>'+w.steps.toLocaleString()+' steps</b> a day.</p></li>');
+  if(w.streak)lines.push('<li><span aria-hidden="true">🔥</span><p>You\'re on a <b>'+w.streak+'-day</b> streak.</p></li>');
+  var vs=FINV[Math.floor(now.getTime()/(7*864e5))%FINV.length];
+  e.innerHTML='<div class="wkr-top"><div><p class="eyebrow">Week in review · '+esc(fmt(st))+' – '+esc(fmt(now))+'</p><h3 id="wkr-t">'+(w.n>=4?'A strong week':w.n?'Steady progress':'A fresh start')+'</h3></div><button type="button" class="co-ib" data-act="wkrclose" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>'
+   +'<div class="wkr-tiles"><div><b>'+w.n+'</b><span>workout'+(w.n===1?'':'s')+'</span>'+delta(w.n,w.pn,'')+'</div><div><b>'+(hide?'•••':w.mins)+'</b><span>active minutes</span>'+(hide?'':delta(w.mins,w.pmins,'min'))+'</div></div>'
+   +bars+(lines.length?'<ul class="wkr-l">'+lines.join('')+'</ul>':'')
+   +'<blockquote class="wkr-v"><span id="wkr-vt">'+esc(vs)+'</span></blockquote>'
+   +'<div class="wkr-b"><button type="button" class="btn primary" data-act="wkrcoach">Plan next week with Coach</button><button type="button" class="btn" data-act="wkrclose">Done</button></div>';
+  try{var vt=verseText(vs)||(typeof KJV!=='undefined'&&KJV[refKey(vs)]?{text:KJV[refKey(vs)]}:null);var x=$('#wkr-vt');if(x)x.innerHTML=vt&&vt.text?'“'+esc(String(vt.text).trim())+'” <cite>— '+esc(vs)+'</cite>':'<cite>'+esc(vs)+'</cite>'}catch(err){}}
+Object.assign(ACT,{
+  wkropen:function(){wkrRender();modalOpen($('#wkr'));document.body.classList.add('modal-open')},
+  wkrclose:function(){modalHide($('#wkr'));document.body.classList.remove('modal-open')},
+  wkrcoach:function(){modalHide($('#wkr'));var w=wkrData();setTimeout(function(){coachOpen('Here\'s my week: '+w.n+' workouts, '+w.mins+' active minutes'+(focusOn('food')?', food logged on '+w.food+' of 7 days, average protein '+w.prot+' g':'')+'. Help me plan next week with 3 simple goals.')},250)}
+});
 /* ---------- Coach: chat with AI about workouts, food and faith (Version 178) ---------- */
 var CO_CHIPS=['What should I work on today?','How is my eating this week?','Give me a quick 15-minute workout','A verse for when I\'m tired'];
 function coFmt(t){var h=esc(String(t||'')).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');var L=h.split(/\n/),o='',ul=false;
@@ -9970,7 +10031,7 @@ function weekRender(){var e=$('#t-week');if(!e)return;var now=Date.now(),D=864e5
   else if(food&&!S.hideNums&&wf.foodDaysLogged&&wf.avgProtein<T.protein*.75){tip='Protein is low. Add eggs, yogurt, beans or chicken to a meal.';btn=''}
   else if(fit&&wk.length>=5){tip='Strong week. Plan a rest day to recover.'}
   else tip='A steady week. Keep doing the small things.';
-  var h='<div class="row spread"><h3>This week</h3></div>'+(t?'<div class="wk-grid" style="--wk-n:'+Math.max(1,(t.match(/class="wk-t /g)||[]).length)+'">'+t+'</div>':'')+'<div class="wk-tip"><span aria-hidden="true">💡</span><div><p>'+esc(tip)+'</p>'+(btn?'<div class="row">'+btn+'</div>':'')+'</div></div>';
+  var h='<div class="row spread"><h3>This week</h3><button type="button" class="seelink wkr-open" data-act="wkropen">'+([0,1].indexOf(new Date().getDay())>-1?'Week in review':'Recap')+' ›</button></div>'+(t?'<div class="wk-grid" style="--wk-n:'+Math.max(1,(t.match(/class="wk-t /g)||[]).length)+'">'+t+'</div>':'')+'<div class="wk-tip"><span aria-hidden="true">💡</span><div><p>'+esc(tip)+'</p>'+(btn?'<div class="row">'+btn+'</div>':'')+'</div></div>';
   if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h}}
 var FINV=['Isaiah 40:31','1 Corinthians 9:24','1 Timothy 4:8','Colossians 3:23','Hebrews 12:1','Psalm 18:32','Nehemiah 8:10','2 Timothy 4:7','Matthew 11:28','Philippians 4:13','1 Corinthians 6:19-20','Psalm 28:7'];
 function finVerse(){if(S.faithPrompts!==true||!focusOn('faith'))return '';var r=FINV[S.hist.length%FINV.length],t='';try{t=webLookup(r)||''}catch(e){}
