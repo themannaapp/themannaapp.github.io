@@ -63,6 +63,50 @@ html:not(.toon) body .modal>.card,html:not(.toon) body .modal .mcard,html:not(.t
 /* the verse feed buttons match the other pills */
 html:not(.toon) body .vs-btn{min-height:var(--h-btn-sm)!important}
 </style>
+<style id="ev-style">
+/* ===== Version 189: inspired by Rivian and Tesla: calm, flat surfaces, hairline edges, control tiles, light big numbers. Fonts unchanged. ===== */
+:root{--ev-hair:color-mix(in srgb,var(--ink) 9%,transparent);--ev-tile:color-mix(in srgb,var(--ink) 4.5%,var(--surface));--ev-raise:color-mix(in srgb,var(--surface) 86%,#fff 14%)}
+/* cards: flat, hairline border, no drop shadow, generous padding */
+html:not(.toon) body main .card{box-shadow:none!important;border:1px solid var(--ev-hair)!important;border-radius:24px!important;padding:1.15rem 1.15rem!important;background-image:none!important}
+@media (min-width:861px){html:not(.toon) body main .card{padding:1.35rem 1.4rem!important}}
+/* control tiles (like the climate and door tiles): soft fill, no border, big radius */
+html:not(.toon) body main .card :is(.wk-t,.tr-tiles>div,.ghs-tiles>div,.st-tile,.st-cell,.stt-tiles>div,.ft-stat,.tr-hero,.stt-hero,.st-hero){background:var(--ev-tile)!important;border:0!important;border-radius:18px!important;box-shadow:none!important}
+html:not(.toon) body main .card :is(.wk-ic,.tr-ti){border-radius:50%!important;background:color-mix(in srgb,var(--ink) 7%,transparent)!important}
+/* Your day cards act like vehicle control tiles */
+html:not(.toon) body #v-today .actions :is(.fcard,.action){background:var(--ev-tile)!important;border:0!important;box-shadow:none!important;border-radius:22px!important}
+/* big numbers: light and large, tight tracking */
+html:not(.toon) body main :is(.stt-head .stt-big,.st-bmi-n,.pgb b,.pg-big,.win,.st-hero b,.pb-big .pb-v b){font-weight:500!important;letter-spacing:-.03em!important}
+html:not(.toon) body main :is(.wpct,.win,.st-bmi-n) b{font-weight:500!important;letter-spacing:-.03em!important}
+html:not(.toon) body main :is(.wk-t>b,.tr-tiles b,.ghs-tiles b,.stt-tiles>div>b){font-weight:500!important;letter-spacing:-.02em!important}
+html:not(.toon) body main .stk-n b{font-weight:600!important;letter-spacing:-.04em}
+/* progress bars: thin, flat, rounded */
+html:not(.toon) body main :is(.pb-t,.wk-bar,.yd-bar){height:6px!important;background:color-mix(in srgb,var(--ink) 8%,transparent)!important;box-shadow:none!important}
+html:not(.toon) body main :is(.pb-t i,.wk-bar i,.yd-bar i){background-image:none!important;border-radius:99px}
+/* segmented switches (Tesla): grey track, the choice is a raised surface with dark text */
+html body :is(.subnav,.sctabs,.hptabs,.pgtabs,.ftrange,.seg){background:color-mix(in srgb,var(--ink) 7%,transparent)!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+html body .subnav a[aria-current=page]:not(#_),html body .sctabs .sctab[aria-selected=true]:not(#_),html body .hptabs button[aria-selected=true]:not(#_),html body .pgtabs button[aria-selected=true]:not(#_),html body .ftrange .chip[aria-pressed=true]:not(#_),html body .ftrange .chip.on:not(#_),html body .seg button[aria-checked=true]:not(#_),html body .seg button[aria-pressed=true]:not(#_){background:var(--ev-raise)!important;color:var(--ink)!important;box-shadow:0 1px 2px rgba(0,0,0,.12),0 2px 8px -2px rgba(0,0,0,.12)!important;font-weight:650!important}
+/* buttons: flat fills, no outlines; primary is solid */
+html:not(.toon) body main .btn:not(.primary):not(.is-del){background:color-mix(in srgb,var(--ink) 7%,transparent)!important;border:0!important;box-shadow:none!important;color:var(--ink)!important;opacity:1!important}
+html:not(.toon) body main .btn.primary{box-shadow:none!important}
+html:not(.toon) body main .chip:not(.ftrange .chip):not([aria-pressed=true]):not(.on){background:color-mix(in srgb,var(--ink) 6%,transparent)!important;border:0!important}
+/* round icon buttons (settings, coach, music, arrows): flat circles */
+html body .topl :is(button,a),html body .swnav,html body [data-act=mday]{border:0!important;box-shadow:none!important;background:color-mix(in srgb,var(--ink) 8%,var(--bg))!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+/* bottom bar: flat, minimal; the current page gets a small dot instead of a filled pill */
+html body .tabs{box-shadow:0 10px 30px -12px rgba(0,0,0,.35)!important;border:1px solid var(--ev-hair)!important}
+html body .tabs [aria-current=page]{background:none!important;box-shadow:none!important;color:var(--ink)!important;position:relative}
+html body .tabs [aria-current=page]::after{content:"";position:absolute;left:50%;bottom:3px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--accent)}
+html body .tabs a:not([aria-current=page]) svg{opacity:.6}
+/* labels and dividers: quieter */
+html:not(.toon) body main :is(.eyebrow,.stt-k,.tr-k,.stt-lbl,.yd-cat){color:var(--muted)!important;letter-spacing:.1em!important}
+html:not(.toon) body main hr,html:not(.toon) body main .card ul>li+li{border-color:var(--ev-hair)!important}
+/* status chips (like "Goal reached", "Done"): small, flat, rounded */
+html:not(.toon) body main :is(.badge,.yd-chip,.rpill){border:0!important;box-shadow:none!important}
+/* today's word hero: flat, no gradient glow */
+html:not(.toon) body #v-today .hero{box-shadow:none!important;border:1px solid var(--ev-hair)!important;border-radius:24px!important}
+/* text fields: flat fill, hairline only when focused */
+html:not(.toon) body :is(main,.modal,.sheet) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){border-color:transparent!important;background:color-mix(in srgb,var(--ink) 6%,transparent)!important}
+html:not(.toon) body :is(main,.modal,.sheet) :is(input,select,textarea):focus{border-color:var(--accent)!important}
+</style>
 </head><body><title>Manna</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preload" href="fonts/changa-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/changa-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -4374,6 +4418,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+ {v:189,d:'Nov 28, 2026',t:'A calmer, car-inspired look',s:['Inspired by the Rivian and Tesla apps: flat cards with fine edges and no heavy shadows.','Tiles look like car control tiles: soft fills, big rounded corners and round icons.','Switches show your choice as a raised tile, like Tesla\'s controls.','Big numbers are lighter and larger, progress bars are thin and flat, and buttons are flat fills.','The bottom bar is minimal, with a small dot under the page you\'re on.','Same fonts as before.']},
  {v:188,d:'Nov 28, 2026',t:'Final matching pass',s:['Tiles and stat boxes inside cards share one soft background and outline.','Grey helper text is one colour everywhere.','List dividers and pop-up corners match the cards.']},
  {v:187,d:'Nov 28, 2026',t:'Even more matching',s:['Big numbers use three sizes only: the streak, section totals (like your daily average, BMI or water %) and tile numbers.','Icons inside buttons and chips are all the same size.','Cards are always the same distance apart, and body text inside cards is one size.','Links are all in your theme colour, without underlines.']},
  {v:186,d:'Nov 28, 2026',t:'Everything matches',s:['Every button is now the same rounded pill shape, in just two sizes, with the same font.','Every card title is the same size, including on Home, and pop-up titles match too.','Small labels (like THIS WEEK or DAILY AVERAGE) share one style, and secondary text is one size everywhere.','All text boxes and dropdowns are the same height and shape, and on iPhone they no longer zoom the page when you tap them.','Chips, tiles and cards share the same rounded corners.']},
@@ -4753,7 +4798,7 @@ function onbInput(e){
   o.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();e.target.blur();if(ONB.step!==4&&e.target.id!=='onb-wq')ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='188';
+var heroLast='',APPV='189';
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
 function renderToday(){
   renderHeroArt();
