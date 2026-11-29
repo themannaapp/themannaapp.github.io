@@ -107,6 +107,18 @@ html:not(.toon) body #v-today .hero{box-shadow:none!important;border:1px solid v
 html:not(.toon) body :is(main,.modal,.sheet) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){border-color:transparent!important;background:color-mix(in srgb,var(--ink) 6%,transparent)!important}
 html:not(.toon) body :is(main,.modal,.sheet) :is(input,select,textarea):focus{border-color:var(--accent)!important}
 </style>
+<style id="gs-style">
+/* Getting started: setup, tour and what's new, at the top of Settings */
+.gs-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.gs-tile{appearance:none;display:flex;flex-direction:column;align-items:flex-start;gap:.15rem;text-align:left;padding:.8rem .75rem;border-radius:18px;border:0;background:var(--ev-tile,color-mix(in srgb,var(--ink) 5%,var(--surface)));color:var(--ink);font:inherit;cursor:pointer;min-height:96px;transition:transform .12s ease,background-color .15s ease}
+.gs-tile:hover{background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
+.gs-tile:active{transform:scale(.97)}
+.gs-tile b{font:650 .92rem/1.2 var(--f-body,system-ui)}
+.gs-tile small{font-size:.72rem;color:var(--muted);line-height:1.3}
+.gs-ic{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 14%,transparent);margin-bottom:.3rem}
+.gs-ic .emi{width:18px;height:18px}
+@media (max-width:380px){.gs-row{grid-template-columns:1fr}.gs-tile{min-height:0;flex-direction:row;align-items:center;gap:.6rem}.gs-tile small{display:none}.gs-ic{margin:0}}
+</style>
 </head><body><title>Manna</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preload" href="fonts/changa-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/changa-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -3355,7 +3367,7 @@ html:not(.toon) .is-add{background:var(--accent)!important;color:var(--accent-in
       <div class="swp" id="s-sw">
       <div class="swbar" aria-label="Settings pages"></div>
       <div class="swtrack">
-      <div class="swpage" data-name="You" data-ic="you"><div class="card stack proset" id="pro-set"></div><div class="grid2">
+      <div class="swpage" data-name="You" data-ic="you"><div class="card stack gs-card" id="gs-set"><div class="sh"><h3>Getting started</h3><p class="small muted">Set Manna up again or take the quick tour.</p></div><div class="gs-row"><button class="gs-tile" data-act="onbopen"><span class="gs-ic" aria-hidden="true">🧭</span><b>Run setup</b><small>Goals, body and what you use</small></button><button class="gs-tile" data-act="tourstart"><span class="gs-ic" aria-hidden="true">👆</span><b>Take the tour</b><small>A 1-minute walk through</small></button><button class="gs-tile" data-act="wnopen"><span class="gs-ic" aria-hidden="true">✨</span><b>What's new</b><small>Latest updates</small></button></div></div><div class="card stack proset" id="pro-set"></div><div class="grid2">
         <div class="card stack" id="acct-card" hidden></div>
         <div class="card stack">
           <div class="sh"><h3>Profile</h3></div>
@@ -3391,7 +3403,6 @@ html:not(.toon) .is-add{background:var(--accent)!important;color:var(--accent-in
           <label class="check" for="p-rm"><input type="checkbox" id="p-rm"><span>Reduce motion<small>Stops animations.</small></span></label>
         </div>
         <div class="card stack" id="hs-card"></div>
-        <div class="card stack" id="tour-set"><div class="sh"><h3>Tutorial</h3></div><div class="row"><button class="btn" data-act="tourstart">Replay the tutorial</button><button class="btn" data-act="wnopen">What’s new</button></div></div>
       </div></div>
       <div class="swpage" data-name="Body" data-ic="body"><div class="grid2">
         <div class="card stack" id="g-goals">
@@ -3426,7 +3437,6 @@ html:not(.toon) .is-add{background:var(--accent)!important;color:var(--accent-in
           </div>
           
           <div class="note" id="g-rec" aria-live="polite"></div>
-          <div class="row"><button class="btn" data-act="onbopen">Run the setup again</button></div>
         </div>
         <div class="card stack" id="t-body">
           <div class="row spread"><h3>Calories and weight</h3><div class="chips" id="t-units" role="group" aria-label="Weight units"></div></div>
@@ -4449,6 +4459,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+ {v:196,d:'Nov 29, 2026',t:'Easier to find',s:['Run setup, Take the tour and What\'s new now sit together in a Getting started card at the very top of Settings, instead of tucked away on different pages.']},
  {v:195,d:'Nov 29, 2026',t:'Faster food logging',s:['Logging food with AI is much faster and more reliable: Manna now asks the quickest AI first and stops waiting on a slow one after a few seconds.']},
  {v:194,d:'Nov 29, 2026',t:'Nicer goal picker',s:['Picking your goals in setup looks better: each goal has its own icon, a tick shows what you chose, and the pace switch and Pick with AI box are tidier.','Foods show regular food emoji again (🍎 🥑 🍳 🍕) instead of drawn icons.','The This week tiles on Home now stretch to fill the card, so labels like Workouts and Food logged stay on one line and the day letters under each tile have room to breathe.']},
  {v:193,d:'Nov 29, 2026',t:'No popup over the tutorial',s:['The new version popup no longer covers the tutorial. It waits until you finish or exit the tutorial, then shows.']},
@@ -4595,7 +4606,7 @@ var TOUR=[
  {g:'set',v:'settings',sel:'#g-goals',t:'Goals',p:'Pick your goal first, like Cut or Bulk. Then set your pace and target weight, and your calorie and protein targets update to match.'},
  {g:'set',v:'settings',sel:'#exp-card',t:'Data',p:'Your data is yours. Download everything or delete it, and turn extras like water tracking on or off.'},
  {g:'set',v:'settings',sel:'#upd-card',t:'About',p:'Check for updates, send feedback, and read the version log to see everything that\'s new.'},
- {g:'set',v:'settings',sel:'#tour-set',t:'That\'s the tour',p:'You can replay it here any time, on the Look page of Settings.',nogate:true}
+ {g:'set',v:'settings',sel:'#gs-set',t:'That\'s the tour',p:'You can replay it, or run setup again, right here at the top of Settings.',nogate:true}
 ];
 var TS={i:0,on:false,t:0,L:TOUR,v:''};
 function tourId(el,id){if(!el)return '';if(!el.id)el.id=id;return '#'+el.id}
@@ -4835,7 +4846,7 @@ function onbInput(e){
   o.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();e.target.blur();if(ONB.step!==4&&e.target.id!=='onb-wq')ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='195';
+var heroLast='',APPV='196';
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
 function renderToday(){
   renderHeroArt();
