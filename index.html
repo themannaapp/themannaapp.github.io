@@ -283,6 +283,12 @@ html body:not(#_) #t-week div.wk-grid .wk-t>b{white-space:nowrap;overflow:hidden
 @media (min-width:861px){.gs-row:has(.gs-in:not([hidden])){grid-template-columns:repeat(4,minmax(0,1fr))}}
 .gs-in .gs-ic{filter:saturate(1.1)}
 </style>
+<style id="subhide-style">
+/* ---- Version 197: page tabs (Eat / Drink / Diary / Recipes, Workouts / Schedule ...) slide away when you scroll down and come back when you scroll up ---- */
+html body:not(#_) :is(.subnav,.sctabs){transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .22s ease;will-change:transform}
+html.sub-hide body:not(#_) :is(.subnav,.sctabs){transform:translateY(calc(-100% - 80px));opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){html body:not(#_) :is(.subnav,.sctabs){transition:opacity .15s linear}html.sub-hide body:not(#_) :is(.subnav,.sctabs){transform:none}}
+</style>
 </head><body><title>Manna</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preload" href="fonts/changa-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/changa-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -10322,4 +10328,13 @@ var EMI={'⭐':'star','🌟':'star','🔥':'flame','💪':'strong','🙏':'pray'
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 </script>
+<script>/* Version 197: hide the page tabs while scrolling down, show them again on the way up */
+(function(){var last=scrollY,acc=0,R=document.documentElement,tick=false;
+function upd(){tick=false;var y=Math.max(0,scrollY),d=y-last;last=y;
+  if(y<140||document.body.classList.contains('modal-open')){acc=0;R.classList.remove('sub-hide');return}
+  if((d>0&&acc<0)||(d<0&&acc>0))acc=0;acc+=d;
+  if(acc>28)R.classList.add('sub-hide');else if(acc<-18)R.classList.remove('sub-hide')}
+addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
+addEventListener('hashchange',function(){R.classList.remove('sub-hide');acc=0});
+document.addEventListener('focusin',function(e){if(e.target.closest&&e.target.closest('.subnav,.sctabs'))R.classList.remove('sub-hide')})})();</script>
 </body></html>
