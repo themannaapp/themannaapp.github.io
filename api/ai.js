@@ -172,17 +172,19 @@ function splitImage(dataUrl) {
 
 // Fastest reliable first. If a model is retired, rejects the settings, is overloaded or times out, the next one is tried.
 const GEMINI_MODELS = ['gemini-3.6-flash', 'gemini-3.8-flash', 'gemini-3.5-flash-lite'];
+const FOOD_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-3.8-flash'];
 
-async function askGemini(key, prompt, img) {
+async function askGemini(key, prompt, img, opt) {
+  opt = opt || {};
   const parts = [{ text: prompt }];
   if (img) parts.push({ inline_data: { mime_type: img.type, data: img.data } });
-  const models = process.env.AI_MODEL ? [process.env.AI_MODEL] : GEMINI_MODELS;
+  const models = process.env.AI_MODEL ? [process.env.AI_MODEL] : (opt.models || GEMINI_MODELS);
   let last;
   for (const model of models) {
     const t0 = Date.now();
     let r;
     try { r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
-      method: 'POST', signal: AbortSignal.timeout(TIMEOUT_MS),
+      method: 'POST', signal: AbortSignal.timeout(opt.timeout || TIMEOUT_MS),
       headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: SYSTEM }] },
@@ -299,7 +301,8 @@ export default async function handler(req, res) {
       if (typeof n === 'number' && n > FOOD_PER_USER_DAY) return res.status(429).json({ ok: false, code: 'food_limit' });
     }
     try {
-      const out = await (ant ? askClaude(ant, foodPrompt(text, amt, catalog), null) : askGemini(gem, foodPrompt(text, amt, catalog), null));
+      // Food logging should feel instant: the fast model goes first, and a slow model is dropped after 8 seconds (Version 195).
+      const out = await (ant ? askClaude(ant, foodPrompt(text, amt, catalog), null) : askGemini(gem, foodPrompt(text, amt, catalog), null, { models: FOOD_MODELS, timeout: 8000 }));
       return res.status(200).json({ ok: true, data: { foods: cleanFoods(parseJson(out)) }, free: true });
     } catch (e) {
       const code = e.name === 'TimeoutError' || e.name === 'AbortError' ? 'timeout' : e.status === 429 || e.status === 503 ? 'rate_limited' : 'failed';
