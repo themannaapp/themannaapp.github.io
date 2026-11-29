@@ -476,6 +476,14 @@ html body:not(#_) .mtoast .mt-act{appearance:none;flex:none;align-self:center;ma
 .pol-skel i:nth-child(2){width:86%}.pol-skel i:nth-child(3){width:62%}
 html:not(.rm) .pol-skel i{animation:polShim 1.4s linear infinite}
 .pol-loading{margin-bottom:0}
+/* Before you start: on wider screens each exercise is one tidy row, with small number boxes on the right */
+@media (min-width:700px){html body:not(#_) #v-session .ex.exb{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:1.25rem}
+  html body:not(#_) #v-session .ex.exb .setform{display:grid;grid-template-columns:repeat(2,116px);gap:.6rem;margin:0}
+  html body:not(#_) #v-session .ex.exb .setform input{text-align:center;font-variant-numeric:tabular-nums}}
+/* Number boxes centre their numbers everywhere in a workout */
+html body:not(#_) #v-session .setform input[type=number]{font-variant-numeric:tabular-nums}
+/* Before you start on phones: Cancel and Start workout stay in reach at the bottom while you scroll */
+@media (max-width:860px){html body:not(#_) #v-session .card>.row.spread:last-child:has(.btn.primary){position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 86px);z-index:5;margin:0 -.6rem -.4rem;padding:.6rem;border-radius:20px;background:color-mix(in srgb,var(--surface) 86%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 -6px 18px color-mix(in srgb,var(--ink) 6%,transparent)}}
 </style>
 </head><body><title>Manna</title>
 <meta name="claude:viewport-fit-sides" content="cover">
