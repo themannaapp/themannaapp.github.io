@@ -6,7 +6,37 @@ var API=/\.github\.io$/i.test(location.hostname)?'https://manna-beta-five.vercel
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Manna">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="favicon.ico?v=153" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=153"><link rel="icon" type="image/png" sizes="32x32" href="icons/manna-icon-32.png?v=153"><link rel="icon" type="image/png" sizes="192x192" href="icons/manna-icon-192.png?v=153"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=153"><link rel="mask-icon" href="safari-pinned-tab.svg?v=153" color="#000000"><meta property="og:type" content="website"><meta property="og:title" content="Manna"><meta property="og:description" content="Track food and workouts with personalized targets and a daily Bible verse."><meta property="og:url" content="https://manna-beta-five.vercel.app/"><style>[hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}</style></head><body><title>Manna</title>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="favicon.ico?v=153" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=153"><link rel="icon" type="image/png" sizes="32x32" href="icons/manna-icon-32.png?v=153"><link rel="icon" type="image/png" sizes="192x192" href="icons/manna-icon-192.png?v=153"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=153"><link rel="mask-icon" href="safari-pinned-tab.svg?v=153" color="#000000"><meta property="og:type" content="website"><meta property="og:title" content="Manna"><meta property="og:description" content="Track food and workouts with personalized targets and a daily Bible verse."><meta property="og:url" content="https://manna-beta-five.vercel.app/"><style>[hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}</style><style id="tokens-style">
+/* ===== Version 186: one set of sizes for the whole app, loaded last so it wins ===== */
+:root{--t-xs:.72rem;--t-sm:.82rem;--t-md:.95rem;--t-h3:1.12rem;--r-card:20px;--r-in:14px;--r-ctl:999px;--h-btn:40px;--h-btn-sm:34px}
+/* buttons: every button is a pill, two sizes only */
+html:not(.toon) body main .btn,html:not(.toon) body .modal .btn,html:not(.toon) body .sheet .btn{border-radius:var(--r-ctl)!important;min-height:var(--h-btn);padding:.45rem 1.1rem;font:600 var(--t-md)/1.2 var(--f-body,system-ui)!important;letter-spacing:-.005em}
+html:not(.toon) body main .btn.sm,html:not(.toon) body .modal .btn.sm,html:not(.toon) body .sheet .btn.sm{min-height:var(--h-btn-sm);padding:.3rem .9rem;font-size:var(--t-sm)!important}
+html:not(.toon) body main .btn:not(.primary):not(.is-del){background:color-mix(in srgb,var(--ink) 6%,var(--surface));border:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+html:not(.toon) body main .btn.primary{border:0;box-shadow:0 2px 8px -3px color-mix(in srgb,var(--accent) 70%,transparent)}
+/* chips: same pill, same height */
+html:not(.toon) body main .chip:not(.ftrange .chip){min-height:var(--h-btn-sm);font-size:var(--t-sm)!important;border-radius:var(--r-ctl)!important}
+/* headings: one card-title size everywhere (Home included), one page-title style */
+html:not(.toon) body main .card h3,html:not(.toon) body main #v-today h3,html:not(.toon) body .modal h3,html:not(.toon) body .sheet h3,html:not(.toon) body #wnew h3,html:not(.toon) body .wn-t{font-family:var(--f-body,system-ui)!important;font-size:var(--t-h3)!important;font-weight:650!important;font-style:normal!important;letter-spacing:-.01em!important;line-height:1.25!important}
+html:not(.toon) body main .card h4{font:600 var(--t-md)/1.3 var(--f-body,system-ui)!important;font-style:normal!important}
+/* small labels: one style */
+html:not(.toon) body :is(.eyebrow,.stt-k,.tr-k,.stt-lbl,.tw-eye,.yd-cat){font:600 var(--t-xs)/1.3 var(--f-body,system-ui)!important;letter-spacing:.08em!important;text-transform:uppercase!important;font-style:normal!important}
+/* secondary text: one size */
+html:not(.toon) body main :is(p.small,.small,small){font-size:var(--t-sm)}
+html:not(.toon) body main :is(.tr-tiles em,.wk-t>b small,.stt-li small,.ghs-tiles small,.tr-col>span,.ghs-steps em,.wk-dots i){font-size:var(--t-xs)}
+/* fields: one height, one radius; 16px text on phones so iPhone never zooms in */
+html:not(.toon) body :is(main,.modal,.sheet) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select){min-height:44px;border-radius:var(--r-in)!important;font-size:var(--t-md)!important}
+html:not(.toon) body :is(main,.modal,.sheet) textarea{border-radius:var(--r-in)!important;font-size:var(--t-md)!important}
+@media (max-width:860px){html body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){font-size:16px!important}}
+/* cards: one radius, one padding */
+html:not(.toon) body main .card{border-radius:var(--r-card)!important}
+html:not(.toon) body main .card :is(.tr-hero,.stt-hero,.tr-tiles>div,.wk-t,.ghs-tiles>div,.wk-tip){border-radius:var(--r-in)!important}
+html:not(.toon) body main h3:not(#_):not(.vs-x),html:not(.toon) body .modal h3:not(#_){font-family:var(--f-body,system-ui)!important;font-size:var(--t-h3)!important;font-weight:650!important;font-style:normal!important;letter-spacing:-.01em!important}
+@media (max-width:860px){html body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea):not(#_){font-size:16px!important}}
+/* the verse feed buttons match the other pills */
+html:not(.toon) body .vs-btn{min-height:var(--h-btn-sm)!important}
+</style>
+</head><body><title>Manna</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preload" href="fonts/changa-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/changa-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/jost-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -4317,6 +4347,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+ {v:186,d:'Nov 28, 2026',t:'Everything matches',s:['Every button is now the same rounded pill shape, in just two sizes, with the same font.','Every card title is the same size, including on Home, and pop-up titles match too.','Small labels (like THIS WEEK or DAILY AVERAGE) share one style, and secondary text is one size everywhere.','All text boxes and dropdowns are the same height and shape, and on iPhone they no longer zoom the page when you tap them.','Chips, tiles and cards share the same rounded corners.']},
  {v:185,d:'Nov 28, 2026',t:'More fixes',s:['The greeting on computers uses the same clean bold font as page titles.','This week tiles are always two across, so they never get squashed.','Quick add no longer shows an empty "Recently logged" heading.','Links on Home are in your theme colour, and the faint "Swipe up for more" hint on the daily verse is gone.']},
  {v:184,d:'Nov 28, 2026',t:'Lots of small fixes',s:['Card titles and headings now use the same clean font as the big page titles.','Bigger tap targets for small buttons, page dots, arrows, links, tick boxes and switches.','Fitness and Fuel pages drop the small label above the title, since the tab bar already shows where you are.','The Training chart\'s goal label no longer overlaps the numbers.','Links like History › and Log weight are in your theme colour, without underlines.','Calmer empty screens, steadier numbers that line up, rounder cards, comfier text boxes and an easier-to-read verse at the bottom of pages.']},
  {v:183,d:'Nov 28, 2026',t:'Glass tabs',s:['On phones, Manna sits top left on Home and the settings, coach and music buttons are always in a row at the top right, so they never cover cards.','Tab bars like Eat, Drink, Diary and Recipes are now a frosted glass pill that stays at the top as you scroll, like Apple Music.','Page titles are big and bold, Apple style.']},
@@ -4693,7 +4724,7 @@ function onbInput(e){
   o.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();e.target.blur();if(ONB.step!==4&&e.target.id!=='onb-wq')ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='185';
+var heroLast='',APPV='186';
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
 function renderToday(){
   renderHeroArt();
