@@ -251,7 +251,7 @@ html.toon body:not(#_) .topl :is(.setfab,.ambbtn.ambtop){border:2px solid var(--
 /* ---- Version 196: This week tiles. 2 across (4 across when there is room), labels never cut off, day letters always fit inside their tile ---- */
 html body #t-week{container-type:inline-size}
 html body:not(#_) #t-week div.wk-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:.6rem!important}
-@container (min-width:640px){html body:not(#_) #t-week div.wk-grid{grid-template-columns:repeat(var(--wk-n,4),minmax(0,1fr))!important}html body:not(#_) #t-week div.wk-grid>.wk-t:last-child:nth-child(odd){grid-column:auto}}
+@container (min-width:640px){html body:not(#_) #t-week div.wk-grid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))!important}html body:not(#_) #t-week div.wk-grid>.wk-t:last-child:nth-child(odd){grid-column:auto}}
 html body:not(#_) #t-week div.wk-grid>.wk-t:last-child:nth-child(odd){grid-column:1/-1}
 html body:not(#_) #t-week div.wk-grid .wk-t{min-width:0;overflow:hidden}
 html body:not(#_) #t-week div.wk-grid .wk-t>span:not(.wk-ic):not(.wk-dots):not(.wk-bar):not(.wk-spark){white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.25;padding-right:2.4rem!important;min-height:1.25em}
@@ -288,6 +288,135 @@ html body:not(#_) #t-week div.wk-grid .wk-t>b{white-space:nowrap;overflow:hidden
 html body:not(#_) :is(.subnav,.sctabs){transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .22s ease;will-change:transform}
 html.sub-hide body:not(#_) :is(.subnav,.sctabs){transform:translateY(calc(-100% - 80px));opacity:0;pointer-events:none}
 @media (prefers-reduced-motion:reduce){html body:not(#_) :is(.subnav,.sctabs){transition:opacity .15s linear}html.sub-hide body:not(#_) :is(.subnav,.sctabs){transform:none}}
+</style>
+<style id="polish197-style">
+/* ==== Version 197 polish pass: one set of rules for touch, motion, focus and small details ==== */
+/* 1. iPhone: no grey flash on tap, no accidental text zoom, crisp text */
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+/* 2. Selected text and the typing cursor use the app's colour */
+::selection{background:color-mix(in srgb,var(--accent) 24%,transparent)}
+input,textarea{caret-color:var(--accent)}
+::placeholder{color:color-mix(in srgb,var(--muted) 85%,transparent);opacity:1}
+/* 3. One focus ring for keyboard users everywhere */
+html.kbd :is(button,a[href],summary,[role=button],[tabindex]:not([tabindex="-1"]),.chip,.gs-tile):focus-visible{outline:2px solid var(--accent)!important;outline-offset:2px!important}
+html:not(.kbd) :is(button,a[href],summary,[role=button],.chip,.gs-tile):focus:not(:focus-visible),html:not(.kbd) :is(button,.chip,.gs-tile,summary):focus-visible{outline:none!important}
+:is(input,textarea,select):focus-visible{outline:2px solid color-mix(in srgb,var(--accent) 70%,transparent)!important;outline-offset:1px!important}
+/* 4. Everything you can tap shows a pointer and eases between states */
+summary,label.check,.mrow,.hsum,.ftc-b,.wbtl,.wgauge,.seelink{cursor:pointer}
+html:not(.rm) :is(button,a[href],summary,.chip,.mrow,.hsum,.ftc-b,.wbtl,.wgauge,.seelink,.swdot,.vdot,.vs-btn,.gs-tile,.co-cb,.co-sg,label.check){transition:background-color .2s ease,color .2s ease,border-color .2s ease,box-shadow .25s ease,transform .18s cubic-bezier(.2,.8,.2,1),opacity .2s ease}
+/* 5. A small, consistent press-in when you tap */
+html:not(.rm) :is(.btn,.chip,.gs-tile,.mrow,.hsum,.co-sg,.co-newb,.co-plus,.co-send,.setfab,.ambbtn,.vs-btn,.wbtl,.sctab,.swdot):active:not(:disabled){transform:scale(.965)}
+html:not(.rm) :is(.card a.btn,.card button.btn):active:not(:disabled){transform:scale(.97)}
+/* 6. Disabled things all look the same */
+:is(button,.btn,.chip):disabled{opacity:.5;cursor:not-allowed;transform:none!important}
+/* 7. Small buttons and chips are the same height everywhere (34px buttons were mixed with 36px) */
+html body:not(#_) :is(.btn.sm,a.btn.sm,summary.btn.sm){min-height:36px}
+html body:not(#_) button.chip{border-radius:999px}
+/* 8. On touch screens, small controls get a full-size touch area */
+@media (pointer:coarse){
+  html body:not(#_) :is(.btn.sm,a.btn.sm,summary.btn.sm,.sctab){min-height:40px}
+  html body:not(#_) button.chip:not(.fchip){min-height:38px}
+  html body:not(#_) details>summary{min-height:44px;display:flex;align-items:center}
+  html body:not(#_) #t-read.rd{min-height:40px;display:inline-flex;align-items:center}
+  html body:not(#_) .seelink{position:relative}
+  html body:not(#_) :is(.seelink,.vdot,.ftc-b,a.small)::after{content:"";position:absolute;inset:-8px -6px}
+  html body:not(#_) a.small{position:relative}
+}
+/* 9. Text is never smaller than about 11px */
+html body:not(#_) :is(.badge,.aitag,.stt-x,.ftc .now,span.now){font-size:max(.72rem,11px)!important}
+html body:not(#_) .badge{letter-spacing:.02em}
+/* 10. Open/close sections slide in gently, and their arrow turns */
+html:not(.rm) details[open]>:not(summary){animation:polDrop .28s cubic-bezier(.2,.8,.2,1) both}
+@keyframes polDrop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+/* 11. Scrolling lists inside cards and popups don't drag the whole page on iPhone */
+:is(.modal .mcard,.co-list,.co-cl,.chips,[class*=scroll]){overscroll-behavior:contain}
+/* 12. Thin, quiet scrollbars that match the theme */
+*{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 22%,transparent) transparent}
+/* 13. Long words (links, emails, food names) wrap instead of pushing cards wider */
+.card :is(p,li,small,.small){overflow-wrap:anywhere}
+.card :is(h2,h3,h4){text-wrap:balance}
+.card p{text-wrap:pretty}
+/* 14. Pictures fade in when they finish loading instead of popping */
+html:not(.rm) img.pol-load{opacity:0;transition:opacity .35s ease}
+html:not(.rm) img.pol-load.pol-in{opacity:1}
+/* 15. Number changes don't make text jump around */
+:is(.stat,.st-big,.yd-meta,.wk-t b,.ghs-tiles b,.hrc-k b,.badge){font-variant-numeric:tabular-nums}
+/* 16. Badges: darker text so they're easy to read in light mode */
+@media (prefers-color-scheme:light){html body:not(#_) .badge.ok{color:color-mix(in srgb,var(--ok,#2e7d4f) 80%,#000)}html body:not(#_) .badge.pro{color:color-mix(in srgb,var(--accent) 80%,#000)}}
+/* 17. Page title sits a little further from the page tabs */
+html body:not(#_) .subnav:not([hidden])~.view>.vh{margin-top:.6rem}
+/* 19. Links inside text show a clear underline on hover */
+@media (hover:hover){.card p a[href]:hover,.ld-fine a:hover{text-decoration:underline;text-underline-offset:3px}}
+/* 21. Coach: every round button is a full touch size, the composer is easier to hit */
+@media (pointer:coarse){html body:not(#_) #coach :is(.co-ib,.co-send){width:42px;height:42px;min-width:42px}html body:not(#_) #coach .co-plus{width:40px;height:40px}html body:not(#_) #coach .co-form textarea{min-height:2.6rem!important}}
+/* 22. Tapping the dark area behind a popup closes it, so it shows a pointer */
+.modal .mback{cursor:pointer}
+/* 23. Small grey helper text in Coach is a little darker so it's readable */
+html body:not(#_) #coach :is(.co-hint,.co-rl,.co-none,.co-cb small){color:color-mix(in srgb,var(--muted) 82%,var(--ink))}
+/* 24. Welcome page links and buttons have a bigger touch area */
+html body:not(#_) #land :is(.ld-links .lk,.ld-btn.sm){min-height:40px}
+html body:not(#_) #land footer button{padding-block:.55rem}
+html body:not(#_) #land .tag.soon{color:color-mix(in srgb,currentColor 75%,var(--ink,#000))}
+/* 25. Link-style buttons centre their words, like real buttons */
+html body:not(#_) :is(a.btn,summary.btn){display:inline-flex;align-items:center;justify-content:center;gap:.4em;text-decoration:none}
+/* 26. Settings: every field label uses the same size and weight */
+html body:not(#_) #v-settings :is(.fontf>span,label.f>span:first-child,label.f>.row>span:first-child,.stack>b.small){font-size:.92rem;font-weight:600;color:var(--ink)}
+/* 27. Computer top bar: the music button is the same round icon as on phones */
+html body:not(#_) .clockbar .ambbtn{width:32px;height:32px;display:grid;place-items:center;padding:0;border-radius:50%;color:var(--accent)}
+html body:not(#_) .clockbar .ambbtn svg{width:16px;height:16px}
+html body:not(#_) .clockbar .ambbtn[aria-pressed=false]{color:var(--muted)}
+/* 28. Food icons in the diary: a softer shadow, no smudge under the circle */
+html body:not(#_) .memo{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 18%,transparent),0 2px 6px color-mix(in srgb,var(--ink) 8%,transparent)!important}
+/* 29. Getting started on phones: a tidy list (icon, name, one line of detail) instead of three squashed columns */
+@media (max-width:560px){
+  html body:not(#_) #gs-set .gs-row{grid-template-columns:1fr!important;gap:.4rem}
+  html body:not(#_) #gs-set .gs-tile{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:.7rem;padding:.7rem .8rem;min-height:52px}
+  html body:not(#_) #gs-set .gs-tile .gs-ic{grid-row:1/3}
+  html body:not(#_) #gs-set .gs-tile b{grid-column:2}
+  html body:not(#_) #gs-set .gs-tile small{display:block!important;grid-column:2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html body:not(#_) #gs-set .gs-tile::after{content:"›";grid-column:3;grid-row:1/3;color:var(--muted);font-size:1.2rem}
+}
+/* 30. Progress bars grow smoothly when numbers change instead of jumping */
+html:not(.rm) :is(.yd-bar,.mbar,.bar,.pbar,.wk-bar,.hrz-bar,.trk,.track,[class$=-bar],[class*="-bar "])>i{transition:width .6s cubic-bezier(.2,.8,.2,1),flex-grow .6s cubic-bezier(.2,.8,.2,1)}
+/* 31. Checkboxes, radio buttons and sliders all use the app's colour */
+input[type=checkbox],input[type=radio],input[type=range],progress{accent-color:var(--accent)}
+/* 32. Sliders: a bigger thumb that's easy to grab on phones */
+@media (pointer:coarse){input[type=range]{min-height:32px}}
+/* 33. Rows in lists light up under the mouse on computers */
+@media (hover:hover){.card :is(ul.list,ol.hsl)>li:hover{background:color-mix(in srgb,var(--ink) 3%,transparent)}}
+/* 34. The gliding page-tab highlight sits behind the words */
+.subnav a{position:relative}
+/* 35. Buttons that are busy ("Please wait…") show a soft pulse */
+html:not(.rm) .btn[disabled][aria-busy=true],html:not(.rm) .btn.busy{animation:polBusy 1.2s ease-in-out infinite}
+@keyframes polBusy{50%{opacity:.6}}
+/* 37. Headings never leave a single word alone on the last line */
+:is(h1,h2,.vh h2,.mh-greet){text-wrap:balance}
+/* 38. Emoji inside buttons line up with the words */
+.btn>span[aria-hidden=true]:first-child,.btn>svg:first-child{display:inline-flex;align-items:center;flex:none}
+/* 39. Empty-state messages are centred and calm, with the same spacing everywhere */
+.card :is(.empty,.vs-empty,.co-none){text-align:center}
+/* 40. Chart labels (axis numbers, goal lines, day names) are never smaller than 11px */
+html body:not(#_) :is(#v-meals em.muted,.tr-goal>span,.ftc-grid>span,.ftc-line>span,.ftc-x>span,.stt-gl>span,.stt-avg>span,.tr-tiles i>em,.tr-col>span){font-size:11px!important}
+/* 41. History's Today / Week / Month / Year switch and Settings pickers are full touch size */
+@media (pointer:coarse){html body:not(#_) :is(.hptabs button,.seg>button,.seg>label){min-height:40px}
+  html body:not(#_) :is(.swdot,.swnav,.swbar .btn.sm){min-height:40px;min-width:40px}
+  html body:not(#_) #onb .fchip,html body:not(#_) .chip.fchip{min-height:38px}}
+/* 42. Coach composer: one focus ring around the whole box, not a second one around the text */
+html body:not(#_) #coach .co-form textarea,html body:not(#_) #coach .co-form textarea:focus,html body:not(#_) #coach .co-form textarea:focus-visible{outline:none!important;border:0!important;box-shadow:none!important;background:transparent!important}
+html body:not(#_) #coach .co-form:focus-within{border-color:color-mix(in srgb,var(--accent) 55%,var(--line))!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 14%,transparent)!important}
+/* 43. Coach's chat list heading uses the same type as the rest of the app */
+html body:not(#_) #coach .co-sh b{font:650 1rem/1.2 var(--f-ui,var(--f-body,system-ui));letter-spacing:-.01em}
+/* 44. Section dots on the side of a card no longer sit on top of the card's buttons */
+html body:not(#_) .vpg:has(.vbar .vdot) .vtrack{padding-right:28px}
+html body:not(#_) .vpg>.vbar{right:0!important}
+/* 45. Workout type tiles: icons are big enough to read */
+html body:not(#_) #v-workouts .chips .chip>svg.emi:first-child{width:1.3rem;height:1.3rem}
+/* 46. Every "nothing here yet" message looks the same: a soft dashed box with centred text */
+html body:not(#_) :is(.card .savedempty,#l-freq>p.muted:only-child,#h-list>p.muted:only-child,.vs-empty,#co-cl .co-none){display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;text-align:center;padding:1.1rem 1rem;margin:.2rem 0;border:1.5px dashed color-mix(in srgb,var(--ink) 14%,transparent);border-radius:16px;color:var(--muted);font-size:.86rem;line-height:1.4}
+html body:not(#_) .card .savedempty .bmk{display:inline-flex;opacity:.7}
+/* 20. Hover lift for tappable tiles on computers */
+@media (hover:hover){html:not(.rm) :is(.gs-tile,.co-sg,.mrow,.hsum):hover{transform:translateY(-1px)}}
 </style>
 </head><body><title>Manna</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -326,7 +455,7 @@ html.sub-hide body:not(#_) :is(.subnav,.sctabs){transform:translateY(calc(-100% 
 [data-vtheme="olive"]{--bg:#3A3A1E;--surface:#4A4A30;--ink:#F7F7E9;--muted:#AFAE77;--line:#838256;--accent:#DCDB9A;--accent-ink:#2E2E18;--accent-soft:#5E5D39;--paper:#E1E0A9;--paper-ink:#31311A;--heart:#4A4A2A;--glow1:rgba(220,219,154,.38);--glow2:rgba(11,11,6,.22);--hero-glow:rgba(220,219,154,.34);--glass:rgba(255,255,255,.08);--field:rgba(255,255,255,.09);--tabbar:#444429;--paper-line:rgba(52,52,27,.32);--paper-muted:#6B6A43}
 [data-vtheme="sky"]{--bg:#17375E;--surface:#2A476B;--ink:#F1F8FF;--muted:#90B1D2;--line:#6383A6;--accent:#BFE0FF;--accent-ink:#122C4B;--accent-soft:#3C5C81;--paper:#C9E5FF;--paper-ink:#142F50;--heart:#28486E;--glow1:rgba(191,224,255,.38);--glow2:rgba(4,11,18,.22);--hero-glow:rgba(191,224,255,.34);--glass:rgba(255,255,255,.08);--field:rgba(255,255,255,.09);--tabbar:#234166;--paper-line:rgba(20,49,84,.32);--paper-muted:#496A8E}
 [data-vtheme="ember"]{--bg:#2E1A12;--surface:#3F2C25;--ink:#FCEBDE;--muted:#BB7F52;--line:#86593A;--accent:#F2A66B;--accent-ink:#25150E;--accent-soft:#593926;--paper:#F4B381;--paper-ink:#27160F;--heart:#42281B;--glow1:rgba(242,166,107,.38);--glow2:rgba(9,5,3,.22);--hero-glow:rgba(242,166,107,.34);--glass:rgba(255,255,255,.08);--field:rgba(255,255,255,.09);--tabbar:#38251E;--paper-line:rgba(41,23,16,.32);--paper-muted:#69442D}
-[data-vtheme="plain"]{color-scheme:light;--bg:#F6F1E7;--surface:#FFFCF6;--ink:#1E2B22;--muted:#66705F;--line:#E3DACA;--accent:#2E5E3E;--accent-ink:#FFFFFF;--accent-soft:#E4EDDF;--paper:#FFFCF6;--paper-ink:#1E2B22;--heart:#2E5E3E;--glow1:rgba(0,0,0,0);--glow2:rgba(30,43,34,.16);--hero-glow:rgba(0,0,0,0);--glass:rgba(255,252,246,.86);--field:#F3ECDF;--tabbar:rgba(255,252,246,.96);--paper-line:rgba(30,43,34,.14);--paper-muted:#66705F;--ok:#2E7D46;--ok-soft:#E1F0DF;--warn:#A85A00;--warn-soft:#FBEFD8;--crit:#B4232C;--crit-soft:#F9E2DF}
+[data-vtheme="plain"]{color-scheme:light;--bg:#F6F1E7;--surface:#FFFCF6;--ink:#1E2B22;--muted:#566050;--line:#E3DACA;--accent:#2E5E3E;--accent-ink:#FFFFFF;--accent-soft:#E4EDDF;--paper:#FFFCF6;--paper-ink:#1E2B22;--heart:#2E5E3E;--glow1:rgba(0,0,0,0);--glow2:rgba(30,43,34,.16);--hero-glow:rgba(0,0,0,0);--glass:rgba(255,252,246,.86);--field:#F3ECDF;--tabbar:rgba(255,252,246,.96);--paper-line:rgba(30,43,34,.14);--paper-muted:#66705F;--ok:#2E7D46;--ok-soft:#E1F0DF;--warn:#A85A00;--warn-soft:#FBEFD8;--crit:#B4232C;--crit-soft:#F9E2DF}
 @media (prefers-color-scheme:dark){[data-vtheme="plain"]{color-scheme:dark;--bg:#141A16;--surface:#1D2620;--ink:#EEF0E6;--muted:#A3AB9C;--line:#2E3A31;--accent:#7FB88E;--accent-ink:#0F1A12;--accent-soft:#22362A;--paper:#1D2620;--paper-ink:#EEF0E6;--heart:#7FB88E;--glass:rgba(29,38,32,.86);--field:#232E26;--tabbar:rgba(29,38,32,.96);--paper-line:rgba(238,240,230,.14);--paper-muted:#A3AB9C;--ok:#6CC486;--ok-soft:#1C3324;--warn:#E5A24A;--warn-soft:#3A2C14;--crit:#F07A70;--crit-soft:#3D1D1A}}
 [data-vtheme="plain"]{--grain:none}
 html[data-vtheme="plain"] body::after{display:none}
@@ -3231,7 +3360,7 @@ html:not(.toon) .is-add{background:var(--accent)!important;color:var(--accent-in
 </div>
 <div id="splash" aria-hidden="true"><div class="sp-in"><svg class="sp-ic" viewBox="0 0 48 48"><path fill="currentColor" fill-rule="evenodd" d="M13 40.5V27.6C8.4 25.9 5.6 22.3 5.6 18.1 5.6 11.7 11.7 7 19.1 7h9.8c7.4 0 13.5 4.7 13.5 11.1 0 4.2-2.8 7.8-7.4 9.5v12.9a3.5 3.5 0 0 1-3.5 3.5H16.5a3.5 3.5 0 0 1-3.5-3.5zM22.25 14.6a1.75 1.75 0 0 1 3.5 0v3.9h3.9a1.75 1.75 0 0 1 0 3.5h-3.9v9.4a1.75 1.75 0 0 1-3.5 0V22h-3.9a1.75 1.75 0 0 1 0-3.5h3.9z"/></svg><div class="sp-t">Manna</div><div class="sp-s" id="sp-s">Welcome</div></div></div>
     <div class="topl"><a class="setfab" id="setfab" href="#settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a><button type="button" class="setfab cobtn" data-act="coachopen" aria-label="Ask your coach" title="Coach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18.5 3.5 21l.6-4A8 8 0 1 1 7.4 19.4Z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></svg></button><button type="button" class="ambbtn ambtop" data-act="ambtog" aria-pressed="true" aria-label="Turn background music off" title="Background music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5.5l10-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></button></div>
-<div class="clockbar"><button type="button" class="ambbtn" id="amb-btn" data-act="ambtog" aria-pressed="true" aria-label="Turn background music off" title="Background music">♪</button><span class="clk" role="timer" aria-label="Current time"><span id="clk-time" class="clk-time"></span><span id="clk-date" class="clk-date"></span></span></div>
+<div class="clockbar"><button type="button" class="ambbtn" id="amb-btn" data-act="ambtog" aria-pressed="true" aria-label="Turn background music off" title="Background music"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5.5l10-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></button><span class="clk" role="timer" aria-label="Current time"><span id="clk-time" class="clk-time"></span><span id="clk-date" class="clk-date"></span></span></div>
     <div class="subnav" id="subnav" hidden></div>
     <!-- TODAY -->
     <section class="view" id="v-today" hidden>
@@ -3457,7 +3586,7 @@ html:not(.toon) .is-add{background:var(--accent)!important;color:var(--accent-in
       <div class="card stack" id="e-quick">
         <h3>Log it</h3>
         <form id="l-form" class="row" autocomplete="off"><input type="text" id="l-text" placeholder="2 eggs and toast with butter" aria-label="What did you eat" style="flex:1;min-width:min(14rem,100%)"><button class="btn primary" type="submit">Log it</button></form>
-        <div class="row"><button class="btn sm" data-act="voice" id="l-voice">🎙 Speak it <span class="aitag">AI</span></button><button class="btn sm" data-act="lphoto">📷 Photo</button><button class="btn sm" data-act="lupload">🖼️ Upload</button><button class="btn sm" data-act="bcopen">▥ Scan barcode</button></div>
+        <div class="row"><button class="btn sm" data-act="voice" id="l-voice">🎙 Speak it <span class="aitag">AI</span></button><button class="btn sm" data-act="lphoto">📷 Photo</button><button class="btn sm" data-act="lupload">🖼️ Upload</button><button class="btn sm" data-act="bcopen"><svg class="bc-ic" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M4 7V5.5A1.5 1.5 0 0 1 5.5 4H7M17 4h1.5A1.5 1.5 0 0 1 20 5.5V7M20 17v1.5a1.5 1.5 0 0 1-1.5 1.5H17M7 20H5.5A1.5 1.5 0 0 1 4 18.5V17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8 8v8M11 8v8M13.5 8v8M16 8v8" stroke="currentColor" stroke-width="1.6"/></svg> Scan barcode</button></div>
         <input type="file" id="l-cam" accept="image/*" capture="environment" hidden><input type="file" id="l-up" accept="image/*,.heic,.heif" hidden>
                 <div id="l-res" aria-live="polite"></div>
         <div id="ph-box" hidden class="note stack">
@@ -3473,7 +3602,7 @@ html:not(.toon) .is-add{background:var(--accent)!important;color:var(--accent-in
       <div class="card stack" id="e-more"><div class="sh"><h3>More ways to log</h3></div>
         <details class="msec" id="em-find"><summary><span class="msi" aria-hidden="true">🔎</span><span class="mst"><b>Search the food list</b><span>Thousands of foods, plus photos and barcodes</span></span><span class="msc" aria-hidden="true"></span></summary><div class="stack msb">
         <div class="mrow"><input type="text" id="f-q" placeholder="Type a food, like salmon or Big Mac" aria-label="Search the food list"></div>
-        <div class="mtools"><button class="btn sm" data-act="fcam"><span aria-hidden="true">📷</span> Camera</button><button class="btn sm" data-act="fup"><span aria-hidden="true">🖼️</span> Upload photo</button><button class="btn sm" data-act="bcopen"><span aria-hidden="true">▥</span> Scan barcode</button></div>
+        <div class="mtools"><button class="btn sm" data-act="fcam"><span aria-hidden="true">📷</span> Camera</button><button class="btn sm" data-act="fup"><span aria-hidden="true">🖼️</span> Upload photo</button><button class="btn sm" data-act="bcopen"><svg class="bc-ic" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M4 7V5.5A1.5 1.5 0 0 1 5.5 4H7M17 4h1.5A1.5 1.5 0 0 1 20 5.5V7M20 17v1.5a1.5 1.5 0 0 1-1.5 1.5H17M7 20H5.5A1.5 1.5 0 0 1 4 18.5V17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8 8v8M11 8v8M13.5 8v8M16 8v8" stroke="currentColor" stroke-width="1.6"/></svg> Scan barcode</button></div>
         <input type="file" id="f-cam" accept="image/*" capture="environment" hidden><input type="file" id="f-up" accept="image/*" hidden>
         <div id="f-ask-out" aria-live="polite"></div>
         <div class="fgrid" id="e-res"></div>
@@ -4630,7 +4759,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
- {v:197,d:'Nov 29, 2026',t:'Heart rate graphs and Log in',s:['Workouts from Google Health now show a graph of your heart rate from start to finish, with your average and highest heart rate. It appears after the workout once your watch has synced. It isn\'t live.','If you connected Google Health before this update, tap Reconnect on the Google Health card once so Manna can read heart rate.','You can log in from the welcome page: tap Log in at the top, or under Start free. In the app, a Sign in tile sits in the Getting started card at the top of Settings until you\'re signed in.']},
+ {v:197,d:'Nov 29, 2026',t:'Heart rate graphs and Log in',s:['A big polish pass across the whole app. Buttons and chips press in gently when you tap them, the page tab highlight glides to the tab you pick, and open-and-close sections slide in.','On phones, Eat / Drink / Diary / Recipes and the other page tabs slide away when you scroll down and come back when you scroll up.','On phones, small buttons, chips, tabs and links are easier to tap, and iPhone no longer flashes grey when you tap.','Small text is never tiny anymore, and grey helper text is a little darker so it\'s easier to read.','Getting started in Settings is a tidy list on phones. The This week tiles fill the card on tablets and computers.','Upload now has a picture icon and Scan barcode has a barcode icon. On computers, the music button matches the phone one.','Empty sections, like Saved workouts and Quick add, all look the same. Section dots no longer cover buttons, and Coach\'s message box has one clean outline.','Focus outlines only show when you use a keyboard, not after you tap.','Workouts from Google Health now show a graph of your heart rate from start to finish, with your average and highest heart rate. It appears after the workout once your watch has synced. It isn\'t live.','If you connected Google Health before this update, tap Reconnect on the Google Health card once so Manna can read heart rate.','You can log in from the welcome page: tap Log in at the top, or under Start free. In the app, a Sign in tile sits in the Getting started card at the top of Settings until you\'re signed in.']},
  {v:196,d:'Nov 29, 2026',t:'Coach gets chats and attachments',s:['Coach looks and works more like Claude. You can keep several chats, switch between them, rename them and delete them. On a computer the chats sit in a list on the left. On a phone, tap the menu button at the top left of Coach.','You can send Coach photos, voice notes or other audio, PDFs and text files with the + button, or by dragging or pasting them in. Coach reads, looks at or listens to each one before it answers, and points out the details it noticed. Try a photo of your plate, a food label or a workout plan.','Workouts from Google Health now show how many minutes you spent in each heart rate zone (Light, Moderate, Hard, Peak), plus Active Zone Minutes, climb and VO2 max when your watch records them. Coach can see your heart rate too.','The This week card on Home is a tidy 2 by 2 grid. Labels like Food logged and Steps a day show in full, and the day letters always fit inside their tile.','On phones, the Settings, Coach and Music buttons at the top are now the same size, line up with the Manna title and the edge of the screen, and no longer crowd the Workouts tabs.','The Free and Pro section on the welcome page is clearer about what stays free.','The tutorial on computers: each Next up step can also be done with a Take me there button, so it never gets stuck, and the Settings steps point at the page tabs at the top.','In the tutorial, the Faith highlights fit what they describe: the Bible\'s book picker, the search box, your notes and your saved verses.','On the welcome page, each feature\'s detail now sits on its own line as a proper sentence.','On computers, Settings shows every page by name (You, Look, Body, Data, About) as tabs you can click, instead of dots and arrows. Workouts\' pages work the same way.','The Faith prompts button is gone from setup. You can still turn them on in Settings.','Run setup, Take the tour and What\'s new now sit together in a Getting started card at the very top of Settings, instead of tucked away on different pages.']},
  {v:195,d:'Nov 29, 2026',t:'Faster food logging',s:['Logging food with AI is much faster and more reliable: Manna now asks the quickest AI first and stops waiting on a slow one after a few seconds.']},
  {v:194,d:'Nov 29, 2026',t:'Nicer goal picker',s:['Picking your goals in setup looks better: each goal has its own icon, a tick shows what you chose, and the pace switch and Pick with AI box are tidier.','Foods show regular food emoji again (🍎 🥑 🍳 🍕) instead of drawn icons.','The This week tiles on Home now stretch to fill the card, so labels like Workouts and Food logged stay on one line and the day letters under each tile have room to breathe.']},
@@ -5530,7 +5659,7 @@ function ambStart(){
   var p=ambPref();if(!p.on||document.hidden)return;var c=ambCtx();if(!c)return;
   if(c.state==='suspended')c.resume().catch(function(){});
   ambSetMood(ambMoodFor(curId));ambLevel();if(!AMB.iv)AMB.iv=setInterval(ambTick,90);
-  if(!AMB.started){AMB.started=true;try{if(!localStorage.getItem('manna.music.told')){localStorage.setItem('manna.music.told','1');setTimeout(function(){toast('Background music is on. Tap ♪ at the top to turn it off.',{title:'Music',icon:'♪'})},800)}}catch(e){}}
+  if(!AMB.started){AMB.started=true;try{if(!localStorage.getItem('manna.music.told')){localStorage.setItem('manna.music.told','1');setTimeout(function(){toast('Background music is on. Tap the music button at the top to turn it off.',{title:'Music',icon:'🎵'})},800)}}catch(e){}}
   ambPaint();
 }
 function ambStop(){var c=AMB.ctx;if(!c)return;ambLevel();ambPaint()}
@@ -7911,7 +8040,7 @@ function thPreview(id,inSetup){var t=THEMES.filter(function(x){return x.id===id}
   bar.innerHTML='<span class="thpv-sw" style="background:'+t.sw+'" aria-hidden="true"></span><span class="thpv-t"><b>Previewing '+esc(t.name)+'</b><span>'+(inSetup?'Comes with Manna Pro':'Home only while you preview')+'</span></span><button class="btn sm" data-act="thprevend">End preview</button>'+(inSetup?'':'<button class="btn sm primary" data-act="thprevget">Get it</button>');bar.hidden=false}
 function thPrevEnd(){var bar=$('#thpv');if(bar)bar.hidden=true;if(THPV.on){THPV.on=false;document.documentElement.classList.remove('thpv-lock');var bk=THPV.back;THPV.back='';if(bk&&bk!==location.hash)location.hash=bk.replace(/^#/,'')}if(!S.thPrev)return;S.thPrev='';applyPrefs();try{renderThemes()}catch(e){}}
 /* Settings › Home Screen: reorder and hide Home cards, with a little phone preview that updates as you go */
-var HSW={plan:['🗓️',58],actions:['⚡',30],energy:['🎯',50],streak:['🔥',36],macros:['🥗',42],check:['✅',48],tf:['⚠️',22],strip:['📖',22]};
+var HSW={plan:['🗓️',58],actions:['⚡',30],refl:['🙏',40],week:['📊',52],energy:['🎯',50],streak:['🔥',36],macros:['🥗',42],check:['✅',48],tf:['⚠️',22],strip:['📖',22]};
 function hsRender(ord){var c=$('#hs-card');if(!c)return;var nm=function(k){return (TW.filter(function(t){return t[0]===k})[0]||[,k])[1]},sh=ord.filter(function(k){return !S.thide[k]});
   var pv='<div class="hsp" aria-hidden="true"><div class="hsp-ph"><div class="hsp-top"><i></i><b>'+esc(greetWord())+(S.name&&S.name!=='Friend'?', '+esc(S.name):'')+'</b></div><div class="hsp-ws">'
     +(sh.length?sh.map(function(k){var w=HSW[k]||['▫️',30];return '<div class="hsp-w'+(S.hsLast===k?' mv':'')+'" style="height:'+w[1]+'px"><span>'+w[0]+'</span><em>'+esc(nm(k))+'</em></div>'}).join(''):'<p class="hsp-empty">Everything is hidden</p>')
@@ -10040,7 +10169,9 @@ function show(){
   curId=id;document.body.classList.toggle('fitmode',!!(S.sess&&id==='session'));try{if(AMB.ctx&&ambPref().on)ambSetMood(ambMoodFor(id));setTimeout(ambPaint,0)}catch(e){}document.body.classList.remove('sheet');updateTabs();
   var g=VGROUP[id],gg=GROUPS.filter(function(x){return x[0]===g})[0],gv=gg?gg[2].filter(function(v){return v!=='session'&&v!=='settings'&&!(v==='schedule'&&S.useSched===false)}):[],sn=$('#subnav');
   sn.hidden=id==='session'||gv.length<2;
+  var snPrev=null;try{var oa=sn.querySelector('a[aria-current=page]');if(oa&&!sn.hidden){var r0=oa.getBoundingClientRect(),rs=sn.getBoundingClientRect();snPrev={x:r0.left-rs.left,w:r0.width,t:oa.textContent}}}catch(e){}
   sn.innerHTML=gv.map(function(v){return '<a href="#'+v+'"'+(v===id?' aria-current="page"':'')+'>'+VLABEL[v]+'</a>'}).join('');
+  try{snSlide(sn,snPrev)}catch(e){}
   $$('#nav a').forEach(function(a){if(a.dataset.group===g){a.setAttribute('aria-current','page');try{a.scrollIntoView({block:'nearest',inline:'nearest'})}catch(e){}}else a.removeAttribute('aria-current')});
   try{document.title=id==='today'?'Manna':({scripture:'Faith',session:'Workout'}[id]||VLABEL[id]||'Manna')+' · Manna'}catch(e){}
   window.scrollTo(0,0);setTimeout(dvPaint,0);
@@ -10050,6 +10181,13 @@ function show(){
   if(VGROUP[id]==='fuel')usdaLoad();
   if(id==='eat'&&window.matchMedia&&matchMedia('(hover:hover)').matches){var fq=$('#l-text');if(fq)fq.focus()}
 }
+/* Version 197 polish: the highlight glides from the old page tab to the new one */
+function snSlide(sn,prev){if(!prev||document.documentElement.classList.contains('rm')||document.documentElement.classList.contains('toon')||!sn.animate)return;
+  var na=sn.querySelector('a[aria-current=page]');if(!na||na.textContent===prev.t)return;var rs=sn.getBoundingClientRect(),r1=na.getBoundingClientRect(),cs=getComputedStyle(na);
+  var g=document.createElement('i');g.className='sn-ghost';g.style.cssText='position:absolute;pointer-events:none;z-index:0;top:'+(r1.top-rs.top)+'px;height:'+r1.height+'px;left:'+(r1.left-rs.left)+'px;width:'+r1.width+'px;border-radius:'+cs.borderRadius+';background:'+cs.backgroundColor+';box-shadow:'+cs.boxShadow;
+  if(getComputedStyle(sn).position==='static')sn.style.position='relative';sn.appendChild(g);na.style.position='relative';na.style.zIndex='1';var keep=na.style.backgroundColor;na.style.backgroundColor='transparent';
+  var an=g.animate([{transform:'translateX('+(prev.x-(r1.left-rs.left))+'px)',width:prev.w+'px'},{transform:'none',width:r1.width+'px'}],{duration:300,easing:'cubic-bezier(.2,.8,.2,1)'});
+  an.onfinish=an.oncancel=function(){na.style.backgroundColor=keep;g.remove()}}
 var curId='today',TABMAP={today:'today',friends:'friends',train:'workouts',fuel:'eat',faith:'scripture'};
 function updateTabs(){
   try{setfabPaint()}catch(e){}
@@ -10182,6 +10320,7 @@ lock:'<path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#9AA3AD" stroke-widt
 calendar:'<rect x="3.5" y="4.5" width="17" height="16.5" rx="3" fill="#FFFFFF" stroke="#D3D8DE" stroke-width=".7"/><path d="M3.5 7.5a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3v2h-17z" fill="url(#mLFF6A5EDD2E2A)"/><rect x="7" y="2.6" width="1.6" height="3.6" rx="0.8" fill="#59626D"/><rect x="15.4" y="2.6" width="1.6" height="3.6" rx="0.8" fill="#59626D"/><text x="12" y="18.6" text-anchor="middle" font-family="-apple-system,Helvetica,Arial,sans-serif" font-size="8.2" font-weight="700" fill="#2B2F36">17</text>',
 target:'<circle cx="11" cy="13" r="8.8" fill="url(#mRF04438)"/><circle cx="11" cy="13" r="6.4" fill="#FFFFFF"/><circle cx="11" cy="13" r="4.2" fill="url(#mRF04438)"/><circle cx="11" cy="13" r="2" fill="#FFFFFF"/><circle cx="11" cy="13" r="0.9" fill="#F04438"/><path d="M11 13l8.2-8.2" fill="none" stroke="#3A4049" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.6 4.4l.3-2.6 1.3 1.6 1.7.4-2.4 1.4z" fill="url(#mL5EB8FF2C7BD9)"/><ellipse cx="7.6" cy="8.8" rx="2.4" ry="1.1" fill="#fff" opacity="0.45" transform="rotate(-35 7.6 8.8)"/>',
 book:'<path d="M1.8 6.4c3.4-1.2 7.1-1 10.2 1.1 3.1-2.1 6.8-2.3 10.2-1.1v13.4c-3.4-1.2-7.1-1-10.2 1.1-3.1-2.1-6.8-2.3-10.2-1.1z" fill="url(#mL3F9A5B22663A)"/><path d="M3 5.3c3.1-.8 6.3-.3 9 1.6v12.4c-2.7-1.8-5.9-2.3-9-1.6z" fill="url(#mLFFFFFFEDE7DAh)"/><path d="M21 5.3c-3.1-.8-6.3-.3-9 1.6v12.4c2.7-1.8 5.9-2.3 9-1.6z" fill="url(#mLEDE7DAFFFFFFh)"/><path d="M5 8.6c1.8-.3 3.5 0 5 .8M5 11.3c1.8-.3 3.5 0 5 .8M5 14c1.8-.3 3.5 0 5 .8M19 8.6c-1.8-.3-3.5 0-5 .8M19 11.3c-1.8-.3-3.5 0-5 .8M19 14c-1.8-.3-3.5 0-5 .8" fill="none" stroke="#C7BFAE" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 6.9v12.4" fill="none" stroke="#CFC6B4" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>',
+picture:'<rect x="2.5" y="4" width="19" height="16" rx="3.2" fill="#E8F1FB"/><rect x="2.5" y="4" width="19" height="16" rx="3.2" fill="none" stroke="#5B7FA6" stroke-width="1.2"/><circle cx="8.4" cy="9.3" r="2" fill="#F5B841"/><path d="M3.8 18.2l5.2-5.4 3.4 3.3 2.6-2.5 5.3 4.6v.4c0 .4-.4.8-.8.8H4.6c-.5 0-.8-.4-.8-.8z" fill="#4E9A62"/>',
 camera:'<rect x="2.5" y="7" width="19" height="13.5" rx="3.2" fill="url(#mL5E68732D333A)"/><path d="M8 7l1.3-2.3c.3-.5.8-.8 1.4-.8h2.6c.6 0 1.1.3 1.4.8L16 7z" fill="#454D56"/><circle cx="12" cy="13.6" r="4.8" fill="#1C2127"/><circle cx="12" cy="13.6" r="4.8" fill="none" stroke="#A9B3BD" stroke-width=".9"/><circle cx="12" cy="13.6" r="3.3" fill="url(#mR4F8FE03530)"/><circle cx="10.8" cy="12.4" r="1" fill="#fff" opacity=".75"/><rect x="16.6" y="8.6" width="2.6" height="1.6" rx="0.6" fill="#FFD84A"/><path d="M4 9c0-.6.4-.9.9-.9h2.2c.4 0 .4.6 0 .6H5c-.2 0-.4.2-.4.4v1.6c0 .4-.6.4-.6 0z" fill="#fff" opacity="0.35"/>',
 mic:'<path d="M6.5 11.5a5.5 5.5 0 0 0 11 0" fill="none" stroke="#5B6570" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 17v3.6M8.6 20.8h6.8" fill="none" stroke="#5B6570" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="8.8" y="2.2" width="6.4" height="11.6" rx="3.2" fill="url(#mLD4DAE17D8892h)"/><path d="M9.2 6.2h5.6M9.2 8.3h5.6M9.2 10.4h5.6" fill="none" stroke="#646E79" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.8 4.3c0-.7.4-1.2 1-1.4.4-.1.5.5.1.6-.3.1-.5.4-.5.8v6.8c0 .4-.6.4-.6 0z" fill="#fff" opacity="0.7"/>',
 barcode:'<rect x="2.5" y="4.5" width="19" height="15" rx="2.4" fill="#FFFFFF" stroke="#CDD3DA" stroke-width=".8"/><rect x="5" y="7" width="1" height="8.4" rx="0" fill="#22272E"/><rect x="6.8" y="7" width="0.6" height="8.4" rx="0" fill="#22272E"/><rect x="8.1" y="7" width="1.4" height="8.4" rx="0" fill="#22272E"/><rect x="10.3" y="7" width="0.6" height="8.4" rx="0" fill="#22272E"/><rect x="11.6" y="7" width="1" height="8.4" rx="0" fill="#22272E"/><rect x="13.4" y="7" width="0.6" height="8.4" rx="0" fill="#22272E"/><rect x="14.7" y="7" width="1.4" height="8.4" rx="0" fill="#22272E"/><rect x="16.9" y="7" width="0.6" height="8.4" rx="0" fill="#22272E"/><rect x="18.1" y="7" width="1" height="8.4" rx="0" fill="#22272E"/><rect x="5" y="16.3" width="0.9" height="1.2" rx="0" fill="#6C7580"/><rect x="7.5" y="16.3" width="0.9" height="1.2" rx="0" fill="#6C7580"/><rect x="10" y="16.3" width="0.9" height="1.2" rx="0" fill="#6C7580"/><rect x="12.5" y="16.3" width="0.9" height="1.2" rx="0" fill="#6C7580"/><rect x="15" y="16.3" width="0.9" height="1.2" rx="0" fill="#6C7580"/><rect x="17.5" y="16.3" width="0.9" height="1.2" rx="0" fill="#6C7580"/>',
@@ -10295,7 +10434,7 @@ yoga:'<circle cx="12" cy="4.4" r="2.3" fill="url(#mRFFC08A)"/><path d="M12 7.4c1
 wrestle:'<circle cx="7" cy="5" r="2.1" fill="url(#mRFFC08A)"/><circle cx="17" cy="5" r="2.1" fill="url(#mRF2B27A)"/><path d="M4.6 8.4h4.8l2.6 3.4-2 1.4-1.6-1.8v4l1 5.4H7.2L6 16.8l-1.2 4H2.6l1-5.4v-4.6c0-1.3.4-2.4 1-2.4z" fill="url(#mLF0524AC2302C)"/><path d="M19.4 8.4h-4.8L12 11.8l2 1.4 1.6-1.8v4l-1 5.4h2.2l1.2-4 1.2 4h2.2l-1-5.4v-4.6c0-1.3-.4-2.4-1-2.4z" fill="url(#mL4E92F02A5FBF)"/><circle cx="12" cy="12.4" r="1.3" fill="#FFC08A"/>',
 bjj:'<path d="M7.6 3.2l4.4 3.6 4.4-3.6 4.4 2.4-1.6 5.4-2-.6V21H6.8V10.4l-2 .6-1.6-5.4z" fill="url(#mLFFFFFFDDE2E8)" stroke="#BFC7D0" stroke-width=".6" stroke-linejoin="round"/><path d="M7.6 3.2l4.4 3.6v6L9.6 9.2z" fill="#E6EAEF"/><path d="M16.4 3.2L12 6.8v6l2.4-3.6z" fill="#EEF1F4"/><path d="M7.6 3.2L12 9.6l4.4-6.4" fill="none" stroke="#C7CED6" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/><rect x="6.8" y="13" width="10.4" height="2.4" rx="0.4" fill="#22272E"/><path d="M11 15.4l-1.6 4 1.4.4 1.2-4.4zM13 15.4l1.6 4-1.4.4-1.2-4.4z" fill="#22272E"/><rect x="11" y="12.6" width="2" height="3.2" rx="0.5" fill="#3A4049"/>'
 };
-var EMI={'⭐':'star','🌟':'star','🔥':'flame','💪':'strong','🙏':'pray','🙌':'pray','👏':'sparkle','✨':'sparkle','🔒':'lock','📅':'calendar','🗓️':'calendar','🗓':'calendar','🎯':'target','📖':'book','📷':'camera','📸':'camera','🖼️':'camera','🎙':'mic','🎙️':'mic','📱':'phone','✍️':'pencil','🔢':'hash','🏆':'trophy','🏅':'medal','🎉':'party','✅':'check','❌':'cross','⚡':'bolt','💡':'bulb','⏳':'hourglass','🏃':'run','👟':'shoe','🏋️':'dumbbell','🏋':'dumbbell','🏀':'ball','⚽':'soccer','🏈':'football','⚾':'baseball','🎾':'tennis','🏐':'volley','🏒':'hockey','🚴':'bike','🏊':'swim','🤸':'stretch','🧘':'yoga','🤼':'wrestle','🥋':'bjj','✋':'stretch','⛳':'flag','🏁':'flag','🕊️':'dove','🕊':'dove','✝️':'xcross','✝':'xcross','⚖️':'scale','🧭':'compass','🌍':'globe','⚠️':'warn','🤝':'people','📋':'clipboard','📝':'note','📜':'note','🔗':'link','➿':'link','📊':'chart','📉':'chart','📤':'box','📦':'box','🔔':'bell','🌙':'moon','☀':'sun','☀️':'sun','🌅':'sun','🌻':'sun','❤️':'heart','🤍':'heart','💍':'heart','💧':'drop','🍽️':'plate','🍽':'plate','🏠':'home','🗑':'trash','🗑️':'trash','🕯️':'candle','🕯':'candle','👑':'crown','⚓':'anchor','🛡️':'shield','🛡':'shield','⚔️':'bolt','🩹':'bandage','😊':'smile','🔎':'search','🗂️':'folder','🌿':'leaf','🌱':'leaf','🌴':'leaf','💊':'pill','🧂':'salt',
+var EMI={'⭐':'star','🌟':'star','🔥':'flame','💪':'strong','🙏':'pray','🙌':'pray','👏':'sparkle','✨':'sparkle','🔒':'lock','📅':'calendar','🗓️':'calendar','🗓':'calendar','🎯':'target','📖':'book','📷':'camera','📸':'camera','🖼️':'picture','🖼':'picture','🎙':'mic','🎙️':'mic','📱':'phone','✍️':'pencil','🔢':'hash','🏆':'trophy','🏅':'medal','🎉':'party','✅':'check','❌':'cross','⚡':'bolt','💡':'bulb','⏳':'hourglass','🏃':'run','👟':'shoe','🏋️':'dumbbell','🏋':'dumbbell','🏀':'ball','⚽':'soccer','🏈':'football','⚾':'baseball','🎾':'tennis','🏐':'volley','🏒':'hockey','🚴':'bike','🏊':'swim','🤸':'stretch','🧘':'yoga','🤼':'wrestle','🥋':'bjj','✋':'stretch','⛳':'flag','🏁':'flag','🕊️':'dove','🕊':'dove','✝️':'xcross','✝':'xcross','⚖️':'scale','🧭':'compass','🌍':'globe','⚠️':'warn','🤝':'people','📋':'clipboard','📝':'note','📜':'note','🔗':'link','➿':'link','📊':'chart','📉':'chart','📤':'box','📦':'box','🔔':'bell','🌙':'moon','☀':'sun','☀️':'sun','🌅':'sun','🌻':'sun','❤️':'heart','🤍':'heart','💍':'heart','💧':'drop','🍽️':'plate','🍽':'plate','🏠':'home','🗑':'trash','🗑️':'trash','🕯️':'candle','🕯':'candle','👑':'crown','⚓':'anchor','🛡️':'shield','🛡':'shield','⚔️':'bolt','🩹':'bandage','😊':'smile','🔎':'search','🗂️':'folder','🌿':'leaf','🌱':'leaf','🌴':'leaf','💊':'pill','🧂':'salt',
 '🍎':'apple','🍏':'apple','🍐':'apple','🍑':'apple','🍒':'berry','🍓':'berry','🫐':'grapes','🍇':'grapes','🍊':'orange','🍋':'orange','🍌':'banana','🍉':'melon','🍈':'melon','🍍':'tropical','🥭':'tropical','🥝':'tropical','🥥':'tropical',
 '🥬':'greens','🥦':'greens','🌾':'bread','🥕':'carrot','🌽':'corn','🍅':'tomato','🫑':'tomato','🌶️':'tomato','🌶':'tomato','🍆':'pod','🥒':'pod','🫛':'pod','🥔':'potato','🍠':'potato','🥗':'salad','🍄':'mushroom','🧅':'onion','🧄':'onion',
 '🍞':'bread','🥖':'bread','🥯':'bread','🫓':'bread','🥨':'croissant','🥐':'croissant','🥞':'cake','🧇':'cookie','🍚':'rice','🍙':'rice','🍘':'rice','🍱':'rice','🍣':'fish','🍜':'noodles','🍝':'noodles','🥣':'cereal',
@@ -10337,4 +10476,9 @@ function upd(){tick=false;var y=Math.max(0,scrollY),d=y-last;last=y;
 addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
 addEventListener('hashchange',function(){R.classList.remove('sub-hide');acc=0});
 document.addEventListener('focusin',function(e){if(e.target.closest&&e.target.closest('.subnav,.sctabs'))R.classList.remove('sub-hide')})})();</script>
+<script>/* Version 197 polish: pictures fade in once loaded */
+(function(){function hook(im){if(im.dataset.pol)return;im.dataset.pol=1;if(im.complete&&im.naturalWidth)return;im.classList.add('pol-load');var done=function(){im.classList.add('pol-in')};im.addEventListener('load',done,{once:true});im.addEventListener('error',done,{once:true})}
+document.querySelectorAll('img').forEach(hook);new MutationObserver(function(m){m.forEach(function(r){r.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==='IMG')hook(n);else if(n.querySelectorAll)n.querySelectorAll('img').forEach(hook)})})}).observe(document.body,{childList:true,subtree:true})})();</script>
+<script>/* Version 197 polish: focus rings only when you're using a keyboard, not after a tap */
+(function(){var R=document.documentElement;addEventListener('keydown',function(e){if(e.key==='Tab'||e.key==='ArrowDown'||e.key==='ArrowUp')R.classList.add('kbd')},true);addEventListener('pointerdown',function(){R.classList.remove('kbd')},true)})();</script>
 </body></html>
