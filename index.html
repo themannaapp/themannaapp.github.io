@@ -446,6 +446,19 @@ html:not(.rm) #wkr:not([hidden]) .wkr-bars span:nth-child(2) i{animation-delay:.
 .wkr-b{display:flex;gap:.5rem;flex-wrap:wrap}.wkr-b .btn.primary{flex:1}
 .wkr-open{white-space:nowrap}
 </style>
+<style id="v199-style">
+/* Version 199: a tiny bump when a number finishes changing */
+html:not(.rm) .pol-bump{animation:polBump .45s cubic-bezier(.3,1.5,.5,1)}
+@keyframes polBump{40%{transform:scale(1.08)}}
+.wk-t>b,.yd-meta>b,.ghs-tiles b{display:inline-block;transform-origin:left center}
+/* Week in review link on the This week card: a small soft pill, like Read the chapter */
+html body:not(#_) :is(.wkr-open,.card .row.spread>.seelink){appearance:none;border:0;display:inline-flex;align-items:center;min-height:32px;padding:0 .8rem;border-radius:999px;background:color-mix(in srgb,var(--accent) 12%,var(--surface));color:var(--accent);font:600 .82rem var(--f-ui,var(--f-body));cursor:pointer}
+@media (hover:hover){html body:not(#_) :is(.wkr-open,.card .row.spread>.seelink):hover{background:color-mix(in srgb,var(--accent) 20%,var(--surface))}}
+@media (pointer:coarse){html body:not(#_) :is(.wkr-open,.card .row.spread>.seelink){min-height:38px}}
+/* Today's progress and the streak card: content sits in the middle of the card when it's taller than it needs to be */
+@media (min-width:861px){html body:not(#_) #t-energy{display:flex;flex-direction:column}html body:not(#_) #t-energy>.prog{margin-block:auto}
+  html body:not(#_) #t-streak{justify-content:center}}
+</style>
 </head><body><title>Manna</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preload" href="fonts/changa-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/changa-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -4788,6 +4801,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+ {v:199,d:'Nov 29, 2026',t:'Finishing touches',s:['Numbers like calories, workouts and minutes now count up to their new value when they change, with a tiny bump at the end.','On computers, Today\'s progress and the streak card keep their content centred instead of leaving a gap at the bottom.','Small links at the top of cards, like Edit and Week in review, are now matching soft pills.','In Settings, Home Screen is now called Home cards, so it isn\'t confused with your phone\'s Home Screen.']},
  {v:198,d:'Nov 29, 2026',t:'Week in review',s:['New: Week in review. Tap Recap on the This week card on Home (it says Week in review on Sundays and Mondays) to see your workouts and active minutes compared with last week, a chart of each day, your best day, food, protein, heart rate and steps, plus a verse for the week.','From the recap, tap Plan next week with Coach and Coach will help you set 3 simple goals for next week.']},
  {v:197,d:'Nov 29, 2026',t:'Heart rate graphs and Log in',s:['A big polish pass across the whole app. Buttons and chips press in gently when you tap them, the page tab highlight glides to the tab you pick, and open-and-close sections slide in.','On phones, Eat / Drink / Diary / Recipes and the other page tabs slide away when you scroll down and come back when you scroll up.','On phones, small buttons, chips, tabs and links are easier to tap, and iPhone no longer flashes grey when you tap.','Small text is never tiny anymore, and grey helper text is a little darker so it\'s easier to read.','Getting started in Settings is a tidy list on phones. The This week tiles fill the card on tablets and computers.','Upload now has a picture icon and Scan barcode has a barcode icon. On computers, the music button matches the phone one.','Empty sections, like Saved workouts and Quick add, all look the same. Section dots no longer cover buttons, and Coach\'s message box has one clean outline.','Focus outlines only show when you use a keyboard, not after you tap.','Workouts from Google Health now show a graph of your heart rate from start to finish, with your average and highest heart rate. It appears after the workout once your watch has synced. It isn\'t live.','If you connected Google Health before this update, tap Reconnect on the Google Health card once so Manna can read heart rate.','You can log in from the welcome page: tap Log in at the top, or under Start free. In the app, a Sign in tile sits in the Getting started card at the top of Settings until you\'re signed in.']},
  {v:196,d:'Nov 29, 2026',t:'Coach gets chats and attachments',s:['Coach looks and works more like Claude. You can keep several chats, switch between them, rename them and delete them. On a computer the chats sit in a list on the left. On a phone, tap the menu button at the top left of Coach.','You can send Coach photos, voice notes or other audio, PDFs and text files with the + button, or by dragging or pasting them in. Coach reads, looks at or listens to each one before it answers, and points out the details it noticed. Try a photo of your plate, a food label or a workout plan.','Workouts from Google Health now show how many minutes you spent in each heart rate zone (Light, Moderate, Hard, Peak), plus Active Zone Minutes, climb and VO2 max when your watch records them. Coach can see your heart rate too.','The This week card on Home is a tidy 2 by 2 grid. Labels like Food logged and Steps a day show in full, and the day letters always fit inside their tile.','On phones, the Settings, Coach and Music buttons at the top are now the same size, line up with the Manna title and the edge of the screen, and no longer crowd the Workouts tabs.','The Free and Pro section on the welcome page is clearer about what stays free.','The tutorial on computers: each Next up step can also be done with a Take me there button, so it never gets stuck, and the Settings steps point at the page tabs at the top.','In the tutorial, the Faith highlights fit what they describe: the Bible\'s book picker, the search box, your notes and your saved verses.','On the welcome page, each feature\'s detail now sits on its own line as a proper sentence.','On computers, Settings shows every page by name (You, Look, Body, Data, About) as tabs you can click, instead of dots and arrows. Workouts\' pages work the same way.','The Faith prompts button is gone from setup. You can still turn them on in Settings.','Run setup, Take the tour and What\'s new now sit together in a Getting started card at the very top of Settings, instead of tucked away on different pages.']},
@@ -4932,7 +4946,7 @@ var TOUR=[
  {g:'faith',v:'scripture',gate:true,ftab:'notes',sel:'#sct-notes',t:'Next: Notes',p:'Tap Notes at the top.'},
  {g:'faith',v:'scripture',tab:'notes',sel:function(){return $('#sc-pnotes')?'#sc-pnotes':'#sc-notes'},t:'Notes',p:'Write private prayer notes. Only you can see them, and they are never shared.'},
  {g:'set',v:'settings',sel:function(){var a=$('#acct-card');if(a&&!a.hidden&&a.getClientRects().length)return '#acct-card';var h=[].slice.call(document.querySelectorAll('#v-settings .card h3')).filter(function(x){return x.textContent.trim()==='Profile'})[0];return tourId(h&&h.closest('.card'),'tour-prof')||'#gs-set'},t:'You',p:'Your account and profile. Sign in to back up and sync, and set your name and username so friends can find you.'},
- {g:'set',v:'settings',sel:'#hs-card .hsp',t:'Home Screen',p:'Choose which cards show on Home and in what order. This little phone shows how Home will look as you move or hide cards.'},
+ {g:'set',v:'settings',sel:'#hs-card .hsp',t:'Home cards',p:'Choose which cards show on Home and in what order. This little phone shows how Home will look as you move or hide cards.'},
  {g:'set',v:'themes',sel:function(){var l=document.querySelector('#th-grid .tp.tlk');if(l){var c=l.closest('.tcard');if(c&&!c.id)c.id='tour-lockth';return c?'#tour-lockth':'#th-grid'}var f=document.querySelector('#th-grid .tcard');if(f){if(!f.id)f.id='tour-th1';return '#'+f.id}return '#th-grid'},t:'Themes',p:'Pick a look for the whole app. Free themes are ready to use. Pro themes show a 🔒 and a Preview button so you can try them first.'},
  {g:'set',v:'settings',sel:'#g-goals',t:'Goals',p:'Pick your goal first, like Cut or Bulk. Then set your pace and target weight, and your calorie and protein targets update to match.'},
  {g:'set',v:'settings',sel:'#exp-card',t:'Data',p:'Your data is yours. Download everything or delete it, and turn extras like water tracking on or off.'},
@@ -5178,7 +5192,7 @@ function onbInput(e){
   o.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();e.target.blur();if(ONB.step!==4&&e.target.id!=='onb-wq')ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='198';
+var heroLast='',APPV='199';
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
 function renderToday(){
   renderHeroArt();
@@ -5489,7 +5503,7 @@ function repeatBtns(){
     return '<button class="fcard qcard" data-act="rpopen" data-k="'+k+'" aria-label="Repeat '+esc(lab+' '+MGN[k]+': '+nm.join(', '))+'"><span class="femo'+(L.length>1?' fmulti':'')+'" aria-hidden="true">'+(L.length>1?L.slice(0,3).map(function(m){return '<i>'+mealEmoji(m)+'</i>'}).join(''):ic)+'</span><span class="fs">Repeat '+esc(lab)+' '+esc(MGN[k])+'</span><span class="fn">'+esc(nm.slice(0,3).join(', ')+(nm.length>3?' +'+(nm.length-3)+' more':''))+'</span><span class="fm2"><span>'+(S.hideNums?L.length+' food'+(L.length>1?'s':''):kc(Math.round(kc0))+' kcal · '+L.length+' food'+(L.length>1?'s':''))+'</span></span><span class="qplus" aria-hidden="true">+</span></button>'}).join('');
 }
 function lastWorkoutDays(){var L=S.hist.filter(function(x){return x&&!x.sample&&x.ts});if(!L.length)return -1;var t=Math.max.apply(null,L.map(function(x){return x.ts}));return Math.floor((Date.now()-t)/864e5)}
-/* Quick and easy workouts for Today's plan: a different easy one each day, spread across kinds (core, cardio, mobility, bodyweight...). ↻ shows another. */
+/* Quick and easy workouts for Today's plan: a different easy one each day, spread across kinds (core, cardio, mobility, bodyweight…). ↻ shows another. */
 function quickPool(){var have=S.have.concat(['bodyweight']),L=LIB.filter(function(w){return w.mins<=20&&w.level==='Beginner'&&w.cat!=='bjj'&&w.cat!=='wrestle'&&w.eq.every(function(e){return have.indexOf(e)>-1})});
   if(L.length<4)L=LIB.filter(function(w){return w.mins<=20&&w.eq.every(function(e){return have.indexOf(e)>-1})});
   var g={},ks=[];L.forEach(function(w){var k=w.cat+'|'+(w.pl||'');if(!g[k]){g[k]=[];ks.push(k)}g[k].push(w)});ks.sort();var out=[],i=0,more=true;
@@ -8078,7 +8092,7 @@ function hsRender(ord){var c=$('#hs-card');if(!c)return;var nm=function(k){retur
   var ls='<ol class="hsl">'+ord.map(function(k,i){var n=nm(k),hid=!!S.thide[k],w=HSW[k]||['▫️'];return '<li class="'+(hid?'off':'')+(S.hsLast===k?' mv':'')+'"><span class="hsl-ic" aria-hidden="true">'+w[0]+'</span><span class="hsl-n">'+esc(n)+(hid?'<small>Hidden</small>':'')+'</span><span class="row hsl-b">'
     +'<button class="btn sm" data-act="tmove" data-id="'+k+'" data-d="-1" aria-label="Move '+esc(n)+' up"'+(i===0?' disabled':'')+'>▲</button><button class="btn sm" data-act="tmove" data-id="'+k+'" data-d="1" aria-label="Move '+esc(n)+' down"'+(i===ord.length-1?' disabled':'')+'>▼</button>'
     +'<button class="btn sm hsl-eye" data-act="thide" data-id="'+k+'" aria-pressed="'+!hid+'" aria-label="'+(hid?'Show ':'Hide ')+esc(n)+'">'+(hid?'Show':'Hide')+'</button></span></li>'}).join('')+'</ol>';
-  var h='<div class="sh"><h3>Home Screen</h3><p class="small muted">Choose and order your Home cards.</p></div><div class="hsg">'+pv+'<div class="stack" style="gap:.6rem">'+ls+'<div class="row"><button class="btn sm" data-act="treset">Reset order and show all</button><a class="btn sm" href="#today">See Home</a></div></div></div>';
+  var h='<div class="sh"><h3>Home cards</h3><p class="small muted">Choose and order your Home cards.</p></div><div class="hsg">'+pv+'<div class="stack" style="gap:.6rem">'+ls+'<div class="row"><button class="btn sm" data-act="treset">Reset order and show all</button><a class="btn sm" href="#today">See Home</a></div></div></div>';
   if(c.dataset.h!==h){c.innerHTML=h;c.dataset.h=h}}
 function greetWord(){var h=new Date().getHours();return h<12?'Good morning':h<18?'Good afternoon':'Good evening'}
 /* Notifications: slide in at the top left, stay a moment, slide back out (like Minecraft's) */
@@ -10542,4 +10556,15 @@ document.addEventListener('focusin',function(e){if(e.target.closest&&e.target.cl
 document.querySelectorAll('img').forEach(hook);new MutationObserver(function(m){m.forEach(function(r){r.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==='IMG')hook(n);else if(n.querySelectorAll)n.querySelectorAll('img').forEach(hook)})})}).observe(document.body,{childList:true,subtree:true})})();</script>
 <script>/* Version 197 polish: focus rings only when you're using a keyboard, not after a tap */
 (function(){var R=document.documentElement;addEventListener('keydown',function(e){if(e.key==='Tab'||e.key==='ArrowDown'||e.key==='ArrowUp')R.classList.add('kbd')},true);addEventListener('pointerdown',function(){R.classList.remove('kbd')},true)})();</script>
+<script>/* Version 199: numbers count up or down to their new value instead of jumping (calories, protein, workouts, minutes) */
+(function(){var SEL='.wk-t>b,.ghs-tiles b,.yd-meta>b,.mm-v b,.mrow-n b,#t-energy b,.st-big,.wgauge b,.stt-tiles b',prev={},busy=false,R=document.documentElement;
+function num(t){var m=String(t).match(/-?[\d,]+(\.\d+)?/);if(!m)return null;return {v:parseFloat(m[0].replace(/,/g,'')),s:m[0],c:m[0].indexOf(',')>-1||parseFloat(m[0].replace(/,/g,''))>=1000,d:(m[1]||'').length-1}}
+function key(el,i){var h=el.closest('[id]');return (h?h.id:'')+'|'+i}
+function run(){busy=false;var L=document.querySelectorAll(SEL),cnt={};L.forEach(function(el){var hk=((el.closest('[id]')||{}).id||'')+'|'+(el.parentElement?el.parentElement.className:'')+'|'+el.className;cnt[hk]=(cnt[hk]||0)+1;var k=hk+'|'+cnt[hk];
+  var tn=null;for(var n=el.firstChild;n;n=n.nextSibling){if(n.nodeType===3&&/\d/.test(n.nodeValue)){tn=n;break}}if(!tn)return;var x=num(tn.nodeValue);if(!x)return;
+  var old=prev[k];prev[k]=x.v;if(old==null||old===x.v||el.dataset.counting||R.classList.contains('rm')||!el.getClientRects().length||Math.abs(x.v-old)>50000)return;
+  var t0=performance.now(),dur=Math.min(900,420+Math.abs(x.v-old)*2),from=old,to=x.v,full=tn.nodeValue,pre=full.slice(0,full.indexOf(x.s)),post=full.slice(full.indexOf(x.s)+x.s.length);el.dataset.counting=1;
+  var fmt=function(v){v=x.d>0?v.toFixed(x.d):String(Math.round(v));return x.c?Number(v).toLocaleString(undefined,{minimumFractionDigits:Math.max(0,x.d),maximumFractionDigits:Math.max(0,x.d)}):v};
+  (function step(t){var p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);if(!tn.parentNode){delete el.dataset.counting;return}tn.nodeValue=pre+fmt(from+(to-from)*e)+post;if(p<1)requestAnimationFrame(step);else{tn.nodeValue=full;delete el.dataset.counting;el.classList.remove('pol-bump');void el.offsetWidth;el.classList.add('pol-bump')}})(t0)})}
+new MutationObserver(function(){if(!busy){busy=true;run()}}).observe(document.querySelector('main')||document.body,{childList:true,subtree:true,characterData:false});setTimeout(run,1500)})();</script>
 </body></html>
