@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><script>
 var API=/\.github\.io$/i.test(location.hostname)?'https://manna-beta-five.vercel.app':'';
 /* Style and font before first paint, so the page doesn't flash */try{var pp0=JSON.parse(localStorage.getItem('manna.prefs.v1')||'{}')||{},st0=false,f0=pp0.fontPicked&&pp0.font!=='clean'?pp0.font:(st0?'toon':'classic');if(st0)document.documentElement.classList.add('toon');if(f0==='classic')document.documentElement.classList.add('fclassic')}catch(e){}try{var sa0=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);if(location.hash==='#welcome'||(!pp0.onboarded&&!sa0&&!localStorage.getItem('manna.landed')))document.documentElement.classList.add('landing')}catch(e){}
-/* Email sign-in links */try{var hh=location.hash||'';if(/(^#|&)(access_token|error_description)=/.test(hh)){var q={};hh.slice(1).split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0)q[decodeURIComponent(kv.slice(0,i))]=decodeURIComponent(kv.slice(i+1).replace(/\+/g,' '))});localStorage.setItem('manna.auth.pending',JSON.stringify({access_token:q.access_token,refresh_token:q.refresh_token,expires_in:q.expires_in,type:q.type,error:q.error_description}));history.replaceState(null,'',location.pathname+location.search+'#settings')}}catch(e){}/* Apply the last-used theme before first paint so the default red never flashes */var de=document.documentElement;de.setAttribute('data-vtheme','plain');try{var mt=JSON.parse(localStorage.getItem('manna.theme.v1')||'null');if(mt&&/^[a-z]+$/.test(mt.id)){de.setAttribute('data-vtheme',mt.id);var fsx=innerWidth<=860?mt.fsP:mt.fsD;if(fsx||mt.fs)de.style.fontSize=(fsx||mt.fs)+'px';if(mt.hc)de.classList.add('hc');if(mt.rm)de.classList.add('rm');if(mt.ng)de.classList.add('noglass')}}catch(e){}try{var nv=navigator,lvs=localStorage.getItem('manna.lite.v1')||'',gfx=localStorage.getItem('manna.gfx.v1')||'auto',slowHint=!!((nv.connection&&nv.connection.saveData)||(nv.deviceMemory&&nv.deviceMemory<=2)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=2)||(window.matchMedia&&matchMedia('(prefers-reduced-transparency: reduce)').matches)),midHint=!!((nv.deviceMemory&&nv.deviceMemory<=4)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=4)),lite=gfx==='low'||(gfx==='auto'&&(lvs==='1'||(lvs.indexOf('0')!==0&&slowHint)));if(lite)de.classList.add('lite');else if(gfx==='med'||(gfx==='auto'&&lvs.indexOf('0')!==0&&midHint))de.classList.add('gfx-med')}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Manna</title><meta name="description" content="Manna is a free food, calorie and workout tracker with personalized targets and a daily Bible verse."><link rel="canonical" href="https://manna-beta-five.vercel.app/"><meta name="theme-color" content="#ffffff">
+/* Email sign-in links */try{var hh=location.hash||'';if(/(^#|&)(access_token|error_description)=/.test(hh)){var q={};hh.slice(1).split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0)q[decodeURIComponent(kv.slice(0,i))]=decodeURIComponent(kv.slice(i+1).replace(/\+/g,' '))});localStorage.setItem('manna.auth.pending',JSON.stringify({access_token:q.access_token,refresh_token:q.refresh_token,expires_in:q.expires_in,type:q.type,error:q.error_description}));history.replaceState(null,'',location.pathname+location.search+'#settings')}}catch(e){}/* Apply the last-used theme before first paint so the default red never flashes */var de=document.documentElement;de.setAttribute('data-vtheme','plain');try{var mt=JSON.parse(localStorage.getItem('manna.theme.v1')||'null');if(mt&&/^[a-z]+$/.test(mt.id)){if(mt.id==='linen')mt.id=matchMedia('(prefers-color-scheme: dark)').matches?'ink':'paper';de.setAttribute('data-vtheme',mt.id);var fsx=innerWidth<=860?mt.fsP:mt.fsD;if(fsx||mt.fs)de.style.fontSize=(fsx||mt.fs)+'px';if(mt.hc)de.classList.add('hc');if(mt.rm)de.classList.add('rm');if(mt.ng)de.classList.add('noglass')}}catch(e){}try{var nv=navigator,lvs=localStorage.getItem('manna.lite.v1')||'',gfx=localStorage.getItem('manna.gfx.v1')||'auto',slowHint=!!((nv.connection&&nv.connection.saveData)||(nv.deviceMemory&&nv.deviceMemory<=2)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=2)||(window.matchMedia&&matchMedia('(prefers-reduced-transparency: reduce)').matches)),midHint=!!((nv.deviceMemory&&nv.deviceMemory<=4)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=4)),lite=gfx==='low'||(gfx==='auto'&&(lvs==='1'||(lvs.indexOf('0')!==0&&slowHint)));if(lite)de.classList.add('lite');else if(gfx==='med'||(gfx==='auto'&&lvs.indexOf('0')!==0&&midHint))de.classList.add('gfx-med')}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Manna</title><meta name="description" content="Manna is a free food, calorie and workout tracker with personalized targets and a daily Bible verse."><link rel="canonical" href="https://manna-beta-five.vercel.app/"><meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.webmanifest?v=162">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -565,13 +565,14 @@ html body:not(#_) .hrow .hdur .hhr span{color:#E5484D}
 [data-vtheme="sky"]{--bg:#17375E;--surface:#2A476B;--ink:#F1F8FF;--muted:#A0BCD9;--line:#6383A6;--accent:#BFE0FF;--accent-ink:#122C4B;--accent-soft:#3C5C81;--paper:#C9E5FF;--paper-ink:#142F50;--heart:#28486E;--glow1:rgba(191,224,255,.38);--glow2:rgba(4,11,18,.22);--hero-glow:rgba(191,224,255,.34);--glass:rgba(255,255,255,.08);--field:rgba(255,255,255,.09);--tabbar:#234166;--paper-line:rgba(20,49,84,.32);--paper-muted:#496A8E}
 [data-vtheme="ember"]{--bg:#2E1A12;--surface:#3F2C25;--ink:#FCEBDE;--muted:#C7926B;--line:#86593A;--accent:#F2A66B;--accent-ink:#25150E;--accent-soft:#593926;--paper:#F4B381;--paper-ink:#27160F;--heart:#42281B;--glow1:rgba(242,166,107,.38);--glow2:rgba(9,5,3,.22);--hero-glow:rgba(242,166,107,.34);--glass:rgba(255,255,255,.08);--field:rgba(255,255,255,.09);--tabbar:#38251E;--paper-line:rgba(41,23,16,.32);--paper-muted:#69442D}
 [data-vtheme="plain"]{color-scheme:light;--bg:#F6F1E7;--surface:#FFFCF6;--ink:#1E2B22;--muted:#566050;--line:#E3DACA;--accent:#2E5E3E;--accent-ink:#FFFFFF;--accent-soft:#E4EDDF;--paper:#FFFCF6;--paper-ink:#1E2B22;--heart:#2E5E3E;--glow1:rgba(0,0,0,0);--glow2:rgba(30,43,34,.16);--hero-glow:rgba(0,0,0,0);--glass:rgba(255,252,246,.86);--field:#F3ECDF;--tabbar:rgba(255,252,246,.96);--paper-line:rgba(30,43,34,.14);--paper-muted:#66705F;--ok:#2E7D46;--ok-soft:#E1F0DF;--warn:#A85A00;--warn-soft:#FBEFD8;--crit:#B4232C;--crit-soft:#F9E2DF}
-[data-vtheme="linen"]{color-scheme:light;--bg:#EFEDE9;--surface:#FAF9F7;--ink:#131110;--muted:#5E5A55;--line:#DFDCD7;--accent:#131110;--accent-ink:#FFFFFF;--accent-soft:#E4E1DC;--paper:#FFFFFF;--paper-ink:#131110;--heart:#131110;--glow1:rgba(0,0,0,0);--glow2:rgba(19,17,16,.12);--hero-glow:rgba(0,0,0,0);--glass:rgba(250,249,247,.86);--field:#E7E5E2;--tabbar:rgba(250,249,247,.96);--paper-line:rgba(19,17,16,.12);--paper-muted:#6B6863;--ok:#2E7D46;--ok-soft:#E1F0DF;--warn:#A85A00;--warn-soft:#FBEFD8;--crit:#B4232C;--crit-soft:#F9E2DF}
+[data-vtheme="paper"]{color-scheme:light;--bg:#EFEDE9;--surface:#FAF9F7;--ink:#131110;--muted:#5E5A55;--line:#DFDCD7;--accent:#131110;--accent-ink:#FFFFFF;--accent-soft:#E4E1DC;--paper:#FFFFFF;--paper-ink:#131110;--heart:#131110;--glow1:rgba(0,0,0,0);--glow2:rgba(19,17,16,.12);--hero-glow:rgba(0,0,0,0);--glass:rgba(250,249,247,.86);--field:#E7E5E2;--tabbar:rgba(250,249,247,.96);--paper-line:rgba(19,17,16,.12);--paper-muted:#6B6863;--ok:#2E7D46;--ok-soft:#E1F0DF;--warn:#A85A00;--warn-soft:#FBEFD8;--crit:#B4232C;--crit-soft:#F9E2DF}
+[data-vtheme="ink"]{color-scheme:dark;--bg:#121110;--surface:#1C1B19;--ink:#F0EFEB;--muted:#A8A49E;--line:#2E2C29;--accent:#F0EFEB;--accent-ink:#131110;--accent-soft:#2A2826;--paper:#1C1B19;--paper-ink:#F0EFEB;--heart:#F0EFEB;--glass:rgba(28,27,25,.86);--field:#242220;--tabbar:rgba(28,27,25,.96);--paper-line:rgba(240,239,235,.14);--paper-muted:#A8A49E;--ok:#6CC486;--ok-soft:#1C3324;--warn:#E5A24A;--warn-soft:#3A2C14;--crit:#F07A70;--crit-soft:#3D1D1A}
 @media (prefers-color-scheme:dark){[data-vtheme="plain"]{color-scheme:dark;--bg:#141A16;--surface:#1D2620;--ink:#EEF0E6;--muted:#A3AB9C;--line:#2E3A31;--accent:#7FB88E;--accent-ink:#0F1A12;--accent-soft:#22362A;--paper:#1D2620;--paper-ink:#EEF0E6;--heart:#7FB88E;--glass:rgba(29,38,32,.86);--field:#232E26;--tabbar:rgba(29,38,32,.96);--paper-line:rgba(238,240,230,.14);--paper-muted:#A3AB9C;--ok:#6CC486;--ok-soft:#1C3324;--warn:#E5A24A;--warn-soft:#3A2C14;--crit:#F07A70;--crit-soft:#3D1D1A}
-[data-vtheme="linen"]{color-scheme:dark;--bg:#121110;--surface:#1C1B19;--ink:#F0EFEB;--muted:#A8A49E;--line:#2E2C29;--accent:#F0EFEB;--accent-ink:#131110;--accent-soft:#2A2826;--paper:#1C1B19;--paper-ink:#F0EFEB;--heart:#F0EFEB;--glass:rgba(28,27,25,.86);--field:#242220;--tabbar:rgba(28,27,25,.96);--paper-line:rgba(240,239,235,.14);--paper-muted:#A8A49E;--ok:#6CC486;--ok-soft:#1C3324;--warn:#E5A24A;--warn-soft:#3A2C14;--crit:#F07A70;--crit-soft:#3D1D1A}}
-[data-vtheme="plain"],[data-vtheme="linen"]{--grain:none}
-html:is([data-vtheme="plain"],[data-vtheme="linen"]) body::after{display:none}
-:is([data-vtheme="plain"],[data-vtheme="linen"]) .scrap{display:none}
-:is([data-vtheme="plain"],[data-vtheme="linen"]) .hero{min-height:0}
+}
+[data-vtheme="plain"],[data-vtheme="paper"],[data-vtheme="ink"]{--grain:none}
+html:is([data-vtheme="plain"],[data-vtheme="paper"],[data-vtheme="ink"]) body::after{display:none}
+:is([data-vtheme="plain"],[data-vtheme="paper"],[data-vtheme="ink"]) .scrap{display:none}
+:is([data-vtheme="plain"],[data-vtheme="paper"],[data-vtheme="ink"]) .hero{min-height:0}
 *{box-sizing:border-box}
 html{font-size:16px;background-color:var(--bg)}
 html body{margin:0;background:var(--bg);color:var(--ink);font:400 .94rem/1.55 var(--f-body);-webkit-text-size-adjust:100%}
@@ -1886,8 +1887,8 @@ html.lite .modal.closing,html.rm .modal.closing{opacity:0;transition:opacity .12
 <style id="logo-style">
 /* Logo is black and white: white on the coloured themes, black on Default light */
 :root{--logo:#FFFFFF;--logo-bg:#000000}
-[data-vtheme="plain"]{--logo:#2E5E3E;--logo-bg:#FFFCF6}[data-vtheme="linen"]{--logo:#131110;--logo-bg:#FAF9F7}
-@media (prefers-color-scheme:dark){[data-vtheme="plain"]{--logo:#EEF0E6;--logo-bg:#1D2620}[data-vtheme="linen"]{--logo:#F0EFEB;--logo-bg:#1C1B19}}
+[data-vtheme="plain"]{--logo:#2E5E3E;--logo-bg:#FFFCF6}[data-vtheme="paper"]{--logo:#131110;--logo-bg:#FAF9F7}[data-vtheme="ink"]{--logo:#F0EFEB;--logo-bg:#1C1B19}
+@media (prefers-color-scheme:dark){[data-vtheme="plain"]{--logo:#EEF0E6;--logo-bg:#1D2620}}
 .brand b{color:var(--logo)}
 .brand b svg.logo-mark{width:28px;height:28px;color:var(--logo)}
 .sp-ic{color:var(--logo)}
@@ -3207,8 +3208,8 @@ html.fclassic{--f-ui:'Jost','Avenir Next','Segoe UI',system-ui,sans-serif;--f-ui
 :root{--f-verse:'Cormorant Garamond','Iowan Old Style',Georgia,serif;--f-serif:'Cormorant Garamond','Iowan Old Style',Georgia,serif;
   --edge:color-mix(in srgb,var(--bg) 28%,#000);--pop:4px;--tw:2.5px;--toon-hi:rgba(255,255,255,.28);--toon-lo:rgba(0,0,0,.2)}
 html[data-vtheme]{--rim:0 0 0 1.5px color-mix(in srgb,var(--ink) 15%,transparent)}
-html:is([data-vtheme="plain"],[data-vtheme="linen"]){--edge:#17171a;--rim:0 0 0 0 transparent}
-@media (prefers-color-scheme:dark){html:is([data-vtheme="plain"],[data-vtheme="linen"]){--edge:#000;--rim:0 0 0 1.5px rgba(255,255,255,.13)}}
+html:is([data-vtheme="plain"],[data-vtheme="paper"]){--edge:#17171a;--rim:0 0 0 0 transparent}html[data-vtheme="ink"]{--edge:#000;--rim:0 0 0 1.5px rgba(255,255,255,.13)}
+@media (prefers-color-scheme:dark){html[data-vtheme="plain"]{--edge:#000;--rim:0 0 0 1.5px rgba(255,255,255,.13)}}
 html.hc{--edge:var(--ink)}
 html[data-vtheme] body{font-family:var(--f-body);letter-spacing:.005em}
 /* background: soft dots, like a comic panel */
@@ -4042,7 +4043,8 @@ var THEMES=[
  {id:'ember',name:'Ember',mood:'Zeal and refining',sw:'#F2A66B'},
  {id:'fitness',name:'Fitness',mood:'Black and green, like Apple Fitness',sw:'#30D158'},
  {id:'plain',name:'Manna',mood:'Cream and forest green',sw:'#2E5E3E'},
- {id:'linen',name:'Linen',mood:'Soft paper and ink',sw:'#E7E5E2'}
+ {id:'paper',name:'Paper',mood:'Soft paper grey and ink, always light',sw:'#E7E5E2'},
+ {id:'ink',name:'Ink',mood:'Deep ink and soft paper, always dark',sw:'#2A2826'}
 ];
 var REFMAP={
  'matthew 7:24':'counsel','matthew 7:24-25':'counsel','proverbs 3:5-6':'counsel','proverbs 3:5':'counsel','psalm 119:105':'counsel','james 1:5':'counsel','jeremiah 29:11':'counsel','proverbs 16:3':'counsel',
@@ -4390,7 +4392,7 @@ function isPro(){if(typeof ACC!=='undefined'&&ACC.usage&&ACC.usage.plan){var v=A
   if(PROC==null){try{PROC=localStorage.getItem('manna.pro.v1')==='1'&&!!localStorage.getItem('manna.auth.v1')}catch(e){PROC=false}}return !!PROC}
 function schedMax(){return isPro()?3:1}
 /* ---------- Manna Pro ---------- */
-var PRO_PRICE={m:7,y:70},FREE_THEMES=['devotion','fitness','plain','linen'],FREE_ROUTINES=5,FREE_PHOTOS=2,FREE_HIST_DAYS=30;
+var PRO_PRICE={m:7,y:70},FREE_THEMES=['devotion','fitness','plain','paper','ink'],FREE_ROUTINES=5,FREE_PHOTOS=2,FREE_HIST_DAYS=30;
 var PROF=[
   ['AI uses','5 a day','Unlimited'],
   ['Snap a photo of your food','2 a day','Unlimited'],
@@ -4718,7 +4720,7 @@ var S=defaults();
 /* Manna was closed mid-workout without a chance to pause: stop the clock at the last moment it was open */
 (function(){var a=S.sess;if(!a||a.paused||!a.last||S.keepRun)return;var bt=0;try{bt=+localStorage.getItem('manna.sbeat')||0}catch(e){}
   var at=Math.min(Date.now(),Math.max(a.last,bt||a.last));a.acc=(a.acc||0)+Math.max(0,at-a.last);a.paused=true;a.autoP=true;a.pAt=at;a.restLeft=0})();
-if(!S.onboarded)S.themeMode='plain'; /* setup always starts in the Default theme */
+if(!S.onboarded)S.themeMode='plain';if(S.themeMode==='linen')S.themeMode=matchMedia('(prefers-color-scheme: dark)').matches?'ink':'paper'; /* Version 201: Linen became Paper (light) and Ink (dark) */ /* setup always starts in the Default theme */
 function seedMeals(){S.meals=[]}
 var GENF=[],AL9=['peanut','treenut','dairy','egg','gluten','shellfish','fish','soy','sesame'];
 function usdaLoad(){
@@ -4875,6 +4877,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+ {v:201,d:'Nov 30, 2026',t:'Paper and Ink',s:['Linen is now two themes. Paper is soft paper grey with ink-black text, and always stays light. Ink is deep black with soft paper-white text, and always stays dark. Both are free. If you were using Linen, you\'re moved to the one that matched your phone.']},
  {v:200,d:'Nov 30, 2026',t:'New theme: Linen',s:['New free theme: Linen. Soft paper grey with ink-black text and buttons, calm and minimal. Pick it in Themes, or under Look in Settings. It has a matching dark version that follows your phone.']},
  {v:199,d:'Nov 29, 2026',t:'Finishing touches',s:['Smoother everywhere: numbers count up to their new value, the highlight glides to the tab you pick (bottom bar, Faith tabs, History and Settings pickers), and phone popups can be dragged down to close. Esc closes any popup on a computer.','Settings on/off options are now smooth switches, like on your phone. On a computer, the Coach button in the sidebar shows its Ctrl K shortcut, and number boxes no longer have tiny arrows.','Removed a food or deleted a chat by mistake? Tap Undo on the message that pops up.','Finish everything in Today\'s plan and Manna celebrates with a little burst of confetti (once a day).','Coach tells you what it\'s doing with what you sent, like Looking at your photo or Listening to your recording.','History shows your average heart rate on each workout that has one. The Pro recap card is now called AI weekly recap, so it isn\'t confused with the free Week in review.','Food search on phones shows compact rows, so you see many foods at once, and common foods like grilled chicken breast come before community entries.','On a computer, press Ctrl+K (Cmd+K on a Mac) to open Coach, and / to jump to the search or log box on the page you\'re on.','Before you start a workout: tidy rows on computers, and Cancel and Start workout stay at the bottom on phones.','When you\'re offline, a small note says what you log is still saved. Loading the Bible or friends shows soft shimmering lines.','Setup and the welcome screen show the real Manna logo, and Pick a look explains the themes more clearly.','Faith: the tabs sit at the same height as other pages, and an empty notes list has the same calm look as other empty sections.','Cleaner details: matching pill links on cards (Edit, History, Week in review), centred cards on computers, easier-to-read grey text in the Grace, Vigil, Stone, Olive, Sky and Ember themes, the right keyboard button in every box, and Psalm quotes without the heading above the psalm. In Settings, Home Screen is now called Home cards.']},
  
@@ -5268,8 +5271,8 @@ function onbInput(e){
   o.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();e.target.blur();if(ONB.step!==4&&e.target.id!=='onb-wq')ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='200';
-function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='linen'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
+var heroLast='',APPV='201';
+function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
 function renderToday(){
   renderHeroArt();
   var T=targets(),tot=totals(),rd=readiness(),fl=flags();
@@ -6718,7 +6721,7 @@ function renderPrivacy(){
   $('#p-scnote').textContent='This '+(isPhone()?'phone':'screen')+' uses the '+(isPhone()?'phone':'laptop and computer')+' size. Each syncs to your other devices.';
   $('#p-reset').textContent=delConfirm?'Click again to confirm':'Delete all my data';
   $('#p-units').value=S.units;$('#p-lang').value=S.lang;
-  var plainTh=th.id==='plain',cols=THEMES.filter(function(t){return t.id!=='plain'&&t.id!=='linen'}).map(function(t){return t.sw}),swbg=plainTh?'conic-gradient('+cols.concat(cols[0]).join(',')+')':sw;
+  var plainTh=th.id==='plain',cols=THEMES.filter(function(t){return t.id!=='plain'&&t.id!=='paper'&&t.id!=='ink'}).map(function(t){return t.sw}),swbg=plainTh?'conic-gradient('+cols.concat(cols[0]).join(',')+')':sw;
   var thh='<span class="thb-sw" style="background:'+swbg+'"></span><span class="thb-t"><b>Change theme</b></span><span class="thb-go" aria-hidden="true">›</span><span class="thb-strip" aria-hidden="true">'+THEMES.map(function(t){return '<i style="background:'+t.sw+'"></i>'}).join('')+'</span>';
   if($('#p-theme').dataset.h!==thh){$('#p-theme').dataset.h=thh;$('#p-theme').innerHTML=thh;$('#p-theme').style.setProperty('--thsw',plainTh?'#9b7cf0':sw)}
   if($('#p-share'))$('#p-share').innerHTML=[['workouts','Workouts'],['meals','Meals'],['weight','Weight']].map(function(x){return '<div class="row spread"><span>'+x[1]+'</span><span class="badge">'+esc(S.share[x[0]])+'</span></div>'}).join('');
@@ -6739,7 +6742,7 @@ var IC_HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.6l-1.3
 var IC_BOOK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5.5c2.8-1 6-1 9.5 1 3.5-2 6.7-2 9.5-1v13c-2.8-1-6-1-9.5 1-3.5-2-6.7-2-9.5-1z"/><path d="M12 6.5v13"/></svg>';
 var IC_SHARE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3.5"/><path d="M7.5 8 12 3.5 16.5 8"/><path d="M5 12.5v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
 function vfNice(ref){var m=String(ref).match(/^(.+?)\s+(\d.*)$/);if(!m)return ref;var b=WNAMES[m[1].toLowerCase()]||m[1];if(b==='Psalms'&&!/-|,/.test(m[2].split(':')[0]))b='Psalm';return b+' '+m[2]}
-function vfTheme(ref){var k=refKey(ref),id=REFMAP[k]||REFMAP[k.replace(/-\d+$/,'')];var t=id&&THEMES.filter(function(x){return x.id===id})[0];if(t)return t.sw;var h=0;for(var i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))>>>0;var c=THEMES.filter(function(x){return x.id!=='plain'&&x.id!=='linen'});return c[h%c.length].sw}
+function vfTheme(ref){var k=refKey(ref),id=REFMAP[k]||REFMAP[k.replace(/-\d+$/,'')];var t=id&&THEMES.filter(function(x){return x.id===id})[0];if(t)return t.sw;var h=0;for(var i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))>>>0;var c=THEMES.filter(function(x){return x.id!=='plain'&&x.id!=='paper'&&x.id!=='ink'});return c[h%c.length].sw}
 function vfRand(seed){return function(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}}
 function vfPool(){
   if(VF.pool)return VF.pool;
@@ -10000,7 +10003,7 @@ function swInit(root){
 var DVICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6.5C10.2 5 7.6 4.5 4 4.8v13c3.6-.3 6.2.2 8 1.7 1.8-1.5 4.4-2 8-1.7v-13c-3.6-.3-6.2.2-8 1.7zM12 6.5v13"/></svg>';
 function dvRefName(k){return k.replace(/(^|\s)([a-z])/g,function(m,a,b){return a+b.toUpperCase()})}
 function dvPick(vid){
-  var th=currentTheme().id,keys=Object.keys(REFMAP).filter(function(k){return th==='plain'||th==='linen'?true:REFMAP[k]===th});
+  var th=currentTheme().id,keys=Object.keys(REFMAP).filter(function(k){return th==='plain'||th==='paper'||th==='ink'?true:REFMAP[k]===th});
   if(!keys.length)keys=Object.keys(REFMAP);
   var h=0,id=vid+'|'+todayStamp();for(var i=0;i<id.length;i++)h=(h*31+id.charCodeAt(i))>>>0;
   for(var n=0;n<keys.length;n++){var k=keys[(h+n)%keys.length],t=webLookup(k);if(t&&t.length<=170)return {ref:dvRefName(k),t:t}}
