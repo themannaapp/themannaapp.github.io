@@ -528,6 +528,9 @@ html body:not(#_) .hrow .hdur .hhr{display:block;margin-top:.1rem;font:500 .74re
 html body:not(#_) .hrow .hdur .hhr span{color:#E5484D}
 /* The update button sits just under the Manna title, clear of the top bar, instead of being cut off behind it */
 @media (max-width:860px){html body:not(#_) #v-today>.mhead{order:-2}html body:not(#_) #v-today>.updchip{order:-1;margin-top:.15rem}}
+.ptr{position:fixed;left:50%;top:env(safe-area-inset-top,0px);z-index:9400;width:40px;height:40px;margin-top:0;border-radius:50%;display:none;place-items:center;transform:translate(-50%,-56px);opacity:0;background:var(--surface);color:var(--muted);box-shadow:0 6px 18px rgba(0,0,0,.16),0 0 0 1px color-mix(in srgb,var(--ink) 8%,transparent);pointer-events:none}
+.ptr.show{display:grid}.ptr.go{color:var(--accent)}
+.ptr.spin svg{animation:ptrSpin .7s linear infinite}@keyframes ptrSpin{to{transform:rotate(360deg)}}
 </style>
 </head><body><title>Manna</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -4881,6 +4884,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+ {v:204,d:'Nov 30, 2026',t:'Pull to refresh',s:['When Manna is on your Home Screen, pull down from the top of any page to refresh it, just like in Safari. A small arrow follows your finger and spins when you let go.']},
  {v:203,d:'Nov 30, 2026',t:'Sign in fix',s:['Fixed: Sign in and your account were missing on the GitHub Pages copy of Manna (themannaapp.github.io) after the site moved there. Signing in, syncing and AI now work there again.','If the internet is slow when Manna opens, it now tries again before hiding Sign in.','Read the chapter on Home now opens the chapter of today\'s verse, scrolled to the verse, instead of the last chapter you were reading.']},
  {v:202,d:'Nov 30, 2026',t:'Warmer Paper',s:['Paper is now a warmer, creamier colour and a little less bright.','On phones, the Update to a new version button now sits just under the Manna title, instead of being cut off under the top bar.']},
  {v:201,d:'Nov 30, 2026',t:'Paper and Ink',s:['Linen is now two themes. Paper is soft paper grey with ink-black text, and always stays light. Ink is deep black with soft paper-white text, and always stays dark. Both are free. If you were using Linen, you\'re moved to the one that matched your phone.']},
@@ -5277,7 +5281,7 @@ function onbInput(e){
   o.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();e.target.blur();if(ONB.step!==4&&e.target.id!=='onb-wq')ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='203';
+var heroLast='',APPV='204';
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
 function renderToday(){
   renderHeroArt();
@@ -10709,4 +10713,18 @@ function burst(el){if(R.classList.contains('rm')||R.classList.contains('lite'))r
 function check(){var c=document.getElementById('t-plan');if(!c)return;var b=c.querySelector('.badge'),m=b&&b.textContent.match(/(\d+)\s*of\s*(\d+)/);if(!m)return;var done=+m[1]>=+m[2]&&+m[2]>0;
   if(last===false&&done){var d=new Date().toDateString();try{if(localStorage.getItem('manna.cele')!==d){localStorage.setItem('manna.cele',d);burst(c);try{toast('Everything in today\'s plan is done. Well done!',{kind:'ok',icon:'🎉',big:true})}catch(e){}}}catch(e){}}last=done}
 setTimeout(function(){check();var c=document.getElementById('t-plan');if(c)new MutationObserver(check).observe(c,{childList:true,subtree:true,characterData:true})},1800);window.__polBurst=burst})();</script>
+<script>/* Version 204: pull down from the top of any page to refresh, like Safari. In Safari itself the browser already does this, so Manna only adds it when it runs as a Home Screen app */
+(function(){var R=document.documentElement,app=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true||/[?&]ptr=1/.test(location.search);if(!app||!('ontouchstart' in window))return;
+var el=document.createElement('div');el.className='ptr';el.setAttribute('aria-hidden','true');el.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5"/></svg>';document.body.appendChild(el);
+var y0=0,x0=0,dy=0,on=false,armed=false,busy=false,MAX=130,GO=78;
+function blocked(t){return document.body.classList.contains('modal-open')||R.classList.contains('touring')||document.querySelector('.modal:not([hidden])')||document.body.classList.contains('fitmode')||(t&&t.closest&&t.closest('input,textarea,select,[contenteditable],.swtrack,.hpscroll,.chips,.co-list,.vtrack,canvas,input[type=range]'))}
+function set(d){var p=Math.min(1,d/GO);el.style.transform='translate(-50%,'+(Math.min(d,MAX)-56)+'px) rotate('+(p*270)+'deg)';el.style.opacity=String(Math.min(1,p*1.4));el.classList.toggle('go',d>=GO)}
+document.addEventListener('touchstart',function(e){if(busy||e.touches.length!==1||scrollY>0||blocked(e.target)){armed=false;return}armed=true;on=false;dy=0;y0=e.touches[0].clientY;x0=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchmove',function(e){if(!armed||busy)return;var y=e.touches[0].clientY,x=e.touches[0].clientX,d=y-y0;
+  if(!on){if(Math.abs(x-x0)>Math.abs(d)||d<0||scrollY>0){armed=false;return}if(d>8){on=true;el.style.transition='none';el.classList.add('show')}else return}
+  dy=Math.max(0,(d-8)*.55);set(dy);if(e.cancelable)e.preventDefault()},{passive:false});
+function end(){if(!armed)return;armed=false;if(!on)return;on=false;el.style.transition='transform .3s cubic-bezier(.2,.8,.2,1),opacity .25s';
+  if(dy>=GO){busy=true;el.classList.add('spin');el.style.transform='translate(-50%,'+(GO-40)+'px)';try{navigator.vibrate&&navigator.vibrate(8)}catch(x){}try{window.prefSave&&prefSave()}catch(x){}setTimeout(function(){location.reload()},450)}
+  else{el.style.transform='translate(-50%,-56px)';el.style.opacity='0';setTimeout(function(){el.classList.remove('show','go')},300)}}
+document.addEventListener('touchend',end);document.addEventListener('touchcancel',end)})();</script>
 </body></html>
