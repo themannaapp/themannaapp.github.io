@@ -526,6 +526,8 @@ textarea{resize:vertical;max-width:100%}
 /* History rows show the average heart rate when your watch recorded it */
 html body:not(#_) .hrow .hdur .hhr{display:block;margin-top:.1rem;font:500 .74rem var(--f-ui,var(--f-body));color:var(--muted);text-align:right}
 html body:not(#_) .hrow .hdur .hhr span{color:#E5484D}
+/* The update button sits just under the Manna title, clear of the top bar, instead of being cut off behind it */
+@media (max-width:860px){html body:not(#_) #v-today>.mhead{order:-2}html body:not(#_) #v-today>.updchip{order:-1;margin-top:.15rem}}
 </style>
 </head><body><title>Manna</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -565,7 +567,7 @@ html body:not(#_) .hrow .hdur .hhr span{color:#E5484D}
 [data-vtheme="sky"]{--bg:#17375E;--surface:#2A476B;--ink:#F1F8FF;--muted:#A0BCD9;--line:#6383A6;--accent:#BFE0FF;--accent-ink:#122C4B;--accent-soft:#3C5C81;--paper:#C9E5FF;--paper-ink:#142F50;--heart:#28486E;--glow1:rgba(191,224,255,.38);--glow2:rgba(4,11,18,.22);--hero-glow:rgba(191,224,255,.34);--glass:rgba(255,255,255,.08);--field:rgba(255,255,255,.09);--tabbar:#234166;--paper-line:rgba(20,49,84,.32);--paper-muted:#496A8E}
 [data-vtheme="ember"]{--bg:#2E1A12;--surface:#3F2C25;--ink:#FCEBDE;--muted:#C7926B;--line:#86593A;--accent:#F2A66B;--accent-ink:#25150E;--accent-soft:#593926;--paper:#F4B381;--paper-ink:#27160F;--heart:#42281B;--glow1:rgba(242,166,107,.38);--glow2:rgba(9,5,3,.22);--hero-glow:rgba(242,166,107,.34);--glass:rgba(255,255,255,.08);--field:rgba(255,255,255,.09);--tabbar:#38251E;--paper-line:rgba(41,23,16,.32);--paper-muted:#69442D}
 [data-vtheme="plain"]{color-scheme:light;--bg:#F6F1E7;--surface:#FFFCF6;--ink:#1E2B22;--muted:#566050;--line:#E3DACA;--accent:#2E5E3E;--accent-ink:#FFFFFF;--accent-soft:#E4EDDF;--paper:#FFFCF6;--paper-ink:#1E2B22;--heart:#2E5E3E;--glow1:rgba(0,0,0,0);--glow2:rgba(30,43,34,.16);--hero-glow:rgba(0,0,0,0);--glass:rgba(255,252,246,.86);--field:#F3ECDF;--tabbar:rgba(255,252,246,.96);--paper-line:rgba(30,43,34,.14);--paper-muted:#66705F;--ok:#2E7D46;--ok-soft:#E1F0DF;--warn:#A85A00;--warn-soft:#FBEFD8;--crit:#B4232C;--crit-soft:#F9E2DF}
-[data-vtheme="paper"]{color-scheme:light;--bg:#EFEDE9;--surface:#FAF9F7;--ink:#131110;--muted:#5E5A55;--line:#DFDCD7;--accent:#131110;--accent-ink:#FFFFFF;--accent-soft:#E4E1DC;--paper:#FFFFFF;--paper-ink:#131110;--heart:#131110;--glow1:rgba(0,0,0,0);--glow2:rgba(19,17,16,.12);--hero-glow:rgba(0,0,0,0);--glass:rgba(250,249,247,.86);--field:#E7E5E2;--tabbar:rgba(250,249,247,.96);--paper-line:rgba(19,17,16,.12);--paper-muted:#6B6863;--ok:#2E7D46;--ok-soft:#E1F0DF;--warn:#A85A00;--warn-soft:#FBEFD8;--crit:#B4232C;--crit-soft:#F9E2DF}
+[data-vtheme="paper"]{color-scheme:light;--bg:#E8E2D4;--surface:#F3EEE3;--ink:#131110;--muted:#5D584F;--line:#D6CFC0;--accent:#131110;--accent-ink:#FFFFFF;--accent-soft:#DCD5C6;--paper:#F6F2E9;--paper-ink:#131110;--heart:#131110;--glow1:rgba(0,0,0,0);--glow2:rgba(19,17,16,.12);--hero-glow:rgba(0,0,0,0);--glass:rgba(243,238,227,.86);--field:#E1DACB;--tabbar:rgba(243,238,227,.96);--paper-line:rgba(19,17,16,.12);--paper-muted:#6A645A;--ok:#2E7D46;--ok-soft:#E1F0DF;--warn:#A85A00;--warn-soft:#FBEFD8;--crit:#B4232C;--crit-soft:#F9E2DF}
 [data-vtheme="ink"]{color-scheme:dark;--bg:#121110;--surface:#1C1B19;--ink:#F0EFEB;--muted:#A8A49E;--line:#2E2C29;--accent:#F0EFEB;--accent-ink:#131110;--accent-soft:#2A2826;--paper:#1C1B19;--paper-ink:#F0EFEB;--heart:#F0EFEB;--glass:rgba(28,27,25,.86);--field:#242220;--tabbar:rgba(28,27,25,.96);--paper-line:rgba(240,239,235,.14);--paper-muted:#A8A49E;--ok:#6CC486;--ok-soft:#1C3324;--warn:#E5A24A;--warn-soft:#3A2C14;--crit:#F07A70;--crit-soft:#3D1D1A}
 @media (prefers-color-scheme:dark){[data-vtheme="plain"]{color-scheme:dark;--bg:#141A16;--surface:#1D2620;--ink:#EEF0E6;--muted:#A3AB9C;--line:#2E3A31;--accent:#7FB88E;--accent-ink:#0F1A12;--accent-soft:#22362A;--paper:#1D2620;--paper-ink:#EEF0E6;--heart:#7FB88E;--glass:rgba(29,38,32,.86);--field:#232E26;--tabbar:rgba(29,38,32,.96);--paper-line:rgba(238,240,230,.14);--paper-muted:#A3AB9C;--ok:#6CC486;--ok-soft:#1C3324;--warn:#E5A24A;--warn-soft:#3A2C14;--crit:#F07A70;--crit-soft:#3D1D1A}
 }
@@ -1887,7 +1889,7 @@ html.lite .modal.closing,html.rm .modal.closing{opacity:0;transition:opacity .12
 <style id="logo-style">
 /* Logo is black and white: white on the coloured themes, black on Default light */
 :root{--logo:#FFFFFF;--logo-bg:#000000}
-[data-vtheme="plain"]{--logo:#2E5E3E;--logo-bg:#FFFCF6}[data-vtheme="paper"]{--logo:#131110;--logo-bg:#FAF9F7}[data-vtheme="ink"]{--logo:#F0EFEB;--logo-bg:#1C1B19}
+[data-vtheme="plain"]{--logo:#2E5E3E;--logo-bg:#FFFCF6}[data-vtheme="paper"]{--logo:#131110;--logo-bg:#F3EEE3}[data-vtheme="ink"]{--logo:#F0EFEB;--logo-bg:#1C1B19}
 @media (prefers-color-scheme:dark){[data-vtheme="plain"]{--logo:#EEF0E6;--logo-bg:#1D2620}}
 .brand b{color:var(--logo)}
 .brand b svg.logo-mark{width:28px;height:28px;color:var(--logo)}
@@ -4043,7 +4045,7 @@ var THEMES=[
  {id:'ember',name:'Ember',mood:'Zeal and refining',sw:'#F2A66B'},
  {id:'fitness',name:'Fitness',mood:'Black and green, like Apple Fitness',sw:'#30D158'},
  {id:'plain',name:'Manna',mood:'Cream and forest green',sw:'#2E5E3E'},
- {id:'paper',name:'Paper',mood:'Soft paper grey and ink, always light',sw:'#E7E5E2'},
+ {id:'paper',name:'Paper',mood:'Warm cream paper and ink, always light',sw:'#E1DACB'},
  {id:'ink',name:'Ink',mood:'Deep ink and soft paper, always dark',sw:'#2A2826'}
 ];
 var REFMAP={
@@ -4877,6 +4879,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+ {v:202,d:'Nov 30, 2026',t:'Warmer Paper',s:['Paper is now a warmer, creamier colour and a little less bright.','On phones, the Update to a new version button now sits just under the Manna title, instead of being cut off under the top bar.']},
  {v:201,d:'Nov 30, 2026',t:'Paper and Ink',s:['Linen is now two themes. Paper is soft paper grey with ink-black text, and always stays light. Ink is deep black with soft paper-white text, and always stays dark. Both are free. If you were using Linen, you\'re moved to the one that matched your phone.']},
  {v:200,d:'Nov 30, 2026',t:'New theme: Linen',s:['New free theme: Linen. Soft paper grey with ink-black text and buttons, calm and minimal. Pick it in Themes, or under Look in Settings. It has a matching dark version that follows your phone.']},
  {v:199,d:'Nov 29, 2026',t:'Finishing touches',s:['Smoother everywhere: numbers count up to their new value, the highlight glides to the tab you pick (bottom bar, Faith tabs, History and Settings pickers), and phone popups can be dragged down to close. Esc closes any popup on a computer.','Settings on/off options are now smooth switches, like on your phone. On a computer, the Coach button in the sidebar shows its Ctrl K shortcut, and number boxes no longer have tiny arrows.','Removed a food or deleted a chat by mistake? Tap Undo on the message that pops up.','Finish everything in Today\'s plan and Manna celebrates with a little burst of confetti (once a day).','Coach tells you what it\'s doing with what you sent, like Looking at your photo or Listening to your recording.','History shows your average heart rate on each workout that has one. The Pro recap card is now called AI weekly recap, so it isn\'t confused with the free Week in review.','Food search on phones shows compact rows, so you see many foods at once, and common foods like grilled chicken breast come before community entries.','On a computer, press Ctrl+K (Cmd+K on a Mac) to open Coach, and / to jump to the search or log box on the page you\'re on.','Before you start a workout: tidy rows on computers, and Cancel and Start workout stay at the bottom on phones.','When you\'re offline, a small note says what you log is still saved. Loading the Bible or friends shows soft shimmering lines.','Setup and the welcome screen show the real Manna logo, and Pick a look explains the themes more clearly.','Faith: the tabs sit at the same height as other pages, and an empty notes list has the same calm look as other empty sections.','Cleaner details: matching pill links on cards (Edit, History, Week in review), centred cards on computers, easier-to-read grey text in the Grace, Vigil, Stone, Olive, Sky and Ember themes, the right keyboard button in every box, and Psalm quotes without the heading above the psalm. In Settings, Home Screen is now called Home cards.']},
@@ -5271,7 +5274,7 @@ function onbInput(e){
   o.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();e.target.blur();if(ONB.step!==4&&e.target.id!=='onb-wq')ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='201';
+var heroLast='',APPV='202';
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
 function renderToday(){
   renderHeroArt();
