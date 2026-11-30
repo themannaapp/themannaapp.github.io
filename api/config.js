@@ -6,7 +6,7 @@ import { supaEnv, cors } from './_supa.js';
 export default function handler(req, res) {
   if (cors(req, res)) return;
   const env = supaEnv();
-  res.setHeader('cache-control', 'public, max-age=60');
+  res.setHeader('cache-control', 'private, max-age=60'); // not cached on Vercel's edge: the reply depends on which site asked
   res.status(200).json({
     accounts: env.ready,
     url: env.ready ? env.url : null,

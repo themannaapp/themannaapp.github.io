@@ -8,6 +8,8 @@
 const PAGES_ORIGIN = /^https:\/\/(fimstqrs|themannaapp)\.github\.io$/i; // the GitHub Pages copy moved to themannaapp.github.io
 export function cors(req, res) {
   const o = req.headers.origin || '';
+  // Always vary by Origin, so a cached reply made for one site is never handed to another (that hid Sign in on GitHub Pages)
+  res.setHeader('Vary', 'Origin');
   if (PAGES_ORIGIN.test(o)) {
     res.setHeader('Access-Control-Allow-Origin', o);
     res.setHeader('Vary', 'Origin');

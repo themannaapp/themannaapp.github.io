@@ -4884,6 +4884,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+ {v:205,d:'Nov 30, 2026',t:'Sign in on GitHub Pages',s:['Fixed: Sign in could still be missing on themannaapp.github.io. The server sometimes reused a saved reply that was meant for the main site, and the browser refused it. Now each site always gets its own reply.']},
  {v:204,d:'Nov 30, 2026',t:'Pull to refresh',s:['When Manna is on your Home Screen, pull down from the top of any page to refresh it, just like in Safari. A small arrow follows your finger and spins when you let go.']},
  {v:203,d:'Nov 30, 2026',t:'Sign in fix',s:['Fixed: Sign in and your account were missing on the GitHub Pages copy of Manna (themannaapp.github.io) after the site moved there. Signing in, syncing and AI now work there again.','If the internet is slow when Manna opens, it now tries again before hiding Sign in.','Read the chapter on Home now opens the chapter of today\'s verse, scrolled to the verse, instead of the last chapter you were reading.']},
  {v:202,d:'Nov 30, 2026',t:'Warmer Paper',s:['Paper is now a warmer, creamier colour and a little less bright.','On phones, the Update to a new version button now sits just under the Manna title, instead of being cut off under the top bar.']},
@@ -5281,7 +5282,7 @@ function onbInput(e){
   o.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();e.target.blur();if(ONB.step!==4&&e.target.id!=='onb-wq')ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='204';
+var heroLast='',APPV='205';
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
 function renderToday(){
   renderHeroArt();
