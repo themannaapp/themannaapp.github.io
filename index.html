@@ -4192,6 +4192,8 @@ function currentTheme(){
 }
 function renderHeroVerse(){
   var v=S.votd,vt=verseText(v.ref),th=currentTheme(),V=ver(),verse=$('#t-verse'),ref=$('#t-ref');
+  /* Version 203: Read the chapter opens the chapter of today's verse, scrolled to the verse */
+  var rdb=$('#t-read');if(rdb&&v&&v.ref){rdb.dataset.ref=v.ref;rdb.setAttribute('aria-label','Read '+String(v.ref).replace(/:.*/,'')+', the chapter of today\'s verse')}
   if(vt){verse.textContent=qt(vt.text);verse.className='verse'+(vt.text.length>110?' long':'');ref.textContent='— '+v.ref}
   else{verse.textContent=v.ref;verse.className='verse ref-only';ref.textContent='— Verse of the day'}
   $('#t-date').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
@@ -4879,7 +4881,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
- {v:203,d:'Nov 30, 2026',t:'Sign in fix',s:['Fixed: Sign in and your account were missing on the GitHub Pages copy of Manna (themannaapp.github.io) after the site moved there. Signing in, syncing and AI now work there again.','If the internet is slow when Manna opens, it now tries again before hiding Sign in.']},
+ {v:203,d:'Nov 30, 2026',t:'Sign in fix',s:['Fixed: Sign in and your account were missing on the GitHub Pages copy of Manna (themannaapp.github.io) after the site moved there. Signing in, syncing and AI now work there again.','If the internet is slow when Manna opens, it now tries again before hiding Sign in.','Read the chapter on Home now opens the chapter of today\'s verse, scrolled to the verse, instead of the last chapter you were reading.']},
  {v:202,d:'Nov 30, 2026',t:'Warmer Paper',s:['Paper is now a warmer, creamier colour and a little less bright.','On phones, the Update to a new version button now sits just under the Manna title, instead of being cut off under the top bar.']},
  {v:201,d:'Nov 30, 2026',t:'Paper and Ink',s:['Linen is now two themes. Paper is soft paper grey with ink-black text, and always stays light. Ink is deep black with soft paper-white text, and always stays dark. Both are free. If you were using Linen, you\'re moved to the one that matched your phone.']},
  {v:200,d:'Nov 30, 2026',t:'New theme: Linen',s:['New free theme: Linen. Soft paper grey with ink-black text and buttons, calm and minimal. Pick it in Themes, or under Look in Settings. It has a matching dark version that follows your phone.']},
