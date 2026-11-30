@@ -4879,6 +4879,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+ {v:203,d:'Nov 30, 2026',t:'Sign in fix',s:['Fixed: Sign in and your account were missing on the GitHub Pages copy of Manna (themannaapp.github.io) after the site moved there. Signing in, syncing and AI now work there again.','If the internet is slow when Manna opens, it now tries again before hiding Sign in.']},
  {v:202,d:'Nov 30, 2026',t:'Warmer Paper',s:['Paper is now a warmer, creamier colour and a little less bright.','On phones, the Update to a new version button now sits just under the Manna title, instead of being cut off under the top bar.']},
  {v:201,d:'Nov 30, 2026',t:'Paper and Ink',s:['Linen is now two themes. Paper is soft paper grey with ink-black text, and always stays light. Ink is deep black with soft paper-white text, and always stays dark. Both are free. If you were using Linen, you\'re moved to the one that matched your phone.']},
  {v:200,d:'Nov 30, 2026',t:'New theme: Linen',s:['New free theme: Linen. Soft paper grey with ink-black text and buttons, calm and minimal. Pick it in Themes, or under Look in Settings. It has a matching dark version that follows your phone.']},
@@ -5274,7 +5275,7 @@ function onbInput(e){
   o.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();e.target.blur();if(ONB.step!==4&&e.target.id!=='onb-wq')ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='202';
+var heroLast='',APPV='203';
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
 function renderToday(){
   renderHeroArt();
@@ -8978,7 +8979,9 @@ function usageLoad(){authToken().then(function(tok){if(!tok)return;return fetch(
 /* ---- Startup: read config, pick up an email link's sign-in, resume sync ---- */
 function accInit(){
   if(location.protocol==='file:'){ACC.cfg={accounts:false};return}
-  fetch(API+'/api/config').then(function(r){return r.json()}).catch(function(){return {accounts:false}}).then(function(c){
+  /* Version 203: if the first try fails (slow school or café Wi-Fi), try again before giving up, so Sign in doesn't vanish */
+  var cfgTry=function(n){return fetch(API+'/api/config',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return n>0?new Promise(function(ok){setTimeout(ok,2500)}).then(function(){return cfgTry(n-1)}):{accounts:false}})};
+  cfgTry(2).then(function(c){
     ACC.cfg=c||{accounts:false};
     var note=lsGet('manna.sync.note');if(note){lsSet('manna.sync.note',null);setTimeout(function(){toast(note)},1500)}
     if(!ACC.cfg.accounts){refresh();return}

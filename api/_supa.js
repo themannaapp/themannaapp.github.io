@@ -5,7 +5,7 @@
 
 // Lets the copy of Manna on GitHub Pages (fimstqrs.github.io) call these functions.
 // Returns true when the request was a preflight check that has now been answered.
-const PAGES_ORIGIN = /^https:\/\/fimstqrs\.github\.io$/i;
+const PAGES_ORIGIN = /^https:\/\/(fimstqrs|themannaapp)\.github\.io$/i; // the GitHub Pages copy moved to themannaapp.github.io
 export function cors(req, res) {
   const o = req.headers.origin || '';
   if (PAGES_ORIGIN.test(o)) {
