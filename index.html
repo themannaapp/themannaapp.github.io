@@ -532,6 +532,8 @@ html body:not(#_) .hrow .hdur .hhr span{color:#E5484D}
 .ptr.show{display:grid}.ptr.go{color:var(--accent)}
 .ptr.spin svg{animation:ptrSpin .7s linear infinite}@keyframes ptrSpin{to{transform:rotate(360deg)}}
 </style>
+<style id="ahs-style">/* Version 206: Apple Health Shortcut sync */
+#ahs-box:empty{display:none}.ahs{display:grid;gap:.5rem;padding:.7rem .8rem;border:1px solid var(--line);border-radius:12px;background:var(--field,transparent)}.ahs-set{display:grid;gap:.45rem;padding-top:.3rem;border-top:1px dashed var(--line)}.ahs-link{flex-wrap:nowrap;gap:.4rem}html body:not(#_) .ahs-url{flex:1;min-width:0;font-size:.78rem;font-family:ui-monospace,Menlo,monospace}.ahs-steps{margin:0;padding-left:1.2rem;display:grid;gap:.35rem;line-height:1.45}.ahs-steps code{font-size:.82em;padding:.05rem .3rem;border-radius:5px;background:var(--surface);border:1px solid var(--line);user-select:all}</style>
 </head><body><title>Manna</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preload" href="fonts/changa-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/changa-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -3898,7 +3900,7 @@ html:not(.toon) .is-add{background:var(--accent)!important;color:var(--accent-in
         <div class="card stack" id="int-card"><div class="sh"><h3>Connected apps</h3></div>
           <div class="stack intbox" id="gh-box" style="gap:.5rem"></div>
           <div class="stack intbox" style="gap:.5rem"><div class="apphd"><span class="appb appb-file" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" fill="#fff"/><path d="M14 3v4h4" fill="#D6DCE3"/><path d="M8.5 15l2-3 2 2 3-4" fill="none" stroke="#F26B1D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Workout file</b></div><p class="small muted" style="margin:0">.gpx or .tcx from Strava, Garmin and more.</p><div class="row"><button class="btn" data-act="lfile">Import a workout file</button></div><input type="file" id="l-wfile" accept=".gpx,.tcx,application/gpx+xml,application/vnd.garmin.tcx+xml,application/xml,text/xml" hidden></div>
-          <div class="stack intbox" style="gap:.5rem"><div class="apphd"><span class="appb appb-ah" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 19.5l-1.2-1.1C6.6 14.6 4 12.2 4 9.3 4 6.9 5.9 5 8.3 5c1.4 0 2.7.6 3.7 1.7C13 5.6 14.3 5 15.7 5 18.1 5 20 6.9 20 9.3c0 2.9-2.6 5.3-6.8 9.1z" fill="#fff"/></svg></span><b>Apple Health</b></div><p class="small muted" style="margin:0">Import workouts from Health's export file.</p><details class="small"><summary>How to export</summary><ol style="margin:.4rem 0 0;padding-left:1.2rem;display:grid;gap:.2rem"><li>Health app › your picture › <b>Export All Health Data</b> › <b>Save to Files</b>.</li><li>In Files, tap <b>export.zip</b> to unzip.</li><li>Tap below and choose <b>export.xml</b>.</li></ol></details>
+          <div class="stack intbox" style="gap:.5rem"><div class="apphd"><span class="appb appb-ah" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 19.5l-1.2-1.1C6.6 14.6 4 12.2 4 9.3 4 6.9 5.9 5 8.3 5c1.4 0 2.7.6 3.7 1.7C13 5.6 14.3 5 15.7 5 18.1 5 20 6.9 20 9.3c0 2.9-2.6 5.3-6.8 9.1z" fill="#fff"/></svg></span><b>Apple Health</b></div><div id="ahs-box"></div><p class="small muted" style="margin:0">Or bring in a whole year of workouts at once from Health's export file.</p><details class="small"><summary>How to export</summary><ol style="margin:.4rem 0 0;padding-left:1.2rem;display:grid;gap:.2rem"><li>Health app › your picture › <b>Export All Health Data</b> › <b>Save to Files</b>.</li><li>In Files, tap <b>export.zip</b> to unzip.</li><li>Tap below and choose <b>export.xml</b>.</li></ol></details>
             <div class="row"><button class="btn" data-act="ahpick" id="ah-btn">Import from Apple Health</button><span class="small muted" id="ah-st"></span></div><input type="file" id="ah-file" accept=".xml,text/xml,application/xml" hidden></div>
           <details class="small muted"><summary>Other apps</summary><p style="margin:.4rem 0 0">Amazfit/Zepp: share to Apple Health or Strava, then import. Samsung Health: export a workout file.</p></details></div>
         <div class="card stack" id="a2-card-set"><div class="row spread"><h3 style="margin:0">📱 Manna on your Home Screen</h3></div><p class="small" id="a2-state"></p><div class="row"><button class="btn primary" data-act="a2open">Show me how</button></div></div>
@@ -4717,7 +4719,7 @@ function defaults0(){
     week:'normal',photo:null,verOnly:false,recipe:[],recipes:[],est:estLoad(),cl:clLoad(),
     name:'Friend',uname:'',myPic:'',remFr:true,shaPerDay:'auto',qwOff:0,pnTie:'votd',schAdj:null,schRes:null,saved:{},votd:dayVerse(),pasted:{},themeMode:'plain',version:'BSB',kjv:false,rb:'John',rc:3,waterGoal:64,prevMeals:{d:'',m:[]},hl:{},howC:{},aiLvl:'mid',aiMins:30,gTarget:null,gPace:'steady',gPlan:null,gNote:'',fshare:{workouts:true,meals:false,weight:false},rsz:1,rfont:'serif',rdays:[],pnotes:[],checkin:{d:'',v:''},pnOpen:false,wedit:false,tord:['actions','energy','streak','macros','check','tf','train','strip'],tedit:false,xp:{water:true,streak:true,macros:true,check:true,greet:true,rest:true,wake:true,favs:true,resume:true,top:true},water:{d:'',n:0},favs:{},bm:null,rest:null,readD:'',sess:null,prep:null,pd:{},pw:{},prepMsg:'',wz:0,fu:'g',track:{protein:true,fiber:true,micro:true,sodium:true,fat:true,sugar:false,cal:true},
     sets:{},hist:[],customW:[],selW:'g1',ai:null,notes:null,
-    plans:{},planId:'S1',planNames:{S1:'',S2:'',S3:''},schedList:null,have:['bodyweight','dumbbells'],wf:{access:'all',cat:'all',mu:'all'},addDay:todayIdx(),edit:null,hf:'all',fcat:'all',fsel:null,fq:1,fshow:60,thide:{},pshow:['kcal','workout','protein'],pedit:false,h24:true,glass:true,font:'toon',fontPicked:false,style:'calm',coach:null,chats:null,chatId:null,gh:null,favs:[],faithPrompts:false,fpV:0,homeV:0,usageOff:false,chRead:{},rplan:null,msel:[]
+    plans:{},planId:'S1',planNames:{S1:'',S2:'',S3:''},schedList:null,have:['bodyweight','dumbbells'],wf:{access:'all',cat:'all',mu:'all'},addDay:todayIdx(),edit:null,hf:'all',fcat:'all',fsel:null,fq:1,fshow:60,thide:{},pshow:['kcal','workout','protein'],pedit:false,h24:true,glass:true,font:'toon',fontPicked:false,style:'calm',coach:null,chats:null,chatId:null,gh:null,ahs:null,favs:[],faithPrompts:false,fpV:0,homeV:0,usageOff:false,chRead:{},rplan:null,msel:[]
   };
   SCHED_T.forEach(function(t){s.plans[t.id]=t.days.slice()});
   s.sched=schedFrom(s);
@@ -4884,6 +4886,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+ {v:206,d:'Nov 30, 2026',t:'Apple Health sync',s:['New: sync steps and workouts from Apple Health with an iPhone Shortcut. Set it up once in Settings, Connected apps, Apple Health, and it can run by itself every day. Needs a Manna account.','Steps from Apple Health show on Home and in This week, next to steps from Google Health.']},
  {v:205,d:'Nov 30, 2026',t:'Sign in on GitHub Pages',s:['Fixed: Sign in could still be missing on themannaapp.github.io. The server sometimes reused a saved reply that was meant for the main site, and the browser refused it. Now each site always gets its own reply.']},
  {v:204,d:'Nov 30, 2026',t:'Pull to refresh',s:['When Manna is on your Home Screen, pull down from the top of any page to refresh it, just like in Safari. A small arrow follows your finger and spins when you let go.']},
  {v:203,d:'Nov 30, 2026',t:'Sign in fix',s:['Fixed: Sign in and your account were missing on the GitHub Pages copy of Manna (themannaapp.github.io) after the site moved there. Signing in, syncing and AI now work there again.','If the internet is slow when Manna opens, it now tries again before hiding Sign in.','Read the chapter on Home now opens the chapter of today\'s verse, scrolled to the verse, instead of the last chapter you were reading.']},
@@ -5282,7 +5285,7 @@ function onbInput(e){
   o.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();e.target.blur();if(ONB.step!==4&&e.target.id!=='onb-wq')ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='205';
+var heroLast='',APPV='206';
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
 function renderToday(){
   renderHeroArt();
@@ -7966,7 +7969,7 @@ function trApply(full){var l=S.lang&&S.lang!=='en'?S.lang:'en';if(TR.lang!==l)TR
   if(!TR.obs&&window.MutationObserver){TR.obs=new MutationObserver(function(ms){if(TR.lang==='en'){if(TR.gen)ms.forEach(function(m){if(m.type==='attributes'&&m.attributeName==='hidden'&&!m.target.hidden)trWalk(m.target,{})});return}var c2=trLoad(TR.lang);ms.forEach(function(m){if(m.type==='characterData')trWalk(m.target,c2);else if(m.type==='attributes'){if(m.attributeName!=='hidden'||!m.target.hidden)trWalk(m.target,c2)}else m.addedNodes.forEach(function(x){trWalk(x,c2)})});if(TR.lang!=='en'){clearTimeout(TR.ft);TR.ft=setTimeout(trFetch,120)}});
     TR.obs.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['placeholder','title','aria-label','hidden']})}
   trWalk(document.body,c);if(l!=='en')trFetch()}
-function refresh(){try{renderStreaks();upPaint();gfxPaint();ambPaint();aiOptPaint();goalPaint();shaRender();setfabPaint();a2SetPaint();intPaint();try{modPaint()}catch(e){}try{if(S.frPending&&$('#fr-add')&&curId==='friends'){$('#fr-add').value=S.frPending;S.frPending=null}}catch(e){}weekRender();reflRender();ydRender();if(GL)glRender();mkTick();mkRender()}catch(e){}setTimeout(function(){try{vpSyncAll()}catch(e){}},0);setTimeout(aiLeftPaint,0);setTimeout(dvPaint,40);setTimeout(function(){if(typeof accRender==='function'){accRender();obAcct()}},0);
+function refresh(){try{renderStreaks();upPaint();gfxPaint();ambPaint();aiOptPaint();goalPaint();shaRender();setfabPaint();a2SetPaint();intPaint();try{ahsPaint()}catch(e){}try{modPaint()}catch(e){}try{if(S.frPending&&$('#fr-add')&&curId==='friends'){$('#fr-add').value=S.frPending;S.frPending=null}}catch(e){}weekRender();reflRender();ydRender();if(GL)glRender();mkTick();mkRender()}catch(e){}setTimeout(function(){try{vpSyncAll()}catch(e){}},0);setTimeout(aiLeftPaint,0);setTimeout(dvPaint,40);setTimeout(function(){if(typeof accRender==='function'){accRender();obAcct()}},0);
   if(S.votd.stamp!==todayStamp())S.votd=dayVerse();
   try{var ps=$('#pro-set');if(ps){var ph=proSettingsHtml();if(ps.dataset.h!==ph){ps.dataset.h=ph;ps.innerHTML=ph}}}catch(e){}
   applyPrefs();try{themeColorSync()}catch(e){}renderToday();try{renderFriends()}catch(e){}try{mkTick();mkRender()}catch(e){}renderScripture();renderReader();try{renderProExtras()}catch(e){}renderWorkouts();renderSchedule();renderHistory();try{stRender()}catch(e){}renderSession();renderAI();renderNotes();renderMedical();renderSafe();renderFoods();renderLog();renderMeals();renderExtras();renderXSettings();renderCommunity();renderPrivacy();renderThemes();
@@ -8342,6 +8345,9 @@ var ACT={
   grask:function(b){GR.conf={g:b.dataset.g,a:b.dataset.a,u:b.dataset.u||''}},
   grno:function(){GR.conf=null},
   modload:function(){modLoad()},
+  ahsset:function(){AHS.open=!AHS.open;if(AHS.open&&!AHS.key)ahsKey();ahsPaint()},
+  ahscopy:function(){var u=ahsUrl();if(!u)return;var done=function(){toast('Copied. Paste it into the Shortcut\'s URL box.',{kind:'ok'})};if(navigator.clipboard)navigator.clipboard.writeText(u).then(done,function(){var i=$('#ahs-url');if(i){i.focus();i.select()}});else{var i=$('#ahs-url');if(i){i.focus();i.select()}}},
+  ahsnow:function(){ahsPull(false)},
   ahpick:function(){var f=$('#ah-file');if(f){f.value='';f.click()}},
   modask:function(b){MOD.conf=b.dataset.u},
   modno:function(){MOD.conf=null},
@@ -9005,7 +9011,7 @@ function accInit(){
       }).catch(function(e){accSay(authErr(e),true)});
       return;
     }
-    refresh();if(signedIn()){syncStart(false);usageLoad();if(!authGet().prov)authToken().then(function(tok){if(!tok)return;return fetch(ACC.cfg.url+'/auth/v1/user',{headers:sbHeaders(tok)}).then(sbJson).then(function(u){var a=authGet();if(!a)return;var w=whoOf(u);a.prov=w.prov;a.provs=w.provs;a.name=w.name;authSet(a);ACC.sig='';refresh()})}).catch(function(){})}
+    refresh();if(signedIn()){syncStart(false);usageLoad();setTimeout(function(){ahsPull(true)},2500);if(!authGet().prov)authToken().then(function(tok){if(!tok)return;return fetch(ACC.cfg.url+'/auth/v1/user',{headers:sbHeaders(tok)}).then(sbJson).then(function(u){var a=authGet();if(!a)return;var w=whoOf(u);a.prov=w.prov;a.provs=w.provs;a.name=w.name;authSet(a);ACC.sig='';refresh()})}).catch(function(){})}
   });
 }
 
@@ -9306,7 +9312,7 @@ function wkrData(){var now=Date.now(),D=864e5,ymd=function(d){return d.getFullYe
   var H=S.hist.filter(function(h){return !h.sample}),wk=H.filter(function(h){return h.ts>now-7*D}),pw=H.filter(function(h){return h.ts>now-14*D&&h.ts<=now-7*D});
   var mins=function(L){return L.reduce(function(a,h){return a+Math.round((h.ms||0)/6e4)},0)},FD=S.foodDays||{},days=[],best=null,steps=[];
   for(var i=6;i>=0;i--){var d=new Date(now-i*D),k=ymd(d),d0=new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime(),m=wk.filter(function(h){return h.ts>=d0&&h.ts<d0+D}).reduce(function(a,h){return a+Math.round((h.ms||0)/6e4)},0);
-    days.push({d:d,m:m,f:FD[k]&&FD[k].k>0?FD[k]:null});if(m&&(!best||m>best.m))best={d:d,m:m};var st=S.gh&&S.gh.steps&&S.gh.steps[k];if(st)steps.push(st)}
+    days.push({d:d,m:m,f:FD[k]&&FD[k].k>0?FD[k]:null});if(m&&(!best||m>best.m))best={d:d,m:m};var st=stepsMap()[k];if(st)steps.push(st)}
   var fd=days.filter(function(x){return x.f}),avg=function(f){return fd.length?Math.round(fd.reduce(function(a,x){return a+(x.f[f]||0)},0)/fd.length):0},hr=wk.filter(function(h){return h.hr>0});
   return {wk:wk,n:wk.length,pn:pw.length,mins:mins(wk),pmins:mins(pw),days:days,best:best,food:fd.length,kcal:avg('k'),prot:avg('p'),T:targets(),streak:streakDays(),
     hr:hr.length?Math.round(hr.reduce(function(a,h){return a+h.hr},0)/hr.length):0,steps:steps.length?Math.round(steps.reduce(function(a,b){return a+b},0)/steps.length):0}}
@@ -10120,7 +10126,7 @@ function reflRender(){var e=$('#t-refl');if(!e)return;var on=S.faithPrompts===tr
   else h='<h3>Daily reflection</h3><label class="rf-q" for="wk-in">'+esc(q)+'</label><textarea id="wk-in" class="rf-in" rows="2" maxlength="1000" placeholder="Write your reflection…"></textarea><div class="row rf-row"><span class="small muted">Only you can see this.</span><button class="btn sm primary" data-act="refsave">Save</button></div>';
   if(e.dataset.h!==h){var ae=document.activeElement;if(ae&&ae.id==='wk-in'&&ae.value)return;var keep=$('#wk-in')?$('#wk-in').value:'';e.dataset.h=h;e.innerHTML=h;if(keep&&$('#wk-in'))$('#wk-in').value=keep}}
 function ydRender(){var w=$('#yd-w'),f=$('#yd-f');if(!w||!f)return;try{var mg=$('#mh-greet');if(mg){var gl=($('#t-glory')||{}).textContent||'',nm=($('#t-name')||{}).textContent||'';mg.textContent=(gl.replace(/,\s*$/,'')+(nm&&nm!=='Friend'?', '+nm:'')).trim()}}catch(e){}var td=new Date().toDateString(),dn=S.hist.filter(function(h){return !h.sample&&new Date(h.ts).toDateString()===td}).pop();
-  var stp=S.gh&&S.gh.steps&&S.gh.steps[ghYmd(new Date())],wh=(dn?'<span class="yd-chip ok">✓ '+esc(dn.name)+'</span>':'<span class="yd-chip">Today\'s plan ›</span>')+(stp!=null?'<span class="yd-meta">'+stp.toLocaleString()+' steps</span><span class="yd-bar" aria-hidden="true"><i style="width:'+Math.min(100,Math.round(stp/100))+'%;background:linear-gradient(90deg,#8DB8FA,#1A73E8)"></i></span>':'');if(w.dataset.h!==wh){w.dataset.h=wh;w.innerHTML=wh}
+  var stp=stepsMap()[ghYmd(new Date())],wh=(dn?'<span class="yd-chip ok">✓ '+esc(dn.name)+'</span>':'<span class="yd-chip">Today\'s plan ›</span>')+(stp!=null?'<span class="yd-meta">'+stp.toLocaleString()+' steps</span><span class="yd-bar" aria-hidden="true"><i style="width:'+Math.min(100,Math.round(stp/100))+'%;background:linear-gradient(90deg,#8DB8FA,#1A73E8)"></i></span>':'');if(w.dataset.h!==wh){w.dataset.h=wh;w.innerHTML=wh}
   var n=(S.meals||[]).length,fh;if(!n)fh='<span class="yd-chip">Log a meal ›</span>';else if(S.hideNums)fh='<span class="yd-meta">'+n+' item'+(n===1?'':'s')+' logged</span>';else{var T=targets(),t=totals(),pc=Math.round(t.kcal/T.kcal*100);fh='<span class="yd-meta"><b>'+Math.round(t.kcal).toLocaleString()+'</b> / '+T.kcal.toLocaleString()+' kcal</span><span class="yd-bar" aria-hidden="true"><i style="width:'+Math.min(100,pc)+'%"></i></span>'}if(f.dataset.h!==fh){f.dataset.h=fh;f.innerHTML=fh}}
 function weekRender(){var e=$('#t-week');if(!e)return;var now=Date.now(),D=864e5,wf=weekFacts(),T=targets(),fit=focusOn('fit'),food=focusOn('food');
   var wk=S.hist.filter(function(h){return !h.sample&&h.ts>now-7*D}),mins=wk.reduce(function(a,h){return a+Math.round((h.ms||0)/60000)},0),last3=S.hist.some(function(h){return !h.sample&&h.ts>now-3*D});
@@ -10131,7 +10137,7 @@ function weekRender(){var e=$('#t-week');if(!e)return;var now=Date.now(),D=864e5
   if(fit)t+='<div class="wk-t wk-fit">'+ic('🏋️')+'<span>Workouts</span><b>'+wk.length+'<small> · '+mins+' min</small></b>'+dots('w')+'</div>';
   if(food)t+='<div class="wk-t wk-food">'+ic('🍽️')+'<span>Food logged</span><b>'+wf.foodDaysLogged+'/7<small> days</small></b>'+dots('f')+'</div>';
   if(food&&!S.hideNums&&wf.foodDaysLogged){var pf=Math.min(100,Math.round(wf.avgProtein/T.protein*100));t+='<div class="wk-t wk-pro">'+ic('💪')+'<span>Protein a day</span><b>'+wf.avgProtein+'<small> / '+T.protein+' g</small></b><span class="wk-bar" aria-hidden="true"><i style="width:'+pf+'%"></i></span></div>'}
-  var st=S.gh&&S.gh.steps;if(st){var sv=DAYS.map(function(x){return st[x.k]}),vals=sv.filter(function(v){return v!=null});if(vals.length){var smx=Math.max.apply(null,vals.concat([1]));t+='<div class="wk-t wk-steps">'+ic('👟')+'<span>Steps a day</span><b>'+Math.round(vals.reduce(function(a,b){return a+b},0)/vals.length).toLocaleString()+'</b><span class="wk-spark" aria-hidden="true">'+sv.map(function(v){return '<i style="height:'+Math.max(8,Math.round((v||0)/smx*100))+'%"'+(v==null?' class="no"':'')+'></i>'}).join('')+'</span></div>'}}
+  var st=stepsMap();if(Object.keys(st).length){var sv=DAYS.map(function(x){return st[x.k]}),vals=sv.filter(function(v){return v!=null});if(vals.length){var smx=Math.max.apply(null,vals.concat([1]));t+='<div class="wk-t wk-steps">'+ic('👟')+'<span>Steps a day</span><b>'+Math.round(vals.reduce(function(a,b){return a+b},0)/vals.length).toLocaleString()+'</b><span class="wk-spark" aria-hidden="true">'+sv.map(function(v){return '<i style="height:'+Math.max(8,Math.round((v||0)/smx*100))+'%"'+(v==null?' class="no"':'')+'></i>'}).join('')+'</span></div>'}}
   var tip,btn='';
   if(fit&&!last3&&S.hist.length){tip='A few days since your last workout. Even 15 minutes counts.';btn='<a class="btn sm primary" href="#workouts" style="text-decoration:none">Find a workout</a>'}
   else if(fit&&!S.hist.length){tip='Start with one short workout this week.';btn='<a class="btn sm primary" href="#workouts" style="text-decoration:none">Find a workout</a>'}
@@ -10176,6 +10182,47 @@ function ahImport(file){if(AH.busy||!file)return;if(!/\.xml$/i.test(file.name)){
     if(st)st.textContent=add||merged?'':'Nothing new found.';
     toast(add||merged?'Imported '+add+' workout'+(add===1?'':'s')+' from the last year'+(merged?', and matched '+merged+' you already logged':'')+'.':'No new workouts from the last year in that file.',{kind:'ok',title:'Apple Health'})
   }).catch(function(){AH.busy=false;if(st)st.textContent='';toast('Couldn\'t read that file. Make sure it\'s export.xml from the Health app.',{kind:'warn'})})}
+/* ---------- Version 206: Apple Health sync with an iPhone Shortcut. The Shortcut sends steps and workouts to the server with the person's key; Manna collects them when it opens ---------- */
+var AHS={open:false,key:'',busy:false,last:0,err:''};
+function stepsMap(){var a=(S.gh&&S.gh.steps)||{},b=(S.ahs&&S.ahs.steps)||{},o={};Object.keys(a).forEach(function(k){o[k]=a[k]});Object.keys(b).forEach(function(k){o[k]=Math.max(o[k]||0,b[k])});return o}
+function ahsUrl(){return AHS.key?(API||location.origin)+'/api/ahealth?k='+AHS.key:''}
+function ahsKey(){if(!signedIn())return;AHS.err='';authToken().then(function(at){if(!at)throw 0;return fetch(API+'/api/ahealth?key=1',{headers:{authorization:'Bearer '+at},cache:'no-store'}).then(function(r){return r.json()})}).then(function(j){if(j&&j.key)AHS.key=j.key;else AHS.err='Couldn\'t get your link. Try again in a moment.';ahsPaint()}).catch(function(){AHS.err='Couldn\'t reach Manna\'s server. Try again in a moment.';ahsPaint()})}
+function ahsApply(box,quiet){if(!box)return 0;var a=S.ahs||{at:0,steps:{},n:0},st=Object.assign({},a.steps||{}),add=0,today=new Date().toDateString();
+  (box.d||[]).forEach(function(x){if(!x||!x.at||!x.steps)return;var k=ghYmd(new Date(x.at));st[k]=Math.max(st[k]||0,x.steps)});
+  var keys=Object.keys(st).sort().slice(-60),st2={};keys.forEach(function(k){st2[k]=st[k]});
+  (box.w||[]).forEach(function(w){if(!w||!w.s||!w.e)return;var id='ah:'+w.s,ms=w.e-w.s;if(S.hist.some(function(h){return h.gid===id}))return;
+    var twin=S.hist.filter(function(h){if(h.gid||h.sample)return false;var e2=h.ts,s2=h.ts-(h.ms||0),ov=Math.min(w.e,e2)-Math.max(w.s,s2);return ov>0&&ov>=0.5*Math.min(Math.max(ms,60000),Math.max(h.ms||0,60000))})[0];
+    if(twin){twin.gid=id;twin.kcal=twin.kcal||w.kcal||undefined;twin.km=twin.km||w.km||0;twin.src2='Apple Health';return}
+    var nm=ghName({type:String(w.n||'').toUpperCase().replace(/[^A-Z]+/g,'_'),name:/^(workout|hkworkout)$/i.test(w.n||'')?'':w.n});
+    S.hist.push({id:'a'+(uid++)+Date.now().toString(36),wid:null,name:nm.n,cat:nm.cat,ts:w.e,ms:ms,sets:0,vol:0,unit:S.units,km:w.km||0,kcal:w.kcal||undefined,hr:0,src:'Apple Health',gid:id,imported:true});add++;
+    if(new Date(w.e).toDateString()===today)S.imported.push({d:todayStamp(),name:nm.n,min:Math.max(1,Math.round(ms/60000)),kcal:w.kcal||0,src:'Apple Health'})});
+  S.hist.sort(function(a,b){return a.ts-b.ts});S.ahs={at:box.t||Date.now(),steps:st2,n:(a.n||0)+add};refresh();
+  if(!quiet||add)toast(add?'Added '+add+' workout'+(add===1?'':'s')+' from Apple Health.':'Steps are up to date.',{kind:'ok',title:'Apple Health'});return add}
+function ahsPull(quiet){if(AHS.busy||!signedIn())return;if(quiet&&Date.now()-AHS.last<60000)return;AHS.busy=true;AHS.last=Date.now();ahsPaint();
+  authToken().then(function(at){if(!at)throw 0;return fetch(API+'/api/ahealth',{headers:{authorization:'Bearer '+at},cache:'no-store'}).then(function(r){return r.json()})}).then(function(j){AHS.busy=false;if(j&&j.ok&&j.box)ahsApply(j.box,quiet);else{ahsPaint();if(!quiet)toast(j&&j.ok?'Nothing new yet. Run your Shortcut, then check again.':'Couldn\'t check Apple Health. Try again soon.',{kind:j&&j.ok?'ok':'warn',title:'Apple Health'})}}).catch(function(){AHS.busy=false;ahsPaint();if(!quiet)toast('Couldn\'t reach Manna\'s server. Try again soon.',{kind:'warn'})})}
+function ahsPaint(){var e=$('#ahs-box');if(!e)return;var a=S.ahs,h='';
+  if(!(typeof ACC!=='undefined'&&ACC.cfg&&ACC.cfg.accounts))h='';
+  else if(!signedIn())h='<div class="ahs"><p class="small" style="margin:0"><b>Sync automatically</b> with an iPhone Shortcut: steps and workouts, every day. Needs a Manna account.</p><div class="row"><button class="btn" data-act="signin">Sign in</button></div></div>';
+  else{h='<div class="ahs"><p class="small" style="margin:0"><b>Sync automatically</b> with an iPhone Shortcut: steps and workouts, every day.</p>';
+    if(a&&a.at)h+='<p class="small gh-stat" style="margin:0"><span class="gh-dot on"></span>Last sent '+new Date(a.at).toLocaleString(undefined,{weekday:'short',hour:'numeric',minute:'2-digit'})+(a.n?' · '+a.n+' workout'+(a.n===1?'':'s'):'')+'</p>';
+    h+='<div class="row"><button class="btn'+(a&&a.at?'':' primary')+'" data-act="ahsset" aria-expanded="'+AHS.open+'">'+(AHS.open?'Hide setup':a&&a.at?'Shortcut setup':'Set up the Shortcut')+'</button>'+(a&&a.at?'<button class="btn" data-act="ahsnow"'+(AHS.busy?' disabled':'')+'>'+(AHS.busy?'Checking…':'Check now')+'</button>':'')+'</div>';
+    if(AHS.open){var u=ahsUrl();
+      h+='<div class="ahs-set"><p class="small" style="margin:0"><b>Your private link.</b> It lets the Shortcut send to your account only, so don\'t share it.</p>'
+        +(u?'<div class="row ahs-link"><input id="ahs-url" class="ahs-url" readonly value="'+esc(u)+'" aria-label="Your Shortcut link"><button class="btn primary" data-act="ahscopy">Copy</button></div>':'<p class="small muted" style="margin:0">'+(AHS.err?esc(AHS.err):'Getting your link…')+'</p>')
+        +'<p class="small" style="margin:.2rem 0 0"><b>On your iPhone, in the Shortcuts app:</b></p><ol class="small ahs-steps">'
+        +'<li>Tap <b>+</b> to make a new shortcut. Name it <b>Sync to Manna</b>.</li>'
+        +'<li>Add <b>Find Health Samples</b>. Set Type to <b>Steps</b>, and add a filter: <b>Start Date</b> is <b>Today</b>.</li>'
+        +'<li>Add <b>Calculate Statistics</b> and pick <b>Sum</b>. This is today\'s steps.</li>'
+        +'<li>Add <b>Find Health Samples</b> again. Set Type to <b>Workouts</b>, filter <b>Start Date</b> is in the last <b>2 days</b>. (No Workouts option? Skip to step 7. Steps still sync.)</li>'
+        +'<li>Add <b>Repeat with Each</b> for those workouts. Inside it add a <b>Text</b> action and type exactly:<br><code>Type;Start Date;End Date</code><br>Swap each word for the <b>Repeat Item</b> detail with that name. Tap each date and set <b>Date Format</b> to <b>ISO 8601</b>, with time on.</li>'
+        +'<li>After <b>End Repeat</b>, you now have <b>Repeat Results</b>.</li>'
+        +'<li>Add <b>Get Contents of URL</b>. Paste your link. Tap <b>Show More</b>: Method <b>POST</b>, Request Body <b>JSON</b>. Add a Number field <b>steps</b> set to <b>Statistics</b>, and a Text field <b>workouts</b> set to <b>Repeat Results</b>.</li>'
+        +'<li>Add <b>Show Notification</b> with <b>Contents of URL</b>, so you can see it worked. Run it once and allow Health access.</li>'
+        +'<li>To make it automatic: <b>Automation</b> tab › <b>+</b> › <b>Time of Day</b>, say 9 PM daily › <b>Run Immediately</b> › pick <b>Sync to Manna</b>.</li></ol>'
+        +'<p class="small muted" style="margin:0">Manna picks up what was sent whenever you open it.</p></div>'}
+    h+='</div>'}
+  if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h}}
+document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(function(){ahsPull(true)},800)});
 /* ---------- Moderation (only for emails in ADMIN_EMAILS on the server) ---------- */
 var MOD={checked:false,admin:false,list:null,busy:false,conf:null};
 var MODWHY={spam:'Spam',harass:'Bullying or harassment',inapp:'Something inappropriate',other:'Something else'};
