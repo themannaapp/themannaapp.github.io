@@ -14,6 +14,7 @@ import { supaEnv, bearer, getUser, rpc, cors, usernameOf } from './_supa.js';
 import { lookup } from 'node:dns/promises';
 
 const MAX_PROMPT = 8000;          // characters
+const MAX_COACH_PROMPT = 24000;   // Coach sends memory, a running summary and recent messages
 const MAX_IMAGE = 1_600_000;      // characters of base64 (about 1.2 MB)
 const MAX_FILES = 3_400_000;      // all Coach attachments together, base64 (about 2.5 MB; Vercel caps a request near 4.5 MB)
 const PER_IP_DAY = 40;
@@ -186,6 +187,8 @@ function splitImage(dataUrl) {
 
 // Fastest reliable first. If a model is retired, rejects the settings, is overloaded or times out, the next one is tried.
 const GEMINI_MODELS = ['gemini-3.6-flash', 'gemini-3.8-flash', 'gemini-3.5-flash-lite'];
+// Coach answers open questions, so the strongest model goes first and it thinks a little longer.
+const SMART_MODELS = ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite'];
 const FOOD_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-3.8-flash'];
 
 async function askGemini(key, prompt, img, opt) {
@@ -204,7 +207,7 @@ async function askGemini(key, prompt, img, opt) {
         systemInstruction: { parts: [{ text: SYSTEM }] },
         contents: [{ role: 'user', parts }],
         // Low thinking keeps replies fast; the output budget includes thinking tokens.
-        generationConfig: { responseMimeType: 'application/json', temperature: 0.4, maxOutputTokens: 4096, thinkingConfig: { thinkingLevel: 'low' } },
+        generationConfig: { responseMimeType: 'application/json', temperature: opt.smart ? 0.7 : 0.4, maxOutputTokens: opt.smart ? 8192 : 4096, thinkingConfig: { thinkingLevel: opt.smart ? 'medium' : 'low' } },
       }),
     }); } catch (e) { last = e; console.error('ai skip', model, e.name); continue; }
     const j = await r.json().catch(() => ({}));
@@ -218,7 +221,7 @@ async function askGemini(key, prompt, img, opt) {
 
 async function askClaude(key, prompt, img, opt) {
   opt = opt || {};
-  const model = process.env.AI_MODEL || 'claude-haiku-5-5';
+  const model = process.env.AI_MODEL || (opt.smart ? 'claude-sonnet-5-5' : 'claude-haiku-5-5');
   const content = [];
   for (const f of [].concat(img || [])) {
     if (f.type.startsWith('image/')) content.push({ type: 'image', source: { type: 'base64', media_type: f.type, data: f.data } });
@@ -231,7 +234,7 @@ async function askClaude(key, prompt, img, opt) {
     method: 'POST',
     signal: AbortSignal.timeout(opt.timeout || TIMEOUT_MS),
     headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' },
-    body: JSON.stringify({ model, max_tokens: 2000, system: SYSTEM, messages: [{ role: 'user', content }] }),
+    body: JSON.stringify({ model, max_tokens: opt.smart ? 4000 : 2000, system: SYSTEM, messages: [{ role: 'user', content }] }),
   });
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw Object.assign(new Error(j.error?.message || 'Claude error ' + r.status), { status: r.status });
@@ -269,7 +272,7 @@ export default async function handler(req, res) {
     if (!names.length) return res.status(400).json({ ok: false, code: 'empty' });
     if (!pro && howOver(ip)) return res.status(429).json({ ok: false, code: 'rate_limited' });
     try {
-      const text = ant ? await askClaude(ant, howPrompt(names), null) : await askGemini(gem, howPrompt(names), null);
+      const text = gem ? await askGemini(gem, howPrompt(names), null) : await askClaude(ant, howPrompt(names), null);
       const d = parseJson(text), out = {};
       const src = d && typeof d.how === 'object' && d.how ? d.how : {};
       for (const n of names) {
@@ -322,7 +325,7 @@ export default async function handler(req, res) {
     }
     try {
       // Food logging should feel instant: the fast model goes first, and a slow model is dropped after 8 seconds (Version 195).
-      const out = await (ant ? askClaude(ant, foodPrompt(text, amt, catalog), null) : askGemini(gem, foodPrompt(text, amt, catalog), null, { models: FOOD_MODELS, timeout: 8000 }));
+      const out = await (gem ? askGemini(gem, foodPrompt(text, amt, catalog), null, { models: FOOD_MODELS, timeout: 8000 }) : askClaude(ant, foodPrompt(text, amt, catalog), null));
       return res.status(200).json({ ok: true, data: { foods: cleanFoods(parseJson(out)) }, free: true });
     } catch (e) {
       const code = e.name === 'TimeoutError' || e.name === 'AbortError' ? 'timeout' : e.status === 429 || e.status === 503 ? 'rate_limited' : 'failed';
@@ -337,7 +340,7 @@ export default async function handler(req, res) {
     if (!u) return res.status(400).json({ ok: false, code: 'bad_url' });
     try {
       const page = await fetchRecipeText(u);
-      const out = await (ant ? askClaude(ant, recipePrompt(page), null) : askGemini(gem, recipePrompt(page), null));
+      const out = await (gem ? askGemini(gem, recipePrompt(page), null) : askClaude(ant, recipePrompt(page), null));
       return res.status(200).json({ ok: true, data: parseJson(out), usage: PRO_USAGE });
     } catch (e) {
       const code = e.code || (e.name === 'TimeoutError' || e.name === 'AbortError' ? 'timeout' : 'failed');
@@ -347,7 +350,8 @@ export default async function handler(req, res) {
   }
 
   if (!pro && overLimit(ip)) return res.status(429).json({ ok: false, code: 'rate_limited' });
-  const prompt = String(body?.prompt || '').slice(0, MAX_PROMPT);
+  const smart = body?.tier === 'smart';
+  const prompt = String(body?.prompt || '').slice(0, smart ? MAX_COACH_PROMPT : MAX_PROMPT);
   if (!prompt.trim()) return res.status(400).json({ ok: false, code: 'empty' });
   let img = null;
   if (body?.image) {
@@ -363,7 +367,7 @@ export default async function handler(req, res) {
     img = (img ? [img] : []).concat(parts);
   }
   const hasAudio = [].concat(img || []).some(f => f.type.startsWith('audio/'));
-  const bigJob = Array.isArray(img) ? { timeout: 30_000 } : undefined;
+  const bigJob = smart || Array.isArray(img) ? { timeout: 30_000, smart, models: smart ? SMART_MODELS : undefined } : undefined;
   if (hasAudio && !gem) return res.status(400).json({ ok: false, code: 'no_audio' });
 
   // Count this use against the person's account before calling the AI.
@@ -376,7 +380,8 @@ export default async function handler(req, res) {
   }
 
   try {
-    const text = ant && !hasAudio ? await askClaude(ant, prompt, img, bigJob) : await askGemini(gem, prompt, img, bigJob);
+    // Gemini is Manna's main AI; Claude is only used when no Gemini key is set.
+    const text = gem ? await askGemini(gem, prompt, img, bigJob) : await askClaude(ant, prompt, img, bigJob);
     const data = parseJson(text);
     return res.status(200).json({ ok: true, data, usage });
   } catch (e) {
