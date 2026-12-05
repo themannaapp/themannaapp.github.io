@@ -1,0 +1,83 @@
+// Manna Pro billing for a signed-in person (Authorization: Bearer <their sign-in token>).
+//   GET  /api/billing                            -> { ok, enabled, pro, status, plan, renews, cancelAtEnd, manage }
+//   POST /api/billing { action: 'checkout', plan: 'month'|'year' } -> { ok, url }  (Stripe Checkout)
+//   POST /api/billing { action: 'portal' }       -> { ok, url }  (Stripe's page to cancel, change card, see invoices)
+import { supaEnv, bearer, getUser, cors, restUpsert } from './_supa.js';
+import { stripeEnv, stripe } from './_stripe.js';
+import { subOf, rowIsPro, syncSub } from './_billing.js';
+
+// Where people may be sent back to after paying: only Manna's own sites.
+const HOMES = [/^https:\/\/manna[\w-]*\.vercel\.app$/i, /^https:\/\/(themannaapp|fimstqrs)\.github\.io$/i, /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i];
+const DEFAULT_HOME = 'https://manna-beta-five.vercel.app';
+function homeOf(req) {
+  const o = String(req.headers.origin || '');
+  if (HOMES.some(r => r.test(o))) return o + (/github\.io$/i.test(o) ? '/' : '/');
+  const h = req.headers.host ? 'https://' + req.headers.host : '';
+  return (HOMES.some(r => r.test(h)) ? h : DEFAULT_HOME) + '/';
+}
+const tries = new Map();   // a few checkout starts per person per minute is plenty
+function tooMany(id) {
+  const now = Date.now(), L = (tries.get(id) || []).filter(t => now - t < 60e3);
+  L.push(now); tries.set(id, L); if (tries.size > 5000) tries.clear();
+  return L.length > 6;
+}
+
+export default async function handler(req, res) {
+  if (cors(req, res)) return;
+  res.setHeader('cache-control', 'no-store');
+  const env = supaEnv(), senv = stripeEnv();
+  if (!senv.ready) return res.status(200).json({ ok: true, enabled: false });
+  const user = await getUser(env, bearer(req)).catch(() => null);
+  if (!user) return res.status(401).json({ ok: false, code: 'login', enabled: true });
+
+  if (req.method === 'GET') {
+    let row = await subOf(env, user.id);
+    // just back from checkout and the webhook hasn't landed yet? ask Stripe directly once
+    if (req.query && req.query.fresh && row && row.subscription_id && !rowIsPro(row)) { await syncSub(env, senv, row.subscription_id, user.id).catch(() => {}); row = await subOf(env, user.id); }
+    return res.status(200).json({
+      ok: true, enabled: true, live: senv.live, pro: rowIsPro(row), status: row ? row.status : 'none', plan: row ? row.plan : null,
+      renews: row && row.current_period_end, cancelAtEnd: !!(row && row.cancel_at_period_end), manage: !!(row && row.customer_id),
+    });
+  }
+  if (req.method !== 'POST') return res.status(405).json({ ok: false, code: 'method' });
+  let body = req.body;
+  if (typeof body === 'string') { try { body = JSON.parse(body); } catch { body = {}; } }
+  const action = body && body.action, home = homeOf(req);
+  const row = await subOf(env, user.id);
+
+  try {
+    if (action === 'portal' || (action === 'checkout' && rowIsPro(row))) {   // already Pro: manage it instead of paying twice
+      if (!row || !row.customer_id) return res.status(400).json({ ok: false, code: 'nocustomer' });
+      const p = await stripe(senv, 'POST', 'billing_portal/sessions', { customer: row.customer_id, return_url: home + '#settings' });
+      return res.status(200).json({ ok: true, url: p.url, portal: true });
+    }
+    if (action !== 'checkout') return res.status(400).json({ ok: false, code: 'action' });
+    const plan = body.plan === 'month' ? 'month' : body.plan === 'year' ? 'year' : null;
+    if (!plan) return res.status(400).json({ ok: false, code: 'plan' });
+    if (tooMany(user.id)) return res.status(429).json({ ok: false, code: 'rate_limited' });
+
+    // one Stripe customer per Manna account, made once and remembered
+    let customer = row && row.customer_id;
+    if (!customer) {
+      const c = await stripe(senv, 'POST', 'customers', { email: user.email || undefined, metadata: { user_id: user.id } }, 'cust-' + user.id);
+      customer = c.id;
+      await restUpsert(env, 'subscriptions', { user_id: user.id, customer_id: customer, status: (row && row.status) || 'none', updated_at: new Date().toISOString() }, 'user_id');
+    }
+    const s = await stripe(senv, 'POST', 'checkout/sessions', {
+      mode: 'subscription',
+      customer,
+      client_reference_id: user.id,
+      line_items: [{ price: senv.prices[plan], quantity: 1 }],
+      subscription_data: { metadata: { user_id: user.id } },
+      metadata: { user_id: user.id },
+      allow_promotion_codes: 'true',
+      billing_address_collection: 'auto',
+      success_url: home + '#pro-success',
+      cancel_url: home + '#pro-cancel',
+    }, 'co-' + user.id + '-' + plan + '-' + Math.floor(Date.now() / 60000));   // a double tap within a minute reuses the same checkout
+    return res.status(200).json({ ok: true, url: s.url });
+  } catch (e) {
+    console.error('billing', action, e.status || '', e.message);
+    return res.status(502).json({ ok: false, code: 'stripe' });
+  }
+}

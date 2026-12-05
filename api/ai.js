@@ -12,6 +12,7 @@
 
 import { supaEnv, bearer, getUser, rpc, cors, usernameOf } from './_supa.js';
 import { lookup } from 'node:dns/promises';
+import { subOf, rowIsPro } from './_billing.js';
 
 const MAX_PROMPT = 8000;          // characters
 const MAX_COACH_PROMPT = 24000;   // Coach sends memory, a running summary and recent messages
@@ -124,9 +125,11 @@ async function isPro(env, u) {
   if (!u) return false;
   if (u.email && PRO.has(String(u.email).toLowerCase())) return true;
   const hit = PRO_SEEN.get(u.id);
-  if (hit && Date.now() - hit.t < 300e3) return hit.v;
-  const name = await usernameOf(env, u.id).catch(() => '');
-  const v = !!name && PRO_USERS.has(String(name).toLowerCase());
+  if (hit && Date.now() - hit.t < 60e3) return hit.v;   // a minute, so a new subscription counts almost at once
+  // a paid Manna Pro subscription (Stripe, kept up to date by /api/stripe-webhook)
+  const row = await subOf(env, u.id).catch(() => null);
+  let v = rowIsPro(row);
+  if (!v) { const name = await usernameOf(env, u.id).catch(() => ''); v = !!name && PRO_USERS.has(String(name).toLowerCase()); }
   if (PRO_SEEN.size > 5000) PRO_SEEN.clear();
   PRO_SEEN.set(u.id, { t: Date.now(), v });
   return v;

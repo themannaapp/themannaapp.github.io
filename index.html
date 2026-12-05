@@ -3597,6 +3597,12 @@ html body:not(#_) .modal .mcard{box-shadow:inset 0 1px 0 var(--d-edge),0 24px 60
 /* the workout picker tiles in a schedule get the same lift */
 html body:not(#_) .dpkcard .wcard,html body:not(#_) .dpk-row{box-shadow:inset 0 1px 0 var(--d-edge),var(--d-sh1)!important}
 @media (prefers-reduced-transparency:reduce){html body:not(#_) main .card{background-image:none!important}}
+/* v212: Terms of Service and the small print under the Pro button */
+.termscard{max-width:620px!important;gap:.4rem}
+.termscard .termsec h4{margin:.7rem 0 .2rem;font:650 1rem/1.3 var(--f-body,system-ui)}
+.termscard .termsec p{margin:0;font-size:.92rem;line-height:1.55;color:var(--ink)}
+.proterms{line-height:1.45}
+.proterms .linkbtn,.ld-foot button{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 </style>
 <div class="shell">
   <aside class="side">
@@ -3621,7 +3627,7 @@ html body:not(#_) .dpkcard .wcard,html body:not(#_) .dpk-row{box-shadow:inset 0 
 <section class="ld-sec" id="ld-faith"><div class="ld-w ld-feat"><div><div class="ld-eye">Faith</div><h2>Time with God, built into your day</h2><p>A verse greets you every morning. When you want more, the whole Bible is there to read, chapter by chapter.</p><ul class="ld-list"><li><div>Verse of the day <span>on your Home screen, with the chapter one tap away</span></div></li><li><div>The full Bible <span>in the Berean Standard Bible, with adjustable text size</span></div></li><li><div>Highlights, saved verses and notes <span>all in one place</span></div></li><li><div>Share a verse <span>with a friend in a tap</span></div></li></ul></div><div class="ld-phone sm"><img src="img/ph-faith.webp" width="450" height="1032" alt="The daily verse in Manna, in the Sky theme" loading="lazy"></div></div></section>
 <section class="ld-sec" id="ld-fuel"><div class="ld-w ld-feat flip"><div class="ld-phone sm"><img src="img/ph-fuel.webp" width="450" height="1032" alt="Manna's Eat page with today's protein, carbs, fat, fiber, sodium and sugar, in the Garden theme" loading="lazy"></div><div><div class="ld-eye">Fuel</div><h2>Eat well without the busywork</h2><p>Type what you ate the way you'd say it, and Manna fills in the rest. Your targets come from a minute of setup, and you can change them any time.</p><ul class="ld-list"><li><div>Log by sentence, barcode or photo <span>"two eggs and toast" is enough</span></div></li><li><div>Calories, protein, carbs and fat <span>plus fiber, sodium and sugar</span></div></li><li><div>Water tracking <span>in the unit you use</span></div></li><li><div>Allergy warnings <span>for the foods you tell Manna to watch</span></div></li></ul><p class="ld-fine">Nutrition numbers are estimates. Manna isn't medical advice.</p></div></div></section>
 <section class="ld-sec" id="ld-fit"><div class="ld-w ld-feat"><div><div class="ld-eye">Fitness</div><h2>Train with a plan, see it add up</h2><p>Pick a workout or build your own, then follow it set by set with a rest timer. Your history shows the work you've put in.</p><ul class="ld-list"><li><div>Workouts and routines <span>for the gym, home or a run</span></div></li><li><div>A weekly schedule <span>so you know what today is for</span></div></li><li><div>Rest timer and workout timer <span>that run while you lift</span></div></li><li><div>History by week, month and year <span>so you can see your time trained</span></div></li></ul></div><div class="ld-duo"><figure class="ld-laptop sm"><div class="ld-lscreen"><img src="img/lap-fit.webp" width="1280" height="800" alt="Manna's workout history on a computer, in the Still theme" loading="lazy"></div><div class="ld-lbase"></div></figure><div class="ld-phone sm ld-phx"><img src="img/ph-fit.webp" width="450" height="1032" alt="Manna's Stats page on a phone, in the Ember theme" loading="lazy"></div></div><div hidden></div></div></section>
-<section class="ld-sec" id="ld-plans"><div class="ld-w"><div class="ld-eye">Free and Pro</div><h2>Free means free</h2><p>Logging food and workouts, the Bible, friends and AI food logging are all free, with no time limit. Pro is for when you want more: deeper insights, plans made for you and every theme.</p><div class="ld-plans"><div class="ld-plan"><h3>Free <span class="tag">Always</span></h3><div class="pr">$0</div><ul class="ld-list"><li><div>Log food and workouts</div></li><li><div>Type or say food, and AI adds it</div></li><li><div>Barcode scanning and saved meals</div></li><li><div>Verse of the day and the full Bible</div></li><li><div>Bible help with AI <span>explain a chapter, devotionals, reading plans</span></div></li><li><div>5 AI uses a day</div></li><li><div>Friends, groups and cheers</div></li><li><div>Workout and rest timers, full history</div></li><li><div>3 themes</div></li></ul></div><div class="ld-plan"><h3>Pro <span class="tag soon">Coming soon</span></h3><div class="pr">&nbsp;<small>Not on sale yet</small></div><ul class="ld-list"><li><div>Unlimited AI uses <span>free gets 5 a day</span></div></li><li><div>Unlimited food photos <span>snap a meal and AI logs it</span></div></li><li><div>Progress charts <span>strength and weight over time</span></div></li><li><div>Food trends <span>see your eating patterns by week and month</span></div></li><li><div>A weekly recap written for you <span>what went well and what to try next</span></div></li><li><div>Meal plans and grocery lists <span>built around your targets</span></div></li><li><div>AI goal plans and weekly schedules <span>for cutting, bulking or staying steady</span></div></li><li><div>Training-day and rest-day targets <span>eat more when you train, less when you rest</span></div></li><li><div>Import recipes from a link <span>and fix any food with AI</span></div></li><li><div>Compare workouts <span>side by side, to see what improved</span></div></li><li><div>All 14 themes and every music mood</div></li><li><div>Unlimited saved routines <span>and up to 3 schedules</span></div></li></ul></div></div></div></section>
+<section class="ld-sec" id="ld-plans"><div class="ld-w"><div class="ld-eye">Free and Pro</div><h2>Free means free</h2><p>Logging food and workouts, the Bible, friends and AI food logging are all free, with no time limit. Pro is for when you want more: deeper insights, plans made for you and every theme.</p><div class="ld-plans"><div class="ld-plan"><h3>Free <span class="tag">Always</span></h3><div class="pr">$0</div><ul class="ld-list"><li><div>Log food and workouts</div></li><li><div>Type or say food, and AI adds it</div></li><li><div>Barcode scanning and saved meals</div></li><li><div>Verse of the day and the full Bible</div></li><li><div>Bible help with AI <span>explain a chapter, devotionals, reading plans</span></div></li><li><div>5 AI uses a day</div></li><li><div>Friends, groups and cheers</div></li><li><div>Workout and rest timers, full history</div></li><li><div>4 themes</div></li></ul></div><div class="ld-plan"><h3>Pro <span class="tag soon" id="ldProTag">Coming soon</span></h3><div class="pr" id="ldProPrice">&nbsp;<small>Not on sale yet</small></div><ul class="ld-list"><li><div>Unlimited AI uses <span>free gets 5 a day</span></div></li><li><div>Unlimited food photos <span>snap a meal and AI logs it</span></div></li><li><div>Progress charts <span>strength and weight over time</span></div></li><li><div>Food trends <span>see your eating patterns by week and month</span></div></li><li><div>A weekly recap written for you <span>what went well and what to try next</span></div></li><li><div>Meal plans and grocery lists <span>built around your targets</span></div></li><li><div>AI goal plans and weekly schedules <span>for cutting, bulking or staying steady</span></div></li><li><div>Training-day and rest-day targets <span>eat more when you train, less when you rest</span></div></li><li><div>Import recipes from a link <span>and fix any food with AI</span></div></li><li><div>Compare workouts <span>side by side, to see what improved</span></div></li><li><div>All 14 themes and every music mood</div></li><li><div>Unlimited saved routines <span>and up to 3 schedules</span></div></li></ul></div></div></div></section>
 <section class="ld-sec" id="ld-faq"><div class="ld-w"><div class="ld-eye">Questions</div><h2>Good to know</h2><div class="ld-faq">
 <details><summary>Is Manna free?</summary><p>Yes. Logging food, workouts, reading the Bible and Bible help with AI are free. Pro is coming later for extras.</p></details>
 <details><summary>Do I need an account?</summary><p>No. You can start straight away and everything is saved on your device. Sign in if you want automatic backup and to use Manna on more than one device.</p></details>
@@ -3641,7 +3647,7 @@ html body:not(#_) .dpkcard .wcard,html body:not(#_) .dpk-row{box-shadow:inset 0 
 </div></div></section>
 <section class="ld-end"><div class="ld-w"><h2>Start with today.</h2><p style="margin:0 auto 1.4rem">Setup takes about a minute.</p><div class="ld-cta"><button type="button" class="ld-btn pri" data-act="landstart"><span class="ld-st">Start free</span></button></div></div></section>
 </main>
-<footer class="ld-foot"><div class="ld-w"><span id="ld-copy">© 2026 Morningfall Corp.</span><script>(function(){var e=document.getElementById('ld-copy');if(e)e.textContent='© '+new Date().getFullYear()+' Morningfall Corp.'})()</script><span><button type="button" data-act="landgo" data-k="ld-privacy">Privacy</button> · Support: <span class="ld-mail">themorningfallcorp@gmail.com</span></span></div></footer>
+<footer class="ld-foot"><div class="ld-w"><span id="ld-copy">© 2026 Morningfall Corp.</span><script>(function(){var e=document.getElementById('ld-copy');if(e)e.textContent='© '+new Date().getFullYear()+' Morningfall Corp.'})()</script><span><button type="button" data-act="landgo" data-k="ld-privacy">Privacy</button> · <button type="button" data-act="terms">Terms</button> · Support: <span class="ld-mail">themorningfallcorp@gmail.com</span></span></div></footer>
 </div>
 <div id="splash" aria-hidden="true"><div class="sp-in"><svg class="sp-ic" viewBox="0 0 48 48"><path fill="currentColor" fill-rule="evenodd" d="M13 40.5V27.6C8.4 25.9 5.6 22.3 5.6 18.1 5.6 11.7 11.7 7 19.1 7h9.8c7.4 0 13.5 4.7 13.5 11.1 0 4.2-2.8 7.8-7.4 9.5v12.9a3.5 3.5 0 0 1-3.5 3.5H16.5a3.5 3.5 0 0 1-3.5-3.5zM22.25 14.6a1.75 1.75 0 0 1 3.5 0v3.9h3.9a1.75 1.75 0 0 1 0 3.5h-3.9v9.4a1.75 1.75 0 0 1-3.5 0V22h-3.9a1.75 1.75 0 0 1 0-3.5h3.9z"/></svg><div class="sp-t">Manna</div><div class="sp-s" id="sp-s">Welcome</div></div></div>
     <div class="topl"><a class="setfab" id="setfab" href="#settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a><button type="button" class="setfab cobtn" data-act="coachopen" aria-label="Ask your coach" title="Coach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18.5 3.5 21l.6-4A8 8 0 1 1 7.4 19.4Z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></svg></button><button type="button" class="ambbtn ambtop" data-act="ambtog" aria-pressed="true" aria-label="Turn background music off" title="Background music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5.5l10-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></button></div>
@@ -4114,7 +4120,7 @@ html body:not(#_) .dpkcard .wcard,html body:not(#_) .dpk-row{box-shadow:inset 0 
 <div class="modal" id="prom" role="dialog" aria-modal="true" aria-labelledby="prom-t" hidden><div class="mback" data-act="proclose"></div><div class="mcard procard" id="prom-card"></div></div>
 <div class="modal" id="shm" role="dialog" aria-modal="true" aria-labelledby="shm-t" hidden><div class="mback" data-act="shmclose"></div><div class="mcard shcard" id="shm-card"></div></div>
 <div class="modal" id="a2" role="dialog" aria-modal="true" aria-labelledby="a2-t" hidden><div class="mback" data-act="a2later"></div><div class="mcard a2card" id="a2-card"></div></div>
-<div class="modal" id="dpk" role="dialog" aria-modal="true" aria-labelledby="dpk-t" hidden><div class="mback" data-act="dpkclose"></div><div class="mcard dpkcard" id="dpk-card"></div></div><div class="modal" id="cmp" role="dialog" aria-modal="true" aria-labelledby="cmp-t" hidden><div class="mback" data-act="cmpclose"></div><div class="mcard cmpcard" id="cmp-card"></div></div>
+<div class="modal" id="terms" role="dialog" aria-modal="true" aria-labelledby="terms-t" hidden><div class="mback" data-act="termsclose"></div><div class="mcard termscard" id="terms-card"></div></div><div class="modal" id="dpk" role="dialog" aria-modal="true" aria-labelledby="dpk-t" hidden><div class="mback" data-act="dpkclose"></div><div class="mcard dpkcard" id="dpk-card"></div></div><div class="modal" id="cmp" role="dialog" aria-modal="true" aria-labelledby="cmp-t" hidden><div class="mback" data-act="cmpclose"></div><div class="mcard cmpcard" id="cmp-card"></div></div>
 <div class="modal" id="gl" role="dialog" aria-modal="true" aria-labelledby="gl-t" hidden><div class="mback" data-act="glkeep"></div><div class="mcard glcard" id="gl-card"></div></div>
 <div class="modal" id="rs" role="dialog" aria-modal="true" aria-labelledby="rs-t" hidden><div class="mback" data-act="rslater"></div><div class="mcard rscard" id="rs-card"></div></div>
 <div class="modal" id="mk" role="dialog" aria-modal="true" aria-labelledby="mk-t" hidden><div class="mback" data-act="mkclose"></div><div class="mcard mkcard" id="mk-card"></div></div>
@@ -4565,7 +4571,7 @@ function schedList(){
 }
 /* Pro status: the server's answer when we have it, otherwise the last answer remembered on this phone (so Pro themes show straight away) */
 var PROC=null;
-function isPro(){return true;if(typeof ACC!=='undefined'&&ACC.usage&&ACC.usage.plan){var v=ACC.usage.plan==='pro'||ACC.usage.plan==='paid';if(v!==PROC){PROC=v;try{localStorage.setItem('manna.pro.v1',v?'1':'0')}catch(e){}}return v}
+function isPro(){if(typeof ACC!=='undefined'&&ACC.usage&&ACC.usage.plan){var v=ACC.usage.plan==='pro'||ACC.usage.plan==='paid';if(v!==PROC){PROC=v;try{localStorage.setItem('manna.pro.v1',v?'1':'0')}catch(e){}}return v}
   if(PROC==null){try{PROC=localStorage.getItem('manna.pro.v1')==='1'&&!!localStorage.getItem('manna.auth.v1')}catch(e){PROC=false}}return !!PROC}
 function schedMax(){return isPro()?3:1}
 /* ---------- Manna Pro ---------- */
@@ -4606,16 +4612,23 @@ function proRender(){var c=$('#prom-card');if(!c)return;var yr=PROUI.yr,mo=(PRO_
    +'<div class="proseg" role="radiogroup" aria-label="Billing"><button type="button" role="radio" aria-checked="'+(!yr)+'" data-act="proplan" data-k="m">Monthly</button><button type="button" role="radio" aria-checked="'+yr+'" data-act="proplan" data-k="y">Yearly <span class="prosave">Save '+save+'%</span></button></div>'
    +'<div class="proprice"><b>$'+(yr?PRO_PRICE.y:PRO_PRICE.m)+'</b><span>'+(yr?'a year · just $'+mo+' a month':'a month')+'</span></div>'
    +proTable()
-   +'<button class="btn primary probuy" data-act="probuy">'+(isPro()?'You have Pro ✓':'Get Pro · $'+(yr?PRO_PRICE.y+'/year':PRO_PRICE.m+'/month'))+'</button>'
-   +'<p class="small muted" style="text-align:center;margin:0">Cancel anytime. Your stuff stays yours.</p>'}
+   +proBuyHtml(yr)}
+/* v212: the buy area. Pro people manage their subscription; everyone else gets a clear price, then Stripe's checkout. */
+function proBuyHtml(yr){var B=(typeof ACC!=='undefined'&&ACC.bill)||{},busy=typeof BILL!=='undefined'&&BILL.busy,p=isPro();
+  if(p){var info=B.renews?(B.cancelAtEnd?'Pro ends on ':'Renews on ')+new Date(B.renews).toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'})+'.':'';
+    return '<button class="btn primary probuy" data-act="'+(B.manage?'promanage':'proclose')+'"'+(busy?' disabled aria-busy="true"':'')+'>'+(busy?'Opening…':B.manage?'Manage subscription':'You have Pro ✓')+'</button>'
+      +'<p class="small muted" style="text-align:center;margin:0">'+esc(info)+(B.manage?' Change plan, update your card, see invoices or cancel on Stripe\'s secure page.':'')+'</p>'}
+  return '<button class="btn primary probuy" data-act="probuy"'+(busy?' disabled aria-busy="true"':'')+'>'+(busy?'Opening secure checkout…':'Get Pro · $'+(yr?PRO_PRICE.y+'/year':PRO_PRICE.m+'/month'))+'</button>'
+   +'<p class="small muted proterms" style="text-align:center;margin:0">Renews automatically '+(yr?'every year':'every month')+' until you cancel. Cancel anytime in Settings, and Pro stays on until the end of the period you paid for. Payments are handled securely by Stripe; Manna never sees your card. <button type="button" class="linkbtn" data-act="terms">Terms</button></p>'}
 function proTable(){return '<div class="protab" role="table" aria-label="Free and Pro compared"><div class="prorow proth" role="row"><span role="columnheader"></span><span role="columnheader">Free</span><span role="columnheader">Pro</span></div>'
    +PROF.map(function(r){return '<div class="prorow" role="row"><span role="cell">'+esc(r[0])+'</span><span role="cell" class="'+(r[1]==='—'?'no':'')+'">'+esc(r[1])+'</span><span role="cell" class="yes">'+esc(r[2])+'</span></div>'}).join('')+'</div>'}
 function proBadge(){return '<span class="badge pro">PRO</span>'}
 function proPhotoLeft(){if(isPro())return 99;try{var o=JSON.parse(localStorage.getItem('manna.photo.v1')||'{}');return o.d===todayStamp()?Math.max(0,FREE_PHOTOS-(o.n||0)):FREE_PHOTOS}catch(e){return FREE_PHOTOS}}
 function proPhotoUse(){if(isPro())return;try{var o=JSON.parse(localStorage.getItem('manna.photo.v1')||'{}');if(o.d!==todayStamp())o={d:todayStamp(),n:0};o.n=(o.n||0)+1;localStorage.setItem('manna.photo.v1',JSON.stringify(o))}catch(e){}}
 function proRoutineOk(){if(isPro())return true;if((S.customW||[]).length<FREE_ROUTINES)return true;proOpen('routine');return false}
-function proSettingsHtml(){var p=isPro();return '<div class="row spread"><h3 style="margin:0">Manna Pro</h3>'+(p?'<span class="badge pro have">You have Pro</span>':proBadge())+'</div>'
-  +'<button class="btn'+(p?'':' primary')+'" data-act="proopen">'+(p?'See what is in Pro':'Compare Free and Pro')+'</button>'}
+function proSettingsHtml(){var p=isPro(),B=(typeof ACC!=='undefined'&&ACC.bill)||{};return '<div class="row spread"><h3 style="margin:0">Manna Pro</h3>'+(p?'<span class="badge pro have">You have Pro</span>':proBadge())+'</div>'
+  +(p&&B.renews?'<p class="small muted" style="margin:0">'+(B.cancelAtEnd?'Ends on ':'Renews on ')+new Date(B.renews).toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'})+(B.status==='past_due'?'. Your last payment didn\'t go through: update your card to keep Pro.':'.')+'</p>':'')
+  +'<div class="row"><button class="btn'+(p?'':' primary')+'" data-act="proopen">'+(p?'See what is in Pro':'Compare Free and Pro')+'</button>'+(p&&B.manage?'<button class="btn" data-act="promanage">Manage subscription</button>':'')+'</div>'}
 function schedAdd(){var L=schedList();if(L.length>=schedMax())return null;var id=SCHED_T.map(function(t){return t.id}).filter(function(x){return L.indexOf(x)<0})[0];if(!id)return null;
   S.plans[id]=[null,null,null,null,null,null,null];S.planNames[id]='';L.push(id);S.planId=id;syncSched();return id}
 function schedName(id){id=id||S.planId;var n=(S.planNames&&S.planNames[id]||'').trim();return n||'Untitled schedule'}
@@ -4651,6 +4664,24 @@ var POOL={
  cardio:[['Walking','bw'],['Easy cycling','gym'],['Running','bw'],['Jump rope','rope'],['Swimming','pool']],
  mobility:[['Cat-cow','bw'],['Hip flexor stretch','bw'],['Thoracic rotations','bw'],['Walking','bw']]
 };
+
+/* v212: Terms of Service, including Manna Pro billing. Plain words; shown from the Pro screen and the welcome page footer. */
+var TERMS=[
+ ['Using Manna','Manna is a free app for tracking food and workouts and reading the Bible. You can use it without an account. If you make one, keep your sign-in private; you are responsible for what happens under your account. You must be at least 13 to make an account.'],
+ ['Health','Manna gives general information and estimates, not medical advice. Calorie and nutrient numbers are estimates. Talk to a doctor before big changes to your diet or exercise, and stop and get help if something hurts.'],
+ ['Manna Pro','Pro is a subscription for extra features. It costs $'+PRO_PRICE.m+' a month or $'+PRO_PRICE.y+' a year (plus any tax where you live), shown before you pay. Payments are handled by Stripe; Manna never sees or stores your card number.'],
+ ['Renewal and cancelling','Pro renews automatically at the end of each month or year until you cancel. Cancel anytime in Settings, Manna Pro, Manage subscription. When you cancel, Pro stays on until the end of the period you already paid for, and you are not charged again.'],
+ ['Refunds','If something went wrong with a payment, or you were charged after cancelling, email us within 14 days and we will make it right, including a full refund where it is fair. Where the law where you live gives you more rights, those apply.'],
+ ['Failed payments','If a renewal payment fails, Stripe tries again for a short while and Pro stays on. If it still fails, Pro switches off until the card is updated. Your data is never deleted because of a failed payment.'],
+ ['Your data','Your meals, workouts and notes are yours. You can download or delete them anytime in Settings, Your data. See the privacy summary on the welcome page for what is stored and where.'],
+ ['Changes','If prices or these terms change, we will tell you in the app before it affects you. A price change applies from your next renewal, and you can cancel before then.'],
+ ['Contact','Manna is made by Morningfall Corp. Questions, refunds or problems: themorningfallcorp@gmail.com.']];
+function termsOpen(){var c=$('#terms-card'),m=$('#terms');if(!c||!m)return;
+  c.innerHTML='<div class="row spread"><h3 id="terms-t" style="margin:0">Terms of Service</h3><button class="btn sm" data-act="termsclose">Close</button></div><p class="small muted" style="margin:0">Last updated '+new Date(2026,11,5).toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'})+'</p>'
+   +TERMS.map(function(t){return '<section class="termsec"><h4>'+esc(t[0])+'</h4><p>'+esc(t[1])+'</p></section>'}).join('');
+  if(m.hidden){modalOpen(m);document.body.classList.add('modal-open')}}
+/* The welcome page shows the real price once checkout is switched on */
+function billLanding(){if(typeof billOn!=='function'||!billOn())return;var t=$('#ldProTag'),p=$('#ldProPrice');if(t){t.textContent='Cancel anytime';t.classList.remove('soon')}if(p)p.innerHTML='$'+PRO_PRICE.m+'<small> a month, or $'+PRO_PRICE.y+' a year</small>'}
 /* ---------- How to do each exercise ---------- */
 /* Version 159: the exercise how-to library lives in its own file and loads just after start-up */
 var HOW={},HOWREADY=false;
@@ -5054,6 +5085,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+ {v:212,d:'Dec 5, 2026',t:'Manna Pro you can buy',s:['Manna Pro can be bought in the app: $7 a month or $70 a year, through Stripe\'s secure checkout. Manna never sees your card.','Manage subscription in Settings opens Stripe\'s page to change plan, update your card, see invoices or cancel. Pro stays on until the end of what you paid for.','New Terms of Service, linked from the Pro screen and the welcome page.','Fixed: Pro features were unlocked for everyone by mistake in the last two updates.','The free plan has 4 themes, and the welcome page now says so.']},
  {v:211,d:'Dec 5, 2026',t:'More depth',s:['Cards, buttons and tabs have soft shadows and a lit top edge, so Manna no longer looks flat.','The tab you are on is a raised chip, the bottom bar floats above the page, and buttons press in when you tap them.','Settings and Workouts pages have named tabs on phones instead of dots.','Home cards all match.']},
  {v:210,d:'Dec 4, 2026',t:'Paper and Ink, a smarter Coach',s:['The default look is now Paper in light mode and Ink in dark mode. The green Manna theme is gone, and free themes are at the top of the list.','Coach can help with anything you ask, not just workouts and food. It remembers useful things between chats (see What Coach remembers in the chat list, where you can delete or clear them), and long chats stay quick.','Schedules: tap a day to pick its workout from a list that looks like Browse workouts, with types and search, instead of long menus.','Fixed: a food could be logged twice when you typed it.','Music and tap sounds are now off unless you turn them on.','The welcome page and Home Screen guide show real iPhone and Mac models, and the welcome page moves gently as you scroll.','A calmer look: no moving colour glow, flat cards, plain titles.']},
  {v:209,d:'Dec 4, 2026',t:'Cleaner Schedule and Stats, fewer glitches',s:['Fixed: some Google Health workouts showed up twice, once at their start time and once at their end time. Manna now keeps one, with all the details, and your weekly counts are right again.','Fixed: on iPhone, cards on Fuel could show up blank and the bottom bar could get stuck in the middle of the screen while scrolling.','Schedule: when you have a plan, it now opens on today\'s workout with a Start button and what\'s next. Each day is one tidy line. Tap Edit to change days or rename it.','Stats: a new Today section at the top, with steps, active minutes, calories, distance, heart rate and today\'s workouts.','Stats: the Google Health card now shows just your latest workout instead of a long list. The rest are in History.']},
@@ -5457,7 +5489,7 @@ function onbInput(e){
   o.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();e.target.blur();if(ONB.step!==4&&e.target.id!=='onb-wq')ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='211';
+var heroLast='',APPV='212';
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
 function renderToday(){
   renderHeroArt();
@@ -5673,7 +5705,7 @@ function aiUsed(){try{var o=JSON.parse(localStorage.getItem('manna.ai.v1')||'{}'
 function aiCount(k){try{localStorage.setItem('manna.ai.v1',JSON.stringify({d:dk(Date.now()),n:aiUsed()+(k||1)}))}catch(e){}}
 function accOn(){return typeof ACC!=='undefined'&&ACC&&ACC.cfg&&ACC.cfg.accounts}
 function aiLoginNeeded(){return accOn()&&ACC.cfg.aiNeedsLogin&&!signedIn()}
-function aiPro(){return true;return !!(accOn()&&signedIn()&&ACC.usage&&(ACC.usage.plan==='pro'||ACC.usage.plan==='paid'))}
+function aiPro(){return !!(accOn()&&signedIn()&&ACC.usage&&(ACC.usage.plan==='pro'||ACC.usage.plan==='paid'))}
 function aiLeft(){if(aiPro())return 999;if(accOn()&&signedIn())return ACC.usage?Math.max(0,ACC.usage.limit-ACC.usage.used):1;if(aiLoginNeeded())return 0;return Math.max(0,AI_DAY-aiUsed())}
 function aiLeftText(){if(aiLoginNeeded())return 'Log in under Settings › Account to use AI.';if(aiPro())return 'Pro: unlimited AI';var n=aiLeft(),lim=accOn()&&signedIn()&&ACC.usage?ACC.usage.limit:AI_DAY;if(accOn()&&signedIn()&&!ACC.usage)return '';return n?n+' of '+lim+' AI uses left today':'No AI uses left today. They reset at midnight.'}
 function blobUrl(b){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(r.result)};r.onerror=no;r.readAsDataURL(b)})}
@@ -8884,7 +8916,10 @@ var ACT={
   proopen:function(b){proOpen(b&&b.dataset&&b.dataset.why||'')},
   proclose:function(){modalHide($('#prom'))},
   proplan:function(b){PROUI.yr=b.dataset.k==='y';proRender()},
-  probuy:function(){if(isPro()){modalHide($('#prom'));return}toast('Checkout is coming soon. Thank you for wanting Pro!',{title:'Manna Pro',icon:'✨'})},
+  probuy:function(){if(isPro()){modalHide($('#prom'));return}billGo('checkout',PROUI.yr?'y':'m')},
+  promanage:function(){billGo('portal')},
+  terms:function(){var pm=$('#prom');if(pm&&!pm.hidden)modalHide(pm);termsOpen()},
+  termsclose:function(){var m=$('#terms');if(m&&!m.hidden){modalHide(m);document.body.classList.remove('modal-open')}},
   shmclose:function(){modalHide($('#shm'))},
   shpick:function(b){var u=b.dataset.u;SH.sel[u]=!SH.sel[u];SH.msg='';shmRender();return false},
   shsend:function(){shmSend();return false},
@@ -9239,7 +9274,29 @@ setInterval(syncTick,5000);
 document.addEventListener('visibilitychange',function(){if(document.hidden){if(signedIn()&&hashStr(snap())!==syncMeta().h)syncNow()}else if(signedIn())syncNow()});
 window.addEventListener('online',function(){if(signedIn())syncNow()});
 
-function usageLoad(){authToken().then(function(tok){if(!tok)return;return fetch(API+'/api/ai',{headers:{authorization:'Bearer '+tok}}).then(function(r){return r.json()}).then(function(j){if(j&&j.usage){ACC.usage=j.usage;refresh()}})}).catch(function(){})}
+function usageLoad(fresh){authToken().then(function(tok){if(!tok)return;billLoad(tok,fresh);return fetch(API+'/api/ai',{headers:{authorization:'Bearer '+tok}}).then(function(r){return r.json()}).then(function(j){if(j&&j.usage){ACC.usage=j.usage;refresh()}})}).catch(function(){})}
+/* v212: Manna Pro billing (Stripe). Off until /api/config says billing is set up. */
+function billOn(){return !!(ACC.cfg&&ACC.cfg.billing&&ACC.cfg.accounts)}
+function billLoad(tok,fresh){if(!billOn()||!tok)return Promise.resolve(null);return fetch(API+'/api/billing'+(fresh?'?fresh=1':''),{headers:{authorization:'Bearer '+tok},cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok){ACC.bill=j;try{proRender()}catch(e){}refresh()}return j}).catch(function(){return null})}
+var BILL={busy:false};
+function billGo(action,plan){
+  if(BILL.busy)return;
+  if(location.protocol==='file:'||/claudeusercontent|claude\.ai|claude\.site/.test(location.hostname)){toast('Open Manna at manna-beta-five.vercel.app to get Pro. Payments can\'t open inside this preview.',{title:'Manna Pro'});return}
+  if(!billOn()){toast('Checkout is coming soon. Thank you for wanting Pro!',{title:'Manna Pro'});return}
+  if(!signedIn()){S.proAfterLogin=plan||'y';toast('Sign in or make a free account first, so Pro is saved to you on every device.',{title:'Manna Pro'});modalHide($('#prom'));setTimeout(function(){signInOpen()},250);return}
+  BILL.busy=true;proRender();
+  authToken().then(function(tok){if(!tok)throw {code:'login'};return fetch(API+'/api/billing',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+tok},body:JSON.stringify({action:action,plan:plan==='m'?'month':'year'})})})
+  .then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok||!j.url)throw j||{};return j})})
+  .then(function(j){location.assign(j.url)})   /* Stripe's own secure page; it sends people back here */
+  .catch(function(e){BILL.busy=false;proRender();var c=e&&e.code;toast(c==='login'?'Please sign in again, then try once more.':c==='rate_limited'?'Too many tries. Wait a minute and try again.':c==='nocustomer'?'There\'s no subscription on this account yet.':'Couldn\'t open checkout. Check your connection and try again.',{title:'Manna Pro',kind:'warn'})});
+}
+/* Back from Stripe: #pro-success or #pro-cancel */
+function billReturn(){var h=location.hash;if(h!=='#pro-success'&&h!=='#pro-cancel')return;
+  history.replaceState(null,'',location.pathname+location.search+'#settings');
+  if(h==='#pro-cancel'){setTimeout(function(){toast('Checkout cancelled. You weren\'t charged.',{title:'Manna Pro'})},600);return}
+  setTimeout(function(){toast('Thank you! Setting up Manna Pro…',{title:'Manna Pro',icon:'✓',kind:'ok'})},600);
+  var n=0,poll=function(){authToken().then(function(tok){return billLoad(tok,true)}).then(function(j){if(j&&j.pro){usageLoad();toast('Manna Pro is on. Enjoy!',{title:'Welcome to Pro',icon:'✓',kind:'ok'});return}if(++n<8)setTimeout(poll,2500);else toast('Your payment went through. Pro will switch on in a minute; reopen Manna if it hasn\'t.',{title:'Manna Pro'})})};
+  setTimeout(poll,1200)}
 
 /* ---- Startup: read config, pick up an email link's sign-in, resume sync ---- */
 function accInit(){
@@ -9250,6 +9307,7 @@ function accInit(){
     ACC.cfg=c||{accounts:false};
     var note=lsGet('manna.sync.note');if(note){lsSet('manna.sync.note',null);setTimeout(function(){toast(note)},1500)}
     if(!ACC.cfg.accounts){refresh();return}
+    setTimeout(billReturn,300);billLanding();
     fetch(ACC.cfg.url+'/auth/v1/settings',{headers:{apikey:ACC.cfg.anonKey}}).then(function(r){return r.json()}).then(function(st){ACC.prov=st&&st.external||{};ACC.sig='';ACC.obsig='';refresh()}).catch(function(){ACC.prov={}});
     setTimeout(apCheck,1500);
     var p=null;try{p=JSON.parse(lsGet('manna.auth.pending')||'null')}catch(e){}lsSet('manna.auth.pending',null);
@@ -9259,7 +9317,7 @@ function accInit(){
         var w=whoOf(u);authSet({at:p.access_token,rt:p.refresh_token,exp:Date.now()+((+p.expires_in||3600)*1000),id:u.id,email:u.email||'',prov:w.prov,provs:w.provs,name:w.name});
         if(p.type==='recovery'){ACC.mode='newpass';accSay('Choose a new password.')}
         else{S.acctAsked=true;accSay(p.type==='signup'?'Your email is confirmed. You\'re signed in.':'You\'re signed in.');syncStart(true);if(!p.type)toast('Signed in. Your data now saves to your account.')}
-        usageLoad();
+        usageLoad();if(S.proAfterLogin){var pl=S.proAfterLogin;S.proAfterLogin=null;setTimeout(function(){proOpen('');PROUI.yr=pl!=='m';proRender()},900)}
       }).catch(function(e){accSay(authErr(e),true)});
       return;
     }

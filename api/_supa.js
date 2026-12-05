@@ -94,3 +94,20 @@ export async function usernameOf(env, id) {
   const j = await r.json().catch(() => []);
   return (Array.isArray(j) && j[0] && j[0].username) || '';
 }
+
+// Read rows from a table with the server key: path is the PostgREST query, e.g. 'subscriptions?user_id=eq.<id>&select=*'.
+export async function restGet(env, path) {
+  const r = await fetch(env.url + '/rest/v1/' + path, { headers: keyHeaders(env.service), signal: AbortSignal.timeout(8000) });
+  if (!r.ok) throw Object.assign(new Error('rest get ' + r.status), { status: r.status });
+  return r.json();
+}
+
+// Insert or update one row by its key column(s), with the server key.
+export async function restUpsert(env, table, row, onConflict) {
+  const r = await fetch(env.url + '/rest/v1/' + table + (onConflict ? '?on_conflict=' + onConflict : ''), {
+    method: 'POST',
+    headers: { ...keyHeaders(env.service), 'content-type': 'application/json', prefer: 'resolution=merge-duplicates,return=minimal' },
+    body: JSON.stringify(row), signal: AbortSignal.timeout(8000),
+  });
+  if (!r.ok) throw Object.assign(new Error('rest upsert ' + table + ' ' + r.status + ' ' + (await r.text().catch(() => ''))), { status: r.status });
+}

@@ -1,0 +1,61 @@
+// POST /api/stripe-webhook: Stripe tells Manna about payments, renewals, cancellations and failed cards.
+// In Stripe > Developers > Webhooks, add https://manna-beta-five.vercel.app/api/stripe-webhook with these events:
+//   checkout.session.completed, customer.subscription.created, customer.subscription.updated,
+//   customer.subscription.deleted, invoice.paid, invoice.payment_failed
+// then put its signing secret in Vercel as STRIPE_WEBHOOK_SECRET.
+import { supaEnv, restGet, restUpsert } from './_supa.js';
+import { stripeEnv, verifySignature } from './_stripe.js';
+import { syncSub } from './_billing.js';
+
+// The signature is over the exact bytes Stripe sent, so the body must not be parsed first.
+export const config = { api: { bodyParser: false } };
+
+async function rawBody(req) {
+  // Read the stream itself. On Vercel, touching req.body parses (and uses up) the body, so it is never read first.
+  const chunks = [];
+  for await (const c of req) chunks.push(typeof c === 'string' ? Buffer.from(c) : c);
+  return Buffer.concat(chunks).toString('utf8');
+}
+
+export default async function handler(req, res) {
+  res.setHeader('cache-control', 'no-store');
+  if (req.method !== 'POST') return res.status(405).json({ ok: false });
+  const env = supaEnv(), senv = stripeEnv();
+  if (!senv.ready) return res.status(503).json({ ok: false, code: 'nobilling' });
+
+  const raw = await rawBody(req).catch(() => '');
+  if (!verifySignature(raw, req.headers['stripe-signature'], senv.hook)) return res.status(400).json({ ok: false, code: 'signature' });
+  let ev;
+  try { ev = JSON.parse(raw); } catch { return res.status(400).json({ ok: false, code: 'json' }); }
+
+  // Already handled this exact event (Stripe retries until it gets a 2xx)? Say yes and stop.
+  const seen = await restGet(env, 'stripe_events?select=id&id=eq.' + encodeURIComponent(ev.id)).catch(() => []);
+  if (Array.isArray(seen) && seen.length) return res.status(200).json({ ok: true, duplicate: true });
+
+  const o = ev.data && ev.data.object || {};
+  try {
+    switch (ev.type) {
+      case 'checkout.session.completed':
+        if (o.mode === 'subscription' && o.subscription) await syncSub(env, senv, o.subscription, o.client_reference_id || (o.metadata && o.metadata.user_id));
+        break;
+      case 'customer.subscription.created':
+      case 'customer.subscription.updated':
+      case 'customer.subscription.deleted':
+        await syncSub(env, senv, o.id, o.metadata && o.metadata.user_id);
+        break;
+      case 'invoice.paid':
+      case 'invoice.payment_failed': {
+        const subId = o.subscription || (o.parent && o.parent.subscription_details && o.parent.subscription_details.subscription);
+        if (subId) await syncSub(env, senv, subId);
+        break;
+      }
+      default: break;   // other events are acknowledged and ignored
+    }
+  } catch (e) {
+    // A user we can't match yet (the checkout event may still be on its way): 500 so Stripe retries later.
+    console.error('stripe webhook', ev.type, ev.id, e.code || e.status || '', e.message);
+    return res.status(500).json({ ok: false });
+  }
+  await restUpsert(env, 'stripe_events', { id: ev.id, type: ev.type }, 'id').catch(e => console.error('stripe event log', e.message));
+  return res.status(200).json({ ok: true });
+}
