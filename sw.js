@@ -2,7 +2,7 @@
    - The page itself: try the network first (so updates arrive straight away), fall back to the saved copy when offline.
    - Data, fonts and icons: they never change once published (their names include a version), so serve the saved copy instantly.
    - The /api functions are never cached. */
-const CACHE = 'manna-v4';
+const CACHE = 'manna-v5';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'favicon.svg', 'apple-touch-icon.png',
   'fonts/changa-latin-400-normal.woff2', 'fonts/changa-latin-600-normal.woff2', 'fonts/changa-one-latin-400-normal.woff2', 'fonts/jost-latin-400-normal.woff2', 'fonts/jost-latin-500-normal.woff2', 'fonts/jost-latin-600-normal.woff2',
   'fonts/cormorant-garamond-latin-600-italic.woff2', 'fonts/cormorant-garamond-latin-600-normal.woff2'];

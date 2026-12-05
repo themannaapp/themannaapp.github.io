@@ -3563,6 +3563,40 @@ html body:not(#_) #v-today .actions .action:hover{border-color:color-mix(in srgb
   html body:not(#_) .swbar .swdot.on{background:var(--surface)!important;box-shadow:0 1px 2px rgba(0,0,0,.12),0 2px 8px -2px rgba(0,0,0,.12)!important}
   html body:not(#_) .swbar .swdot.on>span{opacity:1}
 }
+</style><style id="depth-style">/* ===== v211 depth: so Manna doesn't look flat. Quiet, layered light instead of glow or glass:
+   cards sit on two soft shadows with a lit top edge, buttons feel pressable, the current tab is raised,
+   and the hero verse and day tiles get a gentle top-to-bottom light. Loaded last. ===== */
+:root{--d-edge:color-mix(in srgb,#fff 55%,transparent);--d-sh1:0 1px 2px rgba(40,30,20,.06);--d-sh2:0 6px 18px -6px rgba(40,30,20,.16);--d-lift:0 10px 26px -10px rgba(40,30,20,.24)}
+[data-vtheme="ink"],[data-vtheme="ink"] *{--d-edge:rgba(255,255,255,.07);--d-sh1:0 1px 2px rgba(0,0,0,.35);--d-sh2:0 8px 22px -8px rgba(0,0,0,.6);--d-lift:0 14px 30px -12px rgba(0,0,0,.7)}
+/* cards: a lit top edge, two soft shadows, and a faint light falling from the top */
+html body:not(#_) main .card,html body:not(#_) #v-today .hero,html body:not(#_) #v-today .actions .action{
+  box-shadow:inset 0 1px 0 var(--d-edge),var(--d-sh1),var(--d-sh2)!important;
+  background-image:linear-gradient(180deg,color-mix(in srgb,#fff 5%,transparent),transparent 55%)!important}
+/* inner tiles inside a card: gently sunk, so the card reads as a surface they sit in */
+html body:not(#_) main .card :is(.wk-t,.tr-tiles>div,.ghs-tiles>div,.st-tile,.st-cell,.stt-tiles>div,.ft-stat,.gs-tile){
+  box-shadow:inset 0 1px 2px color-mix(in srgb,var(--ink) 7%,transparent)!important}
+/* Home "Your day" tiles lift a little under the finger or mouse */
+@media (hover:hover){html:not(.rm) body:not(#_) #v-today .actions .action:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 var(--d-edge),var(--d-sh1),var(--d-lift)!important}}
+/* the verse of the day: a touch of the theme's accent in its light */
+html body:not(#_) #v-today .hero{background-image:radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--accent) 9%,transparent),transparent 60%),linear-gradient(180deg,color-mix(in srgb,#fff 6%,transparent),transparent 60%)!important}
+/* buttons: a solid primary with a soft drop, secondary ones with a lit edge; both press in */
+html:not(.toon) body:not(#_) main .btn.primary,html body:not(#_) .modal .btn.primary{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 1px 2px rgba(0,0,0,.18),0 4px 10px -4px color-mix(in srgb,var(--accent) 55%,transparent)!important}
+html:not(.toon) body:not(#_) main .btn:not(.primary):not(.is-del){box-shadow:inset 0 1px 0 var(--d-edge),0 1px 2px color-mix(in srgb,var(--ink) 10%,transparent)!important}
+html:not(.rm) body:not(#_) :is(main,.modal) .btn:active:not(:disabled){box-shadow:inset 0 2px 4px rgba(0,0,0,.18)!important}
+/* page tabs and switchers: the chosen one is a raised chip on a slightly sunk track */
+html body:not(#_) :is(.subnav,.sctabs,.swbar .swdots){box-shadow:inset 0 1px 3px color-mix(in srgb,var(--ink) 10%,transparent)!important}
+html body:not(#_) .subnav a[aria-current=page],html body:not(#_) .swbar .swdot.on{box-shadow:inset 0 1px 0 var(--d-edge),0 1px 2px rgba(0,0,0,.14),0 3px 8px -3px rgba(0,0,0,.18)!important}
+/* the bottom bar floats above the page */
+@media (max-width:860px){html body:not(#_) .tabs{box-shadow:inset 0 1px 0 var(--d-edge),0 2px 6px rgba(0,0,0,.08),0 16px 34px -14px rgba(0,0,0,.38)!important}}
+/* round buttons at the top (settings, Coach, music) */
+html body:not(#_) .topl :is(.setfab,.ambbtn.ambtop){box-shadow:inset 0 1px 0 var(--d-edge),var(--d-sh1),0 4px 10px -4px rgba(0,0,0,.2)!important}
+/* text fields sit slightly into the surface */
+html:not(.toon) body:not(#_) :is(main,.modal,.sheet) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){box-shadow:inset 0 1px 2px color-mix(in srgb,var(--ink) 9%,transparent)!important}
+/* pop-ups and sheets: clearly above everything */
+html body:not(#_) .modal .mcard{box-shadow:inset 0 1px 0 var(--d-edge),0 24px 60px -20px rgba(0,0,0,.45)!important}
+/* the workout picker tiles in a schedule get the same lift */
+html body:not(#_) .dpkcard .wcard,html body:not(#_) .dpk-row{box-shadow:inset 0 1px 0 var(--d-edge),var(--d-sh1)!important}
+@media (prefers-reduced-transparency:reduce){html body:not(#_) main .card{background-image:none!important}}
 </style>
 <div class="shell">
   <aside class="side">
@@ -5020,6 +5054,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+ {v:211,d:'Dec 5, 2026',t:'More depth',s:['Cards, buttons and tabs have soft shadows and a lit top edge, so Manna no longer looks flat.','The tab you are on is a raised chip, the bottom bar floats above the page, and buttons press in when you tap them.','Settings and Workouts pages have named tabs on phones instead of dots.','Home cards all match.']},
  {v:210,d:'Dec 4, 2026',t:'Paper and Ink, a smarter Coach',s:['The default look is now Paper in light mode and Ink in dark mode. The green Manna theme is gone, and free themes are at the top of the list.','Coach can help with anything you ask, not just workouts and food. It remembers useful things between chats (see What Coach remembers in the chat list, where you can delete or clear them), and long chats stay quick.','Schedules: tap a day to pick its workout from a list that looks like Browse workouts, with types and search, instead of long menus.','Fixed: a food could be logged twice when you typed it.','Music and tap sounds are now off unless you turn them on.','The welcome page and Home Screen guide show real iPhone and Mac models, and the welcome page moves gently as you scroll.','A calmer look: no moving colour glow, flat cards, plain titles.']},
  {v:209,d:'Dec 4, 2026',t:'Cleaner Schedule and Stats, fewer glitches',s:['Fixed: some Google Health workouts showed up twice, once at their start time and once at their end time. Manna now keeps one, with all the details, and your weekly counts are right again.','Fixed: on iPhone, cards on Fuel could show up blank and the bottom bar could get stuck in the middle of the screen while scrolling.','Schedule: when you have a plan, it now opens on today\'s workout with a Start button and what\'s next. Each day is one tidy line. Tap Edit to change days or rename it.','Stats: a new Today section at the top, with steps, active minutes, calories, distance, heart rate and today\'s workouts.','Stats: the Google Health card now shows just your latest workout instead of a long list. The rest are in History.']},
  {v:207,d:'Nov 30, 2026',t:'Apple Health Shortcut removed',s:['Removed the Apple Health Shortcut sync from Version 206. You can still import workouts from the Health app\'s export file in Settings, Connected apps, Apple Health.']},
@@ -5422,7 +5457,7 @@ function onbInput(e){
   o.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();e.target.blur();if(ONB.step!==4&&e.target.id!=='onb-wq')ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='210';
+var heroLast='',APPV='211';
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
 function renderToday(){
   renderHeroArt();
