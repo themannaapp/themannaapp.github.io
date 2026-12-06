@@ -17,7 +17,7 @@ process.env.GEMINI_API_KEY = 'g';
 const db = { subscriptions: new Map(), stripe_events: new Map() };
 const stripeSubs = new Map();
 let customers = 0, checkouts = 0, stripeCalls = [], deletedUsers = [], stripeDown = false;
-const users = { 'tok-a': { id: 'user-a', email: 'a@x.com' }, 'tok-b': { id: 'user-b', email: 'b@x.com' } };
+const users = { 'tok-a': { id: 'user-a', email: 'a@x.com' }, 'tok-b': { id: 'user-b', email: 'b@x.com' }, 'tok-c': { id: 'user-c', email: 'c@x.com' }, 'tok-d': { id: 'user-d', email: 'd@x.com' } };
 const ok = (j, s = 200) => new Response(JSON.stringify(j), { status: s, headers: { 'content-type': 'application/json' } });
 const formToObj = s => Object.fromEntries(new URLSearchParams(s));
 
@@ -84,7 +84,8 @@ await t('signatures: good passes, tampered, old or wrong-secret fail', async () 
   assert.ok(!verifySignature(raw, '', 'whsec_test'));
 });
 await t('signed out: checkout is refused', async () => { const r = await call(billing, { method: 'POST', body: { action: 'checkout', plan: 'year' } }); assert.equal(r.code, 401); });
-await t('bad plan is refused', async () => { const r = await call(billing, { method: 'POST', headers: { authorization: 'Bearer tok-a' }, body: { action: 'checkout', plan: 'lifetime' } }); assert.equal(r.code, 400); });
+await t('bad plan is refused', async () => { const r = await call(billing, { method: 'POST', headers: { authorization: 'Bearer tok-a' }, body: { action: 'checkout', plan: 'weekly' } }); assert.equal(r.code, 400); });
+await t('lifetime is refused while no Lifetime price is set', async () => { const r = await call(billing, { method: 'POST', headers: { authorization: 'Bearer tok-a' }, body: { action: 'checkout', plan: 'lifetime' } }); assert.equal(r.code, 400); assert.equal(r.j.code, 'plan'); });
 await t('checkout: one customer, a subscription checkout, back to the right site', async () => {
   const r = await call(billing, { method: 'POST', headers: { authorization: 'Bearer tok-a', origin: 'https://themannaapp.github.io' }, body: { action: 'checkout', plan: 'year' } });
   assert.equal(r.code, 200); assert.match(r.j.url, /^https:\/\/checkout\.stripe\.com/);
@@ -167,6 +168,51 @@ await t('an event for an unknown customer asks Stripe to retry (500), not a sile
 });
 await t('portal works for a customer', async () => { const r = await call(billing, { method: 'POST', headers: { authorization: 'Bearer tok-a' }, body: { action: 'portal' } }); assert.match(r.j.url, /billing\.stripe\.com/); });
 await t('portal without a customer is a clear error', async () => { const r = await call(billing, { method: 'POST', headers: { authorization: 'Bearer tok-b' }, body: { action: 'portal' } }); assert.equal(r.code, 400); });
+// ---------- Lifetime Pro ----------
+const lifeSession = (id, user, extra = {}) => ({ id, object: 'checkout.session', mode: 'payment', customer: 'cus_' + user, client_reference_id: user, payment_intent: 'pi_' + id, payment_status: 'paid', metadata: { user_id: user, plan: 'lifetime' }, ...extra });
+const hook = async (id, type, object) => { const raw = event(id, type, object); return call(webhook, { method: 'POST', headers: { 'stripe-signature': sign(raw) }, body: raw }); };
+const me = tok => call(billing, { headers: { authorization: 'Bearer ' + tok } });
+await t('lifetime: once the price is set, checkout is a one-time payment', async () => {
+  process.env.STRIPE_PRICE_LIFETIME = 'price_life';
+  const r = await call(billing, { method: 'POST', headers: { authorization: 'Bearer tok-d' }, body: { action: 'checkout', plan: 'lifetime' } });
+  assert.equal(r.code, 200); assert.match(r.j.url, /checkout\.stripe\.com/);
+  const c = stripeCalls.filter(x => x.p === 'checkout/sessions').pop();
+  assert.equal(c.body.mode, 'payment'); assert.equal(c.body['line_items[0][price]'], 'price_life'); assert.equal(c.body['metadata[plan]'], 'lifetime');
+  assert.equal((await me('tok-d')).j.lifetimeOffered, true);
+});
+await t('lifetime: an unpaid (still processing) checkout does not grant Pro', async () => {
+  await hook('evt_l1', 'checkout.session.completed', lifeSession('cs_l1', 'user-d', { payment_status: 'unpaid' }));
+  assert.equal((await me('tok-d')).j.pro, false);
+});
+await t('lifetime: payment arrives, Pro for good', async () => {
+  await hook('evt_l2', 'checkout.session.async_payment_succeeded', lifeSession('cs_l1', 'user-d'));
+  const r = await me('tok-d'); assert.equal(r.j.pro, true); assert.equal(r.j.lifetime, true); assert.equal(r.j.plan, 'lifetime');
+});
+await t('lifetime: buying it again is refused', async () => {
+  const r = await call(billing, { method: 'POST', headers: { authorization: 'Bearer tok-d' }, body: { action: 'checkout', plan: 'lifetime' } }); assert.equal(r.code, 400); assert.equal(r.j.code, 'already');
+});
+await t('lifetime: the AI server counts it as Pro', async () => {
+  const r = await call(ai, { headers: { authorization: 'Bearer tok-d' } }); assert.equal(r.j.usage.plan, 'pro');
+});
+await t('lifetime from a subscription: the subscription is cancelled and Pro stays on', async () => {
+  stripeSubs.set('sub_c', { ...sub('sub_c', 'active'), customer: 'cus_user-c', metadata: { user_id: 'user-c' } });
+  await hook('evt_c1', 'customer.subscription.created', stripeSubs.get('sub_c'));
+  assert.equal((await me('tok-c')).j.pro, true);
+  const r = await call(billing, { method: 'POST', headers: { authorization: 'Bearer tok-c' }, body: { action: 'checkout', plan: 'lifetime' } });
+  assert.match(r.j.url, /checkout\.stripe\.com/);   // not the portal: upgrading to Lifetime is allowed
+  await hook('evt_c2', 'checkout.session.completed', lifeSession('cs_c', 'user-c'));
+  assert.equal(stripeSubs.get('sub_c').status, 'canceled');
+  await hook('evt_c3', 'customer.subscription.deleted', stripeSubs.get('sub_c'));   // Stripe then reports the old one ended
+  const s = await me('tok-c'); assert.equal(s.j.pro, true); assert.equal(s.j.lifetime, true);
+});
+await t('lifetime: a full refund ends it', async () => {
+  await hook('evt_l3', 'charge.refunded', { id: 'ch_1', object: 'charge', refunded: true, payment_intent: 'pi_cs_l1' });
+  const r = await me('tok-d'); assert.equal(r.j.pro, false); assert.equal(r.j.lifetime, false);
+});
+await t('lifetime: a partial refund changes nothing', async () => {
+  await hook('evt_l4', 'charge.refunded', { id: 'ch_2', object: 'charge', refunded: false, amount_refunded: 500, payment_intent: 'pi_cs_c' });
+  assert.equal((await me('tok-c')).j.lifetime, true);
+});
 await t('deleting an account with live Pro: Stripe down keeps the account and says why', async () => {
   stripeDown = true;
   const r = await call(account, { method: 'DELETE', headers: { authorization: 'Bearer tok-a' } });

@@ -15,5 +15,6 @@ export default function handler(req, res) {
     aiNeedsLogin: process.env.AI_REQUIRE_LOGIN === '1',
     ghealth: !!(process.env.GOOGLE_HEALTH_CLIENT_ID && process.env.GOOGLE_HEALTH_CLIENT_SECRET),
     billing: stripeEnv().ready,   // Manna Pro checkout is on once the Stripe keys and prices are set
+    lifetime: stripeEnv().ready && !!stripeEnv().prices.lifetime,   // Lifetime Pro is offered once STRIPE_PRICE_LIFETIME is set too
   });
 }

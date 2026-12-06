@@ -4,7 +4,7 @@ Checkout stays off ("coming soon") until all four Stripe settings below are in V
 
 ## 1. Database (once)
 
-Supabase → SQL Editor → paste and run `supabase/v212-billing.sql`. It adds the `subscriptions` and `stripe_events` tables. Only the server can write them.
+Supabase → SQL Editor → paste and run `supabase/v212-billing.sql`, then `supabase/v217-lifetime.sql`. They add the `subscriptions` and `stripe_events` tables and the Lifetime columns. Only the server can write them.
 
 ## 2. Stripe: the product and prices
 
@@ -14,6 +14,9 @@ Stripe Dashboard → Product catalog → **Add product**: name it **Manna Pro**,
 |---|---|---|
 | Monthly | $7.00 USD | Every month |
 | Yearly | $70.00 USD | Every year |
+| Lifetime | $150.00 USD | One time |
+
+Add a third, **one-time** price for Lifetime: **$150.00 USD, One time**.
 
 Copy each price's ID (`price_...`). The app shows $7 and $70 (from `PRO_PRICE` in the app), so keep the Stripe prices the same.
 
@@ -22,7 +25,7 @@ Copy each price's ID (`price_...`). The app shows $7 and $70 (from `PRO_PRICE` i
 Stripe Dashboard → Developers → Webhooks → **Add endpoint**
 
 - URL: `https://manna-beta-five.vercel.app/api/stripe-webhook`
-- Events: `checkout.session.completed`, `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.paid`, `invoice.payment_failed`
+- Events: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.paid`, `invoice.payment_failed`, `charge.refunded`
 
 Copy its **Signing secret** (`whsec_...`).
 
@@ -40,6 +43,7 @@ Vercel → manna → Settings → Environment Variables (Production):
 | `STRIPE_WEBHOOK_SECRET` | `whsec_...` from step 3 |
 | `STRIPE_PRICE_MONTH` | the monthly `price_...` |
 | `STRIPE_PRICE_YEAR` | the yearly `price_...` |
+| `STRIPE_PRICE_LIFETIME` | the one-time Lifetime `price_...` (optional: Lifetime is only offered once this is set) |
 
 Then redeploy. The Pro screen switches from "coming soon" to a real checkout.
 
@@ -50,6 +54,8 @@ Then redeploy. The Pro screen switches from "coming soon" to a real checkout.
 3. Back in Manna you should see "Welcome to Pro" within a few seconds, and Settings shows the renewal date and **Manage subscription**.
 4. Manage subscription → cancel → Settings says "Ends on …", and Pro stays on until then.
 5. Stripe Dashboard → Webhooks → your endpoint should list each event with a 200 reply.
+
+Lifetime: pick Lifetime on the Pro screen and pay with the same test card. Settings should say "You have Lifetime Pro". Refund it fully in Stripe and Pro switches off.
 
 ## 7. Go live
 

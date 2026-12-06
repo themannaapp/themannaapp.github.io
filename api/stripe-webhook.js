@@ -1,11 +1,12 @@
 // POST /api/stripe-webhook: Stripe tells Manna about payments, renewals, cancellations and failed cards.
 // In Stripe > Developers > Webhooks, add https://manna-beta-five.vercel.app/api/stripe-webhook with these events:
 //   checkout.session.completed, customer.subscription.created, customer.subscription.updated,
-//   customer.subscription.deleted, invoice.paid, invoice.payment_failed
+//   customer.subscription.deleted, invoice.paid, invoice.payment_failed,
+//   checkout.session.async_payment_succeeded, charge.refunded   (these two are for Lifetime Pro)
 // then put its signing secret in Vercel as STRIPE_WEBHOOK_SECRET.
 import { supaEnv, restGet, restUpsert } from './_supa.js';
 import { stripeEnv, verifySignature } from './_stripe.js';
-import { syncSub } from './_billing.js';
+import { syncSub, grantLifetime, revokeLifetime } from './_billing.js';
 
 // The signature is over the exact bytes Stripe sent, so the body must not be parsed first.
 export const config = { api: { bodyParser: false } };
@@ -36,7 +37,13 @@ export default async function handler(req, res) {
   try {
     switch (ev.type) {
       case 'checkout.session.completed':
+      case 'checkout.session.async_payment_succeeded':
         if (o.mode === 'subscription' && o.subscription) await syncSub(env, senv, o.subscription, o.client_reference_id || (o.metadata && o.metadata.user_id));
+        // Lifetime: only once the money has actually arrived (a bank payment can complete later, as async_payment_succeeded)
+        else if (o.mode === 'payment' && o.metadata && o.metadata.plan === 'lifetime' && o.payment_status === 'paid') await grantLifetime(env, senv, o);
+        break;
+      case 'charge.refunded':
+        await revokeLifetime(env, o);
         break;
       case 'customer.subscription.created':
       case 'customer.subscription.updated':
