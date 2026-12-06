@@ -3629,7 +3629,7 @@ html body:not(#_) #e-quick #l-voice.btn{background:color-mix(in srgb,var(--accen
 </style>
 <div class="shell">
   <aside class="side">
-    <div class="brand"><b><svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M13 40.5V27.6C8.4 25.9 5.6 22.3 5.6 18.1 5.6 11.7 11.7 7 19.1 7h9.8c7.4 0 13.5 4.7 13.5 11.1 0 4.2-2.8 7.8-7.4 9.5v12.9a3.5 3.5 0 0 1-3.5 3.5H16.5a3.5 3.5 0 0 1-3.5-3.5zM22.25 14.6a1.75 1.75 0 0 1 3.5 0v3.9h3.9a1.75 1.75 0 0 1 0 3.5h-3.9v9.4a1.75 1.75 0 0 1-3.5 0V22h-3.9a1.75 1.75 0 0 1 0-3.5h3.9z"/></svg>Manna</b></div>
+    <div class="brand"><b><svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M13 40.5V27.6C8.4 25.9 5.6 22.3 5.6 18.1 5.6 11.7 11.7 7 19.1 7h9.8c7.4 0 13.5 4.7 13.5 11.1 0 4.2-2.8 7.8-7.4 9.5v12.9a3.5 3.5 0 0 1-3.5 3.5H16.5a3.5 3.5 0 0 1-3.5-3.5zM22.25 14.6a1.75 1.75 0 0 1 3.5 0v3.9h3.9a1.75 1.75 0 0 1 0 3.5h-3.9v9.4a1.75 1.75 0 0 1-3.5 0V22h-3.9a1.75 1.75 0 0 1 0-3.5h3.9z"/></svg>Manna</b><img class="pro-logo" src="img/manna-pro-logo.webp" width="360" height="96" alt="Manna Pro" decoding="async"></div>
     <button type="button" class="side-coach" data-act="coachopen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18.5 3.5 21l.6-4A8 8 0 1 1 7.4 19.4Z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></svg>Ask your coach</button>
     <nav class="nav" id="nav" aria-label="Sections"></nav>
   </aside>
@@ -4595,8 +4595,9 @@ function schedList(){
 }
 /* Pro status: the server's answer when we have it, otherwise the last answer remembered on this phone (so Pro themes show straight away) */
 var PROC=null;
-function isPro(){if(typeof ACC!=='undefined'&&ACC.usage&&ACC.usage.plan){var v=ACC.usage.plan==='pro'||ACC.usage.plan==='paid';if(v!==PROC){PROC=v;try{localStorage.setItem('manna.pro.v1',v?'1':'0')}catch(e){}}return v}
-  if(PROC==null){try{PROC=localStorage.getItem('manna.pro.v1')==='1'&&!!localStorage.getItem('manna.auth.v1')}catch(e){PROC=false}}return !!PROC}
+function proMark(v){try{var r=document.documentElement;if(r.classList.contains('is-pro')!==v)r.classList.toggle('is-pro',v)}catch(e){}return v}
+function isPro(){if(typeof ACC!=='undefined'&&ACC.usage&&ACC.usage.plan){var v=ACC.usage.plan==='pro'||ACC.usage.plan==='paid';if(v!==PROC){PROC=v;try{localStorage.setItem('manna.pro.v1',v?'1':'0')}catch(e){}}return proMark(v)}
+  if(PROC==null){try{PROC=localStorage.getItem('manna.pro.v1')==='1'&&!!localStorage.getItem('manna.auth.v1')}catch(e){PROC=false}}return proMark(!!PROC)}
 function schedMax(){return isPro()?3:1}
 /* ---------- Manna Pro ---------- */
 var PRO_PRICE={m:7,y:70},FREE_THEMES=['devotion','fitness','paper','ink'],FREE_ROUTINES=5,FREE_PHOTOS=2,FREE_HIST_DAYS=30;
@@ -5110,6 +5111,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+ {v:216,d:'Dec 6, 2026',t:'The Manna Pro logo',s:['With Manna Pro, the logo at the top of Manna becomes the Manna Pro logo.']},
  {v:215,d:'Dec 6, 2026',t:'Ready for Manna Pro',s:['Deleting your account now cancels a Manna Pro subscription at the same time, and the warning says so. If the cancel can\'t go through, your account is kept and nothing changes.','The privacy summary explains what happens when you buy Pro: Stripe handles your card, and Manna only keeps your plan and renewal date.','Terms now cover buying Pro when you\'re under 18 and how tax is shown at checkout.','Download my data and the workout spreadsheet now work inside claude.ai too.','The Free and Pro comparison is accurate: Free has 4 themes and the last 30 days of history.','Already paid? A Check my Pro button on the Pro screen switches Pro on if it didn\'t show up.']},
  {v:214,d:'Dec 6, 2026',t:'Ten refinements',s:['Setup keeps Back and Next pinned to the bottom of the screen, along with any message about what to fill in, so you never have to hunt for them.','Setup asks for age and height together, then weight and target weight.','Pick a look in setup now describes the themes you actually see: Paper for light, Ink for dark.','Settings and Workouts tabs fit on phones, so About and Search are no longer cut off.','Logging food without AI matches whole words, so eggplant is no longer logged as an egg. When Manna has to guess, it says so and tells you how to fix it.','Food you log by typing now shows the calories for each item and the total.','Today\'s plan no longer says "No workout yesterday" before you\'ve done your first one.','Stats only offers Google Health where it works, and otherwise says steps aren\'t tracked yet.','Settings, Body shows the full activity level.','Display size settings use the same layout for phones and computers.']},
  {v:213,d:'Dec 5, 2026',t:'Tidier pages',s:['On phones, Eat now starts with Log it, and the text box and Log it button share one line.','Pages under a tab bar (Eat, Drink, Diary, Workouts, History and the rest) no longer repeat the tab name as a big heading, so you see more at once.','Empty Saved workouts now offers Browse templates or Make your own, and an empty Diary has a Log food button.','Today\'s plan keeps the quick workout and its shuffle button on one line.','Speak it is a lighter button, so Log it stands out as the main one.']},
@@ -5517,7 +5519,7 @@ function onbInput(e){
   o.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();e.target.blur();if(ONB.step!==4&&e.target.id!=='onb-wq')ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='215';
+var heroLast='',APPV='216';
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
 function renderToday(){
   renderHeroArt();
@@ -11141,4 +11143,13 @@ document.addEventListener('touchend',end);document.addEventListener('touchcancel
 @media (max-width:400px){html body:not(#_) .swbar .swdot>span svg{display:none!important}}
 /* Settings, Body: the activity level is readable in full */
 .g-actf{grid-column:1/-1}
+</style>
+
+<style>/* ===== v216: Manna Pro members see the Manna Pro logo ===== */
+.brand .pro-logo{display:none}
+html.is-pro .brand>b{display:none!important}
+html.is-pro .brand .pro-logo{display:block;height:40px;width:auto;max-width:100%;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+@media (max-width:860px){html.is-pro .brand .pro-logo{height:32px;border-radius:8px}}
+html.is-pro .mh-word>*{visibility:hidden}
+html.is-pro #v-today .mh-word{width:120px;height:32px;font-size:0!important;background:url(img/manna-pro-logo.webp) left center/contain no-repeat;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.18)}
 </style>
