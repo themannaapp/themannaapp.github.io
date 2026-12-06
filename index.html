@@ -3603,6 +3603,29 @@ html body:not(#_) .dpkcard .wcard,html body:not(#_) .dpk-row{box-shadow:inset 0 
 .termscard .termsec p{margin:0;font-size:.92rem;line-height:1.55;color:var(--ink)}
 .proterms{line-height:1.45}
 .proterms .linkbtn,.ld-foot button{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+</style><style id="refine2-style">/* ===== v213 refinements ===== */
+@media (max-width:860px){
+  /* pages under a tab bar: the tab already names the page, so the big heading underneath is for screen readers only */
+  html body:not(#_) :is(.subnav,.sctabs):not([hidden])~.view>.vh :is(h2,.eyebrow){position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0;padding:0}
+  html body:not(#_) :is(.subnav,.sctabs):not([hidden])~.view>.vh:not(:has(:is(p,.lede,.row,button,select))){display:none}
+  /* Eat: logging is the job, so Log it comes first and the goals follow */
+  html body:not(#_) #v-eat>.vh{order:-2}
+  html body:not(#_) #v-eat>#e-quick{order:-1}
+}
+/* empty saved workouts: a way forward, not a dead end */
+.savedempty .btn{margin-top:.35rem}
+/* Today's plan: the quick workout and its shuffle button stay together on one line; a long name ends in … */
+.qwpair{display:flex;gap:.4rem;min-width:0;max-width:100%;flex:1 1 220px}
+.qwpair .qwgo{display:inline-flex;align-items:center;gap:.45rem;min-width:0;flex:1 1 auto;justify-content:flex-start}
+.qwpair .qwn-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qwpair .qwn-m{flex:none;opacity:.65;font-weight:600}
+.qwpair .qwn{flex:none}
+/* Log it: the text box and the button share one line */
+#l-form{flex-wrap:nowrap!important;gap:.5rem!important;align-items:stretch}
+#l-form>input{flex:1 1 auto;min-width:0}
+#l-form>.btn{flex:none}
+/* one main button per card: Speak it keeps its AI tag but sits a step below Log it */
+html body:not(#_) #e-quick #l-voice.btn{background:color-mix(in srgb,var(--accent) 12%,transparent)!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 28%,transparent)!important}
 </style>
 <div class="shell">
   <aside class="side">
@@ -5085,6 +5108,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+ {v:213,d:'Dec 5, 2026',t:'Tidier pages',s:['On phones, Eat now starts with Log it, and the text box and Log it button share one line.','Pages under a tab bar (Eat, Drink, Diary, Workouts, History and the rest) no longer repeat the tab name as a big heading, so you see more at once.','Empty Saved workouts now offers Browse templates or Make your own, and an empty Diary has a Log food button.','Today\'s plan keeps the quick workout and its shuffle button on one line.','Speak it is a lighter button, so Log it stands out as the main one.']},
  {v:212,d:'Dec 5, 2026',t:'Manna Pro you can buy',s:['Manna Pro can be bought in the app: $7 a month or $70 a year, through Stripe\'s secure checkout. Manna never sees your card.','Manage subscription in Settings opens Stripe\'s page to change plan, update your card, see invoices or cancel. Pro stays on until the end of what you paid for.','New Terms of Service, linked from the Pro screen and the welcome page.','Fixed: Pro features were unlocked for everyone by mistake in the last two updates.','The free plan has 4 themes, and the welcome page now says so.']},
  {v:211,d:'Dec 5, 2026',t:'More depth',s:['Cards, buttons and tabs have soft shadows and a lit top edge, so Manna no longer looks flat.','The tab you are on is a raised chip, the bottom bar floats above the page, and buttons press in when you tap them.','Settings and Workouts pages have named tabs on phones instead of dots.','Home cards all match.']},
  {v:210,d:'Dec 4, 2026',t:'Paper and Ink, a smarter Coach',s:['The default look is now Paper in light mode and Ink in dark mode. The green Manna theme is gone, and free themes are at the top of the list.','Coach can help with anything you ask, not just workouts and food. It remembers useful things between chats (see What Coach remembers in the chat list, where you can delete or clear them), and long chats stay quick.','Schedules: tap a day to pick its workout from a list that looks like Browse workouts, with types and search, instead of long menus.','Fixed: a food could be logged twice when you typed it.','Music and tap sounds are now off unless you turn them on.','The welcome page and Home Screen guide show real iPhone and Mac models, and the welcome page moves gently as you scroll.','A calmer look: no moving colour glow, flat cards, plain titles.']},
@@ -5489,7 +5513,7 @@ function onbInput(e){
   o.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();e.target.blur();if(ONB.step!==4&&e.target.id!=='onb-wq')ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='212';
+var heroLast='',APPV='213';
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
 function renderToday(){
   renderHeroArt();
@@ -5824,7 +5848,7 @@ function renderPlan(){
   /* 2. Train */
   var th='';
   if(S.ill)th='<span class="small muted">Rest while you\'re ill. Getting better is the plan today.</span>';
-  else if(!s&&!hasSchedule()){th='<span class="small">'+esc(trainNudge())+'</span>';if(!trainDone){var sw0=shortW();th+='<div class="row"><a class="btn sm primary" href="#workouts">Pick a workout</a>'+(sw0?'<button class="btn sm" data-act="wstart" data-id="'+sw0.id+'">Quick: '+esc(sw0.name)+' ('+sw0.mins+' min)</button><button class="btn sm qwn" data-act="qwnext" aria-label="Show another quick workout" title="Another quick workout">↻</button>':'')+'</div>'}}
+  else if(!s&&!hasSchedule()){th='<span class="small">'+esc(trainNudge())+'</span>';if(!trainDone){var sw0=shortW();th+='<div class="row"><a class="btn sm primary" href="#workouts">Pick a workout</a>'+(sw0?'<span class="qwpair"><button class="btn sm qwgo" data-act="wstart" data-id="'+sw0.id+'" title="'+esc(sw0.name)+' ('+sw0.mins+' min)"><span class="qwn-t">Quick: '+esc(sw0.name)+'</span><span class="qwn-m">'+sw0.mins+' min</span></button><button class="btn sm qwn" data-act="qwnext" aria-label="Show another quick workout" title="Another quick workout">↻</button></span>':'')+'</div>'}}
   else if(!s)th='<span class="small muted">Rest day. Rest is part of training, not a break from it.</span>';
   else{var twid=s.w===s.orig?S.sched[0].wid:null,tw=twid&&wById(twid);
     th='<span>'+esc(s.w)+(tw?' <span class="small muted">· '+tw.mins+' min</span>':'')+'</span>';
@@ -6765,7 +6789,7 @@ function renderMeals(){
   var mb2=$('#m-list').parentNode.querySelector('.row');if(mb2)mb2.hidden=false;
   var ms=S.meals.slice().sort(function(a,b){return a.t<b.t?-1:(a.t>b.t?1:a.id-b.id)}),T={kcal:0,p:0,c:0,f:0};
   ms.forEach(function(m){T.kcal+=m.n.kcal;T.p+=m.n.p;T.c+=m.n.c;T.f+=m.n.f});
-  var mh=sw+'<div class="row spread"><h3>'+(ms.length?ms.length+' item'+(ms.length>1?'s':'')+' logged':'Nothing logged yet')+'</h3></div><div class="msum">'+(X('water')?'<div class="mtop">'+bigRing(totals().kcal,targets().kcal,'')+waterGauge()+'</div>'+targetRings(totals(),targets()):todayRings(''))+'</div>';
+  var mh=sw+'<div class="row spread"><h3>'+(ms.length?ms.length+' item'+(ms.length>1?'s':'')+' logged':'Nothing logged yet')+'</h3>'+(ms.length?'':'<a class="btn sm primary" href="#eat">Log food</a>')+'</div><div class="msum">'+(X('water')?'<div class="mtop">'+bigRing(totals().kcal,targets().kcal,'')+waterGauge()+'</div>'+targetRings(totals(),targets()):todayRings(''))+'</div>';
   if($('#m-sum').dataset.h!==mh){$('#m-sum').dataset.h=mh;$('#m-sum').innerHTML=mh}
   $('#m-list').innerHTML=ms.length?ms.map(function(m){return '<li>'+sdWrap('<button type="button" class="mrow" data-act="mealinfo" data-id="'+esc(m.k||m.id)+'"><span class="memo">'+esc(mealEmoji(m))+'</span><span class="mname">'+esc(m.name)+partsLine(m)+'<small>'+esc(fmtT(m.t))+'</small></span><span class="mkc">'+kc(Math.round(m.n.kcal))+' kcal</span></button>','delmeal',String(m.k||m.id),m.name)+'</li>'}).join(''):'<li><span class="muted small">Nothing logged yet.</span></li>';
 }
@@ -7374,7 +7398,7 @@ function renderRecentSaved(z){
   sv.hidden=!show;
   if(show)sv.innerHTML='<div class="row spread"><h3>Saved workouts</h3>'+(L.length?'<span class="small muted">'+L.length+' saved</span>':'')+'</div>'
     +(L.length?'<div class="wgrid">'+L.map(function(w){return wcardHtml(w)}).join('')+'</div>'
-      :'<p class="small muted savedempty"><span class="bmk">'+BOOKMARK+'</span>Saved workouts appear here.</p>');
+      :'<div class="small muted savedempty"><span class="bmk">'+BOOKMARK+'</span>Saved workouts appear here. Save one from Templates, or make your own.<div class="row" style="justify-content:center"><button type="button" class="btn sm primary" data-act="wjump" data-k="2">Browse templates</button><button type="button" class="btn sm" data-act="wjump" data-k="1">Make your own</button></div></div>');
 }
 function renderWorkouts(){
   if(S.wf.cat!=='all'&&S.wf.cat!=='home'&&S.wf.cat!=='custom'||S.wf.cat==='custom')S.wf.access=accFor(S.wf.cat);
@@ -9102,6 +9126,9 @@ ACT.dpkset=function(b){var id=b.dataset.id||'',di=DPK.di,w=id&&wById(id);
   if(DPK.x){if(id&&isPro()){var L=(S.plansX&&S.plansX[S.planId]&&S.plansX[S.planId][di]||[]).slice();if(L.indexOf(id)<0&&S.plans[S.planId][di]!==id)L.push(id);dayXSet(S.planId,di,L);syncSched()}}
   else setDay(di,{value:id});
   ACT.dpkclose();toast(w?(DPK.x?'Added ':'')+w.name+(DPK.x?' to ':' on ')+DAYN[di]+'.':DAYN[di]+' is a rest day.',{kind:'ok'})};
+
+/* v213: jump to one of the Workouts pages (Saved, Create, Templates, Search) from an empty state */
+ACT.wjump=function(b){var d=document.querySelector('#v-workouts .swdot[data-swi="'+b.dataset.k+'"]');if(d)d.click()};
 /* ===== Accounts (Supabase). Off until /api/config says accounts are set up. ===== */
 var ACC={cfg:null,busy:false,msg:'',err:false,mode:'login',usage:null,sync:'',syncAt:0,conflict:null,sig:''};
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
