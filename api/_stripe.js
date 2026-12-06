@@ -7,14 +7,15 @@
 //   STRIPE_WEBHOOK_SECRET   whsec_...  (from the webhook endpoint you add in Stripe)
 //   STRIPE_PRICE_MONTH      price_...  (the monthly Manna Pro price)
 //   STRIPE_PRICE_YEAR       price_...  (the yearly Manna Pro price)
+//   STRIPE_PRICE_LIFETIME   price_...  (optional: the one-time Lifetime Pro price; Lifetime is offered only when this is set)
 import crypto from 'node:crypto';
 import { supaEnv } from './_supa.js';
 
 export function stripeEnv() {
   const key = process.env.STRIPE_SECRET_KEY || '';
   const hook = process.env.STRIPE_WEBHOOK_SECRET || '';
-  const month = process.env.STRIPE_PRICE_MONTH || '', year = process.env.STRIPE_PRICE_YEAR || '';
-  return { key, hook, prices: { month, year }, ready: !!(key && hook && month && year && supaEnv().ready), live: key.startsWith('sk_live_') };
+  const month = process.env.STRIPE_PRICE_MONTH || '', year = process.env.STRIPE_PRICE_YEAR || '', lifetime = process.env.STRIPE_PRICE_LIFETIME || '';
+  return { key, hook, prices: { month, year, lifetime }, ready: !!(key && hook && month && year && supaEnv().ready), live: key.startsWith('sk_live_') };
 }
 
 // Stripe takes form-encoded bodies with nested keys: a[b][0]=c

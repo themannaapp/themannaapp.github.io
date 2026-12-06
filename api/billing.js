@@ -1,6 +1,6 @@
 // Manna Pro billing for a signed-in person (Authorization: Bearer <their sign-in token>).
 //   GET  /api/billing                            -> { ok, enabled, pro, status, plan, renews, cancelAtEnd, manage }
-//   POST /api/billing { action: 'checkout', plan: 'month'|'year' } -> { ok, url }  (Stripe Checkout)
+//   POST /api/billing { action: 'checkout', plan: 'month'|'year'|'lifetime' } -> { ok, url }  (Stripe Checkout; lifetime is a one-time payment)
 //   POST /api/billing { action: 'portal' }       -> { ok, url }  (Stripe's page to cancel, change card, see invoices)
 import { supaEnv, bearer, getUser, cors, restUpsert } from './_supa.js';
 import { stripeEnv, stripe } from './_stripe.js';
@@ -35,7 +35,8 @@ export default async function handler(req, res) {
     // just back from checkout and the webhook hasn't landed yet? ask Stripe directly once
     if (req.query && req.query.fresh && row && row.subscription_id && !rowIsPro(row)) { await syncSub(env, senv, row.subscription_id, user.id).catch(() => {}); row = await subOf(env, user.id); }
     return res.status(200).json({
-      ok: true, enabled: true, live: senv.live, pro: rowIsPro(row), status: row ? row.status : 'none', plan: row ? row.plan : null,
+      ok: true, enabled: true, live: senv.live, pro: rowIsPro(row), lifetime: !!(row && row.lifetime), lifetimeOffered: !!senv.prices.lifetime,
+      status: row ? row.status : 'none', plan: row && row.lifetime ? 'lifetime' : row ? row.plan : null,
       renews: row && row.current_period_end, cancelAtEnd: !!(row && row.cancel_at_period_end), manage: !!(row && row.customer_id),
     });
   }
@@ -46,14 +47,16 @@ export default async function handler(req, res) {
   const row = await subOf(env, user.id);
 
   try {
-    if (action === 'portal' || (action === 'checkout' && rowIsPro(row))) {   // already Pro: manage it instead of paying twice
+    const wantLifetime = action === 'checkout' && body.plan === 'lifetime';
+    if (wantLifetime && row && row.lifetime) return res.status(400).json({ ok: false, code: 'already' });
+    if (action === 'portal' || (action === 'checkout' && !wantLifetime && rowIsPro(row))) {   // already Pro: manage it instead of paying twice
       if (!row || !row.customer_id) return res.status(400).json({ ok: false, code: 'nocustomer' });
       const p = await stripe(senv, 'POST', 'billing_portal/sessions', { customer: row.customer_id, return_url: home + '#settings' });
       return res.status(200).json({ ok: true, url: p.url, portal: true });
     }
     if (action !== 'checkout') return res.status(400).json({ ok: false, code: 'action' });
-    const plan = body.plan === 'month' ? 'month' : body.plan === 'year' ? 'year' : null;
-    if (!plan) return res.status(400).json({ ok: false, code: 'plan' });
+    const plan = body.plan === 'month' ? 'month' : body.plan === 'year' ? 'year' : body.plan === 'lifetime' ? 'lifetime' : null;
+    if (!plan || !senv.prices[plan]) return res.status(400).json({ ok: false, code: 'plan' });
     if (tooMany(user.id)) return res.status(429).json({ ok: false, code: 'rate_limited' });
 
     // one Stripe customer per Manna account, made once and remembered
@@ -63,7 +66,19 @@ export default async function handler(req, res) {
       customer = c.id;
       await restUpsert(env, 'subscriptions', { user_id: user.id, customer_id: customer, status: (row && row.status) || 'none', updated_at: new Date().toISOString() }, 'user_id');
     }
-    const s = await stripe(senv, 'POST', 'checkout/sessions', {
+    const s = await stripe(senv, 'POST', 'checkout/sessions', plan === 'lifetime' ? {
+      mode: 'payment',
+      customer,
+      client_reference_id: user.id,
+      line_items: [{ price: senv.prices.lifetime, quantity: 1 }],
+      payment_intent_data: { metadata: { user_id: user.id, plan: 'lifetime' } },
+      metadata: { user_id: user.id, plan: 'lifetime' },
+      invoice_creation: { enabled: 'true' },   // a receipt they can find later in Manage subscription
+      allow_promotion_codes: 'true',
+      billing_address_collection: 'auto',
+      success_url: home + '#pro-success',
+      cancel_url: home + '#pro-cancel',
+    } : {
       mode: 'subscription',
       customer,
       client_reference_id: user.id,
