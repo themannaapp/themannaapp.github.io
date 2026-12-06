@@ -16,7 +16,7 @@ process.env.GEMINI_API_KEY = 'g';
 // ---------- fakes ----------
 const db = { subscriptions: new Map(), stripe_events: new Map() };
 const stripeSubs = new Map();
-let customers = 0, checkouts = 0, stripeCalls = [];
+let customers = 0, checkouts = 0, stripeCalls = [], deletedUsers = [], stripeDown = false;
 const users = { 'tok-a': { id: 'user-a', email: 'a@x.com' }, 'tok-b': { id: 'user-b', email: 'b@x.com' } };
 const ok = (j, s = 200) => new Response(JSON.stringify(j), { status: s, headers: { 'content-type': 'application/json' } });
 const formToObj = s => Object.fromEntries(new URLSearchParams(s));
@@ -26,6 +26,7 @@ globalThis.fetch = async (url, o = {}) => {
   if (u.host === 'db.test') {
     if (u.pathname === '/auth/v1/user') { const t = (o.headers.authorization || '').replace('Bearer ', ''); return users[t] ? ok(users[t]) : ok({}, 401); }
     if (u.pathname === '/rest/v1/handles') return ok([]);
+    if (u.pathname.startsWith('/auth/v1/admin/users/') && method === 'DELETE') { deletedUsers.push(decodeURIComponent(u.pathname.split('/').pop())); return ok({}); }
     const table = u.pathname.replace('/rest/v1/', '');
     if (table === 'rpc/ai_today' || table === 'rpc/use_ai') return ok({ allowed: true, used: 1, limit: 5 });
     const t = db[table]; if (!t) return ok({}, 404);
@@ -43,6 +44,7 @@ globalThis.fetch = async (url, o = {}) => {
     if (p === 'customers') return ok({ id: 'cus_' + (++customers) });
     if (p === 'checkout/sessions') { checkouts++; return ok({ id: 'cs_' + checkouts, url: 'https://checkout.stripe.com/c/' + checkouts }); }
     if (p === 'billing_portal/sessions') return ok({ url: 'https://billing.stripe.com/p/1' });
+    if (p.startsWith('subscriptions/') && method === 'DELETE') { if (stripeDown) return ok({ error: { message: 'down' } }, 500); const s = stripeSubs.get(p.split('/')[1]); if (!s) return ok({ error: { message: 'nope' } }, 404); s.status = 'canceled'; return ok(s); }
     if (p.startsWith('subscriptions/')) { const s = stripeSubs.get(p.split('/')[1]); return s ? ok(s) : ok({ error: { message: 'nope' } }, 404); }
   }
   throw new Error('unexpected fetch ' + url);
@@ -67,6 +69,7 @@ const billing = (await import('../api/billing.js')).default;
 const webhook = (await import('../api/stripe-webhook.js')).default;
 const config = (await import('../api/config.js')).default;
 const ai = (await import('../api/ai.js')).default;
+const account = (await import('../api/account.js')).default;
 const { verifySignature } = await import('../api/_stripe.js');
 let passed = 0; const t = async (name, fn) => { await fn(); passed++; console.log('  ok -', name); };
 
@@ -164,4 +167,20 @@ await t('an event for an unknown customer asks Stripe to retry (500), not a sile
 });
 await t('portal works for a customer', async () => { const r = await call(billing, { method: 'POST', headers: { authorization: 'Bearer tok-a' }, body: { action: 'portal' } }); assert.match(r.j.url, /billing\.stripe\.com/); });
 await t('portal without a customer is a clear error', async () => { const r = await call(billing, { method: 'POST', headers: { authorization: 'Bearer tok-b' }, body: { action: 'portal' } }); assert.equal(r.code, 400); });
+await t('deleting an account with live Pro: Stripe down keeps the account and says why', async () => {
+  stripeDown = true;
+  const r = await call(account, { method: 'DELETE', headers: { authorization: 'Bearer tok-a' } });
+  stripeDown = false;
+  assert.equal(r.code, 502); assert.equal(r.j.code, 'billing'); assert.ok(!deletedUsers.includes('user-a'));
+});
+await t('deleting an account with live Pro cancels the subscription first', async () => {
+  const r = await call(account, { method: 'DELETE', headers: { authorization: 'Bearer tok-a' } });
+  assert.equal(r.code, 200); assert.equal(stripeSubs.get('sub_2').status, 'canceled'); assert.ok(deletedUsers.includes('user-a'));
+  assert.ok(stripeCalls.some(c => c.method === 'DELETE' && c.p === 'subscriptions/sub_2'));
+});
+await t('deleting an account without Pro never touches Stripe', async () => {
+  const before = stripeCalls.length;
+  const r = await call(account, { method: 'DELETE', headers: { authorization: 'Bearer tok-b' } });
+  assert.equal(r.code, 200); assert.equal(stripeCalls.length, before);
+});
 console.log(`\n${passed} passed`);

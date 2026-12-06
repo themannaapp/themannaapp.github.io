@@ -59,6 +59,7 @@ Switch Stripe to live mode, make the same product, prices, webhook and portal th
 
 - `api/billing.js`: starts checkout, opens the portal, reports a person's plan. Needs the person signed in.
 - `api/stripe-webhook.js`: Stripe tells Manna about payments, renewals, cancellations and failed cards. Checks Stripe's signature, ignores repeats, and always re-reads the subscription from Stripe so late or out-of-order events can't leave a wrong status.
+- `api/account.js`: deleting an account first cancels a live Pro subscription in Stripe. If Stripe can't be reached, the account is kept and the app explains why, so nobody is charged for an account that no longer exists.
 - `api/_billing.js`, `api/_stripe.js`: shared helpers (no Stripe package to install).
 - `api/ai.js`: a paid subscription counts as Pro (unlimited AI), along with the existing `PRO_EMAILS` / `PRO_USERNAMES` lists.
 - `tests/billing.test.mjs`: `node tests/billing.test.mjs` runs the whole flow against a fake Stripe and Supabase.
