@@ -38,9 +38,9 @@ export default async function handler(req, res) {
       row = await subOf(env, user.id);
       if (!rowIsPro(row) && row && row.customer_id) { await recheckCustomer(env, senv, user.id, row.customer_id).catch(e => console.error('billing recheck', e.message)); row = await subOf(env, user.id); }
     }
-    // monthly/yearly Pro: re-check with Stripe now and then (every 6 hours, or when asked), so a cancellation
+    // monthly/yearly Pro: re-check with Stripe now and then (at most once an hour, or when asked), so a cancellation
     // or refund whose webhook was missed still ends Pro
-    else if (row && !row.lifetime && rowIsPro(row) && row.subscription_id && ((req.query && req.query.fresh) || !row.updated_at || Date.now() - new Date(row.updated_at).getTime() > 6 * 3600e3)) {
+    else if (row && !row.lifetime && rowIsPro(row) && row.subscription_id && ((req.query && req.query.fresh) || !row.updated_at || Date.now() - new Date(row.updated_at).getTime() > 3600e3)) {
       await recheckSub(env, senv, row).catch(e => console.error('billing recheck sub', e.message));
       row = await subOf(env, user.id);
     }

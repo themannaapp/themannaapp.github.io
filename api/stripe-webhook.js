@@ -5,7 +5,7 @@
 //   checkout.session.async_payment_succeeded (Lifetime), charge.refunded (a refund ends Pro on any plan)
 // then put its signing secret in Vercel as STRIPE_WEBHOOK_SECRET.
 import { supaEnv, restGet, restUpsert } from './_supa.js';
-import { stripeEnv, verifySignature } from './_stripe.js';
+import { stripeEnv, verifySignature, stripe } from './_stripe.js';
 import { syncSub, grantLifetime, refundEndsPro } from './_billing.js';
 
 // The signature is over the exact bytes Stripe sent, so the body must not be parsed first.
@@ -30,14 +30,24 @@ export default async function handler(req, res) {
   try { ev = JSON.parse(raw); } catch { return res.status(400).json({ ok: false, code: 'json' }); }
 
   // Already handled this exact event (Stripe retries until it gets a 2xx)? Say yes and stop.
-  // Refunds are always handled again (it's safe to), so a refund sent before this code existed can be resent.
-  const seen = ev.type === 'charge.refunded' ? [] : await restGet(env, 'stripe_events?select=id&id=eq.' + encodeURIComponent(ev.id)).catch(() => []);
+  // Stripe's newer event destinations can send "thin" events: the type has a v1. prefix and there is no
+  // data.object, only a link to it (related_object). Fetch the object, so both payload styles work the same.
+  const type = String(ev.type || '').replace(/^v1\./, '');
+  let o = ev.data && ev.data.object;
+  if (!o && ev.related_object && ev.related_object.url) {
+    o = await stripe(senv, 'GET', String(ev.related_object.url).replace(/^\/?v1\//, '')).catch(e => { console.error('stripe webhook: fetch', ev.related_object.url, e.message); return null; });
+    if (!o) return res.status(500).json({ ok: false, code: 'fetch' });   // Stripe retries later
+  }
+  o = o || {};
+
+  // Only checkouts are skipped when seen before. Everything else re-reads Stripe and is safe to repeat,
+  // so a resent event always takes effect.
+  const seen = type.startsWith('checkout.') ? await restGet(env, 'stripe_events?select=id&id=eq.' + encodeURIComponent(ev.id)).catch(() => []) : [];
   if (Array.isArray(seen) && seen.length) return res.status(200).json({ ok: true, duplicate: true });
 
-  const o = ev.data && ev.data.object || {};
-  console.log('stripe webhook', ev.type, ev.id, o.mode || '', o.payment_status || '');
+  console.log('stripe webhook', type, ev.id, o.id || '', o.status || '', o.mode || '', o.payment_status || '');
   try {
-    switch (ev.type) {
+    switch (type) {
       case 'checkout.session.completed':
       case 'checkout.session.async_payment_succeeded':
         if (o.mode === 'subscription' && o.subscription) await syncSub(env, senv, o.subscription, o.client_reference_id || (o.metadata && o.metadata.user_id));
@@ -65,6 +75,6 @@ export default async function handler(req, res) {
     console.error('stripe webhook', ev.type, ev.id, e.code || e.status || '', e.message);
     return res.status(500).json({ ok: false });
   }
-  await restUpsert(env, 'stripe_events', { id: ev.id, type: ev.type }, 'id').catch(e => console.error('stripe event log', e.message));
+  await restUpsert(env, 'stripe_events', { id: ev.id, type }, 'id').catch(e => console.error('stripe event log', e.message));
   return res.status(200).json({ ok: true });
 }
