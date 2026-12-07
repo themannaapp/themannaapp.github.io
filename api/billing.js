@@ -66,6 +66,9 @@ export default async function handler(req, res) {
       customer = c.id;
       await restUpsert(env, 'subscriptions', { user_id: user.id, customer_id: customer, status: (row && row.status) || 'none', updated_at: new Date().toISOString() }, 'user_id');
     }
+    // Stripe turns on Managed Payments by default, which refuses products without a tax code.
+    // Off unless STRIPE_MANAGED_PAYMENTS=true (set that only after giving each product a tax code in Stripe).
+    const managed_payments = { enabled: process.env.STRIPE_MANAGED_PAYMENTS === 'true' ? 'true' : 'false' };
     const s = await stripe(senv, 'POST', 'checkout/sessions', plan === 'lifetime' ? {
       mode: 'payment',
       customer,
@@ -78,6 +81,7 @@ export default async function handler(req, res) {
       billing_address_collection: 'auto',
       success_url: home + '#pro-success',
       cancel_url: home + '#pro-cancel',
+      managed_payments,
     } : {
       mode: 'subscription',
       customer,
@@ -89,7 +93,8 @@ export default async function handler(req, res) {
       billing_address_collection: 'auto',
       success_url: home + '#pro-success',
       cancel_url: home + '#pro-cancel',
-    }, 'co-' + user.id + '-' + plan + '-' + Math.floor(Date.now() / 60000));   // a double tap within a minute reuses the same checkout
+      managed_payments,
+    }, 'co2-' + user.id + '-' + plan + '-' + Math.floor(Date.now() / 60000));   // a double tap within a minute reuses the same checkout
     return res.status(200).json({ ok: true, url: s.url });
   } catch (e) {
     console.error('billing', action, e.status || '', e.message);

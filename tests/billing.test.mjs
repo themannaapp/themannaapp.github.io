@@ -104,6 +104,11 @@ await t('a foreign return address is never used', async () => {
   await call(billing, { method: 'POST', headers: { authorization: 'Bearer tok-a', origin: 'https://evil.example' }, body: { action: 'checkout', plan: 'month' } });
   const cs = stripeCalls.find(c => c.p === 'checkout/sessions'); assert.match(cs.body.success_url, /^https:\/\/manna-beta-five\.vercel\.app\//);
 });
+await t('checkout turns Managed Payments off unless asked', async () => {
+  stripeCalls = [];
+  await call(billing, { method: 'POST', headers: { authorization: 'Bearer tok-a' }, body: { action: 'checkout', plan: 'year' } });
+  const cs = stripeCalls.find(c => c.p === 'checkout/sessions'); assert.equal(cs.body['managed_payments[enabled]'], 'false');
+});
 await t('unsigned webhook is rejected and changes nothing', async () => {
   const raw = event('evt_bad', 'customer.subscription.updated', sub('sub_1', 'active'));
   const r = await call(webhook, { method: 'POST', headers: { 'stripe-signature': 't=1,v1=00' }, body: raw }); assert.equal(r.code, 400);
