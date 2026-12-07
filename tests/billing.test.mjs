@@ -16,6 +16,7 @@ process.env.GEMINI_API_KEY = 'g';
 // ---------- fakes ----------
 const db = { subscriptions: new Map(), stripe_events: new Map() };
 const stripeSubs = new Map();
+let paidSessions = [];
 let customers = 0, checkouts = 0, stripeCalls = [], deletedUsers = [], stripeDown = false;
 const users = { 'tok-a': { id: 'user-a', email: 'a@x.com' }, 'tok-b': { id: 'user-b', email: 'b@x.com' }, 'tok-c': { id: 'user-c', email: 'c@x.com' }, 'tok-d': { id: 'user-d', email: 'd@x.com' } };
 const ok = (j, s = 200) => new Response(JSON.stringify(j), { status: s, headers: { 'content-type': 'application/json' } });
@@ -43,6 +44,8 @@ globalThis.fetch = async (url, o = {}) => {
     assert.equal(o.headers.authorization, 'Bearer sk_test_x');
     if (p === 'customers') return ok({ id: 'cus_' + (++customers) });
     if (p.startsWith('customers/') && method === 'GET') { const id = p.split('/')[1]; return id.includes('testonly') ? ok({ error: { message: 'No such customer: ' + id } }, 404) : ok({ id }); }
+    if (p === 'subscriptions' && method === 'GET') return ok({ data: [...stripeSubs.values()].filter(x => x.customer === u.searchParams.get('customer')) });
+    if (p === 'checkout/sessions' && method === 'GET') return ok({ data: paidSessions.filter(x => x.customer === u.searchParams.get('customer')) });
     if (p === 'checkout/sessions') { checkouts++; return ok({ id: 'cs_' + checkouts, url: 'https://checkout.stripe.com/c/' + checkouts }); }
     if (p === 'billing_portal/sessions') return ok({ url: 'https://billing.stripe.com/p/1' });
     if (p.startsWith('subscriptions/') && method === 'DELETE') { if (stripeDown) return ok({ error: { message: 'down' } }, 500); const s = stripeSubs.get(p.split('/')[1]); if (!s) return ok({ error: { message: 'nope' } }, 404); s.status = 'canceled'; return ok(s); }
@@ -118,6 +121,14 @@ await t('a customer from Stripe test mode is forgotten, then checkout goes ahead
   assert.ok(stripeCalls.some(c => c.p === 'customers' && c.method === 'POST'));
   assert.notEqual(db.subscriptions.get('user-a').customer_id, 'cus_testonly');
   assert.equal(db.subscriptions.get('user-a').subscription_id, null);
+});
+await t('webhook missing: coming back from checkout asks Stripe and turns Pro on', async () => {
+  db.subscriptions.set('user-c', { user_id: 'user-c', customer_id: 'cus_c', status: 'none' });
+  paidSessions.push({ id: 'cs_c', customer: 'cus_c', mode: 'payment', payment_status: 'paid', client_reference_id: 'user-c', payment_intent: 'pi_c', metadata: { user_id: 'user-c', plan: 'lifetime' } });
+  const plain = await call(billing, { headers: { authorization: 'Bearer tok-c' } }); assert.equal(plain.j.pro, false);
+  const r = await call(billing, { headers: { authorization: 'Bearer tok-c' }, query: { fresh: '1' } });
+  assert.equal(r.j.pro, true); assert.equal(r.j.lifetime, true);
+  db.subscriptions.delete('user-c'); paidSessions = [];
 });
 await t('unsigned webhook is rejected and changes nothing', async () => {
   const raw = event('evt_bad', 'customer.subscription.updated', sub('sub_1', 'active'));

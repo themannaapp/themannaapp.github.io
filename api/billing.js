@@ -4,7 +4,7 @@
 //   POST /api/billing { action: 'portal' }       -> { ok, url }  (Stripe's page to cancel, change card, see invoices)
 import { supaEnv, bearer, getUser, cors, restUpsert } from './_supa.js';
 import { stripeEnv, stripe } from './_stripe.js';
-import { subOf, rowIsPro, syncSub } from './_billing.js';
+import { subOf, rowIsPro, syncSub, recheckCustomer } from './_billing.js';
 
 // Where people may be sent back to after paying: only Manna's own sites.
 const HOMES = [/^https:\/\/manna[\w-]*\.vercel\.app$/i, /^https:\/\/(themannaapp|fimstqrs)\.github\.io$/i, /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i];
@@ -33,7 +33,11 @@ export default async function handler(req, res) {
   if (req.method === 'GET') {
     let row = await subOf(env, user.id);
     // just back from checkout and the webhook hasn't landed yet? ask Stripe directly once
-    if (req.query && req.query.fresh && row && row.subscription_id && !rowIsPro(row)) { await syncSub(env, senv, row.subscription_id, user.id).catch(() => {}); row = await subOf(env, user.id); }
+    if (req.query && req.query.fresh && row && !rowIsPro(row)) {
+      if (row.subscription_id) await syncSub(env, senv, row.subscription_id, user.id).catch(() => {});
+      row = await subOf(env, user.id);
+      if (!rowIsPro(row) && row && row.customer_id) { await recheckCustomer(env, senv, user.id, row.customer_id).catch(e => console.error('billing recheck', e.message)); row = await subOf(env, user.id); }
+    }
     return res.status(200).json({
       ok: true, enabled: true, live: senv.live, pro: rowIsPro(row), lifetime: !!(row && row.lifetime), lifetimeOffered: !!senv.prices.lifetime,
       status: row ? row.status : 'none', plan: row && row.lifetime ? 'lifetime' : row ? row.plan : null,
