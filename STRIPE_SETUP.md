@@ -70,3 +70,6 @@ Switch Stripe to live mode, make the same product, prices, webhook and portal th
 - `api/_billing.js`, `api/_stripe.js`: shared helpers (no Stripe package to install).
 - `api/ai.js`: a paid subscription counts as Pro (unlimited AI), along with the existing `PRO_EMAILS` / `PRO_USERNAMES` lists.
 - `tests/billing.test.mjs`: `node tests/billing.test.mjs` runs the whole flow against a fake Stripe and Supabase.
+
+## Using a restricted key (rk_live_...)
+A restricted key works the same as a secret key. Give it **Write** on Checkout Sessions, Customers, Subscriptions and Customer portal. Everything else can stay None. Refunds arrive as webhook events, so the key needs no refund access.
