@@ -4634,12 +4634,19 @@ function lifeOn(){return typeof billOn!=='function'||!billOn()||!!(ACC.cfg&&ACC.
 function proPlan(){var k=PROUI.plan||'y';if(k==='l'&&!lifeOn())k='y';PROUI.yr=k==='y';return k}
 function proNeed(why){if(isPro())return true;proOpen(why);return false}
 function proOpen(why){PROUI.why=why||'';proRender();modalOpen($('#prom'))}
+/* v218: a calmer Pro screen. Plans are three clear rows with the price on the right, a short list of what Pro adds, and the full Free vs Pro table folds away */
+var PRO_HI=[['<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/>','Unlimited AI','Log by text, voice or photo as much as you like'],['<path d="M4 19h16"/><path d="M5 15l4-4 3.5 3L19 7"/><path d="M15 7h4v4"/>','Progress charts','Strength, weight and food trends over time'],['<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>','Plans made for you','Meal plans, grocery lists, AI schedules and goal plans'],['<path d="M7 4h7l4 4v12H7z"/><path d="M14 4v4h4M10 12h5M10 16h5"/>','Weekly recap','A short AI summary of your week'],['<path d="M12 4a8 8 0 1 0 0 16c1.2 0 1.6-.8 1.3-1.7-.4-1.1.3-2.3 1.5-2.3H17a3 3 0 0 0 3-3c0-5-3.6-9-8-9z"/><circle cx="8" cy="11" r="1"/><circle cx="12" cy="8" r="1"/><circle cx="16" cy="11" r="1"/>','Every theme and mood','All 15 themes and 6 music moods'],['<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>','Your whole history','Every workout, not just the last 30 days']];
 function proRender(){var c=$('#prom-card');if(!c)return;var k=proPlan(),yr=k==='y',lf=k==='l',mo=(PRO_PRICE.y/12).toFixed(2),save=Math.round((1-PRO_PRICE.y/(PRO_PRICE.m*12))*100);
-  c.innerHTML='<div class="row spread"><span></span><button class="btn sm" data-act="proclose">Close</button></div>'
-   +'<div class="prohead"><h3 id="prom-t">Manna Pro</h3>'+(PROUI.why&&PROWHY[PROUI.why]?'<p class="proreason">'+esc(PROWHY[PROUI.why])+' is part of Manna Pro.</p>':'')+'</div>'
-   +'<div class="proseg'+(lifeOn()?' three':'')+'" role="radiogroup" aria-label="Billing"><button type="button" role="radio" aria-checked="'+(k==='m')+'" data-act="proplan" data-k="m">Monthly</button><button type="button" role="radio" aria-checked="'+yr+'" data-act="proplan" data-k="y">Yearly <span class="prosave">Save '+save+'%</span></button>'+(lifeOn()?'<button type="button" role="radio" aria-checked="'+lf+'" data-act="proplan" data-k="l">Lifetime</button>':'')+'</div>'
-   +'<div class="proprice"><b>$'+(lf?PRO_PRICE.l:yr?PRO_PRICE.y:PRO_PRICE.m)+'</b><span>'+(lf?'once · Pro for good, no renewals':yr?'a year · just $'+mo+' a month':'a month')+'</span></div>'
-   +proTable()
+  var opt=function(key,name,sub,price,per,tag){var on=k===key;return '<button type="button" class="proopt'+(on?' on':'')+'" role="radio" aria-checked="'+on+'" data-act="proplan" data-k="'+key+'"><span class="proradio" aria-hidden="true"></span><span class="proname"><b>'+name+(tag?' <i class="prosave">'+tag+'</i>':'')+'</b><small>'+sub+'</small></span><span class="proamt"><b>$'+price+'</b><small>'+per+'</small></span></button>'};
+  c.innerHTML='<button type="button" class="proclose" data-act="proclose" aria-label="Close">✕</button>'
+   +'<div class="prohead"><img class="prologo" src="img/manna-pro-logo.webp" alt="" width="180" height="48"><h3 id="prom-t">Manna Pro</h3>'+(PROUI.why&&PROWHY[PROUI.why]?'<p class="proreason">'+esc(PROWHY[PROUI.why])+' is part of Manna Pro.</p>':'<p class="prosub">Everything in Manna, with no limits.</p>')+'</div>'
+   +'<ul class="prohi">'+PRO_HI.map(function(h){return '<li><span class="prohi-i">'+ic(h[0])+'</span><span><b>'+esc(h[1])+'</b><small>'+esc(h[2])+'</small></span></li>'}).join('')+'</ul>'
+   +'<details class="procmp"><summary>Compare Free and Pro</summary>'+proTable()+'</details>'
+   +'<div class="proopts" role="radiogroup" aria-label="Choose a plan">'
+     +opt('y','Yearly','$'+mo+' a month, billed yearly',PRO_PRICE.y,'/year','Save '+save+'%')
+     +opt('m','Monthly','Cancel anytime',PRO_PRICE.m,'/month','')
+     +(lifeOn()?opt('l','Lifetime','Pay once, Pro for good',PRO_PRICE.l,'once',''):'')
+   +'</div>'
    +proBuyHtml(yr,lf)}
 /* v212: the buy area. Pro people manage their subscription; everyone else gets a clear price, then Stripe's checkout. */
 function proBuyHtml(yr,lf){var B=(typeof ACC!=='undefined'&&ACC.bill)||{},busy=typeof BILL!=='undefined'&&BILL.busy,p=isPro();
@@ -4648,8 +4655,8 @@ function proBuyHtml(yr,lf){var B=(typeof ACC!=='undefined'&&ACC.bill)||{},busy=t
   if(p){var info=B.renews?(B.cancelAtEnd?'Pro ends on ':'Renews on ')+new Date(B.renews).toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'})+'.':'';
     return '<button class="btn primary probuy" data-act="'+(B.manage?'promanage':'proclose')+'"'+(busy?' disabled aria-busy="true"':'')+'>'+(busy?'Opening…':B.manage?'Manage subscription':'You have Pro ✓')+'</button>'
       +'<p class="small muted" style="text-align:center;margin:0">'+esc(info)+(B.manage?' Change plan, update your card, see invoices or cancel on Stripe\'s secure page.':'')+'</p>'}
-  return '<button class="btn primary probuy" data-act="probuy"'+(busy?' disabled aria-busy="true"':'')+'>'+(busy?'Opening secure checkout…':'Get Pro · $'+(lf?PRO_PRICE.l+' once':yr?PRO_PRICE.y+'/year':PRO_PRICE.m+'/month'))+'</button>'
-   +'<p class="small muted proterms" style="text-align:center;margin:0">'+(lf?'One payment, no renewals. Lifetime Pro stays on your account for as long as Manna offers Pro.':'Renews automatically '+(yr?'every year':'every month')+' until you cancel. Cancel anytime in Settings, and Pro stays on until the end of the period you paid for.')+' Payments are handled securely by Stripe; Manna never sees your card. <button type="button" class="linkbtn" data-act="terms">Terms</button></p>'+(typeof billOn==='function'&&billOn()?'<p class="small muted" style="text-align:center;margin:.2rem 0 0"><button type="button" class="linkbtn" data-act="prorecheck">Already paid? Check my Pro</button></p>':'')}
+  return '<button class="btn primary probuy" data-act="probuy"'+(busy?' disabled aria-busy="true"':'')+'>'+(busy?'Opening secure checkout…':(lf?'Get Lifetime Pro · $'+PRO_PRICE.l:'Get Pro · $'+(yr?PRO_PRICE.y+'/year':PRO_PRICE.m+'/month')))+'</button>'
+   +'<p class="small muted proterms">'+(lf?'One payment, no renewals.':'Renews '+(yr?'yearly':'monthly')+'. Cancel anytime in Settings.')+' Secure checkout by Stripe.</p>'+'<p class="small muted prolinks"><button type="button" class="linkbtn" data-act="terms">Terms</button>'+(typeof billOn==='function'&&billOn()?'<span aria-hidden="true">·</span><button type="button" class="linkbtn" data-act="prorecheck">Already paid?</button>':'')+'</p>'}
 function proTable(){return '<div class="protab" role="table" aria-label="Free and Pro compared"><div class="prorow proth" role="row"><span role="columnheader"></span><span role="columnheader">Free</span><span role="columnheader">Pro</span></div>'
    +PROF.map(function(r){return '<div class="prorow" role="row"><span role="cell">'+esc(r[0])+'</span><span role="cell" class="'+(r[1]==='—'?'no':'')+'">'+esc(r[1])+'</span><span role="cell" class="yes">'+esc(r[2])+'</span></div>'}).join('')+'</div>'}
 function proBadge(){return '<span class="badge pro">PRO</span>'}
@@ -5117,6 +5124,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+ {v:218,d:'Dec 7, 2026',t:'A cleaner Pro screen',s:['The Manna Pro screen is simpler: six things Pro adds, then Yearly, Monthly and Lifetime as clear rows with the price beside each one.','The full Free and Pro comparison is still there. Tap Compare Free and Pro to open it.','Shorter fine print, and a Close button in the corner.']},
  {v:217,d:'Dec 6, 2026',t:'Lifetime Pro',s:['Manna Pro now has a Lifetime option: pay $150 once and keep Pro for good, with no renewals.','Already on a monthly or yearly plan? Pick Lifetime on the Pro screen to switch, and your subscription is cancelled so you\'re never charged twice.','The Terms explain how Lifetime Pro works.']},
  {v:216,d:'Dec 6, 2026',t:'The Manna Pro logo',s:['With Manna Pro, the logo at the top of Manna becomes the Manna Pro logo.']},
  {v:215,d:'Dec 6, 2026',t:'Ready for Manna Pro',s:['Deleting your account now cancels a Manna Pro subscription at the same time, and the warning says so. If the cancel can\'t go through, your account is kept and nothing changes.','The privacy summary explains what happens when you buy Pro: Stripe handles your card, and Manna only keeps your plan and renewal date.','Terms now cover buying Pro when you\'re under 18 and how tax is shown at checkout.','Download my data and the workout spreadsheet now work inside claude.ai too.','The Free and Pro comparison is accurate: Free has 4 themes and the last 30 days of history.','Already paid? A Check my Pro button on the Pro screen switches Pro on if it didn\'t show up.']},
@@ -5526,7 +5534,7 @@ function onbInput(e){
   o.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();e.target.blur();if(ONB.step!==4&&e.target.id!=='onb-wq')ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='217';
+var heroLast='',APPV='218';
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
 function renderToday(){
   renderHeroArt();
@@ -11152,6 +11160,38 @@ document.addEventListener('touchend',end);document.addEventListener('touchcancel
 .g-actf{grid-column:1/-1}
 </style>
 
+<style>/* ===== v218: a calmer Manna Pro screen ===== */
+html body:not(#_) .procard{max-width:27rem;gap:.85rem;padding-top:1.4rem}
+.procard .proclose{position:absolute;top:.8rem;right:.8rem;z-index:4;width:2rem;height:2rem;border-radius:50%;border:0;display:grid;place-items:center;font-size:.85rem;color:var(--muted);background:color-mix(in srgb,var(--ink) 8%,transparent);cursor:pointer}
+.procard .prohead{gap:.35rem}
+.procard .prologo{height:40px;width:auto;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+.procard .prohead h3{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.procard .prosub,.procard .proreason{margin:0;font-size:.95rem}.procard .prosub{color:var(--muted)}
+.prohi{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
+.prohi li{display:flex;align-items:center;gap:.7rem}
+.prohi-i{flex:none;display:grid;place-items:center;width:2.1rem;height:2.1rem;border-radius:11px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent)}
+.prohi-i svg{width:1.2rem;height:1.2rem}
+.prohi li>span:last-child{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.prohi b{font-size:.95rem}.prohi small{color:var(--muted);font-size:.8rem}
+.procmp{margin-top:-.2rem}
+html body:not(#_) .procmp summary{display:block;cursor:pointer;color:var(--accent);font-weight:600;font-size:.88rem;text-align:center;list-style:none;padding:.15rem}
+.procmp summary::-webkit-details-marker{display:none}
+.procmp summary::after{content:"›";display:inline-block;margin-left:.3rem;transition:transform .2s}
+.procmp[open] summary::after{transform:rotate(90deg)}
+.procmp .protab{margin-top:.5rem;max-height:34vh}
+.proopts{display:grid;gap:.5rem}
+.proopt{display:flex;align-items:center;gap:.75rem;width:100%;text-align:left;padding:.75rem .9rem;border-radius:16px;border:1.5px solid var(--line,rgba(127,127,127,.25));background:var(--surface);color:var(--ink);cursor:pointer;font:inherit;transition:border-color .15s,box-shadow .15s}
+.proopt.on{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.proradio{flex:none;width:1.15rem;height:1.15rem;border-radius:50%;border:2px solid color-mix(in srgb,var(--ink) 30%,transparent)}
+.proopt.on .proradio{border:5px solid var(--accent)}
+.proname{flex:1;display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.proname b{font-size:.98rem}.proname small,.proamt small{color:var(--muted);font-size:.78rem}
+.proname .prosave{font-style:normal;vertical-align:1px}
+.proamt{display:flex;flex-direction:column;align-items:flex-end;line-height:1.2}.proamt b{font-size:1.1rem}
+html body:not(#_) .procard .probuy{margin-top:.1rem}
+.procard .proterms,.procard .prolinks{text-align:center;margin:0}
+.procard .prolinks{display:flex;justify-content:center;gap:.5rem;margin-top:-.35rem}
+</style>
 <style>/* ===== v217: Monthly, Yearly and Lifetime side by side ===== */
 .proseg.three{grid-template-columns:repeat(3,1fr)!important;border-radius:18px}
 .proseg.three button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;line-height:1.15;padding:.5rem .3rem;border-radius:14px}
