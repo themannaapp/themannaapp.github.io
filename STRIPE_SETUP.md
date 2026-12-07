@@ -44,6 +44,7 @@ Vercel → manna → Settings → Environment Variables (Production):
 | `STRIPE_PRICE_MONTH` | the monthly `price_...` |
 | `STRIPE_PRICE_YEAR` | the yearly `price_...` |
 | `STRIPE_PRICE_LIFETIME` | the one-time Lifetime `price_...` (optional: Lifetime is only offered once this is set) |
+| `STRIPE_MANAGED_PAYMENTS` | optional: `true` turns on Stripe Managed Payments (Stripe handles sales tax as the seller). Give every product a tax code in Stripe first, or checkout fails. Leave it unset to keep it off. |
 
 Then redeploy. The Pro screen switches from "coming soon" to a real checkout.
 
@@ -69,3 +70,6 @@ Switch Stripe to live mode, make the same product, prices, webhook and portal th
 - `api/_billing.js`, `api/_stripe.js`: shared helpers (no Stripe package to install).
 - `api/ai.js`: a paid subscription counts as Pro (unlimited AI), along with the existing `PRO_EMAILS` / `PRO_USERNAMES` lists.
 - `tests/billing.test.mjs`: `node tests/billing.test.mjs` runs the whole flow against a fake Stripe and Supabase.
+
+## Using a restricted key (rk_live_...)
+A restricted key works the same as a secret key. Give it **Write** on Checkout Sessions, Customers, Subscriptions and Customer portal. Everything else can stay None. Refunds arrive as webhook events, so the key needs no refund access.

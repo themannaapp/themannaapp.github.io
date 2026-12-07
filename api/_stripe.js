@@ -3,7 +3,7 @@
 // so there is nothing to install and nothing that can break on a package update.
 //
 // Set these in Vercel > Project > Settings > Environment Variables (Production):
-//   STRIPE_SECRET_KEY       sk_live_... (or sk_test_... while testing)
+//   STRIPE_SECRET_KEY       sk_live_... or a restricted rk_live_... (sk_test_/rk_test_ while testing)
 //   STRIPE_WEBHOOK_SECRET   whsec_...  (from the webhook endpoint you add in Stripe)
 //   STRIPE_PRICE_MONTH      price_...  (the monthly Manna Pro price)
 //   STRIPE_PRICE_YEAR       price_...  (the yearly Manna Pro price)
@@ -15,7 +15,7 @@ export function stripeEnv() {
   const key = process.env.STRIPE_SECRET_KEY || '';
   const hook = process.env.STRIPE_WEBHOOK_SECRET || '';
   const month = process.env.STRIPE_PRICE_MONTH || '', year = process.env.STRIPE_PRICE_YEAR || '', lifetime = process.env.STRIPE_PRICE_LIFETIME || '';
-  return { key, hook, prices: { month, year, lifetime }, ready: !!(key && hook && month && year && supaEnv().ready), live: key.startsWith('sk_live_') };
+  return { key, hook, prices: { month, year, lifetime }, ready: !!(key && hook && month && year && supaEnv().ready), live: /^[sr]k_live_/.test(key) };
 }
 
 // Stripe takes form-encoded bodies with nested keys: a[b][0]=c
