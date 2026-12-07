@@ -45,6 +45,7 @@ globalThis.fetch = async (url, o = {}) => {
     if (p === 'customers') return ok({ id: 'cus_' + (++customers) });
     if (p.startsWith('customers/') && method === 'GET') { const id = p.split('/')[1]; return id.includes('testonly') ? ok({ error: { message: 'No such customer: ' + id } }, 404) : ok({ id }); }
     if (p === 'subscriptions' && method === 'GET') return ok({ data: [...stripeSubs.values()].filter(x => x.customer === u.searchParams.get('customer')) });
+    if (p.startsWith('charges/') && method === 'GET') { const c = charges.find(x => x.id === p.split('/')[1]); return c ? ok(c) : ok({ error: { message: 'nope' } }, 404); }
     if (p === 'charges' && method === 'GET') return ok({ data: charges.filter(x => x.customer === u.searchParams.get('customer')) });
     if (p === 'checkout/sessions' && method === 'GET') return ok({ data: paidSessions.filter(x => x.customer === u.searchParams.get('customer')) });
     if (p === 'checkout/sessions') { checkouts++; return ok({ id: 'cs_' + checkouts, url: 'https://checkout.stripe.com/c/' + checkouts }); }
@@ -263,6 +264,20 @@ await t('refund webhook missed: the app re-checks Stripe and ends Pro', async ()
   db.subscriptions.set('user-f', { ...db.subscriptions.get('user-f'), updated_at: new Date(Date.now() - 7 * 3600e3).toISOString() });
   charges.push({ id: 'ch_f2', customer: 'cus_f', paid: true, refunded: true, payment_intent: 'pi_f2' });
   const r = await me('tok-f'); assert.equal(r.j.pro, false); assert.equal(stripeSubs.get('sub_f').status, 'canceled');
+});
+await t('thin events (v1. type, no data): the object is fetched and handled', async () => {
+  stripeSubs.set('sub_g', sub('sub_g', 'active', { customer: 'cus_g', metadata: { user_id: 'user-g' } }));
+  await hook('evt_g1', 'customer.subscription.created', stripeSubs.get('sub_g'));
+  assert.equal(db.subscriptions.get('user-g').status, 'active');
+  stripeSubs.get('sub_g').status = 'canceled';
+  const thin = (id, type, rid, url) => { const raw = JSON.stringify({ id, object: 'v2.core.event', type, related_object: { id: rid, type: 'x', url } }); return call(webhook, { method: 'POST', headers: { 'stripe-signature': sign(raw) }, body: raw }); };
+  const r = await thin('evt_g2', 'v1.customer.subscription.deleted', 'sub_g', '/v1/subscriptions/sub_g');
+  assert.equal(r.code, 200); assert.equal(db.subscriptions.get('user-g').status, 'canceled');
+  stripeSubs.get('sub_g').status = 'active'; await hook('evt_g3', 'customer.subscription.updated', stripeSubs.get('sub_g'));
+  charges.push({ id: 'ch_g', customer: 'cus_g', paid: true, refunded: true, payment_intent: 'pi_g' });
+  await thin('evt_g4', 'v1.charge.refunded', 'ch_g', '/v1/charges/ch_g');
+  assert.equal(stripeSubs.get('sub_g').status, 'canceled'); assert.equal(db.subscriptions.get('user-g').status, 'canceled');
+  const again = await thin('evt_g2', 'v1.customer.subscription.deleted', 'sub_g', '/v1/subscriptions/sub_g'); assert.equal(again.j.duplicate, undefined);   // resent: handled again
 });
 await t('deleting an account with live Pro: Stripe down keeps the account and says why', async () => {
   stripeDown = true;

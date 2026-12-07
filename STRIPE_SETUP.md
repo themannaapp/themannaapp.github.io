@@ -72,7 +72,9 @@ Switch Stripe to live mode, make the same product, prices, webhook and portal th
 - `tests/billing.test.mjs`: `node tests/billing.test.mjs` runs the whole flow against a fake Stripe and Supabase.
 
 ## Using a restricted key (rk_live_...)
-A restricted key works the same as a secret key. Give it **Write** on Checkout Sessions, Customers, Subscriptions and Customer portal. Everything else can stay None. Refunds arrive as webhook events, so the key needs no refund access. Optional: **Read** on Charges lets Manna also catch a refund whose webhook was missed.
+A restricted key works the same as a secret key. Give it **Write** on Checkout Sessions, Customers, Subscriptions and Customer portal. Everything else can stay None. Refunds arrive as webhook events, so the key needs no refund access. Also give it **Read** on Charges: refunds need it when the webhook sends thin events (see below), and it lets Manna catch a refund whose webhook was missed.
+
+Both webhook payload styles work: "snapshot" events carry the object, and "thin" events (type starts with `v1.`) only link to it, so Manna fetches it with the key.
 
 ## Refunds
 A full refund ends Pro straight away on every plan. For Lifetime the Lifetime flag is removed; for monthly or yearly Manna also cancels the subscription in Stripe immediately, so no paid time is kept. A partial refund changes nothing.
