@@ -2,11 +2,11 @@
 // In Stripe > Developers > Webhooks, add https://manna-beta-five.vercel.app/api/stripe-webhook with these events:
 //   checkout.session.completed, customer.subscription.created, customer.subscription.updated,
 //   customer.subscription.deleted, invoice.paid, invoice.payment_failed,
-//   checkout.session.async_payment_succeeded, charge.refunded   (these two are for Lifetime Pro)
+//   checkout.session.async_payment_succeeded (Lifetime), charge.refunded (a refund ends Pro on any plan)
 // then put its signing secret in Vercel as STRIPE_WEBHOOK_SECRET.
 import { supaEnv, restGet, restUpsert } from './_supa.js';
 import { stripeEnv, verifySignature } from './_stripe.js';
-import { syncSub, grantLifetime, revokeLifetime } from './_billing.js';
+import { syncSub, grantLifetime, refundEndsPro } from './_billing.js';
 
 // The signature is over the exact bytes Stripe sent, so the body must not be parsed first.
 export const config = { api: { bodyParser: false } };
@@ -30,7 +30,8 @@ export default async function handler(req, res) {
   try { ev = JSON.parse(raw); } catch { return res.status(400).json({ ok: false, code: 'json' }); }
 
   // Already handled this exact event (Stripe retries until it gets a 2xx)? Say yes and stop.
-  const seen = await restGet(env, 'stripe_events?select=id&id=eq.' + encodeURIComponent(ev.id)).catch(() => []);
+  // Refunds are always handled again (it's safe to), so a refund sent before this code existed can be resent.
+  const seen = ev.type === 'charge.refunded' ? [] : await restGet(env, 'stripe_events?select=id&id=eq.' + encodeURIComponent(ev.id)).catch(() => []);
   if (Array.isArray(seen) && seen.length) return res.status(200).json({ ok: true, duplicate: true });
 
   const o = ev.data && ev.data.object || {};
@@ -43,8 +44,8 @@ export default async function handler(req, res) {
         // Lifetime: only once the money has actually arrived (a bank payment can complete later, as async_payment_succeeded)
         else if (o.mode === 'payment' && o.metadata && o.metadata.plan === 'lifetime' && o.payment_status === 'paid') await grantLifetime(env, senv, o);
         break;
-      case 'charge.refunded':
-        await revokeLifetime(env, o);
+      case 'charge.refunded':   // a full refund ends Pro now, on every plan
+        await refundEndsPro(env, senv, o);
         break;
       case 'customer.subscription.created':
       case 'customer.subscription.updated':
