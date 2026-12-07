@@ -44,6 +44,7 @@ Vercel → manna → Settings → Environment Variables (Production):
 | `STRIPE_PRICE_MONTH` | the monthly `price_...` |
 | `STRIPE_PRICE_YEAR` | the yearly `price_...` |
 | `STRIPE_PRICE_LIFETIME` | the one-time Lifetime `price_...` (optional: Lifetime is only offered once this is set) |
+| `STRIPE_MANAGED_PAYMENTS` | optional: `true` turns on Stripe Managed Payments (Stripe handles sales tax as the seller). Give every product a tax code in Stripe first, or checkout fails. Leave it unset to keep it off. |
 
 Then redeploy. The Pro screen switches from "coming soon" to a real checkout.
 
