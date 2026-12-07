@@ -78,6 +78,46 @@ export async function revokeLifetime(env, charge) {
   return { userId };
 }
 
+// A refund ends Pro on every plan, straight away. Lifetime loses its flag. A monthly or yearly plan is
+// cancelled in Stripe now (not at the end of the period), so the person doesn't keep a month they got back.
+export async function refundEndsPro(env, senv, charge) {
+  if (!charge || !charge.refunded) return null;   // partial refunds keep Pro
+  const life = await revokeLifetime(env, charge);
+  if (life) return life;
+  let subId = null, userId = null;
+  if (charge.invoice) {   // older Stripe API versions say which invoice the charge paid
+    const inv = await stripe(senv, 'GET', 'invoices/' + encodeURIComponent(charge.invoice)).catch(() => null);
+    subId = inv && (inv.subscription || (inv.parent && inv.parent.subscription_details && inv.parent.subscription_details.subscription)) || null;
+  }
+  if (charge.customer) {   // otherwise: the subscription saved for this customer
+    const rows = await restGet(env, 'subscriptions?select=user_id,subscription_id&customer_id=eq.' + encodeURIComponent(charge.customer)).catch(() => []);
+    if (rows[0]) { userId = rows[0].user_id; subId = subId || rows[0].subscription_id; }
+  }
+  if (!subId) return null;
+  return endSubNow(env, senv, subId, userId);
+}
+
+// Cancel a subscription immediately and copy the result into the table.
+export async function endSubNow(env, senv, subId, userId) {
+  try { await stripe(senv, 'DELETE', 'subscriptions/' + encodeURIComponent(subId)); }
+  catch (e) { console.error('refund: cancel subscription', subId, e.status || '', e.message); }   // already cancelled is fine
+  const r = await syncSub(env, senv, subId, userId);
+  if (r && PRO_STATES.has(r.status) && !r.skipped) throw Object.assign(new Error('subscription still ' + r.status + ' after refund'), { code: 'stillpro' });
+  return r;
+}
+
+// Re-check a monthly/yearly Pro with Stripe: picks up a cancellation, or a refund whose webhook was missed.
+// Reading charges needs Read on Charges for a restricted key; without it only the subscription is re-read.
+export async function recheckSub(env, senv, row) {
+  if (!row || !row.subscription_id) return null;
+  if (row.customer_id) {
+    const ch = await stripe(senv, 'GET', 'charges?customer=' + encodeURIComponent(row.customer_id) + '&limit=5').catch(() => null);
+    const last = ch && Array.isArray(ch.data) ? ch.data.find(c => c.paid && c.payment_intent !== row.lifetime_pi) : null;   // newest first
+    if (last && last.refunded) return endSubNow(env, senv, row.subscription_id, row.user_id);
+  }
+  return syncSub(env, senv, row.subscription_id, row.user_id);
+}
+
 // Ask Stripe directly what this customer has paid for, without waiting on a webhook. Used when the app
 // comes back from checkout ("refresh to get Pro"), so Pro still switches on if a webhook is late or failing.
 export async function recheckCustomer(env, senv, userId, customerId) {

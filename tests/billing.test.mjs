@@ -16,9 +16,9 @@ process.env.GEMINI_API_KEY = 'g';
 // ---------- fakes ----------
 const db = { subscriptions: new Map(), stripe_events: new Map() };
 const stripeSubs = new Map();
-let paidSessions = [];
+let paidSessions = [], charges = [];
 let customers = 0, checkouts = 0, stripeCalls = [], deletedUsers = [], stripeDown = false;
-const users = { 'tok-a': { id: 'user-a', email: 'a@x.com' }, 'tok-b': { id: 'user-b', email: 'b@x.com' }, 'tok-c': { id: 'user-c', email: 'c@x.com' }, 'tok-d': { id: 'user-d', email: 'd@x.com' } };
+const users = { 'tok-a': { id: 'user-a', email: 'a@x.com' }, 'tok-b': { id: 'user-b', email: 'b@x.com' }, 'tok-c': { id: 'user-c', email: 'c@x.com' }, 'tok-d': { id: 'user-d', email: 'd@x.com' }, 'tok-e': { id: 'user-e', email: 'e@x.com' }, 'tok-f': { id: 'user-f', email: 'f@x.com' } };
 const ok = (j, s = 200) => new Response(JSON.stringify(j), { status: s, headers: { 'content-type': 'application/json' } });
 const formToObj = s => Object.fromEntries(new URLSearchParams(s));
 
@@ -45,6 +45,7 @@ globalThis.fetch = async (url, o = {}) => {
     if (p === 'customers') return ok({ id: 'cus_' + (++customers) });
     if (p.startsWith('customers/') && method === 'GET') { const id = p.split('/')[1]; return id.includes('testonly') ? ok({ error: { message: 'No such customer: ' + id } }, 404) : ok({ id }); }
     if (p === 'subscriptions' && method === 'GET') return ok({ data: [...stripeSubs.values()].filter(x => x.customer === u.searchParams.get('customer')) });
+    if (p === 'charges' && method === 'GET') return ok({ data: charges.filter(x => x.customer === u.searchParams.get('customer')) });
     if (p === 'checkout/sessions' && method === 'GET') return ok({ data: paidSessions.filter(x => x.customer === u.searchParams.get('customer')) });
     if (p === 'checkout/sessions') { checkouts++; return ok({ id: 'cs_' + checkouts, url: 'https://checkout.stripe.com/c/' + checkouts }); }
     if (p === 'billing_portal/sessions') return ok({ url: 'https://billing.stripe.com/p/1' });
@@ -238,6 +239,30 @@ await t('lifetime: a full refund ends it', async () => {
 await t('lifetime: a partial refund changes nothing', async () => {
   await hook('evt_l4', 'charge.refunded', { id: 'ch_2', object: 'charge', refunded: false, amount_refunded: 500, payment_intent: 'pi_cs_c' });
   assert.equal((await me('tok-c')).j.lifetime, true);
+});
+await t('monthly/yearly: a full refund cancels the subscription now and ends Pro', async () => {
+  stripeSubs.set('sub_e', sub('sub_e', 'active', { customer: 'cus_e', cancel_at_period_end: true, metadata: { user_id: 'user-e' } }));
+  await hook('evt_e1', 'customer.subscription.updated', stripeSubs.get('sub_e'));
+  assert.equal((await me('tok-e')).j.pro, true);   // cancelled at period end: keeps the paid time
+  await hook('evt_e2', 'charge.refunded', { id: 'ch_e', object: 'charge', refunded: true, customer: 'cus_e', payment_intent: 'pi_e' });
+  assert.equal(stripeSubs.get('sub_e').status, 'canceled');
+  const r = await me('tok-e'); assert.equal(r.j.pro, false);
+});
+await t('a refund event is handled again when resent', async () => {
+  stripeSubs.get('sub_e').status = 'active'; db.subscriptions.set('user-e', { ...db.subscriptions.get('user-e'), status: 'active' });
+  await hook('evt_e2', 'charge.refunded', { id: 'ch_e', object: 'charge', refunded: true, customer: 'cus_e', payment_intent: 'pi_e' });
+  assert.equal((await me('tok-e')).j.pro, false);
+});
+await t('monthly/yearly: a partial refund keeps Pro', async () => {
+  stripeSubs.set('sub_f', sub('sub_f', 'active', { customer: 'cus_f', metadata: { user_id: 'user-f' } }));
+  await hook('evt_f1', 'customer.subscription.created', stripeSubs.get('sub_f'));
+  await hook('evt_f2', 'charge.refunded', { id: 'ch_f', object: 'charge', refunded: false, amount_refunded: 100, customer: 'cus_f', payment_intent: 'pi_f' });
+  assert.equal(stripeSubs.get('sub_f').status, 'active'); assert.equal((await me('tok-f')).j.pro, true);
+});
+await t('refund webhook missed: the app re-checks Stripe and ends Pro', async () => {
+  db.subscriptions.set('user-f', { ...db.subscriptions.get('user-f'), updated_at: new Date(Date.now() - 7 * 3600e3).toISOString() });
+  charges.push({ id: 'ch_f2', customer: 'cus_f', paid: true, refunded: true, payment_intent: 'pi_f2' });
+  const r = await me('tok-f'); assert.equal(r.j.pro, false); assert.equal(stripeSubs.get('sub_f').status, 'canceled');
 });
 await t('deleting an account with live Pro: Stripe down keeps the account and says why', async () => {
   stripeDown = true;
