@@ -42,6 +42,7 @@ globalThis.fetch = async (url, o = {}) => {
     stripeCalls.push({ method, p, body, idem: o.headers['idempotency-key'] });
     assert.equal(o.headers.authorization, 'Bearer sk_test_x');
     if (p === 'customers') return ok({ id: 'cus_' + (++customers) });
+    if (p.startsWith('customers/') && method === 'GET') { const id = p.split('/')[1]; return id.includes('testonly') ? ok({ error: { message: 'No such customer: ' + id } }, 404) : ok({ id }); }
     if (p === 'checkout/sessions') { checkouts++; return ok({ id: 'cs_' + checkouts, url: 'https://checkout.stripe.com/c/' + checkouts }); }
     if (p === 'billing_portal/sessions') return ok({ url: 'https://billing.stripe.com/p/1' });
     if (p.startsWith('subscriptions/') && method === 'DELETE') { if (stripeDown) return ok({ error: { message: 'down' } }, 500); const s = stripeSubs.get(p.split('/')[1]); if (!s) return ok({ error: { message: 'nope' } }, 404); s.status = 'canceled'; return ok(s); }
@@ -108,6 +109,15 @@ await t('checkout turns Managed Payments off unless asked', async () => {
   stripeCalls = [];
   await call(billing, { method: 'POST', headers: { authorization: 'Bearer tok-a' }, body: { action: 'checkout', plan: 'year' } });
   const cs = stripeCalls.find(c => c.p === 'checkout/sessions'); assert.equal(cs.body['managed_payments[enabled]'], 'false');
+});
+await t('a customer from Stripe test mode is forgotten, then checkout goes ahead', async () => {
+  db.subscriptions.set('user-a', { ...db.subscriptions.get('user-a'), customer_id: 'cus_testonly', subscription_id: 'sub_testonly', status: 'active', lifetime: false });
+  stripeCalls = [];
+  const r = await call(billing, { method: 'POST', headers: { authorization: 'Bearer tok-a' }, body: { action: 'checkout', plan: 'year' } });
+  assert.equal(r.code, 200); assert.ok(r.j.url.includes('checkout.stripe.com'));
+  assert.ok(stripeCalls.some(c => c.p === 'customers' && c.method === 'POST'));
+  assert.notEqual(db.subscriptions.get('user-a').customer_id, 'cus_testonly');
+  assert.equal(db.subscriptions.get('user-a').subscription_id, null);
 });
 await t('unsigned webhook is rejected and changes nothing', async () => {
   const raw = event('evt_bad', 'customer.subscription.updated', sub('sub_1', 'active'));

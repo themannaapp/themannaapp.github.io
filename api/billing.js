@@ -44,9 +44,20 @@ export default async function handler(req, res) {
   let body = req.body;
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch { body = {}; } }
   const action = body && body.action, home = homeOf(req);
-  const row = await subOf(env, user.id);
+  let row = await subOf(env, user.id);
 
   try {
+    // A row saved while Stripe was in test mode points at a customer the live account doesn't have
+    // (Stripe's test and live data are separate). Forget it, so this person can buy for real.
+    if (row && row.customer_id) {
+      const gone = await stripe(senv, 'GET', 'customers/' + encodeURIComponent(row.customer_id))
+        .then(c => !!(c && c.deleted), e => e.status === 404 || /No such customer/i.test(e.message));
+      if (gone) {
+        const blank = { customer_id: null, subscription_id: null, status: 'none', price_id: null, plan: null, current_period_end: null, cancel_at_period_end: false, lifetime: false, lifetime_at: null, lifetime_pi: null };
+        await restUpsert(env, 'subscriptions', { user_id: user.id, ...blank, updated_at: new Date().toISOString() }, 'user_id');
+        row = { ...row, ...blank };
+      }
+    }
     const wantLifetime = action === 'checkout' && body.plan === 'lifetime';
     if (wantLifetime && row && row.lifetime) return res.status(400).json({ ok: false, code: 'already' });
     if (action === 'portal' || (action === 'checkout' && !wantLifetime && rowIsPro(row))) {   // already Pro: manage it instead of paying twice
