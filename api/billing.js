@@ -4,7 +4,7 @@
 //   POST /api/billing { action: 'portal' }       -> { ok, url }  (Stripe's page to cancel, change card, see invoices)
 import { supaEnv, bearer, getUser, cors, restUpsert } from './_supa.js';
 import { stripeEnv, stripe } from './_stripe.js';
-import { subOf, rowIsPro, syncSub } from './_billing.js';
+import { subOf, rowIsPro, syncSub, recheckCustomer } from './_billing.js';
 
 // Where people may be sent back to after paying: only Manna's own sites.
 const HOMES = [/^https:\/\/manna[\w-]*\.vercel\.app$/i, /^https:\/\/(themannaapp|fimstqrs)\.github\.io$/i, /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i];
@@ -33,7 +33,11 @@ export default async function handler(req, res) {
   if (req.method === 'GET') {
     let row = await subOf(env, user.id);
     // just back from checkout and the webhook hasn't landed yet? ask Stripe directly once
-    if (req.query && req.query.fresh && row && row.subscription_id && !rowIsPro(row)) { await syncSub(env, senv, row.subscription_id, user.id).catch(() => {}); row = await subOf(env, user.id); }
+    if (req.query && req.query.fresh && row && !rowIsPro(row)) {
+      if (row.subscription_id) await syncSub(env, senv, row.subscription_id, user.id).catch(() => {});
+      row = await subOf(env, user.id);
+      if (!rowIsPro(row) && row && row.customer_id) { await recheckCustomer(env, senv, user.id, row.customer_id).catch(e => console.error('billing recheck', e.message)); row = await subOf(env, user.id); }
+    }
     return res.status(200).json({
       ok: true, enabled: true, live: senv.live, pro: rowIsPro(row), lifetime: !!(row && row.lifetime), lifetimeOffered: !!senv.prices.lifetime,
       status: row ? row.status : 'none', plan: row && row.lifetime ? 'lifetime' : row ? row.plan : null,
@@ -44,9 +48,20 @@ export default async function handler(req, res) {
   let body = req.body;
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch { body = {}; } }
   const action = body && body.action, home = homeOf(req);
-  const row = await subOf(env, user.id);
+  let row = await subOf(env, user.id);
 
   try {
+    // A row saved while Stripe was in test mode points at a customer the live account doesn't have
+    // (Stripe's test and live data are separate). Forget it, so this person can buy for real.
+    if (row && row.customer_id) {
+      const gone = await stripe(senv, 'GET', 'customers/' + encodeURIComponent(row.customer_id))
+        .then(c => !!(c && c.deleted), e => e.status === 404 || /No such customer/i.test(e.message));
+      if (gone) {
+        const blank = { customer_id: null, subscription_id: null, status: 'none', price_id: null, plan: null, current_period_end: null, cancel_at_period_end: false, lifetime: false, lifetime_at: null, lifetime_pi: null };
+        await restUpsert(env, 'subscriptions', { user_id: user.id, ...blank, updated_at: new Date().toISOString() }, 'user_id');
+        row = { ...row, ...blank };
+      }
+    }
     const wantLifetime = action === 'checkout' && body.plan === 'lifetime';
     if (wantLifetime && row && row.lifetime) return res.status(400).json({ ok: false, code: 'already' });
     if (action === 'portal' || (action === 'checkout' && !wantLifetime && rowIsPro(row))) {   // already Pro: manage it instead of paying twice

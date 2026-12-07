@@ -77,3 +77,17 @@ export async function revokeLifetime(env, charge) {
   await restUpsert(env, 'subscriptions', { user_id: userId, lifetime: false, updated_at: new Date().toISOString() }, 'user_id');
   return { userId };
 }
+
+// Ask Stripe directly what this customer has paid for, without waiting on a webhook. Used when the app
+// comes back from checkout ("refresh to get Pro"), so Pro still switches on if a webhook is late or failing.
+export async function recheckCustomer(env, senv, userId, customerId) {
+  if (!customerId) return null;
+  const q = encodeURIComponent(customerId);
+  const subs = await stripe(senv, 'GET', 'subscriptions?customer=' + q + '&status=all&limit=5').catch(() => null);
+  const live = subs && Array.isArray(subs.data) ? subs.data.find(s => PRO_STATES.has(s.status)) : null;
+  if (live) await syncSub(env, senv, live.id, userId);
+  const sessions = await stripe(senv, 'GET', 'checkout/sessions?customer=' + q + '&limit=10').catch(() => null);
+  const life = sessions && Array.isArray(sessions.data) ? sessions.data.find(c => c.mode === 'payment' && c.payment_status === 'paid' && c.metadata && c.metadata.plan === 'lifetime' && (c.client_reference_id || c.metadata.user_id) === userId) : null;
+  if (life) await grantLifetime(env, senv, life);
+  return { sub: !!live, lifetime: !!life };
+}

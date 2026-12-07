@@ -25,7 +25,7 @@ export default async function handler(req, res) {
   if (!senv.ready) return res.status(503).json({ ok: false, code: 'nobilling' });
 
   const raw = await rawBody(req).catch(() => '');
-  if (!verifySignature(raw, req.headers['stripe-signature'], senv.hook)) return res.status(400).json({ ok: false, code: 'signature' });
+  if (!verifySignature(raw, req.headers['stripe-signature'], senv.hook)) { console.error('stripe webhook: bad signature (is STRIPE_WEBHOOK_SECRET the signing secret of this endpoint, in the same mode?)', raw.length, 'bytes'); return res.status(400).json({ ok: false, code: 'signature' }); }
   let ev;
   try { ev = JSON.parse(raw); } catch { return res.status(400).json({ ok: false, code: 'json' }); }
 
@@ -34,6 +34,7 @@ export default async function handler(req, res) {
   if (Array.isArray(seen) && seen.length) return res.status(200).json({ ok: true, duplicate: true });
 
   const o = ev.data && ev.data.object || {};
+  console.log('stripe webhook', ev.type, ev.id, o.mode || '', o.payment_status || '');
   try {
     switch (ev.type) {
       case 'checkout.session.completed':
