@@ -1901,6 +1901,9 @@ html.lite .modal.closing,html.rm .modal.closing{opacity:0;transition:opacity .12
 .wnall details{border:1px solid var(--line);border-radius:12px;padding:.55rem .75rem;background:color-mix(in srgb,var(--ink) 4%,transparent)}
 .wnall summary{display:flex;justify-content:space-between;gap:.6rem;align-items:baseline;cursor:pointer;list-style:none;flex-wrap:wrap}
 .wnall summary::-webkit-details-marker{display:none}
+.wnall .wnbeta{background:transparent;border-style:dashed}
+.wnall .wnbeta>.wnall{margin-top:.55rem}
+.wnall .wnbeta[open]>summary b{color:var(--accent)}
 .wmeta{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}
 .lvl{display:inline-flex;align-items:center;gap:3px;font:600 .74rem var(--f-body);letter-spacing:.02em;padding:.16rem .5rem .16rem .4rem;border-radius:999px;color:var(--ink);background:color-mix(in srgb,var(--lc) 20%,transparent);border:1px solid color-mix(in srgb,var(--lc) 60%,transparent);white-space:nowrap}
 .lvl i{display:block;width:4px;border-radius:2px;background:color-mix(in srgb,var(--ink) 22%,transparent)}
@@ -5126,6 +5129,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+ {v:223,name:'1.0',d:'Dec 7, 2026',big:1,t:'Out of beta',lead:'Manna is out of beta. Thank you to everyone who tested it, sent feedback and stuck with it through 222 beta updates.',s:['This is Manna 1.0: food, calories, workouts, friends and a daily verse, all in one place, free, with Manna Pro for extra features.','Everything from the beta is still here, and your data stays exactly as it is.','The version log now starts at 1.0. Every earlier update is kept under Beta updates, so you can still look back at how Manna grew.','Settings, Updates, the menu on computers and the app footer now show Version 1.0.']},
  {v:222,d:'Dec 7, 2026',t:'A tidier Home, and clearer meal parts',s:['When a meal has parts, like a yogurt bowl, each part now has its own emoji in the tabs at the top of its details, with its full name. The tabs scroll sideways instead of squashing.','Your day tiles keep the title at the top and the plan and steps at the bottom, so a tall tile no longer looks empty.','The streak card puts your count at the top and the week along the bottom.','A card left alone on its row, like Today\'s checklist, now uses the full width.','Eat the same again shows wider tiles with the picture beside the meal, so names no longer wrap one word per line.','On short landscape screens the clock scrolls away with the page instead of covering the cards.']},
  {v:221,d:'Dec 7, 2026',t:'Portrait and landscape, side by side',s:['In landscape, the sidebar steps aside during a workout so the workout gets the whole screen.','On a phone turned sideways, the whole workout card fits on screen, Log set included.','On phones turned sideways and tablets held upright, the bottom bar and page tabs are the same neat size as on phones and computers.','Before you start: sets, reps, weight and Bodyweight sit on one row on wider screens, Cancel and Start workout stay on the right, and Back to top no longer covers them.','Faith tabs are the same size and height as the Fitness and Fuel tabs.','History and Diary have the same calm empty boxes as the rest of Manna, and Diary no longer says Nothing logged yet twice.','Smaller touches: matching button sizes in Diary and Import a routine, an even Saved, Create, Templates and Search switch, a red outline on −250 mL, and an up-to-date answer about Pro in the questions.']},
  {v:220,d:'Dec 7, 2026',t:'A tidier, more consistent Manna',s:['Every button, search box and Pro card now uses the Manna font, and disabled buttons finally look disabled.','Colors follow your theme everywhere: the quick add +, the You have Pro badge, Goal met and BMI pills, switches and the Bible\'s red letters are all easy to read on dark themes.','Reminders use the same on and off switches as the rest of Settings, and the Look tab\'s pickers fit on one line.','Stats counts this week from Monday, the same as Schedule and History, and its goal line sits where it should.','The workout player stays fully dark on light themes, and Skip rest is green like the other player buttons.','Friends: names in groups and requests no longer squeeze into a column, and avatars match your theme.','Popups close the same way, sit flat on the bottom of phones, and toasts no longer cover them on computers.','Empty states share one look, and the words match: Sign in, saved workouts and Fuel everywhere.']},
@@ -5231,11 +5235,11 @@ function gfxPaint(){var g=$('#p-gfx');if(!g)return;var v=gfxGet();
   [].forEach.call(g.children,function(b){b.setAttribute('aria-checked',b.dataset.k===v?'true':'false')});
   var n=$('#p-gfxn');if(n)n.textContent=(v==='auto'?'Auto picked '+{low:'Low',med:'Medium',high:'High'}[gfxNow()]+' for this device. ':'')+GFXD[gfxNow()]+' Only affects this device.'}
 function wnRender(){
-  var c=CHANGES[0];chgLoad();
-  $('#wn-card').innerHTML='<div class="row spread"><p class="eyebrow">What’s new · Version '+c.v+'</p><button class="btn sm" data-act="wnclose" aria-label="Close">Close</button></div>'
+  var c=CHANGES[0],bop=!!$('#wn-card .wnbeta[open]');chgLoad();
+  $('#wn-card').innerHTML='<div class="row spread"><p class="eyebrow">What’s new · Version '+esc(c.name||vName(c.v))+'</p><button class="btn sm" data-act="wnclose" aria-label="Close">Close</button></div>'
    +(c.big?'<span class="wnbig"><span class="wnbs">✦</span> MAJOR UPDATE</span>':'')+'<h3 id="wn-t" tabindex="-1">'+esc(c.t)+'</h3>'+(c.lead?'<p class="wnlead">'+esc(c.lead)+'</p>':'')+'<ul class="wnl">'+c.s.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'
    +'<button class="btn primary" data-act="wnclose">Got it</button>'
-   +'<p class="eyebrow" style="margin-top:.6rem">All updates</p><div class="wnall">'+chgAll().map(function(u,i){return '<details><summary><span><b>'+(u.big?'<span class="wnstar">✦</span> ':'')+'Version'+(u.r?'s '+u.r:' '+u.v)+'</b> · '+esc(u.t)+'</span><span class="small muted">'+esc(u.d)+(u.ap?' · approximate':'')+'</span></summary><ul class="wnl sm">'+u.s.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></details>'}).join('')+'</div>';
+   +'<p class="eyebrow" style="margin-top:.6rem">All updates</p><div class="wnall">'+chgHtml(bop)+'</div>';
 }
 function wnOpen(){wnRender();modalOpen($('#wn'));document.body.classList.add('modal-open');setTimeout(function(){var t=$('#wn-t');if(t)t.focus({preventScroll:true})},60)}
 function wnCheck(){
@@ -5245,8 +5249,13 @@ function wnCheck(){
   if(busy('splash')||busy('onb')||busy('wel')||busy('tour')||busy('fm')||document.hidden){setTimeout(wnCheck,700);return}
   wnOpen();
 }
-function vlPaint(){var n=$('#vl-now'),l=$('#vl-list');if(!n||!l)return;n.textContent='You\'re on Version '+APPV+'. Tap any update to see what changed.';
-  l.innerHTML=chgAll().map(function(u){return '<details><summary><span><b>'+(u.big?'<span class="wnstar">✦</span> ':'')+'Version'+(u.r?'s '+u.r:' '+u.v)+'</b> · '+esc(u.t)+'</span><span class="small muted">'+esc(u.d)+(u.ap?' · approximate':'')+'</span></summary><ul class="wnl sm">'+u.s.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></details>'}).join('')}
+/* One update row. Releases from 1.0 on show their version name; the beta builds before it sit in a Beta updates group. */
+function chgRow(u){return '<details><summary><span><b>'+(u.big?'<span class="wnstar">✦</span> ':'')+(u.name?'Version '+esc(u.name):u.r?'Betas '+u.r:'Beta '+u.v)+'</b> · '+esc(u.t)+'</span><span class="small muted">'+esc(u.d)+(u.ap?' · approximate':'')+'</span></summary><ul class="wnl sm">'+u.s.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></details>'}
+function chgHtml(op){var all=chgAll(),rel=all.filter(function(u){return u.name}),beta=all.filter(function(u){return !u.name});
+  return rel.map(chgRow).join('')+(beta.length?'<details class="wnbeta"'+(op?' open':'')+'><summary><span><b>Beta updates</b> · Before 1.0</span><span class="small muted">222 builds</span></summary><div class="wnall">'+beta.map(chgRow).join('')+'</div></details>':'')}
+function vlPaint(){var n=$('#vl-now'),l=$('#vl-list');if(!n||!l)return;n.textContent='You\'re on Version '+APPNAME+'. Tap any update to see what changed.';
+  if(!l.dataset.tg){l.dataset.tg=1;l.addEventListener('toggle',function(e){if(e.target.classList&&e.target.classList.contains('wnbeta')&&e.target.open)chgLoad()},true)}
+  l.innerHTML=chgHtml(!!l.querySelector('.wnbeta[open]'))}
 setTimeout(vlPaint,0);
 setTimeout(wnCheck,1200);
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('#wn').hidden)ACT.wnclose()});
@@ -5540,7 +5549,9 @@ function onbInput(e){
   o.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();e.target.blur();if(ONB.step!==4&&e.target.id!=='onb-wq')ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='222';
+var heroLast='',APPV='223',APPNAME='1.0';
+/* APPV is the build number (used for update checks). APPNAME is the version people see. Builds 222 and older were the beta. */
+function vName(n){n=+n;if(String(n)===String(APPV))return APPNAME;for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].v===n&&CHANGES[i].name)return CHANGES[i].name;return n&&n<=222?'Beta '+n:String(n)}
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
 function renderToday(){
   renderHeroArt();
@@ -8376,7 +8387,7 @@ function renderOrder(){
   var v=$('#v-today'),cur=$$('#v-today > [data-w]').map(function(e){return e.dataset.w}).filter(function(k){return dom.indexOf(k)>-1}).join();
   if(cur!==dom.join())dom.forEach(function(k){var e=v.querySelector(':scope > [data-w="'+k+'"]');if(e)v.appendChild(e)});
   v.classList.toggle('reordering',!!S.tedit);
-  var ft=$('#appfoot');if(ft){ft.textContent='Manna · Version '+APPV+(TESTV?' (test)':'')+' · © '+new Date().getFullYear()+' Morningfall Corp.';var mv=$('#v-settings');if(mv&&mv.nextElementSibling!==ft)mv.parentNode.insertBefore(ft,mv.nextElementSibling)}
+  var ft=$('#appfoot');if(ft){ft.textContent='Manna · Version '+APPNAME+(TESTV?' (test)':'')+' · © '+new Date().getFullYear()+' Morningfall Corp.';var mv=$('#v-settings');if(mv&&mv.nextElementSibling!==ft)mv.parentNode.insertBefore(ft,mv.nextElementSibling)}
   ord.forEach(function(k){var e=v.querySelector(':scope > [data-w="'+k+'"]');if(e)e.classList.toggle('whid',!!S.thide[k])});
   var r=$('#t-reorder'),h;
   S.tedit=false;hsRender(ord);
@@ -8885,7 +8896,7 @@ var ACT={
   fbsend:function(){
     var t=($('#fb-text').value||'').trim(),k=$('#fb-type').value;
     if(!t){toast('Write your feedback first.');$('#fb-text').focus();return}
-    var body=t+'\n\n---\nManna Version '+APPV+' · '+navigator.userAgent;
+    var body=t+'\n\n---\nManna Version '+APPNAME+' (build '+APPV+') · '+navigator.userAgent;
     location.href='mailto:themorningfallcorp@gmail.com?subject='+encodeURIComponent('Manna '+(TESTV?'test version ':'')+'feedback: '+k)+'&body='+encodeURIComponent(body);
     toast('Opening your email app.');
   },
@@ -9033,7 +9044,7 @@ var ACT={
   sburn:function(){S.showBurn=true;$('#sg-burn').checked=true},
   sfdiscard:function(){var w=sessW();if(w)w.ex.forEach(function(e,i){delete S.sets[w.id+'|'+i]});S.sess=null;S.rest=null;S.cancelAsk=false;modalHide($('#shortm'));syncSched();toast('Workout not saved.');location.hash='workouts'},
   expjson:function(){S.bkAt=Date.now();var o={};Object.keys(S).forEach(function(k){if(PSKIP.indexOf(k)<0&&k!=='_mt')o[k]=S[k]});o.meals=S.meals;o.mealsD=todayStamp();var est=[];try{est=JSON.parse(localStorage.getItem('manna.est.v1')||'[]')}catch(e){}
-    dlFile('manna-data-'+todayStamp()+'.json',JSON.stringify({app:'Manna',version:APPV,exported:new Date().toISOString(),data:o,foods:est},null,2),'application/json');toast('Your data is downloading.')},
+    dlFile('manna-data-'+todayStamp()+'.json',JSON.stringify({app:'Manna',version:APPV,versionName:APPNAME,exported:new Date().toISOString(),data:o,foods:est},null,2),'application/json');toast('Your data is downloading.')},
   expcsv:function(){var rows=[['Date','Workout','Type','Minutes','Sets','Volume','Unit','Exercise','Set','Weight','Reps or time']];
     S.hist.slice().sort(function(a,b){return a.ts-b.ts}).forEach(function(h){var dt=new Date(h.ts||h.at||0),d=isNaN(dt)?'':dt.getFullYear()+'-'+('0'+(dt.getMonth()+1)).slice(-2)+'-'+('0'+dt.getDate()).slice(-2)+' '+('0'+dt.getHours()).slice(-2)+':'+('0'+dt.getMinutes()).slice(-2),base=[d,h.name,CATS[h.cat]||h.cat||'',Math.round((h.ms||0)/60000),h.sets||0,Math.round(h.vol||0),h.unit||''];
       if(h.log&&h.log.length)h.log.forEach(function(l){(l.s||[]).forEach(function(x,i){rows.push(base.concat([l.n,i+1,x.w||'',x.r||'']))})});else rows.push(base.concat(['','','','']))});
@@ -9559,7 +9570,7 @@ function apCheck(){
 function apHide(){AP.login=false;modalHide($('#ap'));document.body.classList.remove('modal-open');S.acctAsked=true}
 Object.assign(ACT,{
   uprelaunch:function(){try{if(typeof syncNow==='function'&&signedIn())syncNow()}catch(e){}setTimeout(function(){location.reload()},300)},
-  upcheck:function(){UPV.busy=true;upPaint();fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){UPV.latest=+j.v||0;UPV.at=Date.now();UPV.busy=false;upPaint();toast(upNew()?'Version '+UPV.latest+' is ready. Tap Update now.':'You\'re on the latest version.')}).catch(function(){UPV.busy=false;upPaint();toast('Couldn\'t check for updates. Check your connection.')})},
+  upcheck:function(){UPV.busy=true;upPaint();fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){UPV.latest=+j.v||0;UPV.name=j.name?String(j.name):'';UPV.at=Date.now();UPV.busy=false;upPaint();toast(upNew()?'Version '+upName()+' is ready. Tap Update now.':'You\'re on the latest version.')}).catch(function(){UPV.busy=false;upPaint();toast('Couldn\'t check for updates. Check your connection.')})},
   gfx:function(b){var v=b.dataset.k;try{localStorage.setItem('manna.gfx.v1',v)}catch(e){}gfxApply(v);toast('Graphics set to '+b.textContent+'.')},
   uplater:function(){UPV.later=UPV.shown;modalHide($('#up'))},
   apclose:function(){apHide()},
@@ -10163,7 +10174,7 @@ if($('#more-list'))$('#more-list').innerHTML='<h3 class="eyebrow" style="margin-
 var NAVIC={settings:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>'};
 function navIcon(g){if(NAVIC[g[0]])return NAVIC[g[0]];var t=null;try{g[2].some(function(v){t=document.querySelector('#tabs [data-tab="'+v+'"] svg');return !!t})}catch(e){}return t?t.outerHTML:''}
 $('#nav').innerHTML=GROUPS.map(function(g){return '<a href="#'+g[2][0]+'" data-group="'+g[0]+'"><span class="nic" aria-hidden="true">'+navIcon(g)+'</span>'+g[1]+'</a>'}).join('');
-(function(){var f=document.createElement('div');f.className='side-foot';f.innerHTML='<span>Manna</span><span><button type="button" data-act="landopen">About</button> \u00b7 <button type="button" data-act="landopen" data-k="ld-privacy">Privacy</button></span>';var sd=document.querySelector('.side');if(sd)sd.appendChild(f)})();
+(function(){var f=document.createElement('div');f.className='side-foot';f.innerHTML='<span>Manna '+APPNAME+'</span><span><button type="button" data-act="landopen">About</button> \u00b7 <button type="button" data-act="landopen" data-k="ld-privacy">Privacy</button></span>';var sd=document.querySelector('.side');if(sd)sd.appendChild(f)})();
 
 /* ---------- Swipe pages: Workouts and Settings ----------
    Native scroll-snap does the swiping (smooth on every phone). On top of it the
@@ -10458,12 +10469,13 @@ if(window.ResizeObserver){var dvRO=new ResizeObserver(function(){dvPaint()});$$(
 /* ---------- New version available ----------
    version.json on the server always holds the newest version number. If it is newer than
    this copy of the app, ask the person to relaunch so they get it. */
-var UPV={later:0,shown:0,latest:0,at:0,busy:false};
+var UPV={later:0,shown:0,latest:0,name:'',at:0,busy:false};
+function upName(){return UPV.name||vName(UPV.latest)}
 function upNew(){return !!UPV&&UPV.latest>+APPV}
 function upPaint(){if(!UPV)return;
-  var c=$('#t-upd');if(c){c.hidden=!upNew();if(upNew())c.innerHTML='<span class="updot" aria-hidden="true"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5"/></svg><span>Update to Version '+UPV.latest+'</span>'}
+  var c=$('#t-upd');if(c){c.hidden=!upNew();if(upNew())c.innerHTML='<span class="updot" aria-hidden="true"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5"/></svg><span>Update to Version '+esc(upName())+'</span>'}
   var b=$('#upd-body');if(!b)return;
-  var h='<div class="kv"><span>This device</span><span class="mono">Version '+esc(APPV)+'</span></div><div class="kv"><span>Latest</span><span class="mono">'+(UPV.latest?'Version '+UPV.latest:'Not checked yet')+'</span></div>'
+  var h='<div class="kv"><span>This device</span><span class="mono">Version '+esc(APPNAME)+'</span></div><div class="kv"><span>Latest</span><span class="mono">'+(UPV.latest?'Version '+esc(upName()):'Not checked yet')+'</span></div>'
     +(upNew()?'<p class="note warn small">A newer version is ready. Update to get the latest features and fixes. Your data stays as it is.</p><div class="row"><button class="btn primary" data-act="uprelaunch">Update now</button></div>'
       :'<p class="small muted">'+(UPV.busy?'Checking…':UPV.latest?'You\'re up to date'+(UPV.at?' · checked '+fmtT(new Date(UPV.at).toTimeString().slice(0,5)):'')+'.':'')+'</p><div class="row"><button class="btn" data-act="upcheck"'+(UPV.busy?' disabled':'')+'>Check for updates</button></div>');
   if(b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h}
@@ -10471,11 +10483,11 @@ function upPaint(){if(!UPV)return;
 function upCheck(){
   if(location.protocol==='file:')return;
   fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
-    var v=+j.v||0;UPV.latest=v;UPV.at=Date.now();upPaint();if(v<=+APPV||v===UPV.later||v===UPV.shown)return;
+    var v=+j.v||0;UPV.latest=v;UPV.name=j.name?String(j.name):'';UPV.at=Date.now();upPaint();if(v<=+APPV||v===UPV.later||v===UPV.shown)return;
     if(!$('#wn').hidden||!$('#ap').hidden||($('#onb')&&!$('#onb').hidden)||(typeof TS!=='undefined'&&TS.on)){setTimeout(upCheck,20000);return}
     UPV.shown=v;
     $('#up-card').innerHTML='<div class="upic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5"/></svg></div>'
-      +'<h3 id="up-t">A new version of Manna is ready</h3><p class="small muted">Version '+v+' is out. You\'re on Version '+esc(APPV)+'. Relaunch to update. Your data stays as it is.</p>'
+      +'<h3 id="up-t">A new version of Manna is ready</h3><p class="small muted">Version '+esc(upName())+' is out. You\'re on Version '+esc(APPNAME)+'. Relaunch to update. Your data stays as it is.</p>'
       +'<div class="row"><button class="btn primary" data-act="uprelaunch">Relaunch now</button><button class="btn" data-act="uplater">Later</button></div>';
     modalOpen($('#up'));
   }).catch(function(){});
