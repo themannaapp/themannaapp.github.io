@@ -3652,7 +3652,7 @@ html body:not(#_) #e-quick #l-voice.btn{background:color-mix(in srgb,var(--accen
 <section class="ld-sec" id="ld-fit"><div class="ld-w ld-feat"><div><div class="ld-eye">Fitness</div><h2>Train with a plan, see it add up</h2><p>Pick a workout or build your own, then follow it set by set with a rest timer. Your history shows the work you've put in.</p><ul class="ld-list"><li><div>Workouts and routines <span>for the gym, home or a run</span></div></li><li><div>A weekly schedule <span>so you know what today is for</span></div></li><li><div>Rest timer and workout timer <span>that run while you lift</span></div></li><li><div>History by week, month and year <span>so you can see your time trained</span></div></li></ul></div><div class="ld-duo"><figure class="ld-laptop sm"><div class="ld-lscreen"><img src="img/lap-fit.webp" width="1280" height="800" alt="Manna's workout history on a computer, in the Still theme" loading="lazy"></div><div class="ld-lbase"></div></figure><div class="ld-phone sm ld-phx"><img src="img/ph-fit.webp" width="450" height="1032" alt="Manna's Stats page on a phone, in the Ember theme" loading="lazy"></div></div><div hidden></div></div></section>
 <section class="ld-sec" id="ld-plans"><div class="ld-w"><div class="ld-eye">Free and Pro</div><h2>Free means free</h2><p>Logging food and workouts, the Bible, friends and AI food logging are all free, with no time limit. Pro is for when you want more: deeper insights, plans made for you and every theme.</p><div class="ld-plans"><div class="ld-plan"><h3>Free <span class="tag">Always</span></h3><div class="pr">$0</div><ul class="ld-list"><li><div>Log food and workouts</div></li><li><div>Type or say food, and AI adds it</div></li><li><div>Barcode scanning and saved meals</div></li><li><div>Verse of the day and the full Bible</div></li><li><div>Bible help with AI <span>explain a chapter, devotionals, reading plans</span></div></li><li><div>5 AI uses a day</div></li><li><div>Friends, groups and cheers</div></li><li><div>Workout and rest timers, the last 30 days of history</div></li><li><div>4 themes</div></li></ul></div><div class="ld-plan"><h3>Pro <span class="tag soon" id="ldProTag">Coming soon</span></h3><div class="pr" id="ldProPrice"><small>Not on sale yet</small></div><ul class="ld-list"><li><div>Unlimited AI uses <span>free gets 5 a day</span></div></li><li><div>Unlimited food photos <span>snap a meal and AI logs it</span></div></li><li><div>Progress charts <span>strength and weight over time</span></div></li><li><div>Food trends <span>see your eating patterns by week and month</span></div></li><li><div>A weekly recap written for you <span>what went well and what to try next</span></div></li><li><div>Meal plans and grocery lists <span>built around your targets</span></div></li><li><div>AI goal plans and weekly schedules <span>for cutting, bulking or staying steady</span></div></li><li><div>Training-day and rest-day targets <span>eat more when you train, less when you rest</span></div></li><li><div>Import recipes from a link <span>and fix any food with AI</span></div></li><li><div>Compare workouts <span>side by side, to see what improved</span></div></li><li><div>All 14 themes and every music mood</div></li><li><div>Unlimited saved routines <span>and up to 3 schedules</span></div></li></ul></div></div></div></section>
 <section class="ld-sec" id="ld-faq"><div class="ld-w"><div class="ld-eye">Questions</div><h2>Good to know</h2><div class="ld-faq">
-<details><summary>Is Manna free?</summary><p>Yes. Logging food, workouts, reading the Bible and Bible help with AI are free. Pro is coming later for extras.</p></details>
+<details><summary>Is Manna free?</summary><p>Yes. Logging food, workouts, reading the Bible and Bible help with AI are free, with no time limit. Pro adds extras if you want more.</p></details>
 <details><summary>Do I need an account?</summary><p>No. You can start straight away and everything is saved on your device. Sign in if you want automatic backup and to use Manna on more than one device.</p></details>
 <details><summary>How do I put Manna on my phone?</summary><p>Open Manna in Safari on iPhone or Chrome on Android, then choose Add to Home Screen. It opens full screen like any other app.</p></details>
 <details><summary>Is Manna medical or nutrition advice?</summary><p>No. Calorie and nutrient numbers are estimates to help you notice patterns. Talk to a doctor or dietitian about medical conditions, pregnancy or big changes to how you eat or train.</p></details>
@@ -5126,6 +5126,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+ {v:221,d:'Dec 7, 2026',t:'Portrait and landscape, side by side',s:['In landscape, the sidebar steps aside during a workout so the workout gets the whole screen.','On a phone turned sideways, the whole workout card fits on screen, Log set included.','On phones turned sideways and tablets held upright, the bottom bar and page tabs are the same neat size as on phones and computers.','Before you start: sets, reps, weight and Bodyweight sit on one row on wider screens, Cancel and Start workout stay on the right, and Back to top no longer covers them.','Faith tabs are the same size and height as the Fitness and Fuel tabs.','History and Diary have the same calm empty boxes as the rest of Manna, and Diary no longer says Nothing logged yet twice.','Smaller touches: matching button sizes in Diary and Import a routine, an even Saved, Create, Templates and Search switch, a red outline on −250 mL, and an up-to-date answer about Pro in the questions.']},
  {v:220,d:'Dec 7, 2026',t:'A tidier, more consistent Manna',s:['Every button, search box and Pro card now uses the Manna font, and disabled buttons finally look disabled.','Colors follow your theme everywhere: the quick add +, the You have Pro badge, Goal met and BMI pills, switches and the Bible\'s red letters are all easy to read on dark themes.','Reminders use the same on and off switches as the rest of Settings, and the Look tab\'s pickers fit on one line.','Stats counts this week from Monday, the same as Schedule and History, and its goal line sits where it should.','The workout player stays fully dark on light themes, and Skip rest is green like the other player buttons.','Friends: names in groups and requests no longer squeeze into a column, and avatars match your theme.','Popups close the same way, sit flat on the bottom of phones, and toasts no longer cover them on computers.','Empty states share one look, and the words match: Sign in, saved workouts and Fuel everywhere.']},
  {v:219,d:'Dec 7, 2026',t:'Manna Pro logo in your colors',s:['The Manna Pro logo now matches your theme: the wordmark uses your theme\'s text color on light and dark themes, with no black box around it.']},
  {v:218,d:'Dec 7, 2026',t:'A cleaner Pro screen',s:['The Manna Pro screen is simpler: six things Pro adds, then Yearly, Monthly and Lifetime as clear rows with the price beside each one.','The full Free and Pro comparison is still there. Tap Compare Free and Pro to open it.','Shorter fine print, and a Close button in the corner.']},
@@ -5538,7 +5539,7 @@ function onbInput(e){
   o.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();e.target.blur();if(ONB.step!==4&&e.target.id!=='onb-wq')ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='220';
+var heroLast='',APPV='221';
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
 function renderToday(){
   renderHeroArt();
@@ -6816,7 +6817,7 @@ function renderMeals(){
   ms.forEach(function(m){T.kcal+=m.n.kcal;T.p+=m.n.p;T.c+=m.n.c;T.f+=m.n.f});
   var mh=sw+'<div class="row spread"><h3>'+(ms.length?ms.length+' item'+(ms.length>1?'s':'')+' logged':'Nothing logged yet')+'</h3>'+(ms.length?'':'<a class="btn sm primary" href="#eat">Log food</a>')+'</div><div class="msum">'+(X('water')?'<div class="mtop">'+bigRing(totals().kcal,targets().kcal,'')+waterGauge()+'</div>'+targetRings(totals(),targets()):todayRings(''))+'</div>';
   if($('#m-sum').dataset.h!==mh){$('#m-sum').dataset.h=mh;$('#m-sum').innerHTML=mh}
-  $('#m-list').innerHTML=ms.length?ms.map(function(m){return '<li>'+sdWrap('<button type="button" class="mrow" data-act="mealinfo" data-id="'+esc(m.k||m.id)+'"><span class="memo">'+esc(mealEmoji(m))+'</span><span class="mname">'+esc(m.name)+partsLine(m)+'<small>'+esc(fmtT(m.t))+'</small></span><span class="mkc">'+kc(Math.round(m.n.kcal))+' kcal</span></button>','delmeal',String(m.k||m.id),m.name)+'</li>'}).join(''):'<li><span class="muted small">Nothing logged yet.</span></li>';
+  $('#m-list').innerHTML=ms.length?ms.map(function(m){return '<li>'+sdWrap('<button type="button" class="mrow" data-act="mealinfo" data-id="'+esc(m.k||m.id)+'"><span class="memo">'+esc(mealEmoji(m))+'</span><span class="mname">'+esc(m.name)+partsLine(m)+'<small>'+esc(fmtT(m.t))+'</small></span><span class="mkc">'+kc(Math.round(m.n.kcal))+' kcal</span></button>','delmeal',String(m.k||m.id),m.name)+'</li>'}).join(''):'<li class="dempty pol-empty">Meals you log show up here, with the time.</li>';
 }
 /* Version 164: saved meals look like foods in the food list: icon, name, what is in it, numbers. Tap to open, + to log it straight away. */
 var WPREV=null;
@@ -7777,7 +7778,7 @@ window.addEventListener('hashchange',function(){if(/history/.test(location.hash)
 function hperBind(){var sc=$('#hpscroll');if(!sc)return;if(!sc._b){sc._b=1;var tk=0;sc.addEventListener('scroll',function(){if(tk)return;tk=requestAnimationFrame(function(){tk=0;var i=Math.round(sc.scrollLeft/Math.max(1,sc.clientWidth));if(i!==HPER_I){HPER_I=i;$$('.hptabs [data-act=hper]').forEach(function(b,j){b.setAttribute('aria-selected',String(j===i))})}})},{passive:true})}
   if(!sc._pos&&sc.clientWidth>0){var want=HPER_I*sc.clientWidth;sc.scrollLeft=want;if(Math.abs(sc.scrollLeft-want)<2)sc._pos=1}}
 function renderHistory(){
-  if(!S.hist.length){$('#hs-body').dataset.h='';$('#hs-body').innerHTML='<div class="card stack hempty"><h3>No workouts yet</h3><p class="muted">Finished workouts show up here.</p><div class="row"><a class="btn primary" href="#workouts" style="text-decoration:none">Find a workout</a></div></div>';return}
+  if(!S.hist.length){$('#hs-body').dataset.h='';$('#hs-body').innerHTML='<div class="card stack"><div class="stack hempty"><div class="sempty-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></div><h3>No workouts yet</h3><p class="muted">Finished workouts show up here.</p><div class="row"><a class="btn primary" href="#workouts" style="text-decoration:none">Find a workout</a></div></div></div>';return}
   var H=S.hist.slice().sort(function(a,b){return b.ts-a.ts}),ws=weekStart().getTime(),wk=H.filter(function(h){return h.ts>=ws});
   var ms=wk.reduce(function(a,h){return a+(h.ms||0)},0),vol=wk.reduce(function(a,h){return a+(h.vol||0)},0),kc=wk.reduce(function(a,h){return a+(h.kcal||0)},0);
   var h=histPeriods(H);
@@ -7951,7 +7952,7 @@ function domMorph(a,b){
 function fxFit(){var f=$('#wfeed'),de=document.documentElement;if(!f||!document.body.classList.contains('fitmode')){de.style.removeProperty('--wfh');return}
   var vh=(window.visualViewport&&window.visualViewport.height)||window.innerHeight,top=f.getBoundingClientRect().top+(window.scrollY||0),
       sb=parseFloat(getComputedStyle(de).getPropertyValue('--sab'))||0,h=Math.round(vh-top-Math.max(14,sb+8));
-  if(h>320){var v=h+'px';if(de.style.getPropertyValue('--wfh')!==v)de.style.setProperty('--wfh',v)}}
+  if(h>200){var v=h+'px';if(de.style.getPropertyValue('--wfh')!==v)de.style.setProperty('--wfh',v)}}
 (function(){var t=0;function on(){clearTimeout(t);t=setTimeout(function(){try{fxFit()}catch(e){}},120)}
   window.addEventListener('resize',on,{passive:true});window.addEventListener('orientationchange',on,{passive:true});if(window.visualViewport)window.visualViewport.addEventListener('resize',on,{passive:true})})();
 /* Very short workouts (under 20 seconds) are often a mis-tap: ask before saving them */
@@ -11381,4 +11382,60 @@ html body:not(#_) #tour-card .tour-btns #tour-back{order:0}
 html body:not(#_) #tour-card .tour-btns #tour-next{order:1}
 html body:not(#_) #land .ld-end h2{font:500 clamp(1.9rem,4.4vw,2.8rem)/1.08 var(--f-display);margin:.5rem auto .9rem}
 html body:not(#_) #land .ld-end p{color:var(--muted)}
+</style>
+<style id="v221-ui">/* ===== v221: portrait and landscape consistency pass ===== */
+/* 1 Landscape: during a workout the sidebar steps aside and the workout gets the whole screen */
+@media (orientation:landscape) and (min-width:861px){
+  html body.fitmode:not(#_) .shell{grid-template-columns:minmax(0,1fr)!important;max-width:1100px}
+  html body.fitmode:not(#_) .side{display:none!important}
+}
+/* 2 Phone landscape workout: shorter header so the whole card, Log set included, fits on screen */
+@media (orientation:landscape) and (max-height:500px){
+  html body.fitmode:not(#_) .fxtop{padding-block:0 .2rem;margin-bottom:.25rem}
+  html body.fitmode:not(#_) .fxclock .y{font-size:1.6rem}
+  html body.fitmode:not(#_) main{padding-top:4px!important}
+  html body.fitmode:not(#_) .shell{padding-top:6px!important}
+  html body.fitmode:not(#_) .wfeed{height:calc(100svh - 72px)!important;min-height:0!important}
+  html body.fitmode:not(#_) .wslide .setform{margin-top:.4rem}
+}
+/* 3 Phone landscape and tablet portrait: the bottom bar is the same centred pill as on phones, not a full-width strip */
+@media (max-width:860px){
+  html body:not(#_) .tabs{left:50%!important;right:auto!important;width:min(480px,calc(100% - 28px));transform:translateX(-50%)}
+  /* 4 page tabs (Workouts, Schedule… and Daily, Saved…) keep the same width as on computers */
+  html body:not(#_) :is(.subnav,.sctabs){max-width:560px!important}
+  /* 18 Faith tabs line up with the Fitness and Fuel tabs on phones too */
+  html body:not(#_) #v-scripture .sctabs{margin-top:10px!important}
+}
+@media (orientation:landscape) and (max-width:860px){
+  html body:not(#_) .tabs a,html body:not(#_) .tabs button{min-height:40px}
+  /* 5 Before you start: Cancel and Start workout sit just above the smaller bottom bar */
+  html body:not(#_) #v-session .card>.row.spread:last-child:has(.btn.primary){bottom:calc(env(safe-area-inset-bottom,0px) + 66px)}
+}
+/* 6 Before you start on wider screens: sets, reps, weight and Bodyweight on one row, as on phones */
+@media (min-width:700px){
+  html body:not(#_) #v-session .ex.exb .setform{grid-template-columns:repeat(3,96px) auto;align-items:end}
+}
+/* 7 Back to top never covers Cancel and Start workout */
+body:has(#v-session:not([hidden]) [data-act=pstart]) #totop{display:none!important}
+/* 8 Faith tabs are the same height as the Fitness and Fuel tabs */
+html body:not(#_) .sctabs .sctab{min-height:0!important;padding-block:8px!important}
+/* 9 …and sit at the same height on tablets and computers */
+@media (min-width:861px){html body:not(#_) .sctabs{margin-top:0!important}}
+/* 10 History's empty state: the same dashed box with an icon as Workouts and Schedule */
+html body:not(#_) #hs-body .hempty .sempty-ic{display:grid;place-items:center}
+html body:not(#_) #hs-body .hempty .sempty-ic svg{width:40px;height:40px;color:var(--accent)}
+/* 11 Diary: an empty list shows a calm dashed box instead of a second "Nothing logged yet" */
+html body:not(#_) #m-list>li.dempty{list-style:none;border-bottom:0}
+/* 13 Diary on wider screens: the list card is only as tall as what is in it */
+@media (min-width:861px){html body:not(#_) #v-meals>.card{align-self:start}}
+/* 14 Diary day arrows match the other small round buttons */
+html body:not(#_) #m-sum .btn.sm{min-height:40px;min-width:40px}
+/* 15 Import a routine: buttons the same height as every other button */
+html body:not(#_) :is([data-act=ntparse],[data-act=ntsample],label[for=nt-file]).btn{min-height:40px;height:auto;padding-block:.5rem}
+/* 17 Drink: taking water away uses the calm red outline, like every other remove button */
+html body:not(#_) #v-drink .chip[data-act=wadd][data-d^="-"]{color:#ff453a!important;border:1px solid color-mix(in srgb,#ff453a 45%,transparent)!important;background:transparent!important;box-shadow:none!important}
+/* 19 Before you start: when the footer wraps on a phone, Cancel and Start workout stay on the right, as on wider screens */
+html body:not(#_) #v-session .card>.row.spread:last-child>.row:last-child:has(.btn.primary){margin-left:auto}
+/* 20 Saved, Create, Templates and Search share the switch evenly on tablets and computers, as they do on phones */
+html body:not(#_) .swdots .swdot{flex:1 1 0;justify-content:center;text-align:center}
 </style>
