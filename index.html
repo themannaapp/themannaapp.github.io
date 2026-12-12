@@ -3706,7 +3706,7 @@ html body:not(#_) #e-quick #l-voice.btn{background:color-mix(in srgb,var(--accen
           <p class="tw-eye">Today's word</p>
           <p class="verse" id="t-verse"></p>
           <p class="ref" id="t-ref"></p>
-          <a class="rd" id="t-read" href="#scripture" data-act="bbgo">Read the chapter ›</a>
+          <div class="tw-acts"><a class="rd" id="t-read" href="#scripture" data-act="bbgo">Read the chapter ›</a><button type="button" class="tw-share" id="t-share" data-act="vshare" aria-label="Share today's verse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V4M8 7.5 12 3.5l4 4M7 11H6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1"/></svg><span>Share</span></button></div>
           <p class="date" id="t-date"></p>
         </div>
       </div>
@@ -4236,7 +4236,7 @@ var VERSES=[
  {id:'phil',ref:'Philippians 4:13',t:'I can do all things through Christ which strengtheneth me.'},
  {id:'isa',ref:'Isaiah 40:31',t:'But they that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles; they shall run, and not be weary; and they shall walk, and not faint.'},
  {id:'mt',ref:'Matthew 11:28',t:'Come unto me, all ye that labour and are heavy laden, and I will give you rest.'},
- {id:'ps127',ref:'Psalm 127:2',t:'It\'s vain for you to rise up early, to sit up late, to eat the bread of sorrows: for so he giveth his beloved sleep.'},
+ {id:'ps127',ref:'Psalm 127:2',t:'It is vain for you to rise up early, to sit up late, to eat the bread of sorrows: for so he giveth his beloved sleep.'},
  {id:'ps147',ref:'Psalm 147:3',t:'He healeth the broken in heart, and bindeth up their wounds.'},
  {id:'ecc',ref:'Ecclesiastes 9:7',t:'Go thy way, eat thy bread with joy, and drink thy wine with a merry heart; for God now accepteth thy works.'},
  {id:'cor',ref:'1 Corinthians 6:20',t:'For ye are bought with a price: therefore glorify God in your body, and in your spirit, which are God\'s.'},
@@ -4367,7 +4367,7 @@ function webLoad(){
   try{
     loadData('data/web-3216f216be.bin').then(function(j){
       webLoad.on=2;WEBB=j;Object.keys(j).forEach(function(b){WNAMES[b.toLowerCase()]=b});WNAMES['psalm']='Psalms';refresh();
-    }).catch(function(){webLoad.on=0});
+    }).catch(function(){webLoad.on=0;webLoad.bad=1;refresh()});
   }catch(e){webLoad.on=0}
 }
 /* Words of Jesus in red (red-letter edition), from the publisher's BSB red-letter markup */
@@ -4414,8 +4414,13 @@ function renderHeroVerse(){
   var v=S.votd,vt=verseText(v.ref),th=currentTheme(),V=ver(),verse=$('#t-verse'),ref=$('#t-ref');
   /* Version 203: Read the chapter opens the chapter of today's verse, scrolled to the verse */
   var rdb=$('#t-read');if(rdb&&v&&v.ref){rdb.dataset.ref=v.ref;rdb.setAttribute('aria-label','Read '+String(v.ref).replace(/:.*/,'')+', the chapter of today\'s verse')}
-  if(vt){verse.textContent=qt(vt.text);verse.className='verse'+(vt.text.length>110?' long':'');ref.textContent='— '+v.ref}
-  else{verse.textContent=v.ref;verse.className='verse ref-only';ref.textContent='— Verse of the day'}
+  /* 1.1: no BSB file on this device (offline first run or an older browser), so show the King James text we carry for the fallback verses */
+  if(!vt&&!WEBB&&(webLoad.bad||typeof DecompressionStream==='undefined')&&KJV[refKey(v.ref)])vt={text:KJV[refKey(v.ref)],label:'KJV'};
+  var shb=$('#t-share');if(shb){shb.dataset.ref=v.ref;shb.hidden=!vt}
+  if(rdb&&v&&v.ref){var rdl='Read '+String(v.ref).replace(/:.*/,'')+' ›';if(rdb.dataset.l!==rdl){rdb.dataset.l=rdl;rdb.textContent=rdl}}
+  var vh=vt?(vt.label+'|'+vt.text):'';if(verse.dataset.vh===v.ref+'|'+vh){}else{verse.dataset.vh=v.ref+'|'+vh;
+  if(vt){var n=vt.text.length;verse.textContent=qt(vt.text);verse.className='verse q'+(n>110?' long':'')+(n>220?' xlong':'');ref.innerHTML='<cite class="tw-cite">'+esc(v.ref)+'</cite><abbr class="tw-tr" title="'+(vt.label==='KJV'?'King James Version':'Berean Standard Bible')+'">'+esc(vt.label)+'</abbr>'}
+  else{verse.textContent=v.ref;verse.className='verse ref-only';ref.innerHTML='<span class="tw-cite">Verse of the day</span>'}}
   $('#t-date').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
   var q=verseText('1 Corinthians 10:31');
   $('#vs-text').textContent=q?qt(q.text):'1 Corinthians 10:31';$('#vs-ref').textContent=q?'— 1 Corinthians 10:31':'— 1 Corinthians 10:31';
@@ -8953,7 +8958,7 @@ var ACT={
   vfclear:function(){VFS.topic=null;var q=$('#vf-q');if(q)q.value='';var o=$('#vf-out');if(o)o.dataset.k=''},
   sctab:function(b){var k=b.dataset.k;if(['feed','saved','bible','find','notes'].indexOf(k)<0)return;S.sctab=k;VF.key='';window.scrollTo(0,0)},
   vsave:function(b){var on=vfToggle(b.dataset.ref);toast(on?'Saved to your verses.':'Removed from saved verses.')},
-  vshare:function(b){var ref=b.dataset.ref,t=webLookup(ref)||'',msg=qt(t)+' ('+ref+', BSB)';
+  vshare:function(b){var ref=b.dataset.ref,w=webLookup(ref),k=!w&&KJV[refKey(ref)],t=w||k||'',msg=t?qt(t)+' ('+ref+', '+(k?'KJV':'BSB')+')':ref;
     if(navigator.share){navigator.share({text:msg}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(msg).then(function(){toast('Verse copied.')},function(){toast('Couldn\'t copy the verse.')})}else toast('Sharing isn\'t available on this device.')},
   bbgo:function(b){
     var ref=String(b.dataset.ref||'').replace(/[–—]/g,'-'),m=ref.match(/^(.+?)\s+(\d{1,3}):(\d{1,3})(?:-(\d{1,3}))?/),bk=m&&WNAMES[m[1].toLowerCase()];
@@ -11644,6 +11649,34 @@ new MutationObserver(q).observe(v,{childList:true,attributes:true,attributeFilte
 <!--/v11:a06-->
 <!--v11-sep-->
 <!--v11:a07-->
+<style id="v11-a07">
+/* 1.1 Today's word: verse typography, reference, translation label, actions */
+#v-today .tw-acts{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:.7rem}
+#v-today .tw-share[hidden]{display:none!important}
+html body:not(#_) #v-today .hero .verse{font-kerning:normal;font-variant-ligatures:common-ligatures;font-variant-numeric:lining-nums;hyphens:manual;overflow-wrap:break-word;max-width:30em;text-wrap:pretty}
+html:not(.toon) body:not(#_) #v-today .hero .verse.q{font-size:clamp(1.3rem,5.6vw,1.52rem)!important;line-height:1.32!important;letter-spacing:.003em}
+html:not(.toon) body:not(#_) #v-today .hero .verse.q.long{font-size:clamp(1.18rem,4.9vw,1.36rem)!important;line-height:1.34!important}
+html:not(.toon) body:not(#_) #v-today .hero .verse.q.xlong{font-size:clamp(1.08rem,4.5vw,1.22rem)!important;line-height:1.38!important}
+/* the opening quote mark hangs in the margin so the words line up with the label above */
+html body:not(#_) #v-today .hero .verse.q{text-indent:-.36em}
+@supports (hanging-punctuation:first){html body:not(#_) #v-today .hero .verse.q{text-indent:0;hanging-punctuation:first allow-end}}
+html body:not(#_) #v-today .hero .verse.ref-only{font-variant-numeric:lining-nums}
+/* reference: a short rule instead of a dash, then the translation */
+html:not(.toon) body:not(#_) #v-today .hero .ref{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem .55rem;margin:.75rem 0 0!important;font:600 .95rem/1.2 var(--f-ui)!important;letter-spacing:.01em!important;opacity:1;color:color-mix(in srgb,var(--ink) 82%,transparent)!important}
+html:not(.toon) body:not(#_) #v-today .hero .ref::before{content:"";flex:none;width:1.1rem;height:1.5px;border-radius:2px;background:color-mix(in srgb,var(--accent) 60%,var(--ink));opacity:.7}
+#v-today .hero .tw-cite{font-style:normal;font-variant-numeric:tabular-nums}
+#v-today .hero .tw-tr{font:600 .66rem/1 var(--f-ui);letter-spacing:.09em;text-decoration:none;cursor:help;padding:.26rem .42rem .22rem;border-radius:99px;border:1px solid color-mix(in srgb,currentColor 28%,transparent);opacity:.72}
+/* actions */
+html body:not(#_) #v-today .hero .tw-acts .rd{margin:0!important;align-self:auto}
+html:not(.toon) body:not(#_) #v-today .hero .tw-share{display:inline-flex;align-items:center;gap:.4rem;min-height:36px;padding:0 .8rem;border-radius:99px;border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);background:transparent;color:var(--accent);font:600 var(--t-sm,.88rem) var(--f-ui);cursor:pointer;-webkit-tap-highlight-color:transparent}
+html:not(.toon) body:not(#_) #v-today .hero .tw-share:hover{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+#v-today .hero .tw-share:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#v-today .hero .tw-share svg{width:16px;height:16px;flex:none}
+/* very small phones: let the verse use the full width and keep buttons tappable */
+@media (max-width:360px){html:not(.toon) body:not(#_) #v-today .hero .verse.q.xlong{font-size:1.04rem!important;line-height:1.4!important}html:not(.toon) body:not(#_) #v-today .hero .tw-share span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+/* desktop: a touch larger, with a comfortable line length */
+@media (min-width:861px){html:not(.toon) body:not(#_) #v-today .hero .verse.q{font-size:1.62rem!important;max-width:28em}html:not(.toon) body:not(#_) #v-today .hero .verse.q.long{font-size:1.42rem!important}html:not(.toon) body:not(#_) #v-today .hero .verse.q.xlong{font-size:1.24rem!important}}
+</style>
 <!--/v11:a07-->
 <!--v11-sep-->
 <!--v11:a08-->
