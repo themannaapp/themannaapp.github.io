@@ -5442,7 +5442,7 @@ function welcomeThenTour(){
 function tourAlign(r){var c=$('#tour-card');if(!c)return;if(!r||innerWidth<900){c.style.left='';c.style.right='';return}
   var cw=Math.min(520,innerWidth-24),cx=r.left+r.width/2,l=Math.max(12,Math.min(innerWidth-cw-12,cx-cw/2));c.style.left=l+'px';c.style.right='auto';c.style.width=cw+'px'}
 /* 1.1: "Start here" on Home for the first days: three first steps (log a meal, a short workout, today's verse) that tick off as they happen */
-function startSteps(){var L=[],ref='';try{ref=($('#t-ref')||{}).textContent.replace(/^[\s—–-]+/,'').trim()}catch(e){}
+function startSteps(){var L=[],ref='';try{var rc=$('#t-ref').cloneNode(true);$$('.tw-tr',rc).forEach(function(x){x.remove()});ref=rc.textContent.replace(/^[\s—–-]+/,'').trim()}catch(e){}
   var meal=(S.meals||[]).length>0||Object.keys(S.foodDays||{}).length>0,wk=(S.hist||[]).some(function(h){return h&&!h.sample});
   if(focusOn('food'))L.push({k:'meal',h:'#eat',t:'Log your first meal',s:'Type it, say it, snap it or scan it.',d:meal,ic:'<path d="M6 3v6.5a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3M8 3v18M17.5 21V3c-2 0-3.5 2.6-3.5 6.5S15.5 15 17.5 15"/>'});
   if(focusOn('fit'))L.push({k:'fit',h:'#workouts',t:'Try a short workout',s:'Pick one that fits your day. Even 10 minutes counts.',d:wk,ic:'<path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/>'});
