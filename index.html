@@ -3714,6 +3714,7 @@ html body:not(#_) #e-quick #l-voice.btn{background:color-mix(in srgb,var(--accen
           <p class="date" id="t-date"></p>
         </div>
       </div>
+      <div id="t-tag"></div>
       <div id="t-reorder"></div>
       <div id="t-bk"></div>
       <div class="actions" data-w="actions"><h3 class="yd-h">Your day</h3>
@@ -4166,6 +4167,7 @@ html body:not(#_) #e-quick #l-voice.btn{background:color-mix(in srgb,var(--accen
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="mpro-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ef2b4"/><stop offset=".5" stop-color="#5aa8ff"/><stop offset="1" stop-color="#a47bff"/></linearGradient></defs></svg>
 <div class="modal" id="prom" role="dialog" aria-modal="true" aria-labelledby="prom-t" hidden><div class="mback" data-act="proclose"></div><div class="mcard procard" id="prom-card"></div></div>
 <div class="modal" id="shm" role="dialog" aria-modal="true" aria-labelledby="shm-t" hidden><div class="mback" data-act="shmclose"></div><div class="mcard shcard" id="shm-card"></div></div>
+<div class="modal" id="wwm" role="dialog" aria-modal="true" aria-labelledby="wwm-t" hidden><div class="mback" data-act="wwclose"></div><div class="mcard wwcard" id="wwm-card"></div></div>
 <div class="modal" id="a2" role="dialog" aria-modal="true" aria-labelledby="a2-t" hidden><div class="mback" data-act="a2later"></div><div class="mcard a2card" id="a2-card"></div></div>
 <div class="modal" id="terms" role="dialog" aria-modal="true" aria-labelledby="terms-t" hidden><div class="mback" data-act="termsclose"></div><div class="mcard termscard" id="terms-card"></div></div><div class="modal" id="dpk" role="dialog" aria-modal="true" aria-labelledby="dpk-t" hidden><div class="mback" data-act="dpkclose"></div><div class="mcard dpkcard" id="dpk-card"></div></div><div class="modal" id="cmp" role="dialog" aria-modal="true" aria-labelledby="cmp-t" hidden><div class="mback" data-act="cmpclose"></div><div class="mcard cmpcard" id="cmp-card"></div></div>
 <div class="modal" id="gl" role="dialog" aria-modal="true" aria-labelledby="gl-t" hidden><div class="mback" data-act="glkeep"></div><div class="mcard glcard" id="gl-card"></div></div>
@@ -4981,7 +4983,7 @@ function defaults0(){
   var s={goal:'lose',weight:78,units:'kg',
     cond:{glp1:false,insulin:false,bb:false,t2d:false,pcos:false,htn:false},
     allergy:{peanut:false,treenut:false,dairy:false,egg:false,gluten:false,shellfish:false,fish:false,soy:false,sesame:false},
-    hideNums:false,showBurn:false,goalKcal:null,goalMsg:null,goals:[],age:30,sex:'other',height:175,activity:'light',macroOv:{p:null,c:null,f:null},onboarded:false,toured:false,topW:[],vsaved:[],sctab:'feed',savedW:[],savedSeen:[],useSched:true,addPlan:'',keepRun:false,hEdit:false,hSel:[],hDelArm:false,wdays:{},shaFreeWk:'',wlog:[],foodDays:{},dayLogs:{},focus:{faith:true,food:true,fit:true},bkAt:0,bkNo:0,aiLog:{},ftM:'k',ftR:14,push:{on:false},plansX:{},rem:{verse:{on:true,t:'07:00'},breakfast:{on:false,t:'08:00'},lunch:{on:false,t:'12:30'},dinner:{on:false,t:'18:30'},log:{on:true,t:'20:00'}},mday:'',recap:null,mplan:null,bai:null,dayTgt:false,progEx:'',progTab:'str',seenV:'',acctAsked:false,restDef:90,restPick:90,stkSeen:0,_mt:{},favVerse:'',
+    hideNums:false,showBurn:false,goalKcal:null,goalMsg:null,goals:[],age:30,sex:'other',height:175,activity:'light',macroOv:{p:null,c:null,f:null},onboarded:false,toured:false,topW:[],vsaved:[],sctab:'feed',savedW:[],tagDone:{},savedSeen:[],useSched:true,addPlan:'',keepRun:false,hEdit:false,hSel:[],hDelArm:false,wdays:{},shaFreeWk:'',wlog:[],foodDays:{},dayLogs:{},focus:{faith:true,food:true,fit:true},bkAt:0,bkNo:0,aiLog:{},ftM:'k',ftR:14,push:{on:false},plansX:{},rem:{verse:{on:true,t:'07:00'},breakfast:{on:false,t:'08:00'},lunch:{on:false,t:'12:30'},dinner:{on:false,t:'18:30'},log:{on:true,t:'20:00'}},mday:'',recap:null,mplan:null,bai:null,dayTgt:false,progEx:'',progTab:'str',seenV:'',acctAsked:false,restDef:90,restPick:90,stkSeen:0,_mt:{},favVerse:'',
     sleep:8,hrv:55,sore:1,
     meals:[],
     override:false,coachMsg:null,imported:[],
@@ -5162,6 +5164,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+  {v:237,name:'1.1.12',d:'Dec 12, 2026',t:'Work out with friends',s:['Tag who you worked out with: friends on Manna, or anyone by name. You can do it on the finish screen or on any workout in History.','Friends you tag get a prompt on Home to add the workout to their own day, or dismiss it. Nothing is added unless they say yes.','Workouts now show who you trained with, in History and on the finish screen.','In History you can see which tagged friends added the workout to their day.']},
   {v:236,name:'1.1.11',d:'Dec 12, 2026',t:'Freestyle workouts and a smoother app',s:['New freestyle workouts: Basketball Freestyle, Shooting Practice, Pickup Game and Freestyle Workout. There are no sets to log. Just start the timer, play, and press Finish.','Your average heart rate is added to a freestyle workout after it ends, once your watch syncs.','The settings, coach and music buttons at the top are bigger and solid, so a tap always works, even over a card.','The bottom bar and the back-to-top button stay where they belong on iPhone while you scroll.','Rest days in a schedule now get their own light card, like the other days.','A new look for Making with AI: a glowing orb, a live checklist of each step and a clearer progress bar, everywhere AI builds something.']},
  {v:235,name:'1.1.10',d:'Dec 12, 2026',t:'Clearer pop-ups and a full privacy policy',s:['Messages like Signed in, Saved and Logged are bigger and bolder, with a colored edge that shows at a glance whether it went well.','They stay on screen a little longer, and a gentle bounce catches your eye when one appears.','Signing in with email now shows a Signed in message too, not just a note in Settings.','New full privacy policy, with a summary at the top: what Manna keeps, where it goes and how to delete it. Open it from Settings, Your data, or the welcome page.']},
  {v:234,name:'1.1.9',d:'Dec 12, 2026',t:'Steadier and faster for long-time users',s:['History shows your newest 40 sessions first, with a button to show older ones, so it opens quickly even after hundreds of workouts.','If this device runs out of storage space, Manna now tells you and offers a download, instead of quietly not saving.','A food with missing or odd numbers no longer shows NaN in your totals, and a damaged saved workout can no longer stop History from opening.','Food you log just after midnight goes on the new day.','New accounts confirm their email: after you sign up, Manna sends a link, and you can ask for it again if it doesn\'t arrive.']},
@@ -5647,7 +5650,7 @@ function onbInput(e){
     if(t===o||(t.closest&&t.closest('#onb-body'))){e.preventDefault();ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='236',APPNAME='1.1.11';
+var heroLast='',APPV='237',APPNAME='1.1.12';
 /* APPV is the build number (used for update checks). APPNAME is the version people see. Builds 222 and older were the beta. */
 function vName(n){n=+n;if(String(n)===String(APPV))return APPNAME;for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].v===n&&CHANGES[i].name)return CHANGES[i].name;return n&&n<=222?'Beta '+n:String(n)}
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
@@ -8174,12 +8177,12 @@ function renderHistory(){
     else body='<div class="hstats">'+stats.map(function(t){return '<div><span>'+t[0]+'</span><b>'+t[1]+'</b></div>'}).join('')+'</div>'
       +(npr?'<div class="hprs"><p class="eyebrow">New personal best'+(npr===1?'':'s')+'</p><ul>'+x.prs.map(function(p){return '<li><span>'+esc(p.n)+'</span><b>'+esc(p.label||'')+'</b></li>'}).join('')+'</ul></div>':'')
       +((x.log&&x.log.length)?'<div class="hex">'+x.log.map(function(l){return '<div class="hexr"><b>'+esc(l.n)+(prIx[String(l.n).toLowerCase()]?' <span class="prtag">PR</span>':'')+'</b><ol>'+(l.s||[]).map(function(s){return '<li><span>'+esc(setLabel(s,l.k,x.unit))+'</span>'+(s.t>0?'<span class="mono">'+secLabel(s.t)+'</span>':'')+'</li>'}).join('')+'</ol></div>'}).join('')+'</div>':(x.imported?'<p class="small muted">Imported'+(x.src?' from '+esc(x.src):'')+'. Sets aren\'t included in imports.</p>'+ghMetrics(x):'<p class="small muted">No sets were logged in this session.</p>'))
-      +(!x.imported&&x.src2?ghMetrics(x):'')+(x.note?'<p class="hnote">“'+esc(x.note)+'”</p>':'')
+      +(!x.imported&&x.src2?ghMetrics(x):'')+wwHistBody(x)+(x.note?'<p class="hnote">“'+esc(x.note)+'”</p>':'')
       +'<div class="row hacts">'+(cmpCount(x)>1?'<button class="btn sm primary" data-act="cmpopen" data-k="'+esc(cmpKey(x))+'">Compare ('+cmpCount(x)+')</button>':'')+(wById(x.wid)?'<a class="btn sm" href="#workouts" data-act="wsel" data-id="'+esc(x.wid)+'" style="text-decoration:none">Do it again</a>':'')
-      +'<button class="btn sm" data-act="hedit1" data-id="'+esc(x.id)+'" aria-label="Edit '+esc(x.name)+'">Edit</button><button class="btn sm" data-act="hshare1" data-id="'+esc(x.id)+'">Share</button><button class="btn sm hdel1" data-act="hdel" data-id="'+esc(x.id)+'" aria-label="Delete '+esc(x.name)+' from history">Delete</button></div>';
+      +'<button class="btn sm" data-act="hedit1" data-id="'+esc(x.id)+'" aria-label="Edit '+esc(x.name)+'">Edit</button><button class="btn sm" data-act="wwopen" data-id="'+esc(x.id)+'">'+(x.with&&x.with.length?'People':'Worked out with')+'</button><button class="btn sm" data-act="hshare1" data-id="'+esc(x.id)+'">Share</button><button class="btn sm hdel1" data-act="hdel" data-id="'+esc(x.id)+'" aria-label="Delete '+esc(x.name)+' from history">Delete</button></div>';
     var row='<details class="hrow" data-cat="'+esc(x.cat||'custom')+'"'+(ed||HOPEN===x.id?' open':'')+'><summary class="hsum">'
       +when
-      +'<span class="hmain"><b>'+esc(x.name)+prb+'</b><span class="wcat"><i class="cdot"></i>'+esc(CATS[x.cat]||'Workout')+'</span></span>'
+      +'<span class="hmain"><b>'+esc(x.name)+prb+'</b><span class="wcat"><i class="cdot"></i>'+esc(CATS[x.cat]||'Workout')+'</span>'+wwHistLine(x)+'</span>'
       +'<span class="hdur mono">'+esc(dur)+(x.hr?'<small class="hhr"><span aria-hidden="true">♥</span> '+x.hr+'</small>':'')+'</span><span class="hchev" aria-hidden="true"></span></summary>'
       +'<div class="hbody">'+body+'</div></details>';
     out+=sdWrap(row,'hdel',x.id,x.name);
@@ -8219,7 +8222,7 @@ function finSum(d){
     +'<p class="fin-sub">'+sub+'</p>'
     +(prs.length?'<div class="prlist fin-prs"><p class="eyebrow" style="margin:0">New personal best'+(prs.length===1?'':'s')+'</p>'+prs.map(function(r){return '<div class="prrow"><span>'+esc(r.n)+'</span><b>'+esc(r.label)+'</b></div>'}).join('')+'</div>':'')
     +(log.length?'<div class="fin-log"><p class="eyebrow" style="margin:0">What you did</p><ol>'+log.map(function(l){var b=l.s.reduce(function(a,x){return prScore(x,l.k)>prScore(a,l.k)?x:a},l.s[0]);return '<li><span class="fin-ex">'+esc(l.n)+'</span><span class="fin-st">'+l.s.length+' set'+(l.s.length===1?'':'s')+' · best '+esc(setLabel(b,l.k,d.unit||S.units))+'</span></li>'}).join('')+'</ol></div>':'')
-    +finVerse()
+    +wwFin(H)+finVerse()
     +'<div class="stack fin-note" style="gap:.4rem"><label for="fn-in"><b>How did it feel?</b> <span class="small muted">Optional, only you see it</span></label><textarea id="fn-in" maxlength="500" placeholder="Energy, form, anything to remember next time">'+esc(d.note||'')+'</textarea><div class="row"><button class="btn sm" data-act="fnsave">Save note</button></div></div>'
     +'<div class="fin-acts"><a class="btn primary fin-home" href="#today" style="text-decoration:none">Back to Home</a><div class="fin-more">'+(H.id?'<button class="btn" data-act="hshare1" data-id="'+esc(H.id)+'">Share</button>':'')+'<a class="btn" href="#history" style="text-decoration:none">See history</a><a class="btn" href="#workouts" style="text-decoration:none">Workouts</a></div></div>'
     +'<p class="small muted fin-saved">Saved to Today and to your workout history.'+(S.showBurn?' Calories are an estimate.':'')+'</p></div></div>';
@@ -11437,6 +11440,105 @@ function spTheme(sp,rm){try{var id=currentTheme().id,art=SPART[id]||HEROART[id];
   var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,done=false,th=spTheme(sp,rm);
   function end(){if(done)return;done=true;sp.classList.add('out');setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp)},900)}
   sp.addEventListener('click',end);setTimeout(end,rm?700:th?3000:2600)})();setInterval(tickClock,15000);setInterval(function(){try{yvSync()}catch(e){}},60000);
+
+/* ---------- 1.1.12: Worked out with (tag friends, like Strava) ---------- */
+var TG={items:[],sent:{},off:false,busy:false,at:0},WW=null;
+function wwMe(){return FR.handle&&FR.handle.username?FR.handle.username:''}
+function wwRef(x){return String(x.id)+'.'+String(x.ts||0)}
+function wwShort(p){var n=String(p.n||'').trim();if(p.u)return n?n.split(/\s+/)[0]:'@'+p.u;return n.split(/\s+/)[0]||n}
+function wwNames(L,full){L=(L||[]).filter(function(p){return p&&(p.n||p.u)});if(!L.length)return '';var a=L.map(function(p){return full&&p.u?(p.n?String(p.n):'@'+p.u):wwShort(p)});
+  if(a.length===1)return a[0];if(a.length===2)return a[0]+' and '+a[1];if(a.length===3)return a[0]+', '+a[1]+' and '+a[2];return a[0]+', '+a[1]+' and '+(a.length-2)+' others'}
+var WWIC='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.7-3.3 3.1-5.2 6-5.2s5.3 1.9 6 5.2"/><circle cx="17" cy="9" r="2.5"/><path d="M16.6 14.3c2.3.2 4 1.9 4.5 4.8"/></svg>';
+function wwFriendName(f){return String(f.display||f.name||'').trim()}
+function wwHist(id){return S.hist.filter(function(h){return h.id===id})[0]}
+function wwOpen(id){var x=wwHist(id);if(!x)return;var sel={},others=[];(x.with||[]).forEach(function(p){if(p.u)sel[p.u]=p.n||'';else if(p.n)others.push(String(p.n))});
+  WW={hid:id,sel:sel,others:others,msg:''};if(frOn()&&!FR.data&&!FR.busy)try{frLoad()}catch(e){}
+  wwRender();modalOpen($('#wwm'))}
+function wwRender(){var c=$('#wwm-card');if(!c||!WW)return;var x=wwHist(WW.hid);if(!x){modalHide($('#wwm'));return}
+  var inp=$('#ww-in'),typed=inp?inp.value:'',fl=((FR.data&&FR.data.friends)||[]).slice(),seen={};fl.forEach(function(f){seen[f.username]=1});
+  Object.keys(WW.sel).forEach(function(u){if(!seen[u])fl.push({username:u,display:WW.sel[u]})});
+  var nF=Object.keys(WW.sel).length,on=frOn(),h='<div class="row spread"><h3 id="wwm-t" style="margin:0">Who did you work out with?</h3><button class="btn sm" data-act="wwclose">Close</button></div>'
+    +'<p class="small muted ww-sub">'+esc(x.name)+' · '+esc(hDayLbl(x.ts))+'</p>'
+    +'<div class="ww-sec"><p class="eyebrow">Friends on Manna</p>';
+  if(!on)h+='<p class="small muted">Sign in and add friends to tag people on Manna. You can still add anyone by name below.</p>';
+  else if(!fl.length)h+='<p class="small muted">'+(FR.busy?'Loading your friends…':'No friends yet. Add them on the Friends page, or add anyone by name below.')+'</p>';
+  else h+='<div class="chips ww-fl">'+fl.map(function(f){var nm=wwFriendName(f),pr=!!WW.sel[f.username]||WW.sel[f.username]==='';return '<button type="button" class="chip ww-f" data-act="wwtog" data-u="'+esc(f.username)+'" aria-pressed="'+(Object.prototype.hasOwnProperty.call(WW.sel,f.username)?'true':'false')+'"><span class="ww-av" aria-hidden="true">'+esc((nm||f.username).charAt(0).toUpperCase())+'</span>'+esc(nm||'@'+f.username)+(nm?' <small>@'+esc(f.username)+'</small>':'')+'</button>'}).join('')+'</div>';
+  h+='</div><div class="ww-sec"><p class="eyebrow">Someone not on Manna</p><div class="row ww-add"><label class="vh-only" for="ww-in">Their name</label><input type="text" id="ww-in" maxlength="40" autocomplete="off" placeholder="Their name" enterkeyhint="done"><button class="btn sm" type="button" data-act="wwname">Add</button></div>'
+    +(WW.others.length?'<div class="chips ww-ol">'+WW.others.map(function(n,i){return '<button type="button" class="chip ww-o" data-act="wwrm" data-i="'+i+'" aria-label="Remove '+esc(n)+'">'+esc(n)+' <span aria-hidden="true">×</span></button>'}).join('')+'</div>':'')+'</div>'
+    +(WW.msg?'<div class="note warn">'+esc(WW.msg)+'</div>':'')
+    +'<p class="small muted ww-hint">'+(nF?'Friends you tag get a prompt to add this workout to their day. Nothing is added unless they say yes.':'Tagged friends get a prompt to add this workout to their day. Names you type stay on your workout only.')+'</p>'
+    +'<div class="row ww-btns"><button class="btn primary" type="button" data-act="wwsave">'+(nF?'Save and tag '+nF+' friend'+(nF===1?'':'s'):'Save')+'</button></div>';
+  c.innerHTML=h;var n2=$('#ww-in');if(n2&&typed)n2.value=typed}
+function wwAddName(){var n=$('#ww-in'),v=n?String(n.value).replace(/\s+/g,' ').trim().slice(0,40):'';if(!v){WW.msg='Type a name first.';wwRender();var e=$('#ww-in');if(e)try{e.focus()}catch(x){}return}
+  if(WW.others.length+Object.keys(WW.sel).length>=20){WW.msg='You can add up to 20 people.';wwRender();return}
+  if(WW.others.some(function(o){return o.toLowerCase()===v.toLowerCase()})){n.value='';WW.msg='';wwRender();return}
+  WW.others.push(v);n.value='';WW.msg='';wwRender();var e=$('#ww-in');if(e)try{e.focus({preventScroll:true})}catch(x){}}
+function wwPayload(x,me){var w=wById(x.wid)||{};return {n:String(x.name||'Workout').slice(0,60),c:x.cat||'custom',pl:w.pl||x.pl||'',at:x.ts,ms:Math.round(x.ms||0),free:x.free?1:0,
+  by:String((FR.handle&&FR.handle.display)||(S.name&&S.name!=='Friend'?S.name:'')||'').slice(0,40),
+  w:(x.with||[]).slice(0,20).map(function(p){return p.u?{u:p.u,n:String(p.n||'').slice(0,40)}:{n:String(p.n).slice(0,40)}})}}
+function wwSend(x,quiet){var us=(x.with||[]).filter(function(p){return p.u}).map(function(p){return p.u});
+  if(!us.length&&!(x.tagU&&x.tagU.length))return Promise.resolve({skip:true});
+  if(!frOn())return Promise.resolve({signin:true});
+  return rpc('tag_workout',{p_ref:wwRef(x),p_usernames:us,p_payload:wwPayload(x)}).then(function(r){if(r&&r.ok){x.tagU=us.slice();return {ok:true,n:r.tagged||0}}return {fail:true,err:r&&r.error}})
+    .catch(function(e){return {fail:true,off:!!(e&&(e.status===404||/PGRST202|tag_workout/.test(String(e.code||e.message||''))))}})}
+function wwSave(){var x=wwHist(WW.hid);if(!x)return;var n=$('#ww-in');if(n&&String(n.value).trim())wwAddName();
+  var fl=(FR.data&&FR.data.friends)||[],L=Object.keys(WW.sel).map(function(u){var f=fl.filter(function(z){return z.username===u})[0];return {u:u,n:f?wwFriendName(f):WW.sel[u]||''}}).concat(WW.others.map(function(o){return {n:o}}));
+  if(L.length)x.with=L;else delete x.with;modalHide($('#wwm'));var nm=wwNames(L),nf=Object.keys(WW.sel).length;WW=null;
+  wwSend(x).then(function(r){
+    if(r.ok)toast(nf?'Tagged '+wwNames(L.filter(function(p){return p.u}))+'. They\'ll get a prompt to add it to their day.':'Saved.',{title:nf?'Friends tagged':'Saved',icon:'🤝',kind:'ok'});
+    else if(r.fail)toast('Saved on your workout. '+(r.off?'Tagging friends isn\'t switched on yet, so they weren\'t told.':'Your friends couldn\'t be told right now. Try again later.'),{kind:'warn'});
+    else if(r.signin)toast('Saved on your workout. Sign in to tag friends.',{kind:'warn'});
+    else toast(nm?'Saved. You worked out with '+nm+'.':'Saved.',{title:'Saved',icon:'🤝',kind:'ok'});
+    refresh()})}
+function wwFin(H){if(!H||!H.id||H.tagFrom)return '';var nm=wwNames(H.with,true);
+  return '<div class="fin-with"><span class="fin-wic" aria-hidden="true">'+WWIC+'</span><div class="fin-wt"><b>Worked out with</b><span class="small muted">'+(nm?esc(nm):'Tag friends, or add anyone by name')+'</span></div><button class="btn sm" data-act="wwopen" data-id="'+esc(H.id)+'">'+(nm?'Edit':'Add people')+'</button></div>'}
+function wwHistLine(x){if(!x.with||!x.with.length)return '';return '<span class="hwith"><span class="hwith-i" aria-hidden="true">'+WWIC+'</span>with '+esc(wwNames(x.with))+'</span>'}
+function wwHistBody(x){if(!x.with||!x.with.length)return x.tagFrom?'':'';var st=TG.sent[wwRef(x)]||{};
+  return '<div class="hwithd"><p class="eyebrow">Worked out with</p><ul>'+x.with.map(function(p){var s=p.u&&st[p.u];return '<li><span class="ww-av" aria-hidden="true">'+esc(String(p.n||p.u||'?').charAt(0).toUpperCase())+'</span><span>'+esc(p.n||'@'+p.u)+(p.u&&p.n?' <small class="muted">@'+esc(p.u)+'</small>':'')+'</span>'+(s==='added'?'<small class="hw-ok">Added it</small>':p.u&&s==='pending'?'<small class="muted">Tagged</small>':!p.u?'<small class="muted">Not on Manna</small>':'')+'</li>'}).join('')+'</ul>'
+    +(x.tagFrom?'<p class="small muted" style="margin:0">Added from @'+esc(x.tagFrom)+'\'s workout.</p>':'')+'</div>'}
+/* Prompts from friends who tagged you */
+function tgLoad(force){if(!frOn()||TG.off||TG.busy)return;if(!force&&Date.now()-TG.at<60000)return;TG.busy=true;TG.at=Date.now();
+  rpc('tag_inbox').then(function(r){TG.busy=false;if(!r||!r.ok)return;var done=S.tagDone||{};TG.items=(r.items||[]).filter(function(it){return !done[it.id]&&!S.hist.some(function(h){return h.tagId===it.id})});
+    var refs=S.hist.filter(function(h){return h&&h.tagU&&h.tagU.length&&Date.now()-(h.ts||0)<15*864e5}).map(wwRef).slice(0,100);
+    if(refs.length)rpc('tag_sent',{p_refs:refs}).then(function(q){if(q&&q.ok){var m={};(q.items||[]).forEach(function(i){(m[i.ref]=m[i.ref]||{})[i.username]=i.status});TG.sent=m;refresh()}}).catch(function(){});
+    refresh()})
+   .catch(function(e){TG.busy=false;if(e&&(e.status===404||/PGRST202|tag_inbox/.test(String(e.code||e.message||''))))TG.off=true})}
+function tgMark(id){if(!S.tagDone||typeof S.tagDone!=='object')S.tagDone={};S.tagDone[id]=Date.now();var k=Object.keys(S.tagDone);if(k.length>80)k.sort(function(a,b){return S.tagDone[a]-S.tagDone[b]}).slice(0,k.length-80).forEach(function(z){delete S.tagDone[z]})}
+function tgAdd(id){var it=TG.items.filter(function(t){return String(t.id)===String(id)})[0];if(!it)return;var p=it.payload||{},me=wwMe(),ms=Math.max(0,Math.min(864e5,+p.ms||0)),at=+p.at||Date.parse(it.at)||Date.now();if(at>Date.now())at=Date.now();
+  var w=[{u:it.from,n:String(it.display||p.by||'').slice(0,40)}].concat((p.w||[]).filter(function(q){return q&&(q.n||q.u)&&!(q.u&&me&&q.u===me)}).slice(0,20).map(function(q){return q.u?{u:String(q.u).slice(0,20),n:String(q.n||'').slice(0,40)}:{n:String(q.n).slice(0,40)}}));
+  var kc=Math.round((MET[p.pl]||5)*3.5*S.weight/200*ms/60000),cat=CATS[p.c]?p.c:'custom',nm=String(p.n||'Workout').slice(0,60);
+  var x={id:'h'+(uid++),name:nm,cat:cat,ts:at,date:new Date(at).toLocaleDateString(undefined,{month:'short',day:'numeric'}),sets:0,vol:0,unit:S.units,top:{},ms:ms,kcal:kc,log:[],with:w,tagFrom:it.from,tagId:it.id};if(p.free)x.free=1;
+  S.hist.push(x);if(dk(at)===dk(Date.now()))S.imported.push({d:todayStamp(),name:nm,min:Math.max(1,Math.round(ms/60000)),kcal:kc,src:'workout with friends'});
+  tgMark(it.id);TG.items=TG.items.filter(function(t){return t!==it});try{syncSched()}catch(e){}
+  rpc('tag_answer',{p_id:+it.id,p_action:'add'}).catch(function(){});
+  toast('"'+nm+'" is on '+(dk(at)===dk(Date.now())?'today':hDayLbl(at))+' in your history.',{title:'Added to your day',icon:'🤝',kind:'ok'})}
+function tgNo(id){var it=TG.items.filter(function(t){return String(t.id)===String(id)})[0];if(!it)return;tgMark(it.id);TG.items=TG.items.filter(function(t){return t!==it});rpc('tag_answer',{p_id:+it.id,p_action:'dismiss'}).catch(function(){});toast('Dismissed.')}
+function tgHtml(where){var L=TG.items||[];if(!L.length)return '';var max=where==='home'?2:6;
+  return '<div class="tgbox" role="region" aria-label="Workouts friends tagged you in">'+L.slice(0,max).map(function(it){var p=it.payload||{},who=String(it.display||p.by||'').trim()||'@'+it.from,at=+p.at||Date.parse(it.at),me=wwMe(),oth=(p.w||[]).filter(function(q){return q&&!(q.u&&me&&q.u===me)}),
+      tm=isFinite(at)?hDayLbl(at)+' · '+new Date(at).toLocaleTimeString([],S.h24?{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}:{hour:'numeric',minute:'2-digit',hourCycle:'h12'}):'';
+    return '<div class="card tgc"><div class="tgc-h"><span class="ww-av tgc-av" aria-hidden="true">'+esc(who.replace(/^@/,'').charAt(0).toUpperCase())+'</span><div class="tgc-t"><b>'+esc(who)+' tagged you in a workout</b><span class="small muted">@'+esc(it.from)+' · '+esc(frAgo(it.at))+'</span></div></div>'
+      +'<div class="tgc-w"><b>'+esc(String(p.n||'Workout'))+'</b><span class="small muted">'+esc(tm)+(p.ms?' · '+esc(hMin(p.ms)):'')+'</span>'+(oth.length?'<span class="small">Also with '+esc(wwNames(oth))+'</span>':'')+'</div>'
+      +'<div class="row tgc-b"><button class="btn sm primary" type="button" data-act="tgadd" data-id="'+esc(it.id)+'">Add to my day</button><button class="btn sm" type="button" data-act="tgno" data-id="'+esc(it.id)+'">Dismiss</button></div></div>'}).join('')
+    +(L.length>max?'<p class="small muted tg-more">'+(L.length-max)+' more on the <a href="#friends">Friends page</a>.</p>':'')+'</div>'}
+function tgPaint(){var el=$('#t-tag');if(!el)return;var h=tgHtml('home');if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}}
+(function(){var rt=renderToday;renderToday=function(){rt.apply(this,arguments);try{tgPaint()}catch(e){}};
+  var ih=inboxHtml;inboxHtml=function(){var a='';try{a=tgHtml('fr')}catch(e){}return a+ih.apply(this,arguments)};
+  var fl=frLoad;frLoad=function(){var r=fl.apply(this,arguments);try{tgLoad(true)}catch(e){}return r}})();
+Object.assign(ACT,{
+  wwopen:function(b){wwOpen(b.dataset.id)},
+  wwclose:function(){WW=null;modalHide($('#wwm'))},
+  wwtog:function(b){if(!WW)return;var u=b.dataset.u;if(Object.prototype.hasOwnProperty.call(WW.sel,u))delete WW.sel[u];else{if(WW.others.length+Object.keys(WW.sel).length>=20){WW.msg='You can add up to 20 people.';wwRender();return}var f=((FR.data&&FR.data.friends)||[]).filter(function(z){return z.username===u})[0];WW.sel[u]=f?wwFriendName(f):''}WW.msg='';wwRender()},
+  wwname:function(){if(WW)wwAddName()},
+  wwrm:function(b){if(!WW)return;WW.others.splice(+b.dataset.i,1);wwRender()},
+  wwsave:function(){if(WW)wwSave()},
+  tgadd:function(b){tgAdd(b.dataset.id)},
+  tgno:function(b){tgNo(b.dataset.id)}
+});
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.target.id==='ww-in'){e.preventDefault();if(WW){wwAddName()}}});
+setTimeout(function(){try{tgLoad(true)}catch(e){}},2600);
+setInterval(function(){try{if(!document.hidden)tgLoad(false)}catch(e){}},120000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)try{tgLoad(false)}catch(e){}});
+
 })();
 </script>
 <script>
@@ -13090,6 +13192,50 @@ html body:not(#_) #mk .mcard{overflow:hidden;position:relative;isolation:isolate
 @media (prefers-reduced-motion:reduce){.mkx-aur i,.mkx-orb.mkorb i,.mkx-orb u,.mkx-orb em,.mkx-eb,.mkx-eb span,.mkx-pr .mkbar i::after,.mkx-steps li.on .mkx-dot{animation:none!important}}
 html.rm :is(.mkx-aur i,.mkx-orb.mkorb i,.mkx-orb u,.mkx-orb em,.mkx-eb,.mkx-eb span,.mkx-pr .mkbar i::after,.mkx-steps li.on .mkx-dot),html.lite :is(.mkx-aur i,.mkx-orb u,.mkx-orb em,.mkx-pr .mkbar i::after){animation:none!important}
 html.lite .mkx-aur{display:none}
+</style>
+<style id="v1112">
+/* 1.1.12 Worked out with */
+.ww-av{display:inline-grid;place-items:center;width:1.6rem;height:1.6rem;flex:none;border-radius:50%;background:color-mix(in srgb,var(--accent) 16%,var(--surface));color:var(--accent);font-weight:700;font-size:.8rem;line-height:1}
+.wwcard{display:grid;gap:.85rem;max-width:30rem}
+.wwcard .ww-sub{margin:-.35rem 0 0}
+.wwcard .ww-sec{display:grid;gap:.5rem}
+.wwcard .ww-sec .eyebrow{margin:0}
+.wwcard .ww-fl,.wwcard .ww-ol{display:flex;flex-wrap:wrap;gap:.45rem}
+.wwcard .chip.ww-f{display:inline-flex;align-items:center;gap:.45rem;padding:.3rem .8rem .3rem .3rem;min-height:2.4rem}
+.wwcard .chip.ww-f small{opacity:.7;font-size:.78em}
+.wwcard .chip.ww-f[aria-pressed=true] .ww-av{background:color-mix(in srgb,var(--accent-ink) 22%,transparent);color:var(--accent-ink)}
+.wwcard .chip.ww-o{min-height:2.2rem}
+.wwcard .ww-add{flex-wrap:nowrap;gap:.45rem}
+.wwcard .ww-add input{flex:1;min-width:0}
+.wwcard .ww-hint{margin:0}
+.wwcard .ww-btns .btn{flex:1}
+.fin-with{display:flex;align-items:center;gap:.75rem;padding:.8rem .9rem;border-radius:16px;border:1px solid var(--line);background:var(--field,var(--surface))}
+.fin-with .fin-wic{display:grid;place-items:center;width:2.2rem;height:2.2rem;flex:none;border-radius:12px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
+.fin-with .fin-wic svg,.hwith-i svg{width:100%;height:100%}
+.fin-with .fin-wic svg{width:1.25rem;height:1.25rem}
+.fin-with .fin-wt{display:grid;gap:.1rem;flex:1;min-width:0}
+.fin-with .fin-wt .small{overflow:hidden;text-overflow:ellipsis}
+.hwith{display:inline-flex;align-items:center;gap:.3rem;font-size:.8rem;color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hwith-i{display:inline-block;width:.95rem;height:.95rem;flex:none;color:var(--accent)}
+.hwithd{display:grid;gap:.4rem;padding:.65rem .75rem;border-radius:14px;border:1px solid var(--line);margin:.5rem 0}
+.hwithd .eyebrow{margin:0}
+.hwithd ul{list-style:none;margin:0;padding:0;display:grid;gap:.35rem}
+.hwithd li{display:flex;align-items:center;gap:.5rem}
+.hwithd li>span:nth-child(2){flex:1;min-width:0}
+.hwithd .hw-ok{color:var(--ok,#2f9e5b);font-weight:650}
+.tgbox{display:grid;gap:.6rem;margin:0 0 .9rem}
+.tgc{display:grid;gap:.65rem;border:1px solid color-mix(in srgb,var(--accent) 38%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 9%,var(--surface)),var(--surface) 70%)}
+.tgc-h{display:flex;align-items:center;gap:.65rem}
+.tgc-av{width:2.3rem;height:2.3rem;font-size:1rem}
+.tgc-t{display:grid;gap:.05rem;min-width:0}
+.tgc-w{display:grid;gap:.15rem;padding:.6rem .75rem;border-radius:12px;background:var(--field,var(--bg))}
+.tgc-b{gap:.45rem}
+.tgc-b .btn.primary{flex:1}
+.tg-more{margin:0;text-align:center}
+#t-tag:empty{display:none}
+#t-tag{padding:0 var(--pad,0)}
+@media (prefers-reduced-motion:no-preference){html:not(.rm) .tgc{animation:tg-in .45s cubic-bezier(.2,.8,.2,1) both}}
+@keyframes tg-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 </style>
 <style id="v1110-toast">
 /* Version 235: pop-up messages are easier to see */
