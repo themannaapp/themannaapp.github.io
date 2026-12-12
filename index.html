@@ -7192,8 +7192,9 @@ function renderReader(){
   if(rs>1)h+='<p class="small muted" style="text-align:center;margin:.2rem 0 0">🔥 '+rs+'-day reading streak</p>';
   h+=rplanHtml();
   if(S.rset)h+='<div class="yv-set"><div class="row spread"><span>Text size</span><span class="row" style="gap:.4rem"><button class="btn sm" data-act="rsz" data-d="-1" aria-label="Smaller text">A−</button><span class="mono">'+Math.round(S.rsz*100)+'%</span><button class="btn sm" data-act="rsz" data-d="1" aria-label="Larger text">A+</button></span></div><div class="row spread"><span>Font</span><span class="chips" role="group" aria-label="Font"><button class="chip" data-act="rfont" data-k="serif" aria-pressed="'+(S.rfont!=='sans')+'">Serif</button><button class="chip" data-act="rfont" data-k="sans" aria-pressed="'+(S.rfont==='sans')+'">Sans</button></span></div></div>';
-  h+='<div class="yv-txt'+(S.rfont==='sans'?' sans':'')+'" id="yv-txt" style="--rsz:'+S.rsz+'"><h4>'+esc(b)+' '+c+'</h4><p>'+vs.map(function(t,i){var v=i+1,k=b+' '+c+':'+v,hl=S.hl&&S.hl[k];var gv=S.goV,fl=gv&&gv.b===b&&gv.c===c&&v>=gv.v1&&v<=gv.v2&&Date.now()-gv.at<3200;return '<span class="bv'+(hl?' hl-'+hl:'')+(S.bsel.indexOf(v)>-1?' sel':'')+(fl?' bvflash':'')+'"'+(fl?' style="animation-delay:-'+(Date.now()-gv.at)+'ms"':'')+' data-act="bvs" data-v="'+v+'"><sup>'+v+'</sup>'+(t?wjHtml(k,t):'<i class="muted">Not in this text.</i>')+'</span> '}).join('')+'</p></div>';
-  h+='<div class="yv-nav"><button class="yv-ic" data-act="bbnav" data-d="-1" aria-label="Previous chapter"'+(rdEnd(-1)?' disabled':'')+'>‹</button><span class="small muted">Tap a verse to highlight, share or add a note</span><button class="yv-ic" data-act="bbnav" data-d="1" aria-label="Next chapter"'+(rdEnd(1)?' disabled':'')+'>›</button></div>';
+  h+='<div class="yv-txt'+(S.rfont==='sans'?' sans':'')+'" id="yv-txt" style="--rsz:'+S.rsz+'"><h4><span class="yv-bk">'+esc(b)+'</span> <span class="yv-cn">'+c+'</span></h4><p>'+vs.map(function(t,i){var v=i+1,k=b+' '+c+':'+v,hl=S.hl&&S.hl[k];var gv=S.goV,fl=gv&&gv.b===b&&gv.c===c&&v>=gv.v1&&v<=gv.v2&&Date.now()-gv.at<3200;return '<span class="bv'+(hl?' hl-'+hl:'')+(S.bsel.indexOf(v)>-1?' sel':'')+(fl?' bvflash':'')+'"'+(fl?' style="animation-delay:-'+(Date.now()-gv.at)+'ms"':'')+' data-act="bvs" data-v="'+v+'"><sup>'+v+'</sup>'+(t?wjHtml(k,t):'<i class="muted">Not in this text.</i>')+'</span> '}).join('')+'</p></div>';
+  var nbk=Object.keys(WEBB),nbi=nbk.indexOf(b),nbP=c>1?b+' '+(c-1):nbi>0?nbk[nbi-1]+' '+WEBB[nbk[nbi-1]].length:'',nbN=c<n?b+' '+(c+1):nbi<nbk.length-1?nbk[nbi+1]+' 1':'';
+  h+='<p class="small muted yv-hint">Tap a verse to highlight, share or add a note</p><div class="yv-nav">'+(nbP?'<button class="yv-nb" data-act="bbnav" data-d="-1" aria-label="Previous chapter, '+esc(nbP)+'"><span class="yv-ar" aria-hidden="true">‹</span><span class="yv-nl">'+esc(nbP)+'</span></button>':'<span></span>')+(nbN?'<button class="yv-nb nx" data-act="bbnav" data-d="1" aria-label="Next chapter, '+esc(nbN)+'"><span class="yv-nl">'+esc(nbN)+'</span><span class="yv-ar" aria-hidden="true">›</span></button>':'<span></span>')+'</div>';
   var ck=b+' '+c,isR=!!(S.chRead&&S.chRead[ck]),nR=Object.keys(S.chRead||{}).length;h+='<div class="row" style="justify-content:center;gap:.6rem;align-items:center"><button class="btn sm'+(isR?'':' primary')+'" data-act="chread" aria-pressed="'+isR+'">'+(isR?'✓ Read':'Mark '+esc(ck)+' as read')+'</button>'+(nR?'<span class="small muted">'+nR+' chapter'+(nR===1?'':'s')+' read</span>':'')+'</div>';
   if(X('resume')&&S.bm&&(S.bm.b!==b||S.bm.c!==c))h+='<div class="row" style="justify-content:center"><button class="chip" data-act="bbgo" data-ref="'+esc(S.bm.b+' '+S.bm.c+':1')+'">Continue reading: '+esc(S.bm.b+' '+S.bm.c)+'</button></div>';
   if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h;if(S.rplay)bSayMark()}
@@ -11647,6 +11648,50 @@ new MutationObserver(q).observe(v,{childList:true,attributes:true,attributeFilte
 <!--/v11:a07-->
 <!--v11-sep-->
 <!--v11:a08-->
+<style id="v11-a08">
+/* 1.1 Bible reader: comfortable size, leading and measure */
+html body:not(#_) #sc-reader .yv-txt{--rd-fs:1.2rem;font-size:calc(var(--rd-fs) * var(--rsz,1));line-height:1.72;max-width:34em;margin-inline:auto;padding:.2rem .15rem;color:color-mix(in srgb,var(--ink) 92%,var(--surface,transparent));font-kerning:normal;font-variant-ligatures:common-ligatures;hyphens:manual;overflow-wrap:break-word}
+html body:not(#_) #sc-reader .yv-txt.sans{--rd-fs:1.06rem;line-height:1.68}
+html body:not(#_) #sc-reader .yv-txt p{font-size:inherit;line-height:inherit;color:inherit;margin:0 0 .9em;text-wrap:pretty}
+@media (min-width:1024px){html body:not(#_) #sc-reader .yv-txt{--rd-fs:1.32rem;max-width:33em}html body:not(#_) #sc-reader .yv-txt.sans{--rd-fs:1.14rem}}
+/* dark themes: soften pure-white text a touch, never below comfortable contrast */
+html:not([data-vtheme=paper]) body:not(#_) #sc-reader .yv-txt{color:color-mix(in srgb,var(--ink) 87%,var(--surface,transparent))}
+/* verse numbers: small, quiet superscripts that do not push lines apart */
+html body:not(#_) #sc-reader .yv-txt .bv sup{font:600 .56em/0 var(--f-body,system-ui);font-variant-numeric:lining-nums tabular-nums;letter-spacing:.02em;vertical-align:.62em;margin:0 .18em 0 .3em;color:color-mix(in srgb,var(--muted) 85%,var(--accent,var(--muted)));opacity:.9;user-select:none;-webkit-user-select:none}
+html body:not(#_) #sc-reader .yv-txt .bv:first-child sup{margin-left:0}
+/* chapter header: book name as a small eyebrow, big chapter number */
+html:not(.toon) body:not(#_) main .card .yv-txt h4{display:flex;flex-direction:column;align-items:center;gap:.15rem;margin:.9rem 0 1.1rem;font:inherit!important;line-height:1!important}
+html body:not(#_) #sc-reader .yv-txt h4 .yv-bk{font:600 .72rem/1.2 var(--f-body,system-ui);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+html body:not(#_) #sc-reader .yv-txt h4 .yv-cn{font:600 2.6rem/1 var(--f-verse,var(--f-display));font-variant-numeric:lining-nums;color:var(--ink)}
+html body:not(#_) #sc-reader .yv-txt h4::after{content:"";display:block;width:2.2rem;height:1px;margin-top:.7rem;background:color-mix(in srgb,var(--ink) 22%,transparent)}
+/* top bar sits on the same column as the text on desktop */
+@media (min-width:1024px){html body:not(#_) #sc-reader .yv-top{width:100%;max-width:44rem;margin-inline:auto}}
+html body:not(#_) #sc-reader .yv-ref{font-family:var(--f-verse,var(--f-display));font-size:1.15rem;font-variant-numeric:lining-nums}
+html body:not(#_) #sc-reader .yv-ref small{font-family:var(--f-body,system-ui);letter-spacing:.04em}
+/* previous / next chapter buttons that name where they go */
+html body:not(#_) #sc-reader .yv-hint{text-align:center;margin:.2rem auto 0;max-width:34em}
+html body:not(#_) #sc-reader .yv-nav{display:flex;justify-content:space-between;gap:.6rem;width:100%;max-width:44rem;margin:.5rem auto 0}
+html body:not(#_) #sc-reader .yv-nb{display:inline-flex;align-items:center;gap:.45rem;min-height:2.9rem;max-width:49%;padding:.5rem 1rem;border:0;border-radius:999px;cursor:pointer;color:inherit;font:600 .95rem/1.15 var(--f-body,system-ui);background:color-mix(in srgb,currentColor 7%,transparent);transition:background .15s}
+html body:not(#_) #sc-reader .yv-nb:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
+html body:not(#_) #sc-reader .yv-nb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+html body:not(#_) #sc-reader .yv-nb .yv-ar{font-size:1.3rem;line-height:1;flex:none}
+html body:not(#_) #sc-reader .yv-nb .yv-nl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){html body:not(#_) #sc-reader .yv-nb{transition:none}}
+/* highlights and selection stay readable on dark cards */
+html:not([data-vtheme=paper]) body:not(#_) #sc-reader .yv-txt [class*="hl-"]{color:var(--ink)}
+</style>
+<script>/* 1.1 Bible reader */
+(function(){document.addEventListener('keydown',function(e){
+  if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+  var t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||(t.closest&&t.closest('[role=tablist],[role=radiogroup],.swbar,.vbar,[aria-modal=true],dialog'))))return;
+  var bib=document.getElementById('sc-bible'),v=document.getElementById('v-scripture');
+  if(!bib||bib.hidden||!v||v.hidden||document.body.classList.contains('modal-open'))return;
+  var bp=document.getElementById('bp');if(bp&&!bp.hidden)return;
+  var b=document.querySelector('#sc-reader .yv-top [data-act=bbnav][data-d="'+(e.key==='ArrowRight'?1:-1)+'"]');
+  if(b&&!b.disabled){e.preventDefault();b.click()}
+})})();
+</script>
 <!--/v11:a08-->
 <!--v11-sep-->
 <!--v11:a09-->
