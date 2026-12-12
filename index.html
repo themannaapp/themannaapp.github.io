@@ -5629,6 +5629,7 @@ function renderToday(){
   if(S.hideNums){center=over?'Over goal':frac<.25?'Early':(frac<.95?'On track':'Goal met');sub=L('daily')}
   else if(over){center=Math.round(calP*100)+'%';sub='of calorie goal'}
   else{center=Math.round(frac*100)+'%';sub=L('daily')}
+  var pNew=!S.hideNums&&!S.meals.length&&!tot.kcal&&!minsDone;if(pNew){center='New day';sub='Nothing logged yet'}
   var ring='<div class="pgb" role="img" aria-label="'+esc(center+' '+sub)+'"><b>'+center+'</b><span>'+sub+'</span>'+(S.hideNums?'':'<div class="pb-t"><i class="'+(over?'over':'')+'" style="width:'+Math.round(frac*100)+'%"></i></div>')+'</div>';var ring_old='<svg viewBox="0 0 130 130"><circle class="ring-bg" cx="65" cy="65" r="52"></circle>'+
     (S.hideNums?'':'<circle class="ring-fg'+(over?' over':'')+'" cx="65" cy="65" r="52" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C*(1-frac))+'" transform="rotate(-90 65 65)"></circle>')+
     '<text class="ring-n" x="65" y="'+(S.hideNums?70:66)+'" text-anchor="middle" style="font-size:'+(S.hideNums?'20px':'30px')+'">'+center+'</text>'+(S.hideNums?'':'<text class="ring-l" x="65" y="84" text-anchor="middle">'+sub+'</text>')+'</svg>';
@@ -5649,7 +5650,7 @@ function renderToday(){
   var ps=PO.filter(function(o){return S.pshow.indexOf(o[0])>-1});
   var pedit=S.pedit?'<div class="stack" style="gap:.5rem;margin-top:.8rem"><span class="eyebrow">Choose what Today\'s progress shows</span><div class="chips">'+PO.map(function(o){var on=S.pshow.indexOf(o[0])>-1;return '<button class="chip" data-act="ptog" data-k="'+o[0]+'" aria-pressed="'+on+'">'+(on?'✓ ':'')+o[1]+'</button>'}).join('')+'</div><div class="row"><button class="btn sm" data-act="preset">Reset</button><button class="btn sm primary" data-act="pedit">Done</button></div></div>':'';
   $('#t-energy').innerHTML='<div class="row spread"><h3>'+L('progress')+'</h3><span class="row" style="gap:.6rem"><button class="seelink" data-act="pedit" style="background:none;border:0;cursor:pointer;font:inherit;color:inherit;text-decoration:underline;opacity:.8" aria-expanded="'+S.pedit+'">'+(S.pedit?'Close':'Edit')+'</button></span></div>'+
-    '<div class="prog"><div class="ringwrap">'+ring+'</div><i></i><div class="pstats">'+(ps.length?ps.map(function(o){return stat(o[2],o[3]())}).join(''):'<p class="muted small">Nothing selected. Tap Edit to choose what to show.</p>')+'</div></div>'+pedit;
+    '<div class="prog"><div class="ringwrap">'+ring+'</div><i></i><div class="pstats">'+(ps.length?ps.map(function(o){return stat(o[2],o[3]())}).join(''):'<p class="muted small">Nothing selected. Tap Edit to choose what to show.</p>')+'</div></div>'+(pNew&&!S.pedit?'<div class="pg-new"><p class="small">Log your first meal or workout and this fills in through the day.</p><a class="btn sm primary" href="#eat" data-act="logfood" style="text-decoration:none">Log a meal</a></div>':'')+pedit;
   $('#t-targets').innerHTML='<h3>'+L('targets')+'</h3>'+targetRings(tot,T)+
     '<p class="small muted" style="margin-top:.6rem">'+T.notes.map(esc).join(' ')+(tot.sugU?' Sugar only counts foods that list it ('+tot.sugU+' today '+(tot.sugU===1?'does':'do')+' not).':'')+'</p>';
   $('#t-flags').parentNode.classList.toggle('noflag',!fl.length);$('#t-flags').innerHTML='<h3>'+L('flags')+'</h3>'+(fl.length?'<ul class="list">'+fl.map(function(f){return '<li><div>'+f[2]+'</div><span class="badge '+f[0]+'">'+f[1]+'</span></li>'}).join('')+'</ul>':'<p class="muted">Nothing to flag.</p>');
@@ -5945,9 +5946,10 @@ function renderPlan(){
   if(gap>=3&&!trainDone)h+='<div class="wb small"><b>Welcome back.</b> No catching up needed. Just start with today'+(shortW()&&!rest?', even a short session counts':'')+'.</div>';
   /* 1. Eat */
   var tw0=S.meals.length?'':repeatBtns();
-  h+='<div class="pst'+(eatOk?' ok':'')+'"><span class="pn">'+(eatOk?'✓':'1')+'</span><div class="pb"><div class="row spread"><b>Eat</b><span class="small muted">'+(S.hideNums?'':kc(Math.round(tot.kcal))+' of '+kc(T.kcal)+' kcal')+'</span></div>'
-    +'<div class="pbar" role="img" aria-label="Calories '+Math.min(100,Math.round(tot.kcal/Math.max(1,T.kcal)*100))+' percent of goal"><i style="width:'+Math.min(100,Math.round(tot.kcal/Math.max(1,T.kcal)*100))+'%"></i></div>'
-    +(S.hideNums?'':'<span class="small muted">'+pt+' of '+pg+' g protein</span>')
+  var eNew=!S.hideNums&&!S.meals.length&&!tot.kcal;
+  h+='<div class="pst'+(eatOk?' ok':'')+'"><span class="pn">'+(eatOk?'✓':'1')+'</span><div class="pb"><div class="row spread"><b>Eat</b><span class="small muted">'+(S.hideNums||eNew?'':kc(Math.round(tot.kcal))+' of '+kc(T.kcal)+' kcal')+'</span></div>'
+    +(eNew?'<span class="small muted">Aim for about '+kc(T.kcal)+' kcal and '+pg+' g protein today.</span>':'<div class="pbar" role="img" aria-label="Calories '+Math.min(100,Math.round(tot.kcal/Math.max(1,T.kcal)*100))+' percent of goal"><i style="width:'+Math.min(100,Math.round(tot.kcal/Math.max(1,T.kcal)*100))+'%"></i></div>'
+    +(S.hideNums?'':'<span class="small muted">'+pt+' of '+pg+' g protein</span>'))
     +'<div class="row"><a class="btn sm" href="#eat" data-act="logfood">Log food</a></div>'+(tw0?'<p class="eyebrow" style="margin:.7rem 0 .35rem">Eat the same again</p><div class="tplrep">'+tw0+'</div>':'')+'</div></div>';
   /* 2. Train */
   var th='';
@@ -8490,7 +8492,7 @@ function renderExtras(){
   }
   if(X('macros')&&!S.hideNums){
     var bar=function(n,v,t){var p=Math.min(100,Math.round(v/t*100));return '<div class="mbar"><div class="row spread"><span>'+n+'</span><span class="mono small">'+Math.round(v)+' / '+t+' g</span></div><div class="mtrack"><i style="width:'+p+'%"></i></div></div>'};
-    hm='<div class="card stack"><h3>Macros today</h3>'+macroRings({p:tot.p,c:tot.c,f:tot.f},T,'of')+'<p class="small muted">Carbs and fat are estimates.</p></div>';
+    hm='<div class="card stack"><h3>Macros today</h3>'+(!S.meals.length&&!tot.p&&!tot.c&&!tot.f?'<div class="mac-new"><p>Log a meal and your protein, carbs and fat fill in here.</p><p class="small muted">Your daily targets: <b>'+gfmt(T.protein)+'</b> protein, <b>'+gfmt(T.carb)+'</b> carbs, <b>'+gfmt(T.fat)+'</b> fat.</p><div class="row"><a class="btn sm primary" href="#eat" data-act="logfood" style="text-decoration:none">Log a meal</a></div></div>':macroRings({p:tot.p,c:tot.c,f:tot.f},T,'of')+'<p class="small muted">Carbs and fat are estimates.</p>')+'</div>';
   }
   if(X('check')||X('streak')){
     var items=[['Do a workout',done],['Log a meal',S.meals.length>0]];
@@ -8498,7 +8500,7 @@ function renderExtras(){
     items.push(['Read the verse of the day',S.readD===todayStamp()]);
     S.cl.items.forEach(function(c){items.push([c.t,S.cl.done[c.id]===todayStamp(),c.id])});
     var dn=items.filter(function(i){return i[1]}).length;
-    hc='<div class="card stack"><div class="row spread"><h3>Today\'s checklist</h3>'+''+'</div>'+(X('check')?'<ul class="list">'+items.map(function(i){return i[2]?'<li><div>'+esc(i[0])+'</div><span class="row" style="gap:.35rem"><button class="badge '+(i[1]?'ok':'')+'" style="cursor:pointer" data-act="cltog" data-id="'+i[2]+'" aria-label="Mark '+esc(i[0])+(i[1]?' as to do':' as done')+'">'+(i[1]?'Done':'To do')+'</button><button class="btn sm" data-act="cldel" data-id="'+i[2]+'" aria-label="Remove '+esc(i[0])+'">Remove</button></span></li>':'<li><div>'+esc(i[0])+'</div><span class="badge '+(i[1]?'ok':'')+'">'+(i[1]?'Done':'To do')+'</span></li>'}).join('')+'</ul><div class="row"><label class="vh-only" for="cl-in">Add a checklist item</label><input type="text" id="cl-in" maxlength="60" placeholder="Add your own item" style="flex:1;min-width:min(10rem,100%)" enterkeyhint="done" autocomplete="off"><button class="btn sm" data-act="cladd">Add</button></div><p class="small muted">'+dn+' of '+items.length+' done.</p>':'')+'</div>';
+    hc='<div class="card stack"><div class="row spread"><h3>Today\'s checklist</h3>'+''+'</div>'+(X('check')?'<ul class="list">'+items.map(function(i){return i[2]?'<li><div>'+esc(i[0])+'</div><span class="row" style="gap:.35rem"><button class="badge '+(i[1]?'ok':'')+'" style="cursor:pointer" data-act="cltog" data-id="'+i[2]+'" aria-label="Mark '+esc(i[0])+(i[1]?' as to do':' as done')+'">'+(i[1]?'Done':'To do')+'</button><button class="btn sm" data-act="cldel" data-id="'+i[2]+'" aria-label="Remove '+esc(i[0])+'">Remove</button></span></li>':'<li><div>'+esc(i[0])+'</div><span class="badge '+(i[1]?'ok':'')+'">'+(i[1]?'Done':'To do')+'</span></li>'}).join('')+'</ul><div class="row"><label class="vh-only" for="cl-in">Add a checklist item</label><input type="text" id="cl-in" maxlength="60" placeholder="Add your own item" style="flex:1;min-width:min(10rem,100%)" enterkeyhint="done" autocomplete="off"><button class="btn sm" data-act="cladd">Add</button></div><p class="small muted">'+(dn?dn+' of '+items.length+' done.':'Nothing ticked off yet. Start with the easiest one.')+'</p>':'')+'</div>';
   }
   var _ci=$('#cl-in'),_cv=_ci?_ci.value:'',_cf=_ci&&document.activeElement===_ci;
   $('#t-macros').innerHTML=hm;$('#t-check').innerHTML=hc;renderPlan();
@@ -10638,7 +10640,8 @@ function streakHtml(sfx){
     wk+='<div class="stk-d'+(on?' on':'')+(isT?' today':'')+(fut?' fut':'')+'"><i>'+(on?FLAME_S:'')+'</i>'+'MTWTFSS'[i]+'</div>'}
   var msg=n===0?'Finish a workout to start a streak.':today?(n===1?'Day one done. Come back tomorrow to keep it going.':'Nice work today. See you tomorrow.'):'Work out today to make it '+(n+1)+' days.';
   if(n>0&&!today&&now.getHours()>=18)msg='Still time today to make it '+(n+1)+' days.';
-  return '<div class="stk-top"><div class="stk-fl'+(n?'':' off')+'">'+FLAME.replace(/\b(flo|fli|flm)\b/g,'$1'+(sfx||''))+'</div><div><div class="stk-n"><b>'+n+'</b><span>day streak</span></div><p class="small muted stk-msg">'+msg+'</p></div></div><div class="stk-wk" aria-label="This week">'+wk+'</div>';
+  var sNew=sfx==='t'&&!n&&!S.hist.some(function(h){return !h.sample});if(sNew)msg='One workout starts your streak. Even 10 minutes counts.';
+  return '<div class="stk-top"><div class="stk-fl'+(n?'':' off')+'">'+FLAME.replace(/\b(flo|fli|flm)\b/g,'$1'+(sfx||''))+'</div><div><div class="stk-n">'+(sNew?'<span class="stk-none">No streak yet</span>':'<b>'+n+'</b><span>day streak</span>')+'</div><p class="small muted stk-msg">'+msg+'</p>'+(sNew?'<a class="btn sm primary stk-go" href="#workouts" style="text-decoration:none">Find a workout</a>':'')+'</div></div><div class="stk-wk" aria-label="This week">'+wk+'</div>';
 }
 function renderStreaks(){
   var on=X('streak'),n=streakDays();
@@ -10681,12 +10684,13 @@ function weekRender(){var e=$('#t-week');if(!e)return;var now=Date.now(),D=864e5
   for(var di=6;di>=0;di--){var dd=new Date(now-di*D),d0=new Date(dd.getFullYear(),dd.getMonth(),dd.getDate()).getTime();DAYS.push({d:dd,k:ymd(dd),w:wk.some(function(h){return h.ts>=d0&&h.ts<d0+D}),f:!!(FD[ymd(dd)]&&FD[ymd(dd)].k>0)})}
   var dots=function(key){return '<span class="wk-dots" aria-hidden="true">'+DAYS.map(function(x){return '<i class="'+(x[key]?'on':'')+'">'+x.d.toLocaleDateString(undefined,{weekday:'narrow'})+'</i>'}).join('')+'</span>'};
   var ic=function(e){return '<span class="wk-ic" aria-hidden="true">'+e+'</span>'};
-  if(fit)t+='<div class="wk-t wk-fit">'+ic('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/></svg>')+'<span>Workouts</span><b>'+wk.length+'<small> · '+mins+' min</small></b>'+dots('w')+'</div>';
-  if(food)t+='<div class="wk-t wk-food">'+ic('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6.5a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3M8 3v18M17.5 21V3c-2 0-3.5 2.6-3.5 6.5S15.5 15 17.5 15"/></svg>')+'<span>Food logged</span><b>'+wf.foodDaysLogged+'/7<small> days</small></b>'+dots('f')+'</div>';
+  if(fit)t+='<div class="wk-t wk-fit">'+ic('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/></svg>')+'<span>Workouts</span>'+(wk.length?'<b>'+wk.length+'<small> · '+mins+' min</small></b>':'<b class="wk-none">None yet</b>')+dots('w')+'</div>';
+  if(food)t+='<div class="wk-t wk-food">'+ic('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6.5a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3M8 3v18M17.5 21V3c-2 0-3.5 2.6-3.5 6.5S15.5 15 17.5 15"/></svg>')+'<span>Food logged</span>'+(wf.foodDaysLogged?'<b>'+wf.foodDaysLogged+'/7<small> days</small></b>':'<b class="wk-none">None yet</b>')+dots('f')+'</div>';
   if(food&&!S.hideNums&&wf.foodDaysLogged){var pf=Math.min(100,Math.round(wf.avgProtein/T.protein*100));t+='<div class="wk-t wk-pro">'+ic('💪')+'<span>Protein a day</span><b>'+wf.avgProtein+'<small> / '+T.protein+' g</small></b><span class="wk-bar" aria-hidden="true"><i style="width:'+pf+'%"></i></span></div>'}
   var st=S.gh&&S.gh.steps;if(st){var sv=DAYS.map(function(x){return st[x.k]}),vals=sv.filter(function(v){return v!=null});if(vals.length){var smx=Math.max.apply(null,vals.concat([1]));t+='<div class="wk-t wk-steps">'+ic('👟')+'<span>Steps a day</span><b>'+Math.round(vals.reduce(function(a,b){return a+b},0)/vals.length).toLocaleString()+'</b><span class="wk-spark" aria-hidden="true">'+sv.map(function(v){return '<i style="height:'+Math.max(8,Math.round((v||0)/smx*100))+'%"'+(v==null?' class="no"':'')+'></i>'}).join('')+'</span></div>'}}
   var tip,btn='';
   if(fit&&!last3&&S.hist.length){tip='A few days since your last workout. Even 15 minutes counts.';btn='<a class="btn sm primary" href="#workouts" style="text-decoration:none">Find a workout</a>'}
+  else if(fit&&food&&!S.hist.length&&!Object.keys(FD).some(function(k){return FD[k]&&FD[k].k>0})&&!S.meals.length){tip='Your week fills in as you go. Log a meal or try a short workout to light up your first day.';btn='<a class="btn sm primary" href="#eat" style="text-decoration:none">Log a meal</a><a class="btn sm" href="#workouts" style="text-decoration:none">Find a workout</a>'}
   else if(fit&&!S.hist.length){tip='Start with one short workout this week.';btn='<a class="btn sm primary" href="#workouts" style="text-decoration:none">Find a workout</a>'}
   else if(food&&wf.foodDaysLogged<3){tip='Log a meal today to see your week clearly.';btn='<a class="btn sm primary" href="#eat" style="text-decoration:none">Log a meal</a>'}
   else if(food&&!S.hideNums&&wf.foodDaysLogged&&wf.avgProtein<T.protein*.75){tip='Protein is low. Add eggs, yogurt, beans or chicken to a meal.';btn=''}
@@ -11789,6 +11793,23 @@ html.lite body:not(#_) #t-start.hi{animation:none}
 <!--/v11:a03-->
 <!--v11-sep-->
 <!--v11:a04-->
+<style id="v11-a04">
+/* 1.1 Home empty states for new users */
+html body:not(#_) #t-week .wk-t>b.wk-none{font-size:1.05rem!important;font-weight:500!important;color:var(--muted);letter-spacing:0!important}
+html body:not(#_) #t-week .wk-tip .row{flex-wrap:wrap;gap:.5rem}
+html body:not(#_) #t-energy .pgb b{font-variant-numeric:normal}
+html body:not(#_) #t-energy.pg-is-new .pgb b{font-size:1.5rem!important;line-height:1.15;white-space:nowrap}
+html body:not(#_) #t-energy .pg-new{display:flex;align-items:center;justify-content:space-between;gap:.6rem 1rem;flex-wrap:wrap;margin-top:.9rem;padding-top:.85rem;border-top:1px solid var(--line,rgba(127,127,127,.18))}
+html body:not(#_) #t-energy .pg-new p{margin:0;flex:1 1 14rem;color:var(--muted)}
+html body:not(#_) #t-macros .mac-new{display:flex;flex-direction:column;gap:.55rem}
+html body:not(#_) #t-macros .mac-new p{margin:0}
+html body:not(#_) #t-macros .mac-new b{font-weight:600;color:var(--ink,inherit)}
+html body:not(#_) #t-streak .stk-none{font-weight:700;font-size:1.35rem;line-height:1.15}
+html body:not(#_) #t-streak .stk-go{margin-top:.6rem;display:inline-flex}
+</style>
+<script>/* 1.1 Home empty states */
+(function(){var e=document.getElementById('t-energy');if(!e)return;var f=function(){var b=e.querySelector('.pgb b');e.classList.toggle('pg-is-new',!!b&&!/\d/.test(b.textContent))};f();new MutationObserver(f).observe(e,{childList:true})})();
+</script>
 <!--/v11:a04-->
 <!--v11-sep-->
 <!--v11:a05-->
