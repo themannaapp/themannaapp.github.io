@@ -7166,19 +7166,41 @@ function bRef(b,c,list){list=list.slice().sort(function(x,y){return x-y});var pa
 function bSelText(){var b=S.rb,c=S.rc,vs=(WEBB&&WEBB[b]&&WEBB[b][c-1])||[];return S.bsel.slice().sort(function(x,y){return x-y}).map(function(v){return vs[v-1]||''}).join(' ')}
 /* ---------- Bible: chapters read and free reading plans ---------- */
 var RPLANS=[
- {id:'john',name:'The Gospel of John',sub:'21 days · one chapter a day',ch:Array.from({length:21},function(_,i){return 'John '+(i+1)})},
- {id:'comfort',name:'Psalms for hard days',sub:'7 days',ch:['Psalm 23','Psalm 27','Psalm 34','Psalm 46','Psalm 91','Psalm 121','Psalm 139']},
- {id:'mount',name:'The Sermon on the Mount',sub:'3 days',ch:['Matthew 5','Matthew 6','Matthew 7']},
- {id:'prov',name:'Proverbs in a month',sub:'31 days',ch:Array.from({length:31},function(_,i){return 'Proverbs '+(i+1)})},
- {id:'mark',name:'The Gospel of Mark',sub:'16 days',ch:Array.from({length:16},function(_,i){return 'Mark '+(i+1)})},
- {id:'phil',name:'Philippians: joy',sub:'4 days',ch:['Philippians 1','Philippians 2','Philippians 3','Philippians 4']}];
+ {id:'john',name:'The Gospel of John',sub:'21 days · a chapter a day',desc:'The life of Jesus through his signs and words, written so that you may believe (John 20:31).',ch:Array.from({length:21},function(_,i){return 'John '+(i+1)})},
+ {id:'comfort',name:'Psalms for hard days',sub:'7 days · Psalms 23, 27, 34, 46, 91, 121 and 139',desc:'Seven psalms of trust and comfort for heavy seasons.',ch:['Psalms 23','Psalms 27','Psalms 34','Psalms 46','Psalms 91','Psalms 121','Psalms 139']},
+ {id:'mount',name:'The Sermon on the Mount',sub:'3 days · Matthew 5 to 7',desc:'Jesus teaches the Beatitudes, the Lord\'s Prayer, freedom from worry and the narrow gate.',ch:['Matthew 5','Matthew 6','Matthew 7']},
+ {id:'prov',name:'Proverbs in a month',sub:'31 days · a chapter a day',desc:'Practical wisdom for everyday life, one chapter for each day of the month.',ch:Array.from({length:31},function(_,i){return 'Proverbs '+(i+1)})},
+ {id:'mark',name:'The Gospel of Mark',sub:'16 days · a chapter a day',desc:'The shortest Gospel: a fast-moving account of what Jesus did and said.',ch:Array.from({length:16},function(_,i){return 'Mark '+(i+1)})},
+ {id:'phil',name:'Philippians: a letter of joy',sub:'4 days · a chapter a day',desc:'Paul\'s warm letter of joy in Christ, written from prison.',ch:['Philippians 1','Philippians 2','Philippians 3','Philippians 4']}];
 function rplanGet(){var r=S.rplan;if(!r)return null;var P=RPLANS.filter(function(x){return x.id===r.id})[0];return P||null}
-function rplanHtml(){var P=rplanGet(),cr=S.chRead||{},h='';
-  if(P){var done=P.ch.filter(function(k){return cr[k]}).length,next=P.ch.filter(function(k){return !cr[k]})[0];
-    h='<div class="rpl"><div class="row spread"><b>'+esc(P.name)+'</b><button class="btn sm" data-act="rplopen">Plans</button></div><div class="rpl-bar" role="progressbar" aria-valuemin="0" aria-valuemax="'+P.ch.length+'" aria-valuenow="'+done+'" aria-label="Plan progress"><i style="width:'+Math.round(done/P.ch.length*100)+'%"></i></div><p class="small muted" style="margin:0">'+done+' of '+P.ch.length+' read'+(next?'':' · finished. Well done!')+'</p>'+(next?'<div class="row"><button class="btn sm primary" data-act="bbgo" data-ref="'+esc(next+':1')+'">Read '+esc(next)+'</button></div>':'')+'</div>'}
-  else h='<div class="row" style="justify-content:center"><button class="chip" data-act="rplopen">📖 Reading plans</button></div>';
-  if(S.rplOpen)h+='<div class="rpl rpl-list"><div class="row spread"><b>Reading plans</b><button class="btn sm" data-act="rplopen">Close</button></div><p class="small muted" style="margin:0">Free, and they go at your pace. Mark each chapter as read when you finish it.</p>'+RPLANS.map(function(x){var on=S.rplan&&S.rplan.id===x.id,d=x.ch.filter(function(k){return cr[k]}).length;return '<div class="rpl-row"><div><b>'+esc(x.name)+'</b><span class="small muted">'+esc(x.sub)+(d?' · '+d+' read':'')+'</span></div><button class="btn sm'+(on?'':' primary')+'" data-act="rplpick" data-k="'+x.id+'">'+(on?'Stop':'Start')+'</button></div>'}).join('')+'</div>';
+/* 1.1 reading plans: day count, catch-up and a fresh start for plans read before */
+function rplLbl(k){return String(k).replace(/^Psalms (\d)/,'Psalm $1')}
+function rplAgo(st){var p=String(st||'').split('-');if(p.length<3)return 0;var a=new Date(+p[0],p[1]-1,+p[2]),t=new Date();t.setHours(0,0,0,0);return Math.max(0,Math.round((t-a)/864e5))}
+function rplStamp(back){var d=new Date();d.setDate(d.getDate()-back);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function rplStale(k){var r=S.rplan,P=rplanGet(),v=(S.chRead||{})[k];return !!(v&&P&&r.since&&P.ch.indexOf(k)>-1&&v<r.since)}
+function rplIsDone(k){return !!(S.chRead||{})[k]&&!rplStale(k)}
+function rplState(){var P=rplanGet();if(!P)return null;var ts=todayStamp(),cr=S.chRead||{},done=P.ch.filter(rplIsDone).length,day=Math.min(P.ch.length,rplAgo(S.rplan.start)+1),next=P.ch.filter(function(k){return !rplIsDone(k)})[0]||null;
+  return {P:P,n:P.ch.length,done:done,day:day,next:next,behind:Math.max(0,day-done),today:P.ch.filter(function(k){return cr[k]===ts&&rplIsDone(k)}).length,pct:Math.round(done/P.ch.length*100)}}
+function rplanHtml(){var st=rplState(),cr=S.chRead||{},h='',here=S.rb+' '+S.rc;
+  if(st){var P=st.P,nx=st.next,go=function(k,cls,lab){return '<button class="btn sm'+(cls?' '+cls:'')+'" data-act="bbgo" data-ref="'+esc(k+':1')+'">'+esc(lab)+'</button>'};
+    h='<section class="rp11" aria-label="Your reading plan"><div class="rp11-hd"><span class="rp11-eye">'+(nx?'Day '+st.day+' of '+st.n:'Plan finished')+'</span><button class="btn sm" data-act="rplopen" aria-expanded="'+(S.rplOpen?'true':'false')+'">'+(S.rplOpen?'Close':'All plans')+'</button></div><b class="rp11-name">'+esc(P.name)+'</b>';
+    if(!nx)h+='<div class="rp11-msg win"><span aria-hidden="true">🎉</span><div><b>You read every chapter.</b><span>'+st.n+' chapter'+(st.n===1?'':'s')+' over '+(rplAgo(S.rplan.start)+1)+' day'+(rplAgo(S.rplan.start)?'s':'')+'. Well done, and may it stay with you.</span></div></div><div class="rp11-acts"><button class="btn sm primary" data-act="rplopen">Choose another plan</button><button class="btn sm" data-act="rplagain">Read it again</button></div>';
+    else if(st.behind===0)h+='<div class="rp11-msg ok"><span aria-hidden="true">✓</span><div><b>Today\'s reading is done.</b><span>Next up: '+esc(rplLbl(nx))+'. Come back tomorrow, or read ahead if you like.</span></div></div>'+(here===nx?'':'<div class="rp11-acts">'+go(nx,'','Read ahead: '+rplLbl(nx))+'</div>');
+    else{var late=st.behind-1;
+      if(late>0)h+='<div class="rp11-msg grace"><span aria-hidden="true">🕊️</span><div><b>Missed '+(late===1?'a day':'a few days')+'? That\'s okay.</b><span>Pick up where you left off. Or shift the plan so it starts fresh from today, with nothing to catch up on.</span></div></div>';
+      h+='<div class="rp11-today"><span class="rp11-k">Today\'s reading</span><span class="rp11-ref">'+esc(rplLbl(nx))+'</span></div>'+(here===nx?'<p class="small muted rp11-now">You\'re reading it now. Mark it as read at the end of the chapter.</p>':'')+'<div class="rp11-acts">'+(here===nx?'':go(nx,'primary','Read '+rplLbl(nx)))+(late>0?'<button class="btn sm" data-act="rplshift">Shift my plan</button>':'')+'</div>'}
+    h+='<div class="rp11-prog"><div class="rpl-bar rp11-bar" role="progressbar" aria-valuemin="0" aria-valuemax="'+st.n+'" aria-valuenow="'+st.done+'" aria-label="Plan progress"><i style="width:'+st.pct+'%"></i></div><span class="small muted">'+st.done+' of '+st.n+' read · '+st.pct+'%</span></div>';
+    h+='<ol class="rp11-days" aria-label="Plan days">'+P.ch.map(function(k,i){var d=rplIsDone(k),c=d?'done':k===nx?'next':(i<st.day?'due':'');return '<li><button class="'+c+(k===here?' here':'')+'" data-act="bbgo" data-ref="'+esc(k+':1')+'" aria-label="Day '+(i+1)+': '+esc(rplLbl(k))+(d?', read':k===nx?', up next':'')+'" title="'+esc(rplLbl(k))+'">'+(d?'✓':(i+1))+'</button></li>'}).join('')+'</ol></section>'}
+  else h='<div class="rp11 rp11-none"><div><b>Read a little each day</b><span class="small muted">Free reading plans, at your own pace.</span></div><button class="btn sm'+(S.rplOpen?'':' primary')+'" data-act="rplopen" aria-expanded="'+(S.rplOpen?'true':'false')+'">'+(S.rplOpen?'Close':'See plans')+'</button></div>';
+  if(S.rplOpen)h+='<section class="rp11 rp11-list" aria-label="Reading plans"><b class="rp11-name">Choose a reading plan</b><p class="small muted" style="margin:0">One reading a day, at your own pace. Missed days are fine: you can always pick up where you left off.</p>'+RPLANS.map(function(x){var on=S.rplan&&S.rplan.id===x.id,d=x.ch.filter(function(k){return on?rplIsDone(k):cr[k]}).length,all=d===x.ch.length;
+    return '<div class="rp11-row'+(on?' on':'')+'"><div class="rp11-info"><b>'+esc(x.name)+(on?' <span class="rp11-tag">Current</span>':'')+'</b><span class="rp11-desc">'+esc(x.desc)+'</span><span class="small muted">'+esc(x.sub)+(d?' · '+(all?'all read':d+' of '+x.ch.length+' read'):'')+'</span></div><button class="btn sm'+(on?'':' primary')+'" data-act="rplpick" data-k="'+x.id+'" aria-label="'+(on?'Stop':all?'Read again:':'Start')+' '+esc(x.name)+'">'+(on?'Stop':all?'Read again':'Start')+'</button></div>'}).join('')+'</section>';
   return h}
+/* after the Mark as read button: point to the next reading in the plan */
+function rplAfter(ck,isR){var st=rplState();if(!st)return '';var inP=st.P.ch.indexOf(ck)>-1;
+  if(!st.next)return inP&&isR?'<p class="small muted rp11-after">🎉 You finished '+esc(st.P.name)+'.</p>':'';
+  if(st.next===ck)return '';
+  if(inP&&isR)return '<div class="row rp11-after"><button class="btn sm primary" data-act="bbgo" data-ref="'+esc(st.next+':1')+'">'+(st.behind===0?'Read ahead: ':'Next in your plan: ')+esc(rplLbl(st.next))+' ›</button></div>';
+  return '<div class="row rp11-after"><button class="chip" data-act="bbgo" data-ref="'+esc(st.next+':1')+'">'+(st.behind===0?'Plan: up next ':'Back to your plan: ')+esc(rplLbl(st.next))+'</button></div>'}
 function renderReader(){
   var el=$('#sc-reader');if(!el)return;
   if(!WEBB){el.innerHTML='<h3>Read the Bible</h3><p class="muted pol-loading">Loading the Berean Standard Bible…</p><div class="pol-skel" aria-hidden="true"><i></i><i></i><i></i></div><p hidden></p>';return}
@@ -7194,7 +7216,7 @@ function renderReader(){
   if(S.rset)h+='<div class="yv-set"><div class="row spread"><span>Text size</span><span class="row" style="gap:.4rem"><button class="btn sm" data-act="rsz" data-d="-1" aria-label="Smaller text">A−</button><span class="mono">'+Math.round(S.rsz*100)+'%</span><button class="btn sm" data-act="rsz" data-d="1" aria-label="Larger text">A+</button></span></div><div class="row spread"><span>Font</span><span class="chips" role="group" aria-label="Font"><button class="chip" data-act="rfont" data-k="serif" aria-pressed="'+(S.rfont!=='sans')+'">Serif</button><button class="chip" data-act="rfont" data-k="sans" aria-pressed="'+(S.rfont==='sans')+'">Sans</button></span></div></div>';
   h+='<div class="yv-txt'+(S.rfont==='sans'?' sans':'')+'" id="yv-txt" style="--rsz:'+S.rsz+'"><h4>'+esc(b)+' '+c+'</h4><p>'+vs.map(function(t,i){var v=i+1,k=b+' '+c+':'+v,hl=S.hl&&S.hl[k];var gv=S.goV,fl=gv&&gv.b===b&&gv.c===c&&v>=gv.v1&&v<=gv.v2&&Date.now()-gv.at<3200;return '<span class="bv'+(hl?' hl-'+hl:'')+(S.bsel.indexOf(v)>-1?' sel':'')+(fl?' bvflash':'')+'"'+(fl?' style="animation-delay:-'+(Date.now()-gv.at)+'ms"':'')+' data-act="bvs" data-v="'+v+'"><sup>'+v+'</sup>'+(t?wjHtml(k,t):'<i class="muted">Not in this text.</i>')+'</span> '}).join('')+'</p></div>';
   h+='<div class="yv-nav"><button class="yv-ic" data-act="bbnav" data-d="-1" aria-label="Previous chapter"'+(rdEnd(-1)?' disabled':'')+'>‹</button><span class="small muted">Tap a verse to highlight, share or add a note</span><button class="yv-ic" data-act="bbnav" data-d="1" aria-label="Next chapter"'+(rdEnd(1)?' disabled':'')+'>›</button></div>';
-  var ck=b+' '+c,isR=!!(S.chRead&&S.chRead[ck]),nR=Object.keys(S.chRead||{}).length;h+='<div class="row" style="justify-content:center;gap:.6rem;align-items:center"><button class="btn sm'+(isR?'':' primary')+'" data-act="chread" aria-pressed="'+isR+'">'+(isR?'✓ Read':'Mark '+esc(ck)+' as read')+'</button>'+(nR?'<span class="small muted">'+nR+' chapter'+(nR===1?'':'s')+' read</span>':'')+'</div>';
+  var ck=b+' '+c,isR=!!(S.chRead&&S.chRead[ck])&&!rplStale(ck),nR=Object.keys(S.chRead||{}).length;h+='<div class="row" style="justify-content:center;gap:.6rem;align-items:center"><button class="btn sm'+(isR?'':' primary')+'" data-act="chread" aria-pressed="'+isR+'">'+(isR?'✓ Read':'Mark '+esc(rplLbl(ck))+' as read')+'</button>'+(nR?'<span class="small muted">'+nR+' chapter'+(nR===1?'':'s')+' read</span>':'')+'</div>'+rplAfter(ck,isR);
   if(X('resume')&&S.bm&&(S.bm.b!==b||S.bm.c!==c))h+='<div class="row" style="justify-content:center"><button class="chip" data-act="bbgo" data-ref="'+esc(S.bm.b+' '+S.bm.c+':1')+'">Continue reading: '+esc(S.bm.b+' '+S.bm.c)+'</button></div>';
   if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h;if(S.rplay)bSayMark()}
   /* verse action bar */
@@ -9067,8 +9089,10 @@ var ACT={
   fprompt:function(b){S.faithPrompts=!!b.checked;toast(S.faithPrompts?'Faith prompts are on.':'Faith prompts are off. The Faith tab is still there whenever you want it.')},
   fnsave:function(){var e=$('#fn-in'),t=e?(e.value||'').trim():'';var h=S.hist[S.hist.length-1];if(!h||!S.done){return}h.note=t.slice(0,500);S.done.note=h.note;e.blur();toast(t?'Note saved with this workout.':'Note removed.',{kind:'ok'})},
   rplopen:function(){S.rplOpen=!S.rplOpen},
-  rplpick:function(b){var k=b.dataset.k;if(S.rplan&&S.rplan.id===k){S.rplan=null;toast('Plan stopped. The chapters you read stay marked.');return}S.rplan={id:k,start:todayStamp()};S.rplOpen=false;var P=rplanGet(),n=P.ch.filter(function(x){return !(S.chRead||{})[x]})[0]||P.ch[0];ACT.bbgo({dataset:{ref:n+':1'}});toast('Started '+P.name+'. Today: '+n+'.',{kind:'ok',title:'Reading plan'})},
-  chread:function(){if(!S.chRead||typeof S.chRead!=='object')S.chRead={};var k=S.rb+' '+S.rc;if(S.chRead[k]){delete S.chRead[k];return}S.chRead[k]=todayStamp();var P=rplanGet();if(P&&P.ch.indexOf(k)>-1){var left=P.ch.filter(function(x){return !S.chRead[x]}).length;toast(left?k+' read. '+left+' to go in '+P.name+'.':'You finished '+P.name+'!',{kind:'ok',icon:left?'📖':'🎉'})}else toast(k+' marked as read.',{kind:'ok',icon:'📖'})},
+  rplpick:function(b){var k=b.dataset.k,cur=S.rplan;if(cur&&cur.id===k){S.rplan=null;toast('Plan stopped. The chapters you read stay marked.',{action:{label:'Undo',fn:function(){S.rplan=cur;refresh();prefSave()}}});return}var P=RPLANS.filter(function(x){return x.id===k})[0];if(!P)return;var cr=S.chRead||{},all=P.ch.every(function(x){return cr[x]});S.rplan={id:k,start:todayStamp()};if(all)S.rplan.since=todayStamp();S.rplOpen=false;var n=P.ch.filter(function(x){return !rplIsDone(x)})[0]||P.ch[0];ACT.bbgo({dataset:{ref:n+':1'}});toast((all?'Reading '+P.name+' again. ':'Started '+P.name+'. ')+'Today\'s reading: '+rplLbl(n)+'.',{kind:'ok',title:'Reading plan',icon:'📖'});setTimeout(function(){var r=$('.rp11');if(r)r.scrollIntoView({block:'nearest',behavior:'smooth'})},120)},
+  rplagain:function(){var P=rplanGet();if(!P)return;S.rplan={id:P.id,start:todayStamp(),since:todayStamp()};ACT.bbgo({dataset:{ref:P.ch[0]+':1'}});toast('Reading '+P.name+' again. Today\'s reading: '+rplLbl(P.ch[0])+'.',{kind:'ok',title:'Reading plan',icon:'📖'})},
+  rplshift:function(){var st=rplState();if(!st)return;var old=S.rplan.start;S.rplan.start=rplStamp(st.done);toast('Plan shifted. Today is day '+(st.done+1)+', with nothing to catch up on.',{kind:'ok',title:'Reading plan',icon:'🕊️',action:{label:'Undo',fn:function(){if(S.rplan)S.rplan.start=old;refresh();prefSave()}}})},
+  chread:function(){if(!S.chRead||typeof S.chRead!=='object')S.chRead={};var k=S.rb+' '+S.rc,lb=rplLbl(k),prev=S.chRead[k];if(prev&&!rplStale(k)){delete S.chRead[k];toast(lb+' unmarked.',{icon:'📖'});return}var undo={label:'Undo',fn:function(){if(prev)S.chRead[k]=prev;else delete S.chRead[k];refresh();prefSave()}};var b4=rplState();S.chRead[k]=todayStamp();var st=rplState();if(st&&st.P.ch.indexOf(k)>-1){var left=st.n-st.done;if(!left)toast('You finished '+st.P.name+'! Every chapter read.',{kind:'ok',icon:'🎉',title:'Plan complete',big:1,action:undo});else if(st.behind===0&&b4&&b4.behind>0)toast('Today\'s reading is done. '+left+' to go in '+st.P.name+'.',{kind:'ok',icon:'✓',title:'Well done',action:undo});else toast(lb+' read. '+left+' to go in '+st.P.name+'.',{kind:'ok',icon:'📖',action:undo})}else toast(lb+' marked as read.',{kind:'ok',icon:'📖',action:undo})},
   ghconnect:function(){ghConnect()},
   ghrelink:function(){ghConnect(true)},
   ghforget:function(b){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to remove';setTimeout(function(){b.dataset.sure='';intPaint()},4000);return}if(S.gh&&S.gh.linked&&ghAcct())authToken().then(function(at){if(at)fetch(API+'/api/ghealth',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+at},body:JSON.stringify({action:'unlink'})})}).catch(function(){});try{sessionStorage.removeItem('manna.gh.tok')}catch(e){}S.hist=S.hist.filter(function(h){return !h.gid});S.imported=S.imported.filter(function(w){return w.src!=='Google Health'});S.gh=null;refresh();toast('Removed the workouts and steps that came from Google Health.')},
@@ -11650,6 +11674,47 @@ new MutationObserver(q).observe(v,{childList:true,attributes:true,attributeFilte
 <!--/v11:a08-->
 <!--v11-sep-->
 <!--v11:a09-->
+<style id="v11-a09">
+html body:not(#_) .rp11{display:flex;flex-direction:column;gap:.55rem;padding:.95rem 1rem 1rem;margin:.7rem 0;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--accent) 4%,var(--surface));list-style:none}
+html body:not(#_) .rp11-hd{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+html body:not(#_) .rp11-eye{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;opacity:.7}
+html body:not(#_) .rp11-name{font-family:var(--f-display,'Cormorant Garamond',serif);font-size:1.4rem;font-weight:600;line-height:1.15}
+html body:not(#_) .rp11-today{display:flex;flex-direction:column;gap:.1rem}
+html body:not(#_) .rp11-k{font-size:.82rem;opacity:.72}
+html body:not(#_) .rp11-ref{font-family:var(--f-display,'Cormorant Garamond',serif);font-size:1.25rem;font-weight:600}
+html body:not(#_) .rp11-now{margin:0}
+html body:not(#_) .rp11-acts{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+html body:not(#_) .rp11-msg{display:flex;gap:.65rem;align-items:flex-start;padding:.65rem .75rem;border-radius:12px;background:color-mix(in srgb,var(--ink,currentColor) 5%,transparent)}
+html body:not(#_) .rp11-msg>span{font-size:1.15rem;line-height:1.3;flex:none}
+html body:not(#_) .rp11-msg>div{display:flex;flex-direction:column;gap:.15rem;font-size:.92rem;line-height:1.4}
+html body:not(#_) .rp11-msg>div>span{opacity:.8}
+html body:not(#_) .rp11-msg.ok{background:color-mix(in srgb,#3c9a5f 13%,transparent)}
+html body:not(#_) .rp11-msg.ok>span{color:#2f8a52;font-weight:700}
+html.dark body:not(#_) .rp11-msg.ok>span,html[data-theme="ink"] body:not(#_) .rp11-msg.ok>span{color:#7fd39c}
+html body:not(#_) .rp11-msg.win{background:color-mix(in srgb,#e0a92e 16%,transparent)}
+html body:not(#_) .rp11-prog{display:flex;flex-direction:column;gap:.3rem}
+html body:not(#_) .rp11-bar{height:8px;border-radius:99px;background:var(--field);overflow:hidden}
+html body:not(#_) .rp11-bar i{display:block;height:100%;background:var(--accent);border-radius:inherit;transition:width .5s ease}
+html body:not(#_) .rp11-days{display:flex;flex-wrap:wrap;gap:.35rem;margin:.1rem 0 0;padding:0;list-style:none}
+html body:not(#_) .rp11-days li{margin:0;padding:0;border:0;background:none;display:block}
+html body:not(#_) .rp11-days button{width:2rem;height:2rem;min-width:0;min-height:0;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:inherit;font:600 .78rem/1 var(--f-ui,'Jost',sans-serif);cursor:pointer;display:grid;place-items:center;opacity:.55}
+html body:not(#_) .rp11-days button.due{opacity:.9;border-style:dashed;border-color:color-mix(in srgb,var(--ink,currentColor) 45%,transparent)}
+html body:not(#_) .rp11-days button.done{opacity:1;background:var(--accent);border-color:var(--accent);color:var(--on-accent,var(--surface))}
+html body:not(#_) .rp11-days button.next{opacity:1;border:2px solid var(--accent);font-weight:700}
+html body:not(#_) .rp11-days button.here{box-shadow:0 0 0 2px var(--surface),0 0 0 4px color-mix(in srgb,var(--accent) 45%,transparent)}
+html body:not(#_) .rp11-days button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+html body:not(#_) .rp11-none{flex-direction:row;align-items:center;justify-content:space-between;gap:.8rem;padding:.75rem 1rem}
+html body:not(#_) .rp11-none>div{display:flex;flex-direction:column;gap:.1rem;min-width:0}
+html body:not(#_) .rp11-row{display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:.7rem 0 .1rem;border-top:1px solid var(--line)}
+html body:not(#_) .rp11-row.on .rp11-info>b{color:var(--accent)}
+html body:not(#_) .rp11-info{display:flex;flex-direction:column;gap:.15rem;min-width:0}
+html body:not(#_) .rp11-desc{font-size:.9rem;line-height:1.4;opacity:.85}
+html body:not(#_) .rp11-tag{display:inline-block;margin-left:.35rem;padding:.1rem .45rem;border-radius:99px;font-size:.68rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;vertical-align:middle;background:color-mix(in srgb,var(--accent) 14%,transparent)}
+html body:not(#_) .rp11-row .btn{flex:none}
+html body:not(#_) .rp11-after{justify-content:center;margin:.5rem 0 0;text-align:center}
+@media (prefers-reduced-motion:reduce){html body:not(#_) .rp11-bar i{transition:none}}
+html.lite body:not(#_) .rp11-bar i{transition:none}
+</style>
 <!--/v11:a09-->
 <!--v11-sep-->
 <!--v11:a10-->
