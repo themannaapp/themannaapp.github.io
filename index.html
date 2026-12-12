@@ -4189,9 +4189,21 @@ html body:not(#_) #e-quick #l-voice.btn{background:color-mix(in srgb,var(--accen
 
 
 
+<script>/* 1.1.15: if opening hits an error, Manna still opens and keeps a short note */
+(function(){var K='manna.err.v1';function rec(m,st){try{var L=JSON.parse(localStorage.getItem(K)||'[]');if(!Array.isArray(L))L=[];L.unshift({t:Date.now(),w:String(m||'').slice(0,300),s:String(st||'').slice(0,900)});localStorage.setItem(K,JSON.stringify(L.slice(0,10)))}catch(e){}}
+window.__mannaErr=rec;
+function open(){var sp=document.getElementById('splash');if(sp&&!sp.classList.contains('out')){sp.classList.add('out');setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp)},900)}}
+window.addEventListener('error',function(e){rec(e&&e.message,e&&e.error&&e.error.stack);setTimeout(open,1200)});
+setTimeout(open,7000)})();
+</script>
 <script>
 (function(){
 'use strict';
+/* 1.1.15: state the add-ons need while Manna opens, and a safe way to draw each part */
+var TG={items:[],sent:{},off:false,busy:false,at:0},WW=null;
+var WWIC='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.7-3.3 3.1-5.2 6-5.2s5.3 1.9 6 5.2"/><circle cx="17" cy="9" r="2.5"/><path d="M16.6 14.3c2.3.2 4 1.9 4.5 4.8"/></svg>';
+function mErr(e,n){try{console.error('Manna: '+(n||''),e)}catch(x){}try{if(window.__mannaErr)window.__mannaErr((n||'')+': '+(e&&e.message||e),e&&e.stack)}catch(x){}}
+function rsafe(f,n){try{f()}catch(e){mErr(e,n)}}
 var $=function(s,r){return (r||document).querySelector(s)};
 var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
@@ -5164,6 +5176,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+  {v:240,name:'1.1.15',d:'Dec 12, 2026',t:'Opens on every account',s:['Fixed Manna getting stuck on the welcome screen for accounts with workouts tagged "Worked out with".','If something goes wrong while Manna opens, it still opens and keeps a short note of the error.']},
   {v:239,name:'1.1.14',d:'Dec 12, 2026',t:'Opens again',s:['Fixed Manna getting stuck on the welcome screen in 1.1.13 when it opened on History.']},
   {v:238,name:'1.1.13',d:'Dec 12, 2026',t:'Cooler themes and a steady bottom bar',s:['Every theme has its own look now: a glowing background, cards edged in the theme colour, two-tone main buttons and a tinted bottom bar. Vigil has a starry sky and Ember has sparks.','Fixed the bottom bar and the up arrow floating halfway up the screen on iPhone after typing. They now go back to the bottom when the keyboard closes.','Freestyle workouts in History show their time and heart rate instead of exercise and set counts. This includes your own versions of them, and workouts you already saved.','Your own versions of freestyle workouts now open the freestyle timer too.']},
   {v:237,name:'1.1.12',d:'Dec 12, 2026',t:'Work out with friends',s:['Tag who you worked out with: friends on Manna, or anyone by name. You can do it on the finish screen or on any workout in History.','Friends you tag get a prompt on Home to add the workout to their own day, or dismiss it. Nothing is added unless they say yes.','Workouts now show who you trained with, in History and on the finish screen.','In History you can see which tagged friends added the workout to their day.']},
@@ -5652,7 +5665,7 @@ function onbInput(e){
     if(t===o||(t.closest&&t.closest('#onb-body'))){e.preventDefault();ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='239',APPNAME='1.1.14';
+var heroLast='',APPV='240',APPNAME='1.1.15';
 /* APPV is the build number (used for update checks). APPNAME is the version people see. Builds 222 and older were the beta. */
 function vName(n){n=+n;if(String(n)===String(APPV))return APPNAME;for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].v===n&&CHANGES[i].name)return CHANGES[i].name;return n&&n<=222?'Beta '+n:String(n)}
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
@@ -8721,8 +8734,8 @@ function trApply(full){var l=S.lang&&S.lang!=='en'?S.lang:'en';if(TR.lang!==l)TR
 function refresh(){try{renderStreaks();upPaint();gfxPaint();ambPaint();aiOptPaint();goalPaint();shaRender();setfabPaint();a2SetPaint();intPaint();try{modPaint()}catch(e){}try{if(S.frPending&&$('#fr-add')&&curId==='friends'){$('#fr-add').value=S.frPending;S.frPending=null}}catch(e){}weekRender();reflRender();ydRender();if(GL)glRender();mkTick();mkRender()}catch(e){}setTimeout(function(){try{vpSyncAll()}catch(e){}},0);setTimeout(aiLeftPaint,0);setTimeout(dvPaint,40);setTimeout(function(){if(typeof accRender==='function'){accRender();obAcct()}},0);
   if(S.votd.stamp!==todayStamp())S.votd=dayVerse();
   try{var ps=$('#pro-set');if(ps){var ph=proSettingsHtml();if(ps.dataset.h!==ph){ps.dataset.h=ph;ps.innerHTML=ph}}}catch(e){}
-  applyPrefs();try{themeColorSync()}catch(e){}renderToday();try{renderFriends()}catch(e){}try{mkTick();mkRender()}catch(e){}renderScripture();renderReader();try{renderProExtras()}catch(e){}renderWorkouts();renderSchedule();renderHistory();try{stRender()}catch(e){}renderSession();renderAI();renderNotes();renderMedical();renderSafe();renderFoods();renderLog();renderMeals();renderExtras();renderXSettings();renderCommunity();renderPrivacy();renderThemes();
-  syncBody();prefSave();try{emixFix()}catch(e){}try{setTimeout(vpMoreAll,60)}catch(e){}
+  rsafe(applyPrefs,'applyPrefs');try{themeColorSync()}catch(e){}rsafe(renderToday,'renderToday');try{renderFriends()}catch(e){}try{mkTick();mkRender()}catch(e){}rsafe(renderScripture,'renderScripture');rsafe(renderReader,'renderReader');try{renderProExtras()}catch(e){}rsafe(renderWorkouts,'renderWorkouts');rsafe(renderSchedule,'renderSchedule');rsafe(renderHistory,'renderHistory');try{stRender()}catch(e){}rsafe(renderSession,'renderSession');rsafe(renderAI,'renderAI');rsafe(renderNotes,'renderNotes');rsafe(renderMedical,'renderMedical');rsafe(renderSafe,'renderSafe');rsafe(renderFoods,'renderFoods');rsafe(renderLog,'renderLog');rsafe(renderMeals,'renderMeals');rsafe(renderExtras,'renderExtras');rsafe(renderXSettings,'renderXSettings');rsafe(renderCommunity,'renderCommunity');rsafe(renderPrivacy,'renderPrivacy');rsafe(renderThemes,'renderThemes');
+  rsafe(syncBody,'syncBody');rsafe(prefSave,'prefSave');try{emixFix()}catch(e){}try{setTimeout(vpMoreAll,60)}catch(e){}
 }
 function syncInputs(){
 
@@ -11370,7 +11383,7 @@ function yvSync(){
 }
 document.addEventListener('visibilitychange',function(){if(!document.hidden)yvSync()});
 try{if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}catch(e){}
-haInit();syncInputs();if(!S.onboarded)onbOpen(0);refresh();show();try{if(S.lang&&S.lang!=='en')trApply()}catch(e){}
+haInit();syncInputs();if(!S.onboarded)onbOpen(0);rsafe(refresh,'start');rsafe(show,'show');try{if(S.lang&&S.lang!=='en')trApply()}catch(e){}
 /* Version 159: the big Bible and food files load once the app is on screen, or straight away when their tab is opened */
 (function(){var go=function(){usdaLoad();setTimeout(webLoad,1200)};if(window.requestIdleCallback)requestIdleCallback(go,{timeout:2500});else setTimeout(go,1500)})();
 tickClock();yvSync();
@@ -11445,13 +11458,11 @@ function spTheme(sp,rm){try{var id=currentTheme().id,art=SPART[id]||HEROART[id];
   sp.addEventListener('click',end);setTimeout(end,rm?700:th?3000:2600)})();setInterval(tickClock,15000);setInterval(function(){try{yvSync()}catch(e){}},60000);
 
 /* ---------- 1.1.12: Worked out with (tag friends, like Strava) ---------- */
-var TG={items:[],sent:{},off:false,busy:false,at:0},WW=null;
 function wwMe(){return FR.handle&&FR.handle.username?FR.handle.username:''}
 function wwRef(x){return String(x.id)+'.'+String(x.ts||0)}
 function wwShort(p){var n=String(p.n||'').trim();if(p.u)return n?n.split(/\s+/)[0]:'@'+p.u;return n.split(/\s+/)[0]||n}
 function wwNames(L,full){L=(L||[]).filter(function(p){return p&&(p.n||p.u)});if(!L.length)return '';var a=L.map(function(p){return full&&p.u?(p.n?String(p.n):'@'+p.u):wwShort(p)});
   if(a.length===1)return a[0];if(a.length===2)return a[0]+' and '+a[1];if(a.length===3)return a[0]+', '+a[1]+' and '+a[2];return a[0]+', '+a[1]+' and '+(a.length-2)+' others'}
-var WWIC='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.7-3.3 3.1-5.2 6-5.2s5.3 1.9 6 5.2"/><circle cx="17" cy="9" r="2.5"/><path d="M16.6 14.3c2.3.2 4 1.9 4.5 4.8"/></svg>';
 function wwFriendName(f){return String(f.display||f.name||'').trim()}
 function wwHist(id){return S.hist.filter(function(h){return h.id===id})[0]}
 function wwOpen(id){var x=wwHist(id);if(!x)return;var sel={},others=[];(x.with||[]).forEach(function(p){if(p.u)sel[p.u]=p.n||'';else if(p.n)others.push(String(p.n))});
