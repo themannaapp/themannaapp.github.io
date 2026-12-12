@@ -5150,6 +5150,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+ {v:228,name:'1.1.2',d:'Dec 12, 2026',t:'Google Health stops re-importing a workout',s:['Fixed: Google Health could say it imported 1 new workout every time it checked, even when nothing was new. Google sometimes sends the same workout under two ids, and Manna now recognises both, so each workout comes in once.']},
  {v:227,name:'1.1.1',d:'Dec 12, 2026',t:'Read, pray and train together in Groups',s:['Groups now have People, Devotion and Prayer tabs.','Devotion: the group leader picks a reading plan and everyone reads the same chapter each day. See who has read it, catch up on yesterday\'s chapter, and share a short thought.','Prayer: post a prayer request, tap I\'ll pray, and mark your own as answered.','People: set a weekly workout goal and see your progress, see how the group is doing this week, and send a friendly nudge (once a day) to someone who is behind.','Marking a chapter as read in the Bible also marks it in your groups.']},
  {v:226,name:'1.1',d:'Dec 12, 2026',big:1,t:'A warmer first day, clearer faith and workout screens',lead:'Manna 1.1 is a polish release: the first few minutes are friendlier, the Bible reader and reading plans are easier to follow, workouts are easier to read mid-set, and text across the app is tidier.',s:['Getting started: setup shows which step you are on, explains why it asks each question, points to the exact field that needs fixing, and ends with your daily targets. Press Enter to move on.','After setup you can take the tour or explore on your own, and Home shows a Start here card with three first steps that tick off as you do them.','New users see helpful notes and one clear next step on Home, Food, History and Stats instead of empty charts and zeros.','Daily verse: cleaner layout, a Share button and the translation shown beside the reference.','Bible reader: easier-to-read chapters, a clear chapter heading, and previous and next buttons that name the chapter.','Reading plans: see today\'s reading, catch up after missed days, and track your progress more clearly.','Daily reflection and notes: calmer writing space, past entries grouped by month, and a reminder that only you can see them.','Workouts: shorter cards, a difficulty filter, search suggestions and good first workouts for beginners. The preview puts Start at the top on phones.','During a workout: a bigger clock, a Pause button in the top bar, Next up, a one-tap Use for last time\'s weight and reps, bigger steppers and a two-column layout in phone landscape.','Finishing a workout now shows a clearer summary, and creating a routine is more forgiving.','History groups your sessions under Today, Yesterday and the date, with clearer messages when you edit a past session.','Text: numbers keep a steady width as they change, a number never wraps away from its unit, and headings break into more even lines.','The welcome page is shorter and easier to scan, with a two-column FAQ on computers.']},
  {v:225,name:'1.0.2',d:'Dec 12, 2026',t:'Import a schedule or routine from a photo',s:['Schedule: Import a schedule now has Photo and Upload photo. Snap or pick a screenshot, printout, whiteboard or handwritten plan, and AI reads each day into your week.','Create, Import: the same Photo and Upload photo buttons turn a picture of a routine into a workout you can save.','What AI read from the photo also goes into the text box, so you can fix a word and tap Read schedule or Convert to routine again.','Each photo uses 1 AI use.']},
@@ -5623,7 +5624,7 @@ function onbInput(e){
     if(t===o||(t.closest&&t.closest('#onb-body'))){e.preventDefault();ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='227',APPNAME='1.1.1';
+var heroLast='',APPV='228',APPNAME='1.1.2';
 /* APPV is the build number (used for update checks). APPNAME is the version people see. Builds 222 and older were the beta. */
 function vName(n){n=+n;if(String(n)===String(APPV))return APPNAME;for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].v===n&&CHANGES[i].name)return CHANGES[i].name;return n&&n<=222?'Beta '+n:String(n)}
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
@@ -8751,12 +8752,14 @@ function stTodayPaint(){var e=$('#st-today');if(!e)return;var t=new Date(),d0=ne
   else h+=fresh?'<div class="v11e-tdy"><p class="muted" style="margin:0">Finish your first workout and today\'s active minutes, calories burned, distance and heart rate show up here.</p><div class="row"><a class="btn primary" href="#workouts" style="text-decoration:none">Find a workout</a></div></div>':'<p class="small muted" style="margin:0">No workouts yet today. <a href="#workouts">Find one ›</a></p>';
   if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h}}
 /* Version 209: the same Google Health workout could be saved twice (once stamped at its start, once at its end, under different ids). Spot those and keep one */
+function ghOverlap(h,s,e,ms){var e2=h.ts,s2=h.ts-(h.ms||0);if(!(e>s))e=s+Math.max(ms||0,60000);var ov=Math.min(e,e2)-Math.max(s,s2);return ov>0&&ov>=0.8*Math.max(e-s,e2-s2,60000)}
 function ghSame(a,b){if(!a||!b||(a.name||'')!==(b.name||''))return false;var am=a.ms||0,bm=b.ms||0;if(Math.abs(am-bm)>120000)return false;var T=120000;
   return Math.abs(a.ts-b.ts)<=T||Math.abs(a.ts-(b.ts-bm))<=T||Math.abs(b.ts-(a.ts-am))<=T}
 function ghDedupe(){var G=S.hist.filter(function(h){return h&&!h.sample&&(h.src==='Google Health'||h.src2==='Google Health')}),gone={},n=0,rich=function(h){return (h.km?2:0)+(h.steps?2:0)+(h.azm?1:0)+(h.zones?1:0)+(h.hrs?1:0)+(h.src2?3:0)};
   for(var i=0;i<G.length;i++){var a=G[i];if(gone[a.id])continue;for(var j=i+1;j<G.length;j++){var b=G[j];if(gone[b.id]||!ghSame(a,b))continue;
     var keep=rich(b)>rich(a)||(rich(b)===rich(a)&&b.ts>a.ts)?b:a,drop=keep===a?b:a;
     ['hr','kcal','km','steps','zones','azm','climb','vo2','hrs','hrMax','hrMin','notes','feel'].forEach(function(k){if(keep[k]==null||keep[k]===0||keep[k]==='')if(drop[k]!=null)keep[k]=drop[k]});
+    keep.gids=(keep.gids||[]).concat(drop.gids||[],drop.gid&&drop.gid!==keep.gid?[drop.gid]:[]).filter(function(x,i,a){return x&&a.indexOf(x)===i}).slice(-8);
     gone[drop.id]=1;n++;if(drop===a)break}}
   if(n){S.hist=S.hist.filter(function(h){return !gone[h.id]});prefSave()}return n}
 setTimeout(function(){try{if(ghDedupe())refresh()}catch(e){}},0);
@@ -11001,7 +11004,9 @@ function ghApply(j,quiet){
     if(!j||!j.ok){if(j&&j.error==='expired'){try{sessionStorage.removeItem('manna.gh.tok')}catch(e){}}intPaint();if(!quiet)toast(j&&j.error==='expired'?'Google sign-in ran out. Tap Connect and import again.':'Google Health didn\'t send anything back. Please try again later.',{kind:'warn'});return}
     var add=0,merged=0,today=new Date().toDateString(),g=S.gh||{tot:0,steps:{}};
     (j.workouts||[]).forEach(function(w){if(!w.start)return;var ms=w.ms||0,end=w.start+ms;
-      var have=S.hist.filter(function(h){return h.gid===w.id})[0]||S.hist.filter(function(h){return h.gid&&/^gh/.test(h.gid)&&ghSame(h,{ts:end||w.start,ms:ms,name:ghName(w).n})})[0];if(have&&have.gid!==w.id)have.gid=w.id;
+      /* 1.1.2: Google can send one workout under two ids. Match by any id seen before, then by time, so it never comes in as new again */
+      var have=S.hist.filter(function(h){return h.gid===w.id||(h.gids&&h.gids.indexOf(w.id)>-1)})[0]||S.hist.filter(function(h){return h.gid&&!h.sample&&(ghSame(h,{ts:end||w.start,ms:ms,name:ghName(w).n})||ghOverlap(h,w.start,end,ms))})[0];
+      if(have&&have.gid!==w.id){have.gids=(have.gids||[]).filter(function(x){return x!==w.id}).concat(w.id).slice(-8)}
       if(have){have.hr=w.hr||have.hr;have.kcal=w.kcal||have.kcal;have.km=w.km||have.km;have.steps=w.steps||have.steps;if(w.zones)have.zones=w.zones;if(w.azm)have.azm=w.azm;if(w.climb)have.climb=w.climb;if(w.vo2)have.vo2=w.vo2;if(w.hrs){have.hrs=w.hrs;have.hrMax=w.hrMax;have.hrMin=w.hrMin}return}
       /* Already logged in Manna at the same time? Add Google's numbers to it instead of making a copy */
       var twin=S.hist.filter(function(h){if(h.gid||h.sample)return false;var e2=h.ts,s2=h.ts-(h.ms||0),ov=Math.min(end,e2)-Math.max(w.start,s2);return ov>0&&ov>=0.5*Math.min(Math.max(ms,60000),Math.max(h.ms||0,60000))})[0];
