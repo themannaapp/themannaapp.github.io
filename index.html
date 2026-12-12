@@ -8059,14 +8059,15 @@ function renderSession(){
       var step=function(id,lab,val,d,mode){return '<div class="fxin"><label for="'+id+'">'+lab+'</label><div class="fxstep"><button type="button" data-act="instep" data-t="'+id+'" data-d="-'+d+'" aria-label="Less '+lab+'">−</button><input type="number" inputmode="'+mode+'" min="0" step="any" id="'+id+'" value="'+val+'" placeholder="0"><button type="button" data-act="instep" data-t="'+id+'" data-d="'+d+'" aria-label="More '+lab+'">+</button></div></div>'};
       var form='<div class="fxform">'+(kind==='reps'?step('sw-'+i,'Weight ('+S.units+')',preW,wst,'decimal'):'')+step('sr-'+i,KLAB[kind],pre,kind==='reps'?1:5,'numeric')+'</div>'
         +'<button class="fxlog" data-act="setadd" data-i="'+i+'">'+(done?'Log extra set':'Log set '+(logged.length+1))+'</button>';
-      var m=muOf(e[0])[0].map(function(x){return MUS[x]}).join(' · ');
+      var m=muOf(e[0])[0].map(function(x){return MUS[x]}).join(' · ');var lsR=prev?lastSet(w.id,i):null,lsU=lsR?(lsR.s.w>0&&lsR.unit!==S.units?{w:convW(lsR.s.w,lsR.unit),r:lsR.s.r}:lsR.s):null,nxE=w.ex[i+1];
+      var nxt='<div class="fxnext" aria-label="Next up"><span>Next up</span><b>'+(nxE?esc(nxE[0]):'Finish and save')+'</b>'+(nxE?'<i>'+esc(nxE[1])+'</i>':'')+'</div>';
       return '<section class="wslide fxs" data-i="'+i+'" style="--ac:'+ac+'" aria-label="Exercise '+(i+1)+' of '+n+': '+esc(e[0])+'">'
-        +'<div class="fxhead"><div><p class="wtag">'+(i+1)+' of '+n+'</p><h3 class="wname">'+esc(e[0])+howI(e[0])+'</h3><p class="fxrx">'+esc(e[1])+'</p>'+(prev?'<p class="fxmu fxlast">Last time: '+esc(prev)+'</p>':'')+(m?'<p class="fxmu">'+esc(m)+'</p>':'')+'</div>'+ring+'</div>'
+        +'<div class="fxhead"><div><p class="wtag">'+(i+1)+' of '+n+'</p><h3 class="wname">'+esc(e[0])+howI(e[0])+'</h3><p class="fxrx">'+esc(e[1])+'</p>'+(prev?'<p class="fxmu fxlast"><span>Last time: '+esc(prev)+'</span>'+(lsU&&!logged.length?'<button type="button" class="fxuse" data-i="'+i+'" data-w="'+(lsU.w||'')+'" data-r="'+esc(String(lsU.r))+'" aria-label="Use last time\'s numbers">Use</button>':'')+'</p>':'')+(m?'<p class="fxmu">'+esc(m)+'</p>':'')+'</div>'+ring+'</div>'
         +(state!=='ok'?'<p class="fxwarn">'+exBadge(state)+' '+(state==='modify'?'Lower the load and stop at pain 3.':'Swap: '+esc(ALT[e[0]]||'skip it for now')+'.')+'</p>':'')
         +howHtml(e[0])
         +(sl?'<ul class="fxsets">'+sl+'</ul>':'')
         +'<div class="fxadj"><button class="fxlink" data-act="tgset" data-i="'+i+'" data-d="-1"'+(tg<=Math.max(1,logged.length)?' disabled':'')+' aria-label="One set fewer">−</button><span>'+tg+' sets</span><button class="fxlink" data-act="tgset" data-i="'+i+'" data-d="1" aria-label="One more set">+</button></div>'
-        +form+(i===0&&n>1?'<p class="wfhint" id="wfhint" aria-hidden="true">Swipe up: next · Swipe right: controls</p>':'')+'</section>';
+        +nxt+form+(i===0&&n>1?'<p class="wfhint" id="wfhint" aria-hidden="true">Swipe up: next · Swipe right: controls</p>':'')+'</section>';
     }).join('');
     var endS='<section class="wslide fxs fxdone" data-i="'+n+'" aria-label="Done"><div class="fxtrophy" aria-hidden="true">'+(setsDone>=setsAll?'🏆':'🏁')+'</div><h3 class="wname">'+(setsDone>=setsAll?'Workout complete!':'All done?')+'</h3>'
       +'<div class="fxsum"><div><b class="y" data-live="time"></b><span>Time</span></div>'+(S.showBurn?'<div><b class="p" data-live="kcal"></b><span>Active kcal</span></div>':'')+'<div><b class="g">'+setsDone+'/'+setsAll+'</b><span>Sets</span></div></div>'
@@ -8086,7 +8087,7 @@ function renderSession(){
       +'<button class="fxback" data-act="fxmain">Back to workout ›</button>'
       +'<div class="fxmore"><button class="chip" data-act="unit">Switch to '+(S.units==='lb'?'kg':'lb')+'</button><button class="chip" data-act="scancel">'+(S.cancelAsk?'Tap again to discard':'Discard workout')+'</button></div>'
       +(S.area!=='none'?'<p class="small muted">Checked against your '+AREAS.filter(function(a){return a[0]===S.area})[0][1].toLowerCase()+' (stage '+st+'). Stop if pain goes above 3.</p>':'')+'</section>';
-    var top='<div class="fxtop"><button class="fxtopbtn" data-act="fxctl" aria-label="Show workout controls">‹</button><div class="fxclock"><span class="y" id="ss-time" data-live="time" role="timer" aria-label="Workout time"></span><span class="fxof">/ '+w.mins+':00</span></div>'+(paused?'<span class="fxpaused">Paused</span>':'<span class="fxpaused"></span>')+'</div>';
+    var top='<div class="fxtop"><button class="fxtopbtn" data-act="fxctl" aria-label="Show workout controls">‹</button><div class="fxclock"><span class="y" id="ss-time" data-live="time" role="timer" aria-label="Workout time"></span><span class="fxof">/ '+w.mins+':00</span></div>'+(paused?'<span class="fxpaused">Paused</span>':'<span class="fxpaused"></span>')+'<button class="fxtopbtn fxqp'+(paused?' go':'')+'" data-act="spause" aria-label="'+(paused?'Resume workout':'Pause workout')+'">'+(paused?'▶':'❚❚')+'</button></div>';
     h+='<div class="fxh" id="fxh">'+ctl+'<section class="fxmain">'+top+'<div class="wfeedw">'+(fxHintOn()?'<button type="button" class="fxhint" id="fxhint" data-act="fxctl"><span class="fxhint-a" aria-hidden="true">›</span>Swipe right for controls</button>':'')+'<div class="wfeed" id="wfeed" tabindex="-1">'+slides+endS+'</div>'+rail+rest+'</div></section></div>';
   }else if(S.done){
     h+=finSum(S.done);
@@ -12275,6 +12276,85 @@ html body:not(#_) #w-detail .wexn{white-space:nowrap}
 <!--/v11:a13-->
 <!--v11-sep-->
 <!--v11:a14-->
+<style id="v11-a14">/* 1.1 workout session: mid-workout legibility */
+/* Bigger clock and exercise name, quick pause in the top bar */
+html body.fitmode:not(#_) .fxclock .y{font-size:clamp(2.4rem,11vw,3rem);letter-spacing:-.01em}
+html body.fitmode:not(#_) .fxof{font-size:1.05rem}
+html body.fitmode:not(#_) .fxtopbtn{width:2.75rem;height:2.75rem}
+html body.fitmode:not(#_) .fxqp{font-size:.95rem;color:#ffd60a;letter-spacing:-.12em;text-indent:-.12em}
+html body.fitmode:not(#_) .fxqp.go{color:#30d158;letter-spacing:0;text-indent:.1em}
+html body.fitmode:not(#_) .fxpaused:empty{display:none}
+html body.fitmode:not(#_) .fxtop:has(.fxqp.go) .fxclock .y{opacity:.5}
+html body.fitmode:not(#_) .wslide.fxs .wname{font-size:clamp(1.9rem,8.4vw,2.6rem)!important;line-height:1.05!important;overflow-wrap:anywhere}
+html body.fitmode:not(#_) .wslide.fxs .fxrx{font-size:1.5rem!important}
+/* Last time: a clear chip with a one-tap Use */
+html body.fitmode:not(#_) .fxlast{display:flex;width:fit-content;max-width:100%;box-sizing:border-box;align-items:center;gap:.6rem;margin-top:.5rem;padding:.3rem .3rem .3rem .75rem;border-radius:14px;line-height:1.25;background:rgba(255,255,255,.08);color:#e5e5ea;font-size:.88rem;font-weight:600}
+html body.fitmode:not(#_) .fxlast:not(:has(.fxuse)){padding-right:.75rem}
+html body.fitmode:not(#_) .fxuse{flex:none;white-space:nowrap;appearance:none;border:0;border-radius:99px;min-height:2rem;padding:0 .85rem;background:var(--ac,#30d158);color:#000;font:700 .82rem var(--f-body,system-ui);cursor:pointer}
+/* Next up preview */
+html body.fitmode:not(#_) .fxnext{margin-top:auto;display:flex;align-items:baseline;gap:.5rem;min-width:0;padding:.65rem .85rem;border-radius:16px;background:rgba(255,255,255,.06);color:#e5e5ea;font-size:.95rem}
+html body.fitmode:not(#_) .fxnext span{flex:none;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+html body.fitmode:not(#_) .fxnext b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body.fitmode:not(#_) .fxnext i{flex:none;margin-left:auto;font-style:normal;font-weight:700;color:var(--muted)}
+html body.fitmode:not(#_) .wslide.fxs .fxform{margin-top:.2rem}
+/* Set and rep entry: larger tap targets and numbers */
+html body.fitmode:not(#_) .fxstep{border-radius:18px}
+html body.fitmode:not(#_) .fxstep button{width:2.7rem;height:3.6rem;font-size:1.7rem}
+html body.fitmode:not(#_) .fxstep input{font-size:1.7rem;height:3.6rem}
+html body.fitmode:not(#_) .fxin label{font-size:.78rem;font-weight:600;color:#c7c7cc}
+html body.fitmode:not(#_) .fxlog{height:3.8rem;font-size:1.2rem}
+html body.fitmode:not(#_) .fxadj button{width:2.75rem;height:2.75rem}
+html body.fitmode:not(#_) .fxsets li{font-size:.9rem;padding:.35rem .4rem .35rem .8rem}
+html body.fitmode:not(#_) .fxx{width:1.8rem;height:1.8rem;font-size:.8rem}
+/* Rest timer: big, legible, easy to skip */
+html body.fitmode:not(#_) .wrest-c{width:min(21rem,90%);padding:1.5rem 1.4rem;gap:.7rem}
+html body.fitmode:not(#_) .wrest-r{width:11rem;height:11rem}
+html body.fitmode:not(#_) .wrest-t{font:700 3rem ui-rounded,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+html body.fitmode:not(#_) .wrest .btn{min-height:3rem;padding-inline:1.2rem;font-size:1rem}
+/* Desktop and tablets: a focused column instead of a wide, half-empty card */
+@media (min-width:700px) and (min-height:501px){
+  html body.fitmode:not(#_) .wfeedw{max-width:600px;margin-inline:auto}
+  html body.fitmode:not(#_) .fxtop{max-width:600px}
+}
+/* Phone landscape: details on the left, entry on the right, all on one screen */
+@media (orientation:landscape) and (max-height:500px){
+  html body.fitmode:not(#_) .fxclock .y{font-size:1.9rem}
+  html body.fitmode:not(#_) .fxtopbtn{width:2.4rem;height:2.4rem}
+  html body.fitmode:not(#_) .wslide.fxs:not(.fxdone){gap:.45rem;padding-top:.9rem;padding-bottom:.9rem}
+  html body.fitmode:not(#_) .wslide.fxs:not(.fxdone)>*{max-width:calc(44% - 1.4rem)}
+  html body.fitmode:not(#_) .wslide.fxs:not(.fxdone)>:is(.fxform,.fxlog){position:absolute;right:2.9rem;width:calc(56% - 2.6rem);max-width:none;margin:0}
+  html body.fitmode:not(#_) .wslide.fxs:not(.fxdone) .fxring{position:absolute;top:.8rem;right:2.9rem}
+  html body.fitmode:not(#_) .fxstep button{width:2.4rem}
+  html body.fitmode:not(#_) .wslide.fxs:not(.fxdone)>.fxlog{bottom:.9rem}
+  html body.fitmode:not(#_) .wslide.fxs:not(.fxdone)>.fxform{bottom:5.2rem}
+  html body.fitmode:not(#_) .fxhead .fxmu:not(.fxlast){display:none}
+  html body.fitmode:not(#_) .fxring{width:3.6rem;height:3.6rem}
+  html body.fitmode:not(#_) .wslide.fxs .wname{font-size:1.6rem!important}
+  html body.fitmode:not(#_) .wslide.fxs .fxrx{font-size:1.2rem!important}
+  html body.fitmode:not(#_) .fxlast{margin-top:.3rem;font-size:.82rem}
+  html body.fitmode:not(#_) .fxnext{margin-top:0}
+  html body.fitmode:not(#_) .fxnext{flex-wrap:wrap;row-gap:.1rem}html body.fitmode:not(#_) .fxnext b{white-space:normal}
+  html body.fitmode:not(#_) .fxs .wfhint{display:none}
+  html body.fitmode:not(#_) .fxctl{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:row dense;align-content:center;justify-items:center;column-gap:1.5rem;row-gap:.35rem}
+  html body.fitmode:not(#_) .fxctl>*{grid-column:1;margin:0}
+  html body.fitmode:not(#_) .fxctl>.fxbtns{grid-column:2;grid-row:1/4;align-self:center}
+  html body.fitmode:not(#_) .fxctl>.fxback{grid-column:2;grid-row:4}
+  html body.fitmode:not(#_) .fxctl>.fxmore{grid-column:2;grid-row:5}
+  html body.fitmode:not(#_) .fxctl>p.small{grid-column:1/-1}
+  html body.fitmode:not(#_) .fxctl .fxbigtime{font-size:3.6rem;margin:.1rem 0}
+  html body.fitmode:not(#_) .fxctl .fxbtns{margin:.2rem 0}
+  html body.fitmode:not(#_) .wrest-c{padding:.9rem 1.2rem;gap:.4rem}
+  html body.fitmode:not(#_) .wrest-r{width:7.5rem;height:7.5rem}
+  html body.fitmode:not(#_) .wrest-t{font-size:2.2rem}
+}
+</style>
+<script>/* 1.1 workout session */
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.fxuse');if(!b)return;e.preventDefault();e.stopPropagation();
+  var i=b.getAttribute('data-i'),w=document.getElementById('sw-'+i),r=document.getElementById('sr-'+i);
+  if(w&&b.getAttribute('data-w'))w.value=b.getAttribute('data-w');if(r&&b.getAttribute('data-r'))r.value=b.getAttribute('data-r');
+  [w,r].forEach(function(x){if(x)x.dispatchEvent(new Event('input',{bubbles:true}))});
+  b.textContent='Filled';b.disabled=true;try{navigator.vibrate&&navigator.vibrate(10)}catch(_){}},true);
+</script>
 <!--/v11:a14-->
 <!--v11-sep-->
 <!--v11:a15-->
