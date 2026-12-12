@@ -1735,7 +1735,7 @@ html.lite .modal.closing,html.rm .modal.closing{opacity:0;transition:opacity .12
 .mumapwrap.mini{margin-top:.6rem}
 .sempty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.6rem;padding:1.4rem .5rem}
 .sempty-ic{font-size:2.6rem}
-/* v224: one Make a schedule card holding Pick each day, AI and Paste text */
+/* One Make a schedule card holding Pick each day, AI and Paste text */
 #sh-make>#sh-ai,#sh-make>#sh-imp{padding:0;margin:0;border:0;background:none;box-shadow:none}
 #sh-make>#sh-ai>.row.spread:first-child h3,#sh-make>#sh-imp>h3{display:none}
 #sh-make>#sh-ai>.row.spread:first-child{justify-content:flex-end}
@@ -4686,7 +4686,7 @@ function proSettingsHtml(){var p=isPro(),B=(typeof ACC!=='undefined'&&ACC.bill)|
   +'<div class="row"><button class="btn'+(p?'':' primary')+'" data-act="proopen">'+(p?'See what is in Pro':'Compare Free and Pro')+'</button>'+(p&&B.manage?'<button class="btn" data-act="promanage">Manage subscription</button>':'')+'</div>'}
 function schedAdd(){var L=schedList();if(L.length>=schedMax())return null;var id=SCHED_T.map(function(t){return t.id}).filter(function(x){return L.indexOf(x)<0})[0];if(!id)return null;
   S.plans[id]=[null,null,null,null,null,null,null];S.planNames[id]='';L.push(id);S.planId=id;planMadeNow(id);syncSched();return id}
-/* Version 224: when a schedule was made, so days before it aren't shown as Not done */
+/* When a schedule was made, so days before it aren't shown as Not done */
 function planMadeNow(id){if(!S.planMade||typeof S.planMade!=='object'||Array.isArray(S.planMade))S.planMade={};S.planMade[id]=Date.now()}
 function schedName(id){id=id||S.planId;var n=(S.planNames&&S.planNames[id]||'').trim();return n||'Untitled schedule'}
 function dk(ts){var d=new Date(ts);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
@@ -7274,7 +7274,7 @@ function prFind(log,unit){var out=[];(log||[]).forEach(function(l){if(!l.s||!l.s
     S.hist.forEach(function(h){(h.log||[]).forEach(function(o){if(String(o.n).toLowerCase()!==nm)return;seen=true;(o.s||[]).forEach(function(x){var sc=prScore(x,o.k);if((h.unit||unit)!==unit&&x.w)sc=-1;if(sc>prev)prev=sc})})});
     if(seen&&bs>prev&&bs>0)out.push({n:l.n,label:setLabel(best,l.k,unit)})});return out}
 function setLabel(s,kind,u){return kind==='min'?s.r+' min':kind==='sec'?s.r+' s':kind==='dist'?s.r+' m':(s.w?s.w+' '+u+' × ':'')+s.r+' reps'}
-/* Your last time doing this exercise. Version 224: matched by exercise name, so it still works after you edit,
+/* Your last time doing this exercise, matched by exercise name, so it still works after you edit,
    reorder or copy a workout, and it looks at every workout you have done it in, not just this one. */
 function lastSet(wid,i){var w=wById(wid),nm=w&&w.ex[i]?String(w.ex[i][0]).toLowerCase():'';
   var H=S.hist.filter(function(x){return x&&!x.sample&&x.ts}).sort(function(a,b){return b.ts-a.ts});
@@ -7641,7 +7641,7 @@ function dayXHtml(di,ti,opts){var X=dayX(S.planId,di),h='';
   else if(X.length<4)h+='<button type="button" class="btn sm dayxadd" data-act="dpkopen" data-d="'+di+'" data-k="x">+ Another workout this day</button>';
   return h}
 var SCH_EDIT=false;
-/* Version 224: one place to make a schedule. "Add a schedule", AI and import from text used to be three
+/* One place to make a schedule. "Add a schedule", AI and import from text used to be three
    separate cards that saved in different ways (AI always added a new schedule, import overwrote the one
    on screen). Now they are three ways inside one Make a schedule card, with one Save to choice. */
 var SMK={open:false,to:'new',m:'hand'};
