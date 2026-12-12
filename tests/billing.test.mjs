@@ -279,6 +279,11 @@ await t('thin events (v1. type, no data): the object is fetched and handled', as
   assert.equal(stripeSubs.get('sub_g').status, 'canceled'); assert.equal(db.subscriptions.get('user-g').status, 'canceled');
   const again = await thin('evt_g2', 'v1.customer.subscription.deleted', 'sub_g', '/v1/subscriptions/sub_g'); assert.equal(again.j.duplicate, undefined);   // resent: handled again
 });
+await t('an event destination ping (a v2 event Manna does not use) is acknowledged, not retried', async () => {
+  const raw = JSON.stringify({ id: 'evt_ping', object: 'v2.core.event', type: 'v2.core.event_destination.ping', related_object: { id: 'ed_1', type: 'v2.core.event_destination', url: '/v2/core/event_destinations/ed_1' } });
+  const r = await call(webhook, { method: 'POST', headers: { 'stripe-signature': sign(raw) }, body: raw });
+  assert.equal(r.code, 200); assert.equal(r.j.ignored, true);
+});
 await t('deleting an account with live Pro: Stripe down keeps the account and says why', async () => {
   stripeDown = true;
   const r = await call(account, { method: 'DELETE', headers: { authorization: 'Bearer tok-a' } });
