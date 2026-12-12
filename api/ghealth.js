@@ -21,13 +21,19 @@ import { cors, supaEnv, bearer, getUser, rpc } from './_supa.js';
 // Version 197: also asks for health metrics, so each workout can show a heart rate graph afterwards.
 const SCOPE = 'https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly https://www.googleapis.com/auth/googlehealth.health_metrics_and_measurements.readonly';
 const BASE = 'https://health.googleapis.com/v4/users/me/dataTypes/';
-const BACK_OK = /^https:\/\/(manna-beta-five\.vercel\.app|themannaapp\.github\.io|fimstqrs\.github\.io|[a-z0-9-]+-morningfalls\.vercel\.app)(\/[^#?]*)?$/i;
+const BACK_OK = /^https:\/\/(themannaapp\.vercel\.app|manna-beta-five\.vercel\.app|themannaapp\.github\.io|fimstqrs\.github\.io|[a-z0-9-]+-morningfalls\.vercel\.app)(\/[^#?]*)?$/i;
 
 function env() {
   return { id: process.env.GOOGLE_HEALTH_CLIENT_ID || '', secret: process.env.GOOGLE_HEALTH_CLIENT_SECRET || '' };
 }
+// Google only accepts the sign-in return address registered in Google Cloud. The API moved from
+// manna-beta-five.vercel.app to themannaapp.vercel.app (Dec 2026), and the old address now redirects to the
+// new one, so production keeps using the registered old address unless GOOGLE_HEALTH_REDIRECT_URI says otherwise.
+const REGISTERED = 'https://manna-beta-five.vercel.app/api/ghealth';
 function selfUrl(req) {
-  const host = req.headers['x-forwarded-host'] || req.headers.host;
+  if (process.env.GOOGLE_HEALTH_REDIRECT_URI) return process.env.GOOGLE_HEALTH_REDIRECT_URI;
+  const host = String(req.headers['x-forwarded-host'] || req.headers.host || '').toLowerCase();
+  if (host === 'themannaapp.vercel.app' || host === 'manna-beta-five.vercel.app') return REGISTERED;
   return 'https://' + host + '/api/ghealth';
 }
 function backTo(res, back, frag) {
@@ -232,7 +238,7 @@ export default async function handler(req, res) {
   if (req.method === 'GET' && (q.code || q.error)) {
     let st = {};
     try { st = JSON.parse(Buffer.from(String(q.state || ''), 'base64url').toString()); } catch (e) {}
-    const back = BACK_OK.test(st.b || '') ? st.b : 'https://manna-beta-five.vercel.app/';
+    const back = BACK_OK.test(st.b || '') ? st.b : 'https://themannaapp.github.io/';
     const n = String(st.n || '');
     if (q.error) return backTo(res, back, 'ghealth=err.' + encodeURIComponent(String(q.error).slice(0, 40)) + '.' + n);
     try {

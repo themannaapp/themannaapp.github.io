@@ -1,5 +1,5 @@
 // POST /api/stripe-webhook: Stripe tells Manna about payments, renewals, cancellations and failed cards.
-// In Stripe > Developers > Webhooks, add https://manna-beta-five.vercel.app/api/stripe-webhook with these events:
+// In Stripe > Developers > Webhooks, add https://themannaapp.vercel.app/api/stripe-webhook with these events:
 //   checkout.session.completed, customer.subscription.created, customer.subscription.updated,
 //   customer.subscription.deleted, invoice.paid, invoice.payment_failed,
 //   checkout.session.async_payment_succeeded (Lifetime), charge.refunded (a refund ends Pro on any plan)

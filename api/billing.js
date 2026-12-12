@@ -7,8 +7,8 @@ import { stripeEnv, stripe } from './_stripe.js';
 import { subOf, rowIsPro, syncSub, recheckCustomer, recheckSub } from './_billing.js';
 
 // Where people may be sent back to after paying: only Manna's own sites.
-const HOMES = [/^https:\/\/manna[\w-]*\.vercel\.app$/i, /^https:\/\/(themannaapp|fimstqrs)\.github\.io$/i, /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i];
-const DEFAULT_HOME = 'https://manna-beta-five.vercel.app';
+const HOMES = [/^https:\/\/(manna[\w-]*|themannaapp)\.vercel\.app$/i, /^https:\/\/(themannaapp|fimstqrs)\.github\.io$/i, /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i];
+const DEFAULT_HOME = 'https://themannaapp.vercel.app';
 function homeOf(req) {
   const o = String(req.headers.origin || '');
   if (HOMES.some(r => r.test(o))) return o + (/github\.io$/i.test(o) ? '/' : '/');
