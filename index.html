@@ -3655,8 +3655,8 @@ html body:not(#_) #e-quick #l-voice.btn{background:color-mix(in srgb,var(--accen
       <div class="onb-foot"><p class="small" id="onb-msg" aria-live="polite" role="status"></p>
       <div class="onb-nav"><button class="btn" data-onb="back" id="onb-back">Back</button><button class="btn primary" data-onb="next" id="onb-next">Next</button></div></div>
     </div>
-    <div id="wel" role="status" aria-live="polite" hidden><div class="wel-in"><div class="wel-ic" id="wel-ic"></div><h2 id="wel-h"></h2><p>Let's take a quick look around.</p></div></div>
-    <div id="tour" hidden><div id="tour-hl" aria-hidden="true"></div><div id="tour-card" role="dialog" aria-modal="true" aria-labelledby="tour-t"><div class="tour-prog" aria-hidden="true"><i id="tour-bar"></i></div><div class="eyebrow" id="tour-n"></div><h3 id="tour-t" tabindex="-1"></h3><p id="tour-p"></p><p id="tour-x" class="tour-x" hidden></p><div class="tour-btns"><button class="btn primary" data-tour="next" id="tour-next">Next</button><button class="btn" data-tour="back" id="tour-back">Back</button><button class="btn" data-tour="exit" id="tour-exit" aria-label="Exit tutorial"><span class="tx-long">Exit tutorial</span><span class="tx-short">Exit</span></button></div></div></div>
+    <div id="wel" role="dialog" aria-modal="true" aria-labelledby="wel-h" aria-describedby="wel-p" hidden><div class="wel-in"><div class="wel-ic" id="wel-ic"></div><h2 id="wel-h"></h2><p id="wel-p">Let's take a quick look around.</p><div class="wel-btns" id="wel-btns"></div></div></div>
+    <div id="tour" hidden><div id="tour-hl" aria-hidden="true"></div><div id="tour-card" role="dialog" aria-modal="true" aria-labelledby="tour-t"><div class="tour-prog" aria-hidden="true"><i id="tour-bar"></i></div><div class="eyebrow" id="tour-n"></div><h3 id="tour-t" tabindex="-1"></h3><p id="tour-p"></p><p id="tour-x" class="tour-x" hidden></p><div class="tour-btns"><button class="btn primary" data-tour="next" id="tour-next">Next</button><button class="btn" data-tour="back" id="tour-back">Back</button><button class="btn" data-tour="exit" id="tour-exit" aria-label="Skip the tour"><span class="tx-long">Skip tour</span><span class="tx-short">Skip</span></button></div></div></div>
     <div id="land" role="region" aria-label="About Manna">
 <header class="ld-top"><div class="ld-w"><div class="ld-brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M13 40.5V27.6C8.4 25.9 5.6 22.3 5.6 18.1 5.6 11.7 11.7 7 19.1 7h9.8c7.4 0 13.5 4.7 13.5 11.1 0 4.2-2.8 7.8-7.4 9.5v12.9a3.5 3.5 0 0 1-3.5 3.5H16.5a3.5 3.5 0 0 1-3.5-3.5zM22.25 14.6a1.75 1.75 0 0 1 3.5 0v3.9h3.9a1.75 1.75 0 0 1 0 3.5h-3.9v9.4a1.75 1.75 0 0 1-3.5 0V22h-3.9a1.75 1.75 0 0 1 0-3.5h3.9z"/></svg>Manna</div><nav class="ld-links" aria-label="About Manna"><button type="button" class="lk" data-act="landgo" data-k="ld-faith">Faith</button><button type="button" class="lk" data-act="landgo" data-k="ld-fuel">Fuel</button><button type="button" class="lk" data-act="landgo" data-k="ld-fit">Fitness</button><button type="button" class="lk" data-act="landgo" data-k="ld-plans">Free and Pro</button><button type="button" class="lk" data-act="landgo" data-k="ld-faq">FAQ</button><button type="button" class="lk ld-login" data-act="landlogin"><svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><circle cx="12" cy="8.5" r="3.8" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4.8 20c.9-3.6 3.8-5.6 7.2-5.6s6.3 2 7.2 5.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Sign in</button><button type="button" class="ld-btn sm pri" data-act="landstart"><span class="ld-st">Start free</span></button></nav></div></header>
 <main>
@@ -5293,9 +5293,9 @@ function tourList(){var L=TOUR.filter(function(s){try{return !focusHidden(s.v)&&
 /* Which Settings page (You, Look, Body, Data, About) a step's target is on */
 function tourSwPage(st){if(!st||st.v!=='settings')return null;var s=typeof st.sel==='function'?st.sel():st.sel,e=s&&$(s),pg=e&&e.closest('.swpage');if(!pg)return null;var rt=pg.closest('.swp'),k=[].indexOf.call(pg.parentNode.children,pg);return {k:k,nm:pg.dataset.name||'that page',root:rt&&rt.id||'s-sw'}}
 var TOUR=[
- {g:'home',v:'today',sel:'.hero',t:'This is Home',p:'Your name, the verse of the day and the date. Tap "Read the chapter" to open it in the Bible reader.'},
+ {g:'home',v:'today',sel:'.hero',t:'This is Home',p:'Each day starts with a verse. Tap Read the chapter to read the whole passage in the Bible reader.'},
  {g:'home',v:'today',sel:'#t-energy',t:"Today's progress",p:'Your day at a glance: calories, workout time and protein. Tap Edit to pick what shows, like water or carbs.'},
- {g:'home',v:'today',sel:'#t-plan',t:"Today's plan",p:'Three things for today: eat, train and read. When you are short on time, it suggests a quick, easy workout, a different one each day.'},
+ {g:'home',v:'today',sel:'#t-plan',t:"Today's plan",p:'Three things for today: eat, train and read. Short on time? It suggests a quick workout, a different one each day.'},
  {g:'home',v:'today',sel:'#t-check',t:'Daily checklist',p:'Small habits for the day. You can add your own.'},
  {g:'fit',v:'workouts',sel:'#w-sbox',t:'Find a workout',p:'Search by name, sport or exercise, or answer a few questions and Manna finds one for you.'},
  {g:'fit',v:'workouts',sel:'#w-ai',t:'Build with AI',p:'Describe the session you want in your own words and AI builds it for you.'},
@@ -5325,7 +5325,7 @@ var TOUR=[
  {g:'set',v:'settings',sel:'#g-goals',t:'Goals',p:'Pick your goal first, like Cut or Bulk. Then set your pace and target weight, and your calorie and protein targets update to match.'},
  {g:'set',v:'settings',sel:'#exp-card',t:'Data',p:'Your data is yours. Download everything or delete it, and turn extras like water tracking on or off.'},
  {g:'set',v:'settings',sel:'#upd-card',t:'About',p:'Check for updates, send feedback, and read the version log to see everything that\'s new.'},
- {g:'set',v:'settings',sel:'#gs-set',t:'That\'s the tour',p:'You can replay it, or run setup again, right here at the top of Settings.',nogate:true}
+ {g:'set',v:'settings',sel:'#gs-set',t:'That\'s the tour',p:'You can replay it, or run setup again, here at the top of Settings. Tap Done and Home will show you where to start.',nogate:true}
 ];
 var TS={i:0,on:false,t:0,L:TOUR,v:''};
 function tourId(el,id){if(!el)return '';if(!el.id)el.id=id;return '#'+el.id}
@@ -5335,7 +5335,7 @@ function tourBlock(e){if(!TS.on)return;var card=$('#tour-card');if(e.type==='key
   if(card&&card.contains(e.target)&&e.type!=='wheel'&&e.type!=='touchmove')return;if(e.target.closest&&e.target.closest('#tour-card .tour-btns'))return;e.preventDefault();e.stopPropagation()}
 ['wheel','touchmove','keydown'].forEach(function(t){window.addEventListener(t,tourBlock,{capture:true,passive:false})});
 function tourStart(){try{a2Close()}catch(e){}try{var upm=$('#up');if(upm&&!upm.hidden){modalHide(upm);UPV.shown=0}}catch(e){}TS.L=tourList();TS.i=0;TS.on=true;TS.v='';var t=$('#tour');t.hidden=false;t.classList.remove('in');void t.offsetWidth;t.classList.add('in');document.documentElement.classList.add('touring');tourShow()}
-function tourEnd(done){TS.on=false;clearTimeout(TS.t);clearTimeout(TS.t2);clearInterval(TS.sw);var t=$('#tour');t.classList.remove('swgate');t.classList.add('out');document.documentElement.classList.remove('touring');setTimeout(function(){t.hidden=true;t.classList.remove('out')},260);var first=!S.toured;S.toured=true;try{setTimeout(upCheck,4000)}catch(e){}location.hash='#today';window.scrollTo(0,0);refresh();toast(done===true?(first?'All set. You can replay the tutorial in Settings.':'Tutorial done.'):(first?'You can replay the tutorial in Settings.':'Tutorial closed.'))}
+function tourEnd(done){TS.on=false;clearTimeout(TS.t);clearTimeout(TS.t2);clearInterval(TS.sw);var t=$('#tour');t.classList.remove('swgate');t.classList.add('out');document.documentElement.classList.remove('touring');setTimeout(function(){t.hidden=true;t.classList.remove('out')},260);var first=!S.toured;S.toured=true;try{setTimeout(upCheck,4000)}catch(e){}location.hash='#today';window.scrollTo(0,0);refresh();toast(done===true?(first?'All set. Pick a first step on Home.':'Tutorial done.'):(first?'You can replay the tour in Settings.':'Tutorial closed.'));if(first)try{startHi()}catch(e){}}
 /* The tutorial looks at what you have already set up and says what it is, then carries on as normal */
 function tourMine(st){var e=function(x){return esc(String(x))},n=function(v){return Math.round(+v||0).toLocaleString()},pl=function(c,w){return c+' '+w+(c===1?'':'s')};
   var T=targets(),t=totals(),ml=(S.meals||[]).length,hist=(S.hist||[]).slice().sort(function(a,b){return (b.ts||0)-(a.ts||0)});
@@ -5410,7 +5410,7 @@ function tourPlace(nav){
       c.style.top=(cardBottom?Math.min(innerHeight-ch-pad,top+h+gap+8):pad)+'px';tourTail({left:r.left,width:r.width,top:top,bottom:top+h},cardBottom)})});
 }
 /* Point the tutorial bubble at the thing it describes */
-function tourTail(r,below){var c=$('#tour-card');if(!c)return;if(!r){c.classList.remove('tl-up','tl-dn');return}var cr=c.getBoundingClientRect(),ct=parseFloat(c.style.top)||cr.top;
+function tourTail(r,below){var c=$('#tour-card');if(!c)return;try{tourAlign(r)}catch(e){}if(!r){c.classList.remove('tl-up','tl-dn');return}var cr=c.getBoundingClientRect(),ct=parseFloat(c.style.top)||cr.top;
   if(below?ct-(r.bottom||0)>60:(r.top||0)-(ct+cr.height)>60){c.classList.remove('tl-up','tl-dn');return}
   c.style.setProperty('--tx',Math.max(30,Math.min(cr.width-30,r.left+r.width/2-cr.left))+'px');c.classList.toggle('tl-up',!!below);c.classList.toggle('tl-dn',!below)}
 function tourCard(r){var c=$('#tour-card');tourTail(null);c.style.top=Math.max(14,innerHeight-c.offsetHeight-110)+'px'}
@@ -5420,12 +5420,45 @@ function tourCard(r){var c=$('#tour-card');tourTail(null);c.style.top=Math.max(1
   document.addEventListener('keydown',function(e){if(TS.on&&e.key==='Escape')tourEnd()});
   window.addEventListener('resize',function(){if(TS.on)tourPlace(false)})})();
 function welcomeThenTour(){
-  var w=$('#wel'),nm=(S.name&&S.name!=='Friend')?S.name:'';location.hash='#today';
+  var w=$('#wel'),nm=(S.name&&S.name!=='Friend')?S.name:'';location.hash='#today';if(!S.toured&&!S.startAt)S.startAt=Date.now();
   $('#wel-ic').innerHTML=($('.ld-brand svg')||{}).outerHTML||ICON.apple;$('#wel-ic').classList.add('onb-brand');$('#wel-h').textContent=nm?'Welcome, '+nm+'.':'Welcome.';
+  /* 1.1: say the plan is ready, then let them choose the tour or go straight to Home, instead of starting a long tour on a timer */
+  var T={};try{T=targets()}catch(e){}var wp=$('#wel-p');if(wp)wp.textContent=focusOn('food')&&!S.hideNums&&T.kcal?'Your plan is ready: '+Math.round(T.kcal).toLocaleString()+' kcal and '+Math.round(T.protein)+' g protein a day. Want a quick look around first?':'You\'re all set. Want a quick look around first?';
+  var wb=$('#wel-btns');if(wb)wb.innerHTML='<button type="button" class="btn primary" data-wel="tour">Show me around</button><button type="button" class="btn wel-skip" data-wel="skip">I\'ll explore on my own</button><span class="small muted">About 2 minutes. You can replay it in Settings.</span>';
   w.classList.remove('out');w.hidden=false;var done=false;
-  function go(){if(done)return;done=true;w.classList.add('out');setTimeout(function(){w.hidden=true;tourStart()},550)}
-  w.onclick=go;setTimeout(go,2800);
+  function go(tour){if(done)return;done=true;document.removeEventListener('keydown',kd,true);w.classList.add('out');setTimeout(function(){w.hidden=true;w.classList.remove('out');if(tour)tourStart();else{S.toured=true;window.scrollTo(0,0);refresh();startHi()}},tour?550:420)}
+  function kd(e){if(e.key==='Escape'&&!w.hidden){e.preventDefault();go(false)}}
+  document.addEventListener('keydown',kd,true);
+  w.onclick=function(e){var b=e.target.closest&&e.target.closest('[data-wel]');if(b)go(b.dataset.wel==='tour')};
+  setTimeout(function(){var b=w.querySelector('[data-wel=tour]');if(b)b.focus({preventScroll:true})},80);
 }
+/* 1.1: on wide screens, line the tutorial bubble up under (or over) the thing it points at, instead of the middle of the window */
+function tourAlign(r){var c=$('#tour-card');if(!c)return;if(!r||innerWidth<900){c.style.left='';c.style.right='';return}
+  var cw=Math.min(520,innerWidth-24),cx=r.left+r.width/2,l=Math.max(12,Math.min(innerWidth-cw-12,cx-cw/2));c.style.left=l+'px';c.style.right='auto';c.style.width=cw+'px'}
+/* 1.1: "Start here" on Home for the first days: three first steps (log a meal, a short workout, today's verse) that tick off as they happen */
+function startSteps(){var L=[],ref='';try{ref=($('#t-ref')||{}).textContent.replace(/^[\s—–-]+/,'').trim()}catch(e){}
+  var meal=(S.meals||[]).length>0||Object.keys(S.foodDays||{}).length>0,wk=(S.hist||[]).some(function(h){return h&&!h.sample});
+  if(focusOn('food'))L.push({k:'meal',h:'#eat',t:'Log your first meal',s:'Type it, say it, snap it or scan it.',d:meal,ic:'<path d="M6 3v6.5a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3M8 3v18M17.5 21V3c-2 0-3.5 2.6-3.5 6.5S15.5 15 17.5 15"/>'});
+  if(focusOn('fit'))L.push({k:'fit',h:'#workouts',t:'Try a short workout',s:'Pick one that fits your day. Even 10 minutes counts.',d:wk,ic:'<path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/>'});
+  L.push({k:'verse',h:'#scripture',t:'Read today\'s verse',s:ref?ref+', with the chapter around it.':'A new verse every day, with the chapter around it.',d:!!S.readD,ic:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v16H6.5A2.5 2.5 0 0 0 4 21.5zM20 5.5A2.5 2.5 0 0 0 17.5 3H13v16h4.5a2.5 2.5 0 0 1 2.5 2.5z"/>'});
+  return L}
+function startShow(){if(!S.startAt||S.startHide||!S.onboarded||!S.toured)return false;if(Date.now()-S.startAt>14*864e5)return false;var L=startSteps(),n=L.filter(function(x){return x.d}).length;
+  if(n===L.length){var t=todayStamp();if(!S.startDoneD)S.startDoneD=t;return S.startDoneD===t}return true}
+function startRender(){var v=$('#v-today'),hero=v&&v.querySelector('.hero');if(!hero)return;var c=$('#t-start'),on=false;try{on=startShow()}catch(e){}
+  document.documentElement.classList.toggle('a03-start',on);if(!on){if(c)c.remove();return}
+  if(!c){c=document.createElement('section');c.id='t-start';c.className='card a03-start';c.setAttribute('aria-labelledby','t-start-h');hero.insertAdjacentElement('afterend',c)}
+  var L=startSteps(),n=L.filter(function(x){return x.d}).length,all=n===L.length,nm=(S.name&&S.name!=='Friend')?S.name:'',nx=L.filter(function(x){return !x.d})[0];
+  var h='<div class="a03-top"><div><p class="eyebrow">'+(all?'All done':'Start here')+'</p><h3 id="t-start-h">'+(all?'Good start'+(nm?', '+esc(nm):'')+'.':'Your first steps')+'</h3></div><button type="button" class="btn sm a03-hide" data-a03="hide" aria-label="Hide first steps">'+(all?'Done':'Hide')+'</button></div>'
+   +'<p class="small muted a03-sub">'+(all?'You\'ve tried the basics. Home keeps track of your day from here.':'Pick any one to begin. Each takes about a minute.')+'</p>'
+   +'<ol class="a03-steps">'+L.map(function(x){return '<li class="'+(x.d?'done':'')+(x===nx?' next':'')+'"><a href="'+x.h+'"'+(x.d?' aria-label="'+esc(x.t)+', done"':'')+'><span class="a03-ic" aria-hidden="true">'+(x.d?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.5l4 4 8-9"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+x.ic+'</svg>')+'</span><span class="a03-tx"><b>'+esc(x.t)+'</b><small>'+esc(x.s)+'</small></span><span class="a03-go" aria-hidden="true">›</span></a></li>'}).join('')+'</ol>'
+   +'<p class="small muted a03-prog" aria-live="polite">'+n+' of '+L.length+' done</p>';
+  if(c.dataset.h!==h){c.dataset.h=h;c.innerHTML=h}}
+function startHi(){setTimeout(function(){try{startRender()}catch(e){}var c=$('#t-start');if(!c)return;c.classList.remove('hi');void c.offsetWidth;c.classList.add('hi');setTimeout(function(){c.classList.remove('hi')},2600)},350)}
+(function(){var q=0,go=function(){if(q)return;q=requestAnimationFrame(function(){q=0;try{if(!TS.on)startRender()}catch(e){}})};
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-a03=hide]');if(!b)return;e.preventDefault();var all=false;try{all=startSteps().every(function(x){return x.d})}catch(x){}S.startHide=true;try{prefSave()}catch(x){}startRender();if(!all)toast('Hidden. Your plan for today is just below.')});
+  window.addEventListener('hashchange',go);document.addEventListener('visibilitychange',go);
+  var tp=document.getElementById('t-plan'),vt=document.getElementById('v-today');try{if(tp)new MutationObserver(go).observe(tp,{childList:true});if(vt)new MutationObserver(go).observe(vt,{attributes:true,attributeFilter:['hidden']})}catch(e){}
+  setTimeout(go,0)})();
 
 /* ---------- first-run setup ---------- */
 var ONB={step:0,back:false,shown:0,raf:0,wq:'',wc:'all',we:'all'},ONBN=7; /* the top 3 workouts step was removed in Version 167 */
@@ -11632,6 +11665,35 @@ new MutationObserver(q).observe(v,{childList:true,attributes:true,attributeFilte
 <!--/v11:a02-->
 <!--v11-sep-->
 <!--v11:a03-->
+<style id="v11-a03">/* 1.1 first minute: welcome choice and Start here card */
+html body:not(#_) #wel .wel-in{max-width:30rem}
+html body:not(#_) #wel #wel-p{font-size:1.05rem;line-height:1.55;color:var(--muted);margin:0 auto 1.4rem;max-width:26em;text-wrap:pretty}
+html body:not(#_) #wel .wel-btns{display:flex;flex-direction:column;align-items:center;gap:.6rem}
+html body:not(#_) #wel .wel-btns .btn{min-width:min(18rem,100%);min-height:50px}
+html body:not(#_) #wel .wel-btns .wel-skip{background:transparent;border-color:transparent;box-shadow:none}
+html body:not(#_) #wel .wel-btns .small{margin-top:.3rem}
+html body:not(#_) #t-start{display:flex;flex-direction:column;gap:.55rem}
+html body:not(#_) #t-start.hi{animation:a03hi 2.4s ease}
+@keyframes a03hi{0%,100%{box-shadow:none}25%{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 45%,transparent)}}
+html body:not(#_) #t-start .a03-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
+html body:not(#_) #t-start .a03-top h3{margin:.15rem 0 0}
+html body:not(#_) #t-start .eyebrow{margin:0}
+html body:not(#_) #t-start .a03-sub{margin:0}
+html body:not(#_) #t-start .a03-steps{list-style:none;margin:.3rem 0 0;padding:0;display:flex;flex-direction:column;gap:.5rem}
+html body:not(#_) #t-start .a03-steps a{display:flex;align-items:center;gap:.85rem;padding:.75rem .9rem;border-radius:16px;border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 3%,transparent);color:inherit;text-decoration:none;min-height:56px}
+html body:not(#_) #t-start .a03-steps li.next a{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));background:color-mix(in srgb,var(--accent) 8%,transparent)}
+html body:not(#_) #t-start .a03-ic{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 7%,transparent)}
+html body:not(#_) #t-start .a03-ic svg{width:20px;height:20px}
+html body:not(#_) #t-start li.done .a03-ic{background:var(--accent);color:var(--bg)}
+html body:not(#_) #t-start li.done .a03-tx b{text-decoration:line-through;text-decoration-thickness:1px;opacity:.6}
+html body:not(#_) #t-start .a03-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+html body:not(#_) #t-start .a03-tx b{font-weight:600;font-size:1rem;line-height:1.3}
+html body:not(#_) #t-start .a03-tx small{font-size:.86rem;line-height:1.4;color:var(--muted)}
+html body:not(#_) #t-start .a03-go{font-size:1.4rem;color:var(--muted);flex:none}
+html body:not(#_) #t-start .a03-prog{margin:0}
+@media (prefers-reduced-motion:reduce){html body:not(#_) #t-start.hi{animation:none}}
+html.lite body:not(#_) #t-start.hi{animation:none}
+</style>
 <!--/v11:a03-->
 <!--v11-sep-->
 <!--v11:a04-->
