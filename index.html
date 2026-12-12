@@ -4236,7 +4236,7 @@ var VERSES=[
  {id:'phil',ref:'Philippians 4:13',t:'I can do all things through Christ which strengtheneth me.'},
  {id:'isa',ref:'Isaiah 40:31',t:'But they that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles; they shall run, and not be weary; and they shall walk, and not faint.'},
  {id:'mt',ref:'Matthew 11:28',t:'Come unto me, all ye that labour and are heavy laden, and I will give you rest.'},
- {id:'ps127',ref:'Psalm 127:2',t:'It\'s vain for you to rise up early, to sit up late, to eat the bread of sorrows: for so he giveth his beloved sleep.'},
+ {id:'ps127',ref:'Psalm 127:2',t:'It is vain for you to rise up early, to sit up late, to eat the bread of sorrows: for so he giveth his beloved sleep.'},
  {id:'ps147',ref:'Psalm 147:3',t:'He healeth the broken in heart, and bindeth up their wounds.'},
  {id:'ecc',ref:'Ecclesiastes 9:7',t:'Go thy way, eat thy bread with joy, and drink thy wine with a merry heart; for God now accepteth thy works.'},
  {id:'cor',ref:'1 Corinthians 6:20',t:'For ye are bought with a price: therefore glorify God in your body, and in your spirit, which are God\'s.'},
@@ -4383,7 +4383,7 @@ function webLookup(ref){
   return out.length?out.join(' '):null;
 }
 /* Version 199: quoting Psalm X:1 leaves out the heading the Bible prints above it ("For the choirmaster. Of David. A psalm."), so a quote starts with the verse itself */
-function psSuper(t){var x=String(t||''),k=0,re=/^\s*((For|To) the (choir ?master|choirmaster|director|music director|chief musician)[^.]*|Of (David|Asaph|Solomon|Moses|Heman|Ethan|the sons of Korah)[^.]*|According to [^.]*|(A|An) (song|psalm|Psalm|Maskil|maskil|Miktam|miktam|Shiggaion|prayer|Prayer|contemplative|song of ascents|Song of Ascents)[^.]*|With stringed instruments[^.]*|On [A-Z][^.]*|To the tune of [^.]*|For remembrance|A Psalm of David[^.]*|When [^.]*fled[^.]*)\.\s*/;
+function psSuper(t){var x=String(t||''),k=0,re=/^\s*(?:((For|To) the (choir ?master|choirmaster|director|music director|chief musician)[^.]*|Of (David|Asaph|Solomon|Moses|Heman|Ethan|the sons of Korah)[^.]*|According to [^.]*|(A|An) (song|love song|psalm|Psalm|Maskil|maskil|Miktam|miktam|Shiggaion|prayer|Prayer|contemplative|song of ascents|Song of Ascents)[^.]*|With stringed instruments[^.]*|On [A-Z][^.]*|To the tune of [^.]*|For remembrance|For Jeduthun|To bring remembrance|A Psalm of David[^.]*|When [^.]*fled[^.]*|When Nathan the prophet[^.]*|When he fought[^.]*|After Doeg[^.]*)\.”?|When the Ziphites[^?]*\?”|He said:)\s*/;
   while(k<6&&re.test(x)){x=x.replace(re,'');k++}return x.length>12?x:String(t||'')}
 function refKey(r){return String(r).toLowerCase().replace(/[–—]/g,'-').replace(/\s+/g,' ').replace(/^psalms\b/,'psalm').trim()}
 function todayStamp(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
