@@ -5153,6 +5153,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+ {v:232,name:'1.1.7',d:'Dec 12, 2026',t:'A new look for Stats, and a tidier This week',s:['Stats has a new look. Today and Training each open with a big ring and colored cards beside it, like a health app, with buttons to log a meal, start a workout or open History.','Home: This week fits a phone better. Tiles sit two to a row with the name on top, so words and numbers no longer break across lines.','Workouts show as 11 / 3, with how many are left to reach your goal. Your time and personal bests sit in a small line under it.','Tap Goal on the Workouts tile to change your weekly goal. It now says where the goal comes from: your own number, your schedule, or the usual 3.']},
  {v:231,name:'1.1.6',d:'Dec 12, 2026',t:'Your own weekly goal, personal bests and a fresh This week',s:['Home: This week has a new look. A strip shows the last 7 days with a mark for each workout and each day you logged food, and rings fill as you get closer to your goals.','Set your own weekly workout goal. Tap Change goal under Workouts on This week and pick 1 to 7 a week. History uses the same goal.','Share your week. Tap Share on This week to make a picture of your workouts, food days and personal bests that you can save or send.','During a workout, each exercise shows last time\'s weights and reps set by set. Tap one to fill it in.','Stats has a cleaner look. Times read the same everywhere, like 45 min or 1 h 5 min, heart rate shows bpm, and the training numbers use the same colours and icons as This week. The week on Stats now says it counts from Monday, while Home shows the last 7 days.','A personal best now gets a celebration the moment you log it, not just at the end. This week also counts the personal bests you set in the last 7 days.','Removing a saved workout now takes it off your schedules too, on every day it was planned. Undo puts it back.','A workout\'s page shows which schedule and days it\'s on, with a Remove button for each schedule.','Saved workouts lists the workouts you keep on their own. Workouts on a schedule have their own section, grouped by schedule, with the days on each card.','When you take a day\'s first workout off a Pro schedule, the next workout that day moves up instead of disappearing.']},
  {v:230,name:'1.1.5',d:'Dec 12, 2026',t:'Clearer words and a smoother tour',s:['Fuel: buttons that do the same thing now have the same name. Photo and Upload photo read the same in Log it and in Search, and the button under a food photo says Add to today, like everywhere else.','Your meals is now the one name for the meals and recipes you save, on Eat, in Recipes and in every message.','Favorites use a star everywhere, and the empty Favorites list tells you to tap the star, not a heart.','Browse the catalog is now Browse the food list, so it matches Search the food list.','Faith: the plan Bible help makes for you is now called a 7-day Bible study, so it\'s not mixed up with the free reading plans in the Bible reader.','Bible help\'s Enter button is now Devotional, so you can see what it does before you tap it.','The tour describes the Bible reader as it is now, and suggests topics that really exist in Search.','Settings and Pro: Pro badges match the Free badge, Frosted surfaces and Keep the workout timer running read more clearly, and the welcome page counts all 15 themes.','Spelling is the same across Manna: favorite, fiber, canceled, and check a box instead of tick it.','The welcome page lists Fitness, Fuel and Faith in the same order as the app.','Home calls its verse Verse of the day, the same name Faith and the rest of Manna use.','Download my data works inside Claude. If a download is ever blocked, Manna copies your data instead so you can paste it somewhere safe.','The tour keeps its highlight on the card it describes, and the bar fills as you finish each section, so Home 4 of 4 is a full bar.','The tour lights up the real History, Schedule and Faith tabs when it asks you to tap them, every step\'s button says Next, and it points to the gear at the top right, where it is.','Saved workouts: Delete? no longer covers the level, and each card lists up to 3 main muscles, not just the top one.']},
  {v:229,name:'1.1.3',d:'Dec 12, 2026',t:'A welcome for Manna Pro members',s:['Manna Pro members get their own opening animation: the Manna loaf drops in, bounces, and bursts into a shower of Pro-coloured flakes before the app opens.','It also plays once when you sign in to a Pro account or start Pro.','Tap anywhere or press any key to skip it. If your device is set to reduce motion, you see a calm, still version instead.']},
@@ -5633,7 +5634,7 @@ function onbInput(e){
     if(t===o||(t.closest&&t.closest('#onb-body'))){e.preventDefault();ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='231',APPNAME='1.1.6';
+var heroLast='',APPV='232',APPNAME='1.1.7';
 /* APPV is the build number (used for update checks). APPNAME is the version people see. Builds 222 and older were the beta. */
 function vName(n){n=+n;if(String(n)===String(APPV))return APPNAME;for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].v===n&&CHANGES[i].name)return CHANGES[i].name;return n&&n<=222?'Beta '+n:String(n)}
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
@@ -7552,6 +7553,18 @@ function lvlHtml(l){var n=lvlN(l);if(!n)return l?' · '+esc(l):'';return '<span 
 var WDELARM=null;
 /* 1.1.6: your own weekly workout goal. Set by you (1 to 7), or the days on your schedule, or 3 */
 /* 1.1.6: one way to write a length of time: 45 min, 1 h, 1 h 5 min */
+/* 1.1.7: Stats blocks, a big ring on the left and colored cards on the right */
+var GT_IC={time:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/>',heart:'<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.1a4.3 4.3 0 0 1 7.5 2.7C19.5 15.4 12 20 12 20z"/>',
+  flame:'<path d="M12 3c1 3.5 5 5.5 5 10.5a5 5 0 0 1-10 0c0-2.6 1.4-4.3 2.6-5.5.3 1.6 1.1 2.6 2.1 3C11.4 9 11 6 12 3z"/>',run:'<circle cx="15" cy="4.5" r="1.8"/><path d="M7 21l3.5-6.5L14 17v4M5.5 11.5l3-3.5h4.5l2 3h3.5M10.5 14.5l-1-4"/>',
+  bolt:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',plus:'<path d="M12 5v14M5 12h14"/>',list:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',
+  trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 3M16 6h3a3 3 0 0 1-3 3M12 13v4M8.5 20.5h7M10 17h4"/>',dumb:'<path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/>',
+  flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'};
+function gtSvg(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(GT_IC[k]||'')+'</svg>'}
+function gtBlock(r,cards,acts){var fr=Math.max(0,Math.min(1,r.fr||0)),R=42,C=2*Math.PI*R,dash=Math.max(.01,C*fr);
+  var ring='<div class="gt-ring'+(fr>=1?' full':'')+'" style="--c:'+r.c+'" role="img" aria-label="'+esc(r.aria||'')+'"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="'+R+'" class="tr"/><circle cx="50" cy="50" r="'+R+'" class="fg" stroke-dasharray="'+dash.toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 50 50)"/></svg><div class="gt-rc"><span class="gt-rl">'+esc(r.lab)+'</span><b>'+r.val+'</b><span class="gt-ro">'+esc(r.of)+'</span></div></div>';
+  var cs='<div class="gt-cards">'+cards.map(function(c){return '<div class="gt-card" style="--c:'+c.c+'"><span class="gt-ib">'+gtSvg(c.ic)+'</span><div class="gt-ct">'+(c.top?'<span class="gt-top">'+esc(c.top)+'</span>':'')+'<b>'+c.v+'</b>'+(c.s?'<span>'+esc(c.s)+'</span>':'')+'</div></div>'}).join('')+'</div>';
+  var a=acts&&acts.length?'<div class="gt-acts">'+acts.map(function(x){return '<a class="gt-act" href="'+x.h+'" style="text-decoration:none">'+gtSvg(x.ic)+'<span>'+esc(x.l)+'</span></a>'}).join('')+'</div>':'';
+  return '<div class="gt-wrap">'+ring+cs+'</div>'+a}
 function durTxt(m){m=Math.max(0,Math.round(m||0));var h=Math.floor(m/60),r=m%60;return h?h+' h'+(r?' '+r+' min':''):m+' min'}
 function wkPlanN(){return ((S.useSched!==false&&S.plans&&S.plans[S.planId])||[]).filter(Boolean).length}
 function wkGoalN(){var g=+S.wkGoal;return g>=1&&g<=7?Math.round(g):Math.max(1,wkPlanN()||3)}
@@ -8802,8 +8815,10 @@ function stRender(){var c=$('#st-body');if(!c)return;var B=bodyStats(),hid=S.hid
     wkLab=function(k){if(k===7)return 'Now';var d=new Date(w0-(7-k)*7*864e5);return d.toLocaleDateString(undefined,{month:'short',day:'numeric'})},
     gTop=Math.max(wmax,wkGoal),wkMin=Math.round(wk.reduce(function(a,x){return a+(x.ms||0)},0)/6e4);
   put('st-train','<div class="sh"><h3>Training</h3><a class="small" href="#history">History ›</a></div>'+(H.length?
-    '<div class="tr-hero"><div class="stt-ring" role="img" aria-label="'+wk.length+' of '+wkGoal+' workouts this week"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="'+R+'" class="bg"/><circle cx="40" cy="40" r="'+R+'" class="fg" stroke-dasharray="'+(CI*wkFr).toFixed(1)+' '+CI.toFixed(1)+'"/></svg><div><b>'+wk.length+'</b><span>/ '+wkGoal+'</span></div></div>'
-    +'<div class="tr-hl"><span class="tr-k">This week · since '+esc(wsDay)+'</span><b>'+(wk.length>=wkGoal?'Goal reached':wk.length?(wkGoal-wk.length)+' more to reach '+wkGoal:'No workouts yet')+'</b><span class="tr-sub">'+[wk.length&&!S.hideNums?hm(wkMin)+' active':'',sd?'<span class="tr-fire noemi">🔥</span> '+sd+'-day streak':''].filter(Boolean).join(' · ')+'</span></div></div>'
+    gtBlock({fr:wk.length/wkGoal,lab:'This week',val:String(wk.length),of:'of '+wkGoal+(wkGoal===1?' workout':' workouts'),c:'#ff6b3d',aria:wk.length+' of '+wkGoal+' workouts this week'},
+      [{c:'#2fb866',ic:'flag',v:wk.length>=wkGoal?'Goal reached':(wkGoal-wk.length)+'<small> to go</small>',s:'Weekly goal, since '+wsDay},
+       {c:'#2f80ed',ic:'time',v:S.hideNums?'•••':hm(wkMin),s:'Active this week'},
+       {c:'#7c5cff',ic:'bolt',v:sd+'<small> '+(sd===1?'day':'days')+'</small>',s:sd?'In a row':'No streak yet'}])
     +'<div class="tr-chart" role="img" aria-label="Workouts per week for the last 8 weeks: '+ws.join(', ')+'"><span class="tr-k">Last 8 weeks</span><div class="tr-bars">'
       +'<div class="tr-goal" style="bottom:calc(1.4rem + (100% - 2.7rem) * '+(wkGoal/gTop).toFixed(3)+')"><span>Goal '+wkGoal+'</span></div>'
       +ws.map(function(v,k){return '<div class="tr-col'+(k===7?' now':'')+'"><div class="tr-bt"><i style="height:'+(v?Math.max(8,Math.round(v/gTop*100)):0)+'%">'+(v?'<em>'+v+'</em>':'')+'</i></div><span>'+wkLab(k)+'</span></div>'}).join('')+'</div></div>'
@@ -8828,18 +8843,18 @@ function stTodayPaint(){var e=$('#st-today');if(!e)return;var t=new Date(),d0=ne
   hrs=T.filter(function(x){return x.hr}),hr=hrs.length?Math.round(hrs.reduce(function(a,x){return a+x.hr},0)/hrs.length):0,
   dist=km?(mi?(Math.round(km*0.621371*10)/10)+' mi':(Math.round(km*10)/10)+' km'):'–',SG=8000,fr=steps?Math.min(1,steps/SG):0,R=34,CI=2*Math.PI*R;
   var h='<div class="sh"><h3>Today</h3><span class="small muted">'+t.toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})+'</span></div>';
-  h+='<div class="tr-hero"><div class="stt-ring" role="img" aria-label="'+(steps!=null?steps+' steps of '+SG:'No steps yet')+'"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="'+R+'" class="bg"/><circle cx="40" cy="40" r="'+R+'" class="fg" stroke-dasharray="'+(CI*fr).toFixed(1)+' '+CI.toFixed(1)+'"/></svg><div><strong class="st-stn">'+(steps!=null?(steps>=10000?(Math.round(steps/100)/10)+'k':steps.toLocaleString()):'–')+'</strong><span>steps</span></div></div>'
-    +'<div class="tr-hl"><span class="tr-k">Steps</span><b>'+(steps==null?(S.gh&&S.gh.at?'None yet today':ghReady()?'Connect Google Health':'Not tracked yet'):steps>=SG?'Goal reached':(SG-steps).toLocaleString()+' more to '+SG.toLocaleString())+'</b><span class="tr-sub">'+(ys!=null?'Yesterday '+ys.toLocaleString():steps==null&&!(S.gh&&S.gh.at)?(ghReady()?'to see your steps here':'Steps show here once a step counter is connected'):'')+'</span></div></div>';
-  var fresh=!T.length&&steps==null&&!S.hist.some(function(x){return x&&!x.sample});
-  if(!fresh)h+='<div class="ghs-tiles st-tdy">'
-    +'<div><b>'+T.length+'</b><small>workout'+(T.length===1?'':'s')+'</small></div>'
-    +'<div><b>'+(hide?'•••':durTxt(mins))+'</b><small>active time</small></div>'
-    +'<div><b>'+(hide?'•••':kcal?kcal.toLocaleString():'–')+'</b><small>kcal burned</small></div>'
-    +'<div><b>'+dist+'</b><small>distance</small></div>'
-    +'<div><b>'+(hr?hr+'<small class="tr-u"> bpm</small>':'–')+'</b><small>avg heart rate</small></div>'
-    +'<div><b>'+(streakDays()||0)+'</b><small>'+(streakDays()===1?'day streak':'days in a row')+'</small></div></div>';
+  var fresh=!T.length&&steps==null&&!S.hist.some(function(x){return x&&!x.sample}),sd=streakDays()||0,AM=30;
+  var rg=steps!=null?{fr:steps/SG,lab:'Steps',val:steps.toLocaleString(),of:'of '+SG.toLocaleString(),c:'#1fae9b',aria:steps+' steps of '+SG}
+    :{fr:hide?0:mins/AM,lab:'Active',val:hide?'•••':String(mins),of:'of '+AM+' min',c:'#1fae9b',aria:hide?'Active minutes hidden':mins+' of '+AM+' active minutes today'};
+  var cards=[];
+  cards.push(hr?{c:'#e5484d',ic:'heart',v:hr+'<small> bpm</small>',s:'Avg heart rate'}:{c:'#2f80ed',ic:'dumb',v:T.length+'<small> '+(T.length===1?'workout':'workouts')+'</small>',s:T.length?'Done today':'None yet today'});
+  cards.push(km?{c:'#14a37f',ic:'run',top:'Distance',v:dist}:{c:'#ff6b3d',ic:'flame',top:'Burned in workouts',v:hide?'•••':(kcal||0).toLocaleString()+'<small> kcal</small>'});
+  cards.push(steps!=null?{c:'#7c5cff',ic:'time',v:hide?'•••':durTxt(mins),s:'Active time'}:{c:'#7c5cff',ic:'bolt',v:sd+'<small> '+(sd===1?'day':'days')+'</small>',s:sd?'In a row':'Start a streak today'});
+  h+=gtBlock(rg,cards,[{h:'#eat',ic:'plus',l:'Log meal'},{h:'#workouts',ic:'run',l:'Workout'},{h:'#history',ic:'list',l:'History'}]);
+  var note=steps!=null?(ys!=null?'Yesterday: '+ys.toLocaleString()+' steps.':''):(S.gh&&S.gh.at?'No steps synced yet today.':ghReady()?'Connect Google Health to see your steps here.':'');
+  if(note)h+='<p class="small muted gt-note">'+esc(note)+'</p>';
   if(T.length)h+='<ul class="st-tdl">'+T.slice(-3).map(function(x){return '<li><b>'+esc(x.name||'Workout')+'</b><span class="small muted">'+new Date(x.ts).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})+' · '+durTxt(Math.max(1,(x.ms||0)/6e4))+(x.kcal&&!hide?' · '+Math.round(x.kcal)+' kcal':'')+'</span></li>'}).join('')+'</ul>'+(T.length>3?'<a class="small" href="#history">All '+T.length+' today in History ›</a>':'');
-  else h+=fresh?'<div class="v11e-tdy"><p class="muted" style="margin:0">Finish your first workout and today\'s active minutes, calories burned, distance and heart rate show up here.</p><div class="row"><a class="btn primary" href="#workouts" style="text-decoration:none">Find a workout</a></div></div>':'<p class="small muted" style="margin:0">No workouts yet today. <a href="#workouts">Find one ›</a></p>';
+  else h+=fresh?'<div class="v11e-tdy"><p class="muted" style="margin:0">Finish your first workout to fill in today\'s numbers.</p><div class="row"><a class="btn primary" href="#workouts" style="text-decoration:none">Find a workout</a></div></div>':'<p class="small muted" style="margin:0">No workouts yet today. <a href="#workouts">Find one ›</a></p>';
   if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h}}
 /* Version 209: the same Google Health workout could be saved twice (once stamped at its start, once at its end, under different ids). Spot those and keep one */
 function ghOverlap(h,s,e,ms){var e2=h.ts,s2=h.ts-(h.ms||0);if(!(e>s))e=s+Math.max(ms||0,60000);var ov=Math.min(e,e2)-Math.max(s,s2);return ov>0&&ov>=0.8*Math.max(e-s,e2-s2,60000)}
@@ -11001,15 +11016,19 @@ function weekRender(){var e=$('#t-week');if(!e)return;var now=Date.now(),D=864e5
     food:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6.5a2 2 0 0 0 4 0V3M8 3v18M17.5 21V3c-2 0-3.5 2.6-3.5 6.5S15.5 15 17.5 15"/></svg>',
     pro:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.5 3 6 6.2 6 10a6 6 0 0 1-12 0c0-3.8 2.5-7 6-10z"/></svg>',
     step:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.5c1.7 0 2.5 2 2.5 4.5S9.7 12 8 12s-2.5-1.5-2.5-4S6.3 3.5 8 3.5zM6 15.5h4M16 9.5c1.7 0 2.5 2 2.5 4.5S17.7 18 16 18s-2.5-1.5-2.5-4 .8-4.5 2.5-4.5zM14 20.5h4"/></svg>'};
-  var tile=function(cls,ringH,label,val,sub,more){return '<div class="wk2-s '+cls+'">'+ringH+'<div class="wk2-st"><span class="wk2-l">'+label+'</span><b>'+val+'</b>'+(sub?'<span class="wk2-sub">'+sub+'</span>':'')+(more||'')+'</div></div>'};
-  var prs=wk.reduce(function(a,h){return a+((h.prs&&h.prs.length)||0)},0),plan=wkPlanN(),own=+S.wkGoal>=1,goal=wkGoalN();
-  if(fit)t+=tile('wk2-fit',ring(wk.length/goal,'r-fit',IC.fit),'Workouts',wk.length+'<small> of '+goal+'</small>',(wk.length?(S.hideNums?'':durTxt(mins)):own?'Your goal: '+goal+' a week':plan?'Planned on your schedule':'Goal: 3 a week')+(prs?(wk.length&&!S.hideNums?' · ':'')+prs+(prs===1?' personal best':' personal bests'):''),'<button type="button" class="wk2-gbtn" data-act="wkgoal" aria-expanded="'+(WKG_OPEN?'true':'false')+'">'+(WKG_OPEN?'Close':'Change goal')+'</button>');
-  if(fit&&WKG_OPEN)t+='<div class="wk2-goal" role="group" aria-label="Weekly workout goal"><span class="wk2-gl">Workouts a week</span><div class="wk2-gstep"><button type="button" data-act="wkgset" data-d="-1" aria-label="One fewer"'+(goal<=1?' disabled':'')+'>−</button><b aria-live="polite">'+goal+'</b><button type="button" data-act="wkgset" data-d="1" aria-label="One more"'+(goal>=7?' disabled':'')+'>+</button></div>'+(own?'<button type="button" class="seelink" data-act="wkgauto">'+(plan?'Match my schedule ('+plan+')':'Use the usual 3')+'</button>':'')+'<button type="button" class="btn sm primary" data-act="wkgoal">Done</button></div>';
+  var tile=function(cls,ringH,label,val,sub,more,extra){return '<div class="wk2-s '+cls+'"><div class="wk2-sh">'+ringH+'<span class="wk2-l">'+label+'</span>'+(more||'')+'</div><b class="wk2-v">'+val+'</b>'+(sub?'<span class="wk2-sub">'+sub+'</span>':'')+(extra||'')+'</div>'};
+  var prs=wk.reduce(function(a,h){return a+((h.prs&&h.prs.length)||0)},0),plan=wkPlanN(),own=+S.wkGoal>=1,goal=wkGoalN(),ged='';
+  var PBI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 3M16 6h3a3 3 0 0 1-3 3M12 13v4M8.5 20.5h7"/></svg>';
+  if(fit)t+=tile('wk2-fit',ring(wk.length/goal,'r-fit',IC.fit),'Workouts',wk.length+'<small> / '+goal+'</small>',
+    wk.length>=goal?'Goal reached':(goal-wk.length)+' to go'+(wk.length?'':own?', your goal':plan?', from your schedule':''),
+    '<button type="button" class="wk2-gbtn" data-act="wkgoal" aria-expanded="'+(WKG_OPEN?'true':'false')+'" aria-label="Change your weekly workout goal">'+(WKG_OPEN?'Close':'Goal')+'</button>',
+    (wk.length&&!S.hideNums||prs?'<span class="wk2-meta">'+(wk.length&&!S.hideNums?'<span>'+durTxt(mins)+'</span>':'')+(prs?'<span class="wk2-pb" aria-label="'+prs+(prs===1?' personal best':' personal bests')+'">'+PBI+prs+' PB</span>':'')+'</span>':''));
+  if(fit&&WKG_OPEN)ged='<div class="wk2-goal" role="group" aria-label="Weekly workout goal"><span class="wk2-gl">Workouts a week<small>'+(own?'Your own goal':plan?'From your schedule ('+plan+' days)':'The usual goal')+'</small></span><div class="wk2-gstep"><button type="button" data-act="wkgset" data-d="-1" aria-label="One fewer"'+(goal<=1?' disabled':'')+'>−</button><b aria-live="polite">'+goal+'</b><button type="button" data-act="wkgset" data-d="1" aria-label="One more"'+(goal>=7?' disabled':'')+'>+</button></div><div class="wk2-gb">'+(own?'<button type="button" class="seelink" data-act="wkgauto">'+(plan?'Match my schedule ('+plan+')':'Use the usual 3')+'</button>':'')+'<button type="button" class="btn sm primary" data-act="wkgoal">Done</button></div></div>';
   var fdays=DAYS.filter(function(x){return x.f}).length;
-  if(food)t+=tile('wk2-food',ring(fdays/7,'r-food',IC.food),'Food logged',fdays+'<small> of 7 days</small>',fdays>=7?'Every day this week':fdays?(7-fdays)+(7-fdays===1?' day':' days')+' to fill in':'Log a meal to start');
-  if(food&&!S.hideNums&&wf.foodDaysLogged&&T.protein)t+=tile('wk2-pro',ring(wf.avgProtein/T.protein,'r-pro',IC.pro),'Protein a day',wf.avgProtein+'<small> g</small>','Goal '+T.protein+' g');
+  if(food)t+=tile('wk2-food',ring(fdays/7,'r-food',IC.food),'Food',fdays+'<small> / 7 days</small>',fdays>=7?'Logged every day':fdays?(7-fdays)+(7-fdays===1?' day':' days')+' to fill in':'Log a meal to start');
+  if(food&&!S.hideNums&&wf.foodDaysLogged&&T.protein)t+=tile('wk2-pro',ring(wf.avgProtein/T.protein,'r-pro',IC.pro),'Protein',wf.avgProtein+'<small> g a day</small>','Goal '+T.protein+' g');
   var st=S.gh&&S.gh.steps;if(st){var sv=DAYS.map(function(x){return st[x.k]}),vals=sv.filter(function(v){return v!=null});if(vals.length){var smx=Math.max.apply(null,vals.concat([1]));
-    t+='<div class="wk2-s wk2-step"><span class="wk2-ring r-step" aria-hidden="true"><span class="wk2-ri">'+IC.step+'</span></span><div class="wk2-st"><span class="wk2-l">Steps a day</span><b>'+Math.round(vals.reduce(function(a,b){return a+b},0)/vals.length).toLocaleString()+'</b><span class="wk2-spark" aria-hidden="true">'+sv.map(function(v){return '<i style="height:'+Math.max(10,Math.round((v||0)/smx*100))+'%"'+(v==null?' class="no"':'')+'></i>'}).join('')+'</span></div></div>'}}
+    t+=tile('wk2-step','<span class="wk2-ring r-step" aria-hidden="true"><span class="wk2-ri">'+IC.step+'</span></span>','Steps',Math.round(vals.reduce(function(a,b){return a+b},0)/vals.length).toLocaleString(),'Daily average','','<span class="wk2-spark" aria-hidden="true">'+sv.map(function(v){return '<i style="height:'+Math.max(10,Math.round((v||0)/smx*100))+'%"'+(v==null?' class="no"':'')+'></i>'}).join('')+'</span>')}}
   WK_LAST={DAYS:DAYS,n:wk.length,mins:mins,goal:goal,fdays:fdays,prs:prs,prot:(wf.foodDaysLogged?wf.avgProtein:0),fit:fit,food:food};
   /* the 7 days at a glance: a mark for a workout and one for food */
   var strip=(fit||food)?'<ol class="wk2-days" aria-label="The last 7 days">'+DAYS.map(function(x){var lab=x.d.toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})+': '+[fit?(x.w?'worked out':'no workout'):'',food?(x.f?'food logged':'no food logged'):''].filter(Boolean).join(', ');
@@ -11024,7 +11043,7 @@ function weekRender(){var e=$('#t-week');if(!e)return;var now=Date.now(),D=864e5
   else if(fit&&wk.length>=5){tip='Strong week. Plan a rest day to recover.'}
   else tip='A steady week. Keep doing the small things.';
   var shr=(fit&&wk.length)||(food&&fdays)?'<button type="button" class="seelink wk2-share" data-act="wkshare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Share</button>':'';
-  var h='<div class="row spread wk2-head"><div><h3>This week</h3><span class="wk2-range">Last 7 days</span></div><div class="wk2-hb">'+shr+'<button type="button" class="seelink wkr-open" data-act="wkropen">'+([0,1].indexOf(new Date().getDay())>-1?'Week in review':'Recap')+' ›</button></div></div>'+strip+(t?'<div class="wk2-stats">'+t+'</div>':'')+'<div class="wk-tip wk2-tip"><span class="wk2-tipic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span><div><p>'+esc(tip)+'</p>'+(btn?'<div class="row">'+btn+'</div>':'')+'</div></div>';
+  var h='<div class="row spread wk2-head"><div><h3>This week</h3><span class="wk2-range">Last 7 days</span></div><div class="wk2-hb">'+shr+'<button type="button" class="seelink wkr-open" data-act="wkropen">'+([0,1].indexOf(new Date().getDay())>-1?'Week in review':'Recap')+' ›</button></div></div>'+strip+(t?'<div class="wk2-stats">'+t+'</div>':'')+ged+'<div class="wk-tip wk2-tip"><span class="wk2-tipic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span><div><p>'+esc(tip)+'</p>'+(btn?'<div class="row">'+btn+'</div>':'')+'</div></div>';
   if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h}}
 var FINV=['Isaiah 40:31','1 Corinthians 9:24','1 Timothy 4:8','Colossians 3:23','Hebrews 12:1','Psalm 18:32','Nehemiah 8:10','2 Timothy 4:7','Matthew 11:28','Philippians 4:13','1 Corinthians 6:19-20','Psalm 28:7'];
 function finVerse(){if(S.faithPrompts!==true||!focusOn('faith'))return '';var r=FINV[S.hist.length%FINV.length],t='';try{t=webLookup(r)||''}catch(e){}
@@ -12850,4 +12869,60 @@ html body:not(#_) #v-stats .tr-col.now .tr-bt i{background:var(--wk2-fit)}
 html.rm body:not(#_) #v-stats .stt-ring .fg{animation:none}
 @media (prefers-reduced-motion:reduce){html body:not(#_) #v-stats .stt-ring .fg{animation:none}}
 </style>
+<style id="v117-a">
+/* 1.1.7: This week on Home, two tiles a row, label on top so nothing wraps mid-word */
+html body:not(#_) #t-week .wk2-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:.55rem;container-type:inline-size}
+html body:not(#_) #t-week .wk2-stats>.wk2-s:last-child:nth-child(odd){grid-column:1/-1}
+html body:not(#_) #t-week .wk2-s{display:flex;flex-direction:column;align-items:stretch;gap:.3rem;padding:.75rem .8rem .8rem;min-height:7.6rem}
+html body:not(#_) #t-week .wk2-sh{display:flex;align-items:center;gap:.5rem;min-width:0}
+html body:not(#_) #t-week .wk2-sh .wk2-ring{width:34px;height:34px}
+html body:not(#_) #t-week .wk2-sh .wk2-ring circle{stroke-width:6}
+html body:not(#_) #t-week .wk2-sh .wk2-ri svg{width:15px;height:15px}
+html body:not(#_) #t-week .wk2-l{flex:1;min-width:0;font-size:.82rem;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body:not(#_) #t-week .wk2-v{display:block;margin-top:.2rem;font-size:1.6rem;font-weight:700;line-height:1.05;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis}
+html body:not(#_) #t-week .wk2-v small{font-size:.78rem;font-weight:500;color:var(--muted);letter-spacing:0}
+html body:not(#_) #t-week .wk2-sub{font-size:.76rem;color:var(--muted);line-height:1.3}
+html body:not(#_) #t-week .wk2-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .45rem;margin-top:auto;padding-top:.2rem;font-size:.74rem;color:var(--muted);white-space:nowrap}
+html body:not(#_) #t-week .wk2-pb{display:inline-flex;align-items:center;gap:.2rem;padding:.1rem .45rem;border-radius:99px;background:color-mix(in srgb,#f2b705 18%,transparent);color:color-mix(in srgb,#b88600 80%,var(--ink));font-weight:600}
+html body:not(#_) #t-week .wk2-pb svg{width:12px;height:12px}
+html body:not(#_) #t-week .wk2-gbtn{flex:none;margin:0;padding:.2rem .55rem;border-radius:99px;text-decoration:none;font-size:.72rem;font-weight:600;white-space:nowrap;background:color-mix(in srgb,var(--wk2-fit) 14%,transparent);color:color-mix(in srgb,var(--wk2-fit) 85%,var(--ink))}
+html body:not(#_) #t-week .wk2-spark{margin-top:auto;max-width:none;height:20px}
+html body:not(#_) #t-week .wk2-step .wk2-v{display:inline}
+html body:not(#_) #t-week .wk2-goal{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.6rem}
+html body:not(#_) #t-week .wk2-gl{display:flex;flex-direction:column;margin:0}
+html body:not(#_) #t-week .wk2-gl small{font-weight:400;font-size:.74rem;color:var(--muted)}
+html body:not(#_) #t-week .wk2-gb{grid-column:1/-1;display:flex;justify-content:flex-end;align-items:center;gap:.8rem}
+html body:not(#_) #t-week .wk2-head .wk2-hb{gap:.5rem}
+@container (min-width:620px){html body:not(#_) #t-week .wk2-stats{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important}html body:not(#_) #t-week .wk2-stats>.wk2-s:last-child:nth-child(odd){grid-column:auto}}
+/* 1.1.7: Stats, a big ring with colored cards beside it */
+html body:not(#_) #v-stats .gt-wrap{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:center;gap:.8rem}
+html body:not(#_) #v-stats .gt-ring{position:relative;width:100%;max-width:13rem;aspect-ratio:1;margin:0 auto}
+html body:not(#_) #v-stats .gt-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:none}
+html body:not(#_) #v-stats .gt-ring circle{fill:none;stroke-width:13;stroke-linecap:round}
+html body:not(#_) #v-stats .gt-ring .tr{stroke:color-mix(in srgb,var(--ink) 9%,transparent)}
+html body:not(#_) #v-stats .gt-ring .fg{stroke:var(--c);animation:stt-grow 1s cubic-bezier(.3,.7,.3,1) both}
+html body:not(#_) #v-stats .gt-ring.full .fg{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--c) 50%,transparent))}
+html body:not(#_) #v-stats .gt-rc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.1}
+html body:not(#_) #v-stats .gt-rl{font-size:.82rem;font-weight:600;color:var(--muted)}
+html body:not(#_) #v-stats .gt-rc b{font:700 clamp(1.7rem,9vw,2.5rem)/1.05 var(--f-body,system-ui)!important;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap;margin:.15rem 0}
+html body:not(#_) #v-stats .gt-ro{font-size:.8rem;font-weight:700;color:var(--c)}
+html body:not(#_) #v-stats .gt-cards{display:flex;flex-direction:column;gap:.5rem;min-width:0}
+html body:not(#_) #v-stats .gt-card{display:flex;align-items:center;gap:.6rem;min-width:0;padding:.55rem .75rem .55rem .55rem;border-radius:22px;background:color-mix(in srgb,var(--c) 16%,var(--surface,#fff));color:color-mix(in srgb,var(--c) 55%,var(--ink))}
+html body:not(#_) #v-stats .gt-ib{flex:none;width:2.5rem;height:2.5rem;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 30%,var(--surface,#fff));color:var(--c)}
+html body:not(#_) #v-stats .gt-ib svg{width:1.2rem;height:1.2rem}
+html body:not(#_) #v-stats .gt-ct{display:flex;flex-direction:column;min-width:0;line-height:1.15}
+html body:not(#_) #v-stats .gt-ct b{font:700 1.25rem/1.15 var(--f-body,system-ui)!important;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums;color:inherit}
+html body:not(#_) #v-stats .gt-ct b small{font-size:.7em;font-weight:600;opacity:.8}
+html body:not(#_) #v-stats .gt-ct span{font-size:.74rem;font-weight:600;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body:not(#_) #v-stats .gt-ct .gt-top{order:-1}
+html body:not(#_) #v-stats .gt-acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-top:.2rem}
+html body:not(#_) #v-stats .gt-act{display:flex;align-items:center;justify-content:center;gap:.4rem;min-height:2.9rem;padding:0 .6rem;border-radius:99px;background:color-mix(in srgb,#2f80ed 16%,var(--surface,#fff));color:color-mix(in srgb,#2f80ed 70%,var(--ink));font-weight:600;font-size:.88rem;white-space:nowrap}
+html body:not(#_) #v-stats .gt-act svg{flex:none;width:1.1rem;height:1.1rem}
+html body:not(#_) #v-stats .gt-act:active{transform:scale(.97)}
+html body:not(#_) #v-stats .gt-note{margin:0}
+@media (max-width:340px){html body:not(#_) #v-stats .gt-wrap{grid-template-columns:1fr}html body:not(#_) #v-stats .gt-ring{max-width:11rem}}
+html.rm body:not(#_) #v-stats .gt-ring .fg{animation:none}
+@media (prefers-reduced-motion:reduce){html body:not(#_) #v-stats .gt-ring .fg{animation:none}}
+</style>
+
 
