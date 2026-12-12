@@ -5150,6 +5150,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+ {v:229,name:'1.1.3',d:'Dec 12, 2026',t:'A welcome for Manna Pro members',s:['Manna Pro members get their own opening animation: the Manna loaf drops in, bounces, and bursts into a shower of Pro-coloured flakes before the app opens.','It also plays once when you sign in to a Pro account or start Pro.','Tap anywhere or press any key to skip it. If your device is set to reduce motion, you see a calm, still version instead.']},
  {v:228,name:'1.1.2',d:'Dec 12, 2026',t:'Google Health stops re-importing a workout',s:['Fixed: Google Health could say it imported 1 new workout every time it checked, even when nothing was new. Google sometimes sends the same workout under two ids, and Manna now recognises both, so each workout comes in once.']},
  {v:227,name:'1.1.1',d:'Dec 12, 2026',t:'Read, pray and train together in Groups',s:['Groups now have People, Devotion and Prayer tabs.','Devotion: the group leader picks a reading plan and everyone reads the same chapter each day. See who has read it, catch up on yesterday\'s chapter, and share a short thought.','Prayer: post a prayer request, tap I\'ll pray, and mark your own as answered.','People: set a weekly workout goal and see your progress, see how the group is doing this week, and send a friendly nudge (once a day) to someone who is behind.','Marking a chapter as read in the Bible also marks it in your groups.']},
  {v:226,name:'1.1',d:'Dec 12, 2026',big:1,t:'A warmer first day, clearer faith and workout screens',lead:'Manna 1.1 is a polish release: the first few minutes are friendlier, the Bible reader and reading plans are easier to follow, workouts are easier to read mid-set, and text across the app is tidier.',s:['Getting started: setup shows which step you are on, explains why it asks each question, points to the exact field that needs fixing, and ends with your daily targets. Press Enter to move on.','After setup you can take the tour or explore on your own, and Home shows a Start here card with three first steps that tick off as you do them.','New users see helpful notes and one clear next step on Home, Food, History and Stats instead of empty charts and zeros.','Daily verse: cleaner layout, a Share button and the translation shown beside the reference.','Bible reader: easier-to-read chapters, a clear chapter heading, and previous and next buttons that name the chapter.','Reading plans: see today\'s reading, catch up after missed days, and track your progress more clearly.','Daily reflection and notes: calmer writing space, past entries grouped by month, and a reminder that only you can see them.','Workouts: shorter cards, a difficulty filter, search suggestions and good first workouts for beginners. The preview puts Start at the top on phones.','During a workout: a bigger clock, a Pause button in the top bar, Next up, a one-tap Use for last time\'s weight and reps, bigger steppers and a two-column layout in phone landscape.','Finishing a workout now shows a clearer summary, and creating a routine is more forgiving.','History groups your sessions under Today, Yesterday and the date, with clearer messages when you edit a past session.','Text: numbers keep a steady width as they change, a number never wraps away from its unit, and headings break into more even lines.','The welcome page is shorter and easier to scan, with a two-column FAQ on computers.']},
@@ -5272,7 +5273,7 @@ function wnCheck(){
   if(String(S.seenV)===String(APPV))return;
   if(!S.onboarded){S.seenV=String(APPV);prefSave();return}
   var busy=function(id){var e=document.getElementById(id);return e&&!e.hidden&&!(id==='splash'&&e.classList.contains('out'))};
-  if(busy('splash')||busy('onb')||busy('wel')||busy('tour')||busy('fm')||document.hidden){setTimeout(wnCheck,700);return}
+  if(busy('splash')||busy('prointro')||busy('onb')||busy('wel')||busy('tour')||busy('fm')||document.hidden){setTimeout(wnCheck,700);return}
   wnOpen();
 }
 /* One update row. Releases from 1.0 on show their version name; the beta builds before it sit in a Beta updates group. */
@@ -5624,7 +5625,7 @@ function onbInput(e){
     if(t===o||(t.closest&&t.closest('#onb-body'))){e.preventDefault();ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='228',APPNAME='1.1.2';
+var heroLast='',APPV='229',APPNAME='1.1.3';
 /* APPV is the build number (used for update checks). APPNAME is the version people see. Builds 222 and older were the beta. */
 function vName(n){n=+n;if(String(n)===String(APPV))return APPNAME;for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].v===n&&CHANGES[i].name)return CHANGES[i].name;return n&&n<=222?'Beta '+n:String(n)}
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
@@ -9892,7 +9893,7 @@ function apCheck(){
   if(!ACC.cfg||!ACC.cfg.accounts||S.acctAsked||signedIn())return;
   if(!S.onboarded){setTimeout(apCheck,2500);return}
   var busy=function(id){var e=document.getElementById(id);return e&&!e.hidden&&!(id==='splash'&&e.classList.contains('out'))};
-  if(busy('splash')||busy('onb')||busy('wel')||busy('tour')||busy('wn')||busy('fm')||document.hidden||String(S.seenV)!==String(APPV)){setTimeout(apCheck,800);return}
+  if(busy('splash')||busy('prointro')||busy('onb')||busy('wel')||busy('tour')||busy('wn')||busy('fm')||document.hidden||String(S.seenV)!==String(APPV)){setTimeout(apCheck,800);return}
   if(!ACC.prov){setTimeout(apCheck,800);return}
   apOpen();
 }
@@ -11191,6 +11192,57 @@ function spTheme(sp,rm){try{var id=currentTheme().id,art=SPART[id]||HEROART[id];
     if(st&&!fl&&e.getTotalLength){var L=Math.ceil(e.getTotalLength()+2);e.style.strokeDasharray=L;e.style.strokeDashoffset=L;e.style.animation='spDraw 1.1s cubic-bezier(.5,0,.2,1) '+delay.toFixed(2)+'s forwards'}
     else{e.style.transformBox='fill-box';e.style.transformOrigin='50% 100%';e.style.animation='spGrow .75s cubic-bezier(.34,1.45,.6,1) '+delay.toFixed(2)+'s backwards'}});
   return true}catch(e){return false}}
+/* 1.1.3: Manna Pro welcome. Plays over the opening splash for Pro members, and once when someone becomes Pro after the page has loaded (signing in, or buying Pro). */
+(function(){
+  var root=document.documentElement,played=false,wasPro=root.classList.contains('is-pro');
+  var D="M13 40.5V27.6C8.4 25.9 5.6 22.3 5.6 18.1 5.6 11.7 11.7 7 19.1 7h9.8c7.4 0 13.5 4.7 13.5 11.1 0 4.2-2.8 7.8-7.4 9.5v12.9a3.5 3.5 0 0 1-3.5 3.5H16.5a3.5 3.5 0 0 1-3.5-3.5zM22.25 14.6a1.75 1.75 0 0 1 3.5 0v3.9h3.9a1.75 1.75 0 0 1 0 3.5h-3.9v9.4a1.75 1.75 0 0 1-3.5 0V22h-3.9a1.75 1.75 0 0 1 0-3.5h3.9z";
+  function rm(){return !!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)}
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function first(){try{var n=String((S&&S.name)||'').trim();return n&&n!=='Friend'?n.split(/\s+/)[0]:''}catch(e){return ''}}
+  function flakes(){
+    var C=['#5ef2b4','#5aa8ff','#a47bff','#ffd76a'],h='',n=22;
+    for(var i=0;i<n;i++){
+      var a=(i/n)*Math.PI*2+(Math.random()-.5)*.5,dist=115+Math.random()*95,x=Math.cos(a)*dist,y=Math.sin(a)*dist*.8-30;
+      var k=i%3===0?'st':i%3===1?'o':'';
+      h+='<i class="'+k+'" style="--x:'+x.toFixed(0)+'px;--y:'+y.toFixed(0)+'px;--r:'+(Math.random()*240-120).toFixed(0)+'deg;--s:'+(8+Math.random()*8).toFixed(1)+'px;--c:'+C[i%4]+';--d:'+(1.1+Math.random()*.6).toFixed(2)+'s;--w:'+(.4+Math.random()*.12).toFixed(2)+'s;--f:'+(60+Math.random()*80).toFixed(0)+'px"></i>';
+    }
+    return h;
+  }
+  function play(kind,onEnd){
+    if(played||document.getElementById('prointro'))return false;played=true;
+    var r=rm(),nm=first(),hr=new Date().getHours();
+    var gw=hr>=4&&hr<12?'Good morning':hr>=12&&hr<17?'Good afternoon':'Good evening';
+    var hi=kind==='open'?esc(gw+(nm?', '+nm:''))+'<span class="pi-sub">Welcome back to Manna Pro</span>':esc('You\'re all set'+(nm?', '+nm:''))+'<span class="pi-sub">Manna Pro is on for your account</span>';
+    var el=document.createElement('div');el.id='prointro';el.setAttribute('role','status');el.setAttribute('aria-live','polite');
+    el.innerHTML='<div class="pi-stage"><div class="pi-hero"><span class="pi-ring"></span><span class="pi-ring r2"></span><div class="pi-fx">'+(r?'':flakes())+'</div>'
+      +'<svg class="pi-logo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="url(#mpro-g)" fill-rule="evenodd" d="'+D+'"/></svg></div>'
+      +'<div class="pi-word">'+(typeof MPRO_HTML==='string'?MPRO_HTML:'<b>Manna Pro</b>')+'</div><p class="pi-hi">'+hi+'</p></div><p class="pi-skip">Tap to skip</p>';
+    document.body.appendChild(el);
+    var done=false,t;
+    function end(){if(done)return;done=true;clearTimeout(t);document.removeEventListener('keydown',end,true);el.classList.add('out');if(onEnd)try{onEnd()}catch(e){}setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},500)}
+    el.addEventListener('click',end);document.addEventListener('keydown',end,true);
+    t=setTimeout(end,r?1100:2500);
+    if(kind!=='open'&&!r&&navigator.vibrate)try{setTimeout(function(){navigator.vibrate(14)},470)}catch(e){}
+    return true;
+  }
+  window.proIntro=play;
+  function splashUp(){var s=document.getElementById('splash');return s&&!s.classList.contains('out')}
+  function canPlay(){return !root.classList.contains('landing')&&!document.hidden}
+  /* Opening the app: play over the splash, then let the splash go with it */
+  try{if(typeof isPro==='function')wasPro=isPro()}catch(e){}
+  if(wasPro&&splashUp()&&canPlay()){var sp=document.getElementById('splash');play('open',function(){if(sp&&!sp.classList.contains('out'))sp.click()})}
+  /* Becoming Pro after the page has loaded */
+  function check(){
+    var now=root.classList.contains('is-pro');
+    if(now&&!wasPro&&!played){
+      var go=function(){if(played)return;if(splashUp()||document.getElementById('wn')&&!document.getElementById('wn').hidden||!canPlay()){setTimeout(go,600);return}play('signin')};
+      setTimeout(go,250);
+    }
+    wasPro=now;
+  }
+  try{new MutationObserver(check).observe(root,{attributes:true,attributeFilter:['class']})}catch(e){}
+})();
+
 (function(){var sp=document.getElementById('splash');if(!sp)return;var n=$('#sp-s');
   /* Version 165: the opening animation greets you by the time of day */
   var hr=new Date().getHours(),gw=hr>=4&&hr<12?'Good morning':hr>=12&&hr<17?'Good afternoon':'Good evening';
@@ -12522,3 +12574,43 @@ function push(n){q.push(n);if(!sched){sched=true;requestAnimationFrame(flush)}}
 function start(){walk(document.body);try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==='characterData')push(m.target);else for(var j=0;j<m.addedNodes.length;j++)push(m.addedNodes[j])}}).observe(document.body,{childList:true,subtree:true,characterData:true})}catch(e){}}
 if(document.body)start();else document.addEventListener('DOMContentLoaded',start)})();
 </script>
+<style id="v229-prointro">
+/* 1.1.3: a short celebration when a Manna Pro member opens the app or signs in. Tap or press any key to skip. */
+#prointro{position:fixed;inset:0;z-index:10001;display:grid;place-items:center;overflow:hidden;cursor:pointer;color:var(--ink);background:radial-gradient(90% 60% at 50% 42%,color-mix(in srgb,#5aa8ff 16%,var(--bg)) 0%,var(--bg) 72%);padding:env(safe-area-inset-top,0px) 1rem env(safe-area-inset-bottom,0px);transition:opacity .45s ease,transform .45s ease,visibility .45s;-webkit-tap-highlight-color:transparent}
+#prointro.out{opacity:0;visibility:hidden;transform:scale(1.06);pointer-events:none}
+#prointro::before{content:"";position:absolute;inset:-30%;background:conic-gradient(from 0deg at 50% 46%,transparent 0 10%,color-mix(in srgb,#5ef2b4 14%,transparent) 14%,transparent 20% 35%,color-mix(in srgb,#5aa8ff 14%,transparent) 39%,transparent 45% 60%,color-mix(in srgb,#a47bff 14%,transparent) 64%,transparent 70% 85%,color-mix(in srgb,#ffd76a 12%,transparent) 89%,transparent 95%);opacity:0;pointer-events:none}
+.pi-stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:1.1rem;text-align:center;transform:translateY(-3vh)}
+.pi-hero{position:relative;width:clamp(104px,30vw,148px);aspect-ratio:1;display:grid;place-items:center}
+.pi-logo{width:100%;height:100%;overflow:visible;transform-origin:50% 100%;filter:drop-shadow(0 10px 22px color-mix(in srgb,#5aa8ff 40%,transparent))}
+.pi-ring{position:absolute;left:50%;top:56%;width:100%;aspect-ratio:1;margin:-50% 0 0 -50%;border-radius:50%;border:3px solid transparent;background:linear-gradient(90deg,#5ef2b4,#5aa8ff,#a47bff) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0);opacity:0;pointer-events:none}
+.pi-fx{position:absolute;left:50%;top:52%;width:0;height:0;pointer-events:none}
+.pi-fx i{position:absolute;left:0;top:0;width:var(--s,9px);height:var(--s,9px);margin:calc(var(--s,9px)/-2) 0 0 calc(var(--s,9px)/-2);background:var(--c);border-radius:3px;opacity:0}
+.pi-fx i.o{border-radius:50%}
+.pi-fx i.st{border-radius:0;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);width:calc(var(--s,9px)*1.7);height:calc(var(--s,9px)*1.7)}
+.pi-word .mpro{font-size:clamp(2.1rem,9vw,2.9rem)}
+.pi-word .mpro-i{display:none}
+.pi-word .mpro-p{display:inline-block}
+.pi-hi{margin:0;font:600 1.05rem/1.35 var(--f-body,system-ui);color:var(--ink);max-width:22ch}
+.pi-sub{display:block;margin-top:.2rem;font-weight:500;font-size:.9rem;color:var(--muted,currentColor);opacity:.8}
+.pi-skip{position:absolute;left:0;right:0;text-align:center;bottom:calc(5vh + env(safe-area-inset-bottom,0px));margin:0;font-size:.78rem;color:var(--muted,currentColor);opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  #prointro::before{animation:piRays 2.6s ease-out .35s both}
+  .pi-logo{animation:piDrop .95s cubic-bezier(.3,.7,.4,1) both,piGlow 1.6s ease-in-out 1s both}
+  .pi-ring{animation:piRing .8s cubic-bezier(.2,.7,.3,1) .42s both}
+  .pi-ring.r2{animation-delay:.58s;border-width:2px}
+  .pi-fx i{animation:piFlake var(--d,1.4s) cubic-bezier(.15,.7,.35,1) var(--w,.42s) both}
+  .pi-word{animation:piRise .55s cubic-bezier(.2,.9,.3,1.2) .62s both}
+  .pi-word .mpro-p{animation:piPop .6s cubic-bezier(.34,1.7,.5,1) .92s both}
+  .pi-hi{animation:piRise .5s cubic-bezier(.2,.8,.2,1) 1.05s both}
+  .pi-skip{animation:piFade .4s ease 1.3s both}
+}
+@keyframes piDrop{0%{transform:translateY(-58vh) scale(.7,1.3);opacity:0}8%{opacity:1}44%{transform:translateY(0) scale(1,1)}52%{transform:translateY(0) scale(1.22,.74)}66%{transform:translateY(-22px) scale(.92,1.1)}80%{transform:translateY(0) scale(1.06,.95)}90%{transform:scale(.98,1.02)}100%{transform:none}}
+@keyframes piGlow{50%{filter:drop-shadow(0 10px 30px color-mix(in srgb,#a47bff 60%,transparent)) brightness(1.12)}}
+@keyframes piRing{0%{transform:scale(.3);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+@keyframes piRays{0%{opacity:0;transform:rotate(-20deg) scale(.8)}30%{opacity:1}100%{opacity:0;transform:rotate(25deg) scale(1.1)}}
+@keyframes piFlake{0%{transform:translate(0,0) scale(.2) rotate(0);opacity:0}12%{opacity:1}55%{transform:translate(var(--x),var(--y)) scale(1) rotate(var(--r))}100%{transform:translate(calc(var(--x)*1.12),calc(var(--y) + var(--f,90px))) scale(.5) rotate(calc(var(--r)*2.2));opacity:0}}
+@keyframes piRise{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes piPop{0%{transform:scale(0) rotate(-14deg);opacity:0}60%{transform:scale(1.25) rotate(6deg);opacity:1}80%{transform:scale(.94) rotate(-3deg)}100%{transform:none;opacity:1}}
+@keyframes piFade{to{opacity:.7}}
+@media (prefers-reduced-motion:reduce){#prointro{transition:opacity .3s linear;transform:none!important}.pi-fx,.pi-ring,.pi-skip{display:none}}
+</style>
