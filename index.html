@@ -5164,6 +5164,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+  {v:239,name:'1.1.14',d:'Dec 12, 2026',t:'Opens again',s:['Fixed Manna getting stuck on the welcome screen in 1.1.13 when it opened on History.']},
   {v:238,name:'1.1.13',d:'Dec 12, 2026',t:'Cooler themes and a steady bottom bar',s:['Every theme has its own look now: a glowing background, cards edged in the theme colour, two-tone main buttons and a tinted bottom bar. Vigil has a starry sky and Ember has sparks.','Fixed the bottom bar and the up arrow floating halfway up the screen on iPhone after typing. They now go back to the bottom when the keyboard closes.','Freestyle workouts in History show their time and heart rate instead of exercise and set counts. This includes your own versions of them, and workouts you already saved.','Your own versions of freestyle workouts now open the freestyle timer too.']},
   {v:237,name:'1.1.12',d:'Dec 12, 2026',t:'Work out with friends',s:['Tag who you worked out with: friends on Manna, or anyone by name. You can do it on the finish screen or on any workout in History.','Friends you tag get a prompt on Home to add the workout to their own day, or dismiss it. Nothing is added unless they say yes.','Workouts now show who you trained with, in History and on the finish screen.','In History you can see which tagged friends added the workout to their day.']},
   {v:236,name:'1.1.11',d:'Dec 12, 2026',t:'Freestyle workouts and a smoother app',s:['New freestyle workouts: Basketball Freestyle, Shooting Practice, Pickup Game and Freestyle Workout. There are no sets to log. Just start the timer, play, and press Finish.','Your average heart rate is added to a freestyle workout after it ends, once your watch syncs.','The settings, coach and music buttons at the top are bigger and solid, so a tap always works, even over a card.','The bottom bar and the back-to-top button stay where they belong on iPhone while you scroll.','Rest days in a schedule now get their own light card, like the other days.','A new look for Making with AI: a glowing orb, a live checklist of each step and a clearer progress bar, everywhere AI builds something.']},
@@ -5651,7 +5652,7 @@ function onbInput(e){
     if(t===o||(t.closest&&t.closest('#onb-body'))){e.preventDefault();ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='238',APPNAME='1.1.13';
+var heroLast='',APPV='239',APPNAME='1.1.14';
 /* APPV is the build number (used for update checks). APPNAME is the version people see. Builds 222 and older were the beta. */
 function vName(n){n=+n;if(String(n)===String(APPV))return APPNAME;for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].v===n&&CHANGES[i].name)return CHANGES[i].name;return n&&n<=222?'Beta '+n:String(n)}
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
@@ -11542,9 +11543,8 @@ setInterval(function(){try{if(!document.hidden)tgLoad(false)}catch(e){}},120000)
 document.addEventListener('visibilitychange',function(){if(!document.hidden)try{tgLoad(false)}catch(e){}});
 
 /* 1.1.13: freestyle workouts, including your own copies of them, are timed with no sets */
-var FREEN={'freestyle basketball':1,'shooting practice':1,'pickup basketball':1,'freestyle training':1};
 function isFreeW(w){return !!(w&&(w.free||(w.ex&&w.ex.length&&w.ex.every(function(e){return /^open time$/i.test(String(e&&e[1]||'').trim())}))))}
-function isFreeH(x){if(!x)return false;if(x.free)return true;try{if(x.wid&&isFreeW(wById(x.wid)))return true}catch(e){}var L=x.log||[];return L.length>0&&L.every(function(l){return FREEN[String(l&&l.n||'').toLowerCase()]})}
+function isFreeH(x){if(!x)return false;if(x.free)return true;try{if(x.wid&&isFreeW(wById(x.wid)))return true}catch(e){}var L=x.log||[];return L.length>0&&L.every(function(l){return /^(freestyle basketball|shooting practice|pickup basketball|freestyle training)$/.test(String(l&&l.n||'').toLowerCase())})}
 /* 1.1.13: theme picker swatches show each theme's own glow and second colour */
 function thPv(t){var P={devotion:['#52101A','#F2B66D'],dawn:['#4A3014','#FF9F5A'],still:['#0F3D44','#7FE3D3'],garden:['#2F3F22','#A6E070'],counsel:['#1E2650','#8EA0FF'],harvest:['#5A2A14','#FFB35C'],grace:['#4A1F36','#FF9EC2'],vigil:['#2B1F4D','#B59BFF'],stone:['#2E343B','#9FC0D6'],olive:['#3A3A1E','#E8D56A'],sky:['#17375E','#7CC8FF'],ember:['#2E1A12','#FF6A3D'],fitness:['#000000','#64D2FF'],paper:['#E8E2D4','#B9A88E'],ink:['#121110','#4A4640']},p=t&&P[t.id];
   return p?'radial-gradient(circle at 72% 30%,'+t.sw+' 0 20%,transparent 21%),linear-gradient(145deg,'+p[1]+' -10%,'+p[0]+' 62%)':(t&&t.sw)}
