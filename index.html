@@ -5164,6 +5164,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+  {v:238,name:'1.1.13',d:'Dec 12, 2026',t:'Cooler themes and a steady bottom bar',s:['Every theme has its own look now: a glowing background, cards edged in the theme colour, two-tone main buttons and a tinted bottom bar. Vigil has a starry sky and Ember has sparks.','Fixed the bottom bar and the up arrow floating halfway up the screen on iPhone after typing. They now go back to the bottom when the keyboard closes.','Freestyle workouts in History show their time and heart rate instead of exercise and set counts. This includes your own versions of them, and workouts you already saved.','Your own versions of freestyle workouts now open the freestyle timer too.']},
   {v:237,name:'1.1.12',d:'Dec 12, 2026',t:'Work out with friends',s:['Tag who you worked out with: friends on Manna, or anyone by name. You can do it on the finish screen or on any workout in History.','Friends you tag get a prompt on Home to add the workout to their own day, or dismiss it. Nothing is added unless they say yes.','Workouts now show who you trained with, in History and on the finish screen.','In History you can see which tagged friends added the workout to their day.']},
   {v:236,name:'1.1.11',d:'Dec 12, 2026',t:'Freestyle workouts and a smoother app',s:['New freestyle workouts: Basketball Freestyle, Shooting Practice, Pickup Game and Freestyle Workout. There are no sets to log. Just start the timer, play, and press Finish.','Your average heart rate is added to a freestyle workout after it ends, once your watch syncs.','The settings, coach and music buttons at the top are bigger and solid, so a tap always works, even over a card.','The bottom bar and the back-to-top button stay where they belong on iPhone while you scroll.','Rest days in a schedule now get their own light card, like the other days.','A new look for Making with AI: a glowing orb, a live checklist of each step and a clearer progress bar, everywhere AI builds something.']},
  {v:235,name:'1.1.10',d:'Dec 12, 2026',t:'Clearer pop-ups and a full privacy policy',s:['Messages like Signed in, Saved and Logged are bigger and bolder, with a colored edge that shows at a glance whether it went well.','They stay on screen a little longer, and a gentle bounce catches your eye when one appears.','Signing in with email now shows a Signed in message too, not just a note in Settings.','New full privacy policy, with a summary at the top: what Manna keeps, where it goes and how to delete it. Open it from Settings, Your data, or the welcome page.']},
@@ -5507,7 +5508,7 @@ function onbPanel(n){
     +'</div><div class="og-ai"><div class="og-lbl"><b><span class="og-spark noemi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg></span>Not sure? Describe it</b><span>Manna\'s AI picks the goals that fit</span></div><textarea id="onb-gai" data-oi="1" aria-label="Describe your goal" placeholder="Lose a little weight and get stronger for basketball"></textarea><button type="button" class="btn primary og-aibtn" data-onb="gai">Set goals with AI</button></div></div>';
   if(n===2)return '<div class="onb-panel go"><h2 id="onb-h" tabindex="-1">About you</h2><p>Manna uses these only to estimate how much energy your body needs each day.</p><div class="onb-q" id="onb-sx-l"><b>Sex</b><span>Bodies burn energy a little differently, so this sharpens the estimate.</span></div><div class="onb-seg" role="group" aria-labelledby="onb-sx-l">'+[['female','Female'],['male','Male'],['other','Prefer not to say']].map(function(x){return '<button type="button" class="chip" data-onb="sex" data-k="'+x[0]+'" aria-pressed="'+(S.sex===x[0])+'">'+x[1]+'</button>'}).join('')+'</div><div class="onb-q" id="onb-un-l"><b>Units</b></div><div class="onb-seg" role="group" aria-labelledby="onb-un-l">'+[['kg','kg and cm'],['lb','lb and ft']].map(function(x){return '<button type="button" class="chip" data-onb="unit" data-k="'+x[0]+'" aria-pressed="'+(S.units===x[0])+'">'+x[1]+'</button>'}).join('')+'</div><div class="onb-row"><label class="f" for="onb-age">Age<input type="number" id="onb-age" data-oi="1" min="10" max="120" inputmode="numeric" enterkeyhint="next" autocomplete="off" placeholder="e.g. 30" value="'+(onbOk(onbSrc().a)?onbSrc().a:'')+'"></label>'+onbH()+'</div><div class="onb-row"><label class="f" for="onb-wt">Weight ('+S.units+')<input type="number" id="onb-wt" data-oi="1" step="0.1" inputmode="decimal" enterkeyhint="next" autocomplete="off" placeholder="e.g. '+(S.units==='lb'?'165':'75')+'" value="'+(onbOk(onbSrc().kg)?Math.round((S.units==='lb'?onbSrc().kg*2.20462:onbSrc().kg)*10)/10:'')+'"></label><label class="f" for="onb-tgt"><span>Target weight <span class="muted">(optional)</span></span><input type="number" id="onb-tgt" data-oi="1" step="0.1" inputmode="decimal" enterkeyhint="next" autocomplete="off" placeholder="Skip if unsure" value="'+(S.gTarget>0?(S.units==='lb'?Math.round(S.gTarget*2.20462):S.gTarget):'')+'"></label></div></div>';
   if(n===3)return '<div class="onb-panel go"><h2 id="onb-h" tabindex="-1">How active are you?</h2><p>Think about a normal week, including work. This tells Manna how much energy you use beyond resting.</p><div class="onb-opts" role="radiogroup" aria-label="Activity level">'+ACTS.map(function(a){return '<button type="button" class="onb-opt" role="radio" data-onb="act" data-k="'+a[0]+'" aria-checked="'+(S.activity===a[0])+'" aria-pressed="'+(S.activity===a[0])+'"><b>'+a[1]+'</b><span>'+a[2]+'</span></button>'}).join('')+'</div></div>';
-  if(n===5){var lk=function(t){return !isPro()&&FREE_THEMES.indexOf(t.id)<0},first=function(t){return t.id==='paper'||t.id==='ink'},order=THEMES.filter(first).concat(THEMES.filter(function(t){return !first(t)&&!lk(t)}),THEMES.filter(function(t){return !first(t)&&lk(t)}));if(lk({id:S.themeMode}))S.themeMode=sysTheme();var th=function(t){var L=lk(t);return '<button type="button" class="onb-th'+(L?' lock':'')+'" role="radio" data-onb="theme" data-k="'+t.id+'"'+(L?' data-lock="1" aria-disabled="true" aria-label="'+esc(t.name)+', part of Manna Pro"':'')+' aria-checked="'+(S.themeMode===t.id)+'" aria-pressed="'+(S.themeMode===t.id)+'"><i style="background:'+t.sw+'">'+(L?'<em class="lkb" aria-hidden="true">🔒</em>':'')+'</i><b>'+esc(t.name)+'</b><span>'+(L?'Pro · tap to preview':esc(t.mood))+'</span></button>'};
+  if(n===5){var lk=function(t){return !isPro()&&FREE_THEMES.indexOf(t.id)<0},first=function(t){return t.id==='paper'||t.id==='ink'},order=THEMES.filter(first).concat(THEMES.filter(function(t){return !first(t)&&!lk(t)}),THEMES.filter(function(t){return !first(t)&&lk(t)}));if(lk({id:S.themeMode}))S.themeMode=sysTheme();var th=function(t){var L=lk(t);return '<button type="button" class="onb-th'+(L?' lock':'')+'" role="radio" data-onb="theme" data-k="'+t.id+'"'+(L?' data-lock="1" aria-disabled="true" aria-label="'+esc(t.name)+', part of Manna Pro"':'')+' aria-checked="'+(S.themeMode===t.id)+'" aria-pressed="'+(S.themeMode===t.id)+'"><i style="background:'+thPv(t)+'">'+(L?'<em class="lkb" aria-hidden="true">🔒</em>':'')+'</i><b>'+esc(t.name)+'</b><span>'+(L?'Pro · tap to preview':esc(t.mood))+'</span></button>'};
     return '<div class="onb-panel go"><h2 id="onb-h" tabindex="-1">Pick a look</h2><p>Paper is light and Ink is dark. Tap any theme to preview it right now, and change it later in Settings › Look.'+(isPro()?'':' Themes with a 🔒 come with Manna Pro.')+'</p><div class="onb-themes" role="radiogroup" aria-label="Theme">'+order.map(th).join('')+'</div></div>'}
   if(n===-6)return '<div class="onb-panel go"><h2 id="onb-h" tabindex="-1">Your top 3 workouts</h2><p>Choose up to three you love. They show up on your home page.</p><div class="wpick" id="onb-wpk" data-n="'+S.topW.length+'"><span class="wpd" aria-hidden="true"><i></i><i></i><i></i></span><b id="onb-wc" aria-live="polite">'+wpLabel(S.topW.length)+'</b></div><label class="f" for="onb-wq">Search workouts<input type="search" id="onb-wq" data-oi="1" autocomplete="off" placeholder="Try soccer, legs, plank" value="'+esc(ONB.wq)+'" enterkeyhint="search" spellcheck="false"></label><div class="onb-wf"><p class="eyebrow">Type or sport</p><div class="onb-seg" id="onb-wcats" role="group" aria-label="Filter by type or sport"></div><p class="eyebrow">Equipment</p><div class="onb-seg" id="onb-weqs" role="group" aria-label="Filter by equipment"></div></div><p class="small muted" id="onb-wn" aria-live="polite"></p><div class="wgrid onb-wlist" id="onb-wl" role="group" aria-label="Workouts" tabindex="0"></div></div>';
   if(n===6)return '<div class="onb-panel go"><h2 id="onb-h" tabindex="-1">Your favorite Bible verse</h2><p>Optional. Type a reference like John 3:16 or Philippians 4:13. You can change it any time in Settings.</p><label class="f" for="onb-v">Favorite verse<input type="text" id="onb-v" data-oi="1" maxlength="80" autocomplete="off" placeholder="John 3:16" value="'+esc(S.favVerse||'')+'" enterkeyhint="done"></label><div class="note" id="onb-vp" aria-live="polite" hidden></div><div class="onb-sum" id="onb-sum" hidden></div><p class="small muted onb-next-tour">Next: a quick tour of Manna, about a minute. You can exit it at any step.</p></div>';
@@ -5650,7 +5651,7 @@ function onbInput(e){
     if(t===o||(t.closest&&t.closest('#onb-body'))){e.preventDefault();ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='237',APPNAME='1.1.12';
+var heroLast='',APPV='238',APPNAME='1.1.13';
 /* APPV is the build number (used for update checks). APPNAME is the version people see. Builds 222 and older were the beta. */
 function vName(n){n=+n;if(String(n)===String(APPV))return APPNAME;for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].v===n&&CHANGES[i].name)return CHANGES[i].name;return n&&n<=222?'Beta '+n:String(n)}
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
@@ -8156,13 +8157,14 @@ function renderHistory(){
     var dur=(x.ms?Math.max(1,Math.round(x.ms/60000))+' min':'')+(x.km>=.1?(x.ms?' · ':'')+(S.units!=='kg'?Math.round(x.km*0.621371*10)/10+' mi':Math.round(x.km*10)/10+' km'):'');
     var timed=[];(x.log||[]).forEach(function(l){(l.s||[]).forEach(function(s){if(s.t>0)timed.push(s.t)})});
     var avg=timed.length?Math.round(timed.reduce(function(a,b){return a+b},0)/timed.length):0;
-    var nex=(x.log||[]).length,meta=[];if(nex)meta.push(nex+' exercise'+(nex===1?'':'s'));if(x.sets)meta.push(x.sets+' set'+(x.sets===1?'':'s'));if(x.vol)meta.push(Math.round(x.vol).toLocaleString()+' '+x.unit);if(!meta.length){if(x.steps)meta.push(Math.round(x.steps).toLocaleString()+' steps');else if(S.showBurn&&x.kcal)meta.push(x.kcal+' kcal');else meta.push(CATS[x.cat]||'Workout')}
+    var nex=(x.log||[]).length,meta=[],fz=isFreeH(x);if(fz){meta.push('Freestyle');if(x.hr)meta.push('<hr>')}else if(nex)meta.push(nex+' exercise'+(nex===1?'':'s'));if(x.sets&&!fz)meta.push(x.sets+' set'+(x.sets===1?'':'s'));if(x.vol&&!fz)meta.push(Math.round(x.vol).toLocaleString()+' '+x.unit);if(!meta.length){if(x.steps)meta.push(Math.round(x.steps).toLocaleString()+' steps');else if(S.showBurn&&x.kcal)meta.push(x.kcal+' kcal');else meta.push(CATS[x.cat]||'Workout')}
     var npr=(x.prs&&x.prs.length)||0,prb=npr?' <span class="prbadge" title="New personal best'+(npr===1?'':'s')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 13v4M9 20h6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>'+(npr===1?'PR':npr+' PRs')+'</span>':'';
     var stats=[['Duration',x.ms?hMin(x.ms):'–'],['Sets',String(x.sets||0)],['Volume',x.vol?Math.round(x.vol).toLocaleString()+' '+esc(x.unit):'–'],['Rest',x.rest===0?'No rest':x.rest>0?restLabel(x.rest):'–']];
     if(x.km>=.1)stats.splice(1,0,['Distance',S.units!=='kg'?Math.round(x.km*0.621371*100)/100+' mi':Math.round(x.km*100)/100+' km']);
     if(avg)stats.push(['Avg. set',secLabel(avg)]);if(S.showBurn&&x.kcal)stats.push(['Est. calories',String(x.kcal)]);
-    stats=stats.filter(function(t){return t[1]!=='–'||t[0]==='Sets'});
-    var when='<span class="hwhen"><b>'+esc(tm)+'</b><span>'+esc(meta.join(' · '))+'</span></span>';
+    if(fz){stats=[['Duration',x.ms?hMin(x.ms):'–'],['Avg. heart rate',x.hr?esc(String(x.hr))+' bpm':'Not synced']];if(x.km>=.1)stats.push(['Distance',S.units!=='kg'?Math.round(x.km*0.621371*100)/100+' mi':Math.round(x.km*100)/100+' km']);if(S.showBurn&&x.kcal)stats.push(['Est. calories',String(x.kcal)])}
+    stats=stats.filter(function(t){return t[1]!=='–'||(t[0]==='Sets'&&!fz)});
+    var when='<span class="hwhen"><b>'+esc(tm)+'</b><span>'+esc(meta.join(' · ')).replace('&lt;hr&gt;','<span class="hfree-hr">♥ '+(+x.hr||0)+' bpm</span>')+'</span></span>';
     if(S.hEdit){var on=S.hSel.indexOf(x.id)>-1;out+='<label class="hrow hsel'+(on?' on':'')+'" data-cat="'+esc(x.cat||'custom')+'"><input type="checkbox" data-hsel="'+esc(x.id)+'"'+(on?' checked':'')+' aria-label="Select '+esc(x.name)+', '+esc(day)+'"><span class="hsum">'+when+'<span class="hmain"><b>'+esc(x.name)+'</b><span class="wcat"><i class="cdot"></i>'+esc(CATS[x.cat]||'Workout')+'</span></span><span class="hdur mono">'+esc(dur)+'</span></span></label>';return}
     var prIx={};(x.prs||[]).forEach(function(p){prIx[String(p.n).toLowerCase()]=1});
     var ed=HED===x.id,body;
@@ -8176,7 +8178,7 @@ function renderHistory(){
         +'<div class="row" style="gap:.4rem"><button class="btn sm primary" data-act="hedsave" data-id="'+esc(x.id)+'">Save changes</button><button class="btn sm" data-act="hedcancel" data-id="'+esc(x.id)+'">Cancel</button></div></div>'}
     else body='<div class="hstats">'+stats.map(function(t){return '<div><span>'+t[0]+'</span><b>'+t[1]+'</b></div>'}).join('')+'</div>'
       +(npr?'<div class="hprs"><p class="eyebrow">New personal best'+(npr===1?'':'s')+'</p><ul>'+x.prs.map(function(p){return '<li><span>'+esc(p.n)+'</span><b>'+esc(p.label||'')+'</b></li>'}).join('')+'</ul></div>':'')
-      +((x.log&&x.log.length)?'<div class="hex">'+x.log.map(function(l){return '<div class="hexr"><b>'+esc(l.n)+(prIx[String(l.n).toLowerCase()]?' <span class="prtag">PR</span>':'')+'</b><ol>'+(l.s||[]).map(function(s){return '<li><span>'+esc(setLabel(s,l.k,x.unit))+'</span>'+(s.t>0?'<span class="mono">'+secLabel(s.t)+'</span>':'')+'</li>'}).join('')+'</ol></div>'}).join('')+'</div>':(x.imported?'<p class="small muted">Imported'+(x.src?' from '+esc(x.src):'')+'. Sets aren\'t included in imports.</p>'+ghMetrics(x):'<p class="small muted">No sets were logged in this session.</p>'))
+      +((x.log&&x.log.length&&!fz)?'<div class="hex">'+x.log.map(function(l){return '<div class="hexr"><b>'+esc(l.n)+(prIx[String(l.n).toLowerCase()]?' <span class="prtag">PR</span>':'')+'</b><ol>'+(l.s||[]).map(function(s){return '<li><span>'+esc(setLabel(s,l.k,x.unit))+'</span>'+(s.t>0?'<span class="mono">'+secLabel(s.t)+'</span>':'')+'</li>'}).join('')+'</ol></div>'}).join('')+'</div>':(x.imported?'<p class="small muted">Imported'+(x.src?' from '+esc(x.src):'')+'. Sets aren\'t included in imports.</p>'+ghMetrics(x):(fz?'<p class="small muted">Freestyle, timed with no sets.'+(x.hr?'':' Your average heart rate shows here once your watch syncs with Google Health or Apple Health.')+'</p>':'<p class="small muted">No sets were logged in this session.</p>')))
       +(!x.imported&&x.src2?ghMetrics(x):'')+wwHistBody(x)+(x.note?'<p class="hnote">“'+esc(x.note)+'”</p>':'')
       +'<div class="row hacts">'+(cmpCount(x)>1?'<button class="btn sm primary" data-act="cmpopen" data-k="'+esc(cmpKey(x))+'">Compare ('+cmpCount(x)+')</button>':'')+(wById(x.wid)?'<a class="btn sm" href="#workouts" data-act="wsel" data-id="'+esc(x.wid)+'" style="text-decoration:none">Do it again</a>':'')
       +'<button class="btn sm" data-act="hedit1" data-id="'+esc(x.id)+'" aria-label="Edit '+esc(x.name)+'">Edit</button><button class="btn sm" data-act="wwopen" data-id="'+esc(x.id)+'">'+(x.with&&x.with.length?'People':'Worked out with')+'</button><button class="btn sm" data-act="hshare1" data-id="'+esc(x.id)+'">Share</button><button class="btn sm hdel1" data-act="hdel" data-id="'+esc(x.id)+'" aria-label="Delete '+esc(x.name)+' from history">Delete</button></div>';
@@ -8253,7 +8255,7 @@ function renderSession(){
     }).join('')+(S.prepMsg?'<div class="note warn" role="alert">'+esc(S.prepMsg)+'</div>':'')
       +(!pwk.ex.some(function(e,i){var d=S.pd[i];return (d&&d.s!=null?d.s:setTarget(e[1]))>1})?'<p class="small muted">No rest timer: every exercise here is done once.</p>':'<div class="stack restpick"><b>Rest between sets</b><div class="chips" role="group" aria-label="Rest between sets">'+[0,30,60,90,120,180].map(function(r){return '<button type="button" class="chip" data-act="restset" data-s="'+r+'" aria-pressed="'+(S.restPick===r)+'">'+(r?restLabel(r):'No rest')+'</button>'}).join('')+'</div><p class="small muted">'+(S.restPick?'A countdown starts after each set you log. You can skip it any time.':'No countdown between sets.')+' Your choice is remembered for next time.</p></div>')
       +'<div class="row spread">'+(rows.length?'<div class="row"><button class="chip" data-act="unit">Switch to '+(S.units==='lb'?'kg':'lb')+'</button><button class="chip" data-act="pbwall">All bodyweight</button></div>':'<span></span>')+'<div class="row"><button class="btn" data-act="pcancel">Cancel</button><button class="btn primary" data-act="pstart">Start workout</button></div></div></div>';
-  }else if(S.sess&&w&&w.free){
+  }else if(S.sess&&w&&isFreeW(w)){
     h+=freeHtml(w);
   }else if(S.sess&&w){
     var ms=sessMs(),t=sessTotals(w),st=stageCalc(),paused=S.sess.paused,n=w.ex.length,setsAll=0,setsDone=0,exDone=0,ACC=['#30d158','#0a84ff','#ff9f0a','#ff375f','#bf5af2','#64d2ff','#ffd60a'];
@@ -9371,7 +9373,7 @@ var ACT={
   wsched:function(b){var L=schedList();if(!L.length&&!schedAdd()){toast('Add a schedule first.');return}var pid=$('#w-plan')&&L.indexOf($('#w-plan').value)>-1?$('#w-plan').value:S.planId;S.addPlan=pid;S.plans[pid][S.addDay]=b.dataset.id;syncSched();toast('Added to '+schedName(pid)+' on '+DAYN[S.addDay]+'.')},
   wedit:function(b){
     var w=wById(b.dataset.id);if(!w)return;var mine=w.cat==='custom';
-    S.edit={id:mine?w.id:null,name:mine?w.name:w.name+' (my version)',mins:w.mins,level:w.level==='Custom'?'Intermediate':w.level,focus:w.focus||'',cat:w.cat,pl:w.pl,eq:w.eq,focus:w.focus,rest:mine&&typeof w.rest==='number'?w.rest:undefined,ex:w.ex.map(function(x){return x.slice()}),back:S.wz};window.scrollTo(0,0)
+    S.edit={id:mine?w.id:null,name:mine?w.name:w.name+' (my version)',mins:w.mins,level:w.level==='Custom'?'Intermediate':w.level,focus:w.focus||'',cat:w.cat,pl:w.pl,eq:w.eq,focus:w.focus,rest:mine&&typeof w.rest==='number'?w.rest:undefined,free:w.free?1:undefined,ex:w.ex.map(function(x){return x.slice()}),back:S.wz};window.scrollTo(0,0)
   },
   weadd:function(){syncEdit();var v=($('#we-add').value||'').trim();if(!v){toast('Type an exercise name first.');var a=$('#we-add');if(a)a.focus();return}S.edit.ex.push([v.charAt(0).toUpperCase()+v.slice(1),guessRx(v)]);setTimeout(function(){var a=$('#we-add');if(a){a.value='';a.focus({preventScroll:true})}},0)},
   werm:function(b){syncEdit();var ed=S.edit,i=parseInt(b.dataset.i,10),it=ed.ex.splice(i,1)[0];if(!it)return;
@@ -9398,7 +9400,7 @@ var ACT={
     if(!e.name.trim()){toast('Give the workout a name.',{kind:'warn'});bad('#we-name');return}
     if(!ex.length){var ad=$('#we-add');if(ad&&ad.value.trim()){ACT.weadd();syncEdit();ex=e.ex.filter(function(x){return x[0]})}}
     if(!ex.length){toast('Add at least one exercise.',{kind:'warn'});bad('#we-add');return}
-    var id=e.id||'c'+(uid++),obj={id:id,name:e.name.trim(),cat:'custom',mins:e.mins,level:e.level||'Intermediate',eq:Array.isArray(e.eq)?e.eq:['bodyweight'],focus:e.focus||('Customized from '+(CATS[e.cat]||'library').toLowerCase()),pl:e.pl||'strength',ex:ex.map(function(x){var o=[x[0],x[1]||'3×10'];if(x[2]>0){o.push(x[2],x[3]||S.units)}return o})};if(typeof e.rest==='number')obj.rest=e.rest;
+    var id=e.id||'c'+(uid++),obj={id:id,name:e.name.trim(),cat:'custom',mins:e.mins,level:e.level||'Intermediate',eq:Array.isArray(e.eq)?e.eq:['bodyweight'],focus:e.focus||('Customized from '+(CATS[e.cat]||'library').toLowerCase()),pl:e.pl||'strength',ex:ex.map(function(x){var o=[x[0],x[1]||'3×10'];if(x[2]>0){o.push(x[2],x[3]||S.units)}return o})};if(typeof e.rest==='number')obj.rest=e.rest;if(e.free)obj.free=1;
     var at=-1;S.customW.forEach(function(w,i){if(w.id===id)at=i});
     if(at>-1)S.customW[at]=obj;else S.customW.push(obj);
     S.selW=id;S.wz=4;S.edit=null;S.wf.cat='all';S.wf.mu='all';syncSched();toast('Saved. It\'s in your saved workouts.');
@@ -9502,7 +9504,7 @@ var ACT={
     var a=S.sess;
     if(a){toast('A session is already running. Finish or cancel it first.');location.hash='session';return}
     var w=wById(b.dataset.id);if(!w)return;
-    if(w.free){S.prep=null;S.prepMsg='';S.done=null;location.hash='session';countdown(function(){WFI=0;beginSess(w);refresh();setTimeout(function(){window.scrollTo(0,0)},30)});return}
+    if(isFreeW(w)){S.prep=null;S.prepMsg='';S.done=null;location.hash='session';countdown(function(){WFI=0;beginSess(w);refresh();setTimeout(function(){window.scrollTo(0,0)},30)});return}
     S.prep={wid:w.id};S.pd={};S.restPick=typeof w.rest==='number'?w.rest:S.restDef;var lr=wRows(w);w.ex.forEach(function(x,i){if(x[2]>0){S.pd[i]={v:String(convW(x[2],x[3])),b:false};return}
       var l=lr.indexOf(i)>-1&&lastSet(w.id,i);if(l&&l.s.w>0)S.pd[i]={v:String(convW(l.s.w,l.unit)),b:false}});location.hash='session';
   },
@@ -9575,7 +9577,7 @@ var ACT={
     var now=Date.now(),prs=prFind(log,S.units);
     S.hist.push({prs:prs,id:'h'+(uid++),wid:w.id,name:w.name,cat:w.cat,ts:now,date:new Date(now).toLocaleDateString(undefined,{month:'short',day:'numeric'}),sets:t.n,vol:Math.round(t.vol),unit:S.units,top:top,ms:ms,kcal:kc,log:log,rest:S.sess&&S.sess.rest>=0?S.sess.rest:undefined});
     S.done={name:w.name,ms:ms,kcal:kc,n:t.n,vol:Math.round(t.vol),unit:S.units,prs:prs,hid:S.hist[S.hist.length-1].id,all:fp.all,exd:fp.exd,exn:fp.exn,ts:now};
-    if(w.free){S.hist[S.hist.length-1].free=1;S.done.free=1}
+    if(isFreeW(w)){S.hist[S.hist.length-1].free=1;S.done.free=1}
     w.ex.forEach(function(e,i){delete S.sets[w.id+'|'+i]});
     S.sess=null;S.cancelAsk=false;syncSched();toast(prs.length?prs.length+' new personal best'+(prs.length===1?'':'s')+'!':'Workout saved.',{title:'Workout complete',icon:prs.length?'🏆':'🎉',kind:'ok',big:true});
   },
@@ -11539,6 +11541,14 @@ setTimeout(function(){try{tgLoad(true)}catch(e){}},2600);
 setInterval(function(){try{if(!document.hidden)tgLoad(false)}catch(e){}},120000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)try{tgLoad(false)}catch(e){}});
 
+/* 1.1.13: freestyle workouts, including your own copies of them, are timed with no sets */
+var FREEN={'freestyle basketball':1,'shooting practice':1,'pickup basketball':1,'freestyle training':1};
+function isFreeW(w){return !!(w&&(w.free||(w.ex&&w.ex.length&&w.ex.every(function(e){return /^open time$/i.test(String(e&&e[1]||'').trim())}))))}
+function isFreeH(x){if(!x)return false;if(x.free)return true;try{if(x.wid&&isFreeW(wById(x.wid)))return true}catch(e){}var L=x.log||[];return L.length>0&&L.every(function(l){return FREEN[String(l&&l.n||'').toLowerCase()]})}
+/* 1.1.13: theme picker swatches show each theme's own glow and second colour */
+function thPv(t){var P={devotion:['#52101A','#F2B66D'],dawn:['#4A3014','#FF9F5A'],still:['#0F3D44','#7FE3D3'],garden:['#2F3F22','#A6E070'],counsel:['#1E2650','#8EA0FF'],harvest:['#5A2A14','#FFB35C'],grace:['#4A1F36','#FF9EC2'],vigil:['#2B1F4D','#B59BFF'],stone:['#2E343B','#9FC0D6'],olive:['#3A3A1E','#E8D56A'],sky:['#17375E','#7CC8FF'],ember:['#2E1A12','#FF6A3D'],fitness:['#000000','#64D2FF'],paper:['#E8E2D4','#B9A88E'],ink:['#121110','#4A4640']},p=t&&P[t.id];
+  return p?'radial-gradient(circle at 72% 30%,'+t.sw+' 0 20%,transparent 21%),linear-gradient(145deg,'+p[1]+' -10%,'+p[0]+' 62%)':(t&&t.sw)}
+
 })();
 </script>
 <script>
@@ -13237,6 +13247,59 @@ html.lite .mkx-aur{display:none}
 @media (prefers-reduced-motion:no-preference){html:not(.rm) .tgc{animation:tg-in .45s cubic-bezier(.2,.8,.2,1) both}}
 @keyframes tg-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 </style>
+<style id="v1113">/* 1.1.13: every theme gets its own sky, a second accent, lit cards and a tinted bottom bar */
+html[data-vtheme="devotion"]{--t-a2:#F2B66D;--t-g1:rgba(232,90,100,.36);--t-g2:rgba(242,182,109,.16);--t-bgb:#2A060C}
+html[data-vtheme="dawn"]{--t-a2:#FF9F5A;--t-g1:rgba(255,196,92,.36);--t-g2:rgba(255,120,70,.18);--t-bgb:#241505}
+html[data-vtheme="still"]{--t-a2:#7FE3D3;--t-g1:rgba(110,230,220,.28);--t-g2:rgba(40,120,200,.24);--t-bgb:#061E25}
+html[data-vtheme="garden"]{--t-a2:#A6E070;--t-g1:rgba(190,230,120,.26);--t-g2:rgba(60,150,90,.24);--t-bgb:#141E0E}
+html[data-vtheme="counsel"]{--t-a2:#8EA0FF;--t-g1:rgba(140,160,255,.32);--t-g2:rgba(170,120,255,.18);--t-bgb:#0B1030}
+html[data-vtheme="harvest"]{--t-a2:#FFB35C;--t-g1:rgba(255,170,90,.32);--t-g2:rgba(220,70,40,.22);--t-bgb:#2C1007}
+html[data-vtheme="grace"]{--t-a2:#FF9EC2;--t-g1:rgba(255,160,200,.30);--t-g2:rgba(200,130,255,.16);--t-bgb:#250C1A}
+html[data-vtheme="vigil"]{--t-a2:#B59BFF;--t-g1:rgba(181,155,255,.30);--t-g2:rgba(90,140,255,.18);--t-bgb:#120B26;
+  --t-x:radial-gradient(1.2px 1.2px at 12% 18%,rgba(255,255,255,.7),transparent 100%),radial-gradient(1px 1px at 78% 12%,rgba(255,255,255,.6),transparent 100%),radial-gradient(1.4px 1.4px at 62% 34%,rgba(255,255,255,.5),transparent 100%),radial-gradient(1px 1px at 30% 52%,rgba(255,255,255,.45),transparent 100%),radial-gradient(1.2px 1.2px at 88% 58%,rgba(255,255,255,.5),transparent 100%),radial-gradient(1px 1px at 8% 76%,rgba(255,255,255,.4),transparent 100%),radial-gradient(1.3px 1.3px at 46% 86%,rgba(255,255,255,.4),transparent 100%)}
+html[data-vtheme="stone"]{--t-a2:#9FC0D6;--t-g1:rgba(200,215,230,.18);--t-g2:rgba(120,160,190,.14);--t-bgb:#171B20}
+html[data-vtheme="olive"]{--t-a2:#E8D56A;--t-g1:rgba(232,213,106,.26);--t-g2:rgba(140,170,70,.18);--t-bgb:#1C1C0C}
+html[data-vtheme="sky"]{--t-a2:#7CC8FF;--t-g1:rgba(160,215,255,.36);--t-g2:rgba(255,200,150,.12);--t-bgb:#0A1A33}
+html[data-vtheme="ember"]{--t-a2:#FF6A3D;--t-g1:rgba(255,140,70,.20);--t-g2:rgba(255,90,40,.32);--t-bgb:#120806;
+  --t-x:radial-gradient(1.6px 1.6px at 22% 82%,rgba(255,170,90,.7),transparent 100%),radial-gradient(1.2px 1.2px at 70% 74%,rgba(255,140,70,.6),transparent 100%),radial-gradient(1.4px 1.4px at 48% 92%,rgba(255,200,120,.6),transparent 100%),radial-gradient(1px 1px at 86% 88%,rgba(255,160,80,.5),transparent 100%)}
+html[data-vtheme="fitness"]{--t-a2:#64D2FF;--t-g1:rgba(48,209,88,.15);--t-g2:rgba(10,132,255,.13);--t-bgb:#000000}
+html[data-vtheme="paper"]{--t-a2:#3B3128;--t-g1:rgba(255,255,255,.6);--t-g2:rgba(180,150,110,.20);--t-bgb:#DCD4C2;--t-tint:rgba(255,255,255,.55)}
+html[data-vtheme="ink"]{--t-a2:#CFC8BB;--t-g1:rgba(255,236,210,.07);--t-g2:rgba(255,255,255,.035);--t-bgb:#0A0909;--t-tint:rgba(255,255,255,.035)}
+
+/* the sky behind the app */
+html[data-vtheme]:not(.toon)::before{content:"";position:fixed;left:0;right:0;top:0;height:100vh;height:max(100lvh,100%);z-index:-1;pointer-events:none;
+  background:var(--t-x,linear-gradient(transparent,transparent)),radial-gradient(120% 65% at 88% -8%,var(--t-g1,transparent),transparent 62%),radial-gradient(100% 60% at -12% 108%,var(--t-g2,transparent),transparent 66%),linear-gradient(180deg,var(--bg) 0%,var(--t-bgb,var(--bg)) 100%)}
+html[data-vtheme]:not(.toon) body:not(#_){background-color:transparent!important}
+
+/* cards: lit from the top, edged in the theme colour */
+html[data-vtheme]:not(.toon) body:not(#_) main .card{
+  background-color:color-mix(in srgb,var(--surface) 93%,transparent)!important;
+  background-image:linear-gradient(160deg,var(--t-tint,color-mix(in srgb,var(--t-a2,var(--accent)) 9%,transparent)),transparent 48%),linear-gradient(180deg,color-mix(in srgb,#fff 5%,transparent),transparent 40%)!important;
+  border-color:color-mix(in srgb,var(--accent) 16%,var(--line))!important}
+html[data-vtheme="paper"]:not(.toon) body:not(#_) main .card{background-color:var(--surface)!important;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 1px 2px rgba(60,40,20,.06),0 10px 26px -14px rgba(60,40,20,.22)!important}
+
+/* main buttons blend the two theme colours */
+html[data-vtheme]:not(.toon) body:not(#_) .btn.primary:not(:disabled):not(.danger):not(.del){background-image:linear-gradient(135deg,var(--accent) 0%,var(--accent) 35%,var(--t-a2,var(--accent)) 100%)!important;border-color:transparent!important}
+
+/* bottom bar: tinted glass with a lit edge, the open tab in the theme colour */
+html[data-vtheme]:not(.toon) body:not(#_) #tabs{background:linear-gradient(180deg,color-mix(in srgb,var(--tabbar) 86%,var(--t-a2,var(--accent))),var(--tabbar))!important;border:1px solid color-mix(in srgb,var(--accent) 22%,transparent)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 32px -10px rgba(0,0,0,.5)!important}
+html[data-vtheme]:not(.toon) body:not(#_) #tabs a[aria-current=page]{color:var(--accent)!important;background:color-mix(in srgb,var(--accent) 17%,transparent)!important}
+html[data-vtheme]:not(.toon) body:not(#_) #tabs a[aria-current=page] svg{opacity:1!important;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--accent) 45%,transparent))}
+html[data-vtheme="paper"]:not(.toon) body:not(#_) #tabs a[aria-current=page] svg{filter:none}
+
+/* small lifts that follow the theme */
+html[data-vtheme]:not(.toon) body:not(#_) #totop{background:color-mix(in srgb,var(--surface) 88%,var(--t-a2,var(--accent)))!important;border:1px solid color-mix(in srgb,var(--accent) 28%,transparent)!important;color:var(--ink)!important}
+html[data-vtheme]:not(.toon) body:not(#_) main .eyebrow{color:color-mix(in srgb,var(--accent) 80%,var(--ink))}
+html[data-vtheme="paper"]:not(.toon) body:not(#_) main .eyebrow,html[data-vtheme="ink"]:not(.toon) body:not(#_) main .eyebrow{color:var(--muted)}
+html[data-vtheme]:not(.toon) body:not(#_) main .hday>span{background:linear-gradient(90deg,var(--ink),color-mix(in srgb,var(--accent) 70%,var(--ink)));-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-vtheme="paper"]:not(.toon) body:not(#_) main .hday>span,html[data-vtheme="ink"]:not(.toon) body:not(#_) main .hday>span{background:none;color:var(--ink)}
+
+/* the iPhone keyboard bug: when the screen stays short after typing, bars move down by the missing height */
+html.vgap body #tabs,html.vgap body #totop,html.vgap body .toasts,html.vgap body .bbar,html.vgap body #thpv,html.vgap body .pol-off{translate:0 var(--vgap,0px)!important}
+
+/* freestyle rows in History */
+.hfree-hr{color:#ff5a6e;font-weight:600}
+</style>
 <style id="v1110-toast">
 /* Version 235: pop-up messages are easier to see */
 html body:not(#_) #toast{width:min(calc(100vw - 20px),440px)!important;top:calc(env(safe-area-inset-top,0px) + 14px)!important;gap:10px!important}
@@ -13265,15 +13328,31 @@ html.rm body:not(#_) .mtoast.in,html.lite body:not(#_) .mtoast.in{animation:none
 <style id="v119-a">.hmore{display:flex;width:100%;justify-content:center;align-items:baseline;gap:.5rem;margin-top:.6rem;min-height:44px}.hmore small{opacity:.7;font-weight:500}.ld-policy{margin-top:1rem}.ld-policy a{font-weight:600}</style>
 
 
-<script>/* 1.1.11: iPhone can leave floating bars in the wrong spot after a fast scroll. If one has drifted, put it back. */
-(function(){var t=0;
-  function bad(e,kind,H){var r=e.getBoundingClientRect();if(!r.height)return false;if(kind==='b')return r.bottom<H-150||r.top>H+4;return r.top>150||r.bottom<-4}
-  function nudge(e){var o=e.style.display;e.style.display='none';void e.offsetHeight;e.style.display=o}
-  function fix(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;
-    var vv=window.visualViewport,H=Math.max(vv?vv.height:0,innerHeight);
-    [['#tabs','b'],['.topl','t'],['#totop','b']].forEach(function(p){var e=document.querySelector(p[0]);if(!e||e.hidden||getComputedStyle(e).display==='none')return;if(bad(e,p[1],H))nudge(e)})}
-  function soon(){clearTimeout(t);t=setTimeout(fix,180)}
-  addEventListener('scroll',soon,{passive:true});addEventListener('touchend',soon,{passive:true});addEventListener('resize',soon);addEventListener('pageshow',soon);addEventListener('orientationchange',soon);
-  if(window.visualViewport)visualViewport.addEventListener('resize',soon);document.addEventListener('visibilitychange',soon);
-  window.__fixBars=fix})();
+<script>/* 1.1.13: on iPhone, a home screen app can keep the screen short by the keyboard's height after the keyboard closes.
+   Everything pinned to the bottom then floats up. When that happens, make WebKit measure the screen again; if it still
+   reports the short height, move the bottom bars down by the missing amount until the height comes back. */
+(function(){
+  var de=document.documentElement,full={},kb=false,on=0,ts=[];
+  function key(){return innerWidth>innerHeight?'l':'p'}
+  function typing(){var a=document.activeElement;if(!a||a===document.body)return false;if(a.isContentEditable)return true;if(!/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return false;return !/^(button|checkbox|radio|range|submit|reset|file|color|image)$/i.test(a.type||'')}
+  function gap(){var f=full[key()]||0;return f?f-innerHeight:0}
+  function setGap(g){if(g>0){if(on!==g){de.style.setProperty('--vgap',g+'px');de.classList.add('vgap');on=g}}else if(on){de.classList.remove('vgap');de.style.removeProperty('--vgap');on=0}}
+  function learn(){var k=key();if(!full[k]||innerHeight>full[k])full[k]=innerHeight}
+  function remeasure(){var b=document.body;if(!b)return;var x=scrollX,y=scrollY;b.style.display='none';void b.offsetHeight;b.style.display='';void b.offsetHeight;if(scrollX!==x||scrollY!==y)scrollTo(x,y)}
+  function check(last){
+    if(typing()){setGap(0);return}
+    var g=gap();
+    if(g<120){setGap(0);learn();if(g<40)kb=false;return}
+    if(!kb)return; /* a short screen with no keyboard before it is Safari's own toolbar, leave it */
+    if(!on){remeasure();g=gap();if(g<120){setGap(0);learn();kb=false;return}}
+    if(last||on)setGap(g)}
+  function soon(){ts.forEach(clearTimeout);ts=[setTimeout(check,120),setTimeout(check,400),setTimeout(function(){check(true)},900),setTimeout(function(){check(true)},1800)]}
+  learn();
+  document.addEventListener('focusin',function(){if(typing())kb=true},true);
+  document.addEventListener('focusout',soon,true);
+  addEventListener('resize',soon);addEventListener('orientationchange',soon);addEventListener('pageshow',soon);
+  if(window.visualViewport)visualViewport.addEventListener('resize',soon);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)soon()});
+  var st=0;addEventListener('scroll',function(){if(st)return;st=setTimeout(function(){st=0;if(on||gap()>=120)check(true)},250)},{passive:true});
+  window.__fixBars=function(){check(true);return {gap:gap(),on:on,kb:kb,full:full[key()],h:innerHeight}}})();
 </script>
