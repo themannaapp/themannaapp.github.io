@@ -11798,7 +11798,6 @@ function run(){busy=1;try{var kids=[].slice.call(v.children);kids.forEach(functi
     if(n%2&&last)last.classList.add('hspan')}}catch(e){}setTimeout(function(){busy=0},0)}
 function q(){if(busy)return;clearTimeout(t);t=setTimeout(run,80)}
 new MutationObserver(q).observe(v,{childList:true,attributes:true,attributeFilter:['hidden']});addEventListener('resize',q,{passive:true});q()})();</script>
-<!--v11:a01-->
 <style id="v11-a01">/* 1.1 landing: first impression, rhythm and readability */
 /* the app's main top padding doesn't belong on the welcome page */
 html body:not(#_) #land main{padding-top:0}
@@ -11856,9 +11855,6 @@ html body:not(#_) #land .ld-foot .ld-mail{white-space:nowrap}
 @media (prefers-reduced-motion:reduce){html body:not(#_) #land .ld-faq summary::after,html body:not(#_) #land .ld-faq details{transition:none}}
 html.lite body:not(#_) #land .ld-faq summary::after{transition:none}
 </style>
-<!--/v11:a01-->
-<!--v11-sep-->
-<!--v11:a02-->
 <style id="v11-a02">/* 1.1 onboarding: progress, inline errors, summary */
 html body:not(#_) #onb .onb-prog{display:flex;flex-direction:column;gap:6px}
 html body:not(#_) #onb .onb-pos{font:500 .78rem/1.2 var(--f-ui);letter-spacing:.04em;color:var(--muted)}
@@ -11878,9 +11874,6 @@ html body:not(#_) #onb .onb-sum[hidden]{display:none}
 html body:not(#_) #onb .onb-sum b{font-weight:600;font-size:1rem}
 html body:not(#_) #onb .onb-sum span{font-size:.93rem;color:var(--ink)}
 </style>
-<!--/v11:a02-->
-<!--v11-sep-->
-<!--v11:a03-->
 <style id="v11-a03">/* 1.1 first minute: welcome choice and Start here card */
 html body:not(#_) #wel .wel-in{max-width:30rem}
 html body:not(#_) #wel #wel-p{font-size:1.05rem;line-height:1.55;color:var(--muted);margin:0 auto 1.4rem;max-width:26em;text-wrap:pretty}
@@ -11910,9 +11903,6 @@ html body:not(#_) #t-start .a03-prog{margin:0}
 @media (prefers-reduced-motion:reduce){html body:not(#_) #t-start.hi{animation:none}}
 html.lite body:not(#_) #t-start.hi{animation:none}
 </style>
-<!--/v11:a03-->
-<!--v11-sep-->
-<!--v11:a04-->
 <style id="v11-a04">
 /* 1.1 Home empty states for new users */
 html body:not(#_) #t-week .wk-t>b.wk-none{font-size:1.05rem!important;font-weight:500!important;color:var(--muted);letter-spacing:0!important}
@@ -11930,9 +11920,6 @@ html body:not(#_) #t-streak .stk-go{margin-top:.6rem;display:inline-flex}
 <script>/* 1.1 Home empty states */
 (function(){var e=document.getElementById('t-energy');if(!e)return;var f=function(){var b=e.querySelector('.pgb b');e.classList.toggle('pg-is-new',!!b&&!/\d/.test(b.textContent))};f();new MutationObserver(f).observe(e,{childList:true})})();
 </script>
-<!--/v11:a04-->
-<!--v11-sep-->
-<!--v11:a05-->
 <style id="v11-a05">
 /* 1.1 food empty states */
 html body:not(#_) #m-list>li.a05-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.55rem;padding:1.4rem 1rem;border:1.5px dashed color-mix(in srgb,currentColor 22%,transparent);border-radius:16px;list-style:none}
@@ -11959,9 +11946,6 @@ html body:not(#_) #e-water-body:has(.a05-w0) [data-act=wadd][data-d^="-"]{displa
     if(b.classList.contains('a05-ex')){e.preventDefault();fill(b.getAttribute('data-ex'))}else{fill(null)}});
 })();
 </script>
-<!--/v11:a05-->
-<!--v11-sep-->
-<!--v11:a06-->
 <style id="v11-a06">
 /* 1.1 empty states: History, Stats, Schedule */
 html body:not(#_) .hempty .v11e-p{max-width:34rem;margin:0 auto}
@@ -11992,9 +11976,6 @@ html body:not(#_) .v11e-week span.on i{background:var(--accent)}
 <script>/* 1.1 empty states */
 document.addEventListener('keydown',function(e){var t=e.target;if(e.key!=='Enter'||!t||t.id!=='wl-in')return;var r=t.closest('.v11e-wl');if(!r)return;e.preventDefault();var b=r.querySelector('[data-act="wlogadd"]');if(b)b.click()});
 </script>
-<!--/v11:a06-->
-<!--v11-sep-->
-<!--v11:a07-->
 <style id="v11-a07">
 /* 1.1 Today's word: verse typography, reference, translation label, actions */
 #v-today .tw-acts{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:.7rem}
@@ -12023,9 +12004,6 @@ html:not(.toon) body:not(#_) #v-today .hero .tw-share:hover{background:color-mix
 /* desktop: a touch larger, with a comfortable line length */
 @media (min-width:861px){html:not(.toon) body:not(#_) #v-today .hero .verse.q{font-size:1.62rem!important;max-width:28em}html:not(.toon) body:not(#_) #v-today .hero .verse.q.long{font-size:1.42rem!important}html:not(.toon) body:not(#_) #v-today .hero .verse.q.xlong{font-size:1.24rem!important}}
 </style>
-<!--/v11:a07-->
-<!--v11-sep-->
-<!--v11:a08-->
 <style id="v11-a08">
 /* 1.1 Bible reader: comfortable size, leading and measure */
 html body:not(#_) #sc-reader .yv-txt{--rd-fs:1.2rem;font-size:calc(var(--rd-fs) * var(--rsz,1));line-height:1.72;max-width:34em;margin-inline:auto;padding:.2rem .15rem;color:color-mix(in srgb,var(--ink) 92%,var(--surface,transparent));font-kerning:normal;font-variant-ligatures:common-ligatures;hyphens:manual;overflow-wrap:break-word}
@@ -12070,9 +12048,6 @@ html:not([data-vtheme=paper]) body:not(#_) #sc-reader .yv-txt [class*="hl-"]{col
   if(b&&!b.disabled){e.preventDefault();b.click()}
 })})();
 </script>
-<!--/v11:a08-->
-<!--v11-sep-->
-<!--v11:a09-->
 <style id="v11-a09">
 html body:not(#_) .rp11{display:flex;flex-direction:column;gap:.55rem;padding:.95rem 1rem 1rem;margin:.7rem 0;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--accent) 4%,var(--surface));list-style:none}
 html body:not(#_) .rp11-hd{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
@@ -12114,9 +12089,6 @@ html body:not(#_) .rp11-after{justify-content:center;margin:.5rem 0 0;text-align
 @media (prefers-reduced-motion:reduce){html body:not(#_) .rp11-bar i{transition:none}}
 html.lite body:not(#_) .rp11-bar i{transition:none}
 </style>
-<!--/v11:a09-->
-<!--v11-sep-->
-<!--v11:a10-->
 <style id="v11-a10">
 /* 1.1 Faith writing: calm, private journaling (Daily reflection, prayer notes) */
 html body:not(#_) :is(#t-refl,#sc-pnotes) .rf-lock,html body:not(#_) :is(#sc-pnotes) .pn-foot .rf-lock{width:.95em;height:.95em;flex:none;vertical-align:-.12em;margin-right:.3em}
@@ -12186,15 +12158,6 @@ html.lite body:not(#_) :is(#t-refl,#sc-pnotes) *{animation:none!important}
   window.addEventListener('load',function(){mo&&mo.disconnect();mo=null;go()});
 })();
 </script>
-<!--/v11:a10-->
-<!--v11-sep-->
-<!--v11:a11-->
-<!--/v11:a11-->
-<!--v11-sep-->
-<!--v11:a12-->
-<!--/v11:a12-->
-<!--v11-sep-->
-<!--v11:a13-->
 <style id="v11-a13">
 /* 1.1 Workouts browsing: tabs fit on desktop */
 @media (min-width:861px){html body:not(#_) #w-sw .swdots .swdot{flex:1 0 auto}html body:not(#_) #w-sw .swdot>span b{max-width:none!important;overflow:visible!important}}
@@ -12274,9 +12237,6 @@ html body:not(#_) #w-detail .wexn{white-space:nowrap}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
 </script>
-<!--/v11:a13-->
-<!--v11-sep-->
-<!--v11:a14-->
 <style id="v11-a14">/* 1.1 workout session: mid-workout legibility */
 /* Bigger clock and exercise name, quick pause in the top bar */
 html body.fitmode:not(#_) .fxclock .y{font-size:clamp(2.4rem,11vw,3rem);letter-spacing:-.01em}
@@ -12356,9 +12316,6 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   [w,r].forEach(function(x){if(x)x.dispatchEvent(new Event('input',{bubbles:true}))});
   b.textContent='Filled';b.disabled=true;try{navigator.vibrate&&navigator.vibrate(10)}catch(_){}},true);
 </script>
-<!--/v11:a14-->
-<!--v11-sep-->
-<!--v11:a15-->
 <style id="v11-a15">
 /* 1.1 finish: the workout summary */
 html body:not(#_) .fin-wrap{max-width:760px}
@@ -12401,9 +12358,6 @@ html body:not(#_) .fin-saved{margin:-.3rem 0 0}
 @media (prefers-reduced-motion:reduce){html body:not(#_) .fin-badge,html body:not(#_) .fin-t{animation:none}}
 html.lite body:not(#_) .fin-badge,html.lite body:not(#_) .fin-t{animation:none}
 </style>
-<!--/v11:a15-->
-<!--v11-sep-->
-<!--v11:a16-->
 <style id="v11-a16">
 /* 1.1 workout editor: numbered rows, clear invalid state, save bar that stays in reach on phones */
 html body:not(#_) #w-edit .ename>span{display:inline-flex;align-items:center;gap:.45rem}
@@ -12425,12 +12379,6 @@ html body:not(#_) #w-edit .webar .btn{flex:1 1 0;min-height:46px}
 }
 @media (max-width:760px){html body:not(#_) #w-edit .erow.erow2{grid-template-columns:4rem minmax(0,1fr) 5.4rem}}
 </style>
-<!--/v11:a16-->
-<!--v11-sep-->
-<!--v11:a17-->
-<!--/v11:a17-->
-<!--v11-sep-->
-<!--v11:a18-->
 <style id="v11-a18">
 /* 1.1 history: day groups, session meta, PR badges, inline edit */
 html body:not(#_) #h-list .hday{display:flex;align-items:baseline;justify-content:space-between;gap:.8rem;margin:1.25rem .15rem .1rem;padding:0 0 .35rem;border-bottom:1px solid var(--line);font:600 1.22rem/1.15 var(--f-head,'Cormorant Garamond',serif);letter-spacing:.005em;color:var(--ink)}
@@ -12468,12 +12416,6 @@ html body:not(#_) #h-list .hedf textarea{resize:vertical;min-height:4.2rem}
 html body:not(#_) #h-list .hedf input:focus-visible,html body:not(#_) #h-list .hedf textarea:focus-visible{outline:2px solid var(--accent,var(--ink));outline-offset:1px}
 @media (max-width:420px){html body:not(#_) #h-list .hedg{grid-template-columns:1fr 1fr}html body:not(#_) #h-list .hedg .hedf:first-child{grid-column:1/-1}}
 </style>
-<!--/v11:a18-->
-<!--v11-sep-->
-<!--v11:a19-->
-<!--/v11:a19-->
-<!--v11-sep-->
-<!--v11:a20-->
 <style id="v11-a20">
 /* 1.1 typography: conservative global type polish */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -12498,35 +12440,3 @@ function push(n){q.push(n);if(!sched){sched=true;requestAnimationFrame(flush)}}
 function start(){walk(document.body);try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==='characterData')push(m.target);else for(var j=0;j<m.addedNodes.length;j++)push(m.addedNodes[j])}}).observe(document.body,{childList:true,subtree:true,characterData:true})}catch(e){}}
 if(document.body)start();else document.addEventListener('DOMContentLoaded',start)})();
 </script>
-<!--/v11:a20-->
-<!--v11-sep-->
-<!--v11:a21-->
-<!--/v11:a21-->
-<!--v11-sep-->
-<!--v11:a22-->
-<!--/v11:a22-->
-<!--v11-sep-->
-<!--v11:a23-->
-<!--/v11:a23-->
-<!--v11-sep-->
-<!--v11:a24-->
-<!--/v11:a24-->
-<!--v11-sep-->
-<!--v11:a25-->
-<!--/v11:a25-->
-<!--v11-sep-->
-<!--v11:a26-->
-<!--/v11:a26-->
-<!--v11-sep-->
-<!--v11:a27-->
-<!--/v11:a27-->
-<!--v11-sep-->
-<!--v11:a28-->
-<!--/v11:a28-->
-<!--v11-sep-->
-<!--v11:a29-->
-<!--/v11:a29-->
-<!--v11-sep-->
-<!--v11:a30-->
-<!--/v11:a30-->
-<!--v11-sep-->
