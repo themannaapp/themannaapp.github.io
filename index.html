@@ -12473,6 +12473,30 @@ html body:not(#_) #h-list .hedf input:focus-visible,html body:not(#_) #h-list .h
 <!--/v11:a19-->
 <!--v11-sep-->
 <!--v11:a20-->
+<style id="v11-a20">
+/* 1.1 typography: conservative global type polish */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* Headings: balanced lines, no overflow from long names/words */
+html body:not(#_) :is(h1,h2,h3,h4,h5,.vs-text,.tw-q,.tr-hl b,.yd-h){text-wrap:balance;overflow-wrap:break-word}
+/* Paragraph-like text: avoid single-word last lines */
+html body:not(#_) :is(p,li,dd,figcaption,blockquote,label,.small,.muted,.tr-sub,.hint,.pb-s,.vs-why,.vs-hint,.empty,.sheet-sub){text-wrap:pretty}
+/* Live numbers: tabular figures so digits do not jiggle as they update (earlier !important font shorthands, some with id-weighted :is(), reset this, hence the doubled :not(#_)) */
+html body:not(#_):not(#_) :is(.pgb b,.pg-big,.pb-v,.pb-v b,.pb-s,.win,.win b,.wpct,.wpct b,.wlab,.wlab b,.ghs-tiles b,.st-tiles b,.st-big,.st-stn,.st-scale-l span,.st-row b,.tr-hl b,.tr-tiles b,.wk-t b,.stk-n b,.pst .pn,.qwn-m,.stt-big,.stt-ring b,.stt-tiles b,.clockbar,.fxclock,.rsclock,.wrest-t,.badge,time){font-variant-numeric:tabular-nums!important}
+/* Same weight for both big stat numbers on the Stats tab (BMR matched BMI) */
+html:not(.toon) body:not(#_) main .st-hero b.st-big{font-weight:500!important}
+/* Uppercase eyebrows: give them a real line-height so they do not crowd the line below */
+html body:not(#_) .vs-ref{line-height:1.3}
+html body:not(#_) :is(.eyebrow,.tw-eye,.yd-cat,.vs-tag,.tr-k){font-variant-numeric:tabular-nums;text-wrap:balance}
+</style>
+<script>/* 1.1 typography: keep a number and its unit together ("150 g", "12 min") */
+(function(){var RE=/(\d)[ \t](?=(?:g|kg|mg|lb|lbs|oz|kcal|cal|mL|ml|L|min|mins|sec|secs|hr|hrs|km|mi|cm|ft|reps|sets|steps|bpm|days?|weeks?)\b)/g,TEST=/\d[ \t](?:g|kg|mg|lb|lbs|oz|kcal|cal|mL|ml|L|min|mins|sec|secs|hr|hrs|km|mi|cm|ft|reps|sets|steps|bpm|days?|weeks?)\b/,SKIP=/^(SCRIPT|STYLE|TEXTAREA|INPUT|CODE|PRE|OPTION|TITLE)$/;
+function fixNode(n){var p=n.parentNode;if(!p||SKIP.test(p.nodeName)||(p.isContentEditable))return;var t=n.nodeValue;if(t&&t.length<400&&TEST.test(t)){var v=t.replace(RE,'$1 ');if(v!==t)n.nodeValue=v}}
+function walk(root){if(!root)return;if(root.nodeType===3){fixNode(root);return}if(root.nodeType!==1||SKIP.test(root.nodeName))return;var w=document.createTreeWalker(root,4),n;while(n=w.nextNode())fixNode(n)}
+var q=[],sched=false;function flush(){sched=false;var a=q;q=[];for(var i=0;i<a.length;i++)if(a[i].isConnected)walk(a[i])}
+function push(n){q.push(n);if(!sched){sched=true;requestAnimationFrame(flush)}}
+function start(){walk(document.body);try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==='characterData')push(m.target);else for(var j=0;j<m.addedNodes.length;j++)push(m.addedNodes[j])}}).observe(document.body,{childList:true,subtree:true,characterData:true})}catch(e){}}
+if(document.body)start();else document.addEventListener('DOMContentLoaded',start)})();
+</script>
 <!--/v11:a20-->
 <!--v11-sep-->
 <!--v11:a21-->
