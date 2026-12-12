@@ -3960,7 +3960,7 @@ html body:not(#_) #e-quick #l-voice.btn{background:color-mix(in srgb,var(--accen
     <!-- FOODS (browse) -->
     <section class="view" id="v-foods" hidden>
       <header class="vh"><p class="eyebrow">Fuel</p><h2>Recipes</h2>
-        <p class="lede"></p></header>
+        <p class="lede">Save dishes you make often. Then log a serving with one tap from Quick add on Eat.</p></header>
       <div class="card stack" id="r-link"></div>
       <div class="card stack" id="r-build">
         <div class="row spread"><h3 style="margin:0">Build a home-cooked recipe</h3><span class="badge">✨ AI</span></div>
@@ -5652,7 +5652,7 @@ function renderToday(){
   $('#t-energy').innerHTML='<div class="row spread"><h3>'+L('progress')+'</h3><span class="row" style="gap:.6rem"><button class="seelink" data-act="pedit" style="background:none;border:0;cursor:pointer;font:inherit;color:inherit;text-decoration:underline;opacity:.8" aria-expanded="'+S.pedit+'">'+(S.pedit?'Close':'Edit')+'</button></span></div>'+
     '<div class="prog"><div class="ringwrap">'+ring+'</div><i></i><div class="pstats">'+(ps.length?ps.map(function(o){return stat(o[2],o[3]())}).join(''):'<p class="muted small">Nothing selected. Tap Edit to choose what to show.</p>')+'</div></div>'+(pNew&&!S.pedit?'<div class="pg-new"><p class="small">Log your first meal or workout and this fills in through the day.</p><a class="btn sm primary" href="#eat" data-act="logfood" style="text-decoration:none">Log a meal</a></div>':'')+pedit;
   $('#t-targets').innerHTML='<h3>'+L('targets')+'</h3>'+targetRings(tot,T)+
-    '<p class="small muted" style="margin-top:.6rem">'+T.notes.map(esc).join(' ')+(tot.sugU?' Sugar only counts foods that list it ('+tot.sugU+' today '+(tot.sugU===1?'does':'do')+' not).':'')+'</p>';
+    '<p class="small muted" style="margin-top:.6rem">'+(S.meals.length?'':'Nothing logged yet today. These bars fill in as you log. ')+T.notes.map(esc).join(' ')+(tot.sugU?' Sugar only counts foods that list it ('+tot.sugU+' today '+(tot.sugU===1?'does':'do')+' not).':'')+'</p>';
   $('#t-flags').parentNode.classList.toggle('noflag',!fl.length);$('#t-flags').innerHTML='<h3>'+L('flags')+'</h3>'+(fl.length?'<ul class="list">'+fl.map(function(f){return '<li><div>'+f[2]+'</div><span class="badge '+f[0]+'">'+f[1]+'</span></li>'}).join('')+'</ul>':'<p class="muted">Nothing to flag.</p>');
   var s=sessionView(0),rows='';
   if(S.ill)rows+=rowCard('dumb','Rest day','Goals are paused while you\'re ill.',false);
@@ -6809,11 +6809,11 @@ function renderFoods(){
   chipGroup('e-unit',UNITS.map(function(a){return a[0]}).map(function(u){return {k:u,label:u,on:S.fu===u}}),'fu');
   var cat=$('#em-browse'),list=cat&&cat.open?foodList($('#b-q').value,S.fcat):[];
   if(cat&&!cat.open){$('#f-res').innerHTML='';$('#f-meta').textContent=''}else{
-  $('#f-meta').textContent=list.length?list.length+' food'+(list.length===1?'':'s'):'No foods match that.';
-  $('#f-res').innerHTML=list.length?list.slice(0,S.fshow).map(foodCard).join('')+(list.length>S.fshow?'<div style="grid-column:1/-1"><button class="btn" data-act="fmore">Show 60 more</button></div>':''):'<p class="muted">No foods match. Try Describe it for an AI estimate.</p>';}
+  $('#f-meta').textContent=list.length?list.length+' food'+(list.length===1?'':'s'):'';
+  $('#f-res').innerHTML=list.length?list.slice(0,S.fshow).map(foodCard).join('')+(list.length>S.fshow?'<div style="grid-column:1/-1"><button class="btn" data-act="fmore">Show 60 more</button></div>':''):'<div class="stack a05-nores" style="grid-column:1/-1"><p style="margin:0"><b>'+(S.fcat==='fav'&&!$('#b-q').value.trim()?'No favourites yet':'No foods match that')+'</b></p><p class="small muted" style="margin:0">'+(S.fcat==='fav'&&!$('#b-q').value.trim()?'Open any food and tap the heart to keep it here.':'Try a simpler word'+(S.fcat!=='all'?', or look in All foods':'')+'. If it is not in the list, Describe it for an AI estimate above.')+'</p>'+(S.fcat!=='all'?'<div><button class="btn sm" data-act="fcat" data-k="all">Show all foods</button></div>':'')+'</div>';}
   var qq=($('#f-q').value||'').trim(),el=foodList(qq,'all');
   var multi=qq&&/,|&|\+|\band\b|\bwith\b/i.test(qq);
-  $('#e-res').innerHTML=qq?(el.length?(multi?'<div class="stack" style="grid-column:1/-1"><div><button class="btn primary" data-act="festimate">Ask AI to add each food in "'+esc(qq.slice(0,60))+'"</button></div><p class="small muted">AI adds each food.</p></div>':'')+el.slice(0,8).map(foodCard).join(''):'<div class="stack"><p class="muted">No match for "'+esc(qq)+'".</p><div><button class="btn primary" data-act="festimate">'+(multi?'Ask AI to add each food':'Ask AI to estimate "'+esc(qq.slice(0,40))+'"')+'</button></div>'+(multi?'<p class="small muted">AI adds each food.</p>':'')+'</div>'):'';
+  $('#e-res').innerHTML=qq?(el.length?(multi?'<div class="stack" style="grid-column:1/-1"><div><button class="btn primary" data-act="festimate">Ask AI to add each food in "'+esc(qq.slice(0,60))+'"</button></div><p class="small muted">AI adds each food.</p></div>':'')+el.slice(0,8).map(foodCard).join(''):'<div class="stack a05-nores"><p style="margin:0"><b>No match for "'+esc(qq)+'" in the food list.</b></p><p class="small muted" style="margin:0">Try a shorter or simpler word, like chicken instead of grilled chicken thigh. Or let AI estimate it for you.</p><div><button class="btn primary" data-act="festimate">'+(multi?'Ask AI to add each food':'Ask AI to estimate "'+esc(qq.slice(0,40))+'"')+'</button></div>'+(multi?'<p class="small muted">AI adds each food.</p>':'')+'</div>'):'';
   var _se='';/* Version 164: the saved AI estimates list is gone. To keep a food, use Save as a meal. */
   /* AI results and problems show as notifications now, not as text stuck in the card */
   $('#f-ask-out').innerHTML='';
@@ -6826,7 +6826,7 @@ function renderFoods(){
   var opts=BASE.filter(function(f){return f.src!=='community'&&f.src!=='chain'});
   if(sel.options.length!==opts.length){sel.innerHTML=opts.map(function(f){return '<option value="'+f.id+'">'+esc(f.name)+' ('+esc(f.serv)+')</option>'}).join('');if(cur)sel.value=cur}
   var rl=$('#r-list');
-  rl.innerHTML=S.recipe.length?S.recipe.map(function(r,i){var f=find(r.id);return '<li><div>'+esc(f.name)+' <span class="muted">× '+r.q+'</span></div><button class="btn sm" data-act="recipedel" data-id="'+i+'">Remove</button></li>'}).join(''):'<li><span class="muted small">No ingredients yet.</span></li>';
+  rl.innerHTML=S.recipe.length?S.recipe.map(function(r,i){var f=find(r.id);return '<li><div>'+esc(f.name)+' <span class="muted">× '+r.q+'</span></div><button class="btn sm" data-act="recipedel" data-id="'+i+'">Remove</button></li>'}).join(''):'<li><span class="muted small">No ingredients yet. Pick one above, set how many servings went in, and tap Add ingredient.</span></li>';
   var sv=Math.max(1,parseInt($('#r-serv').value,10)||1),t={};KEYS.forEach(function(k){t[k]=0});
   S.recipe.forEach(function(r){var f=find(r.id);KEYS.forEach(function(k){t[k]+=f[k]*r.q})});
   $('#r-tot').innerHTML=S.recipe.length?'<div class="note"><b>Per serving:</b> '+kc(t.kcal/sv)+' kcal · '+Math.round(t.p/sv)+' g protein · '+Math.round(t.c/sv)+' g carbs · '+Math.round(t.f/sv)+' g fat · '+Math.round(t.na/sv)+' mg sodium</div><div class="row" style="margin-top:.6rem"><button class="btn primary" data-act="recipesave">Save recipe</button></div>':'';
@@ -6890,14 +6890,14 @@ function renderMeals(){
   if(S.mday){var pm=(S.dayLogs[S.mday]||[]).slice().sort(function(a,b){return a.t<b.t?-1:(a.t>b.t?1:a.id-b.id)}),pt=mealSum(pm),PT=targets();
     var ph=sw+'<div class="row spread"><h3>'+(pm.length?pm.length+' item'+(pm.length>1?'s':'')+' logged':'Nothing logged')+'</h3></div><div class="msum">'+bigRing(pt.kcal,PT.kcal,'',(dayName(S.mday)==='Yesterday'?'Calories eaten yesterday':'Calories eaten on '+esc(dayName(S.mday))))+targetRings(pt,PT)+'</div>';
     if($('#m-sum').dataset.h!==ph){$('#m-sum').dataset.h=ph;$('#m-sum').innerHTML=ph}
-    $('#m-list').innerHTML=pm.length?pm.map(function(m){var id=String(m.k||m.id);return '<li>'+sdWrap('<div class="mrow"><button type="button" class="mrow mrin" data-act="mealinfo" data-id="'+esc(id)+'"><span class="memo">'+esc(mealEmoji(m))+'</span><span class="mname">'+esc(m.name)+partsLine(m)+'<small>'+esc(fmtT(m.t))+'</small></span><span class="mkc">'+kc(Math.round(m.n.kcal))+' kcal</span></button><button type="button" class="btn sm" data-act="daycopy" data-id="'+esc(id)+'" aria-label="Add '+esc(m.name)+' to today">+ Today</button></div>','daydel',id,m.name)+'</li>'}).join(''):'<li><span class="muted small">Nothing was logged this day.</span></li>';
+    $('#m-list').innerHTML=pm.length?pm.map(function(m){var id=String(m.k||m.id);return '<li>'+sdWrap('<div class="mrow"><button type="button" class="mrow mrin" data-act="mealinfo" data-id="'+esc(id)+'"><span class="memo">'+esc(mealEmoji(m))+'</span><span class="mname">'+esc(m.name)+partsLine(m)+'<small>'+esc(fmtT(m.t))+'</small></span><span class="mkc">'+kc(Math.round(m.n.kcal))+' kcal</span></button><button type="button" class="btn sm" data-act="daycopy" data-id="'+esc(id)+'" aria-label="Add '+esc(m.name)+' to today">+ Today</button></div>','daydel',id,m.name)+'</li>'}).join(''):'<li class="dempty pol-empty a05-empty a05-past"><b>Nothing was logged on this day</b><span>Use the arrows to see another day, or go back to today to log a meal.</span></li>';
     var mb=$('#m-list').parentNode.querySelector('.row');if(mb)mb.hidden=true;return}
   var mb2=$('#m-list').parentNode.querySelector('.row');if(mb2)mb2.hidden=false;
   var ms=S.meals.slice().sort(function(a,b){return a.t<b.t?-1:(a.t>b.t?1:a.id-b.id)}),T={kcal:0,p:0,c:0,f:0};
   ms.forEach(function(m){T.kcal+=m.n.kcal;T.p+=m.n.p;T.c+=m.n.c;T.f+=m.n.f});
-  var mh=sw+'<div class="row spread"><h3>'+(ms.length?ms.length+' item'+(ms.length>1?'s':'')+' logged':'Nothing logged yet')+'</h3>'+(ms.length?'':'<a class="btn sm primary" href="#eat">Log food</a>')+'</div><div class="msum">'+(X('water')?'<div class="mtop">'+bigRing(totals().kcal,targets().kcal,'')+waterGauge()+'</div>'+targetRings(totals(),targets()):todayRings(''))+'</div>';
+  var mh=sw+'<div class="row spread"><h3>'+(ms.length?ms.length+' item'+(ms.length>1?'s':'')+' logged':'Nothing logged yet')+'</h3>'+(ms.length?'':'<a class="btn sm primary" href="#eat">Log food</a>')+'</div>'+(ms.length?'':'<p class="small muted a05-sumhint">Your totals start at zero and fill in as you log through the day.</p>')+'<div class="msum">'+(X('water')?'<div class="mtop">'+bigRing(totals().kcal,targets().kcal,'')+waterGauge()+'</div>'+targetRings(totals(),targets()):todayRings(''))+'</div>';
   if($('#m-sum').dataset.h!==mh){$('#m-sum').dataset.h=mh;$('#m-sum').innerHTML=mh}
-  $('#m-list').innerHTML=ms.length?ms.map(function(m){return '<li>'+sdWrap('<button type="button" class="mrow" data-act="mealinfo" data-id="'+esc(m.k||m.id)+'"><span class="memo">'+esc(mealEmoji(m))+'</span><span class="mname">'+esc(m.name)+partsLine(m)+'<small>'+esc(fmtT(m.t))+'</small></span><span class="mkc">'+kc(Math.round(m.n.kcal))+' kcal</span></button>','delmeal',String(m.k||m.id),m.name)+'</li>'}).join(''):'<li class="dempty pol-empty">Meals you log show up here, with the time.</li>';
+  $('#m-list').innerHTML=ms.length?ms.map(function(m){return '<li>'+sdWrap('<button type="button" class="mrow" data-act="mealinfo" data-id="'+esc(m.k||m.id)+'"><span class="memo">'+esc(mealEmoji(m))+'</span><span class="mname">'+esc(m.name)+partsLine(m)+'<small>'+esc(fmtT(m.t))+'</small></span><span class="mkc">'+kc(Math.round(m.n.kcal))+' kcal</span></button>','delmeal',String(m.k||m.id),m.name)+'</li>'}).join(''):'<li class="dempty pol-empty a05-empty"><span class="a05-eic" aria-hidden="true">🍽️</span><b>Your diary is empty for today</b><span>Tell Manna what you ate in plain words and it works out the calories and macros. Each meal shows up here with the time.</span><span class="a05-exl">Try one of these</span><span class="chips a05-exs">'+['A bowl of oatmeal with banana','2 eggs and toast with butter','Chicken salad and a coffee with milk'].map(function(x){return '<button type="button" class="chip a05-ex" data-ex="'+x+'">'+x+'</button>'}).join('')+'</span><a class="btn primary" href="#eat" data-a05-go="1">Log your first meal in a sentence</a></li>';
 }
 /* Version 164: saved meals look like foods in the food list: icon, name, what is in it, numbers. Tap to open, + to log it straight away. */
 var WPREV=null;
@@ -6962,7 +6962,7 @@ function renderLog(){
   if(recent.length)qa+='<div class="stack" style="gap:.4rem"><span class="eyebrow">Recently logged</span><div class="smgrid">'+recent.slice(0,6).map(chip).join('')+'</div></div>';
   var _rb=repeatBtns();if(_rb)qa='<div class="stack" style="gap:.4rem"><span class="eyebrow">Eat the same again</span><div class="smgrid">'+_rb+'</div></div>'+(qa||'');
   /* Version 165: only redraw Quick add when it changed, so the icons do not pop in again on every tap */
-  var lfq=$('#l-freq'),lfh=qa||'<p class="muted small">Nothing recently logged.</p>';if(lfq.dataset.h!==lfh){lfq.dataset.h=lfh;lfq.innerHTML=lfh};
+  var lfq=$('#l-freq'),lfh=qa||'<div class="a05-qempty"><p class="small" style="margin:0">Foods you log and meals you save land here, so next time they are one tap away.</p><span class="a05-exl">Try an example</span><span class="chips a05-exs">'+['A bowl of oatmeal with banana','2 eggs and toast with butter','Chicken salad and a coffee with milk'].map(function(x){return '<button type="button" class="chip a05-ex" data-ex="'+x+'">'+x+'</button>'}).join('')+'</span></div>';if(lfq.dataset.h!==lfh){lfq.dataset.h=lfh;lfq.innerHTML=lfh};
   var ms=$('#m-saved');if(ms)ms.innerHTML='<h3 style="margin:0">Saved meals</h3>'+(rec.length?'<div class="chips">'+rec.map(function(r){return '<button class="chip" data-act="addfood" data-id="'+r.id+'">+ '+esc(r.name)+' <span class="muted">· '+kc(Math.round(r.kcal))+'</span></button>'}).join('')+'</div>':'<p class="small muted" style="margin:0">No saved meals yet.</p>');
   $('#l-saved').innerHTML='';/* Version 164: no Manage saved meals list. Open a saved meal to share or remove it. */
   S.msel=S.msel.filter(function(id){return S.meals.some(function(m){return String(m.id)===id})});
@@ -8486,7 +8486,7 @@ function renderExtras(){
     ew.hidden=!X('water');var doff=$('#d-off');if(doff)doff.hidden=X('water');
     if(X('water')){
       var G=S.waterGoal||64,p=Math.min(100,Math.round(wn/G*100));
-      var wb=$('#e-water-body'),wh='<div class="row spread wtop"><div class="stack" style="gap:.3rem"><h3 style="margin:0">💧 Water</h3><span class="wpct"><b>'+p+'%</b> of your goal</span><span class="small muted">'+(wn>=G?'Goal reached. Well done!':wQ(G-wn)+' to go')+'</span></div>'+(S.wedit?'<span class="row"><label class="f small muted" for="wo-set" style="flex-direction:row;align-items:center;gap:.4rem">Total '+wU()+'<input type="number" id="wo-set" min="0" max="'+(wMl()?9000:300)+'" step="1" inputmode="decimal" value="'+wNum(wn).replace(/,/g,'')+'" style="width:5.5rem"></label><button class="btn sm primary" data-act="wtsave">Save</button><button class="btn sm" data-act="wtotal">Cancel</button></span>':'<button type="button" class="wbtl'+(p>=100?' full':'')+'" data-act="wtotal" aria-label="Water bottle: '+wQ(wn)+' of '+wQ(G)+'. Tap to edit"><span class="wcap"></span><span class="wneck"></span><span class="wbody"><span class="wliq" style="height:'+(WPREV==null?p:WPREV)+'%"></span><span class="wtick" style="bottom:25%"></span><span class="wtick" style="bottom:50%"></span><span class="wtick" style="bottom:75%"></span></span><span class="wlab"><b>'+wNum(wn)+'</b> / '+wQ(G)+(p>=100?' 🎉':'')+'</span></button>')+'</div><p class="small muted">'+(function(g){return g+(g===1?' glass':' glasses')})(Math.round(wn/wGlass()*10)/10)+' so far.</p><div class="chips">'+(wMl()?[[250,'+250 mL glass'],[330,'+330 mL can'],[500,'+500 mL bottle'],[750,'+750 mL bottle'],[-250,'−250 mL']].map(function(x){return '<button class="chip" data-act="wadd" data-d="'+(Math.round(x[0]/29.5735*100)/100)+'">'+x[1]+'</button>'}).join(''):'<button class="chip" data-act="wadd" data-d="8">+8 oz glass</button><button class="chip" data-act="wadd" data-d="12">+12 oz can</button><button class="chip" data-act="wadd" data-d="16">+16 oz bottle</button><button class="chip" data-act="wadd" data-d="20">+20 oz bottle</button><button class="chip" data-act="wadd" data-d="-8">−8 oz</button>')+'</div>';
+      var wb=$('#e-water-body'),wh='<div class="row spread wtop"><div class="stack" style="gap:.3rem"><h3 style="margin:0">💧 Water</h3><span class="wpct"><b>'+p+'%</b> of your goal</span><span class="small muted">'+(wn>=G?'Goal reached. Well done!':wQ(G-wn)+' to go')+'</span></div>'+(S.wedit?'<span class="row"><label class="f small muted" for="wo-set" style="flex-direction:row;align-items:center;gap:.4rem">Total '+wU()+'<input type="number" id="wo-set" min="0" max="'+(wMl()?9000:300)+'" step="1" inputmode="decimal" value="'+wNum(wn).replace(/,/g,'')+'" style="width:5.5rem"></label><button class="btn sm primary" data-act="wtsave">Save</button><button class="btn sm" data-act="wtotal">Cancel</button></span>':'<button type="button" class="wbtl'+(p>=100?' full':'')+'" data-act="wtotal" aria-label="Water bottle: '+wQ(wn)+' of '+wQ(G)+'. Tap to edit"><span class="wcap"></span><span class="wneck"></span><span class="wbody"><span class="wliq" style="height:'+(WPREV==null?p:WPREV)+'%"></span><span class="wtick" style="bottom:25%"></span><span class="wtick" style="bottom:50%"></span><span class="wtick" style="bottom:75%"></span></span><span class="wlab"><b>'+wNum(wn)+'</b> / '+wQ(G)+(p>=100?' 🎉':'')+'</span></button>')+'</div><p class="small muted'+(wn>0?'':' a05-w0')+'">'+(wn>0?(function(g){return g+(g===1?' glass':' glasses')})(Math.round(wn/wGlass()*10)/10)+' so far.':'No water logged yet today. Tap a glass below each time you drink.')+'</p><div class="chips">'+(wMl()?[[250,'+250 mL glass'],[330,'+330 mL can'],[500,'+500 mL bottle'],[750,'+750 mL bottle'],[-250,'−250 mL']].map(function(x){return '<button class="chip" data-act="wadd" data-d="'+(Math.round(x[0]/29.5735*100)/100)+'">'+x[1]+'</button>'}).join(''):'<button class="chip" data-act="wadd" data-d="8">+8 oz glass</button><button class="chip" data-act="wadd" data-d="12">+12 oz can</button><button class="chip" data-act="wadd" data-d="16">+16 oz bottle</button><button class="chip" data-act="wadd" data-d="20">+20 oz bottle</button><button class="chip" data-act="wadd" data-d="-8">−8 oz</button>')+'</div>';
       if(wb.dataset.h!==wh){wb.dataset.h=wh;wb.innerHTML=wh;var lq=wb.querySelector('.wliq');if(lq&&WPREV!==p){void lq.offsetHeight;requestAnimationFrame(function(){lq.style.height=p+'%'})}}WPREV=p;
     }
   }
@@ -11813,6 +11813,32 @@ html body:not(#_) #t-streak .stk-go{margin-top:.6rem;display:inline-flex}
 <!--/v11:a04-->
 <!--v11-sep-->
 <!--v11:a05-->
+<style id="v11-a05">
+/* 1.1 food empty states */
+html body:not(#_) #m-list>li.a05-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.55rem;padding:1.4rem 1rem;border:1.5px dashed color-mix(in srgb,currentColor 22%,transparent);border-radius:16px;list-style:none}
+html body:not(#_) #m-list>li.a05-empty b{font-size:1.05rem}
+html body:not(#_) #m-list>li.a05-empty>span:not(.chips){color:var(--muted,inherit);opacity:.85;font-size:.92rem;max-width:34ch;line-height:1.45}
+html body:not(#_) #m-list>li.a05-empty .a05-eic{font-size:1.9rem;opacity:1!important;line-height:1}
+html body:not(#_) #m-list>li.a05-empty .btn{margin-top:.3rem}
+html body:not(#_) #m-list>li.a05-past{padding:1rem}
+html body:not(#_) .card:has(>#m-list>li.a05-empty:not(.a05-past))>.row{display:none}
+html body:not(#_) .a05-exl{font-size:.78rem!important;letter-spacing:.04em;text-transform:uppercase;opacity:.7!important;margin-top:.2rem}
+html body:not(#_) .a05-exs{justify-content:center}
+html body:not(#_) .a05-exs .chip{font-size:.86rem;white-space:normal;text-align:left}
+html body:not(#_) .a05-sumhint{margin:.1rem 0 .4rem}
+html body:not(#_) .a05-qempty{display:flex;flex-direction:column;gap:.55rem;padding:1rem;border:1.5px dashed color-mix(in srgb,currentColor 22%,transparent);border-radius:14px}
+html body:not(#_) .a05-qempty .a05-exs{justify-content:flex-start}
+html body:not(#_) .a05-nores{gap:.5rem;padding:.9rem 1rem;border:1.5px dashed color-mix(in srgb,currentColor 22%,transparent);border-radius:14px}
+html body:not(#_) #e-water-body:has(.a05-w0) [data-act=wadd][data-d^="-"]{display:none}
+</style>
+<script>/* 1.1 food empty states: example prompts fill the Log it box */
+(function(){
+  function fill(t){var go=function(n){var i=document.getElementById('l-text');if(i&&i.offsetParent){if(t!=null){i.value=t;try{i.dispatchEvent(new Event('input',{bubbles:true}))}catch(e){}}i.focus();try{i.setSelectionRange(i.value.length,i.value.length)}catch(e){}try{i.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}}else if(n<10)setTimeout(function(){go(n+1)},80)};
+    if(location.hash!=='#eat')location.hash='#eat';setTimeout(function(){go(0)},60)}
+  document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('.a05-ex,[data-a05-go]');if(!b)return;
+    if(b.classList.contains('a05-ex')){e.preventDefault();fill(b.getAttribute('data-ex'))}else{fill(null)}});
+})();
+</script>
 <!--/v11:a05-->
 <!--v11-sep-->
 <!--v11:a06-->
