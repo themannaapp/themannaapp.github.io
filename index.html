@@ -5979,12 +5979,18 @@ function renderPlan(){
 function typingIn(el){var a=document.activeElement;return !!(a&&el&&el.contains(a)&&(a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&/^(text|search|email|number|tel|url)$/.test(a.type))))}
 document.addEventListener('toggle',function(e){if(e.target&&e.target.id==='em-browse'&&e.target.open)refresh()},true);
 document.addEventListener('focusout',function(e){var t=e.target;if(t&&(t.tagName==='TEXTAREA'||t.tagName==='INPUT'))setTimeout(function(){var a=document.activeElement;if(!a||(a.tagName!=='TEXTAREA'&&a.tagName!=='INPUT'))refresh()},80)});
+var PNPAGE=20,PNALL=false;
 function renderPNotes(){
   var el=$('#sc-pnotes');if(!el)return;var L=S.pnotes.slice().reverse(),h;
-  h='<div class="row spread"><h3>Prayer notes</h3><span class="badge">Private</span></div>'+''
-    +'<div class="stack pncomp" style="gap:.5rem"><label class="vh-only" for="pn-in2">Write a prayer note</label><textarea id="pn-in2" maxlength="1000" rows="3" placeholder="Write a private prayer, a thank-you, or what is on your heart"></textarea>'
-    +'<div class="row"><button class="btn primary sm" data-act="pnsave2">Save note</button></div></div>'
-    +(L.length?'<ul class="list pnlist">'+L.map(function(n){return '<li><div><div class="small muted">'+esc(new Date(n.d+'T12:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))+(n.ref?' · '+esc(n.ref):'')+'</div><div style="white-space:pre-wrap">'+esc(n.t)+'</div></div><button class="btn sm" data-act="pndel" data-id="'+esc(n.id)+'" aria-label="Delete note">Delete</button></li>'}).join('')+'</ul>':'<p class="muted small pol-empty">No notes yet. Your notes will show here, newest first.</p>')+'<p class="small muted">Just for you. Never shared.</p>';
+  var lk=typeof RFLOCK==='string'?RFLOCK:'',more=L.length>PNPAGE&&!PNALL,shown=more?L.slice(0,PNPAGE):L,lastM='';
+  h='<div class="row spread"><h3>Prayer notes</h3><span class="badge pn-priv">'+lk+'Private</span></div>'
+    +'<div class="stack pncomp" style="gap:.5rem"><label class="vh-only" for="pn-in2">Write a prayer note</label><textarea id="pn-in2" maxlength="1000" rows="3" placeholder="Write a private prayer, a thank-you, or what is on your heart" aria-describedby="pn-pv"></textarea>'
+    +'<div class="row pn-row"><button class="btn primary sm" data-act="pnsave2">Save note</button><span class="small muted" id="pn-pv">Only you can see your notes.</span></div></div>'
+    +(L.length?'<ul class="list pnlist">'+shown.map(function(n){var dt=new Date(n.d+'T12:00'),m=dt.toLocaleDateString(undefined,{month:'long',year:'numeric'}),mh='';if(m!==lastM){lastM=m;mh='<li class="pn-month" aria-hidden="true">'+esc(m)+'</li>'}
+      return mh+'<li class="pn-item"><div class="pn-body"><div class="small muted pn-meta">'+esc(dt.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))+(n.ref?' · <span class="pn-ref">'+esc(n.ref)+'</span>':'')+(n.q?' · Reflection':'')+'</div>'+(n.q?'<div class="pn-q">'+esc(n.q)+'</div>':'')+'<div class="pn-t" style="white-space:pre-wrap">'+esc(n.t)+'</div></div><button class="btn sm pn-del" data-act="pndel" data-id="'+esc(n.id)+'" aria-label="Delete note from '+esc(dt.toLocaleDateString(undefined,{month:'long',day:'numeric'}))+'">Delete</button></li>'}).join('')+'</ul>'
+      +(more?'<button type="button" class="btn sm pn-more" data-act="pnmore">Show '+(L.length-PNPAGE)+' older '+(L.length-PNPAGE===1?'note':'notes')+'</button>':'')
+      :'<div class="muted small pol-empty"><b class="pn-e-t">Nothing written yet</b><span>Your prayers, thank-yous and daily reflections will gather here, newest first.</span></div>')
+    +'<p class="small muted pn-foot">'+lk+'Just for you. Never shared with friends or groups. If you\'re signed in, notes sync only to your own devices.</p>';
   if(typingIn(el))return;
   if(el.dataset.h!==h){var k=$('#pn-in2'),kv=k?k.value:'',kf=k&&document.activeElement===k;el.dataset.h=h;el.innerHTML=h;var k2=$('#pn-in2');if(k2&&kv)k2.value=kv;if(k2&&kf)k2.focus()}
 }
@@ -8896,7 +8902,8 @@ var ACT={
   pntog:function(){S.pnOpen=!S.pnOpen;S.pnFocus=S.pnOpen},
   pnsave:function(){var e=$('#pn-in'),t=e?(e.value||'').trim():'';if(!t){toast('Write something first.');return}S.pnotes.push({id:'pn'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),d:todayStamp(),ref:S.votd&&S.votd.ref||'',t:t.slice(0,1000)});if(S.pnotes.length>500)S.pnotes=S.pnotes.slice(-500);e.value='';e.blur();S.pnOpen=false;toast('Saved privately.',{title:'Prayer note',icon:'🙏'})},
   pnsave2:function(b){var e=$('#pn-in2'),t=e?(e.value||'').trim():'';if(!t){toast('Write something first.');if(e)e.focus();return}S.pnotes.push({id:'pn'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),d:todayStamp(),ref:'',t:t.slice(0,1000)});if(S.pnotes.length>500)S.pnotes=S.pnotes.slice(-500);e.value='';e.blur();toast('Saved privately.',{title:'Prayer note',icon:'🙏'});try{sfxTap()}catch(x){}},
-  pndel:function(b){S.pnotes=S.pnotes.filter(function(n){return n.id!==b.dataset.id});toast('Note deleted.')},
+  pndel:function(b){var id=b.dataset.id,ix=-1,gone=null;S.pnotes.forEach(function(n,i){if(n.id===id){ix=i;gone=n}});S.pnotes=S.pnotes.filter(function(n){return n.id!==id});if(gone)toast('Note deleted.',{action:{label:'Undo',fn:function(){if(S.pnotes.some(function(n){return n.id===gone.id}))return;var a=S.pnotes.slice();a.splice(Math.min(ix,a.length),0,gone);S.pnotes=a;refresh();toast('Note restored.',{title:'Prayer note',icon:'🙏'})}}})},
+  pnmore:function(){PNALL=true},
   pnlist:function(){S.sctab='notes';VF.key='';setTimeout(function(){window.scrollTo(0,0)},120)},
   checkin:function(b){var k=b.dataset.k;S.checkin=S.checkin&&S.checkin.d===todayStamp()&&S.checkin.v===k?{d:'',v:''}:{d:todayStamp(),v:k}},
   fshare:function(){var f=S.fsel&&find(S.fsel);if(f)shSend('food',f.name,[shItem(f,S.fq||1,emojiFor(f.name))])},
@@ -10677,12 +10684,13 @@ function voiceLog(){
 }
 /* ---------- This week on Home, plus a daily tip and an optional reflection question ---------- */
 var REFQ=['Where did you notice God\'s care for you today?','What is one thing you are thankful for about your body today?','What is weighing on you that you could hand over in prayer?','Who could you encourage this week?','What would rest look like for you this week?','When did you feel strong today, in any sense?','What habit is helping you most right now?','What do you want to ask God for this week?','Where do you need patience with yourself?','What verse or idea has stayed with you lately?','How can you care for your body as a gift this week?','What small win can you celebrate today?','What is one thing you want to let go of?','Who has been a blessing to you lately?'];
-var WKREF={open:false};
+var WKREF={open:false},RFLOCK='<svg class="rf-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 function refQ(){var d=new Date(),n=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);return REFQ[n%REFQ.length]}
 function reflRender(){var e=$('#t-refl');if(!e)return;var on=S.faithPrompts===true&&focusOn('faith');e.classList.toggle('woff',!on);if(!on)return;
   var q=refQ(),mine=(S.pnotes||[]).filter(function(n){return n.d===todayStamp()&&n.q===q}).pop(),h;
-  if(mine&&!WKREF.open)h='<h3>Daily reflection</h3><p class="rf-q">'+esc(q)+'</p><blockquote class="rf-a">'+esc(mine.t)+'</blockquote><p class="small muted" style="margin:0">Saved to your notes. <button type="button" class="linkbtn" data-act="reftog">Write another</button></p>';
-  else h='<h3>Daily reflection</h3><label class="rf-q" for="wk-in">'+esc(q)+'</label><textarea id="wk-in" class="rf-in" rows="2" maxlength="1000" placeholder="Write your reflection…"></textarea><div class="row rf-row"><span class="small muted">Only you can see this.</span><button class="btn sm primary" data-act="refsave">Save</button></div>';
+  var past=(S.pnotes||[]).filter(function(n){return n.q}).length,rfh='<div class="row rf-head"><h3>Daily reflection</h3><span class="rf-priv">'+RFLOCK+'Private</span></div>';
+  if(mine&&!WKREF.open)h=rfh+'<p class="rf-q">'+esc(q)+'</p><blockquote class="rf-a">'+esc(mine.t)+'</blockquote><p class="small muted rf-done" style="margin:0"><span class="rf-ok" aria-hidden="true">✓</span> Saved to your notes. <button type="button" class="linkbtn" data-act="reftog">Write another</button> · <a class="linkbtn" href="#scripture" data-act="pnlist">Past reflections</a></p>';
+  else h=rfh+'<label class="rf-q" for="wk-in">'+esc(q)+'</label><textarea id="wk-in" class="rf-in" rows="3" maxlength="1000" placeholder="A sentence or two is enough. Take your time." aria-describedby="rf-pv"></textarea><div class="row rf-row"><span class="small muted" id="rf-pv">Only you can see this.'+(past&&!mine?' <a class="linkbtn" href="#scripture" data-act="pnlist">Past reflections ('+past+')</a>':'')+'</span><button class="btn sm primary" data-act="refsave">Save</button></div>';
   if(e.dataset.h!==h){var ae=document.activeElement;if(ae&&ae.id==='wk-in'&&ae.value)return;var keep=$('#wk-in')?$('#wk-in').value:'';e.dataset.h=h;e.innerHTML=h;if(keep&&$('#wk-in'))$('#wk-in').value=keep}}
 function ydRender(){var w=$('#yd-w'),f=$('#yd-f');if(!w||!f)return;try{var mg=$('#mh-greet');if(mg){var gl=($('#t-glory')||{}).textContent||'',nm=($('#t-name')||{}).textContent||'';mg.textContent=(gl.replace(/,\s*$/,'')+(nm&&nm!=='Friend'?', '+nm:'')).trim()}}catch(e){}var td=new Date().toDateString(),dn=S.hist.filter(function(h){return !h.sample&&new Date(h.ts).toDateString()===td}).pop();
   var stp=S.gh&&S.gh.steps&&S.gh.steps[ghYmd(new Date())],wh=(dn?'<span class="yd-chip ok">✓ '+esc(dn.name)+'</span>':'<span class="yd-chip">Today\'s plan ›</span>')+(stp!=null?'<span class="yd-meta">'+stp.toLocaleString()+' steps</span><span class="yd-bar" aria-hidden="true"><i style="width:'+Math.min(100,Math.round(stp/100))+'%;background:linear-gradient(90deg,#8DB8FA,#1A73E8)"></i></span>':'');if(w.dataset.h!==wh){w.dataset.h=wh;w.innerHTML=wh}
@@ -11965,6 +11973,75 @@ html:not([data-vtheme=paper]) body:not(#_) #sc-reader .yv-txt [class*="hl-"]{col
 <!--/v11:a09-->
 <!--v11-sep-->
 <!--v11:a10-->
+<style id="v11-a10">
+/* 1.1 Faith writing: calm, private journaling (Daily reflection, prayer notes) */
+html body:not(#_) :is(#t-refl,#sc-pnotes) .rf-lock,html body:not(#_) :is(#sc-pnotes) .pn-foot .rf-lock{width:.95em;height:.95em;flex:none;vertical-align:-.12em;margin-right:.3em}
+html body:not(#_) #t-refl .rf-head{justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:nowrap}
+html body:not(#_) :is(#t-refl .rf-priv,#sc-pnotes .pn-priv){display:inline-flex;align-items:center;gap:0;font:500 .78rem/1 var(--f-ui);letter-spacing:.02em;color:var(--muted);padding:.3rem .6rem;border-radius:999px;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+html body:not(#_) #t-refl .rf-q{font:italic 500 1.28rem/1.35 var(--f-verse);color:var(--ink);margin:.15rem 0 .2rem;letter-spacing:.005em}
+html body:not(#_) :is(#wk-in,#pn-in2,#pn-in,#bn-in){display:block;width:100%;min-height:5.6rem;max-height:50vh;resize:none;overflow-y:auto;padding:.85rem 1rem;border-radius:14px!important;font-family:var(--f-verse)!important;font-size:1.18rem!important;line-height:1.55!important;font-weight:500;color:var(--ink);background:color-mix(in srgb,var(--ink) 4%,transparent)!important;border:1px solid color-mix(in srgb,var(--ink) 10%,transparent)!important;transition:border-color .2s,background-color .2s}
+html body:not(#_) :is(#wk-in,#pn-in2,#pn-in,#bn-in):focus{background:color-mix(in srgb,var(--ink) 2.5%,transparent)!important;border-color:color-mix(in srgb,var(--accent) 55%,transparent)!important}
+html body:not(#_) :is(#wk-in,#pn-in2,#pn-in,#bn-in)::placeholder{font-style:italic;color:color-mix(in srgb,var(--muted) 85%,transparent);opacity:1}
+html body:not(#_) #t-refl .rf-row{gap:.6rem;flex-wrap:nowrap}
+html body:not(#_) #t-refl .rf-row>.small{flex:1;min-width:0}
+html body:not(#_) #t-refl .rf-in:placeholder-shown~.rf-row .btn.primary,html body:not(#_) #sc-pnotes #pn-in2:placeholder-shown~.pn-row .btn.primary{opacity:.5}
+html body:not(#_) #t-refl .rf-a{font:500 1.15rem/1.55 var(--f-verse);white-space:pre-wrap;margin:.1rem 0 .2rem;border-left-color:color-mix(in srgb,var(--accent) 70%,transparent)}
+html body:not(#_) #t-refl .rf-done .rf-ok{color:var(--ok,var(--accent));font-weight:600}
+html body:not(#_) :is(#t-refl,#sc-pnotes) .linkbtn{white-space:nowrap}
+html body:not(#_) .v11-cc{display:block;text-align:right;font:400 .78rem var(--f-ui);color:var(--muted);margin-top:-.25rem}
+html body:not(#_) .v11-cc.hi{color:var(--warn,var(--accent))}
+html body:not(#_) .v11-kb{font:400 .78rem var(--f-ui);color:var(--muted)}
+@media (pointer:coarse){html body:not(#_) .v11-kb{display:none}}
+/* Prayer notes list */
+html body:not(#_) #sc-pnotes .pn-row{align-items:center;gap:.75rem;flex-wrap:wrap}
+html body:not(#_) #sc-pnotes .pnlist{margin-top:.25rem}
+html body:not(#_) #sc-pnotes .pnlist .pn-month{display:block;padding:1rem 0 .2rem;border:0;font:600 .78rem/1 var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+html body:not(#_) #sc-pnotes .pnlist .pn-month:first-child{padding-top:.4rem}
+html body:not(#_) #sc-pnotes .pnlist .pn-item{display:flex;align-items:flex-start;gap:.75rem;padding:.85rem 0}
+html body:not(#_) #sc-pnotes .pn-body{flex:1;min-width:0}
+html body:not(#_) #sc-pnotes .pn-meta{margin-bottom:.2rem}
+html body:not(#_) #sc-pnotes .pn-ref{color:var(--ink);opacity:.8}
+html body:not(#_) #sc-pnotes .pn-q{font:italic 500 1rem/1.4 var(--f-verse);color:var(--muted);margin:.05rem 0 .25rem}
+html body:not(#_) #sc-pnotes .pn-t{font:500 1.15rem/1.55 var(--f-verse);color:var(--ink);overflow-wrap:anywhere}
+html body:not(#_) #sc-pnotes .pn-del{flex:none;white-space:nowrap;min-height:34px;padding:.3rem .75rem;font-size:.82rem;background:transparent!important;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent)!important;color:var(--muted)!important;box-shadow:none!important;opacity:.85}
+html body:not(#_) #sc-pnotes .pn-del:hover,html body:not(#_) #sc-pnotes .pn-del:focus-visible{color:var(--crit,#b3261e)!important;border-color:color-mix(in srgb,var(--crit,#b3261e) 45%,transparent)!important;opacity:1}
+html body:not(#_) #sc-pnotes .pn-more{align-self:center;margin:.3rem auto 0}
+html body:not(#_) #sc-pnotes .pn-foot{display:flex;align-items:flex-start;gap:.1rem;margin:.4rem 0 0;line-height:1.45}
+html body:not(#_) #sc-pnotes .pn-foot .rf-lock{margin-top:.18em}
+html body:not(#_) #sc-pnotes .pol-empty .pn-e-t{font:600 1rem var(--f-ui);color:var(--ink)}
+@media (min-width:900px){html body:not(#_) #sc-pnotes{max-width:46rem;margin-inline:auto;width:100%}html body:not(#_) #sc-pnotes .pn-t{max-width:38em}}
+/* Gentle arrival of a saved entry */
+@keyframes v11a10in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+html body:not(#_) #t-refl .rf-a,html body:not(#_) #t-refl .rf-done,html body:not(#_) #sc-pnotes .pnlist.v11-new .pn-item:nth-child(2){animation:v11a10in .45s ease-out both}
+html.lite body:not(#_) :is(#t-refl,#sc-pnotes) *{animation:none!important}
+@media (prefers-reduced-motion:reduce){html body:not(#_) :is(#t-refl,#sc-pnotes) *{animation:none!important;transition:none!important}}
+</style>
+<script>/* 1.1 faith writing: grow-as-you-type boxes, kept drafts, Ctrl/Cmd+Enter to save, a quiet counter near the limit */
+(function(){
+  var IDS={'wk-in':'refsave','pn-in2':'pnsave2','pn-in':'pnsave','bn-in':'bnsave'},MAX=1000;
+  function ss(){try{return window.sessionStorage}catch(e){return null}}
+  function day(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+  function dkey(id){return 'manna.draft.'+id}
+  function grow(t){if(!t)return;t.style.height='auto';var mx=Math.round(window.innerHeight*.5);t.style.height=Math.min(mx,t.scrollHeight+2)+'px'}
+  function count(t){var n=t.value.length,c=t.parentNode&&t.parentNode.querySelector('.v11-cc[data-for="'+t.id+'"]');
+    if(n<MAX*.8){if(c)c.remove();return}
+    if(!c){c=document.createElement('span');c.className='v11-cc';c.dataset.for=t.id;c.setAttribute('aria-live','polite');t.insertAdjacentElement('afterend',c)}
+    c.textContent=(MAX-n)+' characters left';c.classList.toggle('hi',MAX-n<50)}
+  function store(t){var s=ss();if(!s)return;try{var v=t.value;if(v.trim())s.setItem(dkey(t.id),JSON.stringify({d:day(),v:v}));else s.removeItem(dkey(t.id))}catch(e){}}
+  function restore(t){if(!t||t.value||t.dataset.v11r)return;t.dataset.v11r='1';var s=ss();if(!s)return;try{var o=JSON.parse(s.getItem(dkey(t.id))||'null');if(o&&o.v&&(t.id!=='wk-in'||o.d===day())){t.value=o.v;grow(t);count(t)}}catch(e){}}
+  function scan(){for(var id in IDS){var t=document.getElementById(id);if(t){restore(t);if(t.value)grow(t);hint(t)}}}
+  function hint(t){var b=t.closest('.card,.pb,.stack,div');if(!b)return;var btn=b.querySelector('[data-act="'+IDS[t.id]+'"]');if(!btn||btn.dataset.v11k)return;btn.dataset.v11k='1';var mac=/Mac|iPhone|iPad/.test(navigator.platform||'');btn.title='Save ('+(mac?'⌘':'Ctrl')+'+Enter)'}
+  document.addEventListener('input',function(e){var t=e.target;if(!t||!IDS[t.id])return;grow(t);count(t);store(t)});
+  document.addEventListener('keydown',function(e){var t=e.target;if(!t||!IDS[t.id]||e.key!=='Enter'||!(e.metaKey||e.ctrlKey))return;var b=t.closest('.card,.pb')||document;var btn=b.querySelector('[data-act="'+IDS[t.id]+'"]');if(btn){e.preventDefault();btn.click()}});
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-act]');if(!b)return;var a=b.dataset.act,id=null;for(var k in IDS)if(IDS[k]===a)id=k;
+    if(id||a==='pntog'||a==='bnote')setTimeout(function(){var s=ss(),t=id&&document.getElementById(id);if(id&&s&&(!t||!t.value.trim()))try{s.removeItem(dkey(id))}catch(x){}
+      if(a==='pnsave2'&&t&&!t.value){t.style.height='';var c=document.querySelector('.v11-cc[data-for="pn-in2"]');if(c)c.remove();var L=document.querySelector('#sc-pnotes .pnlist');if(L){L.classList.add('v11-new');setTimeout(function(){L.classList.remove('v11-new')},900)}}},60)});
+  var mo=null;function watch(){if(mo||!window.MutationObserver)return;mo=new MutationObserver(function(){scan()});['t-refl','sc-pnotes','v-today','sc-bible'].forEach(function(id){var n=document.getElementById(id);if(n)mo.observe(n,{childList:true,subtree:true})})}
+  function go(){watch();scan()}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+  window.addEventListener('load',function(){mo&&mo.disconnect();mo=null;go()});
+})();
+</script>
 <!--/v11:a10-->
 <!--v11-sep-->
 <!--v11:a11-->
