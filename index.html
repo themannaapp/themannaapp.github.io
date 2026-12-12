@@ -3787,10 +3787,11 @@ html body:not(#_) #e-quick #l-voice.btn{background:color-mix(in srgb,var(--accen
       </div>
       <div class="vsec" data-name="Import">
       <div class="card stack">
-        <h3>Import a routine from text</h3>
-        <p class="small muted">Paste a routine, like "squats 4x8" or "run 20 min".</p>
+        <h3>Import a routine</h3>
+        <p class="small muted">Paste a routine, like "squats 4x8" or "run 20 min". Or add a photo or screenshot of one and AI reads it.</p>
         <textarea id="nt-text" aria-label="Routine text to import" placeholder="Leg day&#10;squats 4x8&#10;lunges 3x10&#10;plank 3x40s&#10;run 10 min"></textarea>
         <div class="row"><button class="btn primary" data-act="ntparse">Convert to routine</button><button class="btn" data-act="ntsample">Load an example</button><label class="btn" for="nt-file" style="cursor:pointer">Choose text file</label><input type="file" id="nt-file" accept=".txt,.md,text/plain" hidden></div>
+        <div class="row imp-ph"><button class="btn sm" data-act="impcam" data-k="nt"><span aria-hidden="true">📷</span> Photo</button><button class="btn sm" data-act="impup" data-k="nt"><span aria-hidden="true">🖼️</span> Upload photo</button><span class="small muted aicost">1 AI use</span><input type="file" id="nt-cam" accept="image/*" capture="environment" hidden><input type="file" id="nt-up" accept="image/*,.heic,.heif" hidden></div>
         <div id="nt-out" aria-live="polite"></div>
       </div>
       </div>
@@ -3837,10 +3838,11 @@ html body:not(#_) #e-quick #l-voice.btn{background:color-mix(in srgb,var(--accen
       <div class="card stack" id="sh-week"></div>
       <div class="card stack" id="sh-ai"></div>
       <div class="card stack" id="sh-imp">
-        <h3>Import a schedule from text</h3>
-        <p class="small muted">Paste a weekly plan, one day per line, like <span class="mono">Monday: Push Day</span>.</p>
+        <h3>Import a schedule</h3>
+        <p class="small muted">Paste a weekly plan, one day per line, like <span class="mono">Monday: Push Day</span>. Or add a photo or screenshot of one and AI reads it.</p>
         <textarea id="si-text" aria-label="Paste your weekly schedule" placeholder="Monday: Push Day&#10;Tuesday: rest&#10;Wednesday: Legs&#10;  Squat 4x8&#10;  Lunges 3x10&#10;Thu/Sat: 30 min run&#10;Friday: Pull Day"></textarea>
         <div class="row"><button class="btn primary" data-act="siread">Read schedule</button><button class="btn sm" data-act="sisample">Try an example</button></div>
+        <div class="row imp-ph"><button class="btn sm" data-act="impcam" data-k="si"><span aria-hidden="true">📷</span> Photo</button><button class="btn sm" data-act="impup" data-k="si"><span aria-hidden="true">🖼️</span> Upload photo</button><span class="small muted aicost">1 AI use</span><input type="file" id="si-cam" accept="image/*" capture="environment" hidden><input type="file" id="si-up" accept="image/*,.heic,.heif" hidden></div>
         <div id="si-out" aria-live="polite"></div>
       </div>
     </section>
@@ -5129,6 +5131,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+ {v:225,name:'1.0.2',d:'Dec 12, 2026',t:'Import a schedule or routine from a photo',s:['Schedule: Import a schedule now has Photo and Upload photo. Snap or pick a screenshot, printout, whiteboard or handwritten plan, and AI reads each day into your week.','Create, Import: the same Photo and Upload photo buttons turn a picture of a routine into a workout you can save.','What AI read from the photo also goes into the text box, so you can fix a word and tap Read schedule or Convert to routine again.','Each photo uses 1 AI use.']},
  {v:224,name:'1.0.1',d:'Dec 11, 2026',t:'Real devices on the welcome page',s:['The welcome page now shows Manna on an iPhone 18 Pro and a MacBook Pro 14-inch, drawn to their real shapes: the smaller Dynamic Island, the side buttons and Camera Control, and the MacBook\'s camera notch with the menu bar beside it.','The phones come in the iPhone 18 Pro colours, Burgundy, Glacier, Silver and Black, and the MacBooks in Space Black and Silver.']},
  {v:223,name:'1.0',d:'Dec 7, 2026',big:1,t:'Out of beta',lead:'Manna is out of beta. Thank you to everyone who tested it, sent feedback and stuck with it through 222 beta updates.',s:['This is Manna 1.0: food, calories, workouts, friends and a daily verse, all in one place, free, with Manna Pro for extra features.','Everything from the beta is still here, and your data stays exactly as it is.','The version log now starts at 1.0. Every earlier update is kept under Beta updates, so you can still look back at how Manna grew.','Settings, Updates, the menu on computers and the app footer now show Version 1.0.']},
  {v:222,d:'Dec 7, 2026',t:'A tidier Home, and clearer meal parts',s:['When a meal has parts, like a yogurt bowl, each part now has its own emoji in the tabs at the top of its details, with its full name. The tabs scroll sideways instead of squashing.','Your day tiles keep the title at the top and the plan and steps at the bottom, so a tall tile no longer looks empty.','The streak card puts your count at the top and the week along the bottom.','A card left alone on its row, like Today\'s checklist, now uses the full width.','Eat the same again shows wider tiles with the picture beside the meal, so names no longer wrap one word per line.','On short landscape screens the clock scrolls away with the page instead of covering the cards.']},
@@ -5550,7 +5553,7 @@ function onbInput(e){
   o.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();e.target.blur();if(ONB.step!==4&&e.target.id!=='onb-wq')ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='224',APPNAME='1.0.1';
+var heroLast='',APPV='225',APPNAME='1.0.2';
 /* APPV is the build number (used for update checks). APPNAME is the version people see. Builds 222 and older were the beta. */
 function vName(n){n=+n;if(String(n)===String(APPV))return APPNAME;for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].v===n&&CHANGES[i].name)return CHANGES[i].name;return n&&n<=222?'Beta '+n:String(n)}
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
@@ -5755,9 +5758,9 @@ function foodList(q,c){
   return out;
 }
 var ASK={busy:false,msg:'',img:''};
-function shrink(file){
+function shrink(file,max){
   return createImageBitmap(file).then(function(bm){
-    var sc=Math.min(1,1024/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(bm.width*sc));c.height=Math.max(1,Math.round(bm.height*sc));
+    var sc=Math.min(1,(max||1024)/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(bm.width*sc));c.height=Math.max(1,Math.round(bm.height*sc));
     c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
     return new Promise(function(res,rej){c.toBlob(function(b){b?res({blob:b,url:c.toDataURL('image/jpeg',.5)}):rej(new Error('image'))},'image/jpeg',.85)});
   });
@@ -8202,14 +8205,43 @@ function parseNotes(text){
 function aiAutoOk(){try{return aiLeft()>0}catch(e){return false}}
 function ntAuto(){var o=S.notes;if(!o||S.ntBusy||!(o.skipped.length||!o.items.length))return;if(!aiAutoOk())return;setTimeout(function(){if(!S.ntBusy){ACT.ntai();refresh()}},60)}
 function siAuto(){var o=S.siRes;if(!o||S.siBusy||o.found)return;if(!aiAutoOk())return;setTimeout(function(){if(!S.siBusy){ACT.siai();refresh()}},60)}
+function siFromAI(r,err,ph){S.siBusy=false;
+  if(!r||!Array.isArray(r.days)||!r.days.length){S.siMsg=err||(ph?'AI couldn\'t find a schedule in that photo. Try a clearer one, or type it in.':'AI couldn\'t read that either.');refresh();return}
+  var lines=[];r.days.forEach(function(d){var di=siDayIdx(String(d.day||'').trim());if(di<0)return;
+    if(d.rest||!d.workout&&!(d.exercises||[]).length){lines.push(DAYN[di]+': rest');return}
+    lines.push(DAYN[di]+': '+String(d.workout||DAYN[di]+' workout'));(d.exercises||[]).forEach(function(x){if(x&&x.name)lines.push('  '+x.name+' '+(x.rx||''))})});
+  if(ph){var ta=$('#si-text');if(ta)ta.value=lines.join('\n')}
+  var res=siParse(lines.join('\n'));if(r.title)res.title=tidyName(String(r.title)).slice(0,30);S.siRes=res;refresh()}
+function ntFromAI(r,err,ph){S.ntBusy=false;
+  if(!r||!Array.isArray(r.items)||!r.items.length){S.ntMsg=err||(ph?'AI couldn\'t find a workout in that photo. Try a clearer one, or type it in.':'AI couldn\'t read that either. Try one exercise per line.');refresh();return}
+  try{howFill(r.items.map(function(i){return i&&i.name}).filter(Boolean))}catch(e){}
+  S.notes={title:tidyName(String(r.title||(!ph&&S.notes&&S.notes.title)||''),'Imported routine').slice(0,60),mins:nameMins(r.title)||(!ph&&S.notes&&S.notes.mins)||0,items:r.items.slice(0,20).map(function(i){return {name:canon(tidyEx(String(i&&i.name||'').slice(0,50))),rx:String(i&&i.rx||'3×10').slice(0,24)}}).filter(function(i){return i.name}),skipped:[]};
+  if(ph){var ta=$('#nt-text');if(ta)ta.value=(r.title?String(r.title).slice(0,60)+'\n':'')+S.notes.items.map(function(i){return i.name+' '+i.rx}).join('\n')}
+  refresh()}
 /* AI reads text the rules could not (one AI use) */
-function aiReadText(kind,text,done){
+function aiReadText(kind,text,done,img){
   getSample().then(function(sm){
     if(!sm){done(null,'AI isn\'t available right now.');return}
     if(sm===SERVER_AI&&aiLeft()<=0){done(null,aiErr('limit'));return}
-    var pr=kind==='sched'?'Read this weekly workout schedule. For each day mentioned, give the workout name, or rest, and any exercises listed for it. Text:\n'+String(text).slice(0,3000)+'\n\nReply with JSON only: {"title": "schedule name or empty", "days": [{"day": "Monday", "rest": false, "workout": "name", "exercises": [{"name": "exercise", "rx": "3×10" or "30 s" or "20 min"}]}]}'
-      :'Read this workout routine written by a person. List every exercise with its sets and reps or time. Text:\n'+String(text).slice(0,3000)+'\n\nReply with JSON only: {"title": "short routine name", "items": [{"name": "exercise name", "rx": "3×10" or "3×45 s" or "20 min" or "5 km"}]}';
-    sm.json(pr,{modelTier:'quick'}).then(function(r){done(r)},function(e){done(null,aiErr(e&&e.code))});
+    /* v224: with a photo, AI reads the schedule or routine straight from the picture (a screenshot, printout, whiteboard or handwriting) */
+    var src=img?' The attached photo shows it. It may be a screenshot, a printout, a whiteboard or handwriting. Read only what is written there. If the photo has no '+(kind==='sched'?'schedule':'workout')+' in it, reply with an empty list.':' Text:\n'+String(text).slice(0,3000);
+    var pr=kind==='sched'?'Read this weekly workout schedule. For each day mentioned, give the workout name, or rest, and any exercises listed for it.'+src+'\n\nReply with JSON only: {"title": "schedule name or empty", "days": [{"day": "Monday", "rest": false, "workout": "name", "exercises": [{"name": "exercise", "rx": "3×10" or "30 s" or "20 min"}]}]}'
+      :'Read this workout routine written by a person. List every exercise with its sets and reps or time.'+src+'\n\nReply with JSON only: {"title": "short routine name", "items": [{"name": "exercise name", "rx": "3×10" or "3×45 s" or "20 min" or "5 km"}]}';
+    sm.json(pr,img?{images:[img],modelTier:'quick'}:{modelTier:'quick'}).then(function(r){done(r)},function(e){done(null,aiErr(e&&e.code))});
+  });
+}
+/* v224: photo import for the schedule (si) and routine (nt) imports. The words AI reads go into the text box too, so they can be fixed and read again. */
+function impPhoto(k,f){
+  if(!f)return;var sch=k==='si';
+  if(!/^image\//.test(f.type||'')&&!/\.(heic|heif)$/i.test(f.name||'')){toast('Pick a photo.',{kind:'warn'});return}
+  if(sch?S.siBusy:S.ntBusy)return;
+  if(sch){S.siBusy=true;S.siMsg='';mkOpen('readsched','Your schedule',function(){return {done:!S.siBusy,err:S.siMsg}})}
+  else{S.ntBusy=true;S.ntMsg='';mkOpen('read','Your workout',function(){return {done:!S.ntBusy,err:S.ntMsg}})}
+  refresh();
+  var fin=function(r,err){if(sch)siFromAI(r,err,true);else ntFromAI(r,err,true)};
+  shrink(f,1600).then(function(x){return x.blob},function(){return null}).then(function(blob){
+    if(!blob){fin(null,'That photo couldn\'t be opened. Try a screenshot or a JPEG.');return}
+    aiReadText(sch?'sched':'routine','',fin,blob);
   });
 }
 function renderNotes(){
@@ -8951,12 +8983,9 @@ var ACT={
   splan:function(b){if(S.planId!==b.dataset.id)SCH_EDIT=false;S.planId=b.dataset.id;syncSched()},
   siread:function(){S.siMsg='';S.siRes=siParse($('#si-text').value);siAuto()},
   siai:function(){var txt=$('#si-text').value||'';if(!txt.trim())return;S.siBusy=true;S.siMsg='';mkOpen('readsched','Your schedule',function(){return {done:!S.siBusy,err:S.siMsg}});
-    aiReadText('sched',txt,function(r,err){S.siBusy=false;
-      if(!r||!Array.isArray(r.days)||!r.days.length){S.siMsg=err||'AI couldn\'t read that either.';refresh();return}
-      var lines=[];r.days.forEach(function(d){var di=siDayIdx(String(d.day||'').trim());if(di<0)return;
-        if(d.rest||!d.workout&&!(d.exercises||[]).length){lines.push(DAYN[di]+': rest');return}
-        lines.push(DAYN[di]+': '+String(d.workout||DAYN[di]+' workout'));(d.exercises||[]).forEach(function(x){if(x&&x.name)lines.push('  '+x.name+' '+(x.rx||''))})});
-      var res=siParse(lines.join('\n'));if(r.title)res.title=tidyName(String(r.title)).slice(0,30);S.siRes=res;refresh()})},
+    aiReadText('sched',txt,function(r,err){siFromAI(r,err)})},
+  impcam:function(b){var c=$('#'+b.dataset.k+'-cam');if(c){c.value='';c.click()}},
+  impup:function(b){var c=$('#'+b.dataset.k+'-up');if(c){c.value='';c.click()}},
   sisample:function(){$('#si-text').value=SI_SAMPLE;S.siRes=siParse(SI_SAMPLE)},
   siclear:function(){S.siRes=null},
   siapply:function(){var o=S.siRes;if(!o)return;if(!schedList().length&&!schedAdd())return;var made=0,set=0,plan=S.plans[S.planId].slice(),mk={};
@@ -9135,10 +9164,7 @@ var ACT={
   aisave:function(){var o=S.ai;if(!o)return;if(!proRoutineOk())return;if(!S.howC||typeof S.howC!=='object')S.howC={};o.items.forEach(function(i){var l=i.name.toLowerCase();if(i.how&&!HOWL[l])S.howC[l]=i.how});S.howC=Object.assign({},S.howC);var id='c'+(uid++);S.customW.push({id:id,name:o.name,mins:o.mins,level:LVLNAME[o.lvl]||'Custom',cat:'custom',eq:['bodyweight'],focus:o.focus,pl:o.pl,ex:o.items.map(function(i){return [i.name,i.rx]})});S.selW=id;toast('Saved to your workouts.')},
   ntparse:function(){S.ntMsg='';S.notes=parseNotes($('#nt-text').value||'');ntAuto()},
   ntai:function(){var txt=$('#nt-text').value||'';if(!txt.trim())return;S.ntBusy=true;S.ntMsg='';mkOpen('read','Your workout',function(){return {done:!S.ntBusy,err:S.ntMsg}});
-    aiReadText('routine',txt,function(r,err){S.ntBusy=false;
-      if(!r||!Array.isArray(r.items)||!r.items.length){S.ntMsg=err||'AI couldn\'t read that either. Try one exercise per line.';refresh();return}
-      try{howFill(r.items.map(function(i){return i&&i.name}).filter(Boolean))}catch(e){}
-      S.notes={title:tidyName(String(r.title||(S.notes&&S.notes.title)||''),'Imported routine').slice(0,60),mins:nameMins(r.title)||(S.notes&&S.notes.mins)||0,items:r.items.slice(0,20).map(function(i){return {name:canon(tidyEx(String(i&&i.name||'').slice(0,50))),rx:String(i&&i.rx||'3×10').slice(0,24)}}).filter(function(i){return i.name}),skipped:[]};refresh()})},
+    aiReadText('routine',txt,function(r,err){ntFromAI(r,err)})},
   pbwall:function(){var cs=$$('#ss-body input[id^="pb-"]');if(!cs.length)return;var on=!cs.every(function(c){return c.checked});
     cs.forEach(function(c){c.checked=on;var i=+c.id.slice(3);S.pd[i]=Object.assign(S.pd[i]||{},{b:on})});
     toast(on?'Bodyweight on for every exercise.':'Bodyweight off for every exercise.');return false},
@@ -9635,6 +9661,8 @@ var INPUT={
   'p-name':function(t){S.name=t.value.trim().slice(0,20)||'Friend'},
   'ai-text':function(){},
   'nt-text':function(){},
+  'si-cam':function(t){var f=t.files&&t.files[0];t.value='';impPhoto('si',f)},'si-up':function(t){var f=t.files&&t.files[0];t.value='';impPhoto('si',f)},
+  'nt-cam':function(t){var f=t.files&&t.files[0];t.value='';impPhoto('nt',f)},'nt-up':function(t){var f=t.files&&t.files[0];t.value='';impPhoto('nt',f)},
   'nt-file':function(t){
     var f=t.files&&t.files[0];if(!f)return;
     var r=new FileReader();r.onload=function(){$('#nt-text').value=String(r.result).slice(0,6000);S.notes=parseNotes($('#nt-text').value);refresh();toast('Loaded '+f.name+'.');ntAuto()};
@@ -11473,7 +11501,8 @@ html body:not(#_) #m-list>li.dempty{list-style:none;border-bottom:0}
 /* 14 Diary day arrows match the other small round buttons */
 html body:not(#_) #m-sum .btn.sm{min-height:40px;min-width:40px}
 /* 15 Import a routine: buttons the same height as every other button */
-html body:not(#_) :is([data-act=ntparse],[data-act=ntsample],label[for=nt-file]).btn{min-height:40px;height:auto;padding-block:.5rem}
+html body:not(#_) :is([data-act=ntparse],[data-act=ntsample],label[for=nt-file],[data-act=impcam],[data-act=impup]).btn{min-height:40px;height:auto;padding-block:.5rem}
+html body:not(#_) .imp-ph{align-items:center}
 /* 17 Drink: taking water away uses the calm red outline, like every other remove button */
 html body:not(#_) #v-drink .chip[data-act=wadd][data-d^="-"]{color:#ff453a!important;border:1px solid color-mix(in srgb,#ff453a 45%,transparent)!important;background:transparent!important;box-shadow:none!important}
 /* 19 Before you start: when the footer wraps on a phone, Cancel and Start workout stay on the right, as on wider screens */
