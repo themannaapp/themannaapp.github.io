@@ -7951,6 +7951,33 @@ function statTiles(ms,kcal,n,vol,unit,live){
    +'<div class="sst"><span>Sets logged</span><b>'+n+'</b></div>'
    +'<div class="sst"><span>Volume</span><b class="sm">'+(vol?Math.round(vol).toLocaleString()+' '+unit:'None yet')+'</b></div></div>';
 }
+/* 1.1 finish: plan totals at the moment you finish, a confirm when sets are left, and the summary screen */
+function finPlan(w){var all=0,exd=0;w.ex.forEach(function(e,i){var tg=sessTg(w,i).s,lg=(S.sets[w.id+'|'+i]||[]).length;all+=tg;if(lg>=tg)exd++});return {all:all,exd:exd,exn:w.ex.length}}
+function finAsk(w){var t=sessTotals(w),fp=finPlan(w),left=Math.max(0,fp.all-Math.min(fp.all,t.n));if(!left)return false;var c=$('#shortm-card');if(!c)return false;
+  c.innerHTML='<div class="shorthead"><span class="shortic" aria-hidden="true">🏁</span><h3 id="shortm-t" style="margin:0">Finish now?</h3><p class="muted" style="margin:0">'+(t.n?'You logged '+t.n+' of '+fp.all+' sets. Everything you logged is saved to your history.':'You haven\'t logged a set yet. Your time is still saved to your history.')+'</p></div>'
+   +'<div class="shortbtns"><button class="btn primary" data-act="sfinish" data-force="1">Finish and save</button><button class="btn shortno" data-act="shortclose">Keep going</button></div>';
+  modalOpen($('#shortm'));return true}
+function finNum(v,u){return '<b class="fin-n">'+v+(u?'<small>'+u+'</small>':'')+'</b>'}
+function finDur(ms){var t=Math.max(0,Math.round(ms/1000));if(t<60)return finNum(t,'sec');var m=Math.round(t/60);if(m<60)return finNum(m,'min');var h=Math.floor(m/60);return '<b class="fin-n">'+h+'<small>h</small> '+('0'+m%60).slice(-2)+'<small>min</small></b>'}
+function finSum(d){
+  var H=S.hist.filter(function(x){return x.id===d.hid})[0]||{},log=H.log||[],prs=d.prs||[],all=d.all||0,full=all&&d.n>=all,first=S.hist.filter(function(x){return x&&!x.sample}).length===1;
+  var nm=(S.name&&S.name!=='Friend')?esc(S.name):'',big=prs.length?(prs.length===1?'A new personal best':prs.length+' new personal bests'):full?'Every set done':d.n?'Good work':'Time well spent';
+  var sub=prs.length?'You went further than ever before.':first?'Your first workout in Manna. The hardest part is starting.':full?'You finished all '+all+' sets.':d.n?'Every set counts. See you next time.':'Showing up is half of it.';
+  var when=new Date(d.ts||Date.now()),ws=when.toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})+' · '+when.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
+  var tiles=[['Time',finDur(d.ms)],['Sets',d.n?finNum(d.n,all&&all!==d.n?'of '+all:(d.n===1?'set':'sets')):finNum('0','')],
+    S.showBurn?['Est. calories',finNum((d.kcal||0).toLocaleString(),'kcal')]:['Exercises',finNum(d.exd||0,'of '+(d.exn||log.length||0))],
+    ['Volume',d.vol?finNum(Math.round(d.vol).toLocaleString(),esc(d.unit||S.units)):'<b class="fin-n fin-none">Bodyweight</b>']];
+  var h='<div class="fin-wrap"><header class="vh fin-hd"><div class="fin-badge'+(prs.length||full?' gold':'')+'" aria-hidden="true">'+(prs.length?'🏆':full?'🎉':'✓')+'</div>'
+    +'<p class="eyebrow fin-eb"><span class="pill done">Workout complete</span></p><h2>'+big+(nm&&!prs.length?', '+nm:'')+'.</h2><p class="lede keep fin-name">'+esc(d.name)+'</p><p class="small muted fin-when">'+esc(ws)+'</p></header>'
+    +'<div class="card stack complete fin-card"><div class="fin-tiles">'+tiles.map(function(t){return '<div class="fin-t"><span>'+t[0]+'</span>'+t[1]+'</div>'}).join('')+'</div>'
+    +'<p class="fin-sub">'+sub+'</p>'
+    +(prs.length?'<div class="prlist fin-prs"><p class="eyebrow" style="margin:0">New personal best'+(prs.length===1?'':'s')+'</p>'+prs.map(function(r){return '<div class="prrow"><span>'+esc(r.n)+'</span><b>'+esc(r.label)+'</b></div>'}).join('')+'</div>':'')
+    +(log.length?'<div class="fin-log"><p class="eyebrow" style="margin:0">What you did</p><ol>'+log.map(function(l){var b=l.s.reduce(function(a,x){return prScore(x,l.k)>prScore(a,l.k)?x:a},l.s[0]);return '<li><span class="fin-ex">'+esc(l.n)+'</span><span class="fin-st">'+l.s.length+' set'+(l.s.length===1?'':'s')+' · best '+esc(setLabel(b,l.k,d.unit||S.units))+'</span></li>'}).join('')+'</ol></div>':'')
+    +finVerse()
+    +'<div class="stack fin-note" style="gap:.4rem"><label for="fn-in"><b>How did it feel?</b> <span class="small muted">Optional, only you see it</span></label><textarea id="fn-in" maxlength="500" placeholder="Energy, form, anything to remember next time">'+esc(d.note||'')+'</textarea><div class="row"><button class="btn sm" data-act="fnsave">Save note</button></div></div>'
+    +'<div class="fin-acts"><a class="btn primary fin-home" href="#today" style="text-decoration:none">Back to Home</a><div class="fin-more">'+(H.id?'<button class="btn" data-act="hshare1" data-id="'+esc(H.id)+'">Share</button>':'')+'<a class="btn" href="#history" style="text-decoration:none">See history</a><a class="btn" href="#workouts" style="text-decoration:none">Workouts</a></div></div>'
+    +'<p class="small muted fin-saved">Saved to Today and to your workout history.'+(S.showBurn?' Calories are an estimate.':'')+'</p></div></div>';
+  return h}
 function renderSession(){
   var el=$('#ss-body'),w=sessW(),h='',draft={};
   $$('#ss-body input').forEach(function(i){if(i.id&&i.value!=='')draft[i.id]=i.value});
@@ -8010,8 +8037,7 @@ function renderSession(){
     var top='<div class="fxtop"><button class="fxtopbtn" data-act="fxctl" aria-label="Show workout controls">‹</button><div class="fxclock"><span class="y" id="ss-time" data-live="time" role="timer" aria-label="Workout time"></span><span class="fxof">/ '+w.mins+':00</span></div>'+(paused?'<span class="fxpaused">Paused</span>':'<span class="fxpaused"></span>')+'</div>';
     h+='<div class="fxh" id="fxh">'+ctl+'<section class="fxmain">'+top+'<div class="wfeedw">'+(fxHintOn()?'<button type="button" class="fxhint" id="fxhint" data-act="fxctl"><span class="fxhint-a" aria-hidden="true">›</span>Swipe right for controls</button>':'')+'<div class="wfeed" id="wfeed" tabindex="-1">'+slides+endS+'</div>'+rail+rest+'</div></section></div>';
   }else if(S.done){
-    var d=S.done;
-    h+='<header class="vh"><p class="eyebrow"><span class="pill done">Complete</span></p><h2>Workout complete</h2><p class="lede keep">'+esc(d.name)+'</p></header><div class="card stack complete">'+statTiles(d.ms,d.kcal,d.n,d.vol,d.unit,false)+((d.prs&&d.prs.length)?'<div class="prlist"><p class="eyebrow" style="margin:0">🏆 New personal bests</p>'+d.prs.map(function(r){return '<div class="prrow"><span>'+esc(r.n)+'</span><b>'+esc(r.label)+'</b></div>'}).join('')+'</div>':'')+finVerse()+'<div class="stack" style="gap:.4rem"><label for="fn-in"><b>How did it feel?</b> <span class="small muted">Optional, only you see it</span></label><textarea id="fn-in" maxlength="500" placeholder="Energy, form, anything to remember next time">'+esc(d.note||'')+'</textarea><div class="row"><button class="btn sm" data-act="fnsave">Save note</button></div></div>'+'<p class="small muted">Saved to Today and to your workout history.'+(S.showBurn?' Calories are an estimate.':'')+'</p><div class="row"><a class="btn primary" href="#history" style="text-decoration:none">See history</a><a class="btn" href="#workouts" style="text-decoration:none">Back to workouts</a><a class="btn" href="#today" style="text-decoration:none">Go to Home</a></div></div>';
+    h+=finSum(S.done);
   }else{
     h+='<header class="vh"><p class="eyebrow">Workout session</p><h2>No workout running</h2><p class="lede">Pick a workout and press Start. You will get a timer, a calorie estimate and set logging.</p></header><div class="card"><a class="btn primary" href="#workouts" style="text-decoration:none">Choose a workout</a></div>';
   }
@@ -9230,13 +9256,14 @@ var ACT={
   sfinish:function(b){
     var w=sessW();if(!w)return;
     if(sessMs()<20000&&!(b&&b.dataset&&b.dataset.force)){shortOpen(sessMs());return}
+    if(b&&b.classList&&b.classList.contains('fxc')&&!(b.dataset&&b.dataset.force)&&finAsk(w))return;
     modalHide($('#shortm'));
-    var ms=sessMs(),t=sessTotals(w),kc=sessKcal(ms,w),top={},log=[];
+    var ms=sessMs(),t=sessTotals(w),kc=sessKcal(ms,w),top={},log=[],fp=finPlan(w);
     w.ex.forEach(function(e,i){var a=S.sets[w.id+'|'+i]||[];if(a.length){top[i]=a.reduce(function(m,x){return (x.w>m.w||(x.w===m.w&&x.r>m.r))?x:m},a[0]);log.push({n:e[0],k:exKind(e[0],e[1]),s:a.map(function(x){return {w:x.w,r:x.r,t:x.t||0}})})}});
     S.imported.push({d:todayStamp(),name:w.name,min:Math.max(1,Math.round(ms/60000)),kcal:kc,src:'workout session'});
     var now=Date.now(),prs=prFind(log,S.units);
     S.hist.push({prs:prs,id:'h'+(uid++),wid:w.id,name:w.name,cat:w.cat,ts:now,date:new Date(now).toLocaleDateString(undefined,{month:'short',day:'numeric'}),sets:t.n,vol:Math.round(t.vol),unit:S.units,top:top,ms:ms,kcal:kc,log:log,rest:S.sess&&S.sess.rest>=0?S.sess.rest:undefined});
-    S.done={name:w.name,ms:ms,kcal:kc,n:t.n,vol:Math.round(t.vol),unit:S.units,prs:prs};
+    S.done={name:w.name,ms:ms,kcal:kc,n:t.n,vol:Math.round(t.vol),unit:S.units,prs:prs,hid:S.hist[S.hist.length-1].id,all:fp.all,exd:fp.exd,exn:fp.exn,ts:now};
     w.ex.forEach(function(e,i){delete S.sets[w.id+'|'+i]});
     S.sess=null;S.cancelAsk=false;syncSched();toast(prs.length?prs.length+' new personal best'+(prs.length===1?'':'s')+'!':'Workout saved.',{title:'Workout complete',icon:prs.length?'🏆':'🎉',kind:'ok',big:true});
   },
@@ -12057,6 +12084,48 @@ html.lite body:not(#_) :is(#t-refl,#sc-pnotes) *{animation:none!important}
 <!--/v11:a14-->
 <!--v11-sep-->
 <!--v11:a15-->
+<style id="v11-a15">
+/* 1.1 finish: the workout summary */
+html body:not(#_) .fin-wrap{max-width:760px}
+html body:not(#_) .fin-hd{position:relative;display:grid;gap:.3rem;padding-top:.2rem}
+html body:not(#_) .fin-badge{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:1.9rem;line-height:1;margin-bottom:.35rem;
+  background:color-mix(in srgb,var(--st-done,#30d158) 16%,var(--surface));border:1.5px solid color-mix(in srgb,var(--st-done,#30d158) 45%,transparent);color:var(--st-done,#30d158);font-weight:700;
+  animation:finPop .6s cubic-bezier(.2,1.4,.4,1) both}
+html body:not(#_) .fin-badge.gold{background:radial-gradient(circle at 35% 30%,color-mix(in srgb,#ffd60a 38%,var(--surface)),color-mix(in srgb,#ff9f0a 16%,var(--surface)));border-color:color-mix(in srgb,#ffb800 55%,transparent);
+  box-shadow:0 0 0 6px color-mix(in srgb,#ffd60a 10%,transparent),0 8px 24px -10px color-mix(in srgb,#ff9f0a 60%,transparent)}
+@keyframes finPop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+@keyframes finRise{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+html body:not(#_) .fin-hd .fin-eb{margin:0}
+html body:not(#_) .fin-hd h2{margin:.1rem 0 0;text-wrap:balance}
+html body:not(#_) .fin-hd .fin-name{margin:0;font-family:var(--f-serif);font-style:italic;font-size:1.3rem;line-height:1.25}
+html body:not(#_) .fin-hd .fin-when{margin:0;font-variant-numeric:tabular-nums}
+html body:not(#_) .fin-card{gap:1.1rem}
+html body:not(#_) .fin-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+@media (min-width:700px){html body:not(#_) .fin-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+html body:not(#_) .fin-t{display:grid;gap:.15rem;align-content:start;padding:.75rem .85rem;border-radius:14px;background:color-mix(in srgb,var(--ink) 4.5%,transparent);border:1px solid color-mix(in srgb,var(--ink) 7%,transparent);min-width:0;
+  animation:finRise .45s ease both}
+html body:not(#_) .fin-t:nth-child(2){animation-delay:.06s}html body:not(#_) .fin-t:nth-child(3){animation-delay:.12s}html body:not(#_) .fin-t:nth-child(4){animation-delay:.18s}
+html body:not(#_) .fin-t>span{font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+html body:not(#_) .fin-n{font:600 1.85rem/1.1 var(--f-mono);font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+html body:not(#_) .fin-n small{font-size:.5em;font-weight:500;color:var(--muted);margin-left:.22em;letter-spacing:0}
+html body:not(#_) .fin-n.fin-none{font-size:1.15rem;line-height:1.75;font-weight:500;color:var(--muted)}
+html body:not(#_) .fin-sub{margin:-.2rem 0 0;color:var(--muted)}
+html body:not(#_) .fin-log ol{list-style:none;margin:.45rem 0 0;padding:0;display:grid}
+html body:not(#_) .fin-log li{display:flex;justify-content:space-between;align-items:baseline;gap:.4rem 1rem;flex-wrap:wrap;padding:.5rem 0;border-top:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+html body:not(#_) .fin-log li:first-child{border-top:0}
+html body:not(#_) .fin-ex{font-weight:500;min-width:0}
+html body:not(#_) .fin-st{font-size:.88rem;color:var(--muted);font-variant-numeric:tabular-nums}
+html body:not(#_) .fin-prs .prrow b{font-variant-numeric:tabular-nums}
+html body:not(#_) .fin-note textarea{min-height:4.5rem}
+html body:not(#_) .fin-acts{display:grid;gap:.55rem;padding-top:.3rem;border-top:1px solid color-mix(in srgb,var(--ink) 8%,transparent);padding-top:1rem}
+html body:not(#_) .fin-acts .fin-home{width:100%;justify-content:center;text-align:center}
+html body:not(#_) .fin-more{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:.5rem}
+html body:not(#_) .fin-more .btn{justify-content:center;text-align:center;width:100%;padding-inline:.6rem;white-space:nowrap}
+@media (min-width:700px){html body:not(#_) .fin-acts{grid-template-columns:auto 1fr;align-items:center}html body:not(#_) .fin-acts .fin-home{width:auto;padding-inline:1.6rem}html body:not(#_) .fin-more{display:flex;flex-wrap:wrap;justify-content:flex-end}html body:not(#_) .fin-more .btn{width:auto}}
+html body:not(#_) .fin-saved{margin:-.3rem 0 0}
+@media (prefers-reduced-motion:reduce){html body:not(#_) .fin-badge,html body:not(#_) .fin-t{animation:none}}
+html.lite body:not(#_) .fin-badge,html.lite body:not(#_) .fin-t{animation:none}
+</style>
 <!--/v11:a15-->
 <!--v11-sep-->
 <!--v11:a16-->
