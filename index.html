@@ -7825,7 +7825,7 @@ function cmpOpen(k){
   document.addEventListener('pointerdown',function(e){
     var r=e.target.closest&&e.target.closest('.swdel');
     if(open&&open!==r){close(open)}
-    if(!r||e.button>0)return;
+    if(!r||e.button>0||(e.target.closest&&e.target.closest('input,textarea,select')))return;
     r._w=r.getBoundingClientRect().width||300;
     cur={r:r,x0:e.clientX,y0:e.clientY,base:r.classList.contains('sdopen')?-OPEN:0,mode:null,x:r.classList.contains('sdopen')?-OPEN:0,id:e.pointerId,t:e.timeStamp,vx:0,lx:e.clientX,lt:e.timeStamp,full:false};
   },true);
@@ -7911,6 +7911,10 @@ function histPeriods(H){
 window.addEventListener('hashchange',function(){if(/history/.test(location.hash)){[30,200].forEach(function(t){setTimeout(function(){try{hperBind()}catch(e){}},t)})}});
 function hperBind(){var sc=$('#hpscroll');if(!sc)return;if(!sc._b){sc._b=1;var tk=0;sc.addEventListener('scroll',function(){if(tk)return;tk=requestAnimationFrame(function(){tk=0;var i=Math.round(sc.scrollLeft/Math.max(1,sc.clientWidth));if(i!==HPER_I){HPER_I=i;$$('.hptabs [data-act=hper]').forEach(function(b,j){b.setAttribute('aria-selected',String(j===i))})}})},{passive:true})}
   if(!sc._pos&&sc.clientWidth>0){var want=HPER_I*sc.clientWidth;sc.scrollLeft=want;if(Math.abs(sc.scrollLeft-want)<2)sc._pos=1}}
+/* 1.1 history: friendly day labels, minutes label, inline edit state */
+var HED=null,HOPEN=null;
+function hDayLbl(ts){var k=dk(ts),n=Date.now();if(k===dk(n))return 'Today';if(k===dk(n-864e5))return 'Yesterday';var d=new Date(ts),o={weekday:'short',day:'numeric',month:'short'};if(d.getFullYear()!==new Date().getFullYear())o.year='numeric';return d.toLocaleDateString('en-GB',o)}
+function hMin(ms){var m=Math.max(1,Math.round(ms/60000));return m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'')}
 function renderHistory(){
   if(!S.hist.length){$('#hs-body').dataset.h='';$('#hs-body').innerHTML='<div class="card stack"><div class="stack hempty"><div class="sempty-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></div><h3>Your workout history starts here</h3><p class="muted v11e-p">Every workout you finish lands here with its time, sets and calories, grouped by day, so you can see how far you have come.</p><div class="v11e-ghost" aria-hidden="true"><div><i></i><span><b></b><em></em></span><small></small></div><div><i></i><span><b></b><em></em></span><small></small></div><div><i></i><span><b></b><em></em></span><small></small></div></div><div class="row"><a class="btn primary" href="#workouts" style="text-decoration:none">Find a workout</a></div></div></div>';return}
   var H=S.hist.slice().sort(function(a,b){return b.ts-a.ts}),ws=weekStart().getTime(),wk=H.filter(function(h){return h.ts>=ws});
@@ -7927,23 +7931,42 @@ function renderHistory(){
   chipGroup('h-types',[{k:'all',label:'All',on:f==='all'}].concat(Object.keys(cats).map(function(k){return {k:k,label:CATS[k]||k,on:f===k}})),'hfilter');
   /* Full workout history is free for everyone */var older=0;
   var shown=H.filter(function(x){return f==='all'||(x.cat||'custom')===f}),out='',last='',today=dk(Date.now()),yest=dk(Date.now()-86400000);
+  var gd={};shown.forEach(function(x){var k=dk(x.ts);(gd[k]=gd[k]||[]).push(x)});
   shown.forEach(function(x){
-    var key=dk(x.ts),d=new Date(x.ts),day=key===today?'Today':key===yest?'Yesterday':d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}),tm=d.toLocaleTimeString([],S.h24?{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}:{hour:'numeric',minute:'2-digit',hourCycle:'h12'});
+    var key=dk(x.ts),d=new Date(x.ts),day=hDayLbl(x.ts),tm=d.toLocaleTimeString([],S.h24?{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}:{hour:'numeric',minute:'2-digit',hourCycle:'h12'});
+    if(key!==last){last=key;var G=gd[key]||[],gms=G.reduce(function(a,h){return a+(h.ms||0)},0);out+='<h4 class="hday" data-k="'+key+'"><span>'+esc(day)+'</span><small>'+G.length+' session'+(G.length===1?'':'s')+(gms?' · '+hMin(gms):'')+'</small></h4>'}
     var dur=(x.ms?Math.max(1,Math.round(x.ms/60000))+' min':'')+(x.km>=.1?(x.ms?' · ':'')+(S.units!=='kg'?Math.round(x.km*0.621371*10)/10+' mi':Math.round(x.km*10)/10+' km'):'');
     var timed=[];(x.log||[]).forEach(function(l){l.s.forEach(function(s){if(s.t>0)timed.push(s.t)})});
     var avg=timed.length?Math.round(timed.reduce(function(a,b){return a+b},0)/timed.length):0;
-    var stats=[['Duration',x.ms?clockH(x.ms):'–'],['Sets',String(x.sets||0)],['Volume',x.vol?Math.round(x.vol).toLocaleString()+' '+esc(x.unit):'–'],['Rest',x.rest===0?'No rest':x.rest>0?restLabel(x.rest):'–']];
+    var nex=(x.log||[]).length,meta=[];if(nex)meta.push(nex+' exercise'+(nex===1?'':'s'));if(x.sets)meta.push(x.sets+' set'+(x.sets===1?'':'s'));if(x.vol)meta.push(Math.round(x.vol).toLocaleString()+' '+x.unit);if(!meta.length){if(x.steps)meta.push(Math.round(x.steps).toLocaleString()+' steps');else if(S.showBurn&&x.kcal)meta.push(x.kcal+' kcal');else meta.push(CATS[x.cat]||'Workout')}
+    var npr=(x.prs&&x.prs.length)||0,prb=npr?' <span class="prbadge" title="New personal best'+(npr===1?'':'s')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 13v4M9 20h6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>'+(npr===1?'PR':npr+' PRs')+'</span>':'';
+    var stats=[['Duration',x.ms?hMin(x.ms):'–'],['Sets',String(x.sets||0)],['Volume',x.vol?Math.round(x.vol).toLocaleString()+' '+esc(x.unit):'–'],['Rest',x.rest===0?'No rest':x.rest>0?restLabel(x.rest):'–']];
+    if(x.km>=.1)stats.splice(1,0,['Distance',S.units!=='kg'?Math.round(x.km*0.621371*100)/100+' mi':Math.round(x.km*100)/100+' km']);
     if(avg)stats.push(['Avg. set',secLabel(avg)]);if(S.showBurn&&x.kcal)stats.push(['Est. calories',String(x.kcal)]);
-    if(S.hEdit){var on=S.hSel.indexOf(x.id)>-1;out+='<label class="hrow hsel'+(on?' on':'')+'"><input type="checkbox" data-hsel="'+esc(x.id)+'"'+(on?' checked':'')+' aria-label="Select '+esc(x.name)+'"><span class="hsum"><span class="hwhen"><b>'+esc(day)+'</b><span>'+esc(tm)+'</span></span><span class="hmain"><b>'+esc(x.name)+'</b><span class="wcat"><i class="cdot"></i>'+esc(CATS[x.cat]||'Workout')+'</span></span><span class="hdur mono">'+esc(dur)+'</span></span></label>';return}
-    var row='<details class="hrow" data-cat="'+esc(x.cat||'custom')+'"><summary class="hsum">'
-      +'<span class="hwhen"><b>'+esc(day)+'</b><span>'+esc(tm)+'</span></span>'
-      +'<span class="hmain"><b>'+esc(x.name)+((x.prs&&x.prs.length)?' <span class="prbadge" title="New personal best">🏆 '+x.prs.length+'</span>':'')+'</b><span class="wcat"><i class="cdot"></i>'+esc(CATS[x.cat]||'Workout')+'</span></span>'
-      +'<span class="hdur mono">'+esc(dur)+(x.hr?'<small class="hhr"><span aria-hidden="true">♥</span> '+x.hr+'</small>':'')+'</span><span class="hchev" aria-hidden="true"></span></summary>'
-      +'<div class="hbody"><div class="hstats">'+stats.map(function(t){return '<div><span>'+t[0]+'</span><b>'+t[1]+'</b></div>'}).join('')+'</div>'
-      +((x.log&&x.log.length)?'<div class="hex">'+x.log.map(function(l){return '<div class="hexr"><b>'+esc(l.n)+'</b><ol>'+l.s.map(function(s){return '<li><span>'+esc(setLabel(s,l.k,x.unit))+'</span>'+(s.t>0?'<span class="mono">'+secLabel(s.t)+'</span>':'')+'</li>'}).join('')+'</ol></div>'}).join('')+'</div>':(x.imported?'<p class="small muted">Imported'+(x.src?' from '+esc(x.src):'')+'. Sets aren\'t included in imports.</p>'+ghMetrics(x):'<p class="small muted">No sets were logged in this session.</p>'))
+    stats=stats.filter(function(t){return t[1]!=='–'||t[0]==='Sets'});
+    var when='<span class="hwhen"><b>'+esc(tm)+'</b><span>'+esc(meta.join(' · '))+'</span></span>';
+    if(S.hEdit){var on=S.hSel.indexOf(x.id)>-1;out+='<label class="hrow hsel'+(on?' on':'')+'" data-cat="'+esc(x.cat||'custom')+'"><input type="checkbox" data-hsel="'+esc(x.id)+'"'+(on?' checked':'')+' aria-label="Select '+esc(x.name)+', '+esc(day)+'"><span class="hsum">'+when+'<span class="hmain"><b>'+esc(x.name)+'</b><span class="wcat"><i class="cdot"></i>'+esc(CATS[x.cat]||'Workout')+'</span></span><span class="hdur mono">'+esc(dur)+'</span></span></label>';return}
+    var prIx={};(x.prs||[]).forEach(function(p){prIx[String(p.n).toLowerCase()]=1});
+    var ed=HED===x.id,body;
+    if(ed){var dd=new Date(x.ts),pad=function(n){return ('0'+n).slice(-2)};
+      body='<div class="hedit" role="group" aria-label="Edit '+esc(x.name)+'"><p class="eyebrow">Edit session</p>'
+        +'<label class="hedf"><span>Name</span><input id="hed-n" type="text" maxlength="60" value="'+esc(x.name)+'" autocomplete="off"></label>'
+        +'<div class="hedg"><label class="hedf"><span>Date</span><input id="hed-d" type="date" max="'+dk(Date.now())+'" value="'+dk(x.ts)+'"></label>'
+        +'<label class="hedf"><span>Time</span><input id="hed-t" type="time" value="'+pad(dd.getHours())+':'+pad(dd.getMinutes())+'"></label>'
+        +'<label class="hedf"><span>Minutes</span><input id="hed-m" type="number" inputmode="numeric" min="1" max="600" value="'+(x.ms?Math.max(1,Math.round(x.ms/60000)):'')+'"></label></div>'
+        +'<label class="hedf"><span>Note</span><textarea id="hed-o" rows="2" maxlength="500" placeholder="How did it feel?">'+esc(x.note||'')+'</textarea></label>'
+        +'<div class="row" style="gap:.4rem"><button class="btn sm primary" data-act="hedsave" data-id="'+esc(x.id)+'">Save changes</button><button class="btn sm" data-act="hedcancel" data-id="'+esc(x.id)+'">Cancel</button></div></div>'}
+    else body='<div class="hstats">'+stats.map(function(t){return '<div><span>'+t[0]+'</span><b>'+t[1]+'</b></div>'}).join('')+'</div>'
+      +(npr?'<div class="hprs"><p class="eyebrow">New personal best'+(npr===1?'':'s')+'</p><ul>'+x.prs.map(function(p){return '<li><span>'+esc(p.n)+'</span><b>'+esc(p.label||'')+'</b></li>'}).join('')+'</ul></div>':'')
+      +((x.log&&x.log.length)?'<div class="hex">'+x.log.map(function(l){return '<div class="hexr"><b>'+esc(l.n)+(prIx[String(l.n).toLowerCase()]?' <span class="prtag">PR</span>':'')+'</b><ol>'+l.s.map(function(s){return '<li><span>'+esc(setLabel(s,l.k,x.unit))+'</span>'+(s.t>0?'<span class="mono">'+secLabel(s.t)+'</span>':'')+'</li>'}).join('')+'</ol></div>'}).join('')+'</div>':(x.imported?'<p class="small muted">Imported'+(x.src?' from '+esc(x.src):'')+'. Sets aren\'t included in imports.</p>'+ghMetrics(x):'<p class="small muted">No sets were logged in this session.</p>'))
       +(!x.imported&&x.src2?ghMetrics(x):'')+(x.note?'<p class="hnote">“'+esc(x.note)+'”</p>':'')
-      +'<div class="row" style="margin-top:.4rem">'+(cmpCount(x)>1?'<button class="btn sm primary" data-act="cmpopen" data-k="'+esc(cmpKey(x))+'">Compare ('+cmpCount(x)+')</button>':'')+(wById(x.wid)?'<a class="btn sm" href="#workouts" data-act="wsel" data-id="'+esc(x.wid)+'" style="text-decoration:none">Do it again</a>':'')
-      +'<button class="btn sm" data-act="hshare1" data-id="'+esc(x.id)+'">Share</button><button class="btn sm" data-act="hdel" data-id="'+esc(x.id)+'" aria-label="Delete '+esc(x.name)+' from history">Delete</button></div></div></details>';
+      +'<div class="row hacts">'+(cmpCount(x)>1?'<button class="btn sm primary" data-act="cmpopen" data-k="'+esc(cmpKey(x))+'">Compare ('+cmpCount(x)+')</button>':'')+(wById(x.wid)?'<a class="btn sm" href="#workouts" data-act="wsel" data-id="'+esc(x.wid)+'" style="text-decoration:none">Do it again</a>':'')
+      +'<button class="btn sm" data-act="hedit1" data-id="'+esc(x.id)+'" aria-label="Edit '+esc(x.name)+'">Edit</button><button class="btn sm" data-act="hshare1" data-id="'+esc(x.id)+'">Share</button><button class="btn sm hdel1" data-act="hdel" data-id="'+esc(x.id)+'" aria-label="Delete '+esc(x.name)+' from history">Delete</button></div>';
+    var row='<details class="hrow" data-cat="'+esc(x.cat||'custom')+'"'+(ed||HOPEN===x.id?' open':'')+'><summary class="hsum">'
+      +when
+      +'<span class="hmain"><b>'+esc(x.name)+prb+'</b><span class="wcat"><i class="cdot"></i>'+esc(CATS[x.cat]||'Workout')+'</span></span>'
+      +'<span class="hdur mono">'+esc(dur)+(x.hr?'<small class="hhr"><span aria-hidden="true">♥</span> '+x.hr+'</small>':'')+'</span><span class="hchev" aria-hidden="true"></span></summary>'
+      +'<div class="hbody">'+body+'</div></details>';
     out+=sdWrap(row,'hdel',x.id,x.name);
   });
   if(older)out+='<button type="button" class="prolock" data-act="proopen"><span>🔒</span><span><b>'+older+' older session'+(older===1?'':'s')+'</b><small>Free shows the last '+FREE_HIST_DAYS+' days. See everything with Pro.</small></span>'+proBadge()+'</button>';
@@ -9198,10 +9221,22 @@ var ACT={
   hedit:function(){S.hEdit=!S.hEdit;S.hSel=[];S.hDelArm=false},
   hselall:function(){var all=S.hist.map(function(x){return x.id});S.hSel=S.hSel.length===all.length?[]:all;S.hDelArm=false},
   hdelsel:function(){if(!S.hSel.length)return;
-    var n=S.hSel.length,sel=S.hSel;S.hist=S.hist.filter(function(x){return sel.indexOf(x.id)<0});S.hSel=[];S.hDelArm=false;S.hEdit=false;syncSched();toast('Deleted '+n+' session'+(n===1?'':'s')+'.')},
+    var n=S.hSel.length,sel=S.hSel,gone=S.hist.filter(function(x){return sel.indexOf(x.id)>-1});S.hist=S.hist.filter(function(x){return sel.indexOf(x.id)<0});S.hSel=[];S.hDelArm=false;S.hEdit=false;syncSched();toast('Deleted '+n+' session'+(n===1?'':'s')+'.',{action:{label:'Undo',fn:function(){var have={};S.hist.forEach(function(x){have[x.id]=1});gone.forEach(function(x){if(!have[x.id])S.hist.push(x)});S.hist.sort(function(a,c){return a.ts-c.ts});syncSched();refresh()}}})},
   hshare:function(){var L=S.hist.filter(function(x){return S.hSel.indexOf(x.id)>-1});if(L.length)shareOpen(L.map(histToShare))},
   hshare1:function(b){var x=S.hist.filter(function(h){return h.id===b.dataset.id})[0];if(x)shareOpen([histToShare(x)])},
-  hdel:function(b){S.hist=S.hist.filter(function(x){return x.id!==b.dataset.id});syncSched();toast('Removed from history.')},
+  hdel:function(b){var gone=S.hist.filter(function(x){return x.id===b.dataset.id})[0];if(!gone)return;S.hist=S.hist.filter(function(x){return x!==gone});if(HED===gone.id)HED=null;syncSched();toast('Removed from history.',{action:{label:'Undo',fn:function(){if(S.hist.indexOf(gone)<0){S.hist.push(gone);S.hist.sort(function(a,c){return a.ts-c.ts});syncSched();refresh()}}}})},
+  hedit1:function(b){HED=b.dataset.id;HOPEN=HED;setTimeout(function(){var i=document.getElementById('hed-n');if(i)try{i.focus({preventScroll:true})}catch(e){}},30)},
+  hedcancel:function(b){HED=null;HOPEN=b.dataset.id},
+  hedsave:function(b){var x=S.hist.filter(function(h){return h.id===b.dataset.id})[0];if(!x){HED=null;return}
+    var v=function(id){var e=document.getElementById(id);return e?String(e.value||''):''},nm=v('hed-n').replace(/\s+/g,' ').trim().slice(0,60),dv=v('hed-d'),tv=v('hed-t')||'12:00',mv=parseInt(v('hed-m'),10),dm=dv.match(/^(\d{4})-(\d\d)-(\d\d)$/),tm=tv.match(/^(\d\d):(\d\d)/);
+    if(!nm){toast('Give the session a name first.',{kind:'warn'});var ni=document.getElementById('hed-n');if(ni)ni.focus();return}
+    if(!dm){toast('Pick a date for this session.',{kind:'warn'});return}
+    var nd=new Date(+dm[1],+dm[2]-1,+dm[3],tm?+tm[1]:12,tm?+tm[2]:0),ts=nd.getTime();
+    if(!isFinite(ts)){toast('Pick a date for this session.',{kind:'warn'});return}
+    if(ts>Date.now()+60000){toast('That time is still ahead. Pick a time that has passed.',{kind:'warn'});return}
+    if(isFinite(mv)&&mv>0){mv=Math.min(600,mv);var nms=mv*60000;if(x.kcal&&x.ms)x.kcal=Math.round(x.kcal*nms/x.ms);x.ms=nms}
+    x.name=nm;x.ts=ts;x.date=nd.toLocaleDateString(undefined,{month:'short',day:'numeric'});var no=v('hed-o').trim().slice(0,500);if(no)x.note=no;else delete x.note;
+    S.hist.sort(function(a,c){return a.ts-c.ts});HED=null;HOPEN=x.id;try{wdaysSync()}catch(e){}syncSched();toast('Session updated.',{kind:'ok'})},
   hsamples:function(){S.hist=S.hist.filter(function(x){return !x.sample});syncSched();toast('Sample sessions removed.')},
   wstart:function(b){
     var a=S.sess;
@@ -12170,6 +12205,43 @@ html body:not(#_) #w-edit .webar .btn{flex:1 1 0;min-height:46px}
 <!--/v11:a17-->
 <!--v11-sep-->
 <!--v11:a18-->
+<style id="v11-a18">
+/* 1.1 history: day groups, session meta, PR badges, inline edit */
+html body:not(#_) #h-list .hday{display:flex;align-items:baseline;justify-content:space-between;gap:.8rem;margin:1.25rem .15rem .1rem;padding:0 0 .35rem;border-bottom:1px solid var(--line);font:600 1.22rem/1.15 var(--f-head,'Cormorant Garamond',serif);letter-spacing:.005em;color:var(--ink)}
+html body:not(#_) #h-list .hday:first-child{margin-top:.35rem}
+html body:not(#_) #h-list .hday small{font:500 .76rem/1.2 var(--f-ui,var(--f-body));color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+html body:not(#_) #h-list .hrow .hwhen{gap:0;overflow:hidden}
+html body:not(#_) #h-list .hrow .hwhen b{font-weight:600;color:var(--ink);opacity:.78;font-variant-numeric:tabular-nums;flex:none}
+html body:not(#_) #h-list .hrow .hwhen b::after{content:"\00b7";margin:0 .4rem;color:var(--muted);font-weight:400}
+html body:not(#_) #h-list .hrow .hwhen span{overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+html body:not(#_) #h-list .hrow .hmain b{font-size:1rem;letter-spacing:.005em}
+html body:not(#_) #h-list .hrow .hdur{font-variant-numeric:tabular-nums}
+html body:not(#_) #h-list .prbadge{display:inline-flex;align-items:center;gap:.2rem;margin-left:.3rem;padding:.08rem .45rem .08rem .35rem;border-radius:999px;background:color-mix(in srgb,#d9a21b 20%,transparent);color:color-mix(in srgb,#9a6a00 72%,var(--ink));border:1px solid color-mix(in srgb,#d9a21b 40%,transparent);font:700 .68rem/1.3 var(--f-ui,var(--f-body));letter-spacing:.03em;vertical-align:.12em}
+html body:not(#_) #h-list .prbadge svg{width:.8rem;height:.8rem;flex:none}
+html.dark body:not(#_) #h-list .prbadge,html[data-theme=ink] body:not(#_) #h-list .prbadge{color:#f1cb6b}
+html body:not(#_) #h-list .hstats b{font-variant-numeric:tabular-nums}
+html body:not(#_) #h-list .hprs{padding:.6rem .75rem;border-radius:12px;background:color-mix(in srgb,#d9a21b 11%,transparent);border:1px solid color-mix(in srgb,#d9a21b 30%,transparent)}
+html body:not(#_) #h-list .hprs .eyebrow,html body:not(#_) #h-list .hedit .eyebrow{margin:0 0 .3rem}
+html body:not(#_) #h-list .hprs ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.2rem}
+html body:not(#_) #h-list .hprs li{display:flex;justify-content:space-between;gap:.8rem;font-size:.88rem}
+html body:not(#_) #h-list .hprs li b{font-variant-numeric:tabular-nums;white-space:nowrap}
+html body:not(#_) #h-list .hex{display:flex;flex-direction:column;gap:.6rem}
+html body:not(#_) #h-list .hexr>b{font-size:.92rem}
+html body:not(#_) #h-list .hexr li{font-variant-numeric:tabular-nums}
+html body:not(#_) #h-list .prtag{display:inline-block;margin-left:.3rem;padding:0 .35rem;border-radius:6px;background:color-mix(in srgb,#d9a21b 22%,transparent);font:700 .62rem/1.5 var(--f-ui,var(--f-body));letter-spacing:.06em;vertical-align:.12em}
+html body:not(#_) #h-list .hnote{font:italic 500 1.02rem/1.4 var(--f-head,'Cormorant Garamond',serif);color:var(--ink);opacity:.82}
+html body:not(#_) #h-list .hacts{gap:.4rem;flex-wrap:wrap;margin-top:.2rem}
+html body:not(#_) #h-list .hacts .hdel1{color:#c4373b}
+html.dark body:not(#_) #h-list .hacts .hdel1{color:#ff8a8a}
+html body:not(#_) #h-list .hedit{display:flex;flex-direction:column;gap:.6rem;margin-top:.6rem}
+html body:not(#_) #h-list .hedg{display:grid;grid-template-columns:1.4fr 1fr .8fr;gap:.5rem}
+html body:not(#_) #h-list .hedf{display:flex;flex-direction:column;gap:.25rem;min-width:0}
+html body:not(#_) #h-list .hedf>span{font:600 .72rem var(--f-ui,var(--f-body));color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+html body:not(#_) #h-list .hedf input,html body:not(#_) #h-list .hedf textarea{width:100%;min-width:0;box-sizing:border-box;min-height:44px;font:500 1rem var(--f-ui,var(--f-body));color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.5rem .65rem}
+html body:not(#_) #h-list .hedf textarea{resize:vertical;min-height:4.2rem}
+html body:not(#_) #h-list .hedf input:focus-visible,html body:not(#_) #h-list .hedf textarea:focus-visible{outline:2px solid var(--accent,var(--ink));outline-offset:1px}
+@media (max-width:420px){html body:not(#_) #h-list .hedg{grid-template-columns:1fr 1fr}html body:not(#_) #h-list .hedg .hedf:first-child{grid-column:1/-1}}
+</style>
 <!--/v11:a18-->
 <!--v11-sep-->
 <!--v11:a19-->
