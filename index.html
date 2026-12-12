@@ -1735,6 +1735,17 @@ html.lite .modal.closing,html.rm .modal.closing{opacity:0;transition:opacity .12
 .mumapwrap.mini{margin-top:.6rem}
 .sempty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.6rem;padding:1.4rem .5rem}
 .sempty-ic{font-size:2.6rem}
+/* One Make a schedule card holding Pick each day, AI and Paste text */
+#sh-make>#sh-ai,#sh-make>#sh-imp{padding:0;margin:0;border:0;background:none;box-shadow:none}
+#sh-make>#sh-ai>.row.spread:first-child h3,#sh-make>#sh-imp>h3{display:none}
+#sh-make>#sh-ai>.row.spread:first-child{justify-content:flex-end}
+#sh-make #smk-top{display:flex;flex-direction:column;gap:.75rem}
+#sh-make #smk-hand{display:flex;flex-direction:column;gap:.6rem}
+#sh-make .smk-seg{display:flex;gap:.3rem;width:100%;box-sizing:border-box}
+#sh-make .smk-seg .chip{flex:1 1 0;justify-content:center;min-width:0}
+#sh-make .smk-to{max-width:22rem}
+.exlast{color:var(--accent);font-weight:600;margin-top:.15rem}
+.fxlast{opacity:.95;font-weight:600}
 .scard.sadd{border-style:dashed;cursor:pointer}
 .scard.slock{opacity:.7;cursor:default}
 
@@ -4674,7 +4685,9 @@ function proSettingsHtml(){var p=isPro(),B=(typeof ACC!=='undefined'&&ACC.bill)|
   +(p&&B.renews?'<p class="small muted" style="margin:0">'+(B.cancelAtEnd?'Ends on ':'Renews on ')+new Date(B.renews).toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'})+(B.status==='past_due'?'. Your last payment didn\'t go through: update your card to keep Pro.':'.')+'</p>':'')
   +'<div class="row"><button class="btn'+(p?'':' primary')+'" data-act="proopen">'+(p?'See what is in Pro':'Compare Free and Pro')+'</button>'+(p&&B.manage?'<button class="btn" data-act="promanage">Manage subscription</button>':'')+'</div>'}
 function schedAdd(){var L=schedList();if(L.length>=schedMax())return null;var id=SCHED_T.map(function(t){return t.id}).filter(function(x){return L.indexOf(x)<0})[0];if(!id)return null;
-  S.plans[id]=[null,null,null,null,null,null,null];S.planNames[id]='';L.push(id);S.planId=id;syncSched();return id}
+  S.plans[id]=[null,null,null,null,null,null,null];S.planNames[id]='';L.push(id);S.planId=id;planMadeNow(id);syncSched();return id}
+/* When a schedule was made, so days before it aren't shown as Not done */
+function planMadeNow(id){if(!S.planMade||typeof S.planMade!=='object'||Array.isArray(S.planMade))S.planMade={};S.planMade[id]=Date.now()}
 function schedName(id){id=id||S.planId;var n=(S.planNames&&S.planNames[id]||'').trim();return n||'Untitled schedule'}
 function dk(ts){var d=new Date(ts);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 function todayIdx(){return (new Date().getDay()+6)%7}
@@ -4963,7 +4976,7 @@ function defaults0(){
     week:'normal',photo:null,verOnly:false,recipe:[],recipes:[],est:estLoad(),cl:clLoad(),
     name:'Friend',uname:'',myPic:'',remFr:true,shaPerDay:'auto',qwOff:0,pnTie:'votd',schAdj:null,schRes:null,saved:{},votd:dayVerse(),pasted:{},themeMode:sysTheme(),version:'BSB',kjv:false,rb:'John',rc:3,waterGoal:64,prevMeals:{d:'',m:[]},hl:{},howC:{},aiLvl:'mid',aiMins:30,gTarget:null,gPace:'steady',gPlan:null,gNote:'',fshare:{workouts:true,meals:false,weight:false},rsz:1,rfont:'serif',rdays:[],pnotes:[],checkin:{d:'',v:''},pnOpen:false,wedit:false,tord:['actions','energy','streak','macros','check','tf','train','strip'],tedit:false,xp:{water:true,streak:true,macros:true,check:true,greet:true,rest:true,wake:true,favs:true,resume:true,top:true},water:{d:'',n:0},favs:{},bm:null,rest:null,readD:'',sess:null,prep:null,pd:{},pw:{},prepMsg:'',wz:0,fu:'g',track:{protein:true,fiber:true,micro:true,sodium:true,fat:true,sugar:false,cal:true},
     sets:{},hist:[],customW:[],selW:'g1',ai:null,notes:null,
-    plans:{},planId:'S1',planNames:{S1:'',S2:'',S3:''},schedList:null,have:['bodyweight','dumbbells'],wf:{access:'all',cat:'all',mu:'all'},addDay:todayIdx(),edit:null,hf:'all',fcat:'all',fsel:null,fq:1,fshow:60,thide:{},pshow:['kcal','workout','protein'],pedit:false,h24:true,glass:true,font:'toon',fontPicked:false,style:'calm',coach:null,chats:null,chatId:null,gh:null,favs:[],faithPrompts:false,fpV:0,homeV:0,usageOff:false,chRead:{},rplan:null,msel:[]
+    plans:{},planId:'S1',planNames:{S1:'',S2:'',S3:''},planMade:{},schedList:null,have:['bodyweight','dumbbells'],wf:{access:'all',cat:'all',mu:'all'},addDay:todayIdx(),edit:null,hf:'all',fcat:'all',fsel:null,fq:1,fshow:60,thide:{},pshow:['kcal','workout','protein'],pedit:false,h24:true,glass:true,font:'toon',fontPicked:false,style:'calm',coach:null,chats:null,chatId:null,gh:null,favs:[],faithPrompts:false,fpV:0,homeV:0,usageOff:false,chRead:{},rplan:null,msel:[]
   };
   SCHED_T.forEach(function(t){s.plans[t.id]=t.days.slice()});
   s.sched=schedFrom(s);
@@ -6298,7 +6311,7 @@ function shaRender(){
     if(SHA){var ed=!!SHA.edit;h+='<div class="stack shaout">'+(ed?'<label class="f" for="sha-name">Schedule name<input type="text" id="sha-name" maxlength="40" value="'+esc(SHA.name)+'" enterkeyhint="done" autocomplete="off"></label>':'<div class="row spread"><b class="sha-nm">'+esc(SHA.name)+'</b><span class="small muted">'+SHA.days.filter(Boolean).length+' training days</span></div>')
       +'<ul class="list shal">'+SHA.days.map(function(L,i){return '<li><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:.35rem"><span class="small muted">'+DAYN[i]+(L&&L.length>1?' · '+L.length+' workouts':'')+'</span>'+(L?L.map(function(d,j){return ed?'<div class="sha-w"><input type="text" class="shad" id="sha-d'+i+'-'+j+'" maxlength="50" value="'+esc(d.name)+'" aria-label="'+DAYN[i]+' workout name" enterkeyhint="done" autocomplete="off"><ul class="sha-ex">'+d.items.map(function(x,k){return '<li><input type="text" id="sha-x'+i+'-'+j+'-'+k+'" maxlength="50" value="'+esc(x.name)+'" aria-label="Exercise" enterkeyhint="done" autocomplete="off"><input type="text" class="sha-rx" id="sha-r'+i+'-'+j+'-'+k+'" maxlength="20" value="'+esc(x.rx)+'" aria-label="Sets and reps" enterkeyhint="done" autocomplete="off"><button class="btn sm" data-act="shaxdel" data-i="'+i+'" data-j="'+j+'" data-k="'+k+'" aria-label="Remove '+esc(x.name)+'">✕</button></li>'}).join('')+'</ul><button class="btn sm" data-act="shawdel" data-i="'+i+'" data-j="'+j+'">Remove this workout</button></div>'
         :'<div class="sha-w"><b>'+esc(d.name)+'</b><span class="small muted">'+d.items.length+' exercises · '+d.mins+' min · '+esc(d.items.slice(0,3).map(function(x){return x.name}).join(', '))+(d.items.length>3?'…':'')+'</span></div>'}).join(''):'<b>Rest</b>')+'</div></li>'}).join('')+'</ul>'
-      +'<div class="row">'+(ed?'<button class="btn primary" data-act="shaeditdone">Done editing</button>':'<button class="btn primary" data-act="shasave">Save schedule</button><button class="btn" data-act="shaedit">Edit</button>')+'<button class="btn" data-act="shaclr">Cancel</button></div></div>'}}
+      +'<div class="row">'+(ed?'<button class="btn primary" data-act="shaeditdone">Done editing</button>':'<button class="btn primary" data-act="shasave">'+esc(smSaveLabel())+'</button><button class="btn" data-act="shaedit">Edit</button>')+'<button class="btn" data-act="shaclr">Cancel</button></div></div>'}}
   var ae=document.activeElement,aid=ae&&ae.id,vals={};$$('#sh-ai input,#sh-ai textarea').forEach(function(i){if(i.id&&!/^sha-[dxrn]/.test(i.id))vals[i.id]=i.value});
   if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h;Object.keys(vals).forEach(function(k){var i=document.getElementById(k);if(i&&vals[k]!=null)i.value=vals[k]});if(aid){var f=document.getElementById(aid);if(f)f.focus()}}
 }
@@ -7261,10 +7274,18 @@ function prFind(log,unit){var out=[];(log||[]).forEach(function(l){if(!l.s||!l.s
     S.hist.forEach(function(h){(h.log||[]).forEach(function(o){if(String(o.n).toLowerCase()!==nm)return;seen=true;(o.s||[]).forEach(function(x){var sc=prScore(x,o.k);if((h.unit||unit)!==unit&&x.w)sc=-1;if(sc>prev)prev=sc})})});
     if(seen&&bs>prev&&bs>0)out.push({n:l.n,label:setLabel(best,l.k,unit)})});return out}
 function setLabel(s,kind,u){return kind==='min'?s.r+' min':kind==='sec'?s.r+' s':kind==='dist'?s.r+' m':(s.w?s.w+' '+u+' × ':'')+s.r+' reps'}
-function lastTop(wid,i,kind){
-  for(var n=S.hist.length-1;n>=0;n--){var x=S.hist[n];if(x.wid!==wid||!x.top||!x.top[i])continue;return setLabel(x.top[i],kind,x.unit)+' ('+x.date+')'}
-  return '';
-}
+/* Your last time doing this exercise, matched by exercise name, so it still works after you edit,
+   reorder or copy a workout, and it looks at every workout you have done it in, not just this one. */
+function lastSet(wid,i){var w=wById(wid),nm=w&&w.ex[i]?String(w.ex[i][0]).toLowerCase():'';
+  var H=S.hist.filter(function(x){return x&&!x.sample&&x.ts}).sort(function(a,b){return b.ts-a.ts});
+  for(var n=0;n<H.length;n++){var x=H[n],s=null;
+    if(Array.isArray(x.log)&&x.log.length){var L=x.log.filter(function(l){return l&&String(l.n||'').toLowerCase()===nm})[0];
+      if(L&&L.s&&L.s.length)s=L.s.reduce(function(m,y){return (y.w>m.w||(y.w===m.w&&y.r>m.r))?y:m},L.s[0])}
+    else if(x.wid===wid&&x.top&&x.top[i])s=x.top[i];
+    if(s)return {s:s,unit:x.unit||S.units,date:x.date||new Date(x.ts).toLocaleDateString(undefined,{month:'short',day:'numeric'})}}
+  return null}
+function lastTop(wid,i,kind){var l=lastSet(wid,i);if(!l)return '';
+  var s=l.s.w>0&&l.unit!==S.units?{w:convW(l.s.w,l.unit),r:l.s.r}:l.s;return setLabel(s,kind,S.units)+' · '+l.date}
 function clockH(ms){var t=Math.floor(ms/1000),h=Math.floor(t/3600),m=Math.floor(t%3600/60),sec=t%60;return (h?h+':'+('0'+m).slice(-2):m)+':'+('0'+sec).slice(-2)}
 /* Pause the workout when Manna is closed, hidden or the phone locks; offer Resume on return */
 function sessPause(auto){var a=S.sess;if(!a||a.paused)return false;var now=Date.now();a.acc+=now-a.last;a.paused=true;a.autoP=!!auto;a.pAt=now;
@@ -7520,7 +7541,7 @@ function dayStatus(wid,di){
   var ws=weekStart(),d=new Date(ws);d.setDate(ws.getDate()+di);var key=dk(d.getTime());
   if(S.hist.some(function(h){return h.wid===wid&&dk(h.ts)===key}))return 'done';
   if(S.sess&&S.sess.wid===wid&&di===todayIdx())return 'prog';
-  if(di<todayIdx())return 'miss';
+  if(di<todayIdx()){var pm=S.planMade&&S.planMade[S.planId];if(pm&&d.getTime()<new Date(pm).setHours(0,0,0,0))return 'plan';return 'miss'}
   if(di===todayIdx())return 'today';
   return 'plan';
 }
@@ -7603,7 +7624,7 @@ function renderSchedImport(){
         else main='<label class="vh-only" for="si-'+d+'">Workout for '+DAYN[d]+'</label><select id="si-'+d+'" data-si="'+d+'">'+siOpts(e.kind==='match'?e.id:e.sel||'',e.kind==='none'?e.label:'')+'</select>'+(e.kind==='none'&&e.sel==='__new'?'<label class="rnm sm" for="sin-'+d+'"><span class="small muted">New workout name</span><input id="sin-'+d+'" class="rnm-in" data-sin="'+d+'" maxlength="60" value="'+esc(siClean(e.label)||e.label)+'" autocomplete="off"><span class="rnm-ic" aria-hidden="true">✎</span></label>':e.kind==='none'?'<div class="small muted">No workout called “'+esc(e.label)+'”. Pick one, or leave it as rest.</div>':e.kind==='match'&&siNorm(wById(e.id).name)!==siNorm(e.label)?'<div class="small muted">Matched “'+esc(e.label)+'”</div>':'');
         return '<li class="dayrow"><div class="dayname"><b>'+DAYN[d]+'</b></div><div class="daymain">'+main+'</div></li>'}).join('')+'</ul>'
         +(o.skipped.length?'<p class="small muted">Skipped: '+o.skipped.map(esc).join('; ')+'</p>':'')
-        +'<div class="row"><button class="btn primary" data-act="siapply">Use this for '+esc(schedName())+'</button><button class="btn sm" data-act="siclear">Cancel</button></div></div>';
+        +'<div class="row"><button class="btn primary" data-act="siapply">'+esc(smSaveLabel())+'</button><button class="btn sm" data-act="siclear">Cancel</button></div></div>';
     }
   }
   var out=$('#si-out');if(out.dataset.h!==h){out.dataset.h=h;out.innerHTML=h}
@@ -7620,13 +7641,41 @@ function dayXHtml(di,ti,opts){var X=dayX(S.planId,di),h='';
   else if(X.length<4)h+='<button type="button" class="btn sm dayxadd" data-act="dpkopen" data-d="'+di+'" data-k="x">+ Another workout this day</button>';
   return h}
 var SCH_EDIT=false;
+/* One place to make a schedule. "Add a schedule", AI and import from text used to be three
+   separate cards that saved in different ways (AI always added a new schedule, import overwrote the one
+   on screen). Now they are three ways inside one Make a schedule card, with one Save to choice. */
+var SMK={open:false,to:'new',m:'hand'};
+function smCanNew(){return schedList().length<schedMax()}
+function smTo(){var L=schedList();if(SMK.to!=='new'&&L.indexOf(SMK.to)<0)SMK.to='new';if(SMK.to==='new'&&!smCanNew()&&L.length)SMK.to=L.indexOf(S.planId)>-1?S.planId:L[0];return SMK.to}
+function smOn(){return S.useSched!==false&&(SMK.open||!schedList().length)}
+function smOpen(to){SMK.open=true;SMK.to=to||'new';smTo();SHA=null;S.siRes=null}
+function smDone(){SMK.open=false;SMK.to='new';SCH_EDIT=false}
+/* Where Save goes: an existing schedule's id, or null for a new one */
+function smRep(){if(!smOn())return null;var t=smTo();return t==='new'?null:t}
+function smSaveLabel(){var r=smRep();return r?'Replace '+schedName(r):'Save as a new schedule'}
+function smRender(){
+  var mk=$('#sh-make'),ai=$('#sh-ai'),im=$('#sh-imp'),wk=$('#sh-week');if(!wk||!ai||!im)return;
+  if(!mk){mk=document.createElement('div');mk.id='sh-make';mk.className='card stack';mk.innerHTML='<div id="smk-top"></div><div id="smk-hand"></div>';wk.parentNode.insertBefore(mk,ai);mk.appendChild(ai);mk.appendChild(im)}
+  ai.classList.remove('card');im.classList.remove('card');
+  var on=smOn();mk.hidden=!on;if(!on)return;
+  var L=schedList(),t=smTo(),m=SMK.m;
+  var h='<div class="row spread"><div class="stack" style="gap:.2rem">'+(L.length?'':'<div class="sempty-ic smk-ic" aria-hidden="true">📅</div>')+'<h3 style="margin:0">'+(L.length?(t==='new'?'Make a new schedule':'Remake '+esc(schedName(t))):'Make your schedule')+'</h3>'+(L.length?'':'<p class="small muted" style="margin:0">Plan a workout for each day. Home follows it.'+(isPro()?'':' Free: 1 schedule. Pro: up to 3.')+'</p>')+'</div>'+(L.length?'<button type="button" class="btn sm" data-act="smclose" aria-label="Close">✕</button>':'')+'</div>'
+    +'<div class="seg smk-seg" role="tablist" aria-label="How to make it">'+[['hand','By hand'],['ai','With AI'],['text','From text']].map(function(o){return '<button type="button" class="chip" role="tab" data-act="smway" data-k="'+o[0]+'" aria-selected="'+(m===o[0])+'" aria-pressed="'+(m===o[0])+'">'+o[1]+'</button>'}).join('')+'</div>';
+  if(L.length){var opt=(smCanNew()?'<option value="new"'+(t==='new'?' selected':'')+'>New schedule</option>':'')+L.map(function(id){return '<option value="'+id+'"'+(t===id?' selected':'')+'>Replace '+esc(schedName(id))+'</option>'}).join('');
+    h+='<label class="f small muted smk-to" for="smk-to">Save to<select id="smk-to">'+opt+'</select></label>'+(!smCanNew()&&!isPro()?'<p class="small muted" style="margin:0">Free: 1 schedule. <button type="button" class="linkbtn" data-act="proopen">Pro gets up to 3</button>.</p>':'')}
+  var top=$('#smk-top');if(top.dataset.h!==h){top.dataset.h=h;top.innerHTML=h}
+  var hh=m!=='hand'?'':'<p class="small muted" style="margin:0">Choose a workout for each day of the week, or leave days as rest.</p><div class="row"><button type="button" class="btn primary" data-act="smhand">'+(t==='new'?'Start picking days':'Pick days for '+esc(schedName(t)))+'</button></div>';
+  var hd=$('#smk-hand');if(hd.dataset.h!==hh){hd.dataset.h=hh;hd.innerHTML=hh}hd.hidden=m!=='hand';
+  ai.hidden=m!=='ai';im.hidden=m!=='text';
+}
+document.addEventListener('change',function(e){if(e.target&&e.target.id==='smk-to'){SMK.to=e.target.value;try{refresh()}catch(x){}}});
 function renderSchedule(){
-  ['#sh-plans','#sh-ai','#sh-imp'].forEach(function(q){var e=$(q);if(e)e.hidden=false});
-  if(S.useSched===false){$('#sh-plans').innerHTML='';$('#sh-week').innerHTML='<h3>Schedules are off</h3><p class="muted">Turn them on to plan a workout for each day of the week.</p><div class="row"><button class="btn primary" data-act="schedon">Turn schedules on</button></div>';return}
+  ['#sh-plans','#sh-ai','#sh-imp','#sh-week'].forEach(function(q){var e=$(q);if(e)e.hidden=false});
+  if(S.useSched===false){smRender();$('#sh-plans').innerHTML='';$('#sh-week').innerHTML='<h3>Schedules are off</h3><p class="muted">Turn them on to plan a workout for each day of the week.</p><div class="row"><button class="btn primary" data-act="schedon">Turn schedules on</button></div>';return}
   var SL=schedList(),max=schedMax();
   if(!SL.length){$('#sh-plans').innerHTML='';
-    $('#sh-week').innerHTML='<div class="sempty"><div class="sempty-ic" aria-hidden="true"><svg class="sch-ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="10" width="34" height="31" rx="7" fill="color-mix(in srgb,var(--accent) 14%,transparent)" stroke="currentColor" stroke-width="2.4"/><path d="M7 19h34" stroke="currentColor" stroke-width="2.4"/><path d="M16 6v8M32 6v8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M17 30h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><rect x="13" y="25.5" width="4" height="9" rx="1.6" fill="currentColor"/><rect x="31" y="25.5" width="4" height="9" rx="1.6" fill="currentColor"/></svg></div><h3>No schedules yet</h3><p class="muted">Plan a workout for each day.</p><button class="btn primary" data-act="sadd">+ Add a schedule</button>'+(isPro()?'':'<p class="small muted">Free: 1 schedule. Pro: up to 3.</p>')+'</div>';
-    renderSchedImport();return}
+    $('#sh-week').innerHTML='<div class="sempty"><div class="sempty-ic" aria-hidden="true"><svg class="sch-ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="10" width="34" height="31" rx="7" fill="color-mix(in srgb,var(--accent) 14%,transparent)" stroke="currentColor" stroke-width="2.4"/><path d="M7 19h34" stroke="currentColor" stroke-width="2.4"/><path d="M16 6v8M32 6v8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M17 30h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><rect x="13" y="25.5" width="4" height="9" rx="1.6" fill="currentColor"/><rect x="31" y="25.5" width="4" height="9" rx="1.6" fill="currentColor"/></svg></div><h3>No schedules yet</h3><p class="muted">Plan a workout for each day.</p></div>';
+    $('#sh-week').hidden=true;renderSchedImport();smRender();return}
   $('#sh-plans').innerHTML=SL.map(function(id,ti2){
     var n=S.plans[id].filter(Boolean).length;
     return '<button class="scard" data-act="splan" data-id="'+id+'" aria-pressed="'+(S.planId===id?'true':'false')+'"><span class="sl">'+(ti2+1)+'</span><b data-sn="'+id+'">'+esc(schedName(id))+'</b><span class="mono small">'+n+(n===1?' workout':' workouts')+' a week</span></button>';
@@ -7665,11 +7714,11 @@ function renderSchedule(){
     +'<div class="sch-prog"><span class="mono small">'+done+' of '+total+' done this week</span>'+bar(total?done/total*100:0,'ok')+'</div>'
     +'<ul class="dayrows'+(ed?'':' vw')+'">'+rows+'</ul>'
     +(ed?'<div class="legend"><span class="pill plan">Planned</span><span class="pill prog">In progress</span><span class="pill done">Done</span><span class="pill miss">Not done</span><span class="pill rest">Rest</span></div>'
-    +'<div class="row spread"><p class="small muted">Pick a workout for each day, or leave it as a rest day.</p><div class="row"><button class="btn sm" data-act="sreset">Clear days</button><button class="btn sm" data-act="sdel">'+(S.sdelAsk===S.planId?'Tap again to delete':'Delete schedule')+'</button></div></div>':'');
+    +'<div class="row spread"><p class="small muted">Pick a workout for each day, or leave it as a rest day.</p><div class="row"><button class="btn sm" data-act="smake" data-to="'+S.planId+'">Remake with AI or text</button><button class="btn sm" data-act="sreset">Clear days</button><button class="btn sm" data-act="sdel">'+(S.sdelAsk===S.planId?'Tap again to delete':'Delete schedule')+'</button></div></div>':'');
   $('#sh-week').innerHTML=h;
   renderSchedImport();
   /* Version 208: with a plan in use, keep the page about the plan. The schedule picker (when there's only one), AI and import come back in Edit */
-  var sp=$('#sh-plans');if(sp)sp.hidden=!ed&&SL.length<2;['#sh-ai','#sh-imp'].forEach(function(q){var e=$(q);if(e)e.hidden=!ed});
+  var sp=$('#sh-plans');if(sp)sp.hidden=!ed&&SL.length<2&&!smOn();smRender();
 }
 
 /* history */
@@ -7848,7 +7897,7 @@ function renderSession(){
     h+='<div class="card stack">'+pwk.ex.map(function(e,i){
       var d=S.pd[i]||{},kind=exKind(e[0],e[1]),last=lastTop(pwk.id,i,kind),lift=rows.indexOf(i)>-1;
       var sv=d.s!=null?d.s:setTarget(e[1]),rv=d.r!=null?d.r:repTarget(kind,e[1]);
-      return '<div class="ex exb"><div class="exh"><div><b>'+esc(e[0])+'</b>'+howI(e[0])+'<div class="small muted">'+esc(e[1])+'</div>'+howHtml(e[0])+'</div></div><div class="setform">'
+      return '<div class="ex exb"><div class="exh"><div><b>'+esc(e[0])+'</b>'+howI(e[0])+'<div class="small muted">'+esc(e[1])+'</div>'+(last?'<div class="small exlast">Last time: '+esc(last)+'</div>':'')+howHtml(e[0])+'</div></div><div class="setform">'
         +'<label class="f small muted" for="ps-'+i+'">Sets<input type="number" inputmode="numeric" min="1" max="20" step="1" id="ps-'+i+'" value="'+esc(String(sv))+'"></label>'
         +'<label class="f small muted" for="pr-'+i+'">'+KLAB[kind]+'<input type="number" inputmode="numeric" min="0" step="1" id="pr-'+i+'" value="'+esc(String(rv))+'" placeholder="0"></label>'
         +(lift?'<label class="f small muted" for="pw-'+i+'">Weight ('+S.units+')<input type="number" inputmode="decimal" min="0" step="any" id="pw-'+i+'" value="'+esc(d.v||'')+'" placeholder="0"></label><label class="check" for="pb-'+i+'"><input type="checkbox" id="pb-'+i+'"'+(d.b?' checked':'')+'> Bodyweight</label>':'')
@@ -7870,7 +7919,7 @@ function renderSession(){
         +'<button class="fxlog" data-act="setadd" data-i="'+i+'">'+(done?'Log extra set':'Log set '+(logged.length+1))+'</button>';
       var m=muOf(e[0])[0].map(function(x){return MUS[x]}).join(' · ');
       return '<section class="wslide fxs" data-i="'+i+'" style="--ac:'+ac+'" aria-label="Exercise '+(i+1)+' of '+n+': '+esc(e[0])+'">'
-        +'<div class="fxhead"><div><p class="wtag">'+(i+1)+' of '+n+'</p><h3 class="wname">'+esc(e[0])+howI(e[0])+'</h3><p class="fxrx">'+esc(e[1])+'</p>'+(m?'<p class="fxmu">'+esc(m)+'</p>':'')+'</div>'+ring+'</div>'
+        +'<div class="fxhead"><div><p class="wtag">'+(i+1)+' of '+n+'</p><h3 class="wname">'+esc(e[0])+howI(e[0])+'</h3><p class="fxrx">'+esc(e[1])+'</p>'+(prev?'<p class="fxmu fxlast">Last time: '+esc(prev)+'</p>':'')+(m?'<p class="fxmu">'+esc(m)+'</p>':'')+'</div>'+ring+'</div>'
         +(state!=='ok'?'<p class="fxwarn">'+exBadge(state)+' '+(state==='modify'?'Lower the load and stop at pain 3.':'Swap: '+esc(ALT[e[0]]||'skip it for now')+'.')+'</p>':'')
         +howHtml(e[0])
         +(sl?'<ul class="fxsets">'+sl+'</ul>':'')
@@ -8703,12 +8752,12 @@ var ACT={
   shaxdel:function(b){if(!SHA)return;shaPull();SHA.np=true;var L=SHA.days[+b.dataset.i],d=L&&L[+b.dataset.j];if(!d)return;d.items.splice(+b.dataset.k,1);if(!d.items.length){L.splice(+b.dataset.j,1);if(!L.length)SHA.days[+b.dataset.i]=null}},
   shawdel:function(b){if(!SHA)return;shaPull();SHA.np=true;var L=SHA.days[+b.dataset.i];if(!L)return;L.splice(+b.dataset.j,1);if(!L.length)SHA.days[+b.dataset.i]=null},
   shapd:function(b){var k=b.dataset.k;if((k==='2'||k==='3')&&!isPro()){proOpen('multi');return}S.shaPerDay=k},
-  shasave:function(){if(!SHA)return;var L=schedList();if(L.length>=schedMax()){toast('You already have '+schedMax()+' schedules. Delete one first.');return}
-    shaPull();var nm=(SHA.name||'').trim().slice(0,40)||'My AI schedule',id=schedAdd();if(!id){toast('Couldn\'t add a schedule.');return}
-    shaPull();S.planNames[id]=nm;SHA.days.forEach(function(L,i){if(!L||!L.length){S.plans[id][i]=null;dayXSet(id,i,[]);return}
+  shasave:function(){if(!SHA)return;var L=schedList(),rp=smRep();if(!rp&&L.length>=schedMax()){toast('You already have '+schedMax()+' schedule'+(schedMax()===1?'':'s')+'. Pick one to replace.');return}
+    shaPull();var nm=(SHA.name||'').trim().slice(0,40)||'My AI schedule',id=rp||schedAdd();if(!id){toast('Couldn\'t add a schedule.');return}
+    shaPull();if(rp){planMadeNow(id);if(S.plansX)delete S.plansX[id]}S.planNames[id]=nm;SHA.days.forEach(function(L,i){if(!L||!L.length){S.plans[id][i]=null;dayXSet(id,i,[]);return}
       var ids=L.map(function(d){var wid='c'+(uid++);S.customW.push({id:wid,name:d.name,mins:d.mins,level:LVLNAME[S.aiLvl]||'Custom',cat:'custom',eq:['bodyweight'],focus:'Built by AI',pl:'strength',ex:d.items.map(function(x){return [x.name,x.rx]})});return wid});
       S.plans[id][i]=ids[0];dayXSet(id,i,isPro()?ids.slice(1):[])});
-    S.planId=id;syncSched();SHA=null;toast('"'+nm+'" is saved and selected.',{title:'Schedule saved',icon:'📅',kind:'ok'})},
+    S.planId=id;syncSched();SHA=null;smDone();toast('"'+nm+'" is saved and selected.',{title:'Schedule saved',icon:'📅',kind:'ok'})},
   ailvl:function(b){S.aiLvl=b.dataset.k},
   aimins:function(b){S.aiMins=+b.dataset.m},
   mklvl:function(b){var k=b.dataset.k,t=MK&&MK.ask,ti=MK&&MK.title;if(!t||!AILVL[k])return;mkWorkout(t,ti,k)},
@@ -8988,7 +9037,7 @@ var ACT={
   impup:function(b){var c=$('#'+b.dataset.k+'-up');if(c){c.value='';c.click()}},
   sisample:function(){$('#si-text').value=SI_SAMPLE;S.siRes=siParse(SI_SAMPLE)},
   siclear:function(){S.siRes=null},
-  siapply:function(){var o=S.siRes;if(!o)return;if(!schedList().length&&!schedAdd())return;var made=0,set=0,plan=S.plans[S.planId].slice(),mk={};
+  siapply:function(){var o=S.siRes;if(!o)return;var rp=smRep();if(rp)S.planId=rp;else if(smOn()||!schedList().length){if(!schedAdd()){toast('You already have '+schedMax()+' schedule'+(schedMax()===1?'':'s')+'. Pick one to replace.');return}}var made=0,set=0,plan=S.plans[S.planId].slice(),mk={};
     o.days.forEach(function(e,d){if(!e)return;
       if(e.kind==='new'){var nin=$('#sin-'+d),nm0=(nin&&nin.value.trim())||e.name,key=nm0+'|'+JSON.stringify(e.items);if(!mk[key]){var id='c'+(uid++);S.customW.push({id:id,name:tidyName(nm0,'Imported workout').slice(0,60),mins:e.mins||Math.max(10,e.items.length*6),level:'Imported',cat:'custom',eq:['bodyweight'],focus:'Imported',pl:'strength',ex:e.items.map(function(i){return [i.name,i.rx]})});mk[key]=id;made++}plan[d]=mk[key]}
       else if(e.kind==='rest')plan[d]=null;
@@ -8998,10 +9047,14 @@ var ACT={
           plan[d]=mk[key2]}
         else plan[d]=v||null}
       set++});
-    S.plans[S.planId]=plan;var snm=$('#si-name')?$('#si-name').value.trim():(o.name||'');if(snm)S.planNames[S.planId]=snm.slice(0,30);syncSched();S.siRes=null;$('#si-text').value='';
-    toast('Imported '+set+' day'+(set===1?'':'s')+' into '+schedName()+(made?', with '+made+' new workout'+(made===1?'':'s'):'')+'.')},
+    if(rp)planMadeNow(S.planId);S.plans[S.planId]=plan;var snm=$('#si-name')?$('#si-name').value.trim():(o.name||'');if(snm)S.planNames[S.planId]=snm.slice(0,30);syncSched();S.siRes=null;$('#si-text').value='';
+    smDone();toast('Imported '+set+' day'+(set===1?'':'s')+' into '+schedName()+(made?', with '+made+' new workout'+(made===1?'':'s'):'')+'.')},
   sreset:function(){S.plans[S.planId]=[null,null,null,null,null,null,null];if(S.plansX)delete S.plansX[S.planId];syncSched();toast('Schedule cleared.')},
-  sadd:function(){var L=schedList();if(L.length>=schedMax()){toast(isPro()?'You have the most schedules: 3.':'Free accounts get 1 schedule. Pro gets up to 3.');return}schedAdd();toast('Added a schedule. Pick a workout for each day.')},
+  sadd:function(){var L=schedList();if(L.length>=schedMax()){toast(isPro()?'You have the most schedules: 3.':'Free accounts get 1 schedule. Pro gets up to 3.');return}smOpen('new');SCH_EDIT=false;setTimeout(function(){var m=$('#sh-make');if(m)m.scrollIntoView({block:'start',behavior:'smooth'})},60)},
+  smake:function(b){smOpen(b.dataset.to||'new');SCH_EDIT=false;setTimeout(function(){var m=$('#sh-make');if(m)m.scrollIntoView({block:'start',behavior:'smooth'})},60)},
+  smclose:function(){smDone();SHA=null;S.siRes=null},
+  smway:function(b){SMK.m=b.dataset.k},
+  smhand:function(){var t=smTo();if(t==='new'){if(!schedAdd()){toast('You already have '+schedMax()+' schedule'+(schedMax()===1?'':'s')+'. Pick one to replace.');return}}else S.planId=t;smDone();SCH_EDIT=true;toast('Tap a day to pick its workout.')},
   sdel:function(){var id=S.planId;if(S.sdelAsk!==id){S.sdelAsk=id;setTimeout(function(){if(S.sdelAsk===id){S.sdelAsk=null;refresh()}},4000);return}
     S.sdelAsk=null;var nm=schedName(id);S.plans[id]=[null,null,null,null,null,null,null];S.planNames[id]='';S.schedList=schedList().filter(function(x){return x!==id});S.planId=S.schedList[0]||'S1';syncSched();toast('Deleted '+nm+'.')},
   hfilter:function(b){S.hf=b.dataset.k},
@@ -9049,7 +9102,8 @@ var ACT={
     var a=S.sess;
     if(a){toast('A session is already running. Finish or cancel it first.');location.hash='session';return}
     var w=wById(b.dataset.id);if(!w)return;
-    S.prep={wid:w.id};S.pd={};S.restPick=S.restDef;w.ex.forEach(function(x,i){if(x[2]>0)S.pd[i]={v:String(convW(x[2],x[3])),b:false}});location.hash='session';
+    S.prep={wid:w.id};S.pd={};S.restPick=S.restDef;var lr=wRows(w);w.ex.forEach(function(x,i){if(x[2]>0){S.pd[i]={v:String(convW(x[2],x[3])),b:false};return}
+      var l=lr.indexOf(i)>-1&&lastSet(w.id,i);if(l&&l.s.w>0)S.pd[i]={v:String(convW(l.s.w,l.unit)),b:false}});location.hash='session';
   },
   pstart:function(){try{var fo=fxHintGet();if(!fo.seen){fo.n=(fo.n||0)+1;fxHintSet(fo)}}catch(e){}
     var w=S.prep&&wById(S.prep.wid);if(!w)return;
