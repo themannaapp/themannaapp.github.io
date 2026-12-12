@@ -145,7 +145,7 @@ function allowedOrigin(req) {
   if (!o) return true; // same-origin requests from some browsers omit it
   try {
     const h = new URL(o).hostname;
-    return h === req.headers.host?.split(':')[0] || h.endsWith('.vercel.app') && h.startsWith('manna') || h === 'fimstqrs.github.io' || h === 'themannaapp.github.io' || h === 'localhost' || h === '127.0.0.1';
+    return h === req.headers.host?.split(':')[0] || h.endsWith('.vercel.app') && (h.startsWith('manna') || h === 'themannaapp.vercel.app') || h === 'fimstqrs.github.io' || h === 'themannaapp.github.io' || h === 'localhost' || h === '127.0.0.1';
   } catch { return false; }
 }
 
