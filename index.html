@@ -11675,6 +11675,8 @@ html body:not(#_) #v-workouts .wcard>.wmeta .lvl{transform:scale(.92);transform-
 html body:not(#_) #v-workouts .wcard>.wmu{grid-area:mu;font-size:.82rem;line-height:1.3}
 html body:not(#_) #v-workouts .wcard .weq{color:var(--muted)}
 html body:not(#_) #v-workouts .wcard[hidden]{display:none!important}
+html body:not(#_) #v-workouts .wcwrap>.wcard{padding-right:3rem}
+html body:not(#_) #v-workouts .wcwrap[hidden]{display:none!important}
 /* template grid: two columns on desktop, single on phone */
 @media (min-width:861px){html body:not(#_) #v-workouts #w-grid,html body:not(#_) #v-workouts #w-sres .wgrid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))!important}}
 /* difficulty filter and result count */
@@ -11695,6 +11697,7 @@ html body:not(#_) #w-saved .wfirst p{margin:0}
 /* preview: the workout comes first, streak steps aside */
 html body:not(#_) #v-workouts:has(#w-cur:not([hidden])) #w-streak{display:none}
 html body:not(#_) #w-detail .wexn{white-space:nowrap}
+@media (max-width:860px){html body:not(#_) #w-detail>.wdet{order:2}html body:not(#_) #w-detail>.wadd{order:3}}
 </style>
 <script>/* 1.1 Workouts browsing */
 (function(){
