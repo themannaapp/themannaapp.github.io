@@ -7513,26 +7513,32 @@ function renderWorkouts(){
 function guessRx(n){if(/plank|hold|stretch|pose|wall sit|dog$/i.test(n))return '3×30 s';if(/run|walk|cycl|swim|jog|ride|hike|game/i.test(n))return '20 min';return '3×10'}
 function renderEditor(){
   var el=$('#w-edit'),e=S.edit;el.hidden=!e;
-  if(!e){el.innerHTML='';return}
+  if(!e){el.innerHTML='';el.dataset.h='';return}
   var h='<div class="row spread"><h3>'+(e.blank?'Create a workout':e.id?'Edit your workout':'Make it your own')+'</h3><span class="badge">'+(e.id?'Editing your copy':'Saves as a new workout')+'</span></div>';
-  h+='<div class="grid2"><label class="f" for="we-name">Name<input type="text" id="we-name" maxlength="60" value="'+esc(e.name)+'" placeholder="Like Monday upper body" enterkeyhint="done" autocomplete="off"></label><label class="f" for="we-mins">Minutes<input type="number" id="we-mins" min="5" max="180" inputmode="numeric" value="'+e.mins+'"></label></div>';
-  h+='<div class="grid2"><label class="f" for="we-lv">Level<select id="we-lv">'+['Beginner','Intermediate','Advanced'].map(function(l){return '<option'+(e.level===l?' selected':'')+'>'+l+'</option>'}).join('')+'</select></label><label class="f" for="we-focus">Focus<input type="text" id="we-focus" maxlength="60" value="'+esc(e.focus||'')+'" enterkeyhint="done" autocomplete="off"></label></div>';
-  h+='<p class="eyebrow" style="margin-top:.4rem">Exercises</p>'+(e.ex.length?'':'<p class="small muted">No exercises yet.</p>');
-  h+='<div>'+e.ex.map(function(x,i){var sr=rxSplit(x[1]),wt=x[2]>0?convW(x[2],x[3]):'';return '<div class="erow erow2">'+'<label class="f small muted ename" for="we-n-'+i+'">Exercise<input type="text" id="we-n-'+i+'" list="exlist" maxlength="50" value="'+esc(x[0])+'" enterkeyhint="done" autocomplete="off"></label>'+'<label class="f small muted" for="we-s-'+i+'">Sets<input type="number" id="we-s-'+i+'" min="1" max="20" inputmode="numeric" value="'+esc(sr[0])+'" placeholder="–"></label>'+'<label class="f small muted" for="we-r-'+i+'">Reps or time<input type="text" id="we-r-'+i+'" maxlength="20" value="'+esc(sr[1])+'" placeholder="10 or 30 s" enterkeyhint="done" autocomplete="off"></label>'+'<label class="f small muted" for="we-w-'+i+'">Weight ('+S.units+')<input type="number" id="we-w-'+i+'" min="0" step="any" inputmode="decimal" value="'+esc(String(wt))+'" placeholder="None"></label>'+'<span class="row erbtn" style="gap:.3rem"><button class="btn sm" data-act="weup" data-i="'+i+'" aria-label="Move '+esc(x[0])+' up">↑</button><button class="btn sm" data-act="wedn" data-i="'+i+'" aria-label="Move '+esc(x[0])+' down">↓</button><button class="btn sm" data-act="werm" data-i="'+i+'" aria-label="Remove '+esc(x[0])+'">Remove</button></span></div>'}).join('')+'</div>';
-  h+='<div class="erow"><label class="f small muted" for="we-add">Add an exercise<input type="text" id="we-add" list="exlist" placeholder="Start typing, for example Push-ups" enterkeyhint="done" autocomplete="off"></label><span></span><button class="btn sm" data-act="weadd">Add</button></div>';
+  h+='<div class="grid2"><label class="f" for="we-name">Name<input type="text" id="we-name" maxlength="60" value="'+esc(e.name)+'" placeholder="Like Monday upper body" enterkeyhint="done" autocomplete="off"></label><label class="f" for="we-mins">Minutes<input type="number" id="we-mins" min="5" max="180" step="5" inputmode="numeric" value="'+e.mins+'" aria-describedby="we-mins-h"><span class="small muted wehint" id="we-mins-h">5 to 180</span></label></div>';
+  h+='<div class="grid2"><label class="f" for="we-lv">Level<select id="we-lv">'+['Beginner','Intermediate','Advanced'].map(function(l){return '<option'+(e.level===l?' selected':'')+'>'+l+'</option>'}).join('')+'</select></label><label class="f" for="we-focus">Focus <span class="small muted">(optional)</span><input type="text" id="we-focus" maxlength="60" value="'+esc(e.focus||'')+'" placeholder="Like chest and arms" enterkeyhint="done" autocomplete="off"></label></div>';
+  var rs=typeof e.rest==='number'?e.rest:-1;h+='<label class="f" for="we-rest">Rest between sets<select id="we-rest"><option value="-1"'+(rs<0?' selected':'')+'>Your usual ('+(S.restDef?restLabel(S.restDef):'no rest')+')</option>'+[0,30,60,90,120,180].map(function(r){return '<option value="'+r+'"'+(rs===r?' selected':'')+'>'+(r?restLabel(r):'No rest')+'</option>'}).join('')+'</select></label>';
+  h+='<div class="row spread wehead"><p class="eyebrow" style="margin:.4rem 0 0">Exercises'+(e.ex.length?' <span class="wecount">'+e.ex.length+'</span>':'')+'</p></div>'+(e.ex.length?'':'<p class="small muted weempty">No exercises yet. Add your first one below.</p>');
+  h+='<div>'+e.ex.map(function(x,i){var sr=rxSplit(x[1]),wt=x[2]>0?convW(x[2],x[3]):'';return '<div class="erow erow2">'+'<label class="f small muted ename" for="we-n-'+i+'"><span><b class="wenum" aria-hidden="true">'+(i+1)+'</b>Exercise '+(i+1)+'</span><input type="text" id="we-n-'+i+'" list="exlist" maxlength="50" value="'+esc(x[0])+'" enterkeyhint="done" autocomplete="off"></label>'+'<label class="f small muted" for="we-s-'+i+'">Sets<input type="number" id="we-s-'+i+'" min="1" max="20" inputmode="numeric" value="'+esc(sr[0])+'" placeholder="1"></label>'+'<label class="f small muted" for="we-r-'+i+'">Reps or time<input type="text" id="we-r-'+i+'" maxlength="20" value="'+esc(sr[1])+'" placeholder="10 or 30 s" enterkeyhint="done" autocomplete="off"></label>'+'<label class="f small muted" for="we-w-'+i+'">Weight ('+S.units+')<input type="number" id="we-w-'+i+'" min="0" step="any" inputmode="decimal" value="'+esc(String(wt))+'" placeholder="None"></label>'+'<span class="row erbtn" style="gap:.3rem"><button class="btn sm" data-act="weup" data-i="'+i+'" aria-label="Move '+esc(x[0])+' up"'+(i?'':' disabled')+'>↑</button><button class="btn sm" data-act="wedn" data-i="'+i+'" aria-label="Move '+esc(x[0])+' down"'+(i<e.ex.length-1?'':' disabled')+'>↓</button><button class="btn sm" data-act="wedup" data-i="'+i+'" aria-label="Duplicate '+esc(x[0])+'" title="Duplicate">⧉</button><button class="btn sm" data-act="werm" data-i="'+i+'" aria-label="Remove '+esc(x[0])+'">Remove</button></span></div>'}).join('')+'</div>';
+  h+='<div class="erow"><label class="f small muted" for="we-add">Add an exercise<input type="text" id="we-add" list="exlist" placeholder="Start typing, for example Push-ups" enterkeyhint="go" autocomplete="off"></label><span></span><button class="btn sm" data-act="weadd">Add</button></div>';
   h+='<datalist id="exlist">'+Object.keys(EXM).sort().map(function(n){return '<option value="'+esc(n)+'">'}).join('')+'</datalist>';
-  h+='<div class="row"><button class="btn primary" data-act="wesave">Save workout</button><button class="btn" data-act="wecancel">Cancel</button></div>';
-  el.innerHTML=h;
+  h+='<div class="row webar"><button class="btn primary" data-act="wesave">Save workout</button><button class="btn" data-act="wecancel">Cancel</button></div>';
+  /* only rebuild when something changed, so a background refresh never wipes what you are typing */
+  if(el.dataset.h===h&&el.firstChild)return;el.dataset.h=h;el.innerHTML=h;
+  if(!e._o){syncEdit();e._o=edSig(e)}
 }
+function edSig(e){return JSON.stringify([e.name,e.mins,e.level,e.focus||'',e.rest,e.ex])}
+/* Enter in "Add an exercise" adds it straight away */
+document.addEventListener('keydown',function(ev){var t=ev.target;if(ev.key!=='Enter'||ev.isComposing||!t||t.id!=='we-add'||!S.edit)return;ev.preventDefault();ACT.weadd();refresh()});
 /* "3×10" <-> sets and reps; weight stored with the units it was typed in */
 function rxSplit(r){var m=/^\s*(\d+)\s*[×xX*]\s*(.+)$/.exec(r||'');return m?[m[1],m[2].trim()]:['',(r||'').trim()]}
 function rxJoin(sets,reps){reps=(reps||'').trim()||'10';var n=parseInt(sets,10);return n>0?n+'×'+reps:reps}
 function convW(v,u){if(!(v>0))return '';if(!u||u===S.units)return v;var r=S.units==='lb'?v*2.20462:v/2.20462;return Math.round(r*2)/2}
 function syncEdit(){
   var e=S.edit;if(!e||!$('#we-name'))return;
-  e.name=$('#we-name').value;var m=parseInt($('#we-mins').value,10);if(m>0)e.mins=m;if($('#we-lv'))e.level=$('#we-lv').value;if($('#we-focus'))e.focus=$('#we-focus').value.trim();
-  e.ex.forEach(function(x,i){var a=$('#we-n-'+i),b=$('#we-r-'+i),c=$('#we-s-'+i),d=$('#we-w-'+i);if(a)x[0]=a.value.trim();if(b)x[1]=rxJoin(c?c.value:'',b.value);
-    if(d){var wv=parseFloat(d.value);if(wv>0){x[2]=Math.round(wv*100)/100;x[3]=S.units}else{x.length=2}}});
+  e.name=$('#we-name').value;var m=parseInt($('#we-mins').value,10);if(m>0)e.mins=Math.min(180,Math.max(5,m));if($('#we-rest')){var rv=parseInt($('#we-rest').value,10);if(rv>=0)e.rest=rv;else delete e.rest}if($('#we-lv'))e.level=$('#we-lv').value;if($('#we-focus'))e.focus=$('#we-focus').value.trim();
+  e.ex.forEach(function(x,i){var a=$('#we-n-'+i),b=$('#we-r-'+i),c=$('#we-s-'+i),d=$('#we-w-'+i);if(a)x[0]=a.value.trim();if(b){var sn=c?parseInt(c.value,10):NaN;x[1]=rxJoin(sn>0?Math.min(20,sn):'',b.value)}
+    if(d){var wv=parseFloat(d.value);if(wv>0){x[2]=Math.round(Math.min(wv,2000)*100)/100;x[3]=S.units}else{x.length=2}}});
 }
 
 /* schedule */
@@ -8984,7 +8990,7 @@ var ACT={
   },
   wsave:function(b){var id=b.dataset.id,i=S.savedW.indexOf(id);if(i>-1){S.savedW.splice(i,1);toast('Removed from saved workouts.')}else{S.savedW.unshift(id);toast('Saved. Find it under Saved workouts.')}},
   wnext:function(){var q=wseq(),i=q.indexOf(S.wz);S.wz=q[Math.min(q.length-1,i+1)];window.scrollTo(0,0)},
-  wback:function(){var q=wseq(),i=q.indexOf(S.wz);S.wz=i>0?q[i-1]:(S.wz>3?3:0);window.scrollTo(0,0)},
+  wback:function(){if(S.edit&&S.wz===4){ACT.wecancel();window.scrollTo(0,0);return}var q=wseq(),i=q.indexOf(S.wz);S.wz=i>0?q[i-1]:(S.wz>3?3:0);window.scrollTo(0,0)},
   wclr:function(b){var k=+b.dataset.s;if(k===0)S.wf.cat='all';else if(k===1)S.wf.access='all';else if(k===2)S.wf.mu='all';ACT.wgo(b)},
   wacc:function(b){S.wf.access=b.dataset.k},
   aifocus:function(){var t=$('#ai-text');if(t){t.scrollIntoView({behavior:'smooth',block:'center'});t.focus({preventScroll:true})}},
@@ -8994,13 +9000,16 @@ var ACT={
   wsched:function(b){var L=schedList();if(!L.length&&!schedAdd()){toast('Add a schedule first.');return}var pid=$('#w-plan')&&L.indexOf($('#w-plan').value)>-1?$('#w-plan').value:S.planId;S.addPlan=pid;S.plans[pid][S.addDay]=b.dataset.id;syncSched();toast('Added to '+schedName(pid)+' on '+DAYN[S.addDay]+'.')},
   wedit:function(b){
     var w=wById(b.dataset.id);if(!w)return;var mine=w.cat==='custom';
-    S.edit={id:mine?w.id:null,name:mine?w.name:w.name+' (my version)',mins:w.mins,level:w.level==='Custom'?'Intermediate':w.level,focus:w.focus||'',cat:w.cat,pl:w.pl,eq:w.eq,focus:w.focus,ex:w.ex.map(function(x){return x.slice()}),back:S.wz};window.scrollTo(0,0)
+    S.edit={id:mine?w.id:null,name:mine?w.name:w.name+' (my version)',mins:w.mins,level:w.level==='Custom'?'Intermediate':w.level,focus:w.focus||'',cat:w.cat,pl:w.pl,eq:w.eq,focus:w.focus,rest:mine&&typeof w.rest==='number'?w.rest:undefined,ex:w.ex.map(function(x){return x.slice()}),back:S.wz};window.scrollTo(0,0)
   },
-  weadd:function(){syncEdit();var v=($('#we-add').value||'').trim();if(!v){toast('Type an exercise name first.');return}S.edit.ex.push([v,guessRx(v)])},
-  werm:function(b){syncEdit();S.edit.ex.splice(parseInt(b.dataset.i,10),1)},
+  weadd:function(){syncEdit();var v=($('#we-add').value||'').trim();if(!v){toast('Type an exercise name first.');var a=$('#we-add');if(a)a.focus();return}S.edit.ex.push([v.charAt(0).toUpperCase()+v.slice(1),guessRx(v)]);setTimeout(function(){var a=$('#we-add');if(a){a.value='';a.focus({preventScroll:true})}},0)},
+  werm:function(b){syncEdit();var ed=S.edit,i=parseInt(b.dataset.i,10),it=ed.ex.splice(i,1)[0];if(!it)return;
+    toast('Removed '+(it[0]||'the exercise')+'.',{action:{label:'Undo',fn:function(){if(S.edit!==ed)return;syncEdit();ed.ex.splice(Math.min(i,ed.ex.length),0,it);refresh()}}})},
+  wedup:function(b){syncEdit();var i=parseInt(b.dataset.i,10),a=S.edit.ex;if(a[i])a.splice(i+1,0,a[i].slice())},
   weup:function(b){syncEdit();var i=parseInt(b.dataset.i,10),a=S.edit.ex;if(i>0){var t=a[i];a[i]=a[i-1];a[i-1]=t}},
   wedn:function(b){syncEdit();var i=parseInt(b.dataset.i,10),a=S.edit.ex;if(i<a.length-1){var t=a[i];a[i]=a[i+1];a[i+1]=t}},
-  wecancel:function(){var b=S.edit&&S.edit.back;S.edit=null;if(b!==undefined&&b!==4)S.wz=b},
+  wecancel:function(){syncEdit();var ed=S.edit,b=ed&&ed.back,z=S.wz,dirty=ed&&ed._o&&edSig(ed)!==ed._o;S.edit=null;if(b!==undefined&&b!==4)S.wz=b;
+    if(dirty)toast('Changes discarded.',{action:{label:'Undo',fn:function(){if(S.edit)return;S.edit=ed;S.wz=z;refresh();window.scrollTo(0,0)}}})},
   wnew:function(){S.edit={blank:true,id:null,name:'',mins:30,level:'Intermediate',focus:'',cat:'custom',pl:'strength',eq:['bodyweight'],ex:[],back:S.wz};S.wz=4;window.scrollTo(0,0)},
   wcopy:function(){var id=$('#w-copyfrom')&&$('#w-copyfrom').value;if(!id)return;var back=S.wz;ACT.wedit({dataset:{id:id}});S.selW=id;S.wz=4;S.edit.back=back},
   wbuildhand:function(){var ml=muList(S.wf.mu),nm=!ml.length?'My workout':ml.length<3?muNames(S.wf.mu)+' workout':MUS[ml[0]]+', '+MUS[ml[1]]+' and more';S.edit={blank:true,id:null,name:nm.slice(0,40),mins:30,level:'Intermediate',focus:S.wf.mu!=='all'?muNames(S.wf.mu):'',cat:'custom',pl:'strength',eq:['bodyweight'],ex:[],back:S.wz};S.wz=4;window.scrollTo(0,0)},
@@ -9014,20 +9023,25 @@ var ACT={
   wesave:function(){if(S.edit&&!S.edit.id&&!proRoutineOk())return;
     syncEdit();var e=S.edit;if(!e)return;
     var ex=e.ex.filter(function(x){return x[0]});
-    if(!e.name.trim()){toast('Give the workout a name.');return}
-    if(!ex.length){toast('Add at least one exercise.');return}
-    var id=e.id||'c'+(uid++),obj={id:id,name:e.name.trim(),cat:'custom',mins:e.mins,level:e.level||'Intermediate',eq:Array.isArray(e.eq)?e.eq:['bodyweight'],focus:e.focus||('Customized from '+(CATS[e.cat]||'library').toLowerCase()),pl:e.pl||'strength',ex:ex.map(function(x){var o=[x[0],x[1]||'3×10'];if(x[2]>0){o.push(x[2],x[3]||S.units)}return o})};
+    var bad=function(sel){var n=$(sel);if(n){n.setAttribute('aria-invalid','true');n.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(function(){n.focus({preventScroll:true})},250);n.addEventListener('input',function(){n.removeAttribute('aria-invalid')},{once:true})}};
+    if(!e.name.trim()){toast('Give the workout a name.',{kind:'warn'});bad('#we-name');return}
+    if(!ex.length){var ad=$('#we-add');if(ad&&ad.value.trim()){ACT.weadd();syncEdit();ex=e.ex.filter(function(x){return x[0]})}}
+    if(!ex.length){toast('Add at least one exercise.',{kind:'warn'});bad('#we-add');return}
+    var id=e.id||'c'+(uid++),obj={id:id,name:e.name.trim(),cat:'custom',mins:e.mins,level:e.level||'Intermediate',eq:Array.isArray(e.eq)?e.eq:['bodyweight'],focus:e.focus||('Customized from '+(CATS[e.cat]||'library').toLowerCase()),pl:e.pl||'strength',ex:ex.map(function(x){var o=[x[0],x[1]||'3×10'];if(x[2]>0){o.push(x[2],x[3]||S.units)}return o})};if(typeof e.rest==='number')obj.rest=e.rest;
     var at=-1;S.customW.forEach(function(w,i){if(w.id===id)at=i});
     if(at>-1)S.customW[at]=obj;else S.customW.push(obj);
     S.selW=id;S.wz=4;S.edit=null;S.wf.cat='all';S.wf.mu='all';syncSched();toast('Saved. It\'s in your saved workouts.');
   },
   wdelask:function(b){var id=b.dataset.id;clearTimeout(ACT.wdelask.t);
     if(WDELARM!==id){WDELARM=id;ACT.wdelask.t=setTimeout(function(){WDELARM=null;refresh()},3000);return}
-    WDELARM=null;var w=wById(id);ACT.wdel(b);toast('Deleted '+(w?w.name:'the routine')+'.')},
-  wdel:function(b){
+    WDELARM=null;var w=wById(id),ci=S.customW.indexOf(w),si=(S.savedW||[]).indexOf(id),pl=JSON.stringify(S.plans),px=JSON.stringify(S.plansX||{}),sel=S.selW,z=S.wz;ACT.wdel(b,true);
+    toast('Deleted '+(w?w.name:'the routine')+'.',{action:{label:'Undo',fn:function(){if(!w||wById(id))return;S.customW.splice(Math.min(ci<0?S.customW.length:ci,S.customW.length),0,w);if(si>-1)S.savedW.splice(Math.min(si,S.savedW.length),0,id);
+      var P=JSON.parse(pl),X=JSON.parse(px);Object.keys(P).forEach(function(k){if(S.plans[k])P[k].forEach(function(x,j){if(x===id&&!S.plans[k][j])S.plans[k][j]=id})});Object.keys(X).forEach(function(k){if(JSON.stringify(X[k]).indexOf('"'+id+'"')>-1&&S.plansX)S.plansX[k]=X[k]});
+      if(sel===id){S.selW=id;S.wz=z}syncSched();refresh();toast('Restored '+w.name+'.')}}})},
+  wdel:function(b,quiet){
     var id=b.dataset.id;S.customW=S.customW.filter(function(w){return w.id!==id});S.savedW=(S.savedW||[]).filter(function(x){return x!==id});
     Object.keys(S.plans).forEach(function(k){S.plans[k]=S.plans[k].map(function(x){return x===id?null:x})});Object.keys(S.plansX||{}).forEach(function(k){if(Array.isArray(S.plansX[k]))S.plansX[k]=S.plansX[k].map(function(L){return (L||[]).filter(function(x){return x!==id})})});
-    if(S.selW===id){S.selW='g1';S.wz=3}syncSched();toast('Deleted.');
+    if(S.selW===id){S.selW='g1';S.wz=3}syncSched();if(!quiet)toast('Deleted.');
   },
   splan:function(b){if(S.planId!==b.dataset.id)SCH_EDIT=false;S.planId=b.dataset.id;syncSched()},
   siread:function(){S.siMsg='';S.siRes=siParse($('#si-text').value);siAuto()},
@@ -9102,7 +9116,7 @@ var ACT={
     var a=S.sess;
     if(a){toast('A session is already running. Finish or cancel it first.');location.hash='session';return}
     var w=wById(b.dataset.id);if(!w)return;
-    S.prep={wid:w.id};S.pd={};S.restPick=S.restDef;var lr=wRows(w);w.ex.forEach(function(x,i){if(x[2]>0){S.pd[i]={v:String(convW(x[2],x[3])),b:false};return}
+    S.prep={wid:w.id};S.pd={};S.restPick=typeof w.rest==='number'?w.rest:S.restDef;var lr=wRows(w);w.ex.forEach(function(x,i){if(x[2]>0){S.pd[i]={v:String(convW(x[2],x[3])),b:false};return}
       var l=lr.indexOf(i)>-1&&lastSet(w.id,i);if(l&&l.s.w>0)S.pd[i]={v:String(convW(l.s.w,l.unit)),b:false}});location.hash='session';
   },
   pstart:function(){try{var fo=fxHintGet();if(!fo.seen){fo.n=(fo.n||0)+1;fxHintSet(fo)}}catch(e){}
@@ -11671,6 +11685,27 @@ new MutationObserver(q).observe(v,{childList:true,attributes:true,attributeFilte
 <!--/v11:a15-->
 <!--v11-sep-->
 <!--v11:a16-->
+<style id="v11-a16">
+/* 1.1 workout editor: numbered rows, clear invalid state, save bar that stays in reach on phones */
+html body:not(#_) #w-edit .ename>span{display:inline-flex;align-items:center;gap:.45rem}
+html body:not(#_) #w-edit .wenum{display:inline-grid;place-items:center;min-width:1.45rem;height:1.45rem;padding:0 .3rem;border-radius:99px;background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--ink);font-size:.74rem;font-weight:600;line-height:1}
+html body:not(#_) #w-edit .wecount{display:inline-grid;place-items:center;min-width:1.4rem;height:1.4rem;margin-left:.3rem;padding:0 .35rem;border-radius:99px;background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--ink);font-size:.72rem;letter-spacing:0;vertical-align:1px}
+html body:not(#_) #w-edit .wehint{display:block;margin-top:.25rem;font-size:.74rem}
+html body:not(#_) #w-edit .weempty{margin:.2rem 0 0}
+html body:not(#_) #w-edit [aria-invalid=true]{outline:2px solid #c0392b;outline-offset:1px;border-color:#c0392b}
+html.ink body:not(#_) #w-edit [aria-invalid=true],html[data-theme=ink] body:not(#_) #w-edit [aria-invalid=true]{outline-color:#ff8a7a;border-color:#ff8a7a}
+html body:not(#_) #w-edit .erbtn .btn.sm[disabled]{opacity:.35;pointer-events:none}
+html body:not(#_) #w-edit input[type=number]{font-variant-numeric:tabular-nums}
+html body:not(#_) #w-edit .webar{position:sticky;bottom:12px;z-index:5;margin:.6rem -.6rem 0;padding:.6rem;border-radius:18px;background:color-mix(in srgb,var(--card,var(--bg)) 88%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 6px 22px -10px rgba(0,0,0,.35)}
+html body:not(#_) #w-edit .webar .btn{flex:1 1 0;min-height:46px}
+@media (min-width:861px){html body:not(#_) #w-edit .webar .btn{flex:0 0 auto;min-width:9rem}}
+@media (max-width:860px){
+  html body:not(#_) #w-edit .webar{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+  html body:not(#_) #w-edit .erow.erow2{padding:.7rem 0 .5rem;row-gap:.45rem}
+  html body:not(#_) #w-edit .erow2 .erbtn{margin-top:-.1rem}
+}
+@media (max-width:760px){html body:not(#_) #w-edit .erow.erow2{grid-template-columns:4rem minmax(0,1fr) 5.4rem}}
+</style>
 <!--/v11:a16-->
 <!--v11-sep-->
 <!--v11:a17-->
