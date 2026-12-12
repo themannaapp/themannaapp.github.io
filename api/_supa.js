@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 // Shared Supabase helpers for the server functions. Files starting with _ are not
 // routes, so this is never reachable from the web on its own.
 //
@@ -19,6 +20,42 @@ export function cors(req, res) {
   }
   if (req.method === 'OPTIONS') { res.status(204).end(); return true; }
   return false;
+}
+
+// Manna's own sites. Only these may call the server functions from a browser.
+// Each deployment (including a preview) may call itself; nothing else on vercel.app may.
+const HOSTS = new Set(['themannaapp.vercel.app', 'manna-beta-five.vercel.app', 'themannaapp.github.io', 'fimstqrs.github.io', 'localhost', '127.0.0.1']);
+export function mannaOrigin(req) {
+  const o = req.headers.origin;
+  if (!o) return true;   // same-origin requests from some browsers omit it
+  try {
+    const u = new URL(o), h = u.hostname;
+    if (h === String(req.headers.host || '').split(':')[0]) return true;
+    if (h === 'localhost' || h === '127.0.0.1') return u.protocol === 'http:' || u.protocol === 'https:';
+    return u.protocol === 'https:' && HOSTS.has(h);
+  } catch { return false; }
+}
+
+// Rate limits that last across server restarts and are shared by every server instance.
+// They are counted in the database (supabase/v234-ratelimit.sql). Until that file has been run,
+// or if the database can't be reached quickly, each instance counts in memory instead, as before.
+// Network addresses are hashed first, so the database never stores one.
+let RATE_DB = null;   // null: not tried yet; false: the table isn't there, so use memory
+const RATE_MEM = new Map();
+export async function overRate(env, bucket, who, max, windowSec) {
+  const key = bucket + ':' + crypto.createHash('sha256').update(String(who || 'unknown')).digest('base64url').slice(0, 22);
+  if (env.ready && RATE_DB !== false) {
+    try {
+      const ok = await rpc(env, 'rate_hit', { p_key: key, p_window: windowSec, p_max: max }, 2500);
+      RATE_DB = true;
+      if (typeof ok === 'boolean') return !ok;
+    } catch (e) { if (e.status === 404) RATE_DB = false; }
+  }
+  const w = Math.floor(Date.now() / 1000 / windowSec), k = key + '|' + w;
+  const n = (RATE_MEM.get(k) || 0) + 1;
+  if (RATE_MEM.size > 5000) RATE_MEM.clear();
+  RATE_MEM.set(k, n);
+  return n > max;
 }
 
 export function supaEnv() {
@@ -51,12 +88,12 @@ export async function getUser(env, token) {
 }
 
 // Call a database function with the server's key.
-export async function rpc(env, name, args) {
+export async function rpc(env, name, args, timeout = 8000) {
   const r = await fetch(env.url + '/rest/v1/rpc/' + name, {
     method: 'POST',
     headers: { ...keyHeaders(env.service), 'content-type': 'application/json' },
     body: JSON.stringify(args),
-    signal: AbortSignal.timeout(8000),
+    signal: AbortSignal.timeout(timeout),
   });
   if (!r.ok) throw Object.assign(new Error('rpc ' + name + ' ' + r.status), { status: r.status });
   const t = await r.text();
@@ -68,20 +105,6 @@ export async function deleteUser(env, id) {
     method: 'DELETE', headers: keyHeaders(env.service), signal: AbortSignal.timeout(8000),
   });
   return r.ok;
-}
-
-// Make a new email-and-password account that is already confirmed. Returns { ok } or { ok:false, code }.
-export async function createUser(env, email, password) {
-  const r = await fetch(env.url + '/auth/v1/admin/users', {
-    method: 'POST', headers: { ...keyHeaders(env.service), 'content-type': 'application/json' },
-    body: JSON.stringify({ email, password, email_confirm: true }), signal: AbortSignal.timeout(8000),
-  });
-  if (r.ok) return { ok: true };
-  const j = await r.json().catch(() => ({}));
-  const c = String(j.error_code || j.code || '') + ' ' + String(j.msg || j.message || '');
-  if (r.status === 422 && /exist|registered/i.test(c)) return { ok: false, code: 'exists' };
-  if (/weak|password/i.test(c)) return { ok: false, code: 'weak' };
-  return { ok: false, code: 'failed' };
 }
 
 // A person's Manna username (or ''), looked up with the server key.

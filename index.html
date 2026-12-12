@@ -4931,7 +4931,7 @@ var PLAINW={energy:'Food energy',carbs:'Starch and sugar',sodium:'Sodium',fiber:
 /* ---------- state ---------- */
 var toastT=null, uid=100, t0=null, delConfirm=false;
 function sugOf(f){var v=f&&f.sug!=null?f.sug:f&&f.x&&f.x.sug!=null?f.x.sug:null;return v==null||!isFinite(+v)?null:+v}
-function mkMeal(f,q,via,t){var n={};KEYS.forEach(function(k){n[k]=+(f[k]*q).toFixed(2)});var sg=sugOf(f);n.sug=sg==null?null:+(sg*q).toFixed(1);return {id:uid++,k:Date.now().toString(36)+Math.random().toString(36).slice(2,7),fid:f.id,name:f.name,q:q,n:n,al:f.al,t:t||nowTime(),via:via||'typed'}}
+function mkMeal(f,q,via,t){var n={};KEYS.forEach(function(k){n[k]=+((+f[k]||0)*q).toFixed(2)});var sg=sugOf(f);n.sug=sg==null?null:+(sg*q).toFixed(1);return {id:uid++,k:Date.now().toString(36)+Math.random().toString(36).slice(2,7),fid:f.id,name:f.name,q:q,n:n,al:f.al,t:t||nowTime(),via:via||'typed'}}
 function fmtT(t){if(S.h24||!/^\d\d:\d\d$/.test(t))return t;var h=+t.slice(0,2);return (h%12||12)+':'+t.slice(3)+' '+(h<12?'AM':'PM')}
 function nowTime(){return new Date().toTimeString().slice(0,5)}
 function find(id){return allFoods().filter(function(f){return f.id===id})[0]}
@@ -4952,20 +4952,22 @@ function defaults(){var d=defaults0();try{var p=JSON.parse(localStorage.getItem(
   try{(d.customW||[]).concat(d.hist).forEach(function(x){var n=parseInt(String(x&&x.id||'').replace(/^[a-z]+/,''),10);if(n>=uid)uid=n+1})}catch(e){}
   ['S1','S2','S3'].forEach(function(k){if(!Array.isArray(d.plans[k])||d.plans[k].length!==7)d.plans[k]=[null,null,null,null,null,null,null];if(typeof d.planNames[k]!=='string')d.planNames[k]=''});
   if(!d.plans[d.planId]||['S1','S2','S3'].indexOf(d.planId)<0)d.planId='S1';
-  d.sched=schedFrom(d);return d}
+  dataFix(d);d.sched=schedFrom(d);return d}
+function dataFix(d){try{var num=function(v){v=+v;return v>0&&isFinite(v)?v:0};var fixM=function(L){return (Array.isArray(L)?L:[]).filter(function(m){return m&&typeof m==='object'}).map(function(m){if(!m.n||typeof m.n!=='object')m.n={};KEYS.forEach(function(k){m.n[k]=num(m.n[k])});if(m.n.sug!=null)m.n.sug=num(m.n.sug);if(!Array.isArray(m.al))m.al=[];if(typeof m.name!=='string')m.name=String(m.name||'Food');return m})};d.meals=fixM(d.meals);if(d.dayLogs&&typeof d.dayLogs==='object'&&!Array.isArray(d.dayLogs))Object.keys(d.dayLogs).forEach(function(k){d.dayLogs[k]=fixM(d.dayLogs[k])});if(Array.isArray(d.hist))d.hist=d.hist.filter(function(x){return x&&typeof x==='object'&&isFinite(+x.ts)&&+x.ts>0}).map(function(x){x.ts=+x.ts;if(typeof x.name!=='string')x.name=String(x.name||'Workout');if(x.log!=null)x.log=(Array.isArray(x.log)?x.log:[]).filter(function(l){return l&&typeof l==='object'}).map(function(l){l.s=(Array.isArray(l.s)?l.s:[]).filter(function(z){return z&&typeof z==='object'});if(typeof l.n!=='string')l.n=String(l.n||'Exercise');return l});return x})}catch(e){}return d}
 var remSig='';
 function prefSave(){if(S&&S._restoring)return;try{if(S.push&&S.push.on){var rs=JSON.stringify(remPlan());if(rs!==remSig){if(remSig)remLater();remSig=rs}}}catch(e){}try{dayRoll();var o={};Object.keys(S).forEach(function(k){if(PSKIP.indexOf(k)<0&&k!=='_mt')o[k]=S[k]});o.meals=S.meals;o.mealsD=todayStamp();
   /* Note the time each setting changes, so sync can keep the newest change from any device */
   var prev=null;try{prev=JSON.parse(prefLast||localStorage.getItem('manna.prefs.v1')||'null')}catch(e){}
   if(prev){var now=Date.now(),mt=S._mt&&typeof S._mt==='object'?S._mt:(S._mt={});Object.keys(o).forEach(function(k){if(k==='mealsD')return;if(JSON.stringify(o[k])!==JSON.stringify(prev[k]))mt[k]=now})}
   o._mt=S._mt||{};
-  var j=JSON.stringify(o);if(j!==prefLast){prefLast=j;localStorage.setItem('manna.prefs.v1',j);if(typeof syncTick==='function')setTimeout(syncTick,0)}}catch(e){}}
+  var j=JSON.stringify(o);if(j!==prefLast){try{localStorage.setItem('manna.prefs.v1',j)}catch(qe){saveFail();return}prefLast=j;SAVEFAIL=0;if(typeof syncTick==='function')setTimeout(syncTick,0)}}catch(e){}}
+var SAVEFAIL=0;function saveFail(){var now=Date.now();if(now-SAVEFAIL<6e5)return;SAVEFAIL=now;setTimeout(function(){try{toast('Manna couldn\'t save your latest changes. This device is out of storage space. Download a copy so nothing is lost.',{action:{label:'Download',fn:function(){ACT.expjson()}}})}catch(x){}},0)}
 /* Version 159: food diary. Each finished day's food list is kept in S.dayLogs, newest 90 days. */
 var MDAY=todayStamp();
 function dayLogTrim(d){if(!d.dayLogs||typeof d.dayLogs!=='object'||Array.isArray(d.dayLogs)){d.dayLogs={};return}var ks=Object.keys(d.dayLogs).sort();ks.forEach(function(k){if(!Array.isArray(d.dayLogs[k])||!d.dayLogs[k].length)delete d.dayLogs[k]});ks=Object.keys(d.dayLogs).sort();if(ks.length>90)ks.slice(0,ks.length-90).forEach(function(k){delete d.dayLogs[k]})}
 function impToday(){var t=todayStamp();if(!Array.isArray(S.imported))S.imported=[];S.imported=S.imported.filter(function(w){return w&&w.d===t});return S.imported}
 function dayRoll(){var t=todayStamp();if(MDAY===t)return;var old=MDAY;MDAY=t;if(typeof S==='undefined'||!S)return;if(S.meals.length){try{foodDaySaveFor(old,S.meals)}catch(e){}if(!S.dayLogs||typeof S.dayLogs!=='object')S.dayLogs={};S.dayLogs[old]=S.meals;S.prevMeals={d:old,m:S.meals};S.meals=[];S.msel=[];dayLogTrim(S)}}
-function mealSum(ms){var t={};KEYS.forEach(function(k){t[k]=0});t.sug=0;t.sugU=0;(ms||[]).forEach(function(m){KEYS.forEach(function(k){t[k]+=(m.n&&m.n[k])||0});if(m.n&&m.n.sug!=null)t.sug+=+m.n.sug;else t.sugU++});return t}
+function mealSum(ms){var t={};KEYS.forEach(function(k){t[k]=0});t.sug=0;t.sugU=0;(ms||[]).forEach(function(m){if(!m)return;KEYS.forEach(function(k){t[k]+=nnum(m.n&&m.n[k])});if(m.n&&m.n.sug!=null)t.sug+=nnum(m.n.sug);else t.sugU++});return t}
 function foodDaySaveFor(k,ms){if(!S.foodDays||typeof S.foodDays!=='object'||Array.isArray(S.foodDays))S.foodDays={};if(ms&&ms.length){var t=mealSum(ms);S.foodDays[k]={k:Math.round(t.kcal),p:Math.round(t.p),c:Math.round(t.c),f:Math.round(t.f),s:Math.round(t.sug||0),fb:Math.round(t.fib||0)}}else delete S.foodDays[k]}
 function dayShift(st,n){var a=st.split('-');var d=new Date(+a[0],+a[1]-1,+a[2]);d.setDate(d.getDate()+n);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 function dayName(st){var t=todayStamp();if(st===t)return 'Today';if(st===dayShift(t,-1))return 'Yesterday';var a=st.split('-'),d=new Date(+a[0],+a[1]-1,+a[2]);try{return d.toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})}catch(e){return st}}
@@ -5021,7 +5023,8 @@ function allFoods(){return BASE.concat(CHAIN,GENF,S.recipes,S.est)}
 function L(k){var v=(I18N[S.lang]||I18N.en)[k]||I18N.en[k];if(S.lang==='en'&&PLAINW[k])v=PLAINW[k];return v}
 function kc(n){return S.hideNums?'•••':fmt(n)}
 function fw(kg){return S.hideNums?'•••':(S.units==='kg'?kg.toFixed(1)+' kg':(kg*2.2046).toFixed(1)+' lb')}
-function totals(){var t={};KEYS.forEach(function(k){t[k]=0});t.sug=0;t.sugU=0;S.meals.forEach(function(m){KEYS.forEach(function(k){t[k]+=m.n[k]});if(m.n.sug!=null)t.sug+=+m.n.sug;else t.sugU++});return t}
+function totals(){var t={};KEYS.forEach(function(k){t[k]=0});t.sug=0;t.sugU=0;S.meals.forEach(function(m){if(!m||!m.n)return;KEYS.forEach(function(k){t[k]+=nnum(m.n[k])});if(m.n.sug!=null)t.sug+=nnum(m.n.sug);else t.sugU++});return t}
+function nnum(v){v=+v;return v>0&&isFinite(v)?v:0}
 var GOALIC={cut:'<svg viewBox="0 0 24 24"><path d="M4 6l6 6 4-4 6 6"/><path d="M14 14h6v-6" transform="translate(0 0)"/></svg>',lean:'<svg viewBox="0 0 24 24"><path d="M12 21v-8"/><path d="M12 13c0-4 3-7 8-7 0 4-3 7-8 7z"/><path d="M12 15c0-3-2.5-5.5-7-5.5 0 3.2 2.5 5.5 7 5.5z"/></svg>',bulk:'<svg viewBox="0 0 24 24"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg>',recomp:'<svg viewBox="0 0 24 24"><path d="M7 20V5"/><path d="M3.5 8.5L7 5l3.5 3.5"/><path d="M17 4v15"/><path d="M13.5 15.5L17 19l3.5-3.5"/></svg>',maintain:'<svg viewBox="0 0 24 24"><path d="M12 4v16M7 20h10"/><path d="M5 7h14"/><path d="M5 7l-2.5 6a2.5 2.5 0 0 0 5 0z"/><path d="M19 7l-2.5 6a2.5 2.5 0 0 0 5 0z"/></svg>',endurance:'<svg viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>',health:'<svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/></svg>'};
 var GOALS=[['cut','Cut weight','Lose fat and keep your muscle',-.20,2.2,.25],['lean','Gain lean muscle','Slow, clean muscle gain',.07,2.0,.27],['bulk','Bulk','Gain size and strength faster',.15,1.8,.25],['recomp','Body recomposition','Lose fat and build muscle together',-.05,2.2,.27],['maintain','Maintain weight','Stay where you are',0,1.6,.28],['endurance','Endurance','Fuel long training and recovery',.05,1.5,.22],['health','General health','Eat well and feel better',0,1.4,.30]];
 var ACTS=[['low','Mostly seated','Little or no exercise',1.2],['light','Lightly active','1 to 3 workouts a week',1.375],['moderate','Moderately active','3 to 5 workouts a week',1.55],['high','Very active','6 to 7 workouts a week or a physical job',1.725]];
@@ -5153,6 +5156,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+ {v:234,name:'1.1.9',d:'Dec 12, 2026',t:'Steadier and faster for long-time users',s:['History shows your newest 40 sessions first, with a button to show older ones, so it opens quickly even after hundreds of workouts.','If this device runs out of storage space, Manna now tells you and offers a download, instead of quietly not saving.','A food with missing or odd numbers no longer shows NaN in your totals, and a damaged saved workout can no longer stop History from opening.','Food you log just after midnight goes on the new day.','New accounts confirm their email: after you sign up, Manna sends a link, and you can ask for it again if it doesn\'t arrive.']},
  {v:233,name:'1.1.8',d:'Dec 12, 2026',t:'Home, Fuel and History get the new Stats look',s:['Home: Today\'s progress has the same look as Stats now, a ring for your day with a colored card for each number beside it.','Fuel: Your goals for today and the Diary open with a ring for calories, with protein, carbs and fat in colored cards. Fiber, sodium and sugar sit under it as bars. In the Diary, the Water card opens Drink.','History: times read the same way as the rest of the app, like 40 min or 1 h 5 min, and a day that matches the one before says Same as yesterday instead of 0 min more.','Faith: every topic in Search now has a drawn icon, including Patience and Food and self-control.','The small Goal button on This week is easier to tap, and the new buttons press in when you tap them. The verse at the bottom of Home no longer shows its reference twice while the Bible loads.']},
  {v:232,name:'1.1.7',d:'Dec 12, 2026',t:'A new look for Stats, and a tidier This week',s:['Stats has a new look. Today and Training each open with a big ring and colored cards beside it, like a health app, with buttons to log a meal, start a workout or open History.','Home: This week fits a phone better. Tiles sit two to a row with the name on top, so words and numbers no longer break across lines.','Workouts show as 11 / 3, with how many are left to reach your goal. Your time and personal bests sit in a small line under it.','Tap Goal on the Workouts tile to change your weekly goal. It now says where the goal comes from: your own number, your schedule, or the usual 3.']},
  {v:231,name:'1.1.6',d:'Dec 12, 2026',t:'Your own weekly goal, personal bests and a fresh This week',s:['Home: This week has a new look. A strip shows the last 7 days with a mark for each workout and each day you logged food, and rings fill as you get closer to your goals.','Set your own weekly workout goal. Tap Change goal under Workouts on This week and pick 1 to 7 a week. History uses the same goal.','Share your week. Tap Share on This week to make a picture of your workouts, food days and personal bests that you can save or send.','During a workout, each exercise shows last time\'s weights and reps set by set. Tap one to fill it in.','Stats has a cleaner look. Times read the same everywhere, like 45 min or 1 h 5 min, heart rate shows bpm, and the training numbers use the same colours and icons as This week. The week on Stats now says it counts from Monday, while Home shows the last 7 days.','A personal best now gets a celebration the moment you log it, not just at the end. This week also counts the personal bests you set in the last 7 days.','Removing a saved workout now takes it off your schedules too, on every day it was planned. Undo puts it back.','A workout\'s page shows which schedule and days it\'s on, with a Remove button for each schedule.','Saved workouts lists the workouts you keep on their own. Workouts on a schedule have their own section, grouped by schedule, with the days on each card.','When you take a day\'s first workout off a Pro schedule, the next workout that day moves up instead of disappearing.']},
@@ -5635,7 +5639,7 @@ function onbInput(e){
     if(t===o||(t.closest&&t.closest('#onb-body'))){e.preventDefault();ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='233',APPNAME='1.1.8';
+var heroLast='',APPV='234',APPNAME='1.1.9';
 /* APPV is the build number (used for update checks). APPNAME is the version people see. Builds 222 and older were the beta. */
 function vName(n){n=+n;if(String(n)===String(APPV))return APPNAME;for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].v===n&&CHANGES[i].name)return CHANGES[i].name;return n&&n<=222?'Beta '+n:String(n)}
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
@@ -8117,6 +8121,7 @@ function hperBind(){var sc=$('#hpscroll');if(!sc)return;if(!sc._b){sc._b=1;var t
 var HED=null,HOPEN=null;
 function hDayLbl(ts){var k=dk(ts),n=Date.now();if(k===dk(n))return 'Today';if(k===dk(n-864e5))return 'Yesterday';var d=new Date(ts),o={weekday:'short',day:'numeric',month:'short'};if(d.getFullYear()!==new Date().getFullYear())o.year='numeric';return d.toLocaleDateString('en-GB',o)}
 function hMin(ms){var m=Math.max(1,Math.round(ms/60000));return m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'')}
+var HLIM=40;
 function renderHistory(){
   if(!S.hist.length){$('#hs-body').dataset.h='';$('#hs-body').innerHTML='<div class="card stack"><div class="stack hempty"><div class="sempty-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></div><h3>Your workout history starts here</h3><p class="muted v11e-p">Every workout you finish lands here with its time, sets and calories, grouped by day, so you can see how far you have come.</p><div class="v11e-ghost" aria-hidden="true"><div><i></i><span><b></b><em></em></span><small></small></div><div><i></i><span><b></b><em></em></span><small></small></div><div><i></i><span><b></b><em></em></span><small></small></div></div><div class="row"><a class="btn primary" href="#workouts" style="text-decoration:none">Find a workout</a></div></div></div>';return}
   var H=S.hist.slice().sort(function(a,b){return b.ts-a.ts}),ws=weekStart().getTime(),wk=H.filter(function(h){return h.ts>=ws});
@@ -8133,12 +8138,12 @@ function renderHistory(){
   chipGroup('h-types',[{k:'all',label:'All',on:f==='all'}].concat(Object.keys(cats).map(function(k){return {k:k,label:CATS[k]||k,on:f===k}})),'hfilter');
   /* Full workout history is free for everyone */var older=0;
   var shown=H.filter(function(x){return f==='all'||(x.cat||'custom')===f}),out='',last='',today=dk(Date.now()),yest=dk(Date.now()-86400000);
-  var gd={};shown.forEach(function(x){var k=dk(x.ts);(gd[k]=gd[k]||[]).push(x)});
+  var gd={};shown.forEach(function(x){var k=dk(x.ts);(gd[k]=gd[k]||[]).push(x)});var lim=Math.max(40,HLIM),hi=-1;shown.forEach(function(x,i){if(x.id===HED||x.id===HOPEN)hi=i});if(hi>=lim)lim=hi+1;if(lim<shown.length){var lk=dk(shown[lim-1].ts);while(lim<shown.length&&dk(shown[lim].ts)===lk)lim++}var moreN=Math.max(0,shown.length-lim);shown=shown.slice(0,lim);
   shown.forEach(function(x){
     var key=dk(x.ts),d=new Date(x.ts),day=hDayLbl(x.ts),tm=d.toLocaleTimeString([],S.h24?{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}:{hour:'numeric',minute:'2-digit',hourCycle:'h12'});
     if(key!==last){last=key;var G=gd[key]||[],gms=G.reduce(function(a,h){return a+(h.ms||0)},0);out+='<h4 class="hday" data-k="'+key+'"><span>'+esc(day)+'</span><small>'+G.length+' session'+(G.length===1?'':'s')+(gms?' · '+hMin(gms):'')+'</small></h4>'}
     var dur=(x.ms?Math.max(1,Math.round(x.ms/60000))+' min':'')+(x.km>=.1?(x.ms?' · ':'')+(S.units!=='kg'?Math.round(x.km*0.621371*10)/10+' mi':Math.round(x.km*10)/10+' km'):'');
-    var timed=[];(x.log||[]).forEach(function(l){l.s.forEach(function(s){if(s.t>0)timed.push(s.t)})});
+    var timed=[];(x.log||[]).forEach(function(l){(l.s||[]).forEach(function(s){if(s.t>0)timed.push(s.t)})});
     var avg=timed.length?Math.round(timed.reduce(function(a,b){return a+b},0)/timed.length):0;
     var nex=(x.log||[]).length,meta=[];if(nex)meta.push(nex+' exercise'+(nex===1?'':'s'));if(x.sets)meta.push(x.sets+' set'+(x.sets===1?'':'s'));if(x.vol)meta.push(Math.round(x.vol).toLocaleString()+' '+x.unit);if(!meta.length){if(x.steps)meta.push(Math.round(x.steps).toLocaleString()+' steps');else if(S.showBurn&&x.kcal)meta.push(x.kcal+' kcal');else meta.push(CATS[x.cat]||'Workout')}
     var npr=(x.prs&&x.prs.length)||0,prb=npr?' <span class="prbadge" title="New personal best'+(npr===1?'':'s')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 13v4M9 20h6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>'+(npr===1?'PR':npr+' PRs')+'</span>':'';
@@ -8160,7 +8165,7 @@ function renderHistory(){
         +'<div class="row" style="gap:.4rem"><button class="btn sm primary" data-act="hedsave" data-id="'+esc(x.id)+'">Save changes</button><button class="btn sm" data-act="hedcancel" data-id="'+esc(x.id)+'">Cancel</button></div></div>'}
     else body='<div class="hstats">'+stats.map(function(t){return '<div><span>'+t[0]+'</span><b>'+t[1]+'</b></div>'}).join('')+'</div>'
       +(npr?'<div class="hprs"><p class="eyebrow">New personal best'+(npr===1?'':'s')+'</p><ul>'+x.prs.map(function(p){return '<li><span>'+esc(p.n)+'</span><b>'+esc(p.label||'')+'</b></li>'}).join('')+'</ul></div>':'')
-      +((x.log&&x.log.length)?'<div class="hex">'+x.log.map(function(l){return '<div class="hexr"><b>'+esc(l.n)+(prIx[String(l.n).toLowerCase()]?' <span class="prtag">PR</span>':'')+'</b><ol>'+l.s.map(function(s){return '<li><span>'+esc(setLabel(s,l.k,x.unit))+'</span>'+(s.t>0?'<span class="mono">'+secLabel(s.t)+'</span>':'')+'</li>'}).join('')+'</ol></div>'}).join('')+'</div>':(x.imported?'<p class="small muted">Imported'+(x.src?' from '+esc(x.src):'')+'. Sets aren\'t included in imports.</p>'+ghMetrics(x):'<p class="small muted">No sets were logged in this session.</p>'))
+      +((x.log&&x.log.length)?'<div class="hex">'+x.log.map(function(l){return '<div class="hexr"><b>'+esc(l.n)+(prIx[String(l.n).toLowerCase()]?' <span class="prtag">PR</span>':'')+'</b><ol>'+(l.s||[]).map(function(s){return '<li><span>'+esc(setLabel(s,l.k,x.unit))+'</span>'+(s.t>0?'<span class="mono">'+secLabel(s.t)+'</span>':'')+'</li>'}).join('')+'</ol></div>'}).join('')+'</div>':(x.imported?'<p class="small muted">Imported'+(x.src?' from '+esc(x.src):'')+'. Sets aren\'t included in imports.</p>'+ghMetrics(x):'<p class="small muted">No sets were logged in this session.</p>'))
       +(!x.imported&&x.src2?ghMetrics(x):'')+(x.note?'<p class="hnote">“'+esc(x.note)+'”</p>':'')
       +'<div class="row hacts">'+(cmpCount(x)>1?'<button class="btn sm primary" data-act="cmpopen" data-k="'+esc(cmpKey(x))+'">Compare ('+cmpCount(x)+')</button>':'')+(wById(x.wid)?'<a class="btn sm" href="#workouts" data-act="wsel" data-id="'+esc(x.wid)+'" style="text-decoration:none">Do it again</a>':'')
       +'<button class="btn sm" data-act="hedit1" data-id="'+esc(x.id)+'" aria-label="Edit '+esc(x.name)+'">Edit</button><button class="btn sm" data-act="hshare1" data-id="'+esc(x.id)+'">Share</button><button class="btn sm hdel1" data-act="hdel" data-id="'+esc(x.id)+'" aria-label="Delete '+esc(x.name)+' from history">Delete</button></div>';
@@ -8171,6 +8176,7 @@ function renderHistory(){
       +'<div class="hbody">'+body+'</div></details>';
     out+=sdWrap(row,'hdel',x.id,x.name);
   });
+  if(moreN)out+='<button type="button" class="btn hmore" data-act="hmore">Show older sessions <small>'+moreN.toLocaleString()+' more</small></button>';
   if(older)out+='<button type="button" class="prolock" data-act="proopen"><span>🔒</span><span><b>'+older+' older session'+(older===1?'':'s')+'</b><small>Free shows the last '+FREE_HIST_DAYS+' days. See everything with Pro.</small></span>'+proBadge()+'</button>';
   try{hperBind()}catch(e){}
   var hl=$('#h-list'),hh=out||'<p class="muted">No sessions yet. Start a workout and it will show up here.</p>';if(hl.dataset.h!==hh||!hl.innerHTML){hl.dataset.h=hh;hl.innerHTML=hh}
@@ -9232,10 +9238,10 @@ var ACT={
   mealinfo:function(b){var m=fpFind(b.dataset.id);if(m)fpOpen([m],'view')},
   fpclose:function(){modalHide($('#fp'))},
   fpdel:function(b){var id=b.dataset.id,m=fpFind(id);S.meals=S.meals.filter(function(x){return String(x.k||x.id)!==id});FP.list=FP.list.filter(function(x){return String(x)!==id});if(m)toast('Removed '+m.name+'.');setTimeout(fpRender,0)},
-  fpq:function(b){var m=fpFind(b.dataset.id),f=m&&find(m.fid);if(!m||!f)return;var dd=parseFloat(b.dataset.d),q=Math.max(1,Math.min(30,dd>0?Math.floor(m.q+1e-9)+1:Math.ceil(m.q-1e-9)-1)),o0=m.q*(m.sc||1);m.q=q;var sc=m.sc||1;KEYS.forEach(function(k){m.n[k]=+(f[k]*q*sc).toFixed(2)});if(m.n.sug!=null&&o0>0)m.n.sug=+(m.n.sug*q*sc/o0).toFixed(1);setTimeout(fpRender,0)},
+  fpq:function(b){var m=fpFind(b.dataset.id),f=m&&find(m.fid);if(!m||!f)return;var dd=parseFloat(b.dataset.d),q=Math.max(1,Math.min(30,dd>0?Math.floor(m.q+1e-9)+1:Math.ceil(m.q-1e-9)-1)),o0=m.q*(m.sc||1);m.q=q;var sc=m.sc||1;KEYS.forEach(function(k){m.n[k]=+((+f[k]||0)*q*sc).toFixed(2)});if(m.n.sug!=null&&o0>0)m.n.sug=+(m.n.sug*q*sc/o0).toFixed(1);setTimeout(fpRender,0)},
   fpkcal:function(b){var m=fpFind(b.dataset.id),f=m&&find(m.fid),i=$('#fpk-'+b.dataset.id),v=i?parseFloat(i.value):NaN;if(!m||!f)return;
     if(!(v>=0&&v<=10000)){toast('Type the calories as a number.');return}var base=f.kcal*m.q;if(!(base>0)){toast('Couldn\'t change this one.');return}
-    var o1=m.q*(m.sc||1);m.sc=v/base;KEYS.forEach(function(k){m.n[k]=+(f[k]*m.q*m.sc).toFixed(2)});if(m.n.sug!=null&&o1>0)m.n.sug=+(m.n.sug*m.q*m.sc/o1).toFixed(1);m.n.kcal=v;toast('Set to '+Math.round(v)+' kcal.');setTimeout(fpRender,0)},
+    var o1=m.q*(m.sc||1);m.sc=v/base;KEYS.forEach(function(k){m.n[k]=+((+f[k]||0)*m.q*m.sc).toFixed(2)});if(m.n.sug!=null&&o1>0)m.n.sug=+(m.n.sug*m.q*m.sc/o1).toFixed(1);m.n.kcal=v;toast('Set to '+Math.round(v)+' kcal.');setTimeout(fpRender,0)},
   fpfix:function(b){if(!proNeed('fix'))return;var id=b.dataset.id,m=fpFind(id),i=$('#fpx-'+id),t=i?String(i.value||'').trim():'';if(!m)return;if(!t){toast('Tell AI what to change first, like “it was a big bowl”.');if(i)i.focus();return}fpFix(m,t)},
   voice:function(){voiceLog()},
   lphoto:function(){var c=$('#l-cam');if(c){c.value='';c.click()}},
@@ -9452,6 +9458,7 @@ var ACT={
   hselall:function(){var all=S.hist.map(function(x){return x.id});S.hSel=S.hSel.length===all.length?[]:all;S.hDelArm=false},
   hdelsel:function(){if(!S.hSel.length)return;
     var n=S.hSel.length,sel=S.hSel,gone=S.hist.filter(function(x){return sel.indexOf(x.id)>-1});S.hist=S.hist.filter(function(x){return sel.indexOf(x.id)<0});S.hSel=[];S.hDelArm=false;S.hEdit=false;syncSched();toast('Deleted '+n+' session'+(n===1?'':'s')+'.',{action:{label:'Undo',fn:function(){var have={};S.hist.forEach(function(x){have[x.id]=1});gone.forEach(function(x){if(!have[x.id])S.hist.push(x)});S.hist.sort(function(a,c){return a.ts-c.ts});syncSched();refresh()}}})},
+  hmore:function(){HLIM+=40},
   hshare:function(){var L=S.hist.filter(function(x){return S.hSel.indexOf(x.id)>-1});if(L.length)shareOpen(L.map(histToShare))},
   hshare1:function(b){var x=S.hist.filter(function(h){return h.id===b.dataset.id})[0];if(x)shareOpen([histToShare(x)])},
   hdel:function(b){var gone=S.hist.filter(function(x){return x.id===b.dataset.id})[0];if(!gone)return;S.hist=S.hist.filter(function(x){return x!==gone});if(HED===gone.id)HED=null;syncSched();toast('Removed from history.',{action:{label:'Undo',fn:function(){if(S.hist.indexOf(gone)<0){S.hist.push(gone);S.hist.sort(function(a,c){return a.ts-c.ts});syncSched();refresh()}}}})},
@@ -9642,7 +9649,7 @@ var ACC={cfg:null,busy:false,msg:'',err:false,mode:'login',usage:null,sync:'',sy
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}}
 function authGet(){try{return JSON.parse(lsGet('manna.auth.v1')||'null')}catch(e){return null}}
-function authSet(a){lsSet('manna.auth.v1',a?JSON.stringify(a):null);if(!a){try{localStorage.removeItem('manna.fr.v1');localStorage.removeItem('manna.pro.v1')}catch(e){}PROC=null;if(typeof FR!=='undefined'){FR.handle=undefined;FR.data=null;FR.cached=false}}}
+function authSet(a){lsSet('manna.auth.v1',a?JSON.stringify(a):null);if(a&&typeof ACC!=='undefined')ACC.pend='';if(!a){try{localStorage.removeItem('manna.fr.v1');localStorage.removeItem('manna.pro.v1')}catch(e){}PROC=null;if(typeof FR!=='undefined'){FR.handle=undefined;FR.data=null;FR.cached=false}}}
 function signedIn(){var a=authGet();return !!(ACC.cfg&&ACC.cfg.accounts&&a&&a.id)}
 function sbHeaders(tok){var h={apikey:ACC.cfg.anonKey,'content-type':'application/json'};h.authorization='Bearer '+(tok||ACC.cfg.anonKey);if(!tok&&String(ACC.cfg.anonKey).indexOf('eyJ')!==0)delete h.authorization;return h}
 function sbJson(r){return r.text().then(function(t){var j=null;try{j=t?JSON.parse(t):null}catch(e){}if(!r.ok)throw {status:r.status,msg:(j&&(j.msg||j.error_description||j.message||j.error))||'',code:j&&(j.error_code||j.code)};return j})}
@@ -9663,7 +9670,7 @@ function authErr(e){
   var m=String(e&&e.msg||'').toLowerCase();
   if(!e||e instanceof TypeError)return 'Couldn\'t reach the account service. Check your connection.';
   if(m.indexOf('invalid login')>-1||m.indexOf('invalid_credentials')>-1)return 'That email and password don\'t match an account.';
-  if(m.indexOf('not confirmed')>-1)return 'Confirm your email first. Check your inbox for the link.';
+  if(m.indexOf('not confirmed')>-1)return 'Confirm your email first. Tap the link in the email from Manna, then sign in. Can\'t find it? Tap Create account again to get a new one.';
   if(m.indexOf('already registered')>-1||m.indexOf('already been registered')>-1||(e&&e.code==='user_already_exists'))return 'An account with that email already exists. Sign in instead.';
   if(m.indexOf('password')>-1&&m.indexOf('least')>-1)return 'Use a longer password, at least 8 characters.';
   if(e&&e.status===429)return 'Too many tries. Wait a minute and try again.';
@@ -9867,10 +9874,10 @@ function accRender(){
   var el=$('#acct-card');if(!el)return;
   var on=!!(ACC.cfg&&ACC.cfg.accounts);el.hidden=!on;var gi=$('.gs-in');if(gi)gi.hidden=!on||signedIn();if(!on)return;
   var a=authGet(),m=syncMeta();
-  var sig=JSON.stringify([ACC.prov,ACC.mode,ACC.busy,ACC.msg,ACC.err,a&&a.email,a&&a.prov,a&&a.name,a&&a.provs,ACC.usage,ACC.sync,ACC.syncErr,Math.floor(ACC.syncAt/60000),!!ACC.conflict,!!ACC.delAsk]);
+  var sig=JSON.stringify([ACC.pend,ACC.prov,ACC.mode,ACC.busy,ACC.msg,ACC.err,a&&a.email,a&&a.prov,a&&a.name,a&&a.provs,ACC.usage,ACC.sync,ACC.syncErr,Math.floor(ACC.syncAt/60000),!!ACC.conflict,!!ACC.delAsk]);
   if(sig===ACC.sig)return;ACC.sig=sig;
   var f=accFields(),h='<div class="sh"><h3>'+(!signedIn()&&ACC.mode==='signup'?'Create an account':!signedIn()&&ACC.mode==='reset'?'Reset your password':'Account')+'</h3>';
-  var note=ACC.msg?'<p class="note small'+(ACC.err==='out'?' crit':ACC.err?' warn':' ok')+'" role="status">'+esc(ACC.msg)+'</p>':'';
+  var note=ACC.msg?'<p class="note small'+(ACC.err==='out'?' crit':ACC.err?' warn':' ok')+'" role="status">'+esc(ACC.msg)+'</p>':'';if(ACC.pend&&!signedIn())note+='<div class="row"><button class="btn sm" data-act="acresend"'+(ACC.busy?' disabled':'')+'>Send the email again</button></div>';
   if(signedIn()&&ACC.mode!=='newpass'){
     var u=ACC.usage,plan=u&&u.plan==='pro'?'Pro':u&&u.plan==='paid'?'Paid':'Free';
     var pv=a.prov||'email',linked=(a.provs&&a.provs.length?a.provs:[pv]);
@@ -9912,20 +9919,18 @@ Object.assign(ACT,{
       .catch(function(e){accSay(authErr(e),true)})},
   acsignup:function(){var f=accFields();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email)){ACC.msg='Enter a valid email.';ACC.err=true;return}
     if(f.pass.length<8){ACC.msg='Use a password of at least 8 characters.';ACC.err=true;return}
-    ACC.busy=true;ACC.msg='';
-    /* Make the account ready to use on the server, then sign straight in. Falls back to the normal sign-up if that route is not there. */
-    var login=function(){return fetch(ACC.cfg.url+'/auth/v1/token?grant_type=password',{method:'POST',headers:sbHeaders(),body:JSON.stringify({email:f.email,password:f.pass})}).then(sbJson)},
-      done=function(j){authSet(sessionFrom(j));ACC.mode='login';S.acctAsked=true;accSay('Account created. You\'re signed in.');toast('Welcome to Manna. Your data now saves to your account.',{title:'Account created',icon:'🎉',kind:'ok'});syncStart(true);usageLoad()};
-    fetch(API+'/api/account',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:f.email,password:f.pass})})
-      .then(function(r){return r.json().catch(function(){return {ok:false,code:'failed'}}).then(function(j){j=j||{};j._st=r.status;return j})},function(){return {ok:false,code:'offline'}})
-      .then(function(j){
-        if(j.ok)return login().then(done);
-        if(j.code==='exists'){ACC.mode='login';throw {msg:'That email already has an account. Sign in instead.'}}
-        if(j.code==='weak')throw {msg:'Pick a stronger password, at least 8 characters.'};
-        if(j.code==='rate_limited')throw {msg:'Too many new accounts from this network. Try again later.'};
-        return fetch(ACC.cfg.url+'/auth/v1/signup',{method:'POST',headers:sbHeaders(),body:JSON.stringify({email:f.email,password:f.pass})}).then(sbJson)
-          .then(function(k){if(k&&k.access_token)return done(k);return login().then(done,function(){ACC.mode='login';accSay('Almost done. Check your email and tap the link to confirm your account.')})})})
+    ACC.busy=true;ACC.msg='';ACC.pend='';
+    /* Version 234: accounts are made with Supabase's own sign-up, which emails a link to confirm the address. If confirmation is off, it signs in at once. */
+    var done=function(j){authSet(sessionFrom(j));ACC.mode='login';S.acctAsked=true;accSay('Account created. You\'re signed in.');toast('Welcome to Manna. Your data now saves to your account.',{title:'Account created',icon:'🎉',kind:'ok'});syncStart(true);usageLoad()};
+    fetch(ACC.cfg.url+'/auth/v1/signup?redirect_to='+encodeURIComponent(location.origin+location.pathname),{method:'POST',headers:sbHeaders(),body:JSON.stringify({email:f.email,password:f.pass})}).then(sbJson)
+      .then(function(k){if(k&&k.access_token)return done(k);var u=k&&(k.user||k);
+        /* Supabase answers a sign-up for an email that already has an account with a user that has no sign-in methods */
+        if(u&&Array.isArray(u.identities)&&!u.identities.length){ACC.mode='login';throw {msg:'That email already has an account. Sign in instead.'}}
+        ACC.mode='login';ACC.pend=f.email;accSay('Check your email. We sent a link to '+f.email+'. Tap it to finish making your account, then come back here.')})
       .catch(function(e){accSay(authErr(e),true)})},
+  acresend:function(){var em=ACC.pend||accFields().email;if(!em)return;ACC.busy=true;
+    fetch(ACC.cfg.url+'/auth/v1/resend?redirect_to='+encodeURIComponent(location.origin+location.pathname),{method:'POST',headers:sbHeaders(),body:JSON.stringify({type:'signup',email:em})}).then(sbJson)
+      .then(function(){ACC.pend=em;accSay('Sent again. Look for an email from Manna at '+em+', and check spam too.')},function(e){accSay(authErr(e),true)})},
   acreset:function(){var f=accFields();if(!f.email){ACC.msg='Enter your email.';ACC.err=true;return}
     ACC.busy=true;
     fetch(ACC.cfg.url+'/auth/v1/recover?redirect_to='+encodeURIComponent(location.origin+location.pathname),{method:'POST',headers:sbHeaders(),body:JSON.stringify({email:f.email})}).then(sbJson)
@@ -9971,9 +9976,9 @@ function obAcct(){
   if(!ACC.cfg||!ACC.cfg.accounts||!ACC.prov){if(el.innerHTML)el.innerHTML='';return}
   var a=authGet(),inn=signedIn();
   if(inn&&a.name){var nmE=$('#onb-name');if(nmE&&!nmE.value&&!nmE.dataset.touched)nmE.value=a.name.split(' ')[0]}
-  var sig=JSON.stringify([inn,a&&a.email,ACC.prov,ACC.busy,ACC.msg,ACC.err,ACC.obmode]);if(sig===ACC.obsig)return;ACC.obsig=sig;
+  var sig=JSON.stringify([inn,ACC.pend,a&&a.email,ACC.prov,ACC.busy,ACC.msg,ACC.err,ACC.obmode]);if(sig===ACC.obsig)return;ACC.obsig=sig;
   var keep={e:($('#ob-email')||{}).value||'',p:($('#ob-pass')||{}).value||''};
-  var msg=ACC.msg?'<p class="small onb-amsg'+(ACC.err?' err':'')+'" role="status">'+esc(ACC.msg)+'</p>':'';
+  var msg=ACC.msg?'<p class="small onb-amsg'+(ACC.err?' err':'')+'" role="status">'+esc(ACC.msg)+'</p>':'';if(ACC.pend&&!inn)msg+='<div class="row"><button class="btn sm" data-act="acresend"'+(ACC.busy?' disabled':'')+'>Send the email again</button></div>';
   if(inn){
     el.innerHTML='<div class="onb-abox done onb-awho">'+myAv('acav',a.prov)+'<div><b>Signed in'+(a.prov&&a.prov!=='email'?' with '+esc(PROVN[a.prov]||a.prov):'')+'</b><span class="small">'+esc(a.email)+'. Your setup will be saved to your account.</span></div></div>'+msg;
     return;
@@ -10597,6 +10602,7 @@ document.addEventListener('click',function(e){
   var b=e.target.closest('[data-act]');if(!b||!ACT[b.dataset.act])return;
   var fk=key(b);
   if(b.dataset.act!=='reset')delConfirm=false;
+  try{dayRoll()}catch(x){}
   ACT[b.dataset.act](b);
   refresh();
   if(!document.body.contains(b)&&b.dataset.act!=='fopen'){var n=$$('[data-act]').filter(function(x){return key(x)===fk})[0];if(n)try{n.focus({preventScroll:true})}catch(e){}}
@@ -12975,5 +12981,6 @@ html body:not(#_) #m-sum .fu-gt{margin-bottom:.2rem}
 /* 1.1.8: History, the same small grey line when nothing changed */
 html body:not(#_) #v-history .stt-cmp.same{color:var(--muted)}
 </style>
+<style id="v119-a">.hmore{display:flex;width:100%;justify-content:center;align-items:baseline;gap:.5rem;margin-top:.6rem;min-height:44px}.hmore small{opacity:.7;font-weight:500}</style>
 
 

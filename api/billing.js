@@ -2,24 +2,18 @@
 //   GET  /api/billing                            -> { ok, enabled, pro, status, plan, renews, cancelAtEnd, manage }
 //   POST /api/billing { action: 'checkout', plan: 'month'|'year'|'lifetime' } -> { ok, url }  (Stripe Checkout; lifetime is a one-time payment)
 //   POST /api/billing { action: 'portal' }       -> { ok, url }  (Stripe's page to cancel, change card, see invoices)
-import { supaEnv, bearer, getUser, cors, restUpsert } from './_supa.js';
+import { supaEnv, bearer, getUser, cors, restUpsert, overRate } from './_supa.js';
 import { stripeEnv, stripe } from './_stripe.js';
 import { subOf, rowIsPro, syncSub, recheckCustomer, recheckSub } from './_billing.js';
 
 // Where people may be sent back to after paying: only Manna's own sites.
-const HOMES = [/^https:\/\/(manna[\w-]*|themannaapp)\.vercel\.app$/i, /^https:\/\/(themannaapp|fimstqrs)\.github\.io$/i, /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i];
+const HOMES = [/^https:\/\/(themannaapp|manna-beta-five)\.vercel\.app$/i, /^https:\/\/(themannaapp|fimstqrs)\.github\.io$/i, /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i];
 const DEFAULT_HOME = 'https://themannaapp.vercel.app';
 function homeOf(req) {
   const o = String(req.headers.origin || '');
   if (HOMES.some(r => r.test(o))) return o + (/github\.io$/i.test(o) ? '/' : '/');
   const h = req.headers.host ? 'https://' + req.headers.host : '';
   return (HOMES.some(r => r.test(h)) ? h : DEFAULT_HOME) + '/';
-}
-const tries = new Map();   // a few checkout starts per person per minute is plenty
-function tooMany(id) {
-  const now = Date.now(), L = (tries.get(id) || []).filter(t => now - t < 60e3);
-  L.push(now); tries.set(id, L); if (tries.size > 5000) tries.clear();
-  return L.length > 6;
 }
 
 export default async function handler(req, res) {
@@ -78,7 +72,7 @@ export default async function handler(req, res) {
     if (action !== 'checkout') return res.status(400).json({ ok: false, code: 'action' });
     const plan = body.plan === 'month' ? 'month' : body.plan === 'year' ? 'year' : body.plan === 'lifetime' ? 'lifetime' : null;
     if (!plan || !senv.prices[plan]) return res.status(400).json({ ok: false, code: 'plan' });
-    if (tooMany(user.id)) return res.status(429).json({ ok: false, code: 'rate_limited' });
+    if (await overRate(env, 'checkout', user.id, 6, 60)) return res.status(429).json({ ok: false, code: 'rate_limited' });
 
     // one Stripe customer per Manna account, made once and remembered
     let customer = row && row.customer_id;
