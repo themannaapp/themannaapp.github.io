@@ -11,6 +11,9 @@ import { syncSub, grantLifetime, refundEndsPro } from './_billing.js';
 // The signature is over the exact bytes Stripe sent, so the body must not be parsed first.
 export const config = { api: { bodyParser: false } };
 
+const HANDLED = new Set(['checkout.session.completed', 'checkout.session.async_payment_succeeded', 'charge.refunded',
+  'customer.subscription.created', 'customer.subscription.updated', 'customer.subscription.deleted', 'invoice.paid', 'invoice.payment_failed']);
+
 async function rawBody(req) {
   // Read the stream itself. On Vercel, touching req.body parses (and uses up) the body, so it is never read first.
   const chunks = [];
@@ -33,6 +36,9 @@ export default async function handler(req, res) {
   // Stripe's newer event destinations can send "thin" events: the type has a v1. prefix and there is no
   // data.object, only a link to it (related_object). Fetch the object, so both payload styles work the same.
   const type = String(ev.type || '').replace(/^v1\./, '');
+  // Events Manna doesn't use (like the test ping Stripe sends to a new event destination, whose link points
+  // at a v2 object) are acknowledged straight away, so Stripe doesn't keep retrying them or mark the endpoint as failing.
+  if (!HANDLED.has(type)) return res.status(200).json({ ok: true, ignored: true });
   let o = ev.data && ev.data.object;
   if (!o && ev.related_object && ev.related_object.url) {
     o = await stripe(senv, 'GET', String(ev.related_object.url).replace(/^\/?v1\//, '')).catch(e => { console.error('stripe webhook: fetch', ev.related_object.url, e.message); return null; });

@@ -10,7 +10,7 @@
 // so clearing the browser can't reset them. Signed-out people: the app counts 5 a
 // day on the device. Set AI_REQUIRE_LOGIN=1 to make AI need an account.
 
-import { supaEnv, bearer, getUser, rpc, cors, usernameOf } from './_supa.js';
+import { supaEnv, bearer, getUser, rpc, cors, usernameOf, mannaOrigin, overRate } from './_supa.js';
 import { lookup } from 'node:dns/promises';
 import { subOf, rowIsPro } from './_billing.js';
 
@@ -20,17 +20,8 @@ const MAX_IMAGE = 1_600_000;      // characters of base64 (about 1.2 MB)
 const MAX_FILES = 3_400_000;      // all Coach attachments together, base64 (about 2.5 MB; Vercel caps a request near 4.5 MB)
 const PER_IP_DAY = 40;
 const TIMEOUT_MS = 15_000;      // per model call; then the next model is tried            // safety net per server instance, not the user-facing limit
-const hits = new Map();
-const howHits = new Map();
-const HOW_PER_IP_DAY = 120;      // free "how to do it" requests, per server instance
+const HOW_PER_IP_DAY = 120;      // free "how to do it" requests, per network per day
 
-function howOver(ip) {
-  const k = ip + '|' + new Date().toISOString().slice(0, 10);
-  const n = (howHits.get(k) || 0) + 1;
-  howHits.set(k, n);
-  if (howHits.size > 5000) howHits.clear();
-  return n > HOW_PER_IP_DAY;
-}
 
 // Free: steps for named exercises. The server writes the prompt itself, so this can only ever
 // explain exercises; it never counts as one of the person's AI uses.
@@ -42,16 +33,8 @@ function howPrompt(names) {
 }
 // Free: typed food to calories. The server writes the prompt and only returns a list of foods,
 // so this can't be used as a general AI. It never counts as one of the person's AI uses.
-const foodHits = new Map();
 const FOOD_PER_IP_DAY = 200;
 const FOOD_PER_USER_DAY = 120;
-function foodOver(ip) {
-  const k = ip + '|' + new Date().toISOString().slice(0, 10);
-  const n = (foodHits.get(k) || 0) + 1;
-  foodHits.set(k, n);
-  if (foodHits.size > 5000) foodHits.clear();
-  return n > FOOD_PER_IP_DAY;
-}
 const FOODSPEC = '{"emoji": one emoji that best shows this food, "name": string, "dish": string or null (see below), "matchId": string or null, "confidence": number from 0 to 1, "count": number (how many pieces or servings they had, like 2 for 2 apples; 1 if it is not something you count), "unit": string (what one piece or serving is, like cookie or medium apple), "serving": string, "grams": number (weight of the whole amount in grams), "kcal": number (for the whole amount, and the same for every number below), "protein": number, "carbs": number, "fat": number, "fiber": number, "sodium": number (mg), "sugar": number (g, total sugars)}';
 function foodPrompt(text, amt, catalog) {
   return 'You identify food for a calorie tracker. The person says they are eating: "' + text + '".' +
@@ -114,11 +97,11 @@ function recipePrompt(page) {
     'If the page is not a recipe, return {"name": ""}.\n\n' + page;
 }
 
-// Pro accounts: no daily AI limit. Add more emails in Vercel as PRO_EMAILS (comma separated).
-const PRO = new Set(['themorningfallcorp@gmail.com', 'brownmicah2908@gmail.com', ...String(process.env.PRO_EMAILS || '').split(',')]
+// Pro accounts: no daily AI limit. The emails live in Vercel as PRO_EMAILS and PRO_EMAILS_OWNERS (comma separated), not in the code.
+const PRO = new Set((String(process.env.PRO_EMAILS || '') + ',' + String(process.env.PRO_EMAILS_OWNERS || '')).split(',')
   .map(e => e.trim().toLowerCase()).filter(Boolean));
-// Pro by Manna username too. Add more in Vercel as PRO_USERNAMES (comma separated).
-const PRO_USERS = new Set(['brownmicah', ...String(process.env.PRO_USERNAMES || '').split(',')]
+// Pro by Manna username too, from PRO_USERNAMES in Vercel (comma separated).
+const PRO_USERS = new Set(String(process.env.PRO_USERNAMES || '').split(',')
   .map(e => e.trim().toLowerCase().replace(/^@/, '')).filter(Boolean));
 const PRO_SEEN = new Map();
 async function isPro(env, u) {
@@ -140,26 +123,8 @@ const SYSTEM = 'You are the assistant inside Manna, a food, workout and faith ap
   'Answer with one JSON object only: no markdown, no code fences, no text before or after it. ' +
   'Never give medical diagnoses or medicine doses.';
 
-function allowedOrigin(req) {
-  const o = req.headers.origin;
-  if (!o) return true; // same-origin requests from some browsers omit it
-  try {
-    const h = new URL(o).hostname;
-    return h === req.headers.host?.split(':')[0] || h.endsWith('.vercel.app') && (h.startsWith('manna') || h === 'themannaapp.vercel.app') || h === 'fimstqrs.github.io' || h === 'themannaapp.github.io' || h === 'localhost' || h === '127.0.0.1';
-  } catch { return false; }
-}
 
 // Interface translation: generous, but capped per network so it cannot be abused.
-const UI_HITS = new Map();
-function uiOver(ip) { const now = Date.now(), L = (UI_HITS.get(ip) || []).filter(t => now - t < 10 * 60 * 1000); L.push(now); UI_HITS.set(ip, L); return L.length > 150; }
-function overLimit(ip) {
-  const day = new Date().toISOString().slice(0, 10);
-  const k = ip + '|' + day;
-  const n = (hits.get(k) || 0) + 1;
-  hits.set(k, n);
-  if (hits.size > 5000) hits.clear();
-  return n > PER_IP_DAY;
-}
 
 function parseJson(text) {
   if (!text) throw new Error('empty reply');
@@ -257,7 +222,7 @@ export default async function handler(req, res) {
     return res.status(200).json({ ok: true, ready: !!(process.env.GEMINI_API_KEY || process.env.ANTHROPIC_API_KEY), usage });
   }
   if (req.method !== 'POST') return res.status(405).json({ ok: false, code: 'method' });
-  if (!allowedOrigin(req)) return res.status(403).json({ ok: false, code: 'origin' });
+  if (!mannaOrigin(req)) return res.status(403).json({ ok: false, code: 'origin' });
 
   const gem = process.env.GEMINI_API_KEY, ant = process.env.ANTHROPIC_API_KEY;
   if (!gem && !ant) return res.status(503).json({ ok: false, code: 'nokey' });
@@ -273,7 +238,7 @@ export default async function handler(req, res) {
   if (body?.kind === 'how') {
     const names = (Array.isArray(body.names) ? body.names : []).map(n => String(n || '').replace(/[\r\n"{}<>]/g, ' ').trim().slice(0, 60)).filter(Boolean).slice(0, 12);
     if (!names.length) return res.status(400).json({ ok: false, code: 'empty' });
-    if (!pro && howOver(ip)) return res.status(429).json({ ok: false, code: 'rate_limited' });
+    if (!pro && await overRate(env, 'how', ip, HOW_PER_IP_DAY, 86400)) return res.status(429).json({ ok: false, code: 'rate_limited' });
     try {
       const text = gem ? await askGemini(gem, howPrompt(names), null) : await askClaude(ant, howPrompt(names), null);
       const d = parseJson(text), out = {};
@@ -296,7 +261,7 @@ export default async function handler(req, res) {
     const lang = LN[body.lang] ? body.lang : null;
     const strings = (Array.isArray(body.strings) ? body.strings : []).map(x => String(x || '').replace(/[\r\n]+/g, ' ').slice(0, 240)).filter(x => /[A-Za-z]{2}/.test(x)).slice(0, 80);
     if (!lang || !strings.length) return res.status(400).json({ ok: false, code: 'empty' });
-    if (uiOver(ip)) return res.status(429).json({ ok: false, code: 'rate_limited' });
+    if (await overRate(env, 'ui', ip, 150, 600)) return res.status(429).json({ ok: false, code: 'rate_limited' });
     const pr = ['Translate these short pieces of text from a faith, food and fitness app into ' + LN[lang] + '.',
       'Use a warm, casual, everyday tone, like a friendly app. Keep them about as short as the English.',
       'Keep these exactly as they are: placeholders like {0} and {1}, emoji, numbers, and the names Manna and Manna Pro. Keep Bible book names in the usual ' + LN[lang] + ' form.',
@@ -319,7 +284,7 @@ export default async function handler(req, res) {
     if (!text) return res.status(400).json({ ok: false, code: 'empty' });
     const amt = Number(body.amt) > 0 && Number(body.amt) < 5000 ? Math.round(Number(body.amt)) : null;
     const catalog = String(body.catalog || '').split('\n').filter(l => /^[\w-]{1,40} = [^\n]{1,120}$/.test(l)).slice(0, 900).join('\n');
-    if (!pro && foodOver(ip)) return res.status(429).json({ ok: false, code: 'rate_limited' });
+    if (!pro && await overRate(env, 'food', ip, FOOD_PER_IP_DAY, 86400)) return res.status(429).json({ ok: false, code: 'rate_limited' });
     // Signed-in people also get a daily cap on their account, so it holds on any network.
     // If the counter table is missing (supabase/v159.sql not run yet), the network cap above still applies.
     if (user && !pro) {
@@ -352,7 +317,7 @@ export default async function handler(req, res) {
     }
   }
 
-  if (!pro && overLimit(ip)) return res.status(429).json({ ok: false, code: 'rate_limited' });
+  if (!pro && await overRate(env, 'ai', ip, PER_IP_DAY, 86400)) return res.status(429).json({ ok: false, code: 'rate_limited' });
   const smart = body?.tier === 'smart';
   const prompt = String(body?.prompt || '').slice(0, smart ? MAX_COACH_PROMPT : MAX_PROMPT);
   if (!prompt.trim()) return res.status(400).json({ ok: false, code: 'empty' });

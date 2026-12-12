@@ -17,6 +17,7 @@ process.env.GEMINI_API_KEY = 'g';
 const db = { subscriptions: new Map(), stripe_events: new Map() };
 const stripeSubs = new Map();
 let paidSessions = [], charges = [];
+const rateDb = new Map(); let rateGone = false;
 let customers = 0, checkouts = 0, stripeCalls = [], deletedUsers = [], stripeDown = false;
 const users = { 'tok-a': { id: 'user-a', email: 'a@x.com' }, 'tok-b': { id: 'user-b', email: 'b@x.com' }, 'tok-c': { id: 'user-c', email: 'c@x.com' }, 'tok-d': { id: 'user-d', email: 'd@x.com' }, 'tok-e': { id: 'user-e', email: 'e@x.com' }, 'tok-f': { id: 'user-f', email: 'f@x.com' } };
 const ok = (j, s = 200) => new Response(JSON.stringify(j), { status: s, headers: { 'content-type': 'application/json' } });
@@ -30,6 +31,7 @@ globalThis.fetch = async (url, o = {}) => {
     if (u.pathname.startsWith('/auth/v1/admin/users/') && method === 'DELETE') { deletedUsers.push(decodeURIComponent(u.pathname.split('/').pop())); return ok({}); }
     const table = u.pathname.replace('/rest/v1/', '');
     if (table === 'rpc/ai_today' || table === 'rpc/use_ai') return ok({ allowed: true, used: 1, limit: 5 });
+    if (table === 'rpc/rate_hit') { if (rateGone) return ok({ message: 'not found' }, 404); const b = JSON.parse(o.body); const n = (rateDb.get(b.p_key) || 0) + 1; rateDb.set(b.p_key, n); return ok(n <= b.p_max); }
     const t = db[table]; if (!t) return ok({}, 404);
     if (method === 'GET') {
       const rows = [...t.values()].filter(r => [...u.searchParams].every(([k, v]) => k === 'select' || String(r[k]) === v.replace(/^eq\./, '')));
@@ -278,6 +280,34 @@ await t('thin events (v1. type, no data): the object is fetched and handled', as
   await thin('evt_g4', 'v1.charge.refunded', 'ch_g', '/v1/charges/ch_g');
   assert.equal(stripeSubs.get('sub_g').status, 'canceled'); assert.equal(db.subscriptions.get('user-g').status, 'canceled');
   const again = await thin('evt_g2', 'v1.customer.subscription.deleted', 'sub_g', '/v1/subscriptions/sub_g'); assert.equal(again.j.duplicate, undefined);   // resent: handled again
+});
+await t('an event destination ping (a v2 event Manna does not use) is acknowledged, not retried', async () => {
+  const raw = JSON.stringify({ id: 'evt_ping', object: 'v2.core.event', type: 'v2.core.event_destination.ping', related_object: { id: 'ed_1', type: 'v2.core.event_destination', url: '/v2/core/event_destinations/ed_1' } });
+  const r = await call(webhook, { method: 'POST', headers: { 'stripe-signature': sign(raw) }, body: raw });
+  assert.equal(r.code, 200); assert.equal(r.j.ignored, true);
+});
+await t('only Manna\'s own sites may call the server from a browser', async () => {
+  const { mannaOrigin } = await import('../api/_supa.js');
+  const req = o => ({ headers: { host: 'manna-git-x-team.vercel.app', origin: o } });
+  for (const o of ['https://themannaapp.vercel.app', 'https://themannaapp.github.io', 'https://manna-git-x-team.vercel.app', 'http://localhost:5173', undefined]) assert.ok(mannaOrigin(req(o)), String(o));
+  for (const o of ['https://manna-evil.vercel.app', 'https://mannaapp.vercel.app', 'https://evil.example', 'http://themannaapp.vercel.app', 'null']) assert.ok(!mannaOrigin(req(o)), o);
+  const r = await call(ai, { method: 'POST', headers: { origin: 'https://manna-evil.vercel.app' }, body: { prompt: 'hi' } }); assert.equal(r.code, 403);
+});
+await t('rate limits are counted in the database, and in memory until its table exists', async () => {
+  const { overRate, supaEnv } = await import('../api/_supa.js');
+  const env = supaEnv();
+  assert.equal(await overRate(env, 'test', '1.2.3.4', 2, 60), false);
+  assert.equal(await overRate(env, 'test', '1.2.3.4', 2, 60), false);
+  assert.equal(await overRate(env, 'test', '1.2.3.4', 2, 60), true);
+  assert.ok([...rateDb.keys()].every(k => !k.includes('1.2.3.4')));   // the address is hashed
+  rateGone = true;
+  assert.equal(await overRate(env, 'test2', '5.6.7.8', 1, 60), false);
+  assert.equal(await overRate(env, 'test2', '5.6.7.8', 1, 60), true);
+  rateGone = false;
+});
+await t('sign-up goes through Supabase, which emails a confirmation link', async () => {
+  const r = await call(account, { method: 'POST', body: { email: 'new@x.com', password: 'longenough' } });
+  assert.equal(r.code, 410); assert.equal(r.j.code, 'signup');
 });
 await t('deleting an account with live Pro: Stripe down keeps the account and says why', async () => {
   stripeDown = true;

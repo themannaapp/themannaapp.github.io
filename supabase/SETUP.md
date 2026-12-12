@@ -8,6 +8,8 @@ Accounts stay hidden until these steps are done. About 5 minutes.
 2. **Set up the tables.** In Supabase, open **SQL Editor > New query**, paste everything from `supabase/schema.sql`, and press **Run**.
 3. **Tell Supabase where Manna lives.** In Supabase, **Authentication > URL Configuration**: set **Site URL** to `https://manna-beta-five.vercel.app`. Email confirmation and password-reset links then open Manna.
 3b. **Turn on Friends.** In **SQL Editor > New query**, paste everything from `supabase/friends.sql` and press **Run**. (Run `schema.sql` first if you have not.)
+3c. **Lasting rate limits (Version 234).** In **SQL Editor > New query**, paste everything from `supabase/v234-ratelimit.sql` and press **Run**. Until then each server instance counts in memory.
+3d. **Confirm new accounts by email (Version 234).** In **Authentication > Sign In / Providers > Email**, turn on **Confirm email**. Supabase's built-in mail sender only sends a few emails an hour, so add your own SMTP in **Authentication > Emails > SMTP Settings** before many people sign up. Check that **Authentication > URL Configuration > Redirect URLs** includes `https://themannaapp.vercel.app` and `https://themannaapp.github.io`.
 4. **Redeploy** the site in Vercel (or ask Claude to) so it picks up the new settings.
 
 ## Optional
