@@ -5176,6 +5176,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+  {v:241,name:'1.1.16',d:'Dec 12, 2026',t:'A steady bottom bar and a tidier Fuel page',s:['The bottom bar and the up arrow stay at the bottom of the screen on iPhone, even after typing and scrolling.','Fixed a big empty gap on Home where cards further down could stay hidden.','Your goals for today: Fiber, Sodium and Sugar now match the protein, carbs and fat cards, with one clear line for what is left or over.','Eat the same again: cards are the same height, say which meal they repeat, and are named after the food.','Clearer, plainer headings on Fuel and Home.']},
   {v:240,name:'1.1.15',d:'Dec 12, 2026',t:'Opens on every account',s:['Fixed Manna getting stuck on the welcome screen for accounts with workouts tagged "Worked out with".','If something goes wrong while Manna opens, it still opens and keeps a short note of the error.']},
   {v:239,name:'1.1.14',d:'Dec 12, 2026',t:'Opens again',s:['Fixed Manna getting stuck on the welcome screen in 1.1.13 when it opened on History.']},
   {v:238,name:'1.1.13',d:'Dec 12, 2026',t:'Cooler themes and a steady bottom bar',s:['Every theme has its own look now: a glowing background, cards edged in the theme colour, two-tone main buttons and a tinted bottom bar. Vigil has a starry sky and Ember has sparks.','Fixed the bottom bar and the up arrow floating halfway up the screen on iPhone after typing. They now go back to the bottom when the keyboard closes.','Freestyle workouts in History show their time and heart rate instead of exercise and set counts. This includes your own versions of them, and workouts you already saved.','Your own versions of freestyle workouts now open the freestyle timer too.']},
@@ -5665,7 +5666,7 @@ function onbInput(e){
     if(t===o||(t.closest&&t.closest('#onb-body'))){e.preventDefault();ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='240',APPNAME='1.1.15';
+var heroLast='',APPV='241',APPNAME='1.1.16';
 /* APPV is the build number (used for update checks). APPNAME is the version people see. Builds 222 and older were the beta. */
 function vName(n){n=+n;if(String(n)===String(APPV))return APPNAME;for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].v===n&&CHANGES[i].name)return CHANGES[i].name;return n&&n<=222?'Beta '+n:String(n)}
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
@@ -5703,7 +5704,7 @@ function renderToday(){
   var pedit=S.pedit?'<div class="stack" style="gap:.5rem;margin-top:.8rem"><span class="eyebrow">Choose what Today\'s progress shows</span><div class="chips">'+PO.map(function(o){var on=S.pshow.indexOf(o[0])>-1;return '<button class="chip" data-act="ptog" data-k="'+o[0]+'" aria-pressed="'+on+'">'+(on?'✓ ':'')+o[1]+'</button>'}).join('')+'</div><div class="row"><button class="btn sm" data-act="preset">Reset</button><button class="btn sm primary" data-act="pedit">Done</button></div></div>':'';
   $('#t-energy').innerHTML='<div class="row spread"><h3>'+L('progress')+'</h3><span class="row" style="gap:.6rem"><button class="seelink" data-act="pedit" style="background:none;border:0;cursor:pointer;font:inherit;color:inherit;text-decoration:underline;opacity:.8" aria-expanded="'+S.pedit+'">'+(S.pedit?'Close':'Edit')+'</button></span></div>'+
     '<div class="prog"><div class="ringwrap">'+ring+'</div><i></i><div class="pstats">'+(ps.length?ps.map(function(o){return stat(o[2],o[3](),o[0])}).join(''):'<p class="muted small">Nothing selected. Tap Edit to choose what to show.</p>')+'</div></div>'+(pNew&&!S.pedit?'<div class="pg-new"><p class="small">Log your first meal or workout and this fills in through the day.</p><a class="btn sm primary" href="#eat" data-act="logfood" style="text-decoration:none">Log a meal</a></div>':'')+pedit;
-  $('#t-targets').innerHTML='<h3>'+L('targets')+'</h3>'+fuelGt(tot,T)+'<p class="eyebrow fu-more">More to watch</p>'+targetRings(tot,T,['fib','na','sug'])+
+  $('#t-targets').innerHTML='<h3>'+L('targets')+'</h3>'+fuelGt(tot,T)+'<h4 class="fu-sub">More to watch</h4>'+fuMore(tot,T)+
     '<p class="small muted" style="margin-top:.6rem">'+(S.meals.length?'':'Nothing logged yet today. These bars fill in as you log. ')+T.notes.map(esc).join(' ')+(tot.sugU?' Sugar only counts foods that list it ('+tot.sugU+' today '+(tot.sugU===1?'does':'do')+' not).':'')+'</p>';
   $('#t-flags').parentNode.classList.toggle('noflag',!fl.length);$('#t-flags').innerHTML='<h3>'+L('flags')+'</h3>'+(fl.length?'<ul class="list">'+fl.map(function(f){return '<li><div>'+f[2]+'</div><span class="badge '+f[0]+'">'+f[1]+'</span></li>'}).join('')+'</ul>':'<p class="muted">Nothing to flag.</p>');
   var s=sessionView(0),rows='';
@@ -5971,14 +5972,24 @@ function dayN(){var d=new Date();return Math.floor((d-new Date(d.getFullYear(),0
 function mealGroup(t){var h=+(String(t||'').slice(0,2));if(!isFinite(h))return 'snacks';return h<11?'breakfast':h<15?'lunch':h>=17&&h<22?'dinner':'snacks'}
 var MGN={breakfast:'breakfast',lunch:'lunch',dinner:'dinner',snacks:'snacks'};
 function prevDayLabel(){var pm=S.prevMeals;if(!pm||!pm.d)return '';var y=new Date();y.setDate(y.getDate()-1);var ys=y.getFullYear()+'-'+('0'+(y.getMonth()+1)).slice(-2)+'-'+('0'+y.getDate()).slice(-2);return pm.d===ys?'yesterday\'s':'last time\'s'}
+function fuMore(t,T){var h=S.hideNums,f=function(n){return h?'•••':fmt(Math.round(+n||0))};
+  return '<div class="fuw">'+[['Fiber',t.fib,T.fiber,'g','#2bb3a3',false],['Sodium',t.na,T.sodium,'mg','#f5a524',true],['Sugar',t.sug,T.sugar,'g','#e0569f',true]].map(function(x){
+    var nl=x[1]==null,have=+x[1]||0,goal=+x[2]||0,over=x[5]&&goal&&have>goal,fr=goal?Math.min(1,have/goal):0,left=Math.round(goal-have),st;
+    if(nl)st='Not listed';else if(!goal)st='';else if(x[5])st=over?f(have-goal)+' '+x[3]+' over':f(left)+' '+x[3]+' left';else st=left>0?f(left)+' '+x[3]+' to go':'Goal met';
+    return '<div class="fuw-r'+(over?' over':'')+'" style="--c:'+(over?'#e5484d':x[4])+'"><div class="fuw-h"><span class="fuw-n">'+x[0]+'</span><span class="fuw-v">'+(nl||h?'':'<b>'+f(have)+'</b> / '+f(goal)+' '+x[3])+'</span></div>'
+      +'<div class="fuw-b" role="img" aria-label="'+esc(x[0]+(nl?': not listed':h?'':': '+fmt(Math.round(have))+' of '+fmt(Math.round(goal))+' '+x[3]))+'"><i style="width:'+Math.round(fr*100)+'%"></i></div>'
+      +'<div class="fuw-s"><span>'+(x[5]?'Daily limit':'Daily goal')+'</span><span class="fuw-st">'+esc(st)+'</span></div></div>'}).join('')+'</div>'}
+/* 1.1.16: name a group of foods after the food, not "Lunch" */
+function fdNames(L){var gen=/^(breakfast|brunch|lunch|dinner|supper|snacks?|meal|food|my meal)$/i,out=[];(L||[]).forEach(function(m){var n=String(m&&m.name||'').trim().replace(/^(breakfast|brunch|lunch|dinner|supper|snacks?|meal)\s*[,:\-–]\s*/i,'');n=n.split(',')[0].trim();if(n&&!gen.test(n)&&out.indexOf(n)<0)out.push(n)});return out}
+function capF(x){x=String(x||'');return x.charAt(0).toUpperCase()+x.slice(1)}
 function repeatBtns(){
   var pm=S.prevMeals;if(!pm||!Array.isArray(pm.m)||!pm.m.length)return '';
   var g={};pm.m.forEach(function(m){var k=mealGroup(m.t);(g[k]=g[k]||[]).push(m)});
   var lab=prevDayLabel();
   return ['breakfast','lunch','dinner','snacks'].filter(function(k){return g[k]}).map(function(k){var kc0=g[k].reduce(function(t,m){return t+(+m.n.kcal||0)},0);
     /* Version 164: shows what you ate, with icons, like a food card */
-    var L=g[k],ic=L.slice(0,3).map(function(m){return mealEmoji(m)}).join(''),nm=L.map(function(m){return m.name.split(',')[0]});
-    return '<button class="fcard qcard" data-act="rpopen" data-k="'+k+'" aria-label="Repeat '+esc(lab+' '+MGN[k]+': '+nm.join(', '))+'"><span class="femo'+(L.length>1?' fmulti':'')+'" aria-hidden="true">'+(L.length>1?L.slice(0,3).map(function(m){return '<i>'+mealEmoji(m)+'</i>'}).join(''):ic)+'</span><span class="fs">Repeat '+esc(lab)+' '+esc(MGN[k])+'</span><span class="fn">'+esc(nm.slice(0,3).join(', ')+(nm.length>3?' +'+(nm.length-3)+' more':''))+'</span><span class="fm2"><span>'+(S.hideNums?L.length+' food'+(L.length>1?'s':''):kc(Math.round(kc0))+' kcal · '+L.length+' food'+(L.length>1?'s':''))+'</span></span><span class="qplus" aria-hidden="true">+</span></button>'}).join('');
+    var L=g[k],ic=L.slice(0,3).map(function(m){return mealEmoji(m)}).join(''),nm=fdNames(L),tt=(nm[0]||capF(MGN[k]))+(L.length>1?' + '+(L.length-1)+' more':'');
+    return '<button class="fcard qcard" data-act="rpopen" data-k="'+k+'" aria-label="Repeat '+esc(lab+' '+MGN[k]+': '+nm.join(', '))+'"><span class="femo'+(L.length>1?' fmulti':'')+'" aria-hidden="true">'+(L.length>1?L.slice(0,3).map(function(m){return '<i>'+mealEmoji(m)+'</i>'}).join(''):ic)+'</span><span class="fs">'+esc(capF(lab)+' '+MGN[k])+'</span><span class="fn">'+esc(tt)+'</span><span class="fm2"><span>'+(S.hideNums?L.length+' food'+(L.length>1?'s':''):kc(Math.round(kc0))+' kcal · '+L.length+' food'+(L.length>1?'s':''))+'</span></span><span class="qplus" aria-hidden="true">+</span></button>'}).join('');
 }
 function lastWorkoutDays(){var L=S.hist.filter(function(x){return x&&!x.sample&&x.ts});if(!L.length)return -1;var t=Math.max.apply(null,L.map(function(x){return x.ts}));return Math.floor((Date.now()-t)/864e5)}
 /* Quick and easy workouts for Today's plan: a different easy one each day, spread across kinds (core, cardio, mobility, bodyweight…). ↻ shows another. */
@@ -6002,7 +6013,7 @@ function renderPlan(){
   h+='<div class="pst'+(eatOk?' ok':'')+'"><span class="pn">'+(eatOk?'✓':'1')+'</span><div class="pb"><div class="row spread"><b>Eat</b><span class="small muted">'+(S.hideNums||eNew?'':kc(Math.round(tot.kcal))+' of '+kc(T.kcal)+' kcal')+'</span></div>'
     +(eNew?'<span class="small muted">Aim for about '+kc(T.kcal)+' kcal and '+pg+' g protein today.</span>':'<div class="pbar" role="img" aria-label="Calories '+Math.min(100,Math.round(tot.kcal/Math.max(1,T.kcal)*100))+' percent of goal"><i style="width:'+Math.min(100,Math.round(tot.kcal/Math.max(1,T.kcal)*100))+'%"></i></div>'
     +(S.hideNums?'':'<span class="small muted">'+pt+' of '+pg+' g protein</span>'))
-    +'<div class="row"><a class="btn sm" href="#eat" data-act="logfood">Log food</a></div>'+(tw0?'<p class="eyebrow" style="margin:.7rem 0 .35rem">Eat the same again</p><div class="tplrep">'+tw0+'</div>':'')+'</div></div>';
+    +'<div class="row"><a class="btn sm" href="#eat" data-act="logfood">Log food</a></div>'+(tw0?'<h4 class="fu-sub">Eat the same again</h4><div class="tplrep">'+tw0+'</div>':'')+'</div></div>';
   /* 2. Train */
   var th='';
   if(S.ill)th='<span class="small muted">Rest while you\'re ill. Getting better is the plan today.</span>';
@@ -7079,7 +7090,7 @@ function renderLog(){
   if(rec.length)qa+='<div class="stack" style="gap:.4rem"><span class="eyebrow">Your meals</span><div class="fgrid smgrid">'+rec.map(savedCard).join('')+'</div></div>';
   recent=recent.filter(function(id){return find(id)});
   if(recent.length)qa+='<div class="stack" style="gap:.4rem"><span class="eyebrow">Recently logged</span><div class="smgrid">'+recent.slice(0,6).map(chip).join('')+'</div></div>';
-  var _rb=repeatBtns();if(_rb)qa='<div class="stack" style="gap:.4rem"><span class="eyebrow">Eat the same again</span><div class="smgrid">'+_rb+'</div></div>'+(qa||'');
+  var _rb=repeatBtns();if(_rb)qa='<div class="stack" style="gap:.4rem"><h4 class="fu-sub">Eat the same again</h4><div class="smgrid">'+_rb+'</div></div>'+(qa||'');
   /* Version 165: only redraw Quick add when it changed, so the icons do not pop in again on every tap */
   var lfq=$('#l-freq'),lfh=qa||'<div class="a05-qempty"><p class="small" style="margin:0">Foods you log and meals you save land here, so next time they are one tap away.</p><span class="a05-exl">Try an example</span><span class="chips a05-exs">'+['A bowl of oatmeal with banana','2 eggs and toast with butter','Chicken salad and a coffee with milk'].map(function(x){return '<button type="button" class="chip a05-ex" data-ex="'+x+'">'+x+'</button>'}).join('')+'</span></div>';if(lfq.dataset.h!==lfh){lfq.dataset.h=lfh;lfq.innerHTML=lfh};
   var ms=$('#m-saved');if(ms)ms.innerHTML='<h3 style="margin:0">Your meals</h3>'+(rec.length?'<div class="chips">'+rec.map(function(r){return '<button class="chip" data-act="addfood" data-id="'+r.id+'">+ '+esc(r.name)+' <span class="muted">· '+kc(Math.round(r.kcal))+'</span></button>'}).join('')+'</div>':'<p class="small muted" style="margin:0">No meals saved yet.</p>');
@@ -11823,7 +11834,7 @@ document.addEventListener('keydown',function(e){var t=e.target,typing=t&&(/^(INP
 <script>/* Version 199: cards further down a page rise gently into place the first time you scroll to them */
 (function(){var R=document.documentElement;if(!('IntersectionObserver' in window))return;var seen=new WeakSet();
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=e.target;io.unobserve(t);requestAnimationFrame(function(){t.classList.add('pol-in2')});setTimeout(function(){t.classList.remove('pol-rv','pol-in2')},900)}})},{rootMargin:'0px 0px -6% 0px',threshold:.06});
-function arm(){if(R.classList.contains('rm')||R.classList.contains('lite')||document.body.classList.contains('touring'))return;var v=[].slice.call(document.querySelectorAll('main>section')).filter(function(x){return !x.hidden&&x.offsetParent})[0];if(!v)return;
+function arm(){return;/* 1.1.16: off, it could leave cards blank on iPhone */if(R.classList.contains('rm')||R.classList.contains('lite')||document.body.classList.contains('touring'))return;var v=[].slice.call(document.querySelectorAll('main>section')).filter(function(x){return !x.hidden&&x.offsetParent})[0];if(!v)return;
   v.querySelectorAll(':scope>.card,:scope>.grid2>.card,:scope>.swwrap .swpage>.card').forEach(function(c){if(seen.has(c))return;seen.add(c);var r=c.getBoundingClientRect();if(r.top>innerHeight*1.02&&r.height){c.classList.add('pol-rv');io.observe(c)}})}
 addEventListener('hashchange',function(){setTimeout(arm,450)});setTimeout(arm,1600)})();</script>
 <script>/* Version 199: a small celebration the moment you finish everything in Today's plan (once a day) */
@@ -13305,11 +13316,33 @@ html[data-vtheme="paper"]:not(.toon) body:not(#_) main .eyebrow,html[data-vtheme
 html[data-vtheme]:not(.toon) body:not(#_) main .hday>span{background:linear-gradient(90deg,var(--ink),color-mix(in srgb,var(--accent) 70%,var(--ink)));-webkit-background-clip:text;background-clip:text;color:transparent}
 html[data-vtheme="paper"]:not(.toon) body:not(#_) main .hday>span,html[data-vtheme="ink"]:not(.toon) body:not(#_) main .hday>span{background:none;color:var(--ink)}
 
-/* the iPhone keyboard bug: when the screen stays short after typing, bars move down by the missing height */
-html.vgap body #tabs,html.vgap body #totop,html.vgap body .toasts,html.vgap body .bbar,html.vgap body #thpv,html.vgap body .pol-off{translate:0 var(--vgap,0px)!important}
 
 /* freestyle rows in History */
 .hfree-hr{color:#ff5a6e;font-weight:600}
+</style>
+<style id="v1116">/* 1.1.16: the bottom bar and the up arrow are held at the bottom of the screen by CSS alone, nothing moves them */
+html body:not(#_) #tabs.tabs{position:fixed!important;top:auto!important;left:0!important;right:0!important;margin-left:auto!important;margin-right:auto!important;bottom:max(10px,calc(env(safe-area-inset-bottom,0px) - 14px))!important;transform:none!important;-webkit-transform:none!important;translate:none!important;will-change:auto!important}
+html body:not(#_) #totop{transform:none!important;-webkit-transform:none!important;translate:none!important}
+.pol-rv{opacity:1!important;transform:none!important}
+/* one heading style for small headings inside a card */
+html body:not(#_) .fu-sub{margin:1.15rem 0 .6rem!important;font:600 1.02rem/1.3 var(--f-body,system-ui)!important;letter-spacing:-.005em!important;text-transform:none!important;color:var(--ink)!important}
+/* More to watch: rows that read like the macro cards */
+.fuw{display:flex;flex-direction:column;gap:.95rem}
+.fuw-h{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem}
+.fuw-n{font:600 .98rem/1.3 var(--f-body,system-ui);color:var(--ink)}
+.fuw-v{font:500 .88rem/1.2 var(--f-body,system-ui);color:var(--muted);white-space:nowrap}
+.fuw-v b{font:700 1.12rem/1 var(--f-body,system-ui);color:var(--ink);margin-right:.08rem}
+.fuw-b{height:8px;border-radius:99px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden;margin:.45rem 0 .35rem}
+.fuw-b i{display:block;height:100%;border-radius:inherit;background:var(--c)}
+.fuw-s{display:flex;justify-content:space-between;gap:.6rem;font:500 .82rem/1.3 var(--f-body,system-ui);color:var(--muted)}
+.fuw-st{font-weight:650;color:color-mix(in srgb,var(--c) 70%,var(--ink))}
+.fuw-r.over .fuw-st{color:#d93a40}
+/* Eat the same again: equal cards, label, title, then calories */
+html body:not(#_) .smgrid{align-items:stretch!important}
+html body:not(#_) .smgrid>.qcard{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;text-align:left!important;height:100%}
+html body:not(#_) .smgrid>.qcard .fs{display:block;max-width:100%;margin-top:.7rem;font:500 .82rem/1.3 var(--f-body,system-ui)!important;color:var(--muted)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body:not(#_) .smgrid>.qcard .fn{margin-top:.15rem;font:650 1rem/1.3 var(--f-body,system-ui)!important;display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:2.6em}
+html body:not(#_) .smgrid>.qcard .fm2{margin-top:auto!important;padding-top:.45rem;font:500 .82rem/1.3 var(--f-body,system-ui)!important;color:var(--muted)!important}
 </style>
 <style id="v1110-toast">
 /* Version 235: pop-up messages are easier to see */
@@ -13339,31 +13372,7 @@ html.rm body:not(#_) .mtoast.in,html.lite body:not(#_) .mtoast.in{animation:none
 <style id="v119-a">.hmore{display:flex;width:100%;justify-content:center;align-items:baseline;gap:.5rem;margin-top:.6rem;min-height:44px}.hmore small{opacity:.7;font-weight:500}.ld-policy{margin-top:1rem}.ld-policy a{font-weight:600}</style>
 
 
-<script>/* 1.1.13: on iPhone, a home screen app can keep the screen short by the keyboard's height after the keyboard closes.
-   Everything pinned to the bottom then floats up. When that happens, make WebKit measure the screen again; if it still
-   reports the short height, move the bottom bars down by the missing amount until the height comes back. */
-(function(){
-  var de=document.documentElement,full={},kb=false,on=0,ts=[];
-  function key(){return innerWidth>innerHeight?'l':'p'}
-  function typing(){var a=document.activeElement;if(!a||a===document.body)return false;if(a.isContentEditable)return true;if(!/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return false;return !/^(button|checkbox|radio|range|submit|reset|file|color|image)$/i.test(a.type||'')}
-  function gap(){var f=full[key()]||0;return f?f-innerHeight:0}
-  function setGap(g){if(g>0){if(on!==g){de.style.setProperty('--vgap',g+'px');de.classList.add('vgap');on=g}}else if(on){de.classList.remove('vgap');de.style.removeProperty('--vgap');on=0}}
-  function learn(){var k=key();if(!full[k]||innerHeight>full[k])full[k]=innerHeight}
-  function remeasure(){var b=document.body;if(!b)return;var x=scrollX,y=scrollY;b.style.display='none';void b.offsetHeight;b.style.display='';void b.offsetHeight;if(scrollX!==x||scrollY!==y)scrollTo(x,y)}
-  function check(last){
-    if(typing()){setGap(0);return}
-    var g=gap();
-    if(g<120){setGap(0);learn();if(g<40)kb=false;return}
-    if(!kb)return; /* a short screen with no keyboard before it is Safari's own toolbar, leave it */
-    if(!on){remeasure();g=gap();if(g<120){setGap(0);learn();kb=false;return}}
-    if(last||on)setGap(g)}
-  function soon(){ts.forEach(clearTimeout);ts=[setTimeout(check,120),setTimeout(check,400),setTimeout(function(){check(true)},900),setTimeout(function(){check(true)},1800)]}
-  learn();
-  document.addEventListener('focusin',function(){if(typing())kb=true},true);
-  document.addEventListener('focusout',soon,true);
-  addEventListener('resize',soon);addEventListener('orientationchange',soon);addEventListener('pageshow',soon);
-  if(window.visualViewport)visualViewport.addEventListener('resize',soon);
-  document.addEventListener('visibilitychange',function(){if(!document.hidden)soon()});
-  var st=0;addEventListener('scroll',function(){if(st)return;st=setTimeout(function(){st=0;if(on||gap()>=120)check(true)},250)},{passive:true});
-  window.__fixBars=function(){check(true);return {gap:gap(),on:on,kb:kb,full:full[key()],h:innerHeight}}})();
+<script>/* 1.1.16: when the iPhone keyboard closes, ask Safari to line the screen up again. Nothing here moves the bars. */
+(function(){function typing(){var a=document.activeElement;if(!a||a===document.body)return false;if(a.isContentEditable)return true;return /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&!/^(button|checkbox|radio|range|submit|reset|file|color|image)$/i.test(a.type||'')}
+document.addEventListener('focusout',function(e){var t=e.target;if(!t||!/^(INPUT|TEXTAREA)$/.test(t.tagName))return;setTimeout(function(){if(typing())return;try{window.scrollTo(window.pageXOffset,window.pageYOffset)}catch(x){}},260)},true)})();
 </script>
