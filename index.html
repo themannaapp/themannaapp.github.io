@@ -5176,6 +5176,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+  {v:245,name:'1.1.20',d:'Dec 13, 2026',t:'Steadier screens',s:['The Calories circle on Eat and in Diary now grows smoothly from the top. Before, a stray piece of the ring could flash on the left and slide into place.','On a Home Screen iPhone, the bottom bar, the back to top button and pop-ups like Coach stay at the bottom of the screen after you type something.','Coach suggests next steps about your training, food and faith, and its starter ideas are about Manna too.','Friend cards are calmer: headings like This week are no longer in capitals, and Remove, Block and Report sit in a small menu behind the ••• button.']},
   {v:244,name:'1.1.19',d:'Dec 13, 2026',t:'Coach, full screen',s:['Coach can now fill the whole screen. Tap the expand button at the top of Coach, and a soft glow in your theme colours runs round the edge while you talk. Tap it again to go back to the smaller window.','The glow moves faster while Coach is thinking, so you can see it working.','Coach remembers whether you like it full screen.','Pop-ups on iPhone now always sit at the bottom of the screen. Before, a pop-up could stop halfway up after you had typed something.','Pop-ups have a round close button in the corner, and messages that slide in at the top are calmer and easier to read in every theme.','Eat the same again: cards are named after a real food, never a word like Serving, and the + more line no longer gets cut off.','Food icons follow the dish, so a bacon cheeseburger shows a burger and a ham and cheese sandwich shows a sandwich.','The pick-again pop-up shows how many foods and calories it holds, with a simple Select all.','Favorites, Your meals and Recently logged on Eat, and More to watch in Diary, use the same plain headings as the rest of Fuel.','Going over a daily limit now says so in orange, to match the bar.']},
   {v:243,name:'1.1.18',d:'Dec 13, 2026',t:'Your theme, everywhere',s:['The Manna Pro logo now takes the colours of your theme, in every theme.','While Manna works out a food you logged, a smooth loading circle spins round so you can see it is working.','Coach answers much faster. If one AI model is slow, Manna asks a second one instead of waiting.','Diary looks like the rest of Fuel: a calorie ring with protein, carbs and fat cards, then Fiber, Sodium and Sugar.','Past days in Diary show the date once, and each food fits on one tidy row with its calories and + Today.','Going over a daily limit now shows in orange with stripes, so red no longer means two things.']},
   {v:242,name:'1.1.17',d:'Dec 13, 2026',t:'Clearer names',s:['One name for each thing: Fiber is Fiber everywhere, and headings use the same plain style.','Copies of workouts are called "My" and the workout name, like My Push day.','New schedules are called Schedule 1, Schedule 2 and so on until you name them.','Your saved meals and recipes say Your meals and Your recipes.','Reorder Home cards, Your daily goals and Body mass index (BMI) use the same words on every page.']},
@@ -5669,7 +5670,7 @@ function onbInput(e){
     if(t===o||(t.closest&&t.closest('#onb-body'))){e.preventDefault();ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='244',APPNAME='1.1.19';
+var heroLast='',APPV='245',APPNAME='1.1.20';
 /* APPV is the build number (used for update checks). APPNAME is the version people see. Builds 222 and older were the beta. */
 function vName(n){n=+n;if(String(n)===String(APPV))return APPNAME;for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].v===n&&CHANGES[i].name)return CHANGES[i].name;return n&&n<=222?'Beta '+n:String(n)}
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
@@ -6704,12 +6705,12 @@ function renderFriends(){
     if(!d.friends.length)h+='<div class="card stack"><h3>No friends yet</h3><p class="muted">Send someone your username, or add theirs above. When they accept, you will see what they choose to share here.</p></div>';
     d.friends.forEach(function(f){var nm=f.name||f.display||f.username,ch=f.cheered||[],cf=S.frConfirm&&S.frConfirm.u===f.username?S.frConfirm.a:'';
       var x='<div class="card frc"><div class="fh">'+frAv(f.username,nm,(FR.pics||{})[f.username])+'<div class="nm"><b>'+esc(nm)+'</b><span class="small muted">@'+esc(f.username)+(f.updated?' · updated '+frAgo(f.updated):'')+'</span></div>'+(f.streak>1?'<span class="badge">🔥 '+f.streak+' days</span>':'')+'</div>';
-      if(f.workouts){x+='<div class="frsec"><p class="eyebrow">This week</p>'+(f.workouts.length?'<ul class="fl">'+f.workouts.slice(0,6).map(function(w){return '<li><span>💪 '+esc(w.n)+(w.min?' <span class="muted">· '+w.min+' min</span>':'')+'</span><span class="small muted">'+esc(new Date(w.ts).toLocaleDateString(undefined,{weekday:'short'}))+'</span></li>'}).join('')+'</ul>':'<span class="small muted">No workouts yet this week.</span>')+'</div>'}
-      if(f.meals){var today=f.meals.d===todayStamp();x+='<div class="frsec"><p class="eyebrow">'+(today?'Eaten today':'Last day they logged')+'</p>'+(f.meals.items&&f.meals.items.length?'<ul class="fl">'+f.meals.items.slice(0,10).map(function(m){return '<li><span>'+esc(m.em||'🍽️')+' '+esc(m.n)+'</span><span class="small muted">'+(S.hideNums?'':kc(m.kcal)+' kcal')+'</span></li>'}).join('')+'</ul>'+(S.hideNums?'':'<span class="small"><b>'+kc(f.meals.kcal)+' kcal</b> in total</span>'):'<span class="small muted">Nothing logged yet.</span>')+(today&&f.meals.water?'<div class="frwater"><span>💧 Water</span><b>'+wQ(f.meals.water)+'</b></div>':'')+'</div>'}
-      if(f.weight&&f.weight.ch!=null){var lb=S.units==='lb',cv=lb?Math.round(f.weight.ch*2.20462*10)/10:f.weight.ch;x+='<div class="frsec"><p class="eyebrow">Weight</p><span class="small">'+(cv>0?'+':cv<0?'−':'')+Math.abs(cv)+(lb?' lb':' kg')+' over '+f.weight.days+' days</span></div>'}
+      if(f.workouts){x+='<div class="frsec"><p class="frh">This week</p>'+(f.workouts.length?'<ul class="fl">'+f.workouts.slice(0,6).map(function(w){return '<li><span>💪 '+esc(w.n)+(w.min?' <span class="muted">· '+w.min+' min</span>':'')+'</span><span class="small muted">'+esc(new Date(w.ts).toLocaleDateString(undefined,{weekday:'short'}))+'</span></li>'}).join('')+'</ul>':'<span class="small muted">No workouts yet this week.</span>')+'</div>'}
+      if(f.meals){var today=f.meals.d===todayStamp();x+='<div class="frsec"><p class="frh">'+(today?'Eaten today':'Last day they logged')+'</p>'+(f.meals.items&&f.meals.items.length?'<ul class="fl">'+f.meals.items.slice(0,10).map(function(m){return '<li><span>'+esc(m.em||'🍽️')+' '+esc(m.n)+'</span><span class="small muted">'+(S.hideNums?'':kc(m.kcal)+' kcal')+'</span></li>'}).join('')+'</ul>'+(S.hideNums?'':'<span class="small"><b>'+kc(f.meals.kcal)+' kcal</b> in total</span>'):'<span class="small muted">Nothing logged yet.</span>')+(today&&f.meals.water?'<div class="frwater"><span>💧 Water</span><b>'+wQ(f.meals.water)+'</b></div>':'')+'</div>'}
+      if(f.weight&&f.weight.ch!=null){var lb=S.units==='lb',cv=lb?Math.round(f.weight.ch*2.20462*10)/10:f.weight.ch;x+='<div class="frsec"><p class="frh">Weight</p><span class="small">'+(cv>0?'+':cv<0?'−':'')+Math.abs(cv)+(lb?' lb':' kg')+' over '+f.weight.days+' days</span></div>'}
       if(!f.workouts&&!f.meals&&!(f.weight&&f.weight.ch!=null))x+='<p class="small muted">'+esc(nm)+' isn\'t sharing anything right now.</p>';
       x+='<div class="row spread"><div class="cheer" role="group" aria-label="Cheer '+esc(nm)+'">'+Object.keys(CHEER).map(function(k){var on=ch.indexOf(k)>-1;return '<button class="chip" data-act="frcheer" data-u="'+esc(f.username)+'" data-k="'+k+'" aria-pressed="'+on+'" title="'+esc(CHEER[k][1])+'">'+CHEER[k][0]+(on?' Sent':'')+'</button>'}).join('')+'</div>'
-        +(cf?frConfirmHtml(f.username,cf):'<span class="row" style="gap:.35rem"><button class="btn sm" data-act="frask" data-u="'+esc(f.username)+'" data-a="remove">Remove</button><button class="btn sm" data-act="frask" data-u="'+esc(f.username)+'" data-a="block">Block</button><button class="btn sm" data-act="frask" data-u="'+esc(f.username)+'" data-a="report">Report</button></span>')+'</div></div>';
+        +(cf?frConfirmHtml(f.username,cf):'<details class="frmore"><summary aria-label="More for '+esc(nm)+'" title="More"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg></summary><div class="frmenu" role="menu"><button type="button" role="menuitem" class="themed" data-act="frask" data-u="'+esc(f.username)+'" data-a="remove">Remove friend</button><button type="button" role="menuitem" class="themed frbad" data-act="frask" data-u="'+esc(f.username)+'" data-a="block">Block</button><button type="button" role="menuitem" class="themed frbad" data-act="frask" data-u="'+esc(f.username)+'" data-a="report">Report</button></div></details>')+'</div></div>';
       h+=x});
     var al=S.fshare||{};
     h+='<div class="card stack"><div class="sh"><h3>What your friends can see</h3><p class="small muted">Only your friends see what you switch on.</p></div>'
@@ -10266,7 +10267,12 @@ Object.assign(ACT,{
   wkrcoach:function(){modalHide($('#wkr'));var w=wkrData();setTimeout(function(){coachOpen('Here\'s my week: '+w.n+' workouts, '+w.mins+' active minutes'+(focusOn('food')?', food logged on '+w.food+' of 7 days, average protein '+w.prot+' g':'')+'. Help me plan next week with 3 simple goals.')},250)}
 });
 /* ---------- Coach: chat with AI about workouts, food and faith (Version 178) ---------- */
-var CO_CHIPS=['What should I work on today?','Help me plan my week','Explain something I\'m studying','A verse for when I\'m tired'];
+var CO_CHIPS=['What should I train today?','Ideas for a high-protein dinner','Help me plan my week','A verse for when I\'m tired'];
+var CO_MANNA=['Plan today\'s workout','Ideas for a high-protein meal','A verse for today'],CO_OFF=/\b(python|java(script)?|code|coding|program(ming)?|math|algebra|calculus|equation|homework|essay|poem|trivia|riddle|joke)\b/i;
+function coChipFix(ch,M){ch=(ch||[]).slice(0,3);var said=(M||[]).slice(-6).map(function(m){return String(m.t||'')}).join(' ');
+  var last=(M||[]).filter(function(m){return m.r==='me'}).slice(-1)[0],bye=last&&/^\s*(thanks?|thank you|thx|ty|ok(ay)?|cool|great|nice|got it|bye|goodbye|perfect|awesome|amen)\b[\s!.,a-z]{0,24}$/i.test(String(last.t||''));
+  var keep=bye?[]:ch.filter(function(q){var m=String(q).match(CO_OFF);return !m||new RegExp('\\b'+m[0]+'\\b','i').test(said)});
+  if(keep.length<2)(S.faithPrompts!==true?CO_MANNA.slice(0,2).concat(['Help me plan my week']):CO_MANNA).forEach(function(q){if(keep.length<3&&keep.indexOf(q)<0)keep.push(q)});return keep}
 function coFmt(t){var h=esc(String(t||'')).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');var L=h.split(/\n/),o='',ul=false;
   L.forEach(function(l){var m=l.match(/^\s*(?:[-•*]|\d+[.)])\s+(.*)$/);if(m){if(!ul){o+='<ul>';ul=true}o+='<li>'+m[1]+'</li>'}else{if(ul){o+='</ul>';ul=false}if(l.trim())o+='<p>'+l+'</p>'}});if(ul)o+='</ul>';return o}
 function coFacts(){var f={};try{var T=targets(),t=totals();f.name=(S.name&&S.name!=='Friend')?S.name:'';f.goals=goalSet();f.units=S.units==='lb'?'pounds and ounces':'kilograms and millilitres';
@@ -10300,7 +10306,7 @@ function coPrompt(att){var c=coCur(),all=(c.msgs||[]).filter(function(m){return 
     'About the person (JSON): '+JSON.stringify(coFacts()),
     coMem().length?'Things you remember about them from earlier chats:\n'+coMem().map(function(m){return '- '+m.t}).join('\n'):'You have no saved memories about them yet.',
     c.sum?'Summary of this chat so far (older messages): '+c.sum:''];
-  var tail=['Reply with JSON only: {"reply": "your message (\\n for new lines, - for list items)", "chips": [up to 3 short follow-ups the person might tap next, each under 7 words], "remember": [new lasting facts worth keeping for future chats, e.g. goals, preferences, injuries, schedule, things they care about; short, third person; [] if none; never secrets or passwords], "forget": [saved facts that are now wrong or that they asked you to forget; [] if none]'+(needSum?', "summary": "a summary of the whole chat so far, under 150 words, keeping names, numbers, decisions and open questions"':'')+'}'];
+  var tail=['Reply with JSON only: {"reply": "your message (\\n for new lines, - for list items)", "chips": [up to 3 short follow-ups the person might tap next, each under 7 words; they follow from this chat, and when the chat is winding down (thanks, goodbye) they are about the person\'s training, food or faith today; never unrelated topics like coding or math unless the chat is about them], "remember": [new lasting facts worth keeping for future chats, e.g. goals, preferences, injuries, schedule, things they care about; short, third person; [] if none; never secrets or passwords], "forget": [saved facts that are now wrong or that they asked you to forget; [] if none]'+(needSum?', "summary": "a summary of the whole chat so far, under 150 words, keeping names, numbers, decisions and open questions"':'')+'}'];
   /* recent messages fill whatever room is left; the instructions above are never cut */
   var room=CO_BUDGET-head.join('\n').length-tail.join('\n').length-40,lines=[];
   for(var k=fresh.length-1;k>=0;k--){var l=line(fresh[k]);if(room-l.length<0&&lines.length)break;room-=l.length+1;lines.unshift(l)}
@@ -10334,13 +10340,13 @@ function coAttRender(){var A=$('#co-atts');if(!A)return;var L=S.coAtt||[];A.inne
   var sb=$('#co-send'),i=$('#co-in');if(sb)sb.disabled=!!S.coachBusy;if(i)i.placeholder=L.length?'Ask about '+(L.length>1?'these':'this')+'…':'Ask your coach…'}
 function coachRender(){var L=$('#co-list');if(!L)return;var cM=document.getElementById('coach');if(cM)cM.classList.toggle('co-busy',!!S.coachBusy);var c=coCur(),M=c.msgs,h='',nm=(S.name&&S.name!=='Friend')?S.name:'';
   var empty=!M.length;
-  if(empty)h+='<div class="co-hello"><span class="co-av big noemi" aria-hidden="true">'+(($('.co-head .co-av')||{}).innerHTML||'')+'</span><h4>Hi'+(nm?' '+esc(nm):'')+', how can I help?</h4><p class="small muted">Ask me anything: training, food, faith, school, writing or life. I remember what matters between chats. Add a photo, file or voice note with <b>+</b>.</p><div class="co-sugg">'+CO_CHIPS.map(function(q,i){return '<button type="button" class="co-sg" data-act="coachchip" data-q="'+esc(q)+'"><span class="co-sgi">'+['🏋️','🍽️','⏱️','📖'][i%4]+'</span><span>'+esc(q)+'</span><span class="co-sga" aria-hidden="true">›</span></button>'}).join('')+'</div></div>';
+  if(empty)h+='<div class="co-hello"><span class="co-av big noemi" aria-hidden="true">'+(($('.co-head .co-av')||{}).innerHTML||'')+'</span><h4>Hi'+(nm?' '+esc(nm):'')+', how can I help?</h4><p class="small muted">Ask me anything: training, food, faith, school, writing or life. I remember what matters between chats. Add a photo, file or voice note with <b>+</b>.</p><div class="co-sugg">'+CO_CHIPS.map(function(q,i){return '<button type="button" class="co-sg" data-act="coachchip" data-q="'+esc(q)+'"><span class="co-sgi">'+['🏋️','🍽️','🗓️','📖'][i%4]+'</span><span>'+esc(q)+'</span><span class="co-sga" aria-hidden="true">›</span></button>'}).join('')+'</div></div>';
   M.forEach(function(m){var at=m.att&&m.att.length?'<div class="co-mat">'+m.att.map(function(a){return coAttHtml(a,false)}).join('')+'</div>':'';
     if(m.r==='me')h+='<div class="co-me">'+at+(m.t?'<div class="cb cb-me"><p>'+esc(m.t).replace(/\n/g,'<br>')+'</p></div>':'')+'</div>';
     else h+='<div class="cb cb-ai'+(m.err?' cb-err':'')+'">'+coFmt(m.t)+'</div>'});
   if(S.coachBusy===c.id){var lm=M.filter(function(m){return m.r==='me'}).slice(-1)[0],ks=lm&&lm.att?lm.att.map(function(x){return x.k}):[],lbl=ks.indexOf('audio')>-1?'Listening to your recording':ks.indexOf('image')>-1?'Looking at your photo'+(ks.filter(function(k){return k==='image'}).length>1?'s':''):ks.indexOf('pdf')>-1||ks.indexOf('text')>-1?'Reading your file':'';
     h+='<div class="cb cb-ai cb-typing'+(lbl?' lbl':'')+'" role="status" aria-label="'+(lbl||'Coach is typing')+'">'+(lbl?'<span>'+lbl+'</span>':'')+'<i></i><i></i><i></i></div>'}
-  L.innerHTML=h;var last=M.slice(-1)[0],ch=S.coachBusy?[]:(last&&last.r==='ai'&&!last.err&&last.chips&&last.chips.length?last.chips:[]);
+  L.innerHTML=h;var last=M.slice(-1)[0],ch=S.coachBusy?[]:(last&&last.r==='ai'&&!last.err&&last.chips&&last.chips.length?coChipFix(last.chips,M):[]);
   var C=$('#co-chips');if(C)C.innerHTML=ch.map(function(q){return '<button type="button" class="chip" data-act="coachchip" data-q="'+esc(q)+'">'+esc(q)+'</button>'}).join('');
   coAttRender();coSideRender();
   requestAnimationFrame(function(){L.scrollTop=L.scrollHeight})}
@@ -13049,7 +13055,7 @@ html body:not(#_) #st-today .stt-ring .fg{stroke:var(--wk2-step)}
 html body:not(#_) #st-today .stt-ring .bg{stroke:color-mix(in srgb,var(--wk2-step) 16%,transparent)}
 html body:not(#_) #st-today .stt-ring :is(b,strong){color:var(--wk2-step)}
 html body:not(#_) #v-stats .stt-ring .fg{animation:stt-grow .9s cubic-bezier(.3,.7,.3,1) both}
-@keyframes stt-grow{from{stroke-dasharray:0 214}}
+@keyframes stt-grow{from{stroke-dasharray:0 1000}}
 html body:not(#_) #v-stats .tr-hl .tr-k{text-transform:none;letter-spacing:0}
 html body:not(#_) main .card .tr-ti{width:28px;height:28px;border-radius:9px!important;background:color-mix(in srgb,var(--c) 16%,transparent)!important;color:var(--c)}
 html body:not(#_) main .card .tr-ti svg{width:16px;height:16px}
@@ -13436,10 +13442,9 @@ document.addEventListener('focusout',function(e){var t=e.target;if(!t||!/^(INPUT
 <style id="v1119">
 /* 1.1.19: on a Home Screen iPhone app, pop-ups and the bottom bar sit at the bottom of the real screen,
    even when iPhone leaves the page shorter after the keyboard closes. Only while no text box is in use. */
-@media (display-mode: standalone){
-  html:not(.kb) body:not(#_) .modal{top:0!important;bottom:calc(0px - max(0px,100lvh - 100%))!important}
-  html:not(.kb) body:not(#_) #tabs.tabs{bottom:calc(max(10px,calc(env(safe-area-inset-bottom,0px) - 14px)) - max(0px,100lvh - 100%))!important}
-}
+html.vgap:not(.kb) body:not(#_) .modal{top:0!important;bottom:calc(0px - var(--vgap,0px))!important}
+html.vgap:not(.kb) body:not(#_) #tabs.tabs{bottom:calc(max(10px,calc(env(safe-area-inset-bottom,0px) - 14px)) - var(--vgap,0px))!important}
+html.vgap:not(.kb) body:not(#_):not(#__) :is(#totop,#bbar){translate:0 var(--vgap,0px)!important}
 /* ---- pop-ups: one tidy header with a round close button ---- */
 html body:not(#_) .modal .mcard .row.spread:has(>h3,>.rph-t)>.btn.sm[data-act$="close"]{font-size:0!important;width:36px!important;height:36px!important;min-height:36px!important;min-width:36px;padding:0!important;border-radius:50%!important;flex:none;display:inline-grid!important;place-items:center;align-self:flex-start;background:color-mix(in srgb,var(--ink) 8%,transparent)!important;border:0!important;box-shadow:none!important;color:var(--ink)!important;letter-spacing:0!important}
 html body:not(#_) .modal .mcard .row.spread:has(>h3,>.rph-t)>.btn.sm[data-act$="close"]::before{content:"";width:14px;height:14px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 2l10 10M12 2L2 12' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 2l10 10M12 2L2 12' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
@@ -13517,4 +13522,48 @@ html.toon body:not(#_) #coach.co-full>.mcard.cocard{border:0!important}
 (function(){var R=document.documentElement;function txt(t){return t&&t.matches&&t.matches('textarea,select,[contenteditable=""],[contenteditable=true],input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]):not([type=file]):not([type=color])')}
   document.addEventListener('focusin',function(e){if(txt(e.target))R.classList.add('kb')},true);
   document.addEventListener('focusout',function(){setTimeout(function(){if(!txt(document.activeElement))R.classList.remove('kb')},120)},true)})();
+</script>
+<style id="v1120">
+/* ===== 1.1.20 ===== */
+/* Friends: plain small headings, and Remove, Block and Report in a ••• menu */
+html body:not(#_) .frc .frh{margin:0 0 .35rem;font:650 .92rem/1.3 var(--f-body,system-ui);letter-spacing:0;text-transform:none;color:var(--ink)}
+html body:not(#_) .frc>.row.spread{flex-wrap:nowrap;align-items:center;gap:.5rem}
+html body:not(#_) .frc .cheer{display:flex;gap:.4rem;flex-wrap:wrap}
+html body:not(#_) .frmore{position:relative;flex:none;margin-left:auto}
+html body:not(#_) .frmore>summary{list-style:none;display:grid;place-items:center;width:40px;height:40px;min-height:40px;border-radius:50%;cursor:pointer;color:var(--muted);background:color-mix(in srgb,var(--ink) 6%,transparent);-webkit-tap-highlight-color:transparent}
+html body:not(#_) .frmore>summary::-webkit-details-marker{display:none}
+html body:not(#_) .frmore>summary::after{display:none!important}
+html body:not(#_) .frmore>summary svg{width:20px;height:20px;fill:currentColor}
+html body:not(#_) .frmore[open]>summary{color:var(--ink);background:color-mix(in srgb,var(--ink) 12%,transparent)}
+html body:not(#_) .frmore>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+html body:not(#_) .frmenu{position:absolute;right:0;bottom:calc(100% + 6px);z-index:20;min-width:11rem;display:flex;flex-direction:column;padding:.3rem;border-radius:16px;background:var(--surface,#fff);border:1px solid var(--line);box-shadow:0 14px 34px -10px rgba(0,0,0,.45)}
+html body:not(#_) .frmenu>button{appearance:none;display:block;width:100%;text-align:left;min-height:44px;padding:.55rem .8rem;border:0;border-radius:11px;background:transparent!important;box-shadow:none!important;color:var(--ink)!important;font:500 .98rem/1.2 var(--f-body,system-ui)!important;text-transform:none!important;letter-spacing:0!important;cursor:pointer}
+html body:not(#_) .frmenu>button.frbad{color:#e5484d!important}
+html body:not(#_) .frmenu>button:hover,html body:not(#_) .frmenu>button:focus-visible{background:color-mix(in srgb,var(--ink) 8%,transparent)!important;outline:0}
+html:not(.rm):not(.lite) body:not(#_) .frmore[open] .frmenu{animation:frmIn .16s ease-out both}
+@keyframes frmIn{from{opacity:0;transform:translateY(4px) scale(.97)}}
+html.toon body:not(#_) .frmenu{border:var(--tw,2px) solid var(--edge,#000)}
+</style>
+<script id="v1120js">
+/* 1.1.20: on a Home Screen iPhone app, iPhone can leave the page shorter than the screen after the keyboard closes.
+   Measure the gap and move the bottom bar, the back to top button and pop-ups down by it. Only while no text box is in use. */
+(function(){var R=document.documentElement,P=null,t=0;
+  function sa(){try{return window.navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)}catch(e){return false}}
+  function probe(){if(P)return P;P=document.createElement('div');P.setAttribute('aria-hidden','true');P.style.cssText='position:fixed;left:0;top:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none';(document.body||R).appendChild(P);return P}
+  function fit(){if(!sa()||R.classList.contains('kb')){R.classList.remove('vgap');return}
+    var full=probe().getBoundingClientRect().height,h=window.innerHeight,g=Math.round(full-h);
+    if(g>40&&g<full*.6){R.style.setProperty('--vgap',g+'px');R.classList.add('vgap')}else{R.classList.remove('vgap');R.style.removeProperty('--vgap')}}
+  function soon(d){clearTimeout(t);t=setTimeout(fit,d||60)}
+  window.addEventListener('resize',function(){soon()});
+  if(window.visualViewport)visualViewport.addEventListener('resize',function(){soon(120)});
+  window.addEventListener('orientationchange',function(){soon(400)});
+  window.addEventListener('pageshow',function(){soon(50)});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)soon(150)});
+  document.addEventListener('focusout',function(){setTimeout(function(){if(R.classList.contains('kb'))return;try{window.scrollTo(window.scrollX,window.scrollY)}catch(e){}fit();setTimeout(fit,500)},250)},true);
+  document.addEventListener('focusin',function(){R.classList.remove('vgap')},true);
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){soon(0)});else soon(0);
+  /* Friends: close an open ••• menu when you tap somewhere else, or pick from it */
+  document.addEventListener('click',function(e){var all=document.querySelectorAll('details.frmore[open]');for(var i=0;i<all.length;i++){var d=all[i];if(!d.contains(e.target)||(e.target.closest&&e.target.closest('.frmenu button')))d.removeAttribute('open')}},true);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){var d=document.querySelector('details.frmore[open]');if(d){d.removeAttribute('open');var sm=d.querySelector('summary');if(sm)sm.focus()}}});
+})();
 </script>
