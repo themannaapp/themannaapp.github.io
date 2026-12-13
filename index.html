@@ -5176,6 +5176,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+  {v:248,name:'1.1.23',d:'Dec 13, 2026',t:'Clearer history',s:['The Year view in workout history shows your average per month, which matches its monthly bars, instead of a daily average that was often under a minute.','Workout history totals are written the same way everywhere, like 1 h 30 min.','If the Bible can\'t load on Faith, Manna says so and offers Try again, instead of showing Opening the Bible forever.','The starting water goal is 1,900 mL in metric, the same in Settings, on Drink and in the checklist. A goal you type in mL, like 2,000, now stays exactly that.']},
   {v:247,name:'1.1.22',d:'Dec 13, 2026',t:'Small fixes',s:['The picture you share of your week says Goal reached once you pass your workout goal, and shows long totals in hours.','This week no longer asks you to log a meal today when you already have. It shows how much time you spent only when there is some.','Your water goal in the checklist is a round number, like 1,900 mL.','The Share and goal buttons on This week are easier to tap.','Steps on This week says Today so far when today is the only day with steps.','Barcode scanning is steadier. The camera uses a sharper picture and keeps focus, half-read codes are skipped, and Manna also tries the other forms of the same barcode (for example with or without a 0 in front), so more products are found.','When a barcode is not found, the number stays in the box so you can check it, and pressing Go on the keyboard looks it up.']},
   {v:246,name:'1.1.21',d:'Dec 13, 2026',t:'A clearer week',s:['This week on Home is easier to read. Once you pass your workout goal, the card shows how many workouts you did and says the goal is reached, instead of a number like 15 / 3.','Workouts brought in from Apple Health or Google Health are counted separately, so you can see where the number comes from.','Every tile ends with a small picture of your week: the days you logged food, how close your protein is to its goal, and your steps for each day with today marked.','Protein has its own icon, and the Steps icon is easier to see.','A day you have not finished yet shows empty circles instead of grey dots.','Share is a round button, and changing your workout goal is a small pencil button, so the header and tiles are less crowded.']},
   {v:245,name:'1.1.20',d:'Dec 13, 2026',t:'Steadier screens',s:['The Calories circle on Eat and in Diary now grows smoothly from the top. Before, a stray piece of the ring could flash on the left and slide into place.','On a Home Screen iPhone, the bottom bar, the back to top button and pop-ups like Coach stay at the bottom of the screen after you type something.','Coach suggests next steps about your training, food and faith, and its starter ideas are about Manna too.','Friend cards are calmer: headings like This week are no longer in capitals, and Remove, Block and Report sit in a small menu behind the ••• button.']},
@@ -5405,7 +5406,7 @@ function tourMine(st){var e=function(x){return esc(String(x))},n=function(v){ret
   case 'Stats':var b=(typeof bodyStats==='function')&&bodyStats();return b&&b.bmr?'Your BMR is about '+n(b.bmr)+' kcal a day.':'';
   case 'Log what you eat':case 'Diary':return ml?'You\'ve logged '+pl(ml,'food')+' today, '+n(t.kcal)+' kcal in all.':'';
   case 'Your targets':return n(T.kcal)+' kcal, '+n(T.protein)+' g protein, '+n(T.carb)+' g carbs and '+n(T.fat)+' g fat.';
-  case 'Drink':var wn=S.water&&S.water.d===todayStamp()?Math.round(+S.water.n||0):0;return wn?wNum(wn)+' of '+wQ(S.waterGoal||64)+' so far today.':'';
+  case 'Drink':var wn=S.water&&S.water.d===todayStamp()?Math.round(+S.water.n||0):0;return wn?wNum(wn)+' of '+wQ(wGoalOz())+' so far today.':'';
   case 'Friends':var fl=FR&&FR.data&&FR.data.friends||[],me=FR&&FR.handle&&FR.handle.username;return fl.length?'You have '+pl(fl.length,'friend')+(me?' and your username is @'+e(me):'')+'.':me?'Your username is @'+e(me)+'. Share it so friends can add you.':'';
   case 'Faith':var nt=(S.pnotes||[]).length,sv=Object.keys(S.saved||{}).filter(function(k){return S.saved[k]}).length;return nt||sv?[sv?pl(sv,'saved verse'):'',nt?pl(nt,'prayer note'):''].filter(Boolean).join(' and ')+' so far.':'';
   case 'Goals':var gs=(S.goals||[]).map(function(k){var g=GOALS.filter(function(x){return x[0]===k})[0];return g?g[1]:''}).filter(Boolean);return gs.length?'Your goal'+(gs.length>1?'s':'')+': '+e(gs.join(', '))+', aiming for '+n(T.kcal)+' kcal a day.':'';
@@ -5672,7 +5673,7 @@ function onbInput(e){
     if(t===o||(t.closest&&t.closest('#onb-body'))){e.preventDefault();ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='247',APPNAME='1.1.22';
+var heroLast='',APPV='248',APPNAME='1.1.23';
 /* APPV is the build number (used for update checks). APPNAME is the version people see. Builds 222 and older were the beta. */
 function vName(n){n=+n;if(String(n)===String(APPV))return APPNAME;for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].v===n&&CHANGES[i].name)return CHANGES[i].name;return n&&n<=222?'Beta '+n:String(n)}
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
@@ -5693,7 +5694,7 @@ function renderToday(){
     '<text class="ring-n" x="65" y="'+(S.hideNums?70:66)+'" text-anchor="middle" style="font-size:'+(S.hideNums?'20px':'30px')+'">'+center+'</text>'+(S.hideNums?'':'<text class="ring-l" x="65" y="84" text-anchor="middle">'+sub+'</text>')+'</svg>';
   var PGC={kcal:'#ff7a1a',workout:'#2f80ed',protein:'#ff5d5d',carbs:'#3fbf6a',fat:'#4a9dff',fiber:'#a2845e',sodium:'#ff9f0a',iron:'#c0504d',water:'#22a6e6',meals:'#34c759',streak:'#ff6b3d',sleep:'#7c5cff'};
   var stat=function(i,v,k){return '<div class="stat" style="--c:'+(PGC[k]||'var(--accent)')+'"><span class="si">'+ICON[i]+'</span><span>'+v+'</span></div>'};
-  var wn0=waterN(),G0=S.waterGoal||64;
+  var wn0=waterN(),G0=wGoalOz();
   var PO=[['kcal','Calories','flame',function(){return S.hideNums?'<b>•••</b>':'<b>'+fmt(tot.kcal)+'</b> / '+fmt(T.kcal)+' kcal'}],
     ['workout','Workout minutes','dumb',function(){var wm=45;try{wm=wPlan().mins||45}catch(e){}return '<b>'+minsDone+'</b> / '+wm+' min'}],
     ['protein','Protein','prot',function(){return '<b>'+Math.round(tot.p)+'</b> / '+T.protein+' g protein'}],
@@ -7015,7 +7016,7 @@ document.addEventListener('keydown',function(e){
   }
 });
 /* Diary: a water bottle that sits beside the calories ring */
-function waterGauge(){var n=Math.round(waterN()),G=S.waterGoal||64,p=Math.min(100,Math.round(n/G*100));
+function waterGauge(){var n=Math.round(waterN()),G=wGoalOz(),p=Math.min(100,Math.round(n/G*100));
   return '<a class="wgauge" href="#drink" aria-label="Water: '+wQ(n)+' of '+wQ(G)+'. Open Drink"><span class="wvis"><span class="wbtl'+(p>=100?' full':'')+'"><span class="wcap"></span><span class="wneck"></span><span class="wbody"><span class="wliq" style="height:'+p+'%"></span><span class="wtick" style="bottom:25%"></span><span class="wtick" style="bottom:50%"></span><span class="wtick" style="bottom:75%"></span></span></span><span class="win'+(p>=55?' wet':'')+'"><b>'+(S.hideNums?'•••':wNum(n))+'</b><span>of '+wQ(G)+'</span></span></span><p class="clab">Water today</p></a>'}
 function renderMeals(){
   var td=todayStamp();if(S.mday&&(S.mday>=td||!S.dayLogs||!S.dayLogs[S.mday]))S.mday='';
@@ -7276,7 +7277,7 @@ function vfSize(){
 function vfBuild(){
   var f=$('#sc-feed');if(!f)return;
   VF.mode=S.sctab==='saved'?'saved':'feed';
-  if(!WEBB){f.innerHTML='<div class="vs-empty"><b>Opening the Bible…</b><span>Your verses will be here in a moment.</span></div>';VF.built=0;return}
+  if(!WEBB){f.innerHTML=typeof DecompressionStream==='undefined'?'<div class="vs-empty"><b>The Bible can\'t open on this browser</b><span>Update your browser, or open Manna in a newer one, to read here.</span></div>':webLoad.bad?'<div class="vs-empty"><b>Couldn\'t open the Bible</b><span>Check your connection, then try again.</span><button type="button" class="btn sm primary" data-act="webretry">Try again</button></div>':'<div class="vs-empty"><b>Opening the Bible…</b><span>Your verses will be here in a moment.</span></div>';VF.built=0;return}
   var items=[];
   if(VF.mode==='saved'){
     items=(S.vsaved||[]).slice().reverse().map(function(r){return {ref:r,tag:'Saved'}});
@@ -7324,7 +7325,7 @@ function renderScripture(){renderPNotes();
   var bible=S.sctab==='bible',find=S.sctab==='find',notes=S.sctab==='notes',fd=$('#sc-find'),nt=$('#sc-notes');f.hidden=bible||find||notes;bb.hidden=!bible;if(fd)fd.hidden=!find;if(nt)nt.hidden=!notes;
   if(find){vfFind();return}if(notes)return;
   if(bible)return;
-  var pk=pickVerse()[0],key=[S.sctab,WEBB?1:0,S.votd.ref,S.favVerse||'',pk,todayStamp(),S.sctab==='saved'?((S.vsaved||[]).length?1:0):''].join('§');
+  var pk=pickVerse()[0],key=[S.sctab,WEBB?1:(webLoad.bad?2:0),S.votd.ref,S.favVerse||'',pk,todayStamp(),S.sctab==='saved'?((S.vsaved||[]).length?1:0):''].join('§');
   if(key!==VF.key){VF.key=key;vfBuild()}else vfSync();
   requestAnimationFrame(vfSize);
 }
@@ -7611,7 +7612,7 @@ var GT_IC={time:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5
   flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
   leaf:'<path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15zM5 19l7-7"/>',drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',avo:'<path d="M12 3c3 0 5.2 4.2 5.6 8.2a5.6 5.6 0 0 1-11.2 0C6.8 7.2 9 3 12 3z"/><circle cx="12" cy="14" r="2.2"/>'};
 /* 1.1.8: Fuel's goals card, the same ring and cards as Stats */
-function waterCard(){var n=Math.round(waterN()),G=S.waterGoal||64,left=G-n;
+function waterCard(){var n=Math.round(waterN()),G=wGoalOz(),left=G-n;
   return {c:'#22a6e6',ic:'drop',top:'Water',h:'#drink',aria:'Water: '+wQ(n)+' of '+wQ(G)+'. Open Drink',v:S.hideNums?'•••':wNum(n)+'<small> / '+wQ(G)+'</small>',s:S.hideNums?'':left>0?wQ(left)+' to go':'Goal met'}}
 function fuelGt(t,T,more,o){o=o||{};var h=S.hideNums,dl=o.day||'today',f=function(n){return h?'•••':fmt(Math.round(+n||0))},k=+t.kcal||0,K=+T.kcal||0,ov=K&&k>K*1.02;
   var mac=function(top,have,goal,c,ic){have=+have||0;goal=+goal||0;var left=Math.round(goal-have);
@@ -8137,7 +8138,7 @@ function histPeriods(H){
   /* Year: each month */
   var yb=[];for(var m=0;m<12;m++){var a3=new Date(now.getFullYear(),m,1).getTime(),b3=new Date(now.getFullYear(),m+1,1).getTime();yb.push(bar(inR(a3,b3),new Date(a3).toLocaleDateString('en-US',{month:'short'}),m===now.getMonth()))}
   var pys=new Date(now.getFullYear()-1,0,1).getTime();
-  P.push({name:String(now.getFullYear()),head:'DAILY AVERAGE',L:inR(ys,now.getTime()+day),bars:yb,days:Math.floor((T0-ys)/day)+1,prevAvg:inR(pys,ys).reduce(function(a,x){return a+(x.ms||0)},0)/60000/365,prevName:'last year'});
+  P.push({name:String(now.getFullYear()),head:'MONTHLY AVERAGE',per:'month',L:inR(ys,now.getTime()+day),bars:yb,days:now.getMonth()+1,prevAvg:inR(pys,ys).reduce(function(a,x){return a+(x.ms||0)},0)/60000/12,prevName:'last year'});
   var fm=function(v){v=Math.round(v);var hh=Math.floor(v/60);return hh?hh+'h'+(v%60?' '+(v%60)+'m':''):v+'m'};
   var nice=function(v){var st=[30,60,90,120,180,240,360,480,600,900,1200,1800,2400,3600,6000,9000];for(var z=0;z<st.length;z++)if(v<=st[z])return st[z];return Math.ceil(v/600)*600};
   var tabs='<div class="hptabs" role="tablist" aria-label="Time period">'+['Today','Week','Month','Year'].map(function(t,i){return '<button type="button" role="tab" data-act="hper" data-i="'+i+'" aria-selected="'+(i===HPER_I)+'">'+t+'</button>'}).join('')+'</div>';
@@ -8145,7 +8146,7 @@ function histPeriods(H){
     var tot=p.L.reduce(function(a,x){return a+(x.ms||0)},0)/60000,avg=i===0?tot:tot/Math.max(1,p.days),mx=0,cats={};
     p.bars.forEach(function(b){mx=Math.max(mx,b.m);Object.keys(b.c).forEach(function(k){cats[k]=(cats[k]||0)+b.c[k]})});
     var top=nice(Math.max(mx,avg,30)),ord=Object.keys(cats).sort(function(a,b){return cats[b]-cats[a]});
-    var cmp='';if(p.prevAvg>0||avg>0){if(p.prevAvg<=0)cmp='<span class="stt-cmp up">▲ New this period</span>';else{var pc=Math.round((avg-p.prevAvg)/p.prevAvg*100);cmp=Math.round(Math.abs(avg-p.prevAvg))<1?'<span class="stt-cmp same">Same as '+p.prevName+'</span>':'<span class="stt-cmp '+(pc>=0?'up':'down')+'">'+(pc>=0?'▲ ':'▼ ')+durTxt(Math.abs(avg-p.prevAvg))+(avg>=p.prevAvg?' more':' less')+(i===0?'':' a day')+' than '+p.prevName+'</span>'}}
+    var cmp='';if(p.prevAvg>0||avg>0){if(p.prevAvg<=0)cmp='<span class="stt-cmp up">▲ New this period</span>';else{var pc=Math.round((avg-p.prevAvg)/p.prevAvg*100);cmp=Math.round(Math.abs(avg-p.prevAvg))<1?'<span class="stt-cmp same">Same as '+p.prevName+'</span>':'<span class="stt-cmp '+(pc>=0?'up':'down')+'">'+(pc>=0?'▲ ':'▼ ')+durTxt(Math.abs(avg-p.prevAvg))+(avg>=p.prevAvg?' more':' less')+(i===0?'':' a '+(p.per||'day'))+' than '+p.prevName+'</span>'}}
     var grid='<div class="stt-grid" aria-hidden="true"><div class="stt-gl" style="bottom:100%"><span>'+fm(top)+'</span></div><div class="stt-gl" style="bottom:50%"><span>'+fm(top/2)+'</span></div><div class="stt-gl base" style="bottom:0"><span>0</span></div>'+(avg>0&&i>0?'<div class="stt-avg" style="bottom:'+Math.min(100,avg/top*100).toFixed(1)+'%"><span>avg</span></div>':'')+'</div>';
     var cols=p.bars.map(function(b){var segs=ord.filter(function(k){return b.c[k]}).map(function(k){return '<i data-cat="'+esc(k)+'" style="height:'+(b.c[k]/top*100).toFixed(2)+'%"></i>'}).join('');
       return '<div class="stt-col'+(b.t?' now':'')+'" role="listitem" aria-label="'+esc(b.l||'')+' '+fm(b.m)+'"><div class="stt-bar">'+segs+'</div><span class="stt-x">'+esc(b.l)+'</span></div>'}).join('');
@@ -8154,7 +8155,7 @@ function histPeriods(H){
       +'<div class="stt-head"><span class="stt-lbl">'+p.head+'</span><b class="stt-big">'+(avg>0&&avg<1?'Under 1 min':durTxt(avg))+'</b>'+cmp+'</div>'
       +'<div class="stt-chart'+(p.thin?' thin':'')+'">'+grid+'<div class="stt-cols" role="list">'+cols+'</div></div>'
       +(tot>0?leg:'<p class="small muted" style="margin:0">'+(i===0?'No workouts yet today. Your first one will show up here.':'No workouts yet in this period.')+'</p>')
-      +'<div class="stt-foot"><span>'+p.L.length+' workout'+(p.L.length===1?'':'s')+'</span><span>'+fm(tot)+' total</span></div></section>'}).join('');
+      +'<div class="stt-foot"><span>'+p.L.length+' workout'+(p.L.length===1?'':'s')+'</span><span>'+durTxt(tot)+' total</span></div></section>'}).join('');
   return '<div class="card stack hperiods">'+tabs+'<div class="hpscroll" id="hpscroll">'+panes+'</div></div>';
 }
 window.addEventListener('hashchange',function(){if(/history/.test(location.hash)){[30,200].forEach(function(t){setTimeout(function(){try{hperBind()}catch(e){}},t)})}});
@@ -8794,7 +8795,7 @@ function syncBody(){
   try{var toon=false,fe=(S.fontPicked&&S.font!=='clean'?S.font:(toon?'toon':'classic')),fc=fe==='classic';document.documentElement.classList.toggle('fclassic',fc);$$('#p-font [data-act=fontset]').forEach(function(b){b.setAttribute('aria-checked',String(b.dataset.k===fe))});$$('#p-style [data-act=styleset]').forEach(function(b){b.setAttribute('aria-checked',String((b.dataset.k==='cartoon')===toon))})}catch(e){}
   try{if((S.goals||[]).length)legacyGoal()}catch(e){}
   var a=document.activeElement,set=function(id,v){var e=document.getElementById(id);if(e&&e!==a)e.value=v};
-  var TT=targets();set('t-goal',TT.kcal);set('t-wt',wDisp());set('s-wg',wNum(S.waterGoal||64).replace(/,/g,''));var wgl=$('#s-wgl');if(wgl)wgl.textContent='Daily water goal ('+wU()+')';wtRender();set('t-p',TT.protein);set('t-c',TT.carb);set('t-f',TT.fat);
+  var TT=targets();set('t-goal',TT.kcal);set('t-wt',wDisp());set('s-wg',wNum(wGoalOz()).replace(/,/g,''));var wgl=$('#s-wgl');if(wgl)wgl.textContent='Daily water goal ('+wU()+')';wtRender();set('t-p',TT.protein);set('t-c',TT.carb);set('t-f',TT.fat);
   set('g-age',S.age);set('g-sex',S.sex);set('g-act',S.activity);set('g-cm',Math.round(S.height));var inch=Math.round(S.height/2.54);set('g-ft',Math.floor(inch/12));set('g-in',inch%12);
   var lb=S.units==='lb';$('#g-cmw').hidden=lb;$('#g-ftw').hidden=!lb;
   set('fv-ref',S.favVerse||'');
@@ -8823,6 +8824,7 @@ function streakDays(){
 function wMl(){return S.units!=='lb'}
 function wNum(oz){return wMl()?fmt(Math.round(oz*29.5735/10)*10):String(Math.round(oz))}
 function wU(){return wMl()?'mL':'oz'}
+function wGoalOz(){var g=+S.waterGoal||64;return g===64&&S.units!=='lb'?64.25:g}
 function wQ(oz){return wNum(oz)+' '+wU()}
 function wGlass(){return wMl()?250/29.5735:8}
 function waterN(){var st=todayStamp();if(S.water.d!==st)S.water={d:st,n:0};return S.water.n}
@@ -8842,10 +8844,10 @@ function renderExtras(){
   if(X('greet'))$('#t-glory').textContent=greeting();
   var ew=$('#e-water');
   if(ew){
-    $('#e-wnote').textContent=(wMl()?'1 glass = 250 mL. ':'1 glass = 8 oz. ')+'Goal '+wQ(S.waterGoal||64)+'. Change it in Settings › Body.';var wl0=$('#wo-lab');if(wl0)wl0.textContent='Other amount ('+wU()+')';
+    $('#e-wnote').textContent=(wMl()?'1 glass = 250 mL. ':'1 glass = 8 oz. ')+'Goal '+wQ(wGoalOz())+'. Change it in Settings › Body.';var wl0=$('#wo-lab');if(wl0)wl0.textContent='Other amount ('+wU()+')';
     ew.hidden=!X('water');var doff=$('#d-off');if(doff)doff.hidden=X('water');
     if(X('water')){
-      var G=S.waterGoal||64,p=Math.min(100,Math.round(wn/G*100));
+      var G=wGoalOz(),p=Math.min(100,Math.round(wn/G*100));
       var wb=$('#e-water-body'),wh='<div class="row spread wtop"><div class="stack" style="gap:.3rem"><h3 style="margin:0">💧 Water</h3><span class="wpct"><b>'+p+'%</b> of your goal</span><span class="small muted">'+(wn>=G?'Goal reached. Well done!':wQ(G-wn)+' to go')+'</span></div>'+(S.wedit?'<span class="row"><label class="f small muted" for="wo-set" style="flex-direction:row;align-items:center;gap:.4rem">Total '+wU()+'<input type="number" id="wo-set" min="0" max="'+(wMl()?9000:300)+'" step="1" inputmode="decimal" value="'+wNum(wn).replace(/,/g,'')+'" style="width:5.5rem"></label><button class="btn sm primary" data-act="wtsave">Save</button><button class="btn sm" data-act="wtotal">Cancel</button></span>':'<button type="button" class="wbtl'+(p>=100?' full':'')+'" data-act="wtotal" aria-label="Water bottle: '+wQ(wn)+' of '+wQ(G)+'. Tap to edit"><span class="wcap"></span><span class="wneck"></span><span class="wbody"><span class="wliq" style="height:'+(WPREV==null?p:WPREV)+'%"></span><span class="wtick" style="bottom:25%"></span><span class="wtick" style="bottom:50%"></span><span class="wtick" style="bottom:75%"></span></span><span class="wlab"><b>'+wNum(wn)+'</b> / '+wQ(G)+(p>=100?' 🎉':'')+'</span></button>')+'</div><p class="small muted'+(wn>0?'':' a05-w0')+'">'+(wn>0?(function(g){return g+(g===1?' glass':' glasses')})(Math.round(wn/wGlass()*10)/10)+' so far.':'No water logged yet today. Tap a glass below each time you drink.')+'</p><div class="chips">'+(wMl()?[[250,'+250 mL glass'],[330,'+330 mL can'],[500,'+500 mL bottle'],[750,'+750 mL bottle'],[-250,'−250 mL']].map(function(x){return '<button class="chip" data-act="wadd" data-d="'+(Math.round(x[0]/29.5735*100)/100)+'">'+x[1]+'</button>'}).join(''):'<button class="chip" data-act="wadd" data-d="8">+8 oz glass</button><button class="chip" data-act="wadd" data-d="12">+12 oz can</button><button class="chip" data-act="wadd" data-d="16">+16 oz bottle</button><button class="chip" data-act="wadd" data-d="20">+20 oz bottle</button><button class="chip" data-act="wadd" data-d="-8">−8 oz</button>')+'</div>';
       if(wb.dataset.h!==wh){wb.dataset.h=wh;wb.innerHTML=wh;var lq=wb.querySelector('.wliq');if(lq&&WPREV!==p){void lq.offsetHeight;requestAnimationFrame(function(){lq.style.height=p+'%'})}}WPREV=p;
     }
@@ -8856,7 +8858,7 @@ function renderExtras(){
   }
   if(X('check')||X('streak')){
     var items=[['Do a workout',done],['Log a meal',S.meals.length>0]];
-    if(X('water'))items.push(['Drink '+(wMl()?fmt(Math.round((S.waterGoal||64)*29.5735/50)*50)+' mL':wQ(S.waterGoal||64))+' of water',wn>=(S.waterGoal||64)]);
+    if(X('water'))items.push(['Drink '+wQ(wGoalOz())+' of water',wn>=(wGoalOz())]);
     items.push(['Read the verse of the day',S.readD===todayStamp()]);
     S.cl.items.forEach(function(c){items.push([c.t,S.cl.done[c.id]===todayStamp(),c.id])});
     var dn=items.filter(function(i){return i[1]}).length;
@@ -9594,6 +9596,7 @@ var ACT={
       if(h.log&&h.log.length)h.log.forEach(function(l){(l.s||[]).forEach(function(x,i){rows.push(base.concat([l.n,i+1,x.w||'',x.r||'']))})});else rows.push(base.concat(['','','','']))});
     var csv=rows.map(function(r){return r.map(function(c){c=String(c);return /[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(',')}).join('\n');
     dlFile('manna-workouts-'+todayStamp()+'.csv',csv,'text/csv');toast('Your workout history is downloading.')},
+  webretry:function(){webLoad.bad=0;webLoad.on=0;webLoad();refresh()},
   bcopen:function(){bcOpen()},
   bcclose:function(){bcStop();modalHide($('#bcm'))},
   bcfind:function(){var n=$('#bc-num'),c=n?n.value.replace(/\D/g,''):'';if(c.length<6){bcMsg('Type the full number under the barcode.');return}BC.busy=false;bcFound(c)},
@@ -10151,7 +10154,7 @@ var INPUT={
   'g-in':function(){var f=parseFloat($('#g-ft').value),n=parseFloat($('#g-in').value)||0,c=(f*12+n)*2.54;if(c>=120&&c<=230)S.height=Math.round(c)},
   't-wt':function(t){var v=parseFloat(t.value);if(!isFinite(v))return;var kg=S.units==='lb'?v/2.20462:v;if(kg>=35&&kg<=250){S.weight=Math.round(kg*1000)/1000;wlogAdd(S.weight)}else S.goalMsg=['warn','Enter a weight between '+(S.units==='lb'?'77 and 551 lb':'35 and 250 kg')+'.']},
   't-cal':function(){},
-  's-wg':function(t){var v=parseFloat(t.value),ml=wMl();if(ml)v=v/29.5735;v=Math.round(v);if(isFinite(v)&&v>=16&&v<=300)S.waterGoal=v;else S.goalMsg=['warn',ml?'Enter a water goal between 500 and 8,800 mL.':'Enter a water goal between 16 and 300 oz.']},
+  's-wg':function(t){var v=parseFloat(t.value),ml=wMl();if(ml)v=Math.round(v/29.5735*100)/100;else v=Math.round(v);if(isFinite(v)&&v>=16&&v<=300)S.waterGoal=v;else S.goalMsg=['warn',ml?'Enter a water goal between 500 and 8,800 mL.':'Enter a water goal between 16 and 300 oz.']},
   'fm-amt':function(t){var v=parseFloat(t.value),f=find(S.fsel);if(!f||!isFinite(v)||v<=0)return;var g=v*uG(S.fu,f);S.fq=Math.min(30,Math.max(.05,Math.round(g/servG(f).g*1000)/1000))},'f-cam':function(t){var f=t.files&&t.files[0];t.value='';if(f)askFood('',f)},'f-up':function(t){var f=t.files&&t.files[0];t.value='';if(f)askFood('',f)},'l-mname':function(){},'r-serv':function(){},'ph-portion':function(){},
   'i-pain':function(t){S.pain=parseInt(t.value,10)},
   'i-free':function(t){S.free=parseInt(t.value,10)},
@@ -10305,7 +10308,7 @@ function coFmt(t){var h=esc(String(t||'')).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>
   L.forEach(function(l){var m=l.match(/^\s*(?:[-•*]|\d+[.)])\s+(.*)$/);if(m){if(!ul){o+='<ul>';ul=true}o+='<li>'+m[1]+'</li>'}else{if(ul){o+='</ul>';ul=false}if(l.trim())o+='<p>'+l+'</p>'}});if(ul)o+='</ul>';return o}
 function coFacts(){var f={};try{var T=targets(),t=totals();f.name=(S.name&&S.name!=='Friend')?S.name:'';f.goals=goalSet();f.units=S.units==='lb'?'pounds and ounces':'kilograms and millilitres';
   f.age=S.age||null;f.sex=S.sex||null;f.heightCm=S.height||null;f.weightKg=S.weight||null;f.targets={kcal:T.kcal,protein_g:T.protein,carbs_g:T.carb,fat_g:T.fat};
-  f.today={date:new Date().toDateString(),local_time:new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}),eaten_kcal:Math.round(t.kcal||0),protein_g:Math.round(t.p||0),foods:(S.meals||[]).slice(-12).map(function(m){return m.name+(m.q&&m.q!==1?' x'+m.q:'')}),water:wQ(waterN())+' of '+wQ(S.waterGoal||64)};
+  f.today={date:new Date().toDateString(),local_time:new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}),eaten_kcal:Math.round(t.kcal||0),protein_g:Math.round(t.p||0),foods:(S.meals||[]).slice(-12).map(function(m){return m.name+(m.q&&m.q!==1?' x'+m.q:'')}),water:wQ(waterN())+' of '+wQ(wGoalOz())};
   try{var pl=remPlan(),ti=todayIdx();f.today.scheduledWorkout=pl[ti]||'rest or nothing planned'}catch(e){}
   f.last7days=weekFacts();f.recentWorkouts=(S.hist||[]).filter(function(h){return !h.sample}).slice(-5).map(function(h){var o={name:h.name,date:new Date(h.ts).toDateString(),minutes:Math.round((h.ms||0)/60000),sets:h.sets||0};if(h.hr)o.avgHeartRate=h.hr;if(h.zones)o.heartRateZoneMinutes=h.zones;if(h.azm)o.activeZoneMinutes=h.azm;if(h.kcal)o.kcal=Math.round(h.kcal);if(h.km)o.km=h.km;return o});
   f.injury=S.area&&S.area!=='none'?(function(){try{var a=AREAS.filter(function(x){return x[0]===S.area})[0];return (a?a[1]:S.area)+', pain '+(S.pain||0)+'/10'}catch(e){return S.area}})():'none';
