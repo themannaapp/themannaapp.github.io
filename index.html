@@ -5176,6 +5176,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+  {v:243,name:'1.1.18',d:'Dec 13, 2026',t:'Your theme, everywhere',s:['The Manna Pro logo now takes the colours of your theme, in every theme.','While Manna works out a food you logged, a smooth loading circle spins round so you can see it is working.','Diary looks like the rest of Fuel: a calorie ring with protein, carbs and fat cards, then Fiber, Sodium and Sugar.','Past days in Diary show the date once, and each food fits on one tidy row with its calories and + Today.','Going over a daily limit now shows in orange with stripes, so red no longer means two things.']},
   {v:242,name:'1.1.17',d:'Dec 13, 2026',t:'Clearer names',s:['One name for each thing: Fiber is Fiber everywhere, and headings use the same plain style.','Copies of workouts are called "My" and the workout name, like My Push day.','New schedules are called Schedule 1, Schedule 2 and so on until you name them.','Your saved meals and recipes say Your meals and Your recipes.','Reorder Home cards, Your daily goals and Body mass index (BMI) use the same words on every page.']},
   {v:241,name:'1.1.16',d:'Dec 12, 2026',t:'A steady bottom bar and a tidier Fuel page',s:['The bottom bar and the up arrow stay at the bottom of the screen on iPhone, even after typing and scrolling.','Fixed a big empty gap on Home where cards further down could stay hidden.','Your goals for today: Fiber, Sodium and Sugar now match the protein, carbs and fat cards, with one clear line for what is left or over.','Eat the same again: cards are the same height, say which meal they repeat, and are named after the food.','Clearer, plainer headings on Fuel and Home.']},
   {v:240,name:'1.1.15',d:'Dec 12, 2026',t:'Opens on every account',s:['Fixed Manna getting stuck on the welcome screen for accounts with workouts tagged "Worked out with".','If something goes wrong while Manna opens, it still opens and keeps a short note of the error.']},
@@ -5667,7 +5668,7 @@ function onbInput(e){
     if(t===o||(t.closest&&t.closest('#onb-body'))){e.preventDefault();ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='242',APPNAME='1.1.17';
+var heroLast='',APPV='243',APPNAME='1.1.18';
 /* APPV is the build number (used for update checks). APPNAME is the version people see. Builds 222 and older were the beta. */
 function vName(n){n=+n;if(String(n)===String(APPV))return APPNAME;for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].v===n&&CHANGES[i].name)return CHANGES[i].name;return n&&n<=222?'Beta '+n:String(n)}
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
@@ -5973,11 +5974,11 @@ function dayN(){var d=new Date();return Math.floor((d-new Date(d.getFullYear(),0
 function mealGroup(t){var h=+(String(t||'').slice(0,2));if(!isFinite(h))return 'snacks';return h<11?'breakfast':h<15?'lunch':h>=17&&h<22?'dinner':'snacks'}
 var MGN={breakfast:'breakfast',lunch:'lunch',dinner:'dinner',snacks:'snacks'};
 function prevDayLabel(){var pm=S.prevMeals;if(!pm||!pm.d)return '';var y=new Date();y.setDate(y.getDate()-1);var ys=y.getFullYear()+'-'+('0'+(y.getMonth()+1)).slice(-2)+'-'+('0'+y.getDate()).slice(-2);return pm.d===ys?'yesterday\'s':'last time\'s'}
-function fuMore(t,T){var h=S.hideNums,f=function(n){return h?'•••':fmt(Math.round(+n||0))};
+function fuMore(t,T,past){var h=S.hideNums,f=function(n){return h?'•••':fmt(Math.round(+n||0))};
   return '<div class="fuw">'+[['Fiber',t.fib,T.fiber,'g','#2bb3a3',false],['Sodium',t.na,T.sodium,'mg','#f5a524',true],['Sugar',t.sug,T.sugar,'g','#e0569f',true]].map(function(x){
     var nl=x[1]==null,have=+x[1]||0,goal=+x[2]||0,over=x[5]&&goal&&have>goal,fr=goal?Math.min(1,have/goal):0,left=Math.round(goal-have),st;
-    if(nl)st='Not listed';else if(!goal)st='';else if(x[5])st=over?f(have-goal)+' '+x[3]+' over':f(left)+' '+x[3]+' left';else st=left>0?f(left)+' '+x[3]+' to go':'Goal met';
-    return '<div class="fuw-r'+(over?' over':'')+'" style="--c:'+(over?'#e5484d':x[4])+'"><div class="fuw-h"><span class="fuw-n">'+x[0]+'</span><span class="fuw-v">'+(nl||h?'':'<b>'+f(have)+'</b> / '+f(goal)+' '+x[3])+'</span></div>'
+    if(nl)st='Not listed';else if(!goal)st='';else if(x[5])st=over?f(have-goal)+' '+x[3]+' over':f(left)+' '+x[3]+(past?' under':' left');else st=left>0?f(left)+' '+x[3]+(past?' short':' to go'):'Goal met';
+    return '<div class="fuw-r'+(over?' over':'')+'" style="--c:'+(over?'#ff9f0a':x[4])+'"><div class="fuw-h"><span class="fuw-n">'+x[0]+'</span><span class="fuw-v">'+(nl||h?'':'<b>'+f(have)+'</b> / '+f(goal)+' '+x[3])+'</span></div>'
       +'<div class="fuw-b" role="img" aria-label="'+esc(x[0]+(nl?': not listed':h?'':': '+fmt(Math.round(have))+' of '+fmt(Math.round(goal))+' '+x[3]))+'"><i style="width:'+Math.round(fr*100)+'%"></i></div>'
       +'<div class="fuw-s"><span>'+(x[5]?'Daily limit':'Daily goal')+'</span><span class="fuw-st">'+esc(st)+'</span></div></div>'}).join('')+'</div>'}
 /* 1.1.16: name a group of foods after the food, not "Lunch" */
@@ -6096,7 +6097,7 @@ function mkTick(){
 function mkRender(){
   var c=$('#mk-card');if(!c||!MK)return;var h;
   if(MK.phase==='busy'){var st=MKSTEPS[MK.kind];
-    h='<h3 id="mk-t" class="vh-only">Making with AI</h3><div class="mkx"><div class="mkx-aur" aria-hidden="true"><i></i><i></i><i></i></div><div class="mkorb mkx-orb" aria-hidden="true"><i></i><u></u><em></em><b>'+MKICON[MK.kind]+'</b><s></s><s></s><s></s><s></s></div><p class="mkx-eb"><span aria-hidden="true">✦</span> Making with AI</p><h3 class="mkx-t">'+esc(MK.title)+'</h3><div class="mkx-pr"><div class="mkbar" id="mk-barw" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="mk-bar"></i></div><div class="mkpct" id="mk-pct" aria-hidden="true">0%</div></div><ol class="mkx-steps" aria-hidden="true">'+st.map(function(x,i){return '<li class="'+(i<MK.step?'done':i===MK.step?'on':'')+'"><span class="mkx-dot"></span>'+esc(x)+'</li>'}).join('')+'</ol><p class="mkstep vh-only" id="mk-step" role="status" aria-live="polite">'+st[MK.step]+'…</p><button class="btn sm mkx-c" data-act="mkclose">Cancel</button></div>'}
+    h='<h3 id="mk-t" class="vh-only">Making with AI</h3><div class="mkx"><div class="mkx-aur" aria-hidden="true"><i></i><i></i><i></i></div><div class="mkorb mkx-orb'+(MK.kind==='food'||MK.kind==='photo'?' mkx-ld':'')+'" aria-hidden="true"><i></i><u></u><em></em>'+(MK.kind==='food'||MK.kind==='photo'?'<svg class="mkx-sp" viewBox="0 0 100 100" focusable="false"><circle class="tr" cx="50" cy="50" r="46"/><circle class="arc" cx="50" cy="50" r="46"/></svg>':'')+'<b>'+MKICON[MK.kind]+'</b><s></s><s></s><s></s><s></s></div><p class="mkx-eb"><span aria-hidden="true">✦</span> Making with AI</p><h3 class="mkx-t">'+esc(MK.title)+'</h3><div class="mkx-pr"><div class="mkbar" id="mk-barw" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="mk-bar"></i></div><div class="mkpct" id="mk-pct" aria-hidden="true">0%</div></div><ol class="mkx-steps" aria-hidden="true">'+st.map(function(x,i){return '<li class="'+(i<MK.step?'done':i===MK.step?'on':'')+'"><span class="mkx-dot"></span>'+esc(x)+'</li>'}).join('')+'</ol><p class="mkstep vh-only" id="mk-step" role="status" aria-live="polite">'+st[MK.step]+'…</p><button class="btn sm mkx-c" data-act="mkclose">Cancel</button></div>'}
   else if(MK.phase==='err'){h='<div class="mkres stack"><h3 id="mk-t">That didn\'t work</h3><p class="muted">'+esc(MK.msg||'Something went wrong.')+'</p><div class="row" style="justify-content:center">'+(MK.kind==='workout'&&MK.ask?'<button class="btn primary" data-act="mkagain">Try again</button>':'')+'<button class="btn" data-act="mkclose">Close</button></div></div>'}
   else{var o=S.ai;if(!o){mkClose();return}
     h='<div class="mkres stack"><p class="eyebrow" style="margin:0">Made with AI</p><h3 id="mk-t" style="margin:0">'+esc(o.name)+'</h3><div class="stack" style="gap:.3rem"><span class="small muted">Make it again as:</span><div class="seg" role="group" aria-label="Difficulty">'+['easy','mid','hard'].map(function(k){return '<button type="button" data-act="mklvl" data-k="'+k+'" aria-pressed="'+(o.lvl===k)+'"'+(o.lvl===k?' disabled':'')+'>'+AILVL[k][0]+'</button>'}).join('')+'</div><span class="small muted">Remaking uses 1 AI use.</span></div><div>'+o.items.map(function(e){return '<div class="ex"><div><b>'+esc(e.name)+'</b>'+howI(e.name)+' '+exBadge(e.state)+howHtml(e.name,e.how)+'</div><span class="mono">'+esc(e.rx)+'</span></div>'}).join('')+'</div>'+muPreview(o.items)
@@ -7019,16 +7020,16 @@ function renderMeals(){
   var sw='<div class="mday" role="group" aria-label="Choose a day"><button type="button" class="btn sm" data-act="mday" data-d="'+esc(older)+'"'+(older?'':' disabled')+' aria-label="Earlier day">‹</button><b>'+esc(dayName(S.mday||td))+'</b><button type="button" class="btn sm" data-act="mday" data-d="'+esc(newer)+'"'+(newer?'':' disabled')+' aria-label="Later day">›</button></div>';
   var lede=$('#v-meals .lede');if(lede)lede.textContent=S.mday?'What you ate on '+dayName(S.mday)+'. Remove anything that\'s wrong, or add a food to today again.':'';
   if(S.mday){var pm=(S.dayLogs[S.mday]||[]).slice().sort(function(a,b){return a.t<b.t?-1:(a.t>b.t?1:a.id-b.id)}),pt=mealSum(pm),PT=targets();
-    var ph=sw+'<div class="row spread"><h3>'+(pm.length?pm.length+' item'+(pm.length>1?'s':'')+' logged':'Nothing logged')+'</h3></div><div class="msum">'+bigRing(pt.kcal,PT.kcal,'',(dayName(S.mday)==='Yesterday'?'Calories eaten yesterday':'Calories eaten on '+esc(dayName(S.mday))))+targetRings(pt,PT)+'</div>';
+    var dnm=dayName(S.mday),ph=sw+'<div class="row spread"><h3>'+(pm.length?pm.length+' item'+(pm.length>1?'s':'')+' logged':'Nothing logged')+'</h3></div><div class="msum dsum">'+fuelGt(pt,PT,null,{day:dnm==='Yesterday'?'yesterday':'on '+dnm})+'<p class="eyebrow fu-more">More to watch</p>'+fuMore(pt,PT,true)+'</div>';
     if($('#m-sum').dataset.h!==ph){$('#m-sum').dataset.h=ph;$('#m-sum').innerHTML=ph}
-    $('#m-list').innerHTML=pm.length?pm.map(function(m){var id=String(m.k||m.id);return '<li>'+sdWrap('<div class="mrow"><button type="button" class="mrow mrin" data-act="mealinfo" data-id="'+esc(id)+'"><span class="memo">'+esc(mealEmoji(m))+'</span><span class="mname">'+esc(m.name)+partsLine(m)+'<small>'+esc(fmtT(m.t))+'</small></span><span class="mkc">'+kc(Math.round(m.n.kcal))+' kcal</span></button><button type="button" class="btn sm" data-act="daycopy" data-id="'+esc(id)+'" aria-label="Add '+esc(m.name)+' to today">+ Today</button></div>','daydel',id,m.name)+'</li>'}).join(''):'<li class="dempty pol-empty a05-empty a05-past"><b>Nothing was logged on this day</b><span>Use the arrows to see another day, or go back to today to log a meal.</span></li>';
+    $('#m-list').innerHTML=pm.length?pm.map(function(m){var id=String(m.k||m.id);return '<li>'+sdWrap('<div class="drow"><button type="button" class="drow-m" data-act="mealinfo" data-id="'+esc(id)+'"><span class="memo">'+esc(mealEmoji(m))+'</span><span class="mname"><span class="mnm">'+esc(m.name)+'</span>'+partsLine(m)+'<small>'+esc(fmtT(m.t))+'</small></span></button><div class="drow-r"><span class="mkc">'+kc(Math.round(m.n.kcal))+' kcal</span><button type="button" class="btn sm drow-add" data-act="daycopy" data-id="'+esc(id)+'" aria-label="Add '+esc(m.name)+' to today">+ Today</button></div></div>','daydel',id,m.name)+'</li>'}).join(''):'<li class="dempty pol-empty a05-empty a05-past"><b>Nothing was logged on this day</b><span>Use the arrows to see another day, or go back to today to log a meal.</span></li>';
     var mb=$('#m-list').parentNode.querySelector('.row');if(mb)mb.hidden=true;return}
   var mb2=$('#m-list').parentNode.querySelector('.row');if(mb2)mb2.hidden=false;
   var ms=S.meals.slice().sort(function(a,b){return a.t<b.t?-1:(a.t>b.t?1:a.id-b.id)}),T={kcal:0,p:0,c:0,f:0};
   ms.forEach(function(m){T.kcal+=m.n.kcal;T.p+=m.n.p;T.c+=m.n.c;T.f+=m.n.f});
-  var mh=sw+'<div class="row spread"><h3>'+(ms.length?ms.length+' item'+(ms.length>1?'s':'')+' logged':'Nothing logged yet')+'</h3>'+(ms.length?'':'<a class="btn sm primary" href="#eat">Log food</a>')+'</div>'+(ms.length?'':'<p class="small muted a05-sumhint">Your totals start at zero and fill in as you log through the day.</p>')+'<div class="msum">'+fuelGt(totals(),targets(),X('water')?[waterCard()]:null)+'<p class="eyebrow fu-more">More to watch</p>'+targetRings(totals(),targets(),['fib','na','sug'])+'</div>';
+  var mh=sw+'<div class="row spread"><h3>'+(ms.length?ms.length+' item'+(ms.length>1?'s':'')+' logged':'Nothing logged yet')+'</h3>'+(ms.length?'':'<a class="btn sm primary" href="#eat">Log food</a>')+'</div>'+(ms.length?'':'<p class="small muted a05-sumhint">Your totals start at zero and fill in as you log through the day.</p>')+'<div class="msum">'+fuelGt(totals(),targets(),X('water')?[waterCard()]:null)+'<p class="eyebrow fu-more">More to watch</p>'+fuMore(totals(),targets())+'</div>';
   if($('#m-sum').dataset.h!==mh){$('#m-sum').dataset.h=mh;$('#m-sum').innerHTML=mh}
-  $('#m-list').innerHTML=ms.length?ms.map(function(m){return '<li>'+sdWrap('<button type="button" class="mrow" data-act="mealinfo" data-id="'+esc(m.k||m.id)+'"><span class="memo">'+esc(mealEmoji(m))+'</span><span class="mname">'+esc(m.name)+partsLine(m)+'<small>'+esc(fmtT(m.t))+'</small></span><span class="mkc">'+kc(Math.round(m.n.kcal))+' kcal</span></button>','delmeal',String(m.k||m.id),m.name)+'</li>'}).join(''):'<li class="dempty pol-empty a05-empty"><span class="a05-eic" aria-hidden="true">🍽️</span><b>Your diary is empty for today</b><span>Tell Manna what you ate in plain words and it works out the calories and macros. Each meal shows up here with the time.</span><span class="a05-exl">Try one of these</span><span class="chips a05-exs">'+['A bowl of oatmeal with banana','2 eggs and toast with butter','Chicken salad and a coffee with milk'].map(function(x){return '<button type="button" class="chip a05-ex" data-ex="'+x+'">'+x+'</button>'}).join('')+'</span><a class="btn primary" href="#eat" data-a05-go="1">Log your first meal in a sentence</a></li>';
+  $('#m-list').innerHTML=ms.length?ms.map(function(m){return '<li>'+sdWrap('<button type="button" class="mrow" data-act="mealinfo" data-id="'+esc(m.k||m.id)+'"><span class="memo">'+esc(mealEmoji(m))+'</span><span class="mname"><span class="mnm">'+esc(m.name)+'</span>'+partsLine(m)+'<small>'+esc(fmtT(m.t))+'</small></span><span class="mkc">'+kc(Math.round(m.n.kcal))+' kcal</span></button>','delmeal',String(m.k||m.id),m.name)+'</li>'}).join(''):'<li class="dempty pol-empty a05-empty"><span class="a05-eic" aria-hidden="true">🍽️</span><b>Your diary is empty for today</b><span>Tell Manna what you ate in plain words and it works out the calories and macros. Each meal shows up here with the time.</span><span class="a05-exl">Try one of these</span><span class="chips a05-exs">'+['A bowl of oatmeal with banana','2 eggs and toast with butter','Chicken salad and a coffee with milk'].map(function(x){return '<button type="button" class="chip a05-ex" data-ex="'+x+'">'+x+'</button>'}).join('')+'</span><a class="btn primary" href="#eat" data-a05-go="1">Log your first meal in a sentence</a></li>';
 }
 /* Version 164: saved meals look like foods in the food list: icon, name, what is in it, numbers. Tap to open, + to log it straight away. */
 var WPREV=null;
@@ -7608,11 +7609,11 @@ var GT_IC={time:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5
 /* 1.1.8: Fuel's goals card, the same ring and cards as Stats */
 function waterCard(){var n=Math.round(waterN()),G=S.waterGoal||64,left=G-n;
   return {c:'#22a6e6',ic:'drop',top:'Water',h:'#drink',aria:'Water: '+wQ(n)+' of '+wQ(G)+'. Open Drink',v:S.hideNums?'•••':wNum(n)+'<small> / '+wQ(G)+'</small>',s:S.hideNums?'':left>0?wQ(left)+' to go':'Goal met'}}
-function fuelGt(t,T,more){var h=S.hideNums,f=function(n){return h?'•••':fmt(Math.round(+n||0))},k=+t.kcal||0,K=+T.kcal||0,ov=K&&k>K*1.02;
+function fuelGt(t,T,more,o){o=o||{};var h=S.hideNums,dl=o.day||'today',f=function(n){return h?'•••':fmt(Math.round(+n||0))},k=+t.kcal||0,K=+T.kcal||0,ov=K&&k>K*1.02;
   var mac=function(top,have,goal,c,ic){have=+have||0;goal=+goal||0;var left=Math.round(goal-have);
-    return {c:c,ic:ic,top:top,v:f(have)+(h||!goal?'':'<small> / '+fmt(Math.round(goal))+' g</small>'),s:h||!goal?'':left>0?left+' g to go':'Goal met'}};
+    return {c:c,ic:ic,top:top,v:f(have)+(h||!goal?'':'<small> / '+fmt(Math.round(goal))+' g</small>'),s:h||!goal?'':left>0?left+(o.day?' g under':' g to go'):'Goal met'}};
   return '<div class="fu-gt">'+gtBlock({fr:K?k/K:0,c:ov?'#ff9f0a':'#ff7a1a',lab:'Calories',val:f(k),of:h||!K?'':ov?fmt(Math.round(k-K))+' over':'of '+fmt(Math.round(K)),
-    aria:h?'Calories today':'Calories today: '+fmt(Math.round(k))+(K?' of '+fmt(Math.round(K)):'')},
+    aria:h?'Calories '+dl:'Calories '+dl+': '+fmt(Math.round(k))+(K?' of '+fmt(Math.round(K)):'')},
     [mac(L('protein'),t.p,T.protein,'#ff5d5d','bolt'),mac('Carbs',t.c,T.carb,'#3fbf6a','leaf'),mac('Fat',t.f,T.fat,'#4a9dff','avo')].concat(more||[]),[])+'</div>'}
 function gtSvg(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(GT_IC[k]||'')+'</svg>'}
 function gtBlock(r,cards,acts){var fr=Math.max(0,Math.min(1,r.fr||0)),R=42,C=2*Math.PI*R,dash=Math.max(.01,C*fr);
@@ -13228,6 +13229,48 @@ html body:not(#_) #mk .mcard{overflow:hidden;position:relative;isolation:isolate
 @media (prefers-reduced-motion:reduce){.mkx-aur i,.mkx-orb.mkorb i,.mkx-orb u,.mkx-orb em,.mkx-eb,.mkx-eb span,.mkx-pr .mkbar i::after,.mkx-steps li.on .mkx-dot{animation:none!important}}
 html.rm :is(.mkx-aur i,.mkx-orb.mkorb i,.mkx-orb u,.mkx-orb em,.mkx-eb,.mkx-eb span,.mkx-pr .mkbar i::after,.mkx-steps li.on .mkx-dot),html.lite :is(.mkx-aur i,.mkx-orb u,.mkx-orb em,.mkx-pr .mkbar i::after){animation:none!important}
 html.lite .mkx-aur{display:none}
+</style>
+<style id="v1118">
+/* 1.1.18: the Manna Pro logo in the theme's own colours */
+#mpro-g stop:nth-child(1){stop-color:var(--t-a2,var(--accent,#5ef2b4))}
+#mpro-g stop:nth-child(2){stop-color:color-mix(in srgb,var(--t-a2,var(--accent,#5aa8ff)) 50%,var(--accent,#5aa8ff))}
+#mpro-g stop:nth-child(3){stop-color:var(--accent,#a47bff)}
+html body:not(#_) .mpro-i{filter:drop-shadow(0 1px 4px color-mix(in srgb,var(--t-a2,var(--accent,#5aa8ff)) 40%,transparent))}
+html body:not(#_) .mpro-p::before{background:linear-gradient(90deg,var(--t-a2,var(--accent,#5ef2b4)),color-mix(in srgb,var(--t-a2,var(--accent)) 50%,var(--accent,#5aa8ff)),var(--accent,#a47bff))}
+html body:not(#_) .mpro-p{background:color-mix(in srgb,var(--t-a2,var(--accent)) 14%,transparent)}
+
+/* 1.1.18: while a food is being worked out, a loading circle spins round like a reload */
+.mkx-orb.mkx-ld u,.mkx-orb.mkx-ld em,.mkx-orb.mkx-ld s{display:none!important}
+.mkx-orb.mkx-ld.mkorb i{opacity:.45;animation-duration:9s}
+.mkx-sp{position:absolute;inset:0;width:100%;height:100%;overflow:visible;animation:mkxRot 1s linear infinite!important;will-change:transform;transform-origin:50% 50%}
+.mkx-sp circle{fill:none;stroke-width:5.5}
+.mkx-sp .tr{stroke:color-mix(in srgb,var(--ink,#888) 12%,transparent);stroke-width:5}
+.mkx-sp .arc{stroke:var(--t-a2,var(--accent,#6b8));stroke-linecap:round;stroke-dasharray:60 229;stroke-dashoffset:0;animation:mkxDash 1.5s cubic-bezier(.45,0,.55,1) infinite!important;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--t-a2,var(--accent,#6b8)) 55%,transparent))}
+.mkx-orb.mkx-ld.mkorb b{inset:13%;animation:mkxBreath 2s ease-in-out infinite!important}
+@keyframes mkxRot{to{transform:rotate(360deg)}}
+@keyframes mkxDash{0%{stroke-dasharray:14 275;stroke-dashoffset:0}50%{stroke-dasharray:150 139;stroke-dashoffset:-40}100%{stroke-dasharray:14 275;stroke-dashoffset:-275}}
+@keyframes mkxBreath{50%{transform:scale(1.04)}}
+html.lite .mkx-sp .arc{animation:none!important;stroke-dasharray:90 199;filter:none}
+@media (prefers-reduced-motion:reduce){.mkx-sp{animation-duration:2.4s!important}.mkx-sp .arc{animation:none!important;stroke-dasharray:90 199}.mkx-orb.mkx-ld.mkorb b{animation:none!important}}
+html.rm .mkx-sp{animation-duration:2.4s!important}
+html.rm .mkx-sp .arc,html.rm .mkx-orb.mkx-ld.mkorb b{animation:none!important;stroke-dasharray:90 199}
+
+/* 1.1.18: Diary rows. The name stays on one line, calories and + Today sit together on the right */
+html body:not(#_) #m-list .mnm{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body:not(#_) #m-list .mname{min-width:0;flex:1 1 auto}
+html body:not(#_) #m-list .mparts{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body:not(#_) #m-list .memo{flex:none}
+html body:not(#_) #m-list .drow{display:flex;align-items:center;gap:.6rem;width:100%;box-sizing:border-box;padding:.55rem .2rem;border-radius:12px}
+html body:not(#_) #m-list .drow-m{all:unset;box-sizing:border-box;flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:.75rem;cursor:pointer;border-radius:12px}
+html body:not(#_) #m-list .drow-m:focus-visible{outline:2px solid var(--accent)}
+html body:not(#_) #m-list .drow-r{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:.3rem}
+html body:not(#_) #m-list .drow-add{min-height:30px;height:30px;padding:0 .7rem;font-size:.78rem;white-space:nowrap}
+html body:not(#_) #m-sum.msum,html body:not(#_) #m-sum .dsum{padding-top:.2rem}
+
+/* 1.1.18: over a daily limit shows in orange with stripes */
+html body:not(#_) .fuw-r.over .fuw-b i{background:repeating-linear-gradient(-45deg,var(--c) 0 6px,color-mix(in srgb,var(--c) 70%,#000) 6px 10px)}
+html body:not(#_) .fuw-r.over .fuw-st{color:color-mix(in srgb,#ff9f0a 80%,var(--ink))}
+html[data-vtheme="paper"] body:not(#_) .fuw-r.over .fuw-st{color:#a85a00}
 </style>
 <style id="v1112">
 /* 1.1.12 Worked out with */
