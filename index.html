@@ -1,18 +1,3 @@
-/* 1.1.24: Settings switches in neat rows with a thin line between them */
-html body:not(#_) #v-settings .card>label.check+label.check,
-html body:not(#_) #v-settings .card .stack>label.check+label.check{border-top:1px solid color-mix(in srgb,var(--ink) 9%,transparent);padding-top:.8rem}
-html body:not(#_) #v-settings .card>label.check,html body:not(#_) #v-settings .card .stack>label.check{min-height:44px;align-items:center}
-html body:not(#_) #v-settings label.check>span small{margin-top:.15rem;line-height:1.35}
-/* Sound card: a little air between the parts */
-html body:not(#_) #snd-card .seg{flex-wrap:wrap}
-/* Delete on its own, under a line */
-html body:not(#_) #v-settings .row.sdz{border-top:1px solid color-mix(in srgb,var(--ink) 9%,transparent);padding-top:.8rem;margin-top:.2rem;align-items:center;gap:.7rem}
-html body:not(#_) #v-settings .row.sdz>.small{flex:1 1 10rem}
-/* Friend ••• menu: a line between Remove friend and Block or Report */
-html body:not(#_) .frmenu>button:not(.frbad)+button.frbad{position:relative;margin-top:.55rem}
-html body:not(#_) .frmenu>button:not(.frbad)+button.frbad::before{content:"";position:absolute;left:.6rem;right:.6rem;top:-.3rem;height:1px;background:var(--line)}
-</style>
-</head><body>
 <!DOCTYPE html><meta charset="utf-8"><title>Manna</title>
 <script>try{document.documentElement.lang="en"}catch(e){}</script>
 <script>
@@ -5195,6 +5180,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+  {v:250,name:'1.1.25',d:'Dec 13, 2026',t:'Quick fix',s:['Fixed: some style text showed at the top of Home after the last update. The tidier Settings layout now shows as it should.']},
   {v:249,name:'1.1.24',d:'Dec 13, 2026',t:'Tidier menus',s:['Settings is sorted so each page holds what its name says: Reminders are on You, Extras sit with Home cards on Look, and Connected apps are on Data.','Sound has its own card on Look, so Appearance is shorter.','Switches in Settings sit in neat rows with thin lines between them.','Delete data sits on its own at the bottom of Your data, away from Copy my data.','About now reads Updates, Home Screen, Feedback, Version log, then Credits.','The ••• menu on a friend puts a line between Remove friend and Block or Report.']},
   {v:248,name:'1.1.23',d:'Dec 13, 2026',t:'Clearer history',s:['The Year view in workout history shows your average per month, which matches its monthly bars, instead of a daily average that was often under a minute.','Workout history totals are written the same way everywhere, like 1 h 30 min.','If the Bible can\'t load on Faith, Manna says so and offers Try again, instead of showing Opening the Bible forever.','The starting water goal is 1,900 mL in metric, the same in Settings, on Drink and in the checklist. A goal you type in mL, like 2,000, now stays exactly that.']},
   {v:247,name:'1.1.22',d:'Dec 13, 2026',t:'Small fixes',s:['The picture you share of your week says Goal reached once you pass your workout goal, and shows long totals in hours.','This week no longer asks you to log a meal today when you already have. It shows how much time you spent only when there is some.','Your water goal in the checklist is a round number, like 1,900 mL.','The Share and goal buttons on This week are easier to tap.','Steps on This week says Today so far when today is the only day with steps.','Barcode scanning is steadier. The camera uses a sharper picture and keeps focus, half-read codes are skipped, and Manna also tries the other forms of the same barcode (for example with or without a 0 in front), so more products are found.','When a barcode is not found, the number stays in the box so you can check it, and pressing Go on the keyboard looks it up.']},
@@ -5693,7 +5679,7 @@ function onbInput(e){
     if(t===o||(t.closest&&t.closest('#onb-body'))){e.preventDefault();ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='249',APPNAME='1.1.24';
+var heroLast='',APPV='250',APPNAME='1.1.25';
 /* APPV is the build number (used for update checks). APPNAME is the version people see. Builds 222 and older were the beta. */
 function vName(n){n=+n;if(String(n)===String(APPV))return APPNAME;for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].v===n&&CHANGES[i].name)return CHANGES[i].name;return n&&n<=222?'Beta '+n:String(n)}
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
@@ -13665,4 +13651,19 @@ html.toon body:not(#_) #t-week .wk2-share{border:var(--tw,2px) solid var(--edge,
 html body:not(#_) #t-week .wk2-share,html body:not(#_) #t-week .wk2-gic{position:relative}
 html body:not(#_) #t-week .wk2-share::after,html body:not(#_) #t-week .wk2-gic::after{content:"";position:absolute;inset:-6px;border-radius:50%}
 html body:not(#_) #t-week .wk2-gic{width:34px;height:34px;min-height:34px!important}
+</style>
+<style id="v1124">
+/* 1.1.24: Settings switches in neat rows with a thin line between them */
+html body:not(#_) #v-settings .card>label.check+label.check,
+html body:not(#_) #v-settings .card .stack>label.check+label.check{border-top:1px solid color-mix(in srgb,var(--ink) 9%,transparent);padding-top:.8rem}
+html body:not(#_) #v-settings .card>label.check,html body:not(#_) #v-settings .card .stack>label.check{min-height:44px;align-items:center}
+html body:not(#_) #v-settings label.check>span small{margin-top:.15rem;line-height:1.35}
+/* Sound card: a little air between the parts */
+html body:not(#_) #snd-card .seg{flex-wrap:wrap}
+/* Delete on its own, under a line */
+html body:not(#_) #v-settings .row.sdz{border-top:1px solid color-mix(in srgb,var(--ink) 9%,transparent);padding-top:.8rem;margin-top:.2rem;align-items:center;gap:.7rem}
+html body:not(#_) #v-settings .row.sdz>.small{flex:1 1 10rem}
+/* Friend ••• menu: a line between Remove friend and Block or Report */
+html body:not(#_) .frmenu>button:not(.frbad)+button.frbad{position:relative;margin-top:.55rem}
+html body:not(#_) .frmenu>button:not(.frbad)+button.frbad::before{content:"";position:absolute;left:.6rem;right:.6rem;top:-.3rem;height:1px;background:var(--line)}
 </style>
