@@ -3718,8 +3718,8 @@ html body:not(#_) #e-quick #l-voice.btn{background:color-mix(in srgb,var(--accen
       <div id="t-reorder"></div>
       <div id="t-bk"></div>
       <div class="actions" data-w="actions"><h3 class="yd-h">Your day</h3>
-        <a class="action" href="#workouts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/></svg><span id="t-logw">Log Workout</span><span class="yd-cat">Fitness</span><span class="yd-t">Workout</span><small class="yd-s" id="yd-w">View today's plan</small></a>
-        <a class="action" href="#eat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3v6.5a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3M8 3v18M17.5 21V3c-2 0-3.5 2.6-3.5 6.5S15.5 15 17.5 15"/></svg><span id="t-logf">Log Food</span><span class="yd-cat">Fuel</span><span class="yd-t">Food diary</span><small class="yd-s" id="yd-f">Log a meal</small></a>
+        <a class="action" href="#workouts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/></svg><span id="t-logw">Log a workout</span><span class="yd-cat">Fitness</span><span class="yd-t">Workout</span><small class="yd-s" id="yd-w">View today's plan</small></a>
+        <a class="action" href="#eat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3v6.5a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3M8 3v18M17.5 21V3c-2 0-3.5 2.6-3.5 6.5S15.5 15 17.5 15"/></svg><span id="t-logf">Log food</span><span class="yd-cat">Fuel</span><span class="yd-t">Food diary</span><small class="yd-s" id="yd-f">Log a meal</small></a>
       </div>
       <div class="card stack" id="t-refl" data-w="refl"></div>
       <div class="card stack tplan" id="t-plan" data-w="plan"></div>
@@ -4628,9 +4628,9 @@ var LIB=[
 ];
 var DAYN=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 var SCHED_T=[
- {id:'S1',tag:'Untitled schedule',load:'',desc:'',days:[null,null,null,null,null,null,null]},
- {id:'S2',tag:'Untitled schedule',load:'',desc:'',days:[null,null,null,null,null,null,null]},
- {id:'S3',tag:'Untitled schedule',load:'',desc:'',days:[null,null,null,null,null,null,null]}
+ {id:'S1',tag:'Schedule 1',load:'',desc:'',days:[null,null,null,null,null,null,null]},
+ {id:'S2',tag:'Schedule 2',load:'',desc:'',days:[null,null,null,null,null,null,null]},
+ {id:'S3',tag:'Schedule 3',load:'',desc:'',days:[null,null,null,null,null,null,null]}
 ];
 /* Schedules people have made. Free: 1. Pro: up to 3. Schedules made before this keep working. */
 function schedList(){
@@ -4717,7 +4717,7 @@ function schedAdd(){var L=schedList();if(L.length>=schedMax())return null;var id
   S.plans[id]=[null,null,null,null,null,null,null];S.planNames[id]='';L.push(id);S.planId=id;planMadeNow(id);syncSched();return id}
 /* When a schedule was made, so days before it aren't shown as Not done */
 function planMadeNow(id){if(!S.planMade||typeof S.planMade!=='object'||Array.isArray(S.planMade))S.planMade={};S.planMade[id]=Date.now()}
-function schedName(id){id=id||S.planId;var n=(S.planNames&&S.planNames[id]||'').trim();return n||'Untitled schedule'}
+function schedName(id){id=id||S.planId;var n=(S.planNames&&S.planNames[id]||'').trim();if(n)return n;var i=-1;try{i=schedList().indexOf(id)}catch(e){}if(i<0)i=Math.max(0,(+String(id).replace(/\D/g,'')||1)-1);return 'Schedule '+(i+1)}
 function dk(ts){var d=new Date(ts);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 function todayIdx(){return (new Date().getDay()+6)%7}
 function weekStart(){var d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-todayIdx());return d}
@@ -4943,10 +4943,10 @@ var PHASES=[['menstrual','Menstrual'],['follicular','Follicular'],['ovulatory','
 var CHALL=[{id:'steps',name:'7-day challenge: 8,000 steps',n:128,prog:'4 of 7 days'},{id:'protein',name:'Protein target 5 days running',n:64,prog:'2 of 5 days'},{id:'strength',name:'Strength training 3 times this week',n:212,prog:'1 of 3 sessions'}];
 var FEED=[{id:'f1',who:'Maya',what:'finished a 5 km run',t:'2 h ago',k:8},{id:'f2',who:'Dev',what:'hit his protein target 5 days in a row',t:'5 h ago',k:12},{id:'f3',who:'Jo',what:'set a new deadlift best',t:'Yesterday',k:21},{id:'f4',who:'Priya',what:'completed week 3 of her knee rehab plan',t:'Yesterday',k:17}];
 var I18N={
- en:{today:'Today',energy:'Energy',protein:'Protein',carbs:'Carbs',fat:'Fat',flags:'Heads-up',meals:'Meals so far',train:'Training',targets:'Your targets',sodium:'Sodium',fiber:'Fiber',iron:'Iron',left:'left',glory:'Glory to God,',logw:'Log a workout',logf:'Log food',progress:'Today\'s progress',details:'See details',daily:'Daily goal',workouts:'Today\'s Workouts',meals2:'Today\'s Meals',seeall:'See all'},
+ en:{today:'Today',energy:'Energy',protein:'Protein',carbs:'Carbs',fat:'Fat',flags:'Heads-up',meals:'Meals so far',train:'Training',targets:'Your targets',sodium:'Sodium',fiber:'Fiber',iron:'Iron',left:'left',glory:'Glory to God,',logw:'Log a workout',logf:'Log food',progress:'Today\'s progress',details:'See details',daily:'Daily goal',workouts:'Today\'s workouts',meals2:'Today\'s meals',seeall:'See all'},
  es:{today:'Hoy',energy:'Energía',protein:'Proteína',carbs:'Carbohidratos',fat:'Grasa',flags:'Avisos',meals:'Comidas de hoy',train:'Entrenamiento',targets:'Tus metas',sodium:'Sodio',fiber:'Fibra',iron:'Hierro',left:'restantes',glory:'Gloria a Dios,',logw:'Registrar entreno',logf:'Registrar comida',progress:'Progreso de hoy',details:'Ver detalles',daily:'Meta diaria',workouts:'Entrenos de hoy',meals2:'Comidas de hoy',seeall:'Ver todo'}
 };
-var PLAINW={energy:'Food energy',carbs:'Starch and sugar',sodium:'Sodium',fiber:'Plant fiber',targets:'Your goals for today',flags:'Things to know'};
+var PLAINW={targets:'Your goals for today',flags:'Things to know'};
 
 /* ---------- state ---------- */
 var toastT=null, uid=100, t0=null, delConfirm=false;
@@ -5176,6 +5176,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+  {v:242,name:'1.1.17',d:'Dec 13, 2026',t:'Clearer names',s:['One name for each thing: Fiber is Fiber everywhere, and headings use the same plain style.','Copies of workouts are called "My" and the workout name, like My Push day.','New schedules are called Schedule 1, Schedule 2 and so on until you name them.','Your saved meals and recipes say Your meals and Your recipes.','Reorder Home cards, Your daily goals and Body mass index (BMI) use the same words on every page.']},
   {v:241,name:'1.1.16',d:'Dec 12, 2026',t:'A steady bottom bar and a tidier Fuel page',s:['The bottom bar and the up arrow stay at the bottom of the screen on iPhone, even after typing and scrolling.','Fixed a big empty gap on Home where cards further down could stay hidden.','Your goals for today: Fiber, Sodium and Sugar now match the protein, carbs and fat cards, with one clear line for what is left or over.','Eat the same again: cards are the same height, say which meal they repeat, and are named after the food.','Clearer, plainer headings on Fuel and Home.']},
   {v:240,name:'1.1.15',d:'Dec 12, 2026',t:'Opens on every account',s:['Fixed Manna getting stuck on the welcome screen for accounts with workouts tagged "Worked out with".','If something goes wrong while Manna opens, it still opens and keeps a short note of the error.']},
   {v:239,name:'1.1.14',d:'Dec 12, 2026',t:'Opens again',s:['Fixed Manna getting stuck on the welcome screen in 1.1.13 when it opened on History.']},
@@ -5528,7 +5529,7 @@ function onbPanel(n){
   if(n===-6)return '<div class="onb-panel go"><h2 id="onb-h" tabindex="-1">Your top 3 workouts</h2><p>Choose up to three you love. They show up on your home page.</p><div class="wpick" id="onb-wpk" data-n="'+S.topW.length+'"><span class="wpd" aria-hidden="true"><i></i><i></i><i></i></span><b id="onb-wc" aria-live="polite">'+wpLabel(S.topW.length)+'</b></div><label class="f" for="onb-wq">Search workouts<input type="search" id="onb-wq" data-oi="1" autocomplete="off" placeholder="Try soccer, legs, plank" value="'+esc(ONB.wq)+'" enterkeyhint="search" spellcheck="false"></label><div class="onb-wf"><p class="eyebrow">Type or sport</p><div class="onb-seg" id="onb-wcats" role="group" aria-label="Filter by type or sport"></div><p class="eyebrow">Equipment</p><div class="onb-seg" id="onb-weqs" role="group" aria-label="Filter by equipment"></div></div><p class="small muted" id="onb-wn" aria-live="polite"></p><div class="wgrid onb-wlist" id="onb-wl" role="group" aria-label="Workouts" tabindex="0"></div></div>';
   if(n===6)return '<div class="onb-panel go"><h2 id="onb-h" tabindex="-1">Your favorite Bible verse</h2><p>Optional. Type a reference like John 3:16 or Philippians 4:13. You can change it any time in Settings.</p><label class="f" for="onb-v">Favorite verse<input type="text" id="onb-v" data-oi="1" maxlength="80" autocomplete="off" placeholder="John 3:16" value="'+esc(S.favVerse||'')+'" enterkeyhint="done"></label><div class="note" id="onb-vp" aria-live="polite" hidden></div><div class="onb-sum" id="onb-sum" hidden></div><p class="small muted onb-next-tour">Next: a quick tour of Manna, about a minute. You can exit it at any step.</p></div>';
   var C=2*Math.PI*52;
-  return '<div class="onb-panel go"><h2 id="onb-h" tabindex="-1">Your recommended targets</h2><p id="onb-note">These are the recommended numbers for your goals and body. You can change any of them.</p><div class="onb-ring"><svg viewBox="0 0 130 130" aria-hidden="true"><circle class="bg" cx="65" cy="65" r="52"/><circle class="seg" id="seg-p" cx="65" cy="65" r="52" stroke="var(--accent)" stroke-dasharray="0 '+C+'"/><circle class="seg" id="seg-c" cx="65" cy="65" r="52" stroke="var(--ok)" stroke-dasharray="0 '+C+'"/><circle class="seg" id="seg-f" cx="65" cy="65" r="52" stroke="var(--warn)" stroke-dasharray="0 '+C+'"/></svg><div class="mid"><b id="onb-kn">0</b><span>kcal a day</span></div></div><div class="onb-leg"><span><i style="background:var(--accent)"></i>Protein <b id="lg-p"></b></span><span><i style="background:var(--ok)"></i>Carbs <b id="lg-c"></b></span><span><i style="background:var(--warn)"></i>Fat <b id="lg-f"></b></span></div><div class="onb-row"><label class="f" for="onb-k">Calories<input type="number" id="onb-k" data-oi="1" min="1200" max="5000" step="10" inputmode="numeric"></label><label class="f" for="onb-p">Protein (g)<input type="number" id="onb-p" data-oi="1" min="20" max="500" inputmode="numeric"></label><label class="f" for="onb-c">Carbs (g)<input type="number" id="onb-c" data-oi="1" min="0" max="1000" inputmode="numeric"></label><label class="f" for="onb-f">Fat (g)<input type="number" id="onb-f" data-oi="1" min="10" max="300" inputmode="numeric"></label></div><div class="row"><button type="button" class="btn sm" data-onb="reset" id="onb-reset" hidden>Reset to recommended</button></div><p class="small muted">A general estimate, not medical advice. Ask a clinician or dietitian if you have a health condition.</p></div>';
+  return '<div class="onb-panel go"><h2 id="onb-h" tabindex="-1">Your daily goals</h2><p id="onb-note">These are the recommended numbers for your goals and body. You can change any of them.</p><div class="onb-ring"><svg viewBox="0 0 130 130" aria-hidden="true"><circle class="bg" cx="65" cy="65" r="52"/><circle class="seg" id="seg-p" cx="65" cy="65" r="52" stroke="var(--accent)" stroke-dasharray="0 '+C+'"/><circle class="seg" id="seg-c" cx="65" cy="65" r="52" stroke="var(--ok)" stroke-dasharray="0 '+C+'"/><circle class="seg" id="seg-f" cx="65" cy="65" r="52" stroke="var(--warn)" stroke-dasharray="0 '+C+'"/></svg><div class="mid"><b id="onb-kn">0</b><span>kcal a day</span></div></div><div class="onb-leg"><span><i style="background:var(--accent)"></i>Protein <b id="lg-p"></b></span><span><i style="background:var(--ok)"></i>Carbs <b id="lg-c"></b></span><span><i style="background:var(--warn)"></i>Fat <b id="lg-f"></b></span></div><div class="onb-row"><label class="f" for="onb-k">Calories<input type="number" id="onb-k" data-oi="1" min="1200" max="5000" step="10" inputmode="numeric"></label><label class="f" for="onb-p">Protein (g)<input type="number" id="onb-p" data-oi="1" min="20" max="500" inputmode="numeric"></label><label class="f" for="onb-c">Carbs (g)<input type="number" id="onb-c" data-oi="1" min="0" max="1000" inputmode="numeric"></label><label class="f" for="onb-f">Fat (g)<input type="number" id="onb-f" data-oi="1" min="10" max="300" inputmode="numeric"></label></div><div class="row"><button type="button" class="btn sm" data-onb="reset" id="onb-reset" hidden>Reset to recommended</button></div><p class="small muted">A general estimate, not medical advice. Ask a clinician or dietitian if you have a health condition.</p></div>';
 }
 function onbResults(anim){
   var T=targets(),R=T.rec,C=2*Math.PI*52,pk=T.protein*4,ck=T.carb*4,fk=T.fat*9,tot=Math.max(1,pk+ck+fk),gap=2,cum=0;
@@ -5666,7 +5667,7 @@ function onbInput(e){
     if(t===o||(t.closest&&t.closest('#onb-body'))){e.preventDefault();ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='241',APPNAME='1.1.16';
+var heroLast='',APPV='242',APPNAME='1.1.17';
 /* APPV is the build number (used for update checks). APPNAME is the version people see. Builds 222 and older were the beta. */
 function vName(n){n=+n;if(String(n)===String(APPV))return APPNAME;for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].v===n&&CHANGES[i].name)return CHANGES[i].name;return n&&n<=222?'Beta '+n:String(n)}
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
@@ -6974,7 +6975,7 @@ function renderFoodModal(){
   var pc=f.p*4,cc=f.c*4,fc=f.f*9,tot=Math.max(pc+cc+fc,1),pp=Math.round(pc/tot*100),cp=Math.round(cc/tot*100),fp=Math.max(0,100-pp-cp);
   var share=Math.round(f.p*q/T.protein*100);
   var rg=f.range?(S.hideNums?'Entries vary by about '+Math.round((f.range[1]-f.range[0])/((f.range[0]+f.range[1])/2)*100)+' percent ('+f.n+' merged).':'Entries range '+f.range[0]+' to '+f.range[1]+' kcal ('+f.n+' merged). The middle value is used.'):'';
-  var h='<div class="fmh"><span class="femo big" aria-hidden="true">'+femo(f)+'</span><div>'+(f.src==='recipe'?renBox('r',f.id,f.name,'<h3 id="fm-t">'+esc(f.name)+'</h3>'):'<h3 id="fm-t">'+esc(f.name)+'</h3>')+'<p class="small muted">'+esc(f.region)+' · '+esc(f.serv)+(q!==1?' × '+(Math.round(q*100)/100):'')+' <span class="badge '+s[0]+'">'+s[1]+'</span></p></div><button class="btn sm" data-act="fclose" id="fm-x" aria-label="Close">Close</button></div>';
+  var h='<div class="fmh"><span class="femo big" aria-hidden="true">'+femo(f)+'</span><div>'+(f.src==='recipe'?renBox('r',f.id,f.name,'<h3 id="fm-t">'+esc(f.name)+'</h3>'):'<h3 id="fm-t">'+esc(f.name)+'</h3>')+'<p class="small muted">'+esc(regName(f.region))+' · '+esc(f.serv)+(q!==1?' × '+(Math.round(q*100)/100):'')+' <span class="badge '+s[0]+'">'+s[1]+'</span></p></div><button class="btn sm" data-act="fclose" id="fm-x" aria-label="Close">Close</button></div>';
   h+='<div class="fscore"><div class="score big '+sc.tone+'" aria-hidden="true">'+sc.n+'<small>/10</small></div><div><b>'+sc.label+'</b><p class="small muted">Usefulness score '+sc.n+' out of 10 for your goal. It rewards protein, fiber and vitamins, and marks down salt and empty calories.</p></div></div>';
   if(hit.length)h+='<div class="note crit">Contains '+esc(hit.join(', '))+', which you marked as an allergy.</div>';
   h+='<div class="fkc"><span>Energy</span><b>'+kc(f.kcal*q)+' kcal</b>'+(S.hideNums?'':'<span class="small muted">'+Math.round(f.kcal*q/T.kcal*100)+'% of your day</span>')+'</div>';
@@ -7102,7 +7103,7 @@ function renderLog(){
   $('#l-savebtn').disabled=!S.msel.length;
   $('#l-selct').textContent=S.msel.length?S.msel.length+' selected. Name it and save.':'Check the items that make up one meal, then save them to reuse.';
   }
-  $('#ph-tiles').innerHTML=PHOTOS.map(function(p){var f=find(p.id);return '<button class="tile" data-act="photopick" data-id="'+p.id+'" aria-pressed="'+(S.photo===p.id?'true':'false')+'">'+esc(f.name)+'<small>'+esc(f.region)+'</small></button>'}).join('');
+  $('#ph-tiles').innerHTML=PHOTOS.map(function(p){var f=find(p.id);return '<button class="tile" data-act="photopick" data-id="'+p.id+'" aria-pressed="'+(S.photo===p.id?'true':'false')+'">'+esc(f.name)+'<small>'+esc(regName(f.region))+'</small></button>'}).join('');
   var p=PHOTOS.filter(function(x){return x.id===S.photo})[0];
   $('#ph-panel').hidden=!p;
   if(p){
@@ -8021,7 +8022,7 @@ function renderSchedule(){
     hero='<div class="sch-hero"'+(tw?' data-cat="'+tw.cat+'"':'')+'><div class="sch-today"><span class="sch-k">Today · '+DAYN[ti]+'</span>'+(tw?'<b>'+esc(tw.name)+'</b><span class="small muted">'+catTag(tw.cat)+' · '+tw.mins+' min</span>':'<b>Rest day</b><span class="small muted">Recover well. Rest is part of the plan.</span>')+'</div>'+(tAct?'<div class="sch-go">'+tAct+'</div>':'')+'</div>'
       +(nx?'<p class="small muted sch-next">Next up: <b>'+esc(nx.w.name)+'</b> '+(nx.z===1?'tomorrow':'on '+DAYN[nx.d])+'</p>':'')}
   var h='<div class="row spread"><div><p class="eyebrow">Schedule '+(SL.indexOf(S.planId)+1)+'</p><h3 id="sch-title">'+esc(schedName())+'</h3></div>'+(ed&&days.some(Boolean)?'<button class="btn sm primary" data-act="schedit">Done</button>':!ed?'<button class="btn sm" data-act="schedit">Edit</button>':'')+'</div>'
-    +(ed?'<label class="f" for="sch-name">Schedule name<input type="text" id="sch-name" maxlength="30" autocomplete="off" placeholder="Untitled schedule" value="'+esc((S.planNames[S.planId]||''))+'" enterkeyhint="done"></label>':'')
+    +(ed?'<label class="f" for="sch-name">Schedule name<input type="text" id="sch-name" maxlength="30" autocomplete="off" placeholder="Schedule name" value="'+esc((S.planNames[S.planId]||''))+'" enterkeyhint="done"></label>':'')
     +hero
     +'<div class="sch-prog"><span class="mono small">'+done+' of '+total+' done this week</span>'+bar(total?done/total*100:0,'ok')+'</div>'
     +'<ul class="dayrows'+(ed?'':' vw')+'">'+rows+'</ul>'
@@ -8853,7 +8854,7 @@ function renderOrder(){
   var r=$('#t-reorder'),h;
   S.tedit=false;hsRender(ord);
   if(!S.tedit)h='';
-  else h='<div class="card stack"><div class="row spread"><h3>Reorder widgets</h3><button class="btn primary" data-act="tedit">Done</button></div><ul class="list">'+ord.map(function(k,i){var n=TW.filter(function(t){return t[0]===k})[0][1];return '<li><div>'+esc(n)+(S.thide[k]?' <span class="badge">Hidden</span>':'')+'</div><span class="row"><button class="btn sm" data-act="thide" data-id="'+k+'" aria-label="'+(S.thide[k]?'Show ':'Hide ')+esc(n)+'">'+(S.thide[k]?'Show':'Hide')+'</button><button class="btn sm" data-act="tmove" data-id="'+k+'" data-d="-1" aria-label="Move '+esc(n)+' up"'+(i===0?' disabled':'')+'>▲</button><button class="btn sm" data-act="tmove" data-id="'+k+'" data-d="1" aria-label="Move '+esc(n)+' down"'+(i===ord.length-1?' disabled':'')+'>▼</button></span></li>'}).join('')+'</ul><div class="row"><button class="btn" data-act="treset">Reset order and show all</button></div></div>';
+  else h='<div class="card stack"><div class="row spread"><h3>Reorder Home cards</h3><button class="btn primary" data-act="tedit">Done</button></div><ul class="list">'+ord.map(function(k,i){var n=TW.filter(function(t){return t[0]===k})[0][1];return '<li><div>'+esc(n)+(S.thide[k]?' <span class="badge">Hidden</span>':'')+'</div><span class="row"><button class="btn sm" data-act="thide" data-id="'+k+'" aria-label="'+(S.thide[k]?'Show ':'Hide ')+esc(n)+'">'+(S.thide[k]?'Show':'Hide')+'</button><button class="btn sm" data-act="tmove" data-id="'+k+'" data-d="-1" aria-label="Move '+esc(n)+' up"'+(i===0?' disabled':'')+'>▲</button><button class="btn sm" data-act="tmove" data-id="'+k+'" data-d="1" aria-label="Move '+esc(n)+' down"'+(i===ord.length-1?' disabled':'')+'>▼</button></span></li>'}).join('')+'</ul><div class="row"><button class="btn" data-act="treset">Reset order and show all</button></div></div>';
   if(r.dataset.h!==h){r.innerHTML=h;r.dataset.h=h}
 }
 /* Stats (Fitness): BMR from age, weight, height and sex (Mifflin-St Jeor), daily burn, BMI and training numbers */
@@ -8871,7 +8872,7 @@ function stRender(){var c=$('#st-body');if(!c)return;var B=bodyStats(),hid=S.hid
     put('st-burn','<h3>Daily calories</h3><div class="st-row"><span>Resting (BMR)</span><b>'+N(B.bmr)+'</b></div><div class="st-row"><span>Moving around ('+esc(B.act[1].toLowerCase())+')</span><b>+'+N(act)+'</b></div><div class="st-row tot"><span>Total burned a day</span><b>'+N(B.tdee)+' kcal</b></div>'
       +'<div class="st-bar" aria-hidden="true"><i class="a" style="width:'+pc(B.bmr)+'%"></i><i class="b" style="width:'+pc(act)+'%"></i></div>'
       +'<div class="st-row"><span>Recommended daily intake</span><b>'+N(B.tgt)+' kcal</b></div><p class="small muted" style="margin:0">'+(Math.abs(adj)<25?'Set to maintain your weight.':adj<0?'That\'s about '+N(-adj)+' kcal under what you burn, for slow, steady loss.':'That\'s about '+N(adj)+' kcal over what you burn, to help you build.')+'</p>');
-    if(hid)put('st-bmi','<h3>BMI</h3><p class="muted">Hidden because you turned on hide numbers in Settings.</p>');
+    if(hid)put('st-bmi','<h3>Body mass index (BMI)</h3><p class="muted">Hidden because you turned on hide numbers in Settings.</p>');
     else{var bd=bmiBand(B.bmi),pos=Math.max(0,Math.min(100,(B.bmi-15)/(40-15)*100));
       put('st-bmi','<h3>Body mass index (BMI)</h3><div class="st-bmi-n"><b class="st-big">'+B.bmi.toFixed(1)+'</b><span class="st-pill '+bd[1]+'">'+bd[0]+'</span></div><div class="st-scale" role="img" aria-label="BMI '+B.bmi.toFixed(1)+' on a scale from 15 to 40"><i style="left:'+pos+'%"></i></div><div class="st-scale-l small muted"><span>18.5</span><span>25</span><span>30</span></div><p class="small muted" style="margin:0">A rough guide; it can read high for muscular people.</p>')}
   }
@@ -9398,7 +9399,7 @@ var ACT={
   wsched:function(b){var L=schedList();if(!L.length&&!schedAdd()){toast('Add a schedule first.');return}var pid=$('#w-plan')&&L.indexOf($('#w-plan').value)>-1?$('#w-plan').value:S.planId;S.addPlan=pid;S.plans[pid][S.addDay]=b.dataset.id;syncSched();toast('Added to '+schedName(pid)+' on '+DAYN[S.addDay]+'.')},
   wedit:function(b){
     var w=wById(b.dataset.id);if(!w)return;var mine=w.cat==='custom';
-    S.edit={id:mine?w.id:null,name:mine?w.name:w.name+' (my version)',mins:w.mins,level:w.level==='Custom'?'Intermediate':w.level,focus:w.focus||'',cat:w.cat,pl:w.pl,eq:w.eq,focus:w.focus,rest:mine&&typeof w.rest==='number'?w.rest:undefined,free:w.free?1:undefined,ex:w.ex.map(function(x){return x.slice()}),back:S.wz};window.scrollTo(0,0)
+    S.edit={id:mine?w.id:null,name:mine?w.name:myName(w.name),mins:w.mins,level:w.level==='Custom'?'Intermediate':w.level,focus:w.focus||'',cat:w.cat,pl:w.pl,eq:w.eq,focus:w.focus,rest:mine&&typeof w.rest==='number'?w.rest:undefined,free:w.free?1:undefined,ex:w.ex.map(function(x){return x.slice()}),back:S.wz};window.scrollTo(0,0)
   },
   weadd:function(){syncEdit();var v=($('#we-add').value||'').trim();if(!v){toast('Type an exercise name first.');var a=$('#we-add');if(a)a.focus();return}S.edit.ex.push([v.charAt(0).toUpperCase()+v.slice(1),guessRx(v)]);setTimeout(function(){var a=$('#we-add');if(a){a.value='';a.focus({preventScroll:true})}},0)},
   werm:function(b){syncEdit();var ed=S.edit,i=parseInt(b.dataset.i,10),it=ed.ex.splice(i,1)[0];if(!it)return;
@@ -11394,6 +11395,9 @@ function yvSync(){
 }
 document.addEventListener('visibilitychange',function(){if(!document.hidden)yvSync()});
 try{if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}catch(e){}
+function myName(n){n=String(n||'').replace(/ \(my version\)$/,'').trim();return /^my /i.test(n)?n:('My '+n).slice(0,60)}
+function regName(r){return r==='My meals'?'Your meals':r==='My recipes'?'Your recipes':r}
+try{var fixMy=function(o){if(o&&typeof o.name==='string'&&/ \(my version\)$/.test(o.name))o.name=myName(o.name)};(S.customW||[]).forEach(fixMy);(S.hist||[]).forEach(fixMy)}catch(e){}
 haInit();syncInputs();if(!S.onboarded)onbOpen(0);rsafe(refresh,'start');rsafe(show,'show');try{if(S.lang&&S.lang!=='en')trApply()}catch(e){}
 /* Version 159: the big Bible and food files load once the app is on screen, or straight away when their tab is opened */
 (function(){var go=function(){usdaLoad();setTimeout(webLoad,1200)};if(window.requestIdleCallback)requestIdleCallback(go,{timeout:2500});else setTimeout(go,1500)})();
