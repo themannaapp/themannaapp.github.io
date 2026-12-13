@@ -1,3 +1,18 @@
+/* 1.1.24: Settings switches in neat rows with a thin line between them */
+html body:not(#_) #v-settings .card>label.check+label.check,
+html body:not(#_) #v-settings .card .stack>label.check+label.check{border-top:1px solid color-mix(in srgb,var(--ink) 9%,transparent);padding-top:.8rem}
+html body:not(#_) #v-settings .card>label.check,html body:not(#_) #v-settings .card .stack>label.check{min-height:44px;align-items:center}
+html body:not(#_) #v-settings label.check>span small{margin-top:.15rem;line-height:1.35}
+/* Sound card: a little air between the parts */
+html body:not(#_) #snd-card .seg{flex-wrap:wrap}
+/* Delete on its own, under a line */
+html body:not(#_) #v-settings .row.sdz{border-top:1px solid color-mix(in srgb,var(--ink) 9%,transparent);padding-top:.8rem;margin-top:.2rem;align-items:center;gap:.7rem}
+html body:not(#_) #v-settings .row.sdz>.small{flex:1 1 10rem}
+/* Friend ••• menu: a line between Remove friend and Block or Report */
+html body:not(#_) .frmenu>button:not(.frbad)+button.frbad{position:relative;margin-top:.55rem}
+html body:not(#_) .frmenu>button:not(.frbad)+button.frbad::before{content:"";position:absolute;left:.6rem;right:.6rem;top:-.3rem;height:1px;background:var(--line)}
+</style>
+</head><body>
 <!DOCTYPE html><meta charset="utf-8"><title>Manna</title>
 <script>try{document.documentElement.lang="en"}catch(e){}</script>
 <script>
@@ -3912,7 +3927,7 @@ html body:not(#_) #e-quick #l-voice.btn{background:color-mix(in srgb,var(--accen
         <div class="row" style="align-items:flex-end"><label class="f" for="wo-amt" style="flex:1;min-width:min(8rem,100%)"><span id="wo-lab">Other amount (oz)</span><input type="number" id="wo-amt" min="1" step="1" inputmode="decimal" placeholder="Amount"></label><button class="btn" data-act="wcust">Add</button></div>
         <p class="small muted" id="e-wnote"></p>
       </div>
-      <div class="card stack" id="d-off" hidden><p class="muted" style="margin:0">Water tracking is turned off. Turn it back on in Settings › Data › Extras.</p></div>
+      <div class="card stack" id="d-off" hidden><p class="muted" style="margin:0">Water tracking is turned off. Turn it back on in Settings › Look › Extras.</p></div>
     </section>
 
     <section class="view" id="v-eat" hidden>
@@ -4017,6 +4032,7 @@ html body:not(#_) #e-quick #l-voice.btn{background:color-mix(in srgb,var(--accen
           <div class="sh"><h3>Your favorite verse</h3></div>
           <label class="f" for="fv-ref">Favorite Bible verse<input type="text" id="fv-ref" data-chg="1" maxlength="80" autocomplete="off" placeholder="John 3:16" enterkeyhint="done"></label>
         </div>
+        <div class="card stack" id="rem-card"></div>
       </div></div>
       <div class="swpage" data-name="Look" data-ic="look"><div class="grid2">
         <div class="card stack">
@@ -4027,10 +4043,6 @@ html body:not(#_) #e-quick #l-voice.btn{background:color-mix(in srgb,var(--accen
           <label class="f" for="p-scaled"><span class="row spread"><span>Display size on computers</span><span class="row" style="gap:.6rem"><span class="mono" id="p-v2"></span><button type="button" class="chip" data-act="scalereset" data-d="1">Reset</button></span></span><input type="range" id="p-scaled" min="0.8" max="1.4" step="0.05"></label>
           <p class="small muted" id="p-scnote"></p>
           <label class="check" for="p-h24"><input type="checkbox" id="p-h24"><span>24-hour time<small></small></span></label>
-          <div class="stack" style="gap:.45rem"><label class="check" for="p-amb"><input type="checkbox" id="p-amb"><span>Background music<small>Soft background music that fits each page.</small></span></label>
-            <label class="f" for="p-ambv"><span class="row spread"><span>Music volume</span></span><input type="range" id="p-ambv" min="0" max="100" step="5"></label><p class="small muted" id="p-ambn"></p>
-            <div class="stack" style="gap:.35rem"><b class="small">Tap sound</b><div class="seg" role="radiogroup" aria-label="Tap sound" id="p-sty"><button type="button" role="radio" data-act="sfxsty" data-k="pop">Pop</button><button type="button" role="radio" data-act="sfxsty" data-k="bubble">Bubble</button><button type="button" role="radio" data-act="sfxsty" data-k="click">Click</button><button type="button" role="radio" data-act="sfxsty" data-k="chime">Chime</button><button type="button" role="radio" data-act="sfxsty" data-k="wood">Wood</button></div></div>
-            <label class="check" for="p-sfx"><input type="checkbox" id="p-sfx"><span>Sound effects<small>Small sounds for taps and swipes.</small></span></label></div>
           <div class="stack gfxset" style="gap:.45rem"><b>Graphics and animations</b>
             <div class="seg" role="radiogroup" aria-label="Graphics and animations" id="p-gfx"><button type="button" role="radio" data-act="gfx" data-k="auto">Auto</button><button type="button" role="radio" data-act="gfx" data-k="low">Low</button><button type="button" role="radio" data-act="gfx" data-k="med">Medium</button><button type="button" role="radio" data-act="gfx" data-k="high">High</button></div>
             <p class="small muted" id="p-gfxn"></p></div>
@@ -4038,7 +4050,19 @@ html body:not(#_) #e-quick #l-voice.btn{background:color-mix(in srgb,var(--accen
           <label class="check" for="p-hc"><input type="checkbox" id="p-hc"><span>High contrast<small>Stronger borders and brighter secondary text.</small></span></label>
           <label class="check" for="p-rm"><input type="checkbox" id="p-rm"><span>Reduce motion<small>Stops animations.</small></span></label>
         </div>
+        <div class="card stack" id="snd-card">
+          <div class="sh"><h3>Sound</h3></div>
+          <div class="stack" style="gap:.6rem"><label class="check" for="p-amb"><input type="checkbox" id="p-amb"><span>Background music<small>Soft background music that fits each page.</small></span></label>
+            <label class="f" for="p-ambv"><span class="row spread"><span>Music volume</span></span><input type="range" id="p-ambv" min="0" max="100" step="5"></label><p class="small muted" id="p-ambn"></p>
+            <div class="stack" style="gap:.35rem"><b class="small">Tap sound</b><div class="seg" role="radiogroup" aria-label="Tap sound" id="p-sty"><button type="button" role="radio" data-act="sfxsty" data-k="pop">Pop</button><button type="button" role="radio" data-act="sfxsty" data-k="bubble">Bubble</button><button type="button" role="radio" data-act="sfxsty" data-k="click">Click</button><button type="button" role="radio" data-act="sfxsty" data-k="chime">Chime</button><button type="button" role="radio" data-act="sfxsty" data-k="wood">Wood</button></div></div>
+            <label class="check" for="p-sfx"><input type="checkbox" id="p-sfx"><span>Sound effects<small>Small sounds for taps and swipes.</small></span></label></div>
+        </div>
         <div class="card stack" id="hs-card"></div>
+        <div class="card stack" id="x-card">
+          <div class="sh"><h3>Extras</h3></div>
+          <div id="x-list" class="stack"></div>
+          <div class="row"><button class="btn" data-act="xall" data-k="off">Turn all off</button><button class="btn" data-act="xall" data-k="on">Turn all on</button></div>
+        </div>
       </div></div>
       <div class="swpage" data-name="Body" data-ic="body"><div class="grid2">
         <div class="card stack" id="g-goals">
@@ -4102,28 +4126,23 @@ html body:not(#_) #e-quick #l-voice.btn{background:color-mix(in srgb,var(--accen
           <input type="file" id="rest-file" accept="application/json,.json" hidden>
           <div id="rest-box" class="note stack" hidden></div>
         </div>
-        <div class="card stack" id="x-card">
-          <div class="sh"><h3>Extras</h3></div>
-          <div id="x-list" class="stack"></div>
-          <div class="row"><button class="btn" data-act="xall" data-k="off">Turn all off</button><button class="btn" data-act="xall" data-k="on">Turn all on</button></div>
-        </div>
-        <div class="card stack" style="grid-column:1/-1">
-          <div class="sh"><h3>Your data</h3><p class="small muted">Your stuff stays on this device, and in your account if you're signed in. Anything you type into AI goes to the AI so it can answer.</p></div><div class="row"><label class="check" for="p-usage" style="flex-basis:100%"><input type="checkbox" id="p-usage"><span>Send anonymous usage counts<small>Anonymous page counts, nothing about you.</small></span></label><button class="btn" data-act="landopen" data-k="ld-privacy">Read the privacy summary</button><a class="btn" href="privacy.html" target="_blank" rel="noopener">Privacy policy</a><button class="btn" data-act="landopen">About Manna</button></div>
-          <pre class="json" id="p-json" tabindex="0" aria-label="Your data as JSON"></pre>
-          <div class="row"><button class="btn" data-act="copy">Copy my data</button><button class="btn" id="p-reset" data-act="reset">Delete data on this device</button></div>
-        </div>
-      </div></div>
-      <div class="swpage" data-name="About" data-ic="about"><div class="grid2">
-        <div class="card stack" id="mod-card" hidden></div>
         <div class="card stack" id="int-card"><div class="sh"><h3>Connected apps</h3></div>
           <div class="stack intbox" id="gh-box" style="gap:.5rem"></div>
           <div class="stack intbox" style="gap:.5rem"><div class="apphd"><span class="appb appb-file" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" fill="#fff"/><path d="M14 3v4h4" fill="#D6DCE3"/><path d="M8.5 15l2-3 2 2 3-4" fill="none" stroke="#F26B1D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Workout file</b></div><p class="small muted" style="margin:0">.gpx or .tcx from Strava, Garmin and more.</p><div class="row"><button class="btn" data-act="lfile">Import a workout file</button></div><input type="file" id="l-wfile" accept=".gpx,.tcx,application/gpx+xml,application/vnd.garmin.tcx+xml,application/xml,text/xml" hidden></div>
           <div class="stack intbox" style="gap:.5rem"><div class="apphd"><span class="appb appb-ah" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 19.5l-1.2-1.1C6.6 14.6 4 12.2 4 9.3 4 6.9 5.9 5 8.3 5c1.4 0 2.7.6 3.7 1.7C13 5.6 14.3 5 15.7 5 18.1 5 20 6.9 20 9.3c0 2.9-2.6 5.3-6.8 9.1z" fill="#fff"/></svg></span><b>Apple Health</b></div><p class="small muted" style="margin:0">Import workouts from Health's export file.</p><details class="small"><summary>How to export</summary><ol style="margin:.4rem 0 0;padding-left:1.2rem;display:grid;gap:.2rem"><li>Health app › your picture › <b>Export All Health Data</b> › <b>Save to Files</b>.</li><li>In Files, tap <b>export.zip</b> to unzip.</li><li>Tap below and choose <b>export.xml</b>.</li></ol></details>
             <div class="row"><button class="btn" data-act="ahpick" id="ah-btn">Import from Apple Health</button><span class="small muted" id="ah-st"></span></div><input type="file" id="ah-file" accept=".xml,text/xml,application/xml" hidden></div>
           <details class="small muted"><summary>Other apps</summary><p style="margin:.4rem 0 0">Amazfit/Zepp: share to Apple Health or Strava, then import. Samsung Health: export a workout file.</p></details></div>
-        <div class="card stack" id="a2-card-set"><div class="row spread"><h3 style="margin:0"><span class="mini-iphone" aria-hidden="true"></span> Manna on your Home Screen</h3></div><p class="small" id="a2-state"></p><div class="row"><button class="btn primary" data-act="a2open">Show me how</button></div></div>
-        <div class="card stack" id="rem-card"></div>
+        <div class="card stack" style="grid-column:1/-1">
+          <div class="sh"><h3>Your data</h3><p class="small muted">Your stuff stays on this device, and in your account if you're signed in. Anything you type into AI goes to the AI so it can answer.</p></div><div class="row"><label class="check" for="p-usage" style="flex-basis:100%"><input type="checkbox" id="p-usage"><span>Send anonymous usage counts<small>Anonymous page counts, nothing about you.</small></span></label><button class="btn" data-act="landopen" data-k="ld-privacy">Read the privacy summary</button><a class="btn" href="privacy.html" target="_blank" rel="noopener">Privacy policy</a><button class="btn" data-act="landopen">About Manna</button></div>
+          <pre class="json" id="p-json" tabindex="0" aria-label="Your data as JSON"></pre>
+          <div class="row"><button class="btn" data-act="copy">Copy my data</button></div>
+          <div class="row sdz"><button class="btn" id="p-reset" data-act="reset">Delete data on this device</button><span class="small muted">This can't be undone.</span></div>
+        </div>
+      </div></div>
+      <div class="swpage" data-name="About" data-ic="about"><div class="grid2">
+        <div class="card stack" id="mod-card" hidden></div>
         <div class="card stack" id="upd-card"><div class="sh"><h3>Updates</h3></div><div id="upd-body"></div></div>
+        <div class="card stack" id="a2-card-set"><div class="row spread"><h3 style="margin:0"><span class="mini-iphone" aria-hidden="true"></span> Manna on your Home Screen</h3></div><p class="small" id="a2-state"></p><div class="row"><button class="btn primary" data-act="a2open">Show me how</button></div></div>
         <div class="card stack" id="fb-card">
           <div class="sh"><h3>Feedback</h3><p class="small muted">Spotted a bug or got an idea? We'd love to hear it.</p></div>
           <label class="f" for="fb-type">What is it about?<select id="fb-type"><option>An idea</option><option>Something is broken</option><option>A question</option><option>Something else</option></select></label>
@@ -4131,12 +4150,12 @@ html body:not(#_) #e-quick #l-voice.btn{background:color-mix(in srgb,var(--accen
           <div class="row"><button class="btn primary" data-act="fbsend">Send feedback</button></div>
           <p class="small muted">Or email <a href="mailto:themorningfallcorp@gmail.com?subject=Manna%20feedback">themorningfallcorp@gmail.com</a> directly.</p>
         </div>
+        <div class="card stack" id="vl-card"><div class="sh"><h3>Version log</h3><p class="small muted" id="vl-now"></p></div><div class="wnall" id="vl-list"></div></div>
         <div class="card stack">
           <div class="sh"><h3>Credits</h3></div>
           <p><b>Bible version:</b> BSB</p>
           <p class="small muted">Scripture is from the Berean Standard Bible (BSB). The BSB is in the public domain; it was dedicated to the public domain on April 30, 2023 by Bible Hub and Berean.Bible. Food data comes from USDA FoodData Central and the chains' published nutrition, via fastfoodnutrition.org.</p>
         </div>
-      <div class="card stack" id="vl-card"><div class="sh"><h3>Version log</h3><p class="small muted" id="vl-now"></p></div><div class="wnall" id="vl-list"></div></div>
       </div></div>
       </div></div>
     </section>
@@ -5176,6 +5195,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+  {v:249,name:'1.1.24',d:'Dec 13, 2026',t:'Tidier menus',s:['Settings is sorted so each page holds what its name says: Reminders are on You, Extras sit with Home cards on Look, and Connected apps are on Data.','Sound has its own card on Look, so Appearance is shorter.','Switches in Settings sit in neat rows with thin lines between them.','Delete data sits on its own at the bottom of Your data, away from Copy my data.','About now reads Updates, Home Screen, Feedback, Version log, then Credits.','The ••• menu on a friend puts a line between Remove friend and Block or Report.']},
   {v:248,name:'1.1.23',d:'Dec 13, 2026',t:'Clearer history',s:['The Year view in workout history shows your average per month, which matches its monthly bars, instead of a daily average that was often under a minute.','Workout history totals are written the same way everywhere, like 1 h 30 min.','If the Bible can\'t load on Faith, Manna says so and offers Try again, instead of showing Opening the Bible forever.','The starting water goal is 1,900 mL in metric, the same in Settings, on Drink and in the checklist. A goal you type in mL, like 2,000, now stays exactly that.']},
   {v:247,name:'1.1.22',d:'Dec 13, 2026',t:'Small fixes',s:['The picture you share of your week says Goal reached once you pass your workout goal, and shows long totals in hours.','This week no longer asks you to log a meal today when you already have. It shows how much time you spent only when there is some.','Your water goal in the checklist is a round number, like 1,900 mL.','The Share and goal buttons on This week are easier to tap.','Steps on This week says Today so far when today is the only day with steps.','Barcode scanning is steadier. The camera uses a sharper picture and keeps focus, half-read codes are skipped, and Manna also tries the other forms of the same barcode (for example with or without a 0 in front), so more products are found.','When a barcode is not found, the number stays in the box so you can check it, and pressing Go on the keyboard looks it up.']},
   {v:246,name:'1.1.21',d:'Dec 13, 2026',t:'A clearer week',s:['This week on Home is easier to read. Once you pass your workout goal, the card shows how many workouts you did and says the goal is reached, instead of a number like 15 / 3.','Workouts brought in from Apple Health or Google Health are counted separately, so you can see where the number comes from.','Every tile ends with a small picture of your week: the days you logged food, how close your protein is to its goal, and your steps for each day with today marked.','Protein has its own icon, and the Steps icon is easier to see.','A day you have not finished yet shows empty circles instead of grey dots.','Share is a round button, and changing your workout goal is a small pencil button, so the header and tiles are less crowded.']},
@@ -5378,8 +5398,8 @@ var TOUR=[
  {g:'set',v:'settings',sel:'#hs-card .hsp',t:'Home cards',p:'Choose which cards show on Home and in what order. This little phone shows how Home will look as you move or hide cards.'},
  {g:'set',v:'themes',sel:function(){var l=document.querySelector('#th-grid .tp.tlk');if(l){var c=l.closest('.tcard');if(c&&!c.id)c.id='tour-lockth';return c?'#tour-lockth':'#th-grid'}var f=document.querySelector('#th-grid .tcard');if(f){if(!f.id)f.id='tour-th1';return '#'+f.id}return '#th-grid'},t:'Themes',p:'Pick a look for the whole app. Free themes are ready to use. Pro themes show a 🔒 and a Preview button so you can try them first.'},
  {g:'set',v:'settings',sel:'#g-goals',t:'Goals',p:'Pick your goal first, like Cut or Bulk. Then set your pace and target weight, and your calorie and protein targets update to match.'},
- {g:'set',v:'settings',sel:'#exp-card',t:'Data',p:'Your data is yours. Download everything or delete it, and turn extras like water tracking on or off.'},
- {g:'set',v:'settings',sel:'#upd-card',t:'About',p:'Check for updates, send feedback, and read the version log to see everything that\'s new.'},
+ {g:'set',v:'settings',sel:'#exp-card',t:'Data',p:'Your data is yours. Download everything, bring in workouts from other apps, or delete it all.'},
+ {g:'set',v:'settings',sel:'#upd-card',t:'About',p:'Check for updates, add Manna to your Home Screen, send feedback, and read the version log.'},
  {g:'set',v:'settings',sel:'#gs-set',t:'That\'s the tour',p:'You can replay it, or run setup again, here at the top of Settings. Tap Done and Home will show you where to start.',nogate:true}
 ];
 var TS={i:0,on:false,t:0,L:TOUR,v:''};
@@ -5673,7 +5693,7 @@ function onbInput(e){
     if(t===o||(t.closest&&t.closest('#onb-body'))){e.preventDefault();ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='248',APPNAME='1.1.23';
+var heroLast='',APPV='249',APPNAME='1.1.24';
 /* APPV is the build number (used for update checks). APPNAME is the version people see. Builds 222 and older were the beta. */
 function vName(n){n=+n;if(String(n)===String(APPV))return APPNAME;for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].v===n&&CHANGES[i].name)return CHANGES[i].name;return n&&n<=222?'Beta '+n:String(n)}
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
@@ -11269,7 +11289,7 @@ function ghImport(token,quiet){if(GH.busy)return;GH.busy=true;intPaint();if(!qui
   try{sessionStorage.setItem('manna.gh.tok',JSON.stringify({at:token,exp:(ghTokExp(token))}))}catch(e){}
   fetch(API+'/api/ghealth',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:token,days:14,hrHave:ghHrHave()})}).then(function(r){return r.json().then(function(j){j._s=r.status;return j})}).then(function(j){ghApply(j,quiet)}).catch(function(){GH.busy=false;intPaint();if(!quiet)toast('You look offline. Try again when you\'re connected.',{kind:'warn'})})}
 function ghApply(j,quiet){
-    GH.busy=false;if(j&&(j.error==='relink'||j.error==='not_linked')){if(S.gh)S.gh.linked=false;intPaint();if(!quiet||j.error==='relink')toast('Google Health needs you to connect again. Tap Connect in Settings › About › Connected apps.',{kind:'warn',title:'Google Health'});return}
+    GH.busy=false;if(j&&(j.error==='relink'||j.error==='not_linked')){if(S.gh)S.gh.linked=false;intPaint();if(!quiet||j.error==='relink')toast('Google Health needs you to connect again. Tap Connect in Settings › Data › Connected apps.',{kind:'warn',title:'Google Health'});return}
     if(!j||!j.ok){if(j&&j.error==='expired'){try{sessionStorage.removeItem('manna.gh.tok')}catch(e){}}intPaint();if(!quiet)toast(j&&j.error==='expired'?'Google sign-in ran out. Tap Connect and import again.':'Google Health didn\'t send anything back. Please try again later.',{kind:'warn'});return}
     var add=0,merged=0,today=new Date().toDateString(),g=S.gh||{tot:0,steps:{}};
     (j.workouts||[]).forEach(function(w){if(!w.start)return;var ms=w.ms||0,end=w.start+ms;
