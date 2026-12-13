@@ -155,37 +155,86 @@ function splitImage(dataUrl) {
 
 // Fastest reliable first. If a model is retired, rejects the settings, is overloaded or times out, the next one is tried.
 const GEMINI_MODELS = ['gemini-3.6-flash', 'gemini-3.8-flash', 'gemini-3.5-flash-lite'];
-// Coach answers open questions, so the strongest model goes first and it thinks a little longer.
-const SMART_MODELS = ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite'];
+// Coach (1.1.18): the slowest model used to go first with 30 seconds each, so a reply could take a minute
+// while two models timed out. Now a quick model goes first, a second quick model joins if there is no answer
+// after HEDGE_MS, the first good answer wins, and the strongest model is only a last try.
+const SMART_MODELS = ['gemini-3.6-flash', 'gemini-3.5-flash-lite', 'gemini-3.8-flash'];
+const HEDGE_MS = 6_000;           // Coach: start the backup model if the first has not answered by now
+const SMART_TIMEOUT_MS = 14_000;  // Coach: per model call
 const FOOD_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-3.8-flash'];
+
+function geminiBody(prompt, img, opt) {
+  const parts = [{ text: prompt }];
+  for (const f of [].concat(img || [])) parts.push({ inline_data: { mime_type: f.type, data: f.data } });
+  return JSON.stringify({
+    systemInstruction: { parts: [{ text: SYSTEM }] },
+    contents: [{ role: 'user', parts }],
+    // Low thinking keeps replies fast; the output budget includes thinking tokens.
+    generationConfig: { responseMimeType: 'application/json', temperature: opt.smart ? 0.7 : 0.4, maxOutputTokens: opt.smart ? 8192 : 4096, thinkingConfig: { thinkingLevel: 'low' } },
+  });
+}
+
+// One call to one model. Throws an error with .status (or a TimeoutError/AbortError).
+async function geminiOnce(key, model, body, timeoutMs, stop) {
+  const t0 = Date.now();
+  const signal = stop ? AbortSignal.any([AbortSignal.timeout(timeoutMs), stop]) : AbortSignal.timeout(timeoutMs);
+  let r;
+  try {
+    r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+      method: 'POST', signal, headers: { 'content-type': 'application/json', 'x-goog-api-key': key }, body,
+    });
+  } catch (e) { if (!(stop && stop.aborted)) console.error('ai skip', model, e.name, (Date.now() - t0) + 'ms'); throw e; }
+  const j = await r.json().catch(() => ({}));
+  if (r.ok) {
+    const text = (j.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join('');
+    if (!text.trim()) throw Object.assign(new Error(model + ': empty reply'), { status: 500 });
+    console.log('ai ok', model, (Date.now() - t0) + 'ms');
+    return text;
+  }
+  const err = Object.assign(new Error(model + ': ' + (j.error?.message || 'Gemini error ' + r.status)), { status: r.status });
+  console.error('ai skip', model, r.status, (Date.now() - t0) + 'ms');
+  throw err;
+}
+
+// Errors worth trying another model for: retired or refused model, overloaded, slow.
+function tryNext(e) { return e && (e.name === 'TimeoutError' || e.name === 'AbortError' || [400, 404, 429, 500, 503].includes(e.status)); }
+
+// Coach: start the first model, add the second after hedgeMs (or at once if the first fails), keep the first good answer.
+async function geminiHedged(key, models, body, opt) {
+  const stop = new AbortController();
+  const pair = models.slice(0, 2);
+  const result = await new Promise(resolve => {
+    let left = pair.length, done = false, last, timer;
+    const start = m => geminiOnce(key, m, body, opt.timeout, stop.signal).then(
+      text => { if (!done) { done = true; clearTimeout(timer); resolve({ text }); } },
+      e => { last = e; if (done) return; if (!tryNext(e)) { done = true; clearTimeout(timer); resolve({ err: e }); return; }
+        if (timer && pair.length > 1 && left === pair.length) { clearTimeout(timer); timer = null; startSecond(); }
+        if (--left === 0) { done = true; resolve({ err: last }); } });
+    const startSecond = () => { if (!done && pair[1]) start(pair[1]); };
+    start(pair[0]);
+    if (pair[1]) timer = setTimeout(() => { timer = null; startSecond(); }, opt.hedgeMs);
+    else left = 1;
+  });
+  stop.abort();
+  if (result.text != null) return result.text;
+  if (!tryNext(result.err) || !models[2]) throw result.err;
+  return geminiOnce(key, models[2], body, opt.timeout);
+}
 
 async function askGemini(key, prompt, img, opt) {
   opt = opt || {};
-  const parts = [{ text: prompt }];
-  for (const f of [].concat(img || [])) parts.push({ inline_data: { mime_type: f.type, data: f.data } });
+  const body = geminiBody(prompt, img, opt);
   const models = process.env.AI_MODEL ? [process.env.AI_MODEL] : (opt.models || GEMINI_MODELS);
+  if (opt.hedgeMs && models.length > 1) return geminiHedged(key, models, body, opt);
   let last;
   for (const model of models) {
-    const t0 = Date.now();
-    let r;
-    try { r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
-      method: 'POST', signal: AbortSignal.timeout(opt.timeout || TIMEOUT_MS),
-      headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: SYSTEM }] },
-        contents: [{ role: 'user', parts }],
-        // Low thinking keeps replies fast; the output budget includes thinking tokens.
-        generationConfig: { responseMimeType: 'application/json', temperature: opt.smart ? 0.7 : 0.4, maxOutputTokens: opt.smart ? 8192 : 4096, thinkingConfig: { thinkingLevel: opt.smart ? 'medium' : 'low' } },
-      }),
-    }); } catch (e) { last = e; console.error('ai skip', model, e.name); continue; }
-    const j = await r.json().catch(() => ({}));
-    if (r.ok) { console.log('ai ok', model, (Date.now() - t0) + 'ms'); return (j.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join(''); }
-    last = Object.assign(new Error(model + ': ' + (j.error?.message || 'Gemini error ' + r.status)), { status: r.status });
-    if (![400, 404, 500, 503].includes(r.status)) throw last;
-    console.error('ai skip', model, r.status);
+    try { return await geminiOnce(key, model, body, opt.timeout || TIMEOUT_MS); }
+    catch (e) { last = e; if (e.name !== 'TimeoutError' && e.name !== 'AbortError' && ![400, 404, 500, 503].includes(e.status)) throw e; }
   }
   throw last;
 }
+
+export { askGemini as _askGemini }; // for tests
 
 async function askClaude(key, prompt, img, opt) {
   opt = opt || {};
@@ -335,7 +384,7 @@ export default async function handler(req, res) {
     img = (img ? [img] : []).concat(parts);
   }
   const hasAudio = [].concat(img || []).some(f => f.type.startsWith('audio/'));
-  const bigJob = smart || Array.isArray(img) ? { timeout: 30_000, smart, models: smart ? SMART_MODELS : undefined } : undefined;
+  const bigJob = smart ? { timeout: img ? 25_000 : SMART_TIMEOUT_MS, smart, models: SMART_MODELS, hedgeMs: HEDGE_MS } : Array.isArray(img) ? { timeout: 30_000 } : undefined;
   if (hasAudio && !gem) return res.status(400).json({ ok: false, code: 'no_audio' });
 
   // Count this use against the person's account before calling the AI.
