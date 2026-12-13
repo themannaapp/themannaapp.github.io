@@ -5176,6 +5176,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+  {v:247,name:'1.1.22',d:'Dec 13, 2026',t:'Small fixes',s:['The picture you share of your week says Goal reached once you pass your workout goal, and shows long totals in hours.','This week no longer asks you to log a meal today when you already have. It shows how much time you spent only when there is some.','Your water goal in the checklist is a round number, like 1,900 mL.','The Share and goal buttons on This week are easier to tap.','Steps on This week says Today so far when today is the only day with steps.','Barcode scanning is steadier. The camera uses a sharper picture and keeps focus, half-read codes are skipped, and Manna also tries the other forms of the same barcode (for example with or without a 0 in front), so more products are found.','When a barcode is not found, the number stays in the box so you can check it, and pressing Go on the keyboard looks it up.']},
   {v:246,name:'1.1.21',d:'Dec 13, 2026',t:'A clearer week',s:['This week on Home is easier to read. Once you pass your workout goal, the card shows how many workouts you did and says the goal is reached, instead of a number like 15 / 3.','Workouts brought in from Apple Health or Google Health are counted separately, so you can see where the number comes from.','Every tile ends with a small picture of your week: the days you logged food, how close your protein is to its goal, and your steps for each day with today marked.','Protein has its own icon, and the Steps icon is easier to see.','A day you have not finished yet shows empty circles instead of grey dots.','Share is a round button, and changing your workout goal is a small pencil button, so the header and tiles are less crowded.']},
   {v:245,name:'1.1.20',d:'Dec 13, 2026',t:'Steadier screens',s:['The Calories circle on Eat and in Diary now grows smoothly from the top. Before, a stray piece of the ring could flash on the left and slide into place.','On a Home Screen iPhone, the bottom bar, the back to top button and pop-ups like Coach stay at the bottom of the screen after you type something.','Coach suggests next steps about your training, food and faith, and its starter ideas are about Manna too.','Friend cards are calmer: headings like This week are no longer in capitals, and Remove, Block and Report sit in a small menu behind the ••• button.']},
   {v:244,name:'1.1.19',d:'Dec 13, 2026',t:'Coach, full screen',s:['Coach can now fill the whole screen. Tap the expand button at the top of Coach, and a soft glow in your theme colours runs round the edge while you talk. Tap it again to go back to the smaller window.','The glow moves faster while Coach is thinking, so you can see it working.','Coach remembers whether you like it full screen.','Pop-ups on iPhone now always sit at the bottom of the screen. Before, a pop-up could stop halfway up after you had typed something.','Pop-ups have a round close button in the corner, and messages that slide in at the top are calmer and easier to read in every theme.','Eat the same again: cards are named after a real food, never a word like Serving, and the + more line no longer gets cut off.','Food icons follow the dish, so a bacon cheeseburger shows a burger and a ham and cheese sandwich shows a sandwich.','The pick-again pop-up shows how many foods and calories it holds, with a simple Select all.','Favorites, Your meals and Recently logged on Eat, and More to watch in Diary, use the same plain headings as the rest of Fuel.','Going over a daily limit now says so in orange, to match the bar.']},
@@ -5671,7 +5672,7 @@ function onbInput(e){
     if(t===o||(t.closest&&t.closest('#onb-body'))){e.preventDefault();ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='246',APPNAME='1.1.21';
+var heroLast='',APPV='247',APPNAME='1.1.22';
 /* APPV is the build number (used for update checks). APPNAME is the version people see. Builds 222 and older were the beta. */
 function vName(n){n=+n;if(String(n)===String(APPV))return APPNAME;for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].v===n&&CHANGES[i].name)return CHANGES[i].name;return n&&n<=222?'Beta '+n:String(n)}
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
@@ -7654,9 +7655,9 @@ function wkCardDraw(){var L=WK_LAST;if(!L)return null;var cv=document.createElem
   var fmt=function(d){return d.toLocaleDateString(undefined,{month:'short',day:'numeric'})},D=L.DAYS;
   txt('Manna',46,118,'#fff',800);txt(fmt(D[0].d)+' – '+fmt(D[6].d),34,118,'rgba(255,255,255,.62)',600,'right',1000);
   txt('My week',124,282,'#fff',800);
-  var sub=[];if(L.fit)sub.push(L.n+(L.n===1?' workout':' workouts')+(hide||!L.mins?'':' · '+L.mins+' active min'));if(L.food&&L.fdays)sub.push('food on '+L.fdays+(L.fdays===1?' day':' days'));
+  var sub=[];if(L.fit)sub.push(L.n+(L.n===1?' workout':' workouts')+(hide||!L.mins?'':' · '+(L.mins>=60?Math.floor(L.mins/60)+' h'+(L.mins%60?' '+(L.mins%60)+' min':'')+' active':L.mins+' active min')));if(L.food&&L.fdays)sub.push('food on '+L.fdays+(L.fdays===1?' day':' days'));
   if(sub.length){var sl=sub.join(' · ');txt(sl.charAt(0).toUpperCase()+sl.slice(1),38,350,'rgba(255,255,255,.75)',500)}
-  var R=[];if(L.fit)R.push({f:L.n/L.goal,c:'#ff6b3d',big:String(L.n),small:'of '+L.goal,lab:'Workouts'});if(L.food)R.push({f:L.fdays/7,c:'#2fb866',big:String(L.fdays),small:'of 7',lab:'Days with food'});
+  var R=[];if(L.fit)R.push({f:L.n/L.goal,c:'#ff6b3d',big:String(L.n),small:L.n>=L.goal?'goal of '+L.goal+' reached':'of '+L.goal,lab:'Workouts'});if(L.food)R.push({f:L.fdays/7,c:'#2fb866',big:String(L.fdays),small:'of 7',lab:'Days with food'});
   var cxs=R.length===2?[300,780]:[540];R.forEach(function(r,k){var cx=cxs[k],cy=600,rad=150,fr=Math.max(0,Math.min(1,r.f||0));
     x.lineCap='round';x.lineWidth=34;x.strokeStyle='rgba(255,255,255,.1)';x.beginPath();x.arc(cx,cy,rad,0,Math.PI*2);x.stroke();
     if(fr>0){x.strokeStyle=r.c;x.beginPath();x.arc(cx,cy,rad,-Math.PI/2,-Math.PI/2+Math.PI*2*fr);x.stroke()}
@@ -8410,29 +8411,55 @@ function shortOpen(ms){var c=$('#shortm-card');if(!c)return;var sec=Math.max(0,M
   modalOpen($('#shortm'))}
 /* Free barcode scanning: camera (built-in detector, or a small scanning library), or type the number.
    Food facts come from Open Food Facts, a free, open food database. */
-var BC={stream:null,timer:0,busy:false,reader:null};
+var BC={stream:null,timer:0,busy:false,reader:null,miss:'',seen:'',seenAt:0,hint:0,t0:0};
 function bcMsg(t){var m=$('#bc-msg');if(m)m.textContent=t}
-function bcStop(){try{clearInterval(BC.timer);BC.timer=0;if(BC.reader&&BC.reader.reset)BC.reader.reset();BC.reader=null;if(BC.stream)BC.stream.getTracks().forEach(function(t){t.stop()});BC.stream=null;var v=$('#bc-vid');if(v)v.srcObject=null}catch(e){}}
-function bcOpen(){BC.busy=false;var n=$('#bc-num');if(n)n.value='';modalOpen($('#bcm'));bcMsg('Starting the camera…');
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){bcMsg('The camera isn\'t available here. Type the barcode number instead.');return}
+/* 1.1.22: a code only counts when its check digit is right, so a half-read barcode is never looked up */
+function bcCk(d){var s=0;for(var i=d.length-2,k=0;i>=0;i--,k++)s+=(+d[i])*(k%2?1:3);return (10-s%10)%10===+d[d.length-1]}
+function bcUpcE(c){if(!/^[01]\d{7}$/.test(c))return '';var d=c.slice(1,7),l=+d[5],m;
+  if(l<3)m=d[0]+d[1]+d[5]+'0000'+d[2]+d[3]+d[4];else if(l===3)m=d[0]+d[1]+d[2]+'00000'+d[3]+d[4];else if(l===4)m=d[0]+d[1]+d[2]+d[3]+'00000'+d[4];else m=d.slice(0,5)+'0000'+d[5];
+  var a=c[0]+m+c[7];return bcCk(a)?a:''}
+function bcOk(c){return /^\d{8}$/.test(c)?(bcCk(c)||!!bcUpcE(c)):/^\d{12,14}$/.test(c)?bcCk(c):false}
+/* the same product can be stored as UPC-A (12 digits), EAN-13 (a 0 in front) or GTIN-14, and UPC-E is a short form of UPC-A */
+function bcVariants(c){var v=[c],e=c.length===8?bcUpcE(c):'';if(e)v.push('0'+e,e);
+  if(c.length===12)v.push('0'+c);if(c.length===13&&c[0]==='0')v.push(c.slice(1));if(c.length===14&&c[0]==='0')v.push(c.slice(1),c.slice(2));
+  return v.filter(function(x,i){return v.indexOf(x)===i})}
+function bcStop(){try{clearInterval(BC.timer);BC.timer=0;clearTimeout(BC.hint);BC.hint=0;if(BC.reader&&BC.reader.reset)BC.reader.reset();BC.reader=null;if(BC.stream)BC.stream.getTracks().forEach(function(t){t.stop()});BC.stream=null;var v=$('#bc-vid');if(v)v.srcObject=null}catch(e){}}
+var BC_CAM={facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}};
+function bcFocus(st){try{var tr=st&&st.getVideoTracks&&st.getVideoTracks()[0],cp=tr&&tr.getCapabilities&&tr.getCapabilities();if(cp&&cp.focusMode&&cp.focusMode.indexOf('continuous')>-1)tr.applyConstraints({advanced:[{focusMode:'continuous'}]}).catch(function(){})}catch(e){}}
+function bcHint(){clearTimeout(BC.hint);BC.hint=setTimeout(function(){if(!BC.busy&&$('#bcm')&&!$('#bcm').hidden)bcMsg('Still looking. Hold the package steady in good light, with the barcode filling the box. Or type the number below.')},9000)}
+function bcCam(){return navigator.mediaDevices.getUserMedia({video:BC_CAM,audio:false}).catch(function(e){if(e&&(e.name==='NotAllowedError'||e.name==='SecurityError'))throw e;return navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false})})}
+function bcDenied(e){bcMsg(e&&e.name==='NotAllowedError'?'Camera access wasn\'t allowed. Type the barcode number below, or allow the camera in your settings.':'The camera couldn\'t start. Type the barcode number below.')}
+function bcOpen(){bcStop();BC.busy=false;BC.miss='';BC.seen='';BC.t0=Date.now();var n=$('#bc-num');if(n){n.value='';if(!n.dataset.bk){n.dataset.bk=1;n.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();ACT.bcfind()}})}}
+  modalOpen($('#bcm'));bcMsg('Starting the camera…');
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){bcMsg('The camera isn\'t available here. Type the barcode number below.');return}
   var v=$('#bc-vid');
-  var useDetector=function(){navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false}).then(function(st){BC.stream=st;v.srcObject=st;v.play().catch(function(){});bcMsg('Point your camera at the barcode on the package.');
-      var det=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e']});
-      BC.timer=setInterval(function(){if(BC.busy||v.readyState<2)return;det.detect(v).then(function(r){if(r&&r[0]&&r[0].rawValue)bcFound(r[0].rawValue)}).catch(function(){})},250)}).catch(function(){bcMsg('Camera access wasn\'t allowed. Type the barcode number instead.')})};
-  var useZx=function(){var go=function(){try{var R=new ZXing.BrowserMultiFormatReader();BC.reader=R;R.decodeFromConstraints({video:{facingMode:'environment'}},v,function(res){if(res&&!BC.busy)bcFound(res.getText())}).then(function(){bcMsg('Point your camera at the barcode on the package.')}).catch(function(){bcMsg('Camera access wasn\'t allowed. Type the barcode number instead.')})}catch(e){bcMsg('Scanning isn\'t available here. Type the barcode number instead.')}};
-    if(window.ZXing)return go();var sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';sc.onload=go;sc.onerror=function(){bcMsg('Scanning couldn\'t start. Type the barcode number instead.')};document.head.appendChild(sc)};
+  var useDetector=function(){bcCam().then(function(st){if($('#bcm').hidden){st.getTracks().forEach(function(t){t.stop()});return}BC.stream=st;v.srcObject=st;v.play().catch(function(){});bcFocus(st);bcMsg('Point your camera at the barcode on the package.');bcHint();
+      var det=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e']}),run=false;
+      BC.timer=setInterval(function(){if(BC.busy||run||v.readyState<2)return;run=true;det.detect(v).then(function(r){run=false;(r||[]).some(function(x){return x&&x.rawValue&&bcSeen(x.rawValue)})}).catch(function(){run=false})},180)}).catch(bcDenied)};
+  var useZx=function(){var go=function(){try{var Z=window.ZXing,H=new Map();H.set(Z.DecodeHintType.POSSIBLE_FORMATS,[Z.BarcodeFormat.EAN_13,Z.BarcodeFormat.EAN_8,Z.BarcodeFormat.UPC_A,Z.BarcodeFormat.UPC_E]);H.set(Z.DecodeHintType.TRY_HARDER,true);
+      var R=new Z.BrowserMultiFormatReader(H,150);BC.reader=R;
+      var start=function(c){return R.decodeFromConstraints({video:c,audio:false},v,function(res){if(res&&!BC.busy)bcSeen(res.getText())})};
+      start(BC_CAM).catch(function(e){if(e&&e.name==='NotAllowedError')throw e;try{R.reset()}catch(x){}return start({facingMode:'environment'})}).then(function(){if($('#bcm').hidden){bcStop();return}bcFocus(v.srcObject);bcMsg('Point your camera at the barcode on the package.');bcHint()}).catch(bcDenied)}catch(e){bcMsg('Scanning isn\'t available here. Type the barcode number below.')}};
+    if(window.ZXing)return go();var sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';sc.onload=go;sc.onerror=function(){bcMsg('Scanning couldn\'t start. Check your connection, or type the barcode number below.')};document.head.appendChild(sc)};
   if('BarcodeDetector' in window&&BarcodeDetector.getSupportedFormats){BarcodeDetector.getSupportedFormats().then(function(f){if(f&&f.indexOf('ean_13')>-1)useDetector();else useZx()}).catch(useZx)}else useZx()}
-function bcFound(code){code=String(code||'').replace(/\D/g,'');if(code.length<6||BC.busy)return;BC.busy=true;try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}bcMsg('Found '+code+'. Looking it up…');bcLookup(code)}
-function bcLookup(code){fetch('https://world.openfoodfacts.org/api/v2/product/'+code+'.json?fields=product_name,product_name_en,brands,nutriments,serving_size,serving_quantity').then(function(r){return r.json()}).then(function(j){
-    var pr=j&&j.status===1&&j.product;if(!pr){BC.busy=false;bcMsg('That barcode isn\'t in the food database yet. Try searching by name instead.');return}
+/* a scanned code is used once its check digit is right; a code that just wasn't found is skipped so it isn't looked up again and again */
+function bcSeen(raw){var c=String(raw||'').replace(/\D/g,'');if(!bcOk(c)||c===BC.miss)return false;bcFound(c);return true}
+function bcFound(code){code=String(code||'').replace(/\D/g,'');if(code.length<6||BC.busy)return;BC.busy=true;clearTimeout(BC.hint);try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}var n=$('#bc-num');if(n)n.value=code;bcMsg('Found '+code+'. Looking it up…');bcLookup(code)}
+function bcGet(c){var ac=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ac)ac.abort()},9000);
+  return fetch('https://world.openfoodfacts.org/api/v2/product/'+c+'.json?fields=product_name,product_name_en,brands,nutriments,serving_size,serving_quantity',ac?{signal:ac.signal}:{}).then(function(r){clearTimeout(tm);if(r.status===404)return {status:0};if(!r.ok)throw new Error('http '+r.status);return r.json()},function(e){clearTimeout(tm);throw e})}
+function bcLookup(code){var vs=bcVariants(code),i=0,net=0;
+  var next=function(){if(i>=vs.length){BC.busy=false;BC.miss=code;
+      bcMsg(net?'Couldn\'t reach the food database. Check your connection, then press Look up to try again.':(bcOk(code)?'No food found for '+code+'. Check the number below, or search by name instead.':'That number doesn\'t look like a full barcode. Check it and try again.'));return}
+    var c=vs[i++];bcGet(c).then(function(j){var pr=j&&j.status===1&&j.product;if(pr&&bcUse(pr))return;next()},function(){net++;bcGet(c).then(function(j){net--;var pr=j&&j.status===1&&j.product;if(pr&&bcUse(pr))return;next()},function(){next()})})};
+  next()}
+function bcUse(pr){
     var nu=pr.nutriments||{},g=parseFloat(pr.serving_quantity)||0,per=function(k){var v=parseFloat(nu[k+'_100g']);return isFinite(v)?v:0};
-    var kcal=per('energy-kcal')||(per('energy')/4.184);if(!kcal&&!per('proteins')&&!per('carbohydrates')){BC.busy=false;bcMsg('That product has no nutrition facts listed. Try searching by name instead.');return}
+    var kcal=per('energy-kcal')||(per('energy')/4.184);if(!kcal&&!per('proteins')&&!per('carbohydrates')){BC.busy=false;BC.miss=String(($('#bc-num')||{}).value||'');bcMsg('That product has no nutrition facts listed. Try searching by name instead.');return true}
     var f=g>0?g/100:1,nm=(function(){var n=foodNm(pr.product_name_en||pr.product_name||'Packaged food',50),b=brandNm(pr.brands);if(b&&n.toLowerCase().indexOf(b.toLowerCase())===0)n=foodNm(n.slice(b.length),50);return b&&n.toLowerCase().indexOf(b.toLowerCase())<0?n+' · '+b:n})();
     var o=F('e'+(uid++),nm,'Packaged',g>0?String(pr.serving_size||Math.round(g)+' g').slice(0,40):'100 g',Math.round(kcal*f),Math.round(per('proteins')*f*10)/10,Math.round(per('carbohydrates')*f*10)/10,Math.round(per('fat')*f*10)/10,Math.round(per('fiber')*f*10)/10,0,0,0,Math.round(per('sodium')*1000*f),0,[],'estimate',[nm.toLowerCase()]);
     o.sug=(function(v){v=parseFloat(nu['sugars_100g']);return isFinite(v)?Math.round(v*f*10)/10:null})();o.nl=['fe','b12','vd','k'];o.alUnk=true;o.how='barcode';o.id='e'+Date.now().toString(36)+(uid++);o.saved=Date.now();
     S.est=S.est.filter(function(x){return (x.name+'|'+x.serv)!==(o.name+'|'+o.serv)});S.est.unshift(o);S.est=S.est.slice(0,300);estSave();
-    var meal=mkMeal(o,1,'Barcode');meal.em=emojiFor(o.name);S.meals.push(meal);bcStop();modalHide($('#bcm'));refresh();fpOpen([meal],'logged');toast('Added '+o.name+'.',{title:'Scanned',icon:'📦',kind:'ok'})
-  }).catch(function(){BC.busy=false;bcMsg('Couldn\'t reach the food database. Check your connection and try again.')})}
+    var meal=mkMeal(o,1,'Barcode');meal.em=emojiFor(o.name);S.meals.push(meal);bcStop();modalHide($('#bcm'));refresh();fpOpen([meal],'logged');toast('Added '+o.name+'.',{title:'Scanned',icon:'📦',kind:'ok'});return true}
 /* v215: inside claude.ai the page can't start a download itself, so it asks the viewer to save the file */
 function dlFile(name,text,type){var C=window.claude;
   if(C&&typeof C.use==='function'){C.use('downloads').then(function(d){if(!d){dlCopy(name,text);return}
@@ -8829,7 +8856,7 @@ function renderExtras(){
   }
   if(X('check')||X('streak')){
     var items=[['Do a workout',done],['Log a meal',S.meals.length>0]];
-    if(X('water'))items.push(['Drink '+wQ(S.waterGoal||64)+' of water',wn>=(S.waterGoal||64)]);
+    if(X('water'))items.push(['Drink '+(wMl()?fmt(Math.round((S.waterGoal||64)*29.5735/50)*50)+' mL':wQ(S.waterGoal||64))+' of water',wn>=(S.waterGoal||64)]);
     items.push(['Read the verse of the day',S.readD===todayStamp()]);
     S.cl.items.forEach(function(c){items.push([c.t,S.cl.done[c.id]===todayStamp(),c.id])});
     var dn=items.filter(function(i){return i[1]}).length;
@@ -11097,7 +11124,7 @@ function ydRender(){var w=$('#yd-w'),f=$('#yd-f');if(!w||!f)return;try{var mg=$(
   var stp=S.gh&&S.gh.steps&&S.gh.steps[ghYmd(new Date())],wh=(dn?'<span class="yd-chip ok">✓ '+esc(dn.name)+'</span>':'<span class="yd-chip">Today\'s plan ›</span>')+(stp!=null?'<span class="yd-meta">'+stp.toLocaleString()+' steps</span><span class="yd-bar" aria-hidden="true"><i style="width:'+Math.min(100,Math.round(stp/100))+'%;background:linear-gradient(90deg,#8DB8FA,#1A73E8)"></i></span>':'');if(w.dataset.h!==wh){w.dataset.h=wh;w.innerHTML=wh}
   var n=(S.meals||[]).length,fh;if(!n)fh='<span class="yd-chip">Log a meal ›</span>';else if(S.hideNums)fh='<span class="yd-meta">'+n+' item'+(n===1?'':'s')+' logged</span>';else{var T=targets(),t=totals(),pc=Math.round(t.kcal/T.kcal*100);fh='<span class="yd-meta"><b>'+Math.round(t.kcal).toLocaleString()+'</b> / '+T.kcal.toLocaleString()+' kcal</span><span class="yd-bar" aria-hidden="true"><i style="width:'+Math.min(100,pc)+'%"></i></span>'}if(f.dataset.h!==fh){f.dataset.h=fh;f.innerHTML=fh}}
 function weekRender(){var e=$('#t-week');if(!e)return;var now=Date.now(),D=864e5,wf=weekFacts(),T=targets(),fit=focusOn('fit'),food=focusOn('food');
-  var wk=S.hist.filter(function(h){return !h.sample&&h.ts>now-7*D}),mins=wk.reduce(function(a,h){return a+Math.round((h.ms||0)/60000)},0),last3=S.hist.some(function(h){return !h.sample&&h.ts>now-3*D});
+  var wk=S.hist.filter(function(h){return !h.sample&&h.ts>now-7*D}),mins=wk.reduce(function(a,h){return a+(h.ms?Math.round(h.ms/60000):(+h.min||0))},0),last3=S.hist.some(function(h){return !h.sample&&h.ts>now-3*D});
   var t='',DAYS=[],FD=S.foodDays||{},ymd=function(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)};
   for(var di=6;di>=0;di--){var dd=new Date(now-di*D),d0=new Date(dd.getFullYear(),dd.getMonth(),dd.getDate()).getTime();DAYS.push({d:dd,k:ymd(dd),t:di===0,w:wk.some(function(h){return h.ts>=d0&&h.ts<d0+D}),f:!!(FD[ymd(dd)]&&FD[ymd(dd)].k>0)||(di===0&&S.meals.length>0)})}
   /* 1.1.6: rings like a fitness watch. Workouts count toward the schedule's planned days, or 3 a week (the same goal the week in review uses) */
@@ -11113,13 +11140,13 @@ function weekRender(){var e=$('#t-week');if(!e)return;var now=Date.now(),D=864e5
   if(fit)t+=tile('wk2-fit',ring(wn/goal,'r-fit',IC.fit),'Workouts',wn>=goal?wn+'<small> '+(wn===1?'workout':'workouts')+'</small>':wn+'<small> / '+goal+'</small>',
     wn>=goal?'<span class="wk2-ok">✓</span> Goal of '+goal+' reached':(goal-wn)+' to go'+(wn?'':own?', your goal':plan?', from your schedule':''),
     '<button type="button" class="wk2-gbtn wk2-gic" data-act="wkgoal" aria-expanded="'+(WKG_OPEN?'true':'false')+'" aria-label="'+(WKG_OPEN?'Close the goal settings':'Change your weekly workout goal ('+goal+')')+'" title="'+(WKG_OPEN?'Close':'Weekly goal')+'">'+(WKG_OPEN?GX:GED)+'</button>',
-    (wn&&!S.hideNums||prs||imp?'<span class="wk2-meta">'+(wn&&!S.hideNums?'<span>'+durTxt(mins)+'</span>':'')+(imp?'<span>'+(imp===wn?'All from Health':imp+' from Health')+'</span>':'')+(prs?'<span class="wk2-pb" aria-label="'+prs+(prs===1?' personal best':' personal bests')+'">'+PBI+prs+' PB</span>':'')+'</span>':''));
+    (wn&&!S.hideNums&&mins||prs||imp?'<span class="wk2-meta">'+(wn&&!S.hideNums&&mins?'<span>'+durTxt(mins)+'</span>':'')+(imp?'<span>'+(imp===wn?'All from Health':imp+' from Health')+'</span>':'')+(prs?'<span class="wk2-pb" aria-label="'+prs+(prs===1?' personal best':' personal bests')+'">'+PBI+prs+' PB</span>':'')+'</span>':''));
   if(fit&&WKG_OPEN)ged='<div class="wk2-goal" role="group" aria-label="Weekly workout goal"><span class="wk2-gl">Workouts a week<small>'+(own?'Your own goal':plan?'From your schedule ('+plan+' days)':'The usual goal')+'</small></span><div class="wk2-gstep"><button type="button" data-act="wkgset" data-d="-1" aria-label="One fewer"'+(goal<=1?' disabled':'')+'>−</button><b aria-live="polite">'+goal+'</b><button type="button" data-act="wkgset" data-d="1" aria-label="One more"'+(goal>=7?' disabled':'')+'>+</button></div><div class="wk2-gb">'+(own?'<button type="button" class="seelink" data-act="wkgauto">'+(plan?'Match my schedule ('+plan+')':'Use the usual 3')+'</button>':'')+'<button type="button" class="btn sm primary" data-act="wkgoal">Done</button></div></div>';
   var fdays=DAYS.filter(function(x){return x.f}).length;
   if(food)t+=tile('wk2-food',ring(fdays/7,'r-food',IC.food),'Food',fdays+'<small> / 7 days</small>',fdays>=7?'Logged every day':fdays?(7-fdays)+(7-fdays===1?' day':' days')+' to fill in':'Log a meal to start','','<span class="wk2-pips" aria-hidden="true">'+DAYS.map(function(x){return '<i class="'+(x.f?'on':'')+(x.t?' td':'')+'"></i>'}).join('')+'</span>');
   if(food&&!S.hideNums&&wf.foodDaysLogged&&T.protein){var pfr=wf.avgProtein/T.protein;t+=tile('wk2-pro',ring(pfr,'r-pro',IC.pro),'Protein',wf.avgProtein+'<small> g a day</small>',pfr>=1?'<span class="wk2-ok">✓</span> Goal of '+T.protein+' g reached':'Goal '+T.protein+' g · '+Math.round(pfr*100)+'%','','<span class="wk2-bar" aria-hidden="true"><i style="width:'+Math.min(100,Math.round(pfr*100))+'%"></i></span>')}
   var st=S.gh&&S.gh.steps;if(st){var sv=DAYS.map(function(x){return st[x.k]}),vals=sv.filter(function(v){return v!=null});if(vals.length){var smx=Math.max.apply(null,vals.concat([1]));
-    t+=tile('wk2-step','<span class="wk2-ring r-step" aria-hidden="true"><svg viewBox="0 0 44 44"><circle class="tr" cx="22" cy="22" r="18"/></svg><span class="wk2-ri">'+IC.step+'</span></span>','Steps',Math.round(vals.reduce(function(a,b){return a+b},0)/vals.length).toLocaleString(),'Daily average'+(sv[6]!=null?' · '+sv[6].toLocaleString()+' today':''),'','<span class="wk2-spark" aria-hidden="true">'+sv.map(function(v,j){return '<i style="height:'+(v==null?12:Math.max(12,Math.round(v/smx*100)))+'%" class="'+(v==null?'no':'')+(j===6?' td':'')+'"></i>'}).join('')+'</span><span class="wk2-spl" aria-hidden="true">'+DAYS.map(function(x){return '<i'+(x.t?' class="td"':'')+'>'+x.d.toLocaleDateString(undefined,{weekday:'narrow'})+'</i>'}).join('')+'</span>')}}
+    t+=tile('wk2-step','<span class="wk2-ring r-step" aria-hidden="true"><svg viewBox="0 0 44 44"><circle class="tr" cx="22" cy="22" r="18"/></svg><span class="wk2-ri">'+IC.step+'</span></span>','Steps',Math.round(vals.reduce(function(a,b){return a+b},0)/vals.length).toLocaleString(),(vals.length>1?'Daily average'+(sv[6]!=null?' · '+sv[6].toLocaleString()+' today':''):sv[6]!=null?'Today so far':'1 day of steps'),'','<span class="wk2-spark" aria-hidden="true">'+sv.map(function(v,j){return '<i style="height:'+(v==null?12:Math.max(12,Math.round(v/smx*100)))+'%" class="'+(v==null?'no':'')+(j===6?' td':'')+'"></i>'}).join('')+'</span><span class="wk2-spl" aria-hidden="true">'+DAYS.map(function(x){return '<i'+(x.t?' class="td"':'')+'>'+x.d.toLocaleDateString(undefined,{weekday:'narrow'})+'</i>'}).join('')+'</span>')}}
   WK_LAST={DAYS:DAYS,n:wk.length,mins:mins,goal:goal,fdays:fdays,prs:prs,prot:(wf.foodDaysLogged?wf.avgProtein:0),fit:fit,food:food};
   /* the 7 days at a glance: a mark for a workout and one for food */
   var strip=(fit||food)?'<ol class="wk2-days" aria-label="The last 7 days">'+DAYS.map(function(x){var lab=x.d.toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})+': '+[fit?(x.w?'worked out':'no workout'):'',food?(x.f?'food logged':'no food logged'):''].filter(Boolean).join(', ');
@@ -11129,6 +11156,7 @@ function weekRender(){var e=$('#t-week');if(!e)return;var now=Date.now(),D=864e5
   if(fit&&!last3&&S.hist.length){tip='A few days since your last workout. Even 15 minutes counts.';btn='<a class="btn sm primary" href="#workouts" style="text-decoration:none">Find a workout</a>'}
   else if(fit&&food&&!S.hist.length&&!Object.keys(FD).some(function(k){return FD[k]&&FD[k].k>0})&&!S.meals.length){tip='Your week fills in as you go. Log a meal or try a short workout to light up your first day.';btn='<a class="btn sm primary" href="#eat" style="text-decoration:none">Log a meal</a><a class="btn sm" href="#workouts" style="text-decoration:none">Find a workout</a>'}
   else if(fit&&!S.hist.length){tip='Start with one short workout this week.';btn='<a class="btn sm primary" href="#workouts" style="text-decoration:none">Find a workout</a>'}
+  else if(food&&wf.foodDaysLogged<3&&S.meals.length){tip='Nice, today is logged. Log each day to see your whole week.'}
   else if(food&&wf.foodDaysLogged<3){tip='Log a meal today to see your week clearly.';btn='<a class="btn sm primary" href="#eat" style="text-decoration:none">Log a meal</a>'}
   else if(food&&!S.hideNums&&wf.foodDaysLogged&&wf.avgProtein<T.protein*.75){tip='Protein is low. Add eggs, yogurt, beans or chicken to a meal.';btn=''}
   else if(fit&&wk.length>=5){tip='Strong week. Plan a rest day to recover.'}
@@ -13608,4 +13636,10 @@ html body:not(#_) #t-week .wk2-spl{display:flex;gap:4px;margin-top:.2rem}
 html body:not(#_) #t-week .wk2-spl i{flex:1;text-align:center;font:600 .62rem/1 var(--f-body,system-ui);font-style:normal;color:var(--muted)}
 html body:not(#_) #t-week .wk2-spl i.td{color:var(--ink)}
 html.toon body:not(#_) #t-week .wk2-share{border:var(--tw,2px) solid var(--edge,#000)!important}
+</style>
+<style id="v1122">
+/* 1.1.22: bigger tap areas on This week */
+html body:not(#_) #t-week .wk2-share,html body:not(#_) #t-week .wk2-gic{position:relative}
+html body:not(#_) #t-week .wk2-share::after,html body:not(#_) #t-week .wk2-gic::after{content:"";position:absolute;inset:-6px;border-radius:50%}
+html body:not(#_) #t-week .wk2-gic{width:34px;height:34px;min-height:34px!important}
 </style>
