@@ -4150,12 +4150,12 @@ html body:not(#_) #e-quick #l-voice.btn{background:color-mix(in srgb,var(--accen
 <div class="modal" id="fp" role="dialog" aria-modal="true" aria-labelledby="fp-t" hidden><div class="mback" data-act="fpclose"></div><div class="mcard fpcard" id="fp-card"></div></div>
 <div class="modal" id="coach" role="dialog" aria-modal="true" aria-labelledby="co-t" hidden><div class="mback" data-act="coachclose"></div><div class="mcard cocard">
   <aside class="co-side" id="co-side" aria-label="Your chats"><div class="co-sh"><b>Chats</b><button type="button" class="co-ib co-sx" data-act="coside" aria-label="Close chats" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><button type="button" class="co-newb" data-act="coachnew"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>New chat</button><p class="co-rl">Recents</p><div class="co-cl" id="co-cl"></div><details class="co-memb" id="co-memb"><summary><span>What Coach remembers</span><b id="co-memn">0</b></summary><ul class="co-meml" id="co-meml"></ul><button type="button" class="btn sm is-del" data-act="comemclear" id="co-memclr">Clear memory</button></details></aside><div class="co-scrim" data-act="coside" aria-hidden="true"></div><div class="co-main">
-  <div class="co-head"><button type="button" class="co-ib co-menu" data-act="coside" aria-label="Your chats" title="Your chats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button><span class="co-av noemi" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M13 40.5V27.6C8.4 25.9 5.6 22.3 5.6 18.1 5.6 11.7 11.7 7 19.1 7h9.8c7.4 0 13.5 4.7 13.5 11.1 0 4.2-2.8 7.8-7.4 9.5v12.9a3.5 3.5 0 0 1-3.5 3.5H16.5a3.5 3.5 0 0 1-3.5-3.5zM22.25 14.6a1.75 1.75 0 0 1 3.5 0v3.9h3.9a1.75 1.75 0 0 1 0 3.5h-3.9v9.4a1.75 1.75 0 0 1-3.5 0V22h-3.9a1.75 1.75 0 0 1 0-3.5h3.9z" fill="currentColor" fill-rule="evenodd"/></svg></span><div class="co-hd"><h3 id="co-t">Coach</h3><p class="small muted"><span class="co-on"></span><span id="co-sub">Workouts, food and faith</span></p></div><button type="button" class="co-ib" data-act="coachnew" aria-label="New chat" title="New chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="co-ib co-x" data-act="coachclose" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+  <div class="co-head"><button type="button" class="co-ib co-menu" data-act="coside" aria-label="Your chats" title="Your chats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button><span class="co-av noemi" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M13 40.5V27.6C8.4 25.9 5.6 22.3 5.6 18.1 5.6 11.7 11.7 7 19.1 7h9.8c7.4 0 13.5 4.7 13.5 11.1 0 4.2-2.8 7.8-7.4 9.5v12.9a3.5 3.5 0 0 1-3.5 3.5H16.5a3.5 3.5 0 0 1-3.5-3.5zM22.25 14.6a1.75 1.75 0 0 1 3.5 0v3.9h3.9a1.75 1.75 0 0 1 0 3.5h-3.9v9.4a1.75 1.75 0 0 1-3.5 0V22h-3.9a1.75 1.75 0 0 1 0-3.5h3.9z" fill="currentColor" fill-rule="evenodd"/></svg></span><div class="co-hd"><h3 id="co-t">Coach</h3><p class="small muted"><span class="co-on"></span><span id="co-sub">Workouts, food and faith</span></p></div><button type="button" class="co-ib" data-act="coachnew" aria-label="New chat" title="New chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="co-ib co-fs" data-act="cofull" aria-pressed="false" aria-label="Full screen" title="Full screen"><svg class="co-fs-in" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="co-fs-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="co-ib co-x" data-act="coachclose" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
   <div class="co-list" id="co-list" role="log" aria-live="polite" aria-label="Chat with your coach"></div>
   <div class="co-chips chips" id="co-chips"></div>
   <form class="co-form" id="co-form" autocomplete="off"><div class="co-atts" id="co-atts" hidden></div><textarea id="co-in" rows="1" maxlength="4000" placeholder="Ask your coach…" aria-label="Message your coach" enterkeyhint="send"></textarea><div class="co-row"><button type="button" class="co-plus" data-act="coattach" aria-label="Add a photo, audio or file" title="Add a photo, audio or file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><span class="co-hint">Photos, audio, PDFs and notes</span><button class="co-send" type="submit" id="co-send" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><input type="file" id="co-file" multiple accept="image/*,audio/*,.m4a,.mp3,.wav,.pdf,application/pdf,.txt,.csv,.md,text/plain" hidden tabindex="-1" aria-hidden="true"></form>
   <p class="small muted co-note"><span class="aicost">1 AI use per message · </span>Coach can make mistakes. For health worries, see a doctor.</p></div>
-</div></div>
+<div class="co-glow" aria-hidden="true"><i class="co-gr"></i><i class="co-gs"></i></div></div></div>
 <div class="modal" id="wn" role="dialog" aria-modal="true" aria-labelledby="wn-t" hidden><div class="mback" data-act="wnclose"></div><div class="mcard wncard" id="wn-card"></div></div>
 <div class="modal" id="mpt" role="dialog" aria-modal="true" aria-labelledby="mpt-t" hidden><div class="mback" data-act="mptclose"></div><div class="mcard stack mptcard" id="mpt-card"></div></div>
 <div class="modal" id="rpk" role="dialog" aria-modal="true" aria-labelledby="rpk-t" hidden><div class="mback" data-act="rpclose"></div><div class="mcard stack rpkcard" id="rpk-card"></div></div>
@@ -5176,6 +5176,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+  {v:244,name:'1.1.19',d:'Dec 13, 2026',t:'Coach, full screen',s:['Coach can now fill the whole screen. Tap the expand button at the top of Coach, and a soft glow in your theme colours runs round the edge while you talk. Tap it again to go back to the smaller window.','The glow moves faster while Coach is thinking, so you can see it working.','Coach remembers whether you like it full screen.','Pop-ups on iPhone now always sit at the bottom of the screen. Before, a pop-up could stop halfway up after you had typed something.','Pop-ups have a round close button in the corner, and messages that slide in at the top are calmer and easier to read in every theme.','Eat the same again: cards are named after a real food, never a word like Serving, and the + more line no longer gets cut off.','Food icons follow the dish, so a bacon cheeseburger shows a burger and a ham and cheese sandwich shows a sandwich.','The pick-again pop-up shows how many foods and calories it holds, with a simple Select all.','Favorites, Your meals and Recently logged use the same plain headings as the rest of Eat.','Going over a daily limit now says so in orange, to match the bar.']},
   {v:243,name:'1.1.18',d:'Dec 13, 2026',t:'Your theme, everywhere',s:['The Manna Pro logo now takes the colours of your theme, in every theme.','While Manna works out a food you logged, a smooth loading circle spins round so you can see it is working.','Coach answers much faster. If one AI model is slow, Manna asks a second one instead of waiting.','Diary looks like the rest of Fuel: a calorie ring with protein, carbs and fat cards, then Fiber, Sodium and Sugar.','Past days in Diary show the date once, and each food fits on one tidy row with its calories and + Today.','Going over a daily limit now shows in orange with stripes, so red no longer means two things.']},
   {v:242,name:'1.1.17',d:'Dec 13, 2026',t:'Clearer names',s:['One name for each thing: Fiber is Fiber everywhere, and headings use the same plain style.','Copies of workouts are called "My" and the workout name, like My Push day.','New schedules are called Schedule 1, Schedule 2 and so on until you name them.','Your saved meals and recipes say Your meals and Your recipes.','Reorder Home cards, Your daily goals and Body mass index (BMI) use the same words on every page.']},
   {v:241,name:'1.1.16',d:'Dec 12, 2026',t:'A steady bottom bar and a tidier Fuel page',s:['The bottom bar and the up arrow stay at the bottom of the screen on iPhone, even after typing and scrolling.','Fixed a big empty gap on Home where cards further down could stay hidden.','Your goals for today: Fiber, Sodium and Sugar now match the protein, carbs and fat cards, with one clear line for what is left or over.','Eat the same again: cards are the same height, say which meal they repeat, and are named after the food.','Clearer, plainer headings on Fuel and Home.']},
@@ -5668,7 +5669,7 @@ function onbInput(e){
     if(t===o||(t.closest&&t.closest('#onb-body'))){e.preventDefault();ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='243',APPNAME='1.1.18';
+var heroLast='',APPV='244',APPNAME='1.1.19';
 /* APPV is the build number (used for update checks). APPNAME is the version people see. Builds 222 and older were the beta. */
 function vName(n){n=+n;if(String(n)===String(APPV))return APPNAME;for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].v===n&&CHANGES[i].name)return CHANGES[i].name;return n&&n<=222?'Beta '+n:String(n)}
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
@@ -5982,7 +5983,7 @@ function fuMore(t,T,past){var h=S.hideNums,f=function(n){return h?'•••':fm
       +'<div class="fuw-b" role="img" aria-label="'+esc(x[0]+(nl?': not listed':h?'':': '+fmt(Math.round(have))+' of '+fmt(Math.round(goal))+' '+x[3]))+'"><i style="width:'+Math.round(fr*100)+'%"></i></div>'
       +'<div class="fuw-s"><span>'+(x[5]?'Daily limit':'Daily goal')+'</span><span class="fuw-st">'+esc(st)+'</span></div></div>'}).join('')+'</div>'}
 /* 1.1.16: name a group of foods after the food, not "Lunch" */
-function fdNames(L){var gen=/^(breakfast|brunch|lunch|dinner|supper|snacks?|meal|food|my meal)$/i,out=[];(L||[]).forEach(function(m){var n=String(m&&m.name||'').trim().replace(/^(breakfast|brunch|lunch|dinner|supper|snacks?|meal)\s*[,:\-–]\s*/i,'');n=n.split(',')[0].trim();if(n&&!gen.test(n)&&out.indexOf(n)<0)out.push(n)});return out}
+function fdNames(L){var gen=/^(?:(?:\d+|a|an|one)\s+)?(breakfast|brunch|lunch|dinner|supper|snacks?|meals?|foods?|my meal|servings?|portions?|items?|pieces?|pcs|unknown|untitled|food item|custom food|quick add|calories|kcal)$/i,out=[];(L||[]).forEach(function(m){var n=String(m&&m.name||'').trim().replace(/^(breakfast|brunch|lunch|dinner|supper|snacks?|meal)\s*[,:\-–]\s*/i,'');n=n.split(',')[0].trim();if(n&&!gen.test(n)&&out.indexOf(n)<0)out.push(n)});return out}
 function capF(x){x=String(x||'');return x.charAt(0).toUpperCase()+x.slice(1)}
 function repeatBtns(){
   var pm=S.prevMeals;if(!pm||!Array.isArray(pm.m)||!pm.m.length)return '';
@@ -5990,8 +5991,8 @@ function repeatBtns(){
   var lab=prevDayLabel();
   return ['breakfast','lunch','dinner','snacks'].filter(function(k){return g[k]}).map(function(k){var kc0=g[k].reduce(function(t,m){return t+(+m.n.kcal||0)},0);
     /* Version 164: shows what you ate, with icons, like a food card */
-    var L=g[k],ic=L.slice(0,3).map(function(m){return mealEmoji(m)}).join(''),nm=fdNames(L),tt=(nm[0]||capF(MGN[k]))+(L.length>1?' + '+(L.length-1)+' more':'');
-    return '<button class="fcard qcard" data-act="rpopen" data-k="'+k+'" aria-label="Repeat '+esc(lab+' '+MGN[k]+': '+nm.join(', '))+'"><span class="femo'+(L.length>1?' fmulti':'')+'" aria-hidden="true">'+(L.length>1?L.slice(0,3).map(function(m){return '<i>'+mealEmoji(m)+'</i>'}).join(''):ic)+'</span><span class="fs">'+esc(capF(lab)+' '+MGN[k])+'</span><span class="fn">'+esc(tt)+'</span><span class="fm2"><span>'+(S.hideNums?L.length+' food'+(L.length>1?'s':''):kc(Math.round(kc0))+' kcal · '+L.length+' food'+(L.length>1?'s':''))+'</span></span><span class="qplus" aria-hidden="true">+</span></button>'}).join('');
+    var L=g[k],ic=L.slice(0,3).map(function(m){return mealEmoji(m)}).join(''),nm=fdNames(L),tt=(nm[0]||capF(MGN[k])),tm=L.length>1?'+ '+(L.length-1)+' more':'';
+    return '<button class="fcard qcard" data-act="rpopen" data-k="'+k+'" aria-label="Repeat '+esc(lab+' '+MGN[k]+': '+nm.join(', '))+'"><span class="femo'+(L.length>1?' fmulti':'')+'" aria-hidden="true">'+(L.length>1?L.slice(0,3).map(function(m){return '<i>'+mealEmoji(m)+'</i>'}).join(''):ic)+'</span><span class="fs">'+esc(capF(lab)+' '+MGN[k])+'</span><span class="fn"><span class="fn-a">'+esc(tt)+'</span>'+(tm?'<span class="fn-more">'+tm+'</span>':'')+'</span><span class="fm2"><span>'+(S.hideNums?L.length+' food'+(L.length>1?'s':''):kc(Math.round(kc0))+' kcal · '+L.length+' food'+(L.length>1?'s':''))+'</span></span><span class="qplus" aria-hidden="true">+</span></button>'}).join('');
 }
 function lastWorkoutDays(){var L=S.hist.filter(function(x){return x&&!x.sample&&x.ts});if(!L.length)return -1;var t=Math.max.apply(null,L.map(function(x){return x.ts}));return Math.floor((Date.now()-t)/864e5)}
 /* Quick and easy workouts for Today's plan: a different easy one each day, spread across kinds (core, cardio, mobility, bodyweight…). ↻ shows another. */
@@ -6743,7 +6744,7 @@ function wtRender(){
     h='<div class="row spread small"><b>Weight trend</b><span class="muted">'+cs+' since '+esc(new Date(L[0].d+'T12:00').toLocaleDateString(undefined,{month:'short',day:'numeric'}))+' · '+L.length+' entries</span></div><svg viewBox="0 0 300 56" preserveAspectRatio="none" role="img" aria-label="Weight from '+U(L[0].kg)+u+' to '+U(L[L.length-1].kg)+u+'"><path d="'+d+'"/></svg>'}
   if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}
 }
-function emojiFor(name,f){var n=' '+String(name||'').toLowerCase().replace(/[^a-z0-9 ]+/g,' ')+' ';for(var i=0;i<EMO.length;i++)if(n.indexOf(' '+EMO[i][0])>-1)return EMO[i][1];
+function emojiFor(name,f){var n=' '+String(name||'').toLowerCase().replace(/[^a-z0-9 ]+/g,' ')+' ';/* 1.1.19: the dish wins over what is in it (bacon cheeseburger is a burger) */var D=['egg muffin','omelet','omelette','frittata','pancake','waffle','french toast','bagel','croissant','burger','cheeseburger','whopper','sandwich','panini','wrap','burrito','taco','quesadilla','enchilada','gyro','kebab','shawarma','falafel','hot dog','hotdog','pizza','pasta','spaghetti','lasagna','mac and cheese','macaroni','noodle','ramen','pho','udon','lo mein','pad thai','soup','stew','curry','fried rice','risotto','jollof','biryani','paella','bibimbap','sushi','dumpling','salad','smoothie','milkshake','shake','oatmeal','porridge','cereal','cake','cupcake','brownie','cookie','sundae'],bp=-1,be='';for(var j=0;j<EMO.length;j++){if(D.indexOf(EMO[j][0])<0)continue;var p=n.lastIndexOf(' '+EMO[j][0]);if(p>bp){bp=p;be=EMO[j][1]}}if(be)return be;for(var i=0;i<EMO.length;i++)if(n.indexOf(' '+EMO[i][0])>-1)return EMO[i][1];
   if(f&&f.kcal!=null){var P=(+f.p||0)*4,C=(+f.c||0)*4,F=(+f.f||0)*9,T=P+C+F;if(T>0){if(f.kcal<15)return '💧';if(P/T>.45)return '🍗';if(F/T>.6)return '🥜';if(C/T>.7)return (+f.sug||0)>((+f.c||0)*.5)?'🍬':'🍞'}}
   return '🥘'}
 /* Icons made of several emoji (a dish like 🍳🥓🍞): lay them out neatly inside their circle instead of spilling over */
@@ -7062,9 +7063,9 @@ function rpFoods(){var pm=S.prevMeals;return pm&&pm.m?pm.m.filter(function(m){re
 function rpRender(){var c=$('#rpk-card');if(!c)return;var L=rpFoods(),T=targets(),t={kcal:0,p:0,c:0,f:0};
   L.forEach(function(m,i){if(RPK.sel.indexOf(i)>-1){t.kcal+=+m.n.kcal||0;t.p+=+m.n.p||0;t.c+=+m.n.c||0;t.f+=+m.n.f||0}});
   var n=RPK.sel.length;
-  c.innerHTML='<div class="row spread"><h3 id="rpk-t" style="margin:0">'+esc(prevDayLabel().replace(/^./,function(x){return x.toUpperCase()})+' '+MGN[RPK.k])+'</h3><button class="btn sm" data-act="rpclose">Close</button></div>'
-    +''
-    +'<div class="row" style="gap:.4rem"><button class="chip" data-act="rpall">'+(n===L.length?'Clear all':'Select all')+'</button></div>'
+  var all=L.reduce(function(a,m){return a+(+m.n.kcal||0)},0);
+  c.innerHTML='<div class="row spread rph"><div class="rph-t"><h3 id="rpk-t" style="margin:0">'+esc(prevDayLabel().replace(/^./,function(x){return x.toUpperCase()})+' '+MGN[RPK.k])+'</h3><p class="small muted">'+L.length+' food'+(L.length>1?'s':'')+(S.hideNums?'':' · '+kc(Math.round(all))+' kcal')+'</p></div><button class="btn sm" data-act="rpclose">Close</button></div>'
+    +'<div class="rpsel"><span class="small muted">'+(n===L.length?'All selected':n+' of '+L.length+' selected')+'</span><button type="button" class="rpall themed" data-act="rpall">'+(n===L.length?'Clear all':'Select all')+'</button></div>'
     +'<ul class="rpl">'+L.map(function(m,i){var on=RPK.sel.indexOf(i)>-1,op=RPK.open===i;return '<li class="'+(on?'on':'')+'"><label class="rprow"><input type="checkbox" data-rpi="'+i+'"'+(on?' checked':'')+'><span class="rpem">'+esc(mealEmoji(m))+'</span><span class="rpn"><b>'+esc(m.name)+'</b>'+partsLine(m)+'<small>'+kc(Math.round(m.n.kcal))+' kcal · '+Math.round(m.n.p)+' g protein</small></span></label><button type="button" class="rpinfo" data-act="rpinfo" data-i="'+i+'" aria-expanded="'+op+'" aria-label="Numbers for '+esc(m.name)+'">'+(op?'▴':'ⓘ')+'</button>'
       +(op?'<div class="rpdet">'+targetRings(m.n,T)+'</div>':'')+'</li>'}).join('')+'</ul>'
     +'<div class="rptot"><span><b>'+kc(Math.round(t.kcal))+'</b> kcal</span><span><b>'+Math.round(t.p)+'</b> g protein</span><span><b>'+Math.round(t.c)+'</b> g carbs</span><span><b>'+Math.round(t.f)+'</b> g fat</span></div>'
@@ -7088,10 +7089,10 @@ function renderLog(){
   var chip=function(id){var f=find(id);if(!f)return '';var lm=null;for(var z=S.meals.length-1;z>=0;z--)if(S.meals[z].fid===id){lm=S.meals[z];break}
     return '<button class="fcard qcard" data-act="addfood" data-id="'+id+'" aria-label="Add '+esc(f.name)+' again"><span class="femo" aria-hidden="true">'+(lm?mealEmoji(lm):femo(f))+'</span><span class="fn">'+esc(f.name.split(',')[0])+'</span><span class="fs">'+esc(f.serv||'')+'</span><span class="fm2"><span>'+cardMetrics(f).slice(0,2).join(' · ')+'</span></span><span class="qplus" aria-hidden="true">+</span></button>'};
   var qa='';
-  var fv=(S.favs||[]).filter(function(id){return find(id)});if(fv.length)qa+='<div class="stack" style="gap:.4rem"><span class="eyebrow">Favorites</span><div class="smgrid">'+fv.slice(0,8).map(chip).join('')+'</div></div>';
-  if(rec.length)qa+='<div class="stack" style="gap:.4rem"><span class="eyebrow">Your meals</span><div class="fgrid smgrid">'+rec.map(savedCard).join('')+'</div></div>';
+  var fv=(S.favs||[]).filter(function(id){return find(id)});if(fv.length)qa+='<div class="stack" style="gap:.4rem"><h4 class="fu-sub">Favorites</h4><div class="smgrid">'+fv.slice(0,8).map(chip).join('')+'</div></div>';
+  if(rec.length)qa+='<div class="stack" style="gap:.4rem"><h4 class="fu-sub">Your meals</h4><div class="fgrid smgrid">'+rec.map(savedCard).join('')+'</div></div>';
   recent=recent.filter(function(id){return find(id)});
-  if(recent.length)qa+='<div class="stack" style="gap:.4rem"><span class="eyebrow">Recently logged</span><div class="smgrid">'+recent.slice(0,6).map(chip).join('')+'</div></div>';
+  if(recent.length)qa+='<div class="stack" style="gap:.4rem"><h4 class="fu-sub">Recently logged</h4><div class="smgrid">'+recent.slice(0,6).map(chip).join('')+'</div></div>';
   var _rb=repeatBtns();if(_rb)qa='<div class="stack" style="gap:.4rem"><h4 class="fu-sub">Eat the same again</h4><div class="smgrid">'+_rb+'</div></div>'+(qa||'');
   /* Version 165: only redraw Quick add when it changed, so the icons do not pop in again on every tap */
   var lfq=$('#l-freq'),lfh=qa||'<div class="a05-qempty"><p class="small" style="margin:0">Foods you log and meals you save land here, so next time they are one tap away.</p><span class="a05-exl">Try an example</span><span class="chips a05-exs">'+['A bowl of oatmeal with banana','2 eggs and toast with butter','Chicken salad and a coffee with milk'].map(function(x){return '<button type="button" class="chip a05-ex" data-ex="'+x+'">'+x+'</button>'}).join('')+'</span></div>';if(lfq.dataset.h!==lfh){lfq.dataset.h=lfh;lfq.innerHTML=lfh};
@@ -9614,6 +9615,7 @@ var ACT={
   fpfav:function(b){var id=b.dataset.id;if(!Array.isArray(S.favs))S.favs=[];var i=S.favs.indexOf(id);if(i>-1){S.favs.splice(i,1);toast('Removed from favorites.')}else{S.favs.unshift(id);S.favs=S.favs.slice(0,24);toast('Added to favorites. Find it in Quick add.',{kind:'ok',icon:'⭐'})}fpRender()},
   fpsavemeal:function(){var ms=FP.list.map(fpFind).filter(Boolean);if(!ms.length||FP.saved)return;var nm=ms.length===1?ms[0].name:'';if(saveMealFrom(ms,nm)){FP.saved=true;fpRender()}},
   coachopen:function(){coachOpen()},
+  cofull:function(){coFullToggle()},
   coachclose:function(){if(S.coSide&&matchMedia('(max-width:860px)').matches){S.coSide=false;coSideRender();return}S.coachOpen=false;modalHide($('#coach'));document.body.classList.remove('modal-open')},
   coachnew:function(){var c=coCur();S.coSide=false;S.coRen=null;if(c.msgs.length){var n={id:coId(),title:'',msgs:[],at:Date.now()};coChats().unshift(n);S.chatId=n.id}coachRender();prefSave();setTimeout(function(){var i=$('#co-in');if(i)i.focus({preventScroll:true})},60)},
   coachpick:function(b){S.chatId=b.dataset.id;S.coSide=false;S.coRen=null;S.coDel=null;coachRender();prefSave()},
@@ -10330,7 +10332,7 @@ function coSideRender(){coMemRender();var E=$('#co-cl');if(!E)return;var cur=coC
   var cc=$('#coach .cocard');if(cc)cc.classList.toggle('side-on',!!S.coSide)}
 function coAttRender(){var A=$('#co-atts');if(!A)return;var L=S.coAtt||[];A.innerHTML=L.map(function(a){return coAttHtml(a,true)}).join('');A.hidden=!L.length;
   var sb=$('#co-send'),i=$('#co-in');if(sb)sb.disabled=!!S.coachBusy;if(i)i.placeholder=L.length?'Ask about '+(L.length>1?'these':'this')+'…':'Ask your coach…'}
-function coachRender(){var L=$('#co-list');if(!L)return;var c=coCur(),M=c.msgs,h='',nm=(S.name&&S.name!=='Friend')?S.name:'';
+function coachRender(){var L=$('#co-list');if(!L)return;var cM=document.getElementById('coach');if(cM)cM.classList.toggle('co-busy',!!S.coachBusy);var c=coCur(),M=c.msgs,h='',nm=(S.name&&S.name!=='Friend')?S.name:'';
   var empty=!M.length;
   if(empty)h+='<div class="co-hello"><span class="co-av big noemi" aria-hidden="true">'+(($('.co-head .co-av')||{}).innerHTML||'')+'</span><h4>Hi'+(nm?' '+esc(nm):'')+', how can I help?</h4><p class="small muted">Ask me anything: training, food, faith, school, writing or life. I remember what matters between chats. Add a photo, file or voice note with <b>+</b>.</p><div class="co-sugg">'+CO_CHIPS.map(function(q,i){return '<button type="button" class="co-sg" data-act="coachchip" data-q="'+esc(q)+'"><span class="co-sgi">'+['🏋️','🍽️','⏱️','📖'][i%4]+'</span><span>'+esc(q)+'</span><span class="co-sga" aria-hidden="true">›</span></button>'}).join('')+'</div></div>';
   M.forEach(function(m){var at=m.att&&m.att.length?'<div class="co-mat">'+m.att.map(function(a){return coAttHtml(a,false)}).join('')+'</div>':'';
@@ -10375,7 +10377,15 @@ function coAddFiles(list){if(!Array.isArray(S.coAtt))S.coAtt=[];var room=3-S.coA
     if(k==='image')coShrink(f,1400,.85).then(function(b){return Promise.all([blobUrl(b),coShrink(b,160,.7).then(blobUrl)]).then(function(r){add({url:r[0],thumb:r[1],blob:b,size:b.size})})}).catch(function(){if(f.size>2400000)return fail(nm+' is too large. Try a smaller photo.');blobUrl(f).then(function(u){add({url:u.replace(/^data:[^;]*;/,'data:'+(/heic|heif/i.test(f.type+f.name)?'image/heic':'image/jpeg')+';')})}).catch(function(){fail()})});
     else if(k==='text'){if(f.size>400000)return fail(nm+' is too long. Try a shorter file.');f.text().then(function(t){add({url:coB64Text(String(t).slice(0,60000))})}).catch(function(){fail()})}
     else{if(f.size>2400000)return fail(nm+' is too large. Coach can take '+(k==='audio'?'recordings up to about 2 minutes':'files up to 2.4 MB')+'.');blobUrl(f).then(function(u){add({url:u.replace(/^data:[^;]*;/,'data:'+(k==='pdf'?'application/pdf':coAudioType(f))+';')})}).catch(function(){fail()})}})}
-function coachOpen(q){S.coachOpen=true;S.coSide=false;coachRender();modalOpen($('#coach'));document.body.classList.add('modal-open');if(q)coachSend(q);else setTimeout(function(){var i=$('#co-in');if(i&&matchMedia('(hover:hover)').matches)i.focus({preventScroll:true})},120)}
+/* 1.1.19: Coach full screen, remembered on this device */
+function coFullOn(){try{return localStorage.getItem('manna.cofull.v1')==='1'}catch(e){return false}}
+function coFullSet(on,quiet){var m=document.getElementById('coach');if(!m)return;try{localStorage.setItem('manna.cofull.v1',on?'1':'0')}catch(e){}
+  var b=m.querySelector('.co-fs'),R=document.documentElement;if(b){var t=on?'Leave full screen':'Full screen';b.setAttribute('aria-pressed',on?'true':'false');b.setAttribute('aria-label',t);b.title=t}
+  var calm=quiet||m.hidden||R.classList.contains('rm')||R.classList.contains('lite');clearTimeout(coFullSet.t);m.classList.remove('co-fin','co-fout');
+  if(on){m.classList.add('co-full');if(!calm){void m.offsetWidth;m.classList.add('co-fin');coFullSet.t=setTimeout(function(){m.classList.remove('co-fin')},800)}}
+  else if(m.classList.contains('co-full')){if(calm)m.classList.remove('co-full');else{m.classList.add('co-fout');coFullSet.t=setTimeout(function(){m.classList.remove('co-full','co-fout')},300)}}}
+function coFullToggle(){var m=document.getElementById('coach');coFullSet(!(m&&m.classList.contains('co-full')&&!m.classList.contains('co-fout')));var i=document.getElementById('co-in');if(i&&matchMedia('(hover:hover)').matches)setTimeout(function(){i.focus({preventScroll:true})},60)}
+function coachOpen(q){S.coachOpen=true;S.coSide=false;coFullSet(coFullOn(),true);coachRender();modalOpen($('#coach'));document.body.classList.add('modal-open');if(q)coachSend(q);else setTimeout(function(){var i=$('#co-in');if(i&&matchMedia('(hover:hover)').matches)i.focus({preventScroll:true})},120)}
 (function(){var f=document.getElementById('co-form'),i=document.getElementById('co-in'),fi=document.getElementById('co-file'),cl=document.getElementById('co-cl');if(!f||!i)return;
   f.addEventListener('submit',function(e){e.preventDefault();coachSend(i.value)});
   i.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(hover:hover)').matches){e.preventDefault();coachSend(i.value)}});
@@ -13383,7 +13393,7 @@ html body:not(#_) .fu-sub{margin:1.15rem 0 .6rem!important;font:600 1.02rem/1.3 
 .fuw-b i{display:block;height:100%;border-radius:inherit;background:var(--c)}
 .fuw-s{display:flex;justify-content:space-between;gap:.6rem;font:500 .82rem/1.3 var(--f-body,system-ui);color:var(--muted)}
 .fuw-st{font-weight:650;color:color-mix(in srgb,var(--c) 70%,var(--ink))}
-.fuw-r.over .fuw-st{color:#d93a40}
+.fuw-r.over .fuw-st{color:color-mix(in srgb,#ff9f0a 72%,var(--ink))}
 /* Eat the same again: equal cards, label, title, then calories */
 html body:not(#_) .smgrid{align-items:stretch!important}
 html body:not(#_) .smgrid>.qcard{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;text-align:left!important;height:100%}
@@ -13422,4 +13432,89 @@ html.rm body:not(#_) .mtoast.in,html.lite body:not(#_) .mtoast.in{animation:none
 <script>/* 1.1.16: when the iPhone keyboard closes, ask Safari to line the screen up again. Nothing here moves the bars. */
 (function(){function typing(){var a=document.activeElement;if(!a||a===document.body)return false;if(a.isContentEditable)return true;return /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&!/^(button|checkbox|radio|range|submit|reset|file|color|image)$/i.test(a.type||'')}
 document.addEventListener('focusout',function(e){var t=e.target;if(!t||!/^(INPUT|TEXTAREA)$/.test(t.tagName))return;setTimeout(function(){if(typing())return;try{window.scrollTo(window.pageXOffset,window.pageYOffset)}catch(x){}},260)},true)})();
+</script>
+<style id="v1119">
+/* 1.1.19: on a Home Screen iPhone app, pop-ups and the bottom bar sit at the bottom of the real screen,
+   even when iPhone leaves the page shorter after the keyboard closes. Only while no text box is in use. */
+@media (display-mode: standalone){
+  html:not(.kb) body:not(#_) .modal{top:0!important;bottom:calc(0px - max(0px,100lvh - 100%))!important}
+  html:not(.kb) body:not(#_) #tabs.tabs{bottom:calc(max(10px,calc(env(safe-area-inset-bottom,0px) - 14px)) - max(0px,100lvh - 100%))!important}
+}
+/* ---- pop-ups: one tidy header with a round close button ---- */
+html body:not(#_) .modal .mcard .row.spread:has(>h3,>.rph-t)>.btn.sm[data-act$="close"]{font-size:0!important;width:36px!important;height:36px!important;min-height:36px!important;min-width:36px;padding:0!important;border-radius:50%!important;flex:none;display:inline-grid!important;place-items:center;align-self:flex-start;background:color-mix(in srgb,var(--ink) 8%,transparent)!important;border:0!important;box-shadow:none!important;color:var(--ink)!important;letter-spacing:0!important}
+html body:not(#_) .modal .mcard .row.spread:has(>h3,>.rph-t)>.btn.sm[data-act$="close"]::before{content:"";width:14px;height:14px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 2l10 10M12 2L2 12' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 2l10 10M12 2L2 12' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+html body:not(#_) .modal .mcard .row.spread:has(>h3,>.rph-t)>.btn.sm[data-act$="close"]:hover{background:color-mix(in srgb,var(--ink) 14%,transparent)!important}
+html.toon body:not(#_) .modal .mcard .row.spread:has(>h3,>.rph-t)>.btn.sm[data-act$="close"]{border:var(--tw,2px) solid var(--edge,#000)!important;background:var(--surface)!important}
+html body:not(#_) .modal .mcard{scrollbar-width:thin}
+html body:not(#_) .modal:not(#mk):not(#coach)>.mcard{border-top-left-radius:28px!important;border-top-right-radius:28px!important}
+@media (min-width:700px){html body:not(#_) .modal:not(#mk):not(#coach)>.mcard{border-radius:28px!important}}
+html:not(.lite):not(.noglass) body:not(#_) .modal>.mback{background:rgba(0,0,0,.42)}
+/* the pick-again pop-up */
+.rph{align-items:flex-start!important;gap:.8rem}
+.rph-t{min-width:0}.rph-t p{margin:.2rem 0 0}
+.rpsel{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin:-.2rem 0 -.3rem}
+.rpall{appearance:none;border:0;background:none;padding:.4rem .2rem;font:600 .9rem/1.2 var(--f-body,system-ui);color:var(--accent);cursor:pointer;border-radius:8px}
+html body:not(#_) .rpall{color:color-mix(in srgb,var(--accent) 80%,var(--ink))}
+.rpall:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.rpl li{min-height:3.6rem}
+.rpn b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+html body:not(#_) .rptot{background:color-mix(in srgb,var(--ink) 5%,transparent);border-radius:16px;padding:.7rem .4rem}
+html body:not(#_) .rptot>span+span{border-left:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+/* ---- messages at the top: calmer, one look in every theme ---- */
+html body:not(#_) .mtoast{gap:.75rem!important;padding:.7rem 1.1rem .75rem .7rem!important;border-radius:22px!important;border:1px solid color-mix(in srgb,var(--mtc) 26%,color-mix(in srgb,var(--ink,#888) 14%,transparent))!important;border-left-width:1px!important;background:color-mix(in srgb,var(--mtc) 7%,var(--surface,var(--bg,#1c1c1e)))!important;box-shadow:0 18px 40px -14px rgba(0,0,0,.5),0 2px 8px rgba(0,0,0,.14)!important;overflow:hidden}
+html:not(.toon)[data-vtheme] body:not(#_) .mtoast{background:color-mix(in srgb,var(--mtc) 8%,var(--surface,#fff))!important}
+html body:not(#_) .mt-ic{width:38px!important;height:38px!important;border-radius:50%!important;font-size:1.1rem!important;background:color-mix(in srgb,var(--mtc) 16%,transparent)!important;color:var(--mtc)!important;box-shadow:none!important;border:0!important}
+html body:not(#_) .mt-tx b{font-size:.76rem!important;font-weight:700!important;letter-spacing:.01em!important;color:color-mix(in srgb,var(--mtc) 75%,var(--ink,#fff))!important}
+html body:not(#_) .mt-tx .mt-m{font-size:1rem!important;font-weight:650!important;line-height:1.3!important;color:var(--ink)!important}
+html body:not(#_) .mt-tx .mt-s{font-size:.86rem!important;color:var(--muted)!important}
+html body:not(#_) .mtoast .mt-bar{height:2px!important;background:color-mix(in srgb,var(--mtc) 55%,transparent)!important;opacity:.8}
+html body:not(#_) .mtoast.in{animation:none}
+/* ---- Eat the same again: name, then + more on its own line, never cut off ---- */
+html body:not(#_) .smgrid>.qcard .fn,html body:not(#_) .qcard .fn{display:flex!important;flex-direction:column!important;-webkit-line-clamp:unset!important;min-height:0!important;overflow:visible!important;gap:.1rem}
+.qcard .fn-a{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;word-break:break-word}
+.qcard .fn-more{display:block;font:500 .84rem/1.3 var(--f-body,system-ui);color:var(--muted)}
+/* ---- Coach: full screen, like a phone assistant ---- */
+@property --co-a{syntax:'<angle>';inherits:false;initial-value:0deg}
+#coach .co-fs-out{display:none}
+#coach.co-full .co-fs-in{display:none}#coach.co-full .co-fs-out{display:block}
+#coach .co-fs svg{width:19px;height:19px}
+.co-glow{display:none}
+html body:not(#_) #coach.co-full{align-items:stretch!important;justify-content:stretch!important;padding:0!important}
+html body:not(#_) #coach.co-full>.mcard.cocard{position:fixed!important;left:0!important;right:0!important;top:0!important;bottom:0!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important;
+  padding:calc(env(safe-area-inset-top,0px) + .55rem) max(1rem,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + .8rem) max(1rem,env(safe-area-inset-left,0px))!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;
+  background:radial-gradient(120% 46% at 50% 108%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 70%),radial-gradient(90% 40% at 50% -10%,color-mix(in srgb,var(--t-a2,var(--accent)) 10%,transparent),transparent 70%),var(--bg)!important}
+@media (display-mode: standalone){html:not(.kb) body:not(#_) #coach.co-full>.mcard.cocard{bottom:calc(0px - max(0px,100lvh - 100%))!important}}
+@media (min-width:861px){html body:not(#_) #coach.co-full>.mcard.cocard{padding:env(safe-area-inset-top,0px) 0 0!important}}
+html body:not(#_) #coach.co-full .co-list{font-size:1.04rem}
+html body:not(#_) #coach.co-full .co-form{border-radius:28px!important;padding:.6rem .7rem .55rem 1.05rem!important;box-shadow:0 10px 30px -12px color-mix(in srgb,var(--accent) 45%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--accent) 30%,transparent)!important}
+html body:not(#_) #coach.co-full .co-form textarea{font-size:1.12rem!important;min-height:3rem!important;line-height:1.4!important}
+html body:not(#_) #coach.co-full .co-send{width:44px!important;height:44px!important;min-width:44px!important}
+html body:not(#_) #coach.co-full .co-fs{color:var(--accent)}
+html body:not(#_) #coach.co-full .co-glow{display:block;position:absolute;inset:0;z-index:30;pointer-events:none;border-radius:var(--co-rad,0px)}
+@media (pointer:coarse) and (max-width:860px){html body:not(#_) #coach.co-full .co-glow{--co-rad:42px}}
+#coach .co-gr,#coach .co-gs{position:absolute;inset:0;border-radius:inherit}
+#coach .co-gr{padding:3px;background:conic-gradient(from var(--co-a),var(--accent),var(--t-a2,var(--accent)),color-mix(in srgb,var(--accent) 40%,#fff),var(--t-a2,var(--accent)),color-mix(in srgb,var(--accent) 60%,#ff9f0a),var(--accent));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:.95}
+#coach .co-gs{box-shadow:inset 0 0 26px 4px color-mix(in srgb,var(--accent) 55%,transparent),inset 0 0 70px 6px color-mix(in srgb,var(--t-a2,var(--accent)) 30%,transparent);opacity:.75}
+html:not(.rm):not(.lite) #coach.co-full .co-gr{animation:coSpin 7s linear infinite}
+html:not(.rm):not(.lite) #coach.co-full .co-gs{animation:coBreathe 3.6s ease-in-out infinite}
+html:not(.rm):not(.lite) #coach.co-full.co-busy .co-gr{animation-duration:2s}
+html:not(.rm):not(.lite) #coach.co-full.co-busy .co-gs{animation-duration:1.2s}
+@keyframes coSpin{to{--co-a:360deg}}
+@keyframes coBreathe{0%,100%{opacity:.55}50%{opacity:1}}
+html:not(.rm):not(.lite) #coach.co-fin>.mcard.cocard{animation:coGrow .55s cubic-bezier(.2,.9,.25,1) both!important}
+html:not(.rm):not(.lite) #coach.co-fin .co-glow{animation:coGlowIn .8s ease-out both}
+html:not(.rm):not(.lite) #coach.co-fout>.mcard.cocard{animation:coShrink .28s cubic-bezier(.5,0,.75,0) both!important}
+html:not(.rm):not(.lite) #coach.co-fout .co-glow{opacity:0;transition:opacity .2s}
+@keyframes coGrow{from{clip-path:inset(9% 4% 0 4% round 30px);opacity:.7}to{clip-path:inset(0 0 0 0 round 0px);opacity:1}}
+@keyframes coShrink{from{clip-path:inset(0 0 0 0 round 0px);opacity:1}to{clip-path:inset(9% 4% 0 4% round 30px);opacity:.6}}
+@keyframes coGlowIn{0%{opacity:0;transform:scale(1.04)}35%{opacity:1;filter:brightness(1.5)}100%{opacity:1;transform:none;filter:none}}
+html.toon body:not(#_) #coach.co-full>.mcard.cocard{border:0!important}
+</style>
+<script id="v1119js">
+/* 1.1.19: note when a text box is in use, so pop-ups follow the keyboard then and the full screen otherwise */
+(function(){var R=document.documentElement;function txt(t){return t&&t.matches&&t.matches('textarea,select,[contenteditable=""],[contenteditable=true],input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]):not([type=file]):not([type=color])')}
+  document.addEventListener('focusin',function(e){if(txt(e.target))R.classList.add('kb')},true);
+  document.addEventListener('focusout',function(){setTimeout(function(){if(!txt(document.activeElement))R.classList.remove('kb')},120)},true)})();
 </script>
