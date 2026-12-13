@@ -5176,6 +5176,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+  {v:246,name:'1.1.21',d:'Dec 13, 2026',t:'A clearer week',s:['This week on Home is easier to read. Once you pass your workout goal, the card shows how many workouts you did and says the goal is reached, instead of a number like 15 / 3.','Workouts brought in from Apple Health or Google Health are counted separately, so you can see where the number comes from.','Every tile ends with a small picture of your week: the days you logged food, how close your protein is to its goal, and your steps for each day with today marked.','Protein has its own icon, and the Steps icon is easier to see.','A day you have not finished yet shows empty circles instead of grey dots.','Share is a round button, and changing your workout goal is a small pencil button, so the header and tiles are less crowded.']},
   {v:245,name:'1.1.20',d:'Dec 13, 2026',t:'Steadier screens',s:['The Calories circle on Eat and in Diary now grows smoothly from the top. Before, a stray piece of the ring could flash on the left and slide into place.','On a Home Screen iPhone, the bottom bar, the back to top button and pop-ups like Coach stay at the bottom of the screen after you type something.','Coach suggests next steps about your training, food and faith, and its starter ideas are about Manna too.','Friend cards are calmer: headings like This week are no longer in capitals, and Remove, Block and Report sit in a small menu behind the ••• button.']},
   {v:244,name:'1.1.19',d:'Dec 13, 2026',t:'Coach, full screen',s:['Coach can now fill the whole screen. Tap the expand button at the top of Coach, and a soft glow in your theme colours runs round the edge while you talk. Tap it again to go back to the smaller window.','The glow moves faster while Coach is thinking, so you can see it working.','Coach remembers whether you like it full screen.','Pop-ups on iPhone now always sit at the bottom of the screen. Before, a pop-up could stop halfway up after you had typed something.','Pop-ups have a round close button in the corner, and messages that slide in at the top are calmer and easier to read in every theme.','Eat the same again: cards are named after a real food, never a word like Serving, and the + more line no longer gets cut off.','Food icons follow the dish, so a bacon cheeseburger shows a burger and a ham and cheese sandwich shows a sandwich.','The pick-again pop-up shows how many foods and calories it holds, with a simple Select all.','Favorites, Your meals and Recently logged on Eat, and More to watch in Diary, use the same plain headings as the rest of Fuel.','Going over a daily limit now says so in orange, to match the bar.']},
   {v:243,name:'1.1.18',d:'Dec 13, 2026',t:'Your theme, everywhere',s:['The Manna Pro logo now takes the colours of your theme, in every theme.','While Manna works out a food you logged, a smooth loading circle spins round so you can see it is working.','Coach answers much faster. If one AI model is slow, Manna asks a second one instead of waiting.','Diary looks like the rest of Fuel: a calorie ring with protein, carbs and fat cards, then Fiber, Sodium and Sugar.','Past days in Diary show the date once, and each food fits on one tidy row with its calories and + Today.','Going over a daily limit now shows in orange with stripes, so red no longer means two things.']},
@@ -5670,7 +5671,7 @@ function onbInput(e){
     if(t===o||(t.closest&&t.closest('#onb-body'))){e.preventDefault();ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='245',APPNAME='1.1.20';
+var heroLast='',APPV='246',APPNAME='1.1.21';
 /* APPV is the build number (used for update checks). APPNAME is the version people see. Builds 222 and older were the beta. */
 function vName(n){n=+n;if(String(n)===String(APPV))return APPNAME;for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].v===n&&CHANGES[i].name)return CHANGES[i].name;return n&&n<=222?'Beta '+n:String(n)}
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
@@ -11103,21 +11104,22 @@ function weekRender(){var e=$('#t-week');if(!e)return;var now=Date.now(),D=864e5
   var ring=function(fr,cls,icon){fr=Math.max(0,Math.min(1,fr||0));var C=113.1,o=(C*(1-fr)).toFixed(1);return '<span class="wk2-ring '+cls+(fr>=1?' full':'')+'" aria-hidden="true"><svg viewBox="0 0 44 44"><circle class="tr" cx="22" cy="22" r="18"/><circle class="fg" cx="22" cy="22" r="18" stroke-dasharray="'+C+'" stroke-dashoffset="'+o+'" style="--o:'+o+'" transform="rotate(-90 22 22)"/></svg><span class="wk2-ri">'+icon+'</span></span>'};
   var IC={fit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/></svg>',
     food:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6.5a2 2 0 0 0 4 0V3M8 3v18M17.5 21V3c-2 0-3.5 2.6-3.5 6.5S15.5 15 17.5 15"/></svg>',
-    pro:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.5 3 6 6.2 6 10a6 6 0 0 1-12 0c0-3.8 2.5-7 6-10z"/></svg>',
+    pro:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5 4.5 13.5H11l-1 8 8.5-11H12l1-8z"/></svg>',
     step:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.5c1.7 0 2.5 2 2.5 4.5S9.7 12 8 12s-2.5-1.5-2.5-4S6.3 3.5 8 3.5zM6 15.5h4M16 9.5c1.7 0 2.5 2 2.5 4.5S17.7 18 16 18s-2.5-1.5-2.5-4 .8-4.5 2.5-4.5zM14 20.5h4"/></svg>'};
   var tile=function(cls,ringH,label,val,sub,more,extra){return '<div class="wk2-s '+cls+'"><div class="wk2-sh">'+ringH+'<span class="wk2-l">'+label+'</span>'+(more||'')+'</div><b class="wk2-v">'+val+'</b>'+(sub?'<span class="wk2-sub">'+sub+'</span>':'')+(extra||'')+'</div>'};
   var prs=wk.reduce(function(a,h){return a+((h.prs&&h.prs.length)||0)},0),plan=wkPlanN(),own=+S.wkGoal>=1,goal=wkGoalN(),ged='';
   var PBI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 3M16 6h3a3 3 0 0 1-3 3M12 13v4M8.5 20.5h7"/></svg>';
-  if(fit)t+=tile('wk2-fit',ring(wk.length/goal,'r-fit',IC.fit),'Workouts',wk.length+'<small> / '+goal+'</small>',
-    wk.length>=goal?'Goal reached':(goal-wk.length)+' to go'+(wk.length?'':own?', your goal':plan?', from your schedule':''),
-    '<button type="button" class="wk2-gbtn" data-act="wkgoal" aria-expanded="'+(WKG_OPEN?'true':'false')+'" aria-label="Change your weekly workout goal">'+(WKG_OPEN?'Close':'Goal')+'</button>',
-    (wk.length&&!S.hideNums||prs?'<span class="wk2-meta">'+(wk.length&&!S.hideNums?'<span>'+durTxt(mins)+'</span>':'')+(prs?'<span class="wk2-pb" aria-label="'+prs+(prs===1?' personal best':' personal bests')+'">'+PBI+prs+' PB</span>':'')+'</span>':''));
+  var wn=wk.length,imp=wk.filter(function(h){return h.imported}).length,GED='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4zM13.5 6.5l4 4"/></svg>',GX='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  if(fit)t+=tile('wk2-fit',ring(wn/goal,'r-fit',IC.fit),'Workouts',wn>=goal?wn+'<small> '+(wn===1?'workout':'workouts')+'</small>':wn+'<small> / '+goal+'</small>',
+    wn>=goal?'<span class="wk2-ok">✓</span> Goal of '+goal+' reached':(goal-wn)+' to go'+(wn?'':own?', your goal':plan?', from your schedule':''),
+    '<button type="button" class="wk2-gbtn wk2-gic" data-act="wkgoal" aria-expanded="'+(WKG_OPEN?'true':'false')+'" aria-label="'+(WKG_OPEN?'Close the goal settings':'Change your weekly workout goal ('+goal+')')+'" title="'+(WKG_OPEN?'Close':'Weekly goal')+'">'+(WKG_OPEN?GX:GED)+'</button>',
+    (wn&&!S.hideNums||prs||imp?'<span class="wk2-meta">'+(wn&&!S.hideNums?'<span>'+durTxt(mins)+'</span>':'')+(imp?'<span>'+(imp===wn?'All from Health':imp+' from Health')+'</span>':'')+(prs?'<span class="wk2-pb" aria-label="'+prs+(prs===1?' personal best':' personal bests')+'">'+PBI+prs+' PB</span>':'')+'</span>':''));
   if(fit&&WKG_OPEN)ged='<div class="wk2-goal" role="group" aria-label="Weekly workout goal"><span class="wk2-gl">Workouts a week<small>'+(own?'Your own goal':plan?'From your schedule ('+plan+' days)':'The usual goal')+'</small></span><div class="wk2-gstep"><button type="button" data-act="wkgset" data-d="-1" aria-label="One fewer"'+(goal<=1?' disabled':'')+'>−</button><b aria-live="polite">'+goal+'</b><button type="button" data-act="wkgset" data-d="1" aria-label="One more"'+(goal>=7?' disabled':'')+'>+</button></div><div class="wk2-gb">'+(own?'<button type="button" class="seelink" data-act="wkgauto">'+(plan?'Match my schedule ('+plan+')':'Use the usual 3')+'</button>':'')+'<button type="button" class="btn sm primary" data-act="wkgoal">Done</button></div></div>';
   var fdays=DAYS.filter(function(x){return x.f}).length;
-  if(food)t+=tile('wk2-food',ring(fdays/7,'r-food',IC.food),'Food',fdays+'<small> / 7 days</small>',fdays>=7?'Logged every day':fdays?(7-fdays)+(7-fdays===1?' day':' days')+' to fill in':'Log a meal to start');
-  if(food&&!S.hideNums&&wf.foodDaysLogged&&T.protein)t+=tile('wk2-pro',ring(wf.avgProtein/T.protein,'r-pro',IC.pro),'Protein',wf.avgProtein+'<small> g a day</small>','Goal '+T.protein+' g');
+  if(food)t+=tile('wk2-food',ring(fdays/7,'r-food',IC.food),'Food',fdays+'<small> / 7 days</small>',fdays>=7?'Logged every day':fdays?(7-fdays)+(7-fdays===1?' day':' days')+' to fill in':'Log a meal to start','','<span class="wk2-pips" aria-hidden="true">'+DAYS.map(function(x){return '<i class="'+(x.f?'on':'')+(x.t?' td':'')+'"></i>'}).join('')+'</span>');
+  if(food&&!S.hideNums&&wf.foodDaysLogged&&T.protein){var pfr=wf.avgProtein/T.protein;t+=tile('wk2-pro',ring(pfr,'r-pro',IC.pro),'Protein',wf.avgProtein+'<small> g a day</small>',pfr>=1?'<span class="wk2-ok">✓</span> Goal of '+T.protein+' g reached':'Goal '+T.protein+' g · '+Math.round(pfr*100)+'%','','<span class="wk2-bar" aria-hidden="true"><i style="width:'+Math.min(100,Math.round(pfr*100))+'%"></i></span>')}
   var st=S.gh&&S.gh.steps;if(st){var sv=DAYS.map(function(x){return st[x.k]}),vals=sv.filter(function(v){return v!=null});if(vals.length){var smx=Math.max.apply(null,vals.concat([1]));
-    t+=tile('wk2-step','<span class="wk2-ring r-step" aria-hidden="true"><span class="wk2-ri">'+IC.step+'</span></span>','Steps',Math.round(vals.reduce(function(a,b){return a+b},0)/vals.length).toLocaleString(),'Daily average','','<span class="wk2-spark" aria-hidden="true">'+sv.map(function(v){return '<i style="height:'+Math.max(10,Math.round((v||0)/smx*100))+'%"'+(v==null?' class="no"':'')+'></i>'}).join('')+'</span>')}}
+    t+=tile('wk2-step','<span class="wk2-ring r-step" aria-hidden="true"><svg viewBox="0 0 44 44"><circle class="tr" cx="22" cy="22" r="18"/></svg><span class="wk2-ri">'+IC.step+'</span></span>','Steps',Math.round(vals.reduce(function(a,b){return a+b},0)/vals.length).toLocaleString(),'Daily average'+(sv[6]!=null?' · '+sv[6].toLocaleString()+' today':''),'','<span class="wk2-spark" aria-hidden="true">'+sv.map(function(v,j){return '<i style="height:'+(v==null?12:Math.max(12,Math.round(v/smx*100)))+'%" class="'+(v==null?'no':'')+(j===6?' td':'')+'"></i>'}).join('')+'</span><span class="wk2-spl" aria-hidden="true">'+DAYS.map(function(x){return '<i'+(x.t?' class="td"':'')+'>'+x.d.toLocaleDateString(undefined,{weekday:'narrow'})+'</i>'}).join('')+'</span>')}}
   WK_LAST={DAYS:DAYS,n:wk.length,mins:mins,goal:goal,fdays:fdays,prs:prs,prot:(wf.foodDaysLogged?wf.avgProtein:0),fit:fit,food:food};
   /* the 7 days at a glance: a mark for a workout and one for food */
   var strip=(fit||food)?'<ol class="wk2-days" aria-label="The last 7 days">'+DAYS.map(function(x){var lab=x.d.toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})+': '+[fit?(x.w?'worked out':'no workout'):'',food?(x.f?'food logged':'no food logged'):''].filter(Boolean).join(', ');
@@ -11131,7 +11133,7 @@ function weekRender(){var e=$('#t-week');if(!e)return;var now=Date.now(),D=864e5
   else if(food&&!S.hideNums&&wf.foodDaysLogged&&wf.avgProtein<T.protein*.75){tip='Protein is low. Add eggs, yogurt, beans or chicken to a meal.';btn=''}
   else if(fit&&wk.length>=5){tip='Strong week. Plan a rest day to recover.'}
   else tip='A steady week. Keep doing the small things.';
-  var shr=(fit&&wk.length)||(food&&fdays)?'<button type="button" class="seelink wk2-share" data-act="wkshare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Share</button>':'';
+  var shr=(fit&&wk.length)||(food&&fdays)?'<button type="button" class="seelink wk2-share" data-act="wkshare" aria-label="Share your week" title="Share your week"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span class="wk2-shl">Share</span></button>':'';
   var h='<div class="row spread wk2-head"><div><h3>This week</h3><span class="wk2-range">Last 7 days</span></div><div class="wk2-hb">'+shr+'<button type="button" class="seelink wkr-open" data-act="wkropen">'+([0,1].indexOf(new Date().getDay())>-1?'Week in review':'Recap')+' ›</button></div></div>'+strip+(t?'<div class="wk2-stats">'+t+'</div>':'')+ged+'<div class="wk-tip wk2-tip"><span class="wk2-tipic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span><div><p>'+esc(tip)+'</p>'+(btn?'<div class="row">'+btn+'</div>':'')+'</div></div>';
   if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h}}
 var FINV=['Isaiah 40:31','1 Corinthians 9:24','1 Timothy 4:8','Colossians 3:23','Hebrews 12:1','Psalm 18:32','Nehemiah 8:10','2 Timothy 4:7','Matthew 11:28','Philippians 4:13','1 Corinthians 6:19-20','Psalm 28:7'];
@@ -13567,3 +13569,43 @@ html.toon body:not(#_) .frmenu{border:var(--tw,2px) solid var(--edge,#000)}
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){var d=document.querySelector('details.frmore[open]');if(d){d.removeAttribute('open');var sm=d.querySelector('summary');if(sm)sm.focus()}}});
 })();
 </script>
+<style id="v1121">
+/* ===== 1.1.21: This week ===== */
+html body:not(#_) #t-week .wk2-head{gap:.6rem;flex-wrap:nowrap}
+html body:not(#_) #t-week .wk2-head>div:first-child{min-width:0}
+html body:not(#_) #t-week .wk2-hb{flex:none;gap:.45rem!important}
+html body:not(#_) #t-week .wk2-share{width:38px;height:38px;min-height:38px!important;padding:0!important;justify-content:center;border-radius:50%!important;gap:0!important}
+html body:not(#_) #t-week .wk2-share svg{width:17px!important;height:17px!important}
+html body:not(#_) #t-week .wk2-shl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* days strip: a day without a workout or food yet shows an empty circle */
+html body:not(#_) #t-week .wk2-mk i{background:transparent!important;box-shadow:inset 0 0 0 1.4px color-mix(in srgb,currentColor 32%,transparent)}
+html body:not(#_) #t-week .wk2-d.w .mw{background:var(--wk2-fit)!important;box-shadow:none}
+html body:not(#_) #t-week .wk2-d.f .mf{background:var(--wk2-food)!important;box-shadow:none}
+html body:not(#_) #t-week .wk2-key .mw{background:var(--wk2-fit)!important;box-shadow:none}
+html body:not(#_) #t-week .wk2-key .mf{background:var(--wk2-food)!important;box-shadow:none}
+html body:not(#_) #t-week .wk2-d.today.w .mw{box-shadow:0 0 0 1.5px var(--surface,#fff)}
+/* tiles */
+html body:not(#_) #t-week .wk2-s{min-height:8.2rem}
+html body:not(#_) #t-week .wk2-ok{color:var(--c,var(--accent));font-weight:700;margin-right:.1rem}
+html body:not(#_) #t-week .wk2-fit .wk2-ok{color:var(--wk2-fit)}
+html body:not(#_) #t-week .wk2-pro .wk2-ok{color:var(--wk2-pro)}
+html body:not(#_) #t-week .wk2-gic{width:32px;height:32px;min-height:32px!important;padding:0!important;justify-content:center;border-radius:50%!important}
+html body:not(#_) #t-week .wk2-gic svg{width:15px;height:15px}
+html body:not(#_) #t-week .r-step{background:none!important}
+html body:not(#_) #t-week .r-step .tr{stroke:color-mix(in srgb,var(--wk2-step) 70%,transparent)!important}
+html body:not(#_) #t-week .wk2-pips{display:flex;gap:4px;margin-top:auto;padding-top:.35rem}
+html body:not(#_) #t-week .wk2-pips i{flex:1;height:6px;border-radius:99px;background:color-mix(in srgb,var(--ink) 10%,transparent)}
+html body:not(#_) #t-week .wk2-pips i.on{background:var(--wk2-food)}
+html body:not(#_) #t-week .wk2-pips i.td:not(.on){box-shadow:inset 0 0 0 1.4px color-mix(in srgb,var(--wk2-food) 60%,transparent);background:transparent}
+html body:not(#_) #t-week .wk2-bar{display:block;height:6px;margin-top:auto;border-radius:99px;background:color-mix(in srgb,var(--wk2-pro) 16%,transparent);overflow:hidden}
+html body:not(#_) #t-week .wk2-bar i{display:block;height:100%;border-radius:inherit;background:var(--wk2-pro)}
+html:not(.rm):not(.lite) body:not(#_) #t-week .wk2-bar i{animation:wk2Bar .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes wk2Bar{from{width:0}}
+html body:not(#_) #t-week .wk2-spark{height:26px!important;gap:4px}
+html body:not(#_) #t-week .wk2-spark i.td{background:color-mix(in srgb,var(--wk2-step) 55%,transparent);background-image:repeating-linear-gradient(135deg,transparent 0 3px,color-mix(in srgb,var(--surface,#fff) 30%,transparent) 3px 5px)}
+html body:not(#_) #t-week .wk2-spark i.no{background:color-mix(in srgb,var(--ink) 12%,transparent)}
+html body:not(#_) #t-week .wk2-spl{display:flex;gap:4px;margin-top:.2rem}
+html body:not(#_) #t-week .wk2-spl i{flex:1;text-align:center;font:600 .62rem/1 var(--f-body,system-ui);font-style:normal;color:var(--muted)}
+html body:not(#_) #t-week .wk2-spl i.td{color:var(--ink)}
+html.toon body:not(#_) #t-week .wk2-share{border:var(--tw,2px) solid var(--edge,#000)!important}
+</style>
