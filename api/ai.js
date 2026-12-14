@@ -155,11 +155,12 @@ function splitImage(dataUrl) {
 
 // Fastest reliable first. If a model is retired, rejects the settings, is overloaded or times out, the next one is tried.
 const GEMINI_MODELS = ['gemini-3.6-flash', 'gemini-3.8-flash', 'gemini-3.5-flash-lite'];
-// Coach (1.1.18): the slowest model used to go first with 30 seconds each, so a reply could take a minute
-// while two models timed out. Now a quick model goes first, a second quick model joins if there is no answer
-// after HEDGE_MS, the first good answer wins, and the strongest model is only a last try.
+// Coach (1.1.18, 1.1.28): a quick model goes first. If it has no answer after HEDGE_MS, the second model joins,
+// and after another HEDGE_MS the third joins too, so the strongest model no longer waits for both to time out.
+// A model that fails starts the next one at once. The first good answer wins and the others are stopped.
+// Worst case is now about 2 x HEDGE_MS + SMART_TIMEOUT_MS (about 22 s), down from about 34 s.
 const SMART_MODELS = ['gemini-3.6-flash', 'gemini-3.5-flash-lite', 'gemini-3.8-flash'];
-const HEDGE_MS = 6_000;           // Coach: start the backup model if the first has not answered by now
+const HEDGE_MS = 4_000;           // Coach: start the next model if none has answered by now
 const SMART_TIMEOUT_MS = 14_000;  // Coach: per model call
 const FOOD_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-3.8-flash'];
 
@@ -199,26 +200,29 @@ async function geminiOnce(key, model, body, timeoutMs, stop) {
 // Errors worth trying another model for: retired or refused model, overloaded, slow.
 function tryNext(e) { return e && (e.name === 'TimeoutError' || e.name === 'AbortError' || [400, 404, 429, 500, 503].includes(e.status)); }
 
-// Coach: start the first model, add the second after hedgeMs (or at once if the first fails), keep the first good answer.
+// Coach: start the models one after another, hedgeMs apart (or at once when one fails), keep the first good answer.
 async function geminiHedged(key, models, body, opt) {
   const stop = new AbortController();
-  const pair = models.slice(0, 2);
+  const list = models.slice(0, 3);
   const result = await new Promise(resolve => {
-    let left = pair.length, done = false, last, timer;
-    const start = m => geminiOnce(key, m, body, opt.timeout, stop.signal).then(
-      text => { if (!done) { done = true; clearTimeout(timer); resolve({ text }); } },
-      e => { last = e; if (done) return; if (!tryNext(e)) { done = true; clearTimeout(timer); resolve({ err: e }); return; }
-        if (timer && pair.length > 1 && left === pair.length) { clearTimeout(timer); timer = null; startSecond(); }
-        if (--left === 0) { done = true; resolve({ err: last }); } });
-    const startSecond = () => { if (!done && pair[1]) start(pair[1]); };
-    start(pair[0]);
-    if (pair[1]) timer = setTimeout(() => { timer = null; startSecond(); }, opt.hedgeMs);
-    else left = 1;
+    let next = 0, running = 0, done = false, last, timer = null;
+    const finish = r => { if (done) return; done = true; clearTimeout(timer); resolve(r); };
+    const launch = () => {
+      if (done || next >= list.length) return;
+      const m = list[next++]; running++;
+      clearTimeout(timer); timer = next < list.length ? setTimeout(launch, opt.hedgeMs) : null;
+      geminiOnce(key, m, body, opt.timeout, stop.signal).then(
+        text => finish({ text }),
+        e => { last = e; running--; if (done) return;
+          if (!tryNext(e)) return finish({ err: e });
+          if (next < list.length) launch();
+          else if (running === 0) finish({ err: last }); });
+    };
+    launch();
   });
   stop.abort();
   if (result.text != null) return result.text;
-  if (!tryNext(result.err) || !models[2]) throw result.err;
-  return geminiOnce(key, models[2], body, opt.timeout);
+  throw result.err;
 }
 
 async function askGemini(key, prompt, img, opt) {
