@@ -3,7 +3,7 @@
 <script>
 var API=/\.github\.io$/i.test(location.hostname)?'https://themannaapp.vercel.app':'';
 /* Style and font before first paint, so the page doesn't flash */try{var pp0=JSON.parse(localStorage.getItem('manna.prefs.v1')||'{}')||{},st0=false,f0=pp0.fontPicked&&pp0.font!=='clean'?pp0.font:(st0?'toon':'classic');if(st0)document.documentElement.classList.add('toon');if(f0==='classic')document.documentElement.classList.add('fclassic')}catch(e){}try{var sa0=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);if(location.hash==='#welcome'||(!pp0.onboarded&&!sa0&&!localStorage.getItem('manna.landed')))document.documentElement.classList.add('landing')}catch(e){}
-/* Email sign-in links */try{var hh=location.hash||'';if(/(^#|&)(access_token|error_description)=/.test(hh)){var q={};hh.slice(1).split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0)q[decodeURIComponent(kv.slice(0,i))]=decodeURIComponent(kv.slice(i+1).replace(/\+/g,' '))});localStorage.setItem('manna.auth.pending',JSON.stringify({access_token:q.access_token,refresh_token:q.refresh_token,expires_in:q.expires_in,type:q.type,error:q.error_description}));history.replaceState(null,'',location.pathname+location.search+'#settings')}}catch(e){}/* Apply the last-used theme before first paint so the default red never flashes */var de=document.documentElement;var dk0=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'ink':'paper';de.setAttribute('data-vtheme',dk0);try{var mt=JSON.parse(localStorage.getItem('manna.theme.v1')||'null');if(mt&&/^[a-z]+$/.test(mt.id)){if(mt.id==='linen'||mt.id==='plain')mt.id=dk0;de.setAttribute('data-vtheme',mt.id);var fsx=innerWidth<=860?mt.fsP:mt.fsD;if(fsx||mt.fs)de.style.fontSize=(fsx||mt.fs)+'px';if(mt.hc)de.classList.add('hc');if(mt.rm)de.classList.add('rm');if(mt.ng)de.classList.add('noglass')}}catch(e){}try{var nv=navigator,lvs=localStorage.getItem('manna.lite.v1')||'',gfx=localStorage.getItem('manna.gfx.v1')||'auto',slowHint=!!((nv.connection&&nv.connection.saveData)||(nv.deviceMemory&&nv.deviceMemory<=2)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=2)||(window.matchMedia&&matchMedia('(prefers-reduced-transparency: reduce)').matches)),midHint=!!((nv.deviceMemory&&nv.deviceMemory<=4)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=4)),lite=gfx==='low'||(gfx==='auto'&&(lvs==='1'||(lvs.indexOf('0')!==0&&slowHint)));if(lite)de.classList.add('lite');else if(gfx==='med'||(gfx==='auto'&&lvs.indexOf('0')!==0&&midHint))de.classList.add('gfx-med')}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Manna</title><meta name="description" content="Manna is a free food, calorie and workout tracker with personalized targets and a daily Bible verse."><link rel="canonical" href="https://manna-beta-five.vercel.app/"><meta name="theme-color" content="#ffffff">
+/* Email sign-in links */try{var hh=location.hash||'';if(/(^#|&)(access_token|error_description)=/.test(hh)){var q={};hh.slice(1).split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0)q[decodeURIComponent(kv.slice(0,i))]=decodeURIComponent(kv.slice(i+1).replace(/\+/g,' '))});localStorage.setItem('manna.auth.pending',JSON.stringify({access_token:q.access_token,refresh_token:q.refresh_token,expires_in:q.expires_in,type:q.type,error:q.error_description}));history.replaceState(null,'',location.pathname+location.search+'#settings')}}catch(e){}/* Apply the last-used theme before first paint so the default red never flashes */var de=document.documentElement;var dk0=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'ink':'paper';de.setAttribute('data-vtheme',dk0);try{var mt=JSON.parse(localStorage.getItem('manna.theme.v1')||'null');if(mt&&/^[a-z]+$/.test(mt.id)){if(mt.id==='linen'||mt.id==='plain')mt.id=dk0;de.setAttribute('data-vtheme',mt.id);var fsx=innerWidth<=860?mt.fsP:mt.fsD;if(fsx||mt.fs)de.style.fontSize=(fsx||mt.fs)+'px';if(mt.hc)de.classList.add('hc');if(mt.rm)de.classList.add('rm');if(mt.ng)de.classList.add('noglass')}}catch(e){}/* 1.1.29: hide the plain opening until the theme's own one is ready, so it never flashes */try{if(localStorage.getItem('manna.pro.v1')==='1'&&localStorage.getItem('manna.auth.v1'))de.classList.add('sp-pro');else de.classList.add('sp-wait')}catch(e){}try{var nv=navigator,lvs=localStorage.getItem('manna.lite.v1')||'',gfx=localStorage.getItem('manna.gfx.v1')||'auto',slowHint=!!((nv.connection&&nv.connection.saveData)||(nv.deviceMemory&&nv.deviceMemory<=2)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=2)||(window.matchMedia&&matchMedia('(prefers-reduced-transparency: reduce)').matches)),midHint=!!((nv.deviceMemory&&nv.deviceMemory<=4)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=4)),lite=gfx==='low'||(gfx==='auto'&&(lvs==='1'||(lvs.indexOf('0')!==0&&slowHint)));if(lite)de.classList.add('lite');else if(gfx==='med'||(gfx==='auto'&&lvs.indexOf('0')!==0&&midHint))de.classList.add('gfx-med')}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Manna</title><meta name="description" content="Manna is a free food, calorie and workout tracker with personalized targets and a daily Bible verse."><link rel="canonical" href="https://manna-beta-five.vercel.app/"><meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.webmanifest?v=162">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -5181,6 +5181,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+  {v:254,name:'1.1.29',d:'Dec 14, 2026',t:'Smoother openings',s:['The plain opening screen no longer flashes for a moment before your theme\'s own opening.','Richer openings: rain on Veil, a drop before the ripples on Still, sparks on Vigil, dust from the stone doors, ink splashes, a double heartbeat and more.','Warmer greetings that change with the time of day, with a short line for the day. The "Tap to skip" text is gone.']},
   {v:253,name:'1.1.28',d:'Dec 14, 2026',t:'A welcome for every theme',s:['Manna Pro now opens with a scene that matches your theme: the sun rises on Dawn, ripples spread on Still, petals fall on Garden, wheat grows on Harvest, a candle lights on Vigil, stone doors open on Stone, clouds part on Sky, embers rise on Ember, a page turns on Paper, ink spreads on Ink, an olive wreath grows on Olive, a heartbeat runs on Fitness, and light shines on Devotion, Counsel and Grace.','Coach answers faster when the AI is busy: if the first two helpers are slow, a third one starts sooner instead of waiting for both to give up.']},
   {v:252,name:'1.1.27',d:'Dec 14, 2026',t:'A Veil welcome for Pro',s:['With Manna Pro and the Veil theme, Manna now opens with its own welcome: the red curtain tears down the middle and falls away to show Manna on the London night.','It takes the same time as before, and it stays calm if you turn on Reduce motion.']},
   {v:251,name:'1.1.26',d:'Dec 14, 2026',t:'New theme: Veil',s:['New theme, Veil: a torn red curtain opening on a stormy London night, with crimson buttons and teal highlights.','The picture sits behind every page, darkened so your words stay easy to read. Pick it in Themes or in Settings, Look.']},
@@ -5683,7 +5684,7 @@ function onbInput(e){
     if(t===o||(t.closest&&t.closest('#onb-body'))){e.preventDefault();ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='253',APPNAME='1.1.28';
+var heroLast='',APPV='254',APPNAME='1.1.29';
 /* APPV is the build number (used for update checks). APPNAME is the version people see. Builds 222 and older were the beta. */
 function vName(n){n=+n;if(String(n)===String(APPV))return APPNAME;for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].v===n&&CHANGES[i].name)return CHANGES[i].name;return n&&n<=222?'Beta '+n:String(n)}
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'||id==='veil'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
@@ -11495,43 +11496,61 @@ function spTheme(sp,rm){try{var id=currentTheme().id,art=SPART[id]||HEROART[id];
     function rn(a,b){return a+Math.random()*(b-a)}
     function dots(n,f){var h='';for(var i=0;i<n;i++)h+='<i style="'+f(i,n)+'"></i>';return h}
     function spread(i,n){return ((i+.5)/n*100+rn(-3,3)).toFixed(1)+'%'}
-    function rise(c){return sc('rise',dots(18,function(i,n){return '--x:'+spread(i,n)+';--s:'+rn(3,8).toFixed(1)+'px;--d:'+rn(0,.9).toFixed(2)+'s;--t:'+rn(1.4,2.2).toFixed(2)+'s;--dx:'+rn(-30,30).toFixed(0)+'px;--pc:'+c}))}
-    function fall(c){return sc('fall',dots(16,function(i,n){return '--x:'+spread(i,n)+';--s:'+rn(9,15).toFixed(1)+'px;--d:'+rn(0,.8).toFixed(2)+'s;--t:'+rn(1.6,2.4).toFixed(2)+'s;--dx:'+rn(-60,60).toFixed(0)+'px;--r:'+rn(180,540).toFixed(0)+'deg;--pc:'+c}))}
-    function stalks(){return sc('stalks',dots(13,function(i,n){return '--x:'+spread(i,n)+';--h:'+rn(16,32).toFixed(0)+'vh;--d:'+(Math.abs(i-(n-1)/2)*.06).toFixed(2)+'s'}))}
+    function rise(c,n){return sc('rise',dots(n||22,function(i,n){return '--x:'+spread(i,n)+';--s:'+rn(3,8).toFixed(1)+'px;--d:'+rn(0,1).toFixed(2)+'s;--t:'+rn(1.4,2.3).toFixed(2)+'s;--dx:'+rn(-36,36).toFixed(0)+'px;--pc:'+c}))}
+    function fall(){return sc('fall',dots(20,function(i,n){return '--x:'+spread(i,n)+';--s:'+rn(9,16).toFixed(1)+'px;--d:'+rn(0,.9).toFixed(2)+'s;--t:'+rn(1.7,2.5).toFixed(2)+'s;--dx:'+rn(-70,70).toFixed(0)+'px;--r:'+rn(180,600).toFixed(0)+'deg;--pc:'+(i%3?'var(--accent)':'#F6B8C8')}))}
+    function rain(){return sc('rain',dots(34,function(i,n){return '--x:'+(rn(-10,110)).toFixed(1)+'%;--d:'+rn(0,1.2).toFixed(2)+'s;--t:'+rn(.5,.8).toFixed(2)+'s;--h:'+rn(8,16).toFixed(0)+'vh'}))}
+    function sparks(c,n,cls){return sc(cls||'spark',dots(n,function(i){var a=rn(0,Math.PI*2),r=rn(60,150);return '--dx:'+(Math.cos(a)*r).toFixed(0)+'px;--dy:'+(Math.sin(a)*r*.7-20).toFixed(0)+'px;--d:'+rn(.0,.4).toFixed(2)+'s;--s:'+rn(3,7).toFixed(1)+'px;--pc:'+c}))}
+    function stalks(){return sc('stalks',dots(15,function(i,n){return '--x:'+spread(i,n)+';--h:'+rn(16,34).toFixed(0)+'vh;--d:'+(Math.abs(i-(n-1)/2)*.06).toFixed(2)+'s'}))}
     var LEAF=[[60,104,-25],[44,94,-40],[33,80,-55],[27,64,-70],[25,47,-85],[27,31,-100]],
       wreath=function(){var h='<svg viewBox="0 0 200 130" aria-hidden="true" focusable="false"><path class="pb" pathLength="100" d="M100 118C58 116 24 86 28 22"/><path class="pb" pathLength="100" d="M100 118C142 116 176 86 172 22"/>';
         LEAF.forEach(function(p,i){var d=(.25+i*.12).toFixed(2);h+='<ellipse class="pl" style="animation-delay:'+d+'s" cx="'+p[0]+'" cy="'+p[1]+'" rx="10" ry="4.2" transform="rotate('+p[2]+' '+p[0]+' '+p[1]+')"/><ellipse class="pl" style="animation-delay:'+d+'s" cx="'+(200-p[0])+'" cy="'+p[1]+'" rx="10" ry="4.2" transform="rotate('+(-p[2])+' '+(200-p[0])+' '+p[1]+')"/>'});
-        return sc('branch',h+'</svg>')},
-      beat='<svg viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="100" d="M0 50H140L152 50L162 22L176 84L188 34L198 50H400"/></svg>';
+        return sc('branch',h+'</svg>')+sparks('#F3D27A',10,'spark late')},
+      beat='<svg viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="100" d="M0 50H90L100 50L108 26L118 80L127 38L134 50H220L230 50L238 18L250 86L260 32L268 50H400"/></svg>';
     function only(f){return function(calm){return calm?'':f()}}
     return {
-      veil:function(calm){return '<div class="pv-night"></div><div class="pv-glow"></div>'+(calm?'':'<div class="pv-cur pv-l"></div><div class="pv-cur pv-r"></div><div class="pv-seam"></div><div class="pv-flash"></div>')},
-      devotion:only(function(){return sc('rays')}),
-      counsel:only(function(){return sc('rays')}),
-      grace:only(function(){return sc('halo')+rise('#F3D27A')}),
-      dawn:only(function(){return sc('sun','<b></b>')}),
-      still:only(function(){return sc('rings','<i></i><i></i><i></i>')}),
-      garden:only(function(){return fall('var(--accent)')}),
-      harvest:only(function(){return stalks()}),
-      vigil:only(function(){return sc('flame','<b></b>')}),
-      stone:only(function(){return sc('doors pd-stone','<b></b><b></b>')}),
-      sky:only(function(){return sc('doors pd-sky','<b></b><b></b>')}),
-      ember:only(function(){return sc('emglow')+rise('#FF9A3C')}),
+      veil:function(calm){return '<div class="pv-night"></div><div class="pv-glow"></div>'+(calm?'':rain()+'<div class="pv-cur pv-l"></div><div class="pv-cur pv-r"></div><div class="pv-seam"></div><div class="pv-flash"></div>')},
+      devotion:only(function(){return sc('rays','<b></b>')+sc('bloom')}),
+      counsel:only(function(){return sc('rays','<b></b>')+sc('bloom')}),
+      grace:only(function(){return sc('halo')+sc('bloom')+rise('#F3D27A',24)}),
+      dawn:only(function(){return sc('sun','<b></b><i></i>')+sc('rays sunrays','<b></b>')}),
+      still:only(function(){return sc('rings','<b></b><i></i><i></i><i></i><i></i>')+sc('shimmer')}),
+      garden:only(function(){return sc('bloom')+fall()}),
+      harvest:only(function(){return sc('dusk')+stalks()+rise('#F3D27A',10)}),
+      vigil:only(function(){return sc('flame','<b></b>')+sparks('#FFC46B',14)}),
+      stone:only(function(){return sc('doors pd-stone','<b></b><b></b>')+sparks('color-mix(in srgb,var(--muted) 80%,#fff)',16,'spark dust')}),
+      sky:only(function(){return sc('rays skyrays','<b></b>')+sc('doors pd-sky','<b></b><b></b>')}),
+      ember:only(function(){return sc('emglow')+rise('#FF9A3C',28)}),
       paper:only(function(){return sc('sheet','<b></b>')}),
-      ink:only(function(){return sc('ink','<i></i><b></b>')}),
+      ink:only(function(){return sc('ink','<i></i><b></b>')+sparks('var(--bg)',12,'spark splat')}),
       olive:only(wreath),
-      fitness:only(function(){return sc('pulse',beat)})
+      fitness:only(function(){return sc('pulse',beat)+sc('beatring','<i></i><i></i>')})
     };
   })();
+  /* 1.1.29: warmer greetings. The time of day picks the words, the date picks the line, so it stays the same all day. */
+  var GL={m:['His mercies are new this morning','A fresh start is waiting','Let\'s make today count','Start strong today','This is the day to begin again'],
+    a:['Keep going, you\'re doing well','Stay steady this afternoon','A good time to refuel','Halfway there, keep it up','Take a breath and carry on'],
+    e:['Well done today','Time to slow down','Look back on a good day','Wind down and rest well','Give thanks for today'],
+    n:['Rest is part of the plan','Peace for tonight','Sleep well when you can','Let today go and rest']};
+  var GI={m:'<svg class="pi-ti" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    e:'<svg class="pi-ti" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 16a5.5 5.5 0 0 1 11 0z" fill="currentColor"/><path d="M3 19.5h18M12 5v2.6M4.6 9.1l1.8 1.8M19.4 9.1l-1.8 1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    n:'<svg class="pi-ti" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15.5 3.2A8.8 8.8 0 1 0 20.8 15 7.2 7.2 0 0 1 15.5 3.2z" fill="currentColor"/></svg>'};
+  GI.a=GI.m;
+  function greet(nm){var d=new Date(),hr=d.getHours(),k=hr>=4&&hr<12?'m':hr>=12&&hr<17?'a':hr>=17&&hr<22?'e':'n',wd=d.getDay();
+    var h=k==='m'?'Good morning':k==='a'?'Good afternoon':k==='e'?'Good evening':'Still up';h+=nm?', '+nm:'';if(k==='n')h+='?';
+    var doy=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5),L=GL[k],sub=L[doy%L.length];
+    if(k==='m'&&wd===0)sub='Happy Sunday';else if(k==='m'&&wd===1)sub='New week, fresh start';else if(k!=='n'&&wd===5&&doy%2)sub='Happy Friday';
+    return {k:k,h:h,s:sub,ic:GI[k]}}
+  function words(t){return String(t).split(' ').map(function(w,i){return '<span class="pw" style="--i:'+i+'">'+esc(w)+'</span>'}).join(' ')}
+  window.mannaGreet=function(nm){var g=greet(nm);return g};
   function play(kind,onEnd){
     if(played||document.getElementById('prointro'))return false;played=true;
     var r=rm(),nm=first(),hr=new Date().getHours();
-    var gw=hr>=4&&hr<12?'Good morning':hr>=12&&hr<17?'Good afternoon':'Good evening';
-    var hi=kind==='open'?esc(gw+(nm?', '+nm:''))+'<span class="pi-sub">Welcome back to Manna Pro</span>':esc('You\'re all set'+(nm?', '+nm:''))+'<span class="pi-sub">Manna Pro is on for your account</span>';
+    var g=greet(nm);
+    var hi=kind==='open'?'<span class="pi-g">'+g.ic+words(g.h)+'</span><span class="pi-sub">'+esc(g.s)+'</span>':'<span class="pi-g">'+words('You\'re all set'+(nm?', '+nm:''))+'</span><span class="pi-sub">Manna Pro is on for your account</span>';
     var el=document.createElement('div');el.id='prointro';el.setAttribute('role','status');el.setAttribute('aria-live','polite');
     el.innerHTML='<div class="pi-stage"><div class="pi-hero"><span class="pi-ring"></span><span class="pi-ring r2"></span><div class="pi-fx">'+(r?'':flakes())+'</div>'
       +'<svg class="pi-logo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="url(#mpro-g)" fill-rule="evenodd" d="'+D+'"/></svg></div>'
-      +'<div class="pi-word">'+(typeof MPRO_HTML==='string'?MPRO_HTML:'<b>Manna Pro</b>')+'</div><p class="pi-hi">'+hi+'</p></div><p class="pi-skip">Tap to skip</p>';
+      +'<div class="pi-word">'+(typeof MPRO_HTML==='string'?MPRO_HTML:'<b>Manna Pro</b>')+'</div><p class="pi-hi">'+hi+'</p></div>';
     try{var thid=kind==='open'&&typeof currentTheme==='function'?currentTheme().id:'',thx=thid&&Object.prototype.hasOwnProperty.call(PITH,thid)?PITH[thid]:null;if(thx){var calm=r||root.classList.contains('rm')||root.classList.contains('lite');el.classList.add('pi-th','pi-'+thid);if(calm)el.classList.add('pi-calm');el.insertAdjacentHTML('afterbegin',thx(calm))}}catch(e){}
     document.body.appendChild(el);
     var done=false,t;
@@ -11562,8 +11581,8 @@ function spTheme(sp,rm){try{var id=currentTheme().id,art=SPART[id]||HEROART[id];
 (function(){var sp=document.getElementById('splash');if(!sp)return;var n=$('#sp-s');
   /* Version 165: the opening animation greets you by the time of day */
   var hr=new Date().getHours(),gw=hr>=4&&hr<12?'Good morning':hr>=12&&hr<17?'Good afternoon':'Good evening';
-  if(n)n.textContent=S.onboarded?gw+', '+(S.name||'friend'):'Welcome';
-  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,done=false,th=spTheme(sp,rm);
+  if(n){if(S.onboarded&&window.mannaGreet){var nm0=String(S.name||'').trim();nm0=nm0&&nm0!=='Friend'?nm0.split(/\s+/)[0]:'';var g0=mannaGreet(nm0);n.innerHTML='';var a0=document.createElement('span');a0.className='sp-gh';a0.textContent=g0.h;var b0=document.createElement('span');b0.className='sp-gs';b0.textContent=g0.s;n.appendChild(a0);n.appendChild(b0)}else n.textContent=S.onboarded?gw+', '+(S.name||'friend'):'Welcome'}
+  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,done=false,th=spTheme(sp,rm);try{var dE=document.documentElement;dE.classList.remove('sp-wait');if(!document.getElementById('prointro'))dE.classList.remove('sp-pro')}catch(e){}
   function end(){if(done)return;done=true;sp.classList.add('out');setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp)},900)}
   sp.addEventListener('click',end);setTimeout(end,rm?700:th?3000:2600)})();setInterval(tickClock,15000);setInterval(function(){try{yvSync()}catch(e){}},60000);
 
@@ -13870,4 +13889,82 @@ html[data-vtheme="veil"] body:not(#_) main a:not(.btn):not(.thbtn){color:#5FD6C4
 @keyframes psBlot{0%{opacity:1;transform:scale(.06)}100%{opacity:1;transform:scale(14)}}
 @keyframes psLeaf{0%{opacity:0;transform:scale(0)}100%{opacity:1;transform:scale(1)}}
 @keyframes psBeat{to{stroke-dashoffset:0}}
+</style>
+<style id="v1129">
+/* 1.1.29: no flash of the plain opening; it waits for the theme's own one */
+html.sp-wait #splash .sp-in,html.sp-wait #splash .sp-art,html.sp-pro #splash .sp-in,html.sp-pro #splash .sp-art{visibility:hidden;animation:spShowLate 0s linear 2.5s forwards}
+@keyframes spShowLate{to{visibility:visible}}
+html.sp-pro body #splash{background:radial-gradient(90% 60% at 50% 42%,color-mix(in srgb,var(--accent) 16%,var(--bg)) 0%,var(--bg) 72%)!important}
+html.sp-pro[data-vtheme="veil"] body #splash{background:repeating-linear-gradient(90deg,#5c0a11 0,#8e151d 2.6vw,#c92e28 5vw,#e04a3c 5.8vw,#b0222a 7.6vw,#5c0a11 10.5vw),#96121A!important}
+html.sp-pro[data-vtheme="stone"] body #splash{background:linear-gradient(180deg,color-mix(in srgb,var(--muted) 70%,var(--bg)),color-mix(in srgb,var(--muted) 45%,var(--bg)))!important}
+html.sp-pro[data-vtheme="sky"] body #splash{background:linear-gradient(180deg,#EEF4FB,#D6E4F3)!important}
+html.sp-pro[data-vtheme="paper"] body #splash,html.sp-pro[data-vtheme="ink"] body #splash{background:var(--paper,#EFE9DD)!important}
+/* greeting */
+#prointro .pi-hi{max-width:26ch;font:600 clamp(1.15rem,4.6vw,1.4rem)/1.3 var(--f-display,var(--f-body,system-ui));letter-spacing:.005em}
+#prointro .pi-g{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 .28em}
+#prointro .pi-ti{width:1.05em;height:1.05em;margin-right:.1em;color:var(--accent);flex:none}
+#prointro .pi-sub{margin-top:.45rem;font:500 .92rem/1.35 var(--f-body,system-ui);letter-spacing:.01em;opacity:.85}
+#prointro .pi-skip{display:none!important}
+#splash .sp-s .sp-gh{display:block;text-transform:none;letter-spacing:.01em;font:600 1.05rem/1.3 var(--f-body);color:var(--ink)}
+#splash .sp-s .sp-gs{display:block;margin-top:.3rem;text-transform:none;letter-spacing:.01em;font:500 .85rem/1.3 var(--f-body);color:var(--muted)}
+/* a soft light behind the logo for every scene */
+#prointro.pi-th .pi-hero::before{content:"";position:absolute;left:50%;top:52%;width:240%;aspect-ratio:1;margin:-120% 0 0 -120%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 30%,transparent),transparent);opacity:0;pointer-events:none}
+#prointro.pi-veil .pi-hero::before{background:radial-gradient(closest-side,rgba(220,55,45,.35),transparent)}
+#prointro .ps-bloom{background:radial-gradient(40% 30% at 50% 42%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 70%);opacity:0}
+/* rain on Veil */
+#prointro .ps-rain{z-index:1;transform:skewX(-14deg)}
+#prointro .ps-rain i{top:-20vh;left:var(--x);width:1.5px;height:var(--h);background:linear-gradient(180deg,rgba(200,220,255,0),rgba(200,220,255,.55))}
+/* second, slower ray layer */
+#prointro .ps-rays b{left:50%;top:42%;width:200vmax;height:200vmax;margin:-100vmax 0 0 -100vmax;background:repeating-conic-gradient(from 7deg,color-mix(in srgb,var(--accent) 14%,transparent) 0 2deg,transparent 2deg 11deg);-webkit-mask:radial-gradient(closest-side,#000 4%,transparent 34%);mask:radial-gradient(closest-side,#000 4%,transparent 34%)}
+#prointro .ps-sunrays::before,#prointro .ps-sunrays b{-webkit-mask:radial-gradient(closest-side,#000 10%,transparent 48%);mask:radial-gradient(closest-side,#000 10%,transparent 48%)}
+#prointro .ps-sunrays::before{background:repeating-conic-gradient(from 0deg,rgba(255,214,140,.22) 0 4deg,transparent 4deg 14deg)}
+#prointro .ps-skyrays{z-index:0}#prointro .ps-skyrays::before{background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.28) 0 4deg,transparent 4deg 14deg)}
+/* sunrise: a haze line on the horizon */
+#prointro .ps-sun i{left:-10%;right:-10%;top:calc(42% + 18vmin);height:16vh;background:radial-gradient(60% 50% at 50% 0,rgba(255,190,120,.45),transparent 70%)}
+/* still water: a drop first, then a shimmer below */
+#prointro .ps-rings b{left:50%;top:0;width:12px;height:16px;margin-left:-6px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--accent)}
+#prointro .ps-shimmer{top:55%;background:repeating-linear-gradient(180deg,transparent 0 9px,color-mix(in srgb,var(--accent) 12%,transparent) 9px 11px);-webkit-mask:linear-gradient(180deg,transparent,#000 30%,transparent);mask:linear-gradient(180deg,transparent,#000 30%,transparent);opacity:0}
+/* harvest dusk */
+#prointro .ps-dusk{background:linear-gradient(180deg,transparent 35%,rgba(233,170,90,.22));opacity:0}
+/* bursts: sparks, dust and ink splashes from the middle */
+#prointro .ps-spark i{left:50%;top:42%;width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);border-radius:50%;background:var(--pc);box-shadow:0 0 8px var(--pc)}
+#prointro .ps-dust{z-index:3}#prointro .ps-dust i{top:50%;left:50%;box-shadow:none;opacity:0}
+#prointro .ps-splat i{box-shadow:none}
+/* heartbeat rings on the logo */
+#prointro .ps-beatring i{left:50%;top:42%;width:34vmin;height:34vmin;margin:-17vmin 0 0 -17vmin;border-radius:50%;border:2px solid var(--accent)}
+/* page turn: shade on the turning page */
+#prointro .ps-sheet b::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.18));opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  #prointro.pi-th:not(.pi-calm) .pi-hero::before{animation:psHalo 1.4s cubic-bezier(.2,.7,.3,1) .5s both}
+  #prointro:not(.pi-calm) .pi-hi{animation:none!important}
+  #prointro:not(.pi-calm) .pi-hi .pw{display:inline-block;animation:piWord .55s cubic-bezier(.2,.8,.2,1) calc(1.05s + var(--i) * .08s) both}
+  #prointro:not(.pi-calm) .pi-hi .pi-ti{animation:piWord .55s cubic-bezier(.2,.8,.2,1) 1s both}
+  #prointro:not(.pi-calm) .pi-hi .pi-sub{animation:piRise .5s cubic-bezier(.2,.8,.2,1) 1.45s both}
+  #splash .sp-s .sp-gs{animation:sp-up .7s .9s cubic-bezier(.2,.8,.2,1) both}
+  #prointro .ps-bloom{animation:psFade 1.4s ease .4s both}
+  #prointro .ps-rain i{animation:psRain var(--t) linear var(--d) infinite}
+  #prointro .ps-rays b{animation:psRays2 2.6s ease-out both}
+  #prointro .ps-sun i{animation:psFade 1.6s ease .3s both}
+  #prointro .ps-rings b{animation:psDrop .4s cubic-bezier(.5,0,1,.6) both}
+  #prointro .ps-rings i{animation-delay:.4s}#prointro .ps-rings i:nth-child(3){animation-delay:.7s}#prointro .ps-rings i:nth-child(4){animation-delay:1s}#prointro .ps-rings i:nth-child(5){animation-delay:1.3s}
+  #prointro .ps-shimmer{animation:psShim 2.4s ease-in-out .4s both}
+  #prointro .ps-dusk{animation:psFade 1.6s ease both}
+  #prointro .ps-spark i{animation:psBurst .9s cubic-bezier(.2,.7,.3,1) calc(.55s + var(--d)) both}
+  #prointro .ps-spark.late i{animation-delay:calc(1.2s + var(--d))}
+  #prointro .ps-dust i{animation:psDust 1.1s cubic-bezier(.2,.7,.3,1) calc(.3s + var(--d)) both}
+  #prointro .ps-splat i{animation:psBurst .6s cubic-bezier(.2,.9,.3,1) calc(.38s + var(--d)) both}
+  #prointro .ps-beatring i{animation:psRing 1s cubic-bezier(.2,.6,.3,1) .45s both}
+  #prointro .ps-beatring i:nth-child(2){animation-delay:.95s}
+  #prointro .ps-sheet b::after{animation:psShade 1.1s ease .25s both}
+  #prointro .pd-stone b:first-child{animation:psDoorL 1.05s cubic-bezier(.7,0,.3,1) .3s both,psShake .3s linear .2s 1}
+}
+@keyframes piWord{0%{opacity:0;transform:translateY(8px);filter:blur(6px)}100%{opacity:1;transform:none;filter:none}}
+@keyframes psRain{0%{opacity:0;transform:translateY(0)}10%{opacity:1}100%{opacity:.6;transform:translateY(130vh)}}
+@keyframes psRays2{0%{opacity:0;transform:rotate(8deg) scale(.85)}45%{opacity:1}100%{opacity:.7;transform:rotate(-5deg) scale(1)}}
+@keyframes psShim{0%{opacity:0;transform:translateY(8px)}40%{opacity:1}100%{opacity:.6;transform:none}}
+@keyframes psBurst{0%{opacity:0;transform:translate(0,0) scale(.4)}25%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1)}}
+@keyframes psDust{0%{opacity:0;transform:translate(0,-50%)}25%{opacity:.8}100%{opacity:0;transform:translate(var(--dx),calc(var(--dy) * .6 + 30px))}}
+@keyframes psShade{0%{opacity:0}60%{opacity:1}100%{opacity:1}}
+@keyframes psShake{0%,100%{translate:0}25%{translate:-3px}75%{translate:3px}}
+@media (prefers-reduced-motion:reduce){html.sp-wait #splash .sp-in,html.sp-pro #splash .sp-in,html.sp-wait #splash .sp-art,html.sp-pro #splash .sp-art{animation:spShowLate 0s linear 2.5s forwards}}
 </style>
