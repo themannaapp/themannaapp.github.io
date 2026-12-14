@@ -3691,6 +3691,18 @@ html body:not(#_) #e-quick #l-voice.btn{background:color-mix(in srgb,var(--accen
 </main>
 <footer class="ld-foot"><div class="ld-w"><span id="ld-copy">© 2026 Morningfall Corp.</span><script>(function(){var e=document.getElementById('ld-copy');if(e)e.textContent='© '+new Date().getFullYear()+' Morningfall Corp.'})()</script><span><button type="button" data-act="landgo" data-k="ld-privacy">Privacy</button> · <button type="button" data-act="terms">Terms</button> · Support: <span class="ld-mail">themorningfallcorp@gmail.com</span></span></div></footer>
 </div>
+<style id="v1131-early">
+/* 1.1.31: read before the splash is drawn, so the plain opening never paints for Pro */
+html.sp-wait #splash .sp-in,html.sp-wait #splash .sp-art,html.sp-pro #splash .sp-in,html.sp-pro #splash .sp-art{visibility:hidden;animation:spShowLate 0s linear 2.5s forwards}
+@keyframes spShowLate{to{visibility:visible}}
+html.sp-pro body #splash{background:radial-gradient(90% 60% at 50% 42%,color-mix(in srgb,var(--accent) 16%,var(--bg)) 0%,var(--bg) 72%)!important}
+html.sp-pro[data-vtheme="veil"] body #splash{background:repeating-linear-gradient(90deg,#5c0a11 0,#8e151d 2.6vw,#c92e28 5vw,#e04a3c 5.8vw,#b0222a 7.6vw,#5c0a11 10.5vw),#96121A!important}
+html.sp-pro[data-vtheme="stone"] body #splash{background:linear-gradient(180deg,color-mix(in srgb,var(--muted) 70%,var(--bg)),color-mix(in srgb,var(--muted) 45%,var(--bg)))!important}
+html.sp-pro[data-vtheme="sky"] body #splash{background:linear-gradient(180deg,#EEF4FB,#D6E4F3)!important}
+html.sp-pro[data-vtheme="paper"] body #splash,html.sp-pro[data-vtheme="ink"] body #splash{background:var(--paper,#EFE9DD)!important}
+/* The Pro welcome stays clear until the last style block (v1131) has been read */
+#prointro:not(.out){opacity:var(--pi-ok,0)!important}
+</style>
 <div id="splash" aria-hidden="true"><div class="sp-in"><svg class="sp-ic" viewBox="0 0 48 48"><path fill="currentColor" fill-rule="evenodd" d="M13 40.5V27.6C8.4 25.9 5.6 22.3 5.6 18.1 5.6 11.7 11.7 7 19.1 7h9.8c7.4 0 13.5 4.7 13.5 11.1 0 4.2-2.8 7.8-7.4 9.5v12.9a3.5 3.5 0 0 1-3.5 3.5H16.5a3.5 3.5 0 0 1-3.5-3.5zM22.25 14.6a1.75 1.75 0 0 1 3.5 0v3.9h3.9a1.75 1.75 0 0 1 0 3.5h-3.9v9.4a1.75 1.75 0 0 1-3.5 0V22h-3.9a1.75 1.75 0 0 1 0-3.5h3.9z"/></svg><div class="sp-t">Manna</div><div class="sp-s" id="sp-s">Welcome</div></div></div>
     
 <div class="clockbar"><button type="button" class="ambbtn" id="amb-btn" data-act="ambtog" aria-pressed="true" aria-label="Turn background music off" title="Background music"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5.5l10-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></button><span class="clk" role="timer" aria-label="Current time"><span id="clk-time" class="clk-time"></span><span id="clk-date" class="clk-date"></span></span></div>
@@ -5181,6 +5193,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+  {v:256,name:'1.1.31',d:'Dec 14, 2026',t:'Cleaner Pro opening',s:['Your theme\'s opening now plays straight away, without the plain screen or the old blue and purple Pro welcome showing first.']},
   {v:255,name:'1.1.30',d:'Dec 14, 2026',t:'Small fixes',s:['Long workout and exercise names now wrap neatly on Today\'s workout, the live workout screen and the finish screen instead of running off the edge.','Number boxes show a Done key on the phone keyboard.','Scrolling with a mouse or trackpad no longer changes a number you\'re typing.','The offline notice and pop-up messages wrap on small phones instead of being cut off.','The quick buttons under the rings on Home fit on smaller phones.','Pressing and holding an icon no longer opens the phone\'s save-image menu.']},
   {v:254,name:'1.1.29',d:'Dec 14, 2026',t:'Smoother openings',s:['The plain opening screen no longer flashes for a moment before your theme\'s own opening.','Richer openings: rain on Veil, a drop before the ripples on Still, sparks on Vigil, dust from the stone doors, ink splashes, a double heartbeat and more.','Warmer greetings that change with the time of day, with a short line for the day. The "Tap to skip" text is gone.']},
   {v:253,name:'1.1.28',d:'Dec 14, 2026',t:'A welcome for every theme',s:['Manna Pro now opens with a scene that matches your theme: the sun rises on Dawn, ripples spread on Still, petals fall on Garden, wheat grows on Harvest, a candle lights on Vigil, stone doors open on Stone, clouds part on Sky, embers rise on Ember, a page turns on Paper, ink spreads on Ink, an olive wreath grows on Olive, a heartbeat runs on Fitness, and light shines on Devotion, Counsel and Grace.','Coach answers faster when the AI is busy: if the first two helpers are slow, a third one starts sooner instead of waiting for both to give up.']},
@@ -5685,7 +5698,7 @@ function onbInput(e){
     if(t===o||(t.closest&&t.closest('#onb-body'))){e.preventDefault();ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='255',APPNAME='1.1.30';
+var heroLast='',APPV='256',APPNAME='1.1.31';
 /* APPV is the build number (used for update checks). APPNAME is the version people see. Builds 222 and older were the beta. */
 function vName(n){n=+n;if(String(n)===String(APPV))return APPNAME;for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].v===n&&CHANGES[i].name)return CHANGES[i].name;return n&&n<=222?'Beta '+n:String(n)}
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'||id==='veil'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
@@ -11557,7 +11570,8 @@ function spTheme(sp,rm){try{var id=currentTheme().id,art=SPART[id]||HEROART[id];
     var done=false,t;
     function end(){if(done)return;done=true;clearTimeout(t);document.removeEventListener('keydown',end,true);el.classList.add('out');if(onEnd)try{onEnd()}catch(e){}setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},500)}
     el.addEventListener('click',end);document.addEventListener('keydown',end,true);
-    t=setTimeout(end,r?1100:2500);
+    /* 1.1.31: count the 2.5 s from when the page has been read, so the theme's opening plays in full */
+    var go=function(){if(!done)t=setTimeout(end,r?1100:2500)};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
     if(kind!=='open'&&!r&&navigator.vibrate)try{setTimeout(function(){navigator.vibrate(14)},470)}catch(e){}
     return true;
   }
@@ -13987,3 +14001,6 @@ document.addEventListener('focusin',function(e){var t=e.target;if(t&&t.tagName==
 document.addEventListener('wheel',function(e){var t=e.target;if(t&&t.tagName==='INPUT'&&t.type==='number'&&document.activeElement===t)t.blur()},{passive:true,capture:true});
 }catch(e){}})();
 </script>
+<style id="v1131">/* 1.1.31: every style is read, so the Pro welcome can show */
+:root{--pi-ok:1}
+</style>
