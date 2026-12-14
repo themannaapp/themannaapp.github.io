@@ -48,6 +48,12 @@ test('both quick models fail: the strong model is the last try', async () => {
   assert.equal(JSON.parse(out).m, 'c-strong'); assert.equal(calls.length, 3);
 });
 
+test('first two models slow: the third joins after two hedge times and wins', async () => {
+  const calls = []; globalThis.fetch = fakeFetch({ 'a-first': { never: true }, 'b-quick': { never: true }, 'c-strong': { ms: 20 } }, calls);
+  const t0 = Date.now(); const out = await _askGemini('k', 'hi', null, opt); const ms = Date.now() - t0;
+  assert.equal(JSON.parse(out).m, 'c-strong'); assert.ok(ms < 450, 'took ' + ms); assert.deepEqual(calls.map(c => c.model), SMART);
+});
+
 test('a bad key stops at once', async () => {
   const calls = []; globalThis.fetch = fakeFetch({ 'a-first': { status: 403, ms: 5 } }, calls);
   await assert.rejects(_askGemini('k', 'hi', null, opt), e => e.status === 403); assert.equal(calls.length, 1);
@@ -56,8 +62,8 @@ test('a bad key stops at once', async () => {
 test('everything times out: gives up well before a minute (scaled)', async () => {
   const calls = []; globalThis.fetch = fakeFetch({ 'a-first': { never: true }, 'b-quick': { never: true }, 'c-strong': { never: true } }, calls);
   const t0 = Date.now(); await assert.rejects(_askGemini('k', 'hi', null, opt)); const ms = Date.now() - t0;
-  // first + hedge + backup timeout, then the last try: about 150 + 600 + 600
-  assert.ok(ms < 1500, 'took ' + ms);
+  // the last model starts after two hedge times, then times out: about 150 + 150 + 600
+  assert.ok(ms < 1100, 'took ' + ms);
 });
 
 test('food and other calls keep the old one-at-a-time order', async () => {
