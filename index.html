@@ -4290,7 +4290,8 @@ var THEMES=[
  {id:'ember',name:'Ember',mood:'Zeal and refining',sw:'#F2A66B'},
  {id:'fitness',name:'Fitness',mood:'Black and green, like Apple Fitness',sw:'#30D158'},
  {id:'paper',name:'Paper',mood:'Warm cream paper and ink, always light',sw:'#E1DACB'},
- {id:'ink',name:'Ink',mood:'Deep ink and soft paper, always dark',sw:'#2A2826'}
+ {id:'ink',name:'Ink',mood:'Deep ink and soft paper, always dark',sw:'#2A2826'},
+ {id:'veil',name:'Veil',mood:'A torn red curtain and a stormy London night',sw:'#DC372D'}
 ];
 var REFMAP={
  'matthew 7:24':'counsel','matthew 7:24-25':'counsel','proverbs 3:5-6':'counsel','proverbs 3:5':'counsel','psalm 119:105':'counsel','james 1:5':'counsel','jeremiah 29:11':'counsel','proverbs 16:3':'counsel',
@@ -5180,6 +5181,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+  {v:251,name:'1.1.26',d:'Dec 14, 2026',t:'New theme: Veil',s:['New theme, Veil: a torn red curtain opening on a stormy London night, with crimson buttons and teal highlights.','The picture sits behind every page, darkened so your words stay easy to read. Pick it in Themes or in Settings, Look.']},
   {v:250,name:'1.1.25',d:'Dec 13, 2026',t:'Quick fix',s:['Fixed: some style text showed at the top of Home after the last update. The tidier Settings layout now shows as it should.']},
   {v:249,name:'1.1.24',d:'Dec 13, 2026',t:'Tidier menus',s:['Settings is sorted so each page holds what its name says: Reminders are on You, Extras sit with Home cards on Look, and Connected apps are on Data.','Sound has its own card on Look, so Appearance is shorter.','Switches in Settings sit in neat rows with thin lines between them.','Delete data sits on its own at the bottom of Your data, away from Copy my data.','About now reads Updates, Home Screen, Feedback, Version log, then Credits.','The ••• menu on a friend puts a line between Remove friend and Block or Report.']},
   {v:248,name:'1.1.23',d:'Dec 13, 2026',t:'Clearer history',s:['The Year view in workout history shows your average per month, which matches its monthly bars, instead of a daily average that was often under a minute.','Workout history totals are written the same way everywhere, like 1 h 30 min.','If the Bible can\'t load on Faith, Manna says so and offers Try again, instead of showing Opening the Bible forever.','The starting water goal is 1,900 mL in metric, the same in Settings, on Drink and in the checklist. A goal you type in mL, like 2,000, now stays exactly that.']},
@@ -5679,10 +5681,10 @@ function onbInput(e){
     if(t===o||(t.closest&&t.closest('#onb-body'))){e.preventDefault();ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='250',APPNAME='1.1.25';
+var heroLast='',APPV='251',APPNAME='1.1.26';
 /* APPV is the build number (used for update checks). APPNAME is the version people see. Builds 222 and older were the beta. */
 function vName(n){n=+n;if(String(n)===String(APPV))return APPNAME;for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].v===n&&CHANGES[i].name)return CHANGES[i].name;return n&&n<=222?'Beta '+n:String(n)}
-function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
+function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'||id==='veil'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
 function renderToday(){
   renderHeroArt();
   var T=targets(),tot=totals(),rd=readiness(),fl=flags();
@@ -11628,7 +11630,7 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)try{
 function isFreeW(w){return !!(w&&(w.free||(w.ex&&w.ex.length&&w.ex.every(function(e){return /^open time$/i.test(String(e&&e[1]||'').trim())}))))}
 function isFreeH(x){if(!x)return false;if(x.free)return true;try{if(x.wid&&isFreeW(wById(x.wid)))return true}catch(e){}var L=x.log||[];return L.length>0&&L.every(function(l){return /^(freestyle basketball|shooting practice|pickup basketball|freestyle training)$/.test(String(l&&l.n||'').toLowerCase())})}
 /* 1.1.13: theme picker swatches show each theme's own glow and second colour */
-function thPv(t){var P={devotion:['#52101A','#F2B66D'],dawn:['#4A3014','#FF9F5A'],still:['#0F3D44','#7FE3D3'],garden:['#2F3F22','#A6E070'],counsel:['#1E2650','#8EA0FF'],harvest:['#5A2A14','#FFB35C'],grace:['#4A1F36','#FF9EC2'],vigil:['#2B1F4D','#B59BFF'],stone:['#2E343B','#9FC0D6'],olive:['#3A3A1E','#E8D56A'],sky:['#17375E','#7CC8FF'],ember:['#2E1A12','#FF6A3D'],fitness:['#000000','#64D2FF'],paper:['#E8E2D4','#B9A88E'],ink:['#121110','#4A4640']},p=t&&P[t.id];
+function thPv(t){if(t&&t.id==='veil')return 'linear-gradient(180deg,rgba(20,28,40,0) 55%,rgba(20,28,40,.55)),url(img/veil-th.webp) center 32%/cover no-repeat,#141C28';var P={devotion:['#52101A','#F2B66D'],dawn:['#4A3014','#FF9F5A'],still:['#0F3D44','#7FE3D3'],garden:['#2F3F22','#A6E070'],counsel:['#1E2650','#8EA0FF'],harvest:['#5A2A14','#FFB35C'],grace:['#4A1F36','#FF9EC2'],vigil:['#2B1F4D','#B59BFF'],stone:['#2E343B','#9FC0D6'],olive:['#3A3A1E','#E8D56A'],sky:['#17375E','#7CC8FF'],ember:['#2E1A12','#FF6A3D'],fitness:['#000000','#64D2FF'],paper:['#E8E2D4','#B9A88E'],ink:['#121110','#4A4640']},p=t&&P[t.id];
   return p?'radial-gradient(circle at 72% 30%,'+t.sw+' 0 20%,transparent 21%),linear-gradient(145deg,'+p[1]+' -10%,'+p[0]+' 62%)':(t&&t.sw)}
 
 })();
@@ -13666,4 +13668,19 @@ html body:not(#_) #v-settings .row.sdz>.small{flex:1 1 10rem}
 /* Friend ••• menu: a line between Remove friend and Block or Report */
 html body:not(#_) .frmenu>button:not(.frbad)+button.frbad{position:relative;margin-top:.55rem}
 html body:not(#_) .frmenu>button:not(.frbad)+button.frbad::before{content:"";position:absolute;left:.6rem;right:.6rem;top:-.3rem;height:1px;background:var(--line)}
+</style>
+<style id="v1126">
+/* 1.1.26: Veil theme. Crimson curtain, stormy slate sky, teal window light, stone grey */
+[data-vtheme="veil"]{color-scheme:dark;--bg:#141C28;--surface:#1F2939;--ink:#F3EEEC;--muted:#B4BDCC;--line:#3A4558;--accent:#DC372D;--accent-ink:#FFFFFF;--accent-soft:#4A1A22;--ok:#7FE0CF;--ok-soft:#173A3A;--warn:#F4CF8B;--warn-soft:#4A3A16;--crit:#FFB4AC;--crit-soft:#5E161C;--paper:#96121A;--paper-ink:#FBEDEA;--heart:#5E0C12;--glow1:rgba(60,200,180,.16);--glow2:rgba(0,0,0,.32);--hero-glow:rgba(220,55,45,.34);--glass:rgba(255,255,255,.07);--field:rgba(255,255,255,.08);--tabbar:#161E2B;--paper-line:rgba(255,255,255,.22);--paper-muted:#F2BDB6;--grain:none}
+html[data-vtheme="veil"]{--muted:#B4BDCC;--t-a2:#3CC8B4;--t-g1:rgba(60,200,180,.12);--t-g2:rgba(150,18,26,.28);--t-bgb:#0E141D}
+/* the wallpaper behind every page, darker toward the bottom so text stays readable */
+html[data-vtheme="veil"]:not(.toon)::before{background:linear-gradient(180deg,rgba(20,28,40,.34) 0%,rgba(20,28,40,.62) 40%,rgba(14,20,29,.9) 100%),url(img/veil-bg.webp) center top/cover no-repeat,#141C28}
+html.rm[data-vtheme="veil"]:not(.toon)::before,html.lite[data-vtheme="veil"]:not(.toon)::before{background:linear-gradient(180deg,rgba(20,28,40,.5),rgba(14,20,29,.92)),url(img/veil-bg.webp) center top/cover no-repeat,#141C28}
+/* cards: edged in stone grey */
+html[data-vtheme="veil"]:not(.toon) body:not(#_) main .card{border-color:#45464E!important}
+html[data-vtheme="veil"] body:not(#_) #tabs{background:rgba(22,30,43,.92)}
+/* the theme preview on Themes shows the picture too */
+html body:not(#_) .tp[data-vtheme="veil"]{background:linear-gradient(180deg,rgba(20,28,40,.3),rgba(14,20,29,.78)),url(img/veil-th.webp) center 30%/cover no-repeat,#141C28!important}
+/* links and small highlights in teal window light */
+html[data-vtheme="veil"] body:not(#_) main a:not(.btn):not(.thbtn){color:#5FD6C4}
 </style>
