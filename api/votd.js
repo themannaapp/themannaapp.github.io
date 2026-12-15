@@ -101,7 +101,7 @@ export default async function handler(req, res) {
     if (!ref) throw new Error('YouVersion did not give a verse (' + tries.join('; ') + ')');
     res.setHeader('Cache-Control', 's-maxage=21600, stale-while-revalidate=86400');
     res.setHeader('Access-Control-Allow-Origin', '*');
-    res.status(200).json({ ref, date: want, via: tries.length ? 'backup' : 'page' });
+    res.status(200).json(Object.assign({ ref, date: want, via: tries.length ? 'backup' : 'page' }, req.query && req.query.debug ? { tries } : {}));
   } catch (e) {
     res.setHeader('Cache-Control', 'no-store');
     res.setHeader('Access-Control-Allow-Origin', '*');
