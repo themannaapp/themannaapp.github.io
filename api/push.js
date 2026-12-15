@@ -85,78 +85,126 @@ function rest(env, path, opt = {}) {
   return fetch(env.url + '/rest/v1/' + path, { ...opt, headers: h, signal: AbortSignal.timeout(8000) });
 }
 
-// Five messages for each kind of reminder. One is picked at random each time.
+// 1.1.33: many more lines for each reminder, some only on certain days, a few that use the person's first name.
+// The pick turns over each day, so the same line doesn't come twice in a row. {n} becomes ", Name" or nothing.
 const MSGS = {
   verse: { url: '/#scripture', list: [
-    ['Good morning ☀️', 'Your verse for today is ready. Take a minute with it before the day starts.'],
-    ['A word for today 📖', 'Start the day with God’s Word. Today’s verse is waiting for you in Manna.'],
-    ['Rise and shine 🌅', '“This is the day the Lord has made.” Open today’s verse and carry it with you.'],
+    ['Good morning{n} ☀️', 'Your verse for today is ready. Take a minute with it before the day starts.'],
+    ['A word for today 📖', 'Start the day with God’s Word. Today’s verse is waiting for you.'],
+    ['Rise and shine{n} 🌅', '“This is the day the Lord has made.” Open today’s verse and carry it with you.'],
     ['Before the rush begins 🙏', 'One verse, one minute, one quiet breath. Your verse of the day is here.'],
-    ['Fresh manna this morning 🍞', 'His mercies are new every morning. Come read today’s verse.'],
-  ] },
+    ['Fresh manna this morning 🍞', 'His mercies are new every morning. Come and read today’s verse.'],
+    ['Something to hold onto today ✨', 'Read today’s verse now and see where it shows up later.'],
+    ['Quiet minute{n}? 🕊️', 'Today’s verse is short. Read it slowly, twice.'],
+    ['Your daily bread 📜', 'Man shall not live by bread alone. Today’s verse is ready.'],
+  ], days: {
+    0: [['Sunday morning 🙏', 'Rest and worship. Start with today’s verse.']],
+    1: [['New week, same faithful God 🌄', 'Start Monday with today’s verse.']],
+    5: [['Made it to Friday{n} 🙌', 'Give thanks for the week. Today’s verse is ready.']],
+  } },
   breakfast: { url: '/#eat', list: [
-    ['Breakfast time 🍳', 'Fuel up for the day, then log it in Manna so your targets stay on track.'],
-    ['Good morning, hungry? 🥣', 'What’s for breakfast? Type it, say it or snap it and Manna does the rest.'],
-    ['Start strong 💪', 'A good breakfast sets up the whole day. Don’t forget to log it.'],
-    ['First meal of the day ☕', 'Eating now? Add it to today’s log in a few seconds.'],
-    ['Breakfast check-in 🍓', 'Give thanks, eat well, and log your breakfast in Manna.'],
-  ] },
+    ['Breakfast time 🍳', 'Fuel up, then add it to Manna so today’s targets stay right.'],
+    ['Morning{n}. Hungry? 🥣', 'Type it, say it or snap it, and Manna does the rest.'],
+    ['Start strong 💪', 'A good breakfast sets up the whole day. Log it when you’re done.'],
+    ['First meal of the day ☕', 'Eating now? It takes a few seconds to log.'],
+    ['Breakfast check-in 🍓', 'Give thanks, eat well, and pop it in your log.'],
+    ['Same as yesterday? 🔁', 'Eat the same again is one tap on the Eat page.'],
+    ['Coffee counts too ☕', 'Milk and sugar add up. Log the cup with your breakfast.'],
+  ], days: {
+    6: [['Slow Saturday breakfast 🥞', 'Enjoy it. Log it whenever you’re ready.']],
+    0: [['Sunday breakfast 🍳', 'Eat well before the day gets busy, then log it.']],
+  } },
   lunch: { url: '/#eat', list: [
-    ['Lunch time 🥗', 'Take a proper break and refuel. Log your lunch when you’re done.'],
-    ['Midday refuel 🍽️', 'Halfway through the day. What’s for lunch? Add it to Manna.'],
-    ['Time to eat 🥪', 'Your body has been working hard. Grab lunch and log it in a tap.'],
-    ['Lunch break 🌯', 'Step away for a minute, eat something good, and keep your log up to date.'],
-    ['Don’t skip lunch 🍲', 'Steady energy for the afternoon starts now. Log what you eat.'],
-  ] },
+    ['Lunch time 🥗', 'Take a proper break and refuel. Log your lunch after.'],
+    ['Midday refuel 🍽️', 'Halfway through the day. What’s for lunch?'],
+    ['Time to eat{n} 🥪', 'You’ve been busy all morning. Grab lunch and log it in a tap.'],
+    ['Lunch break 🌯', 'Step away for a few minutes, eat something good, and keep your log up to date.'],
+    ['Don’t skip lunch 🍲', 'Steady energy for the afternoon starts now.'],
+    ['Protein check 🍗', 'Lunch is a good time to catch up on protein. See what you still need.'],
+    ['One of your saved meals? 🍱', 'Your meals are one tap away on the Eat page.'],
+  ], days: {
+    1: [['Monday lunch 🥗', 'Set the tone for the week. Log what you eat.']],
+    5: [['Friday lunch 🌮', 'Treat or not, log it and keep your week honest.']],
+  } },
   dinner: { url: '/#eat', list: [
-    ['Dinner time 🍝', 'Sit down, slow down and enjoy it. Log your dinner in Manna after.'],
-    ['What’s for dinner? 🍛', 'Type it, say it or snap a photo, and your day’s totals update straight away.'],
-    ['Evening meal 🥘', 'See how much protein you still need today before you plate up.'],
-    ['Time to refuel 🍗', 'Dinner is a great chance to hit your targets. Check Manna, then eat well.'],
+    ['Dinner time 🍝', 'Sit down, slow down and enjoy it. Log it after.'],
+    ['What’s for dinner{n}? 🍛', 'Type it, say it or snap a photo, and your totals update straight away.'],
+    ['Evening meal 🥘', 'See how much protein you still need before you plate up.'],
+    ['Time to refuel 🍗', 'Dinner is a good chance to land your targets. Check Manna, then eat well.'],
     ['Dinner check-in 🌙', 'Give thanks for the meal, then add it to today’s log.'],
-  ] },
+    ['Cooking tonight? 🔪', 'Save a recipe once and log it in one tap next time.'],
+    ['Eating out? 🍽️', 'Snap the menu or your plate. Manna works out the rest.'],
+  ], days: {
+    5: [['Friday night 🍕', 'Enjoy dinner. Logging it keeps your weekend view right.']],
+    0: [['Sunday dinner 🍗', 'A good end to the week. Log it and rest.']],
+  } },
   log: { url: '/#eat', list: [
-    ['How did today go? ✍️', 'Log what you ate and any workout, so your streak and targets stay right.'],
-    ['Wrap up your day 🌙', 'A quick check: is everything you ate and did today in Manna?'],
-    ['Day’s almost done ✨', 'Add anything you missed today. It only takes a minute.'],
+    ['How did today go{n}? ✍️', 'Log what you ate and any workout, so your streak and targets stay right.'],
+    ['Wrap up your day 🌙', 'Quick check: is everything you ate and did today in Manna?'],
+    ['Day’s almost done ✨', 'Add anything you missed. It only takes a minute.'],
     ['Keep your streak going 🔥', 'Did you train today? Log it before bed so it counts.'],
     ['End the day well 🙏', 'Finish your log, then rest. Tomorrow is a fresh start.'],
-  ] },
+    ['Snacks count too 🍪', 'Anything since dinner? Add it now so tomorrow starts clean.'],
+    ['Water before bed? 💧', 'Top up your water count if you drank more than you logged.'],
+  ], days: {
+    0: [['Week’s done 🙌', 'Finish today’s log and see how your week went in History.']],
+    4: [['Nearly the weekend ✨', 'Finish today’s log while it’s fresh.']],
+  } },
   water: { url: '/#drink', list: [
     ['Water break 💧', 'Have a glass of water and tap it into Manna.'],
-    ['Stay topped up 🥤', 'A few sips now keeps the afternoon slump away. Log your water.'],
-    ['Thirsty? 💦', 'Your water bottle in Manna is waiting to be filled.'],
+    ['Stay topped up 🥤', 'A few sips now keeps the afternoon slump away.'],
+    ['Thirsty{n}? 💦', 'Your water count is waiting to be filled.'],
     ['Hydration check 🫗', 'How much water so far today? Add a glass in a tap.'],
-    ['Drink up 🌊', 'Your body is mostly water. Top it up and log it.'],
+    ['Drink up 🌊', 'Top up and log it. Your body will thank you.'],
+    ['Glass of water? 🥛', 'Pour one now, before you forget again.'],
+    ['Feeling tired? 💧', 'Sometimes it’s just thirst. Have a glass of water.'],
   ] },
   workout: { url: '/#workouts', list: [] },
 };
 const SLOTS = Object.keys(MSGS);
 // Workout reminder: says what today's workout is. On a rest day it sends nothing.
 const WORK = [
-  ['Workout day 💪', 'Today: {w}. Your workout is ready in Manna when you are.'],
+  ['Workout day{n} 💪', 'Today: {w}. It’s ready in Manna when you are.'],
   ['Time to train 🏋️', '{w} is on your schedule today. Let’s get it done.'],
   ['You’ve got this 🔥', 'Today’s plan is {w}. Open Manna and start when you’re ready.'],
   ['Move today 🏃', '{w} is waiting for you. Even a short session counts.'],
   ['Strong body, strong spirit 🙏', 'It’s {w} today. Show up and give it your best.'],
+  ['{d} means {w} 📅', 'It’s on your schedule. Your streak is counting on you.'],
+  ['One session at a time{n} 🧱', '{w} today. Start with the first set.'],
 ];
+const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 function cleanPrefs(p) {
   const o = {};
   for (const k of SLOTS) { const t = p && p[k]; o[k] = hhmm(t) === null ? null : t; }
   // Today's workouts, Monday first: a name, or null on a rest day.
   o.plan = Array.isArray(p && p.plan) ? p.plan.slice(0, 7).map(x => (typeof x === 'string' && x.trim() ? x.trim().slice(0, 40) : null)) : null;
   o.friends = !(p && p.friends === false);
+  // 1.1.33: first name for a friendlier hello. Letters, spaces, ' and - only.
+  const nm = p && typeof p.name === 'string' ? p.name.trim().split(/\s+/)[0].replace(/[^\p{L}'\-]/gu, '').slice(0, 20) : '';
+  o.name = nm || null;
   return o;
 }
-const rnd = a => a[Math.floor(Math.random() * a.length)];
+// The day number since 1970, so each day lands on a different line.
+const dayNo = d => Math.floor(Date.parse(d + 'T12:00:00Z') / 864e5) || 0;
+function turn(list, now, salt) { return list[(dayNo(now.day) * 3 + salt) % list.length]; }
+function fill(x, pr, w, now) {
+  const n = pr && pr.name ? ', ' + pr.name : '';
+  const f = t => t.replace('{n}', n).replace('{w}', w || '').replace('{d}', DAYS[now.dow] || 'Today');
+  return [f(x[0]), f(x[1])];
+}
 function pick(slot, pr, now) {
+  const salt = SLOTS.indexOf(slot);
   if (slot === 'workout') {
     const w = pr && Array.isArray(pr.plan) ? pr.plan[now.dow] : null;
     if (!w) return null;
-    const x = rnd(WORK);
-    return { title: x[0], body: x[1].replace('{w}', w), url: '/#workouts', tag: 'manna-workout' };
+    const x = fill(turn(WORK, now, salt), pr, w, now);
+    return { title: x[0], body: x[1], url: '/#workouts', tag: 'manna-workout' };
   }
-  const m = MSGS[slot], x = rnd(m.list); return { title: x[0], body: x[1], url: m.url, tag: 'manna-' + slot };
+  const m = MSGS[slot], extra = (m.days && m.days[(now.dow + 1) % 7]) || [];
+  // on a day with its own line, use it every other week so it stays special
+  const useDay = extra.length && Math.floor(dayNo(now.day) / 7) % 2 === 0;
+  const x = fill(useDay ? extra[0] : turn(m.list, now, salt), pr, '', now);
+  return { title: x[0], body: x[1], url: m.url, tag: 'manna-' + slot };
 }
 
 // The time and date where this person is.
@@ -211,7 +259,7 @@ async function tick(env, v, res) {
 
 
 // Friend activity: sent the moment it happens, to the other person's phones.
-//   POST /api/push {notify: {kind: 'request' | 'accept' | 'cheer', to: username, cheer: 'pray' | 'strong' | 'fire'}}
+//   POST /api/push {notify: {kind: 'request' | 'accept' | 'cheer' | 'tag' | 'dm', to: username, cheer: 'pray' | 'strong' | 'fire'}}
 // The server checks in the database that it really happened before sending, so it cannot be used to spam.
 const CHEERS = { pray: ['🙏', 'is praying for you'], strong: ['💪', 'says stay strong'], fire: ['🔥', 'says you’re on fire'] };
 async function one(env, path) { const r = await rest(env, path); if (!r.ok) return null; const j = await r.json().catch(() => []); return j[0] || null; }
@@ -220,7 +268,7 @@ async function notify(env, v, req, body, res) {
   const user = token ? await getUser(env, token).catch(() => null) : null;
   if (!user) return res.status(401).json({ ok: false, code: 'signin' });
   const n = body.notify || {}, kind = String(n.kind || ''), to = String(n.to || '').toLowerCase().replace(/^@/, '');
-  if (!/^[a-z0-9_]{3,20}$/.test(to) || !['request', 'accept', 'cheer'].includes(kind)) return res.status(400).json({ ok: false });
+  if (!/^[a-z0-9_]{3,20}$/.test(to) || !['request', 'accept', 'cheer', 'tag', 'dm'].includes(kind)) return res.status(400).json({ ok: false });
   const me = await one(env, 'handles?select=id,username,display&id=eq.' + user.id);
   const them = await one(env, 'handles?select=id,username&username=eq.' + to);
   if (!me || !them || me.id === them.id) return res.status(200).json({ ok: true, sent: 0 });
@@ -233,6 +281,21 @@ async function notify(env, v, req, body, res) {
   else if (kind === 'cheer' && f && f.status === 'accepted' && CHEERS[n.cheer]) {
     const c = await one(env, 'cheers?select=id,created_at&from_id=eq.' + me.id + '&to_id=eq.' + them.id + '&kind=eq.' + n.cheer + '&order=created_at.desc&limit=1');
     if (c && Date.now() - new Date(c.created_at).getTime() < 10 * 60 * 1000) msg = { title: CHEERS[n.cheer][0] + ' ' + who, body: who + ' ' + CHEERS[n.cheer][1] + '.', url: '/#friends', tag: 'manna-cheer-' + me.username + '-' + n.cheer };
+  }
+  else if (kind === 'tag' && f && f.status === 'accepted') {
+    // 1.1.33: only for a tag this person really sent in the last 10 minutes, still waiting for an answer
+    const t = await one(env, 'workout_tags?select=id,payload,created_at&from_id=eq.' + me.id + '&to_id=eq.' + them.id + '&status=eq.pending&order=created_at.desc&limit=1');
+    if (t && Date.now() - new Date(t.created_at).getTime() < 10 * 60 * 1000) {
+      const wn = t.payload && typeof t.payload.n === 'string' ? t.payload.n.trim().slice(0, 40) : '';
+      msg = { title: 'You worked out together 💪', body: who + ' logged ' + (wn ? wn : 'a workout') + ' with you. Add it to your history?', url: '/#today', tag: 'manna-tag-' + t.id };
+    }
+  }
+  else if (kind === 'dm' && f && f.status === 'accepted') {
+    const m = await one(env, 'dms?select=id,body,created_at,read_at&from_id=eq.' + me.id + '&to_id=eq.' + them.id + '&order=id.desc&limit=1');
+    if (m && !m.read_at && Date.now() - new Date(m.created_at).getTime() < 2 * 60 * 1000) {
+      const b = String(m.body || '').replace(/\s+/g, ' ').trim();
+      msg = { title: (me.display && me.display.trim() ? me.display.trim().slice(0, 30) : '@' + me.username) + ' 💬', body: b.length > 90 ? b.slice(0, 89) + '…' : b, url: '/#friends', tag: 'manna-dm-' + me.username };
+    }
   }
   if (!msg) return res.status(200).json({ ok: true, sent: 0 });
   const r = await rest(env, 'push_subs?select=endpoint,sub,prefs&user_id=eq.' + them.id);
