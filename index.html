@@ -3,12 +3,12 @@
 <script>
 var API=/\.github\.io$/i.test(location.hostname)?'https://themannaapp.vercel.app':'';
 /* Style and font before first paint, so the page doesn't flash */try{var pp0=JSON.parse(localStorage.getItem('manna.prefs.v1')||'{}')||{},st0=false,f0=pp0.fontPicked&&pp0.font!=='clean'?pp0.font:(st0?'toon':'classic');if(st0)document.documentElement.classList.add('toon');if(f0==='classic')document.documentElement.classList.add('fclassic')}catch(e){}try{var sa0=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);if(location.hash==='#welcome'||(!pp0.onboarded&&!sa0&&!localStorage.getItem('manna.landed')))document.documentElement.classList.add('landing')}catch(e){}
-/* Email sign-in links */try{var hh=location.hash||'';if(/(^#|&)(access_token|error_description)=/.test(hh)){var q={};hh.slice(1).split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0)q[decodeURIComponent(kv.slice(0,i))]=decodeURIComponent(kv.slice(i+1).replace(/\+/g,' '))});localStorage.setItem('manna.auth.pending',JSON.stringify({access_token:q.access_token,refresh_token:q.refresh_token,expires_in:q.expires_in,type:q.type,error:q.error_description}));history.replaceState(null,'',location.pathname+location.search+'#settings')}}catch(e){}/* Apply the last-used theme before first paint so the default red never flashes */var de=document.documentElement;var dk0=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'ink':'paper';de.setAttribute('data-vtheme',dk0);try{var mt=JSON.parse(localStorage.getItem('manna.theme.v1')||'null');if(mt&&/^[a-z]+$/.test(mt.id)){if(mt.id==='linen'||mt.id==='plain')mt.id=dk0;de.setAttribute('data-vtheme',mt.id);var fsx=innerWidth<=860?mt.fsP:mt.fsD;if(fsx||mt.fs)de.style.fontSize=(fsx||mt.fs)+'px';if(mt.hc)de.classList.add('hc');if(mt.rm)de.classList.add('rm');if(mt.ng)de.classList.add('noglass')}}catch(e){}/* 1.1.29: hide the plain opening until the theme's own one is ready, so it never flashes */try{if(localStorage.getItem('manna.pro.v1')==='1'&&localStorage.getItem('manna.auth.v1'))de.classList.add('sp-pro');else de.classList.add('sp-wait')}catch(e){}try{var nv=navigator,lvs=localStorage.getItem('manna.lite.v1')||'',gfx=localStorage.getItem('manna.gfx.v1')||'auto',slowHint=!!((nv.connection&&nv.connection.saveData)||(nv.deviceMemory&&nv.deviceMemory<=2)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=2)||(window.matchMedia&&matchMedia('(prefers-reduced-transparency: reduce)').matches)),midHint=!!((nv.deviceMemory&&nv.deviceMemory<=4)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=4)),lite=gfx==='low'||(gfx==='auto'&&(lvs==='1'||(lvs.indexOf('0')!==0&&slowHint)));if(lite)de.classList.add('lite');else if(gfx==='med'||(gfx==='auto'&&lvs.indexOf('0')!==0&&midHint))de.classList.add('gfx-med')}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Manna</title><meta name="description" content="Manna is a free food, calorie and workout tracker with personalized targets and a daily Bible verse."><link rel="canonical" href="https://manna-beta-five.vercel.app/"><meta name="theme-color" content="#ffffff">
+/* Email sign-in links */try{var hh=location.hash||'';if(/(^#|&)(access_token|error_description)=/.test(hh)){var q={};hh.slice(1).split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0)q[decodeURIComponent(kv.slice(0,i))]=decodeURIComponent(kv.slice(i+1).replace(/\+/g,' '))});localStorage.setItem('manna.auth.pending',JSON.stringify({access_token:q.access_token,refresh_token:q.refresh_token,expires_in:q.expires_in,type:q.type,error:q.error_description}));history.replaceState(null,'',location.pathname+location.search+'#settings')}}catch(e){}/* Apply the last-used theme before first paint so the default red never flashes */var de=document.documentElement;var dk0=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'ink':'paper';de.setAttribute('data-vtheme',dk0);try{var mt=JSON.parse(localStorage.getItem('manna.theme.v1')||'null');if(mt&&/^[a-z]+$/.test(mt.id)){if(mt.id==='linen'||mt.id==='plain')mt.id=dk0;de.setAttribute('data-vtheme',mt.id);var fsx=innerWidth<=860?mt.fsP:mt.fsD;if(fsx||mt.fs)de.style.fontSize=(fsx||mt.fs)+'px';if(mt.hc)de.classList.add('hc');if(mt.rm)de.classList.add('rm');if(mt.ng)de.classList.add('noglass')}}catch(e){}/* 1.1.29: hide the plain opening until the theme's own one is ready, so it never flashes */try{if(localStorage.getItem('manna.pro.v1')==='1'&&localStorage.getItem('manna.auth.v1'))de.classList.add('sp-pro');else de.classList.add('sp-wait')}catch(e){}try{var nv=navigator,lvs=localStorage.getItem('manna.lite.v1')||'',gfx=localStorage.getItem('manna.gfx.v1')||'auto',slowHint=!!((nv.connection&&nv.connection.saveData)||(nv.deviceMemory&&nv.deviceMemory<=2)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=2)||(window.matchMedia&&matchMedia('(prefers-reduced-transparency: reduce)').matches)),midHint=!!((nv.deviceMemory&&nv.deviceMemory<=4)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=4)),lite=gfx==='low'||(gfx==='auto'&&(lvs==='1'||(lvs.indexOf('0')!==0&&slowHint)));if(lite)de.classList.add('lite');else if(gfx==='med'||(gfx==='auto'&&lvs.indexOf('0')!==0&&midHint))de.classList.add('gfx-med')}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Manna</title><meta name="description" content="Manna is a free food, calorie and workout tracker with personalized targets and a daily Bible verse."><link rel="canonical" href="https://themannaapp.vercel.app/">
 <link rel="manifest" href="manifest.webmanifest?v=162">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Manna">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="favicon.ico?v=153" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=153"><link rel="icon" type="image/png" sizes="32x32" href="icons/manna-icon-32.png?v=153"><link rel="icon" type="image/png" sizes="192x192" href="icons/manna-icon-192.png?v=153"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=153"><link rel="mask-icon" href="safari-pinned-tab.svg?v=153" color="#000000"><meta property="og:type" content="website"><meta property="og:title" content="Manna"><meta property="og:description" content="Track food and workouts with personalized targets and a daily Bible verse."><meta property="og:url" content="https://manna-beta-five.vercel.app/"><style>[hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}</style><style id="tokens-style">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="favicon.ico?v=153" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=153"><link rel="icon" type="image/png" sizes="32x32" href="icons/manna-icon-32.png?v=153"><link rel="icon" type="image/png" sizes="192x192" href="icons/manna-icon-192.png?v=153"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=153"><link rel="mask-icon" href="safari-pinned-tab.svg?v=153" color="#000000"><meta property="og:type" content="website"><meta property="og:title" content="Manna"><meta property="og:description" content="Track food and workouts with personalized targets and a daily Bible verse."><meta property="og:url" content="https://themannaapp.vercel.app/"><style>[hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}</style><style id="tokens-style">
 /* ===== Version 186: one set of sizes for the whole app, loaded last so it wins ===== */
 :root{--t-xs:.72rem;--t-sm:.82rem;--t-md:.95rem;--t-h3:1.12rem;--r-card:20px;--r-in:14px;--r-ctl:999px;--h-btn:40px;--h-btn-sm:34px}
 /* buttons: every button is a pill, two sizes only */
@@ -3664,9 +3664,9 @@ html body:not(#_) #e-quick #l-voice.btn{background:color-mix(in srgb,var(--accen
 <header class="ld-top"><div class="ld-w"><div class="ld-brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M13 40.5V27.6C8.4 25.9 5.6 22.3 5.6 18.1 5.6 11.7 11.7 7 19.1 7h9.8c7.4 0 13.5 4.7 13.5 11.1 0 4.2-2.8 7.8-7.4 9.5v12.9a3.5 3.5 0 0 1-3.5 3.5H16.5a3.5 3.5 0 0 1-3.5-3.5zM22.25 14.6a1.75 1.75 0 0 1 3.5 0v3.9h3.9a1.75 1.75 0 0 1 0 3.5h-3.9v9.4a1.75 1.75 0 0 1-3.5 0V22h-3.9a1.75 1.75 0 0 1 0-3.5h3.9z"/></svg>Manna</div><nav class="ld-links" aria-label="About Manna"><button type="button" class="lk" data-act="landgo" data-k="ld-fit">Fitness</button><button type="button" class="lk" data-act="landgo" data-k="ld-fuel">Fuel</button><button type="button" class="lk" data-act="landgo" data-k="ld-faith">Faith</button><button type="button" class="lk" data-act="landgo" data-k="ld-plans">Free and Pro</button><button type="button" class="lk" data-act="landgo" data-k="ld-faq">FAQ</button><button type="button" class="lk ld-login" data-act="landlogin"><svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><circle cx="12" cy="8.5" r="3.8" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4.8 20c.9-3.6 3.8-5.6 7.2-5.6s6.3 2 7.2 5.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Sign in</button><button type="button" class="ld-btn sm pri" data-act="landstart"><span class="ld-st">Start free</span></button></nav></div></header>
 <main>
 <section class="ld-w ld-hero"><div><div class="ld-pill"><span>Fitness</span><span>Fuel</span><span>Faith</span></div><h1>Nourish your body. <em>Strengthen your faith.</em></h1><p class="ld-lead">Meals, workouts and Scripture in one calm, free app. Log a meal in a sentence, follow a workout, and start each day with a verse.</p><div class="ld-cta"><button type="button" class="ld-btn pri" data-act="landstart"><span class="ld-st">Start free</span></button><button type="button" class="ld-btn" data-act="landgo" data-k="ld-faith">See what's inside</button></div><p class="ld-fine">Free, with no account needed. Already have one? <button type="button" class="ld-inl" data-act="landlogin">Sign in</button></p></div><div class="ld-devices"><figure class="ld-laptop mb-blk"><div class="ld-lscreen"><div class="mb-scr"><div class="mb-bar" aria-hidden="true"><b>Manna</b><span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span><em><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 18.5a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2zm-4.6-3.4a6.6 6.6 0 0 1 9.2 0l-1.5 1.5a4.5 4.5 0 0 0-6.2 0zM4.2 11.9a11 11 0 0 1 15.6 0l-1.5 1.5a8.9 8.9 0 0 0-12.6 0zM1 8.7a15.6 15.6 0 0 1 22 0l-1.5 1.5a13.5 13.5 0 0 0-19 0z"/></svg><svg viewBox="0 0 28 24"><rect x="1" y="6.5" width="22" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="3" y="8.5" width="15" height="7" rx="1.5" fill="currentColor"/><path d="M24.6 10v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Sat Nov 28&nbsp; 4:37 PM</span></em></div><img src="img/lap-home.webp" width="1280" height="800" alt="Manna on a computer: Home with the verse of the day, your day and this week, in the Harvest theme" loading="eager"></div></div><div class="ld-lbase"></div></figure><figure class="ld-phone ld-phx ip-burg"><i class="ip-hw" aria-hidden="true"><b class="ab"></b><b class="vu"></b><b class="vd"></b><b class="sb"></b><b class="cc"></b></i><img src="img/ph-home.webp" width="450" height="1032" alt="Manna on a phone: Home with the verse of the day, in the Devotion theme" loading="eager"></figure></div></section>
-<section class="ld-sec" id="ld-fit"><div class="ld-w ld-feat"><div><div class="ld-eye">Fitness</div><h2>Train with a plan, see it add up</h2><p>Pick a workout or build your own, then follow it set by set with a rest timer. Your history shows the work you've put in.</p><ul class="ld-list"><li><div>Workouts and routines <span>for the gym, home or a run</span></div></li><li><div>A weekly schedule <span>so you know what today is for</span></div></li><li><div>Rest timer and workout timer <span>that run while you lift</span></div></li><li><div>History by week, month and year <span>so you can see your time trained</span></div></li></ul></div><div class="ld-duo"><figure class="ld-laptop sm mb-silv"><div class="ld-lscreen"><div class="mb-scr"><div class="mb-bar" aria-hidden="true"><b>Manna</b><span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span><em><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 18.5a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2zm-4.6-3.4a6.6 6.6 0 0 1 9.2 0l-1.5 1.5a4.5 4.5 0 0 0-6.2 0zM4.2 11.9a11 11 0 0 1 15.6 0l-1.5 1.5a8.9 8.9 0 0 0-12.6 0zM1 8.7a15.6 15.6 0 0 1 22 0l-1.5 1.5a13.5 13.5 0 0 0-19 0z"/></svg><svg viewBox="0 0 28 24"><rect x="1" y="6.5" width="22" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="3" y="8.5" width="15" height="7" rx="1.5" fill="currentColor"/><path d="M24.6 10v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Sat Nov 28&nbsp; 4:37 PM</span></em></div><img src="img/lap-fit.webp" width="1280" height="800" alt="Manna's workout history on a computer, in the Still theme" loading="lazy"></div></div><div class="ld-lbase"></div></figure><div class="ld-phone sm ld-phx ip-blk"><i class="ip-hw" aria-hidden="true"><b class="ab"></b><b class="vu"></b><b class="vd"></b><b class="sb"></b><b class="cc"></b></i><img src="img/ph-fit.webp" width="450" height="1032" alt="Manna's Stats page on a phone, in the Ember theme" loading="lazy"></div></div><div hidden></div></div></section>
-<section class="ld-sec" id="ld-fuel"><div class="ld-w ld-feat flip"><div class="ld-phone sm ip-silv"><i class="ip-hw" aria-hidden="true"><b class="ab"></b><b class="vu"></b><b class="vd"></b><b class="sb"></b><b class="cc"></b></i><img src="img/ph-fuel.webp" width="450" height="1032" alt="Manna's Eat page with today's protein, carbs, fat, fiber, sodium and sugar, in the Garden theme" loading="lazy"></div><div><div class="ld-eye">Fuel</div><h2>Eat well without the busywork</h2><p>Type what you ate the way you'd say it, and Manna fills in the rest. Your targets come from a minute of setup, and you can change them any time.</p><ul class="ld-list"><li><div>Log by sentence, barcode or photo <span>"two eggs and toast" is enough</span></div></li><li><div>Calories, protein, carbs and fat <span>plus fiber, sodium and sugar</span></div></li><li><div>Water tracking <span>in the unit you use</span></div></li><li><div>Allergy warnings <span>for the foods you tell Manna to watch</span></div></li></ul><p class="ld-fine">Nutrition numbers are estimates. Manna isn't medical advice.</p></div></div></section>
-<section class="ld-sec" id="ld-faith"><div class="ld-w ld-feat"><div><div class="ld-eye">Faith</div><h2>Time with God, built into your day</h2><p>A verse greets you every morning. When you want more, the whole Bible is there to read, chapter by chapter.</p><ul class="ld-list"><li><div>Verse of the day <span>on your Home screen, with the chapter one tap away</span></div></li><li><div>The full Bible <span>in the Berean Standard Bible, with adjustable text size</span></div></li><li><div>Highlights, saved verses and notes <span>all in one place</span></div></li><li><div>Share a verse <span>with a friend in a tap</span></div></li></ul></div><div class="ld-phone sm ip-glac"><i class="ip-hw" aria-hidden="true"><b class="ab"></b><b class="vu"></b><b class="vd"></b><b class="sb"></b><b class="cc"></b></i><img src="img/ph-faith.webp" width="450" height="1032" alt="The daily verse in Manna, in the Sky theme" loading="lazy"></div></div></section>
+<section class="ld-sec" id="ld-fit"><div class="ld-w ld-feat"><div><div class="ld-eye">Fitness</div><h2>Train with a plan, see it add up</h2><p>Pick a workout or build your own, then follow it set by set with a rest timer. Your history shows the work you've put in.</p><ul class="ld-list"><li><div>Workouts and routines <span>for the gym, home or a run</span></div></li><li><div>A weekly schedule <span>so you know what today is for</span></div></li><li><div>Rest timer and workout timer <span>that run while you lift</span></div></li><li><div>History by week, month and year <span>so you can see your time trained</span></div></li></ul></div><div class="ld-duo"><figure class="ld-laptop sm mb-silv"><div class="ld-lscreen"><div class="mb-scr"><div class="mb-bar" aria-hidden="true"><b>Manna</b><span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span><em><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 18.5a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2zm-4.6-3.4a6.6 6.6 0 0 1 9.2 0l-1.5 1.5a4.5 4.5 0 0 0-6.2 0zM4.2 11.9a11 11 0 0 1 15.6 0l-1.5 1.5a8.9 8.9 0 0 0-12.6 0zM1 8.7a15.6 15.6 0 0 1 22 0l-1.5 1.5a13.5 13.5 0 0 0-19 0z"/></svg><svg viewBox="0 0 28 24"><rect x="1" y="6.5" width="22" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="3" y="8.5" width="15" height="7" rx="1.5" fill="currentColor"/><path d="M24.6 10v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Sat Nov 28&nbsp; 4:37 PM</span></em></div><img src="img/lap-fit.webp" width="1280" height="800" alt="Manna's workout history on a computer, in the Still theme" loading="lazy" decoding="async"></div></div><div class="ld-lbase"></div></figure><div class="ld-phone sm ld-phx ip-blk"><i class="ip-hw" aria-hidden="true"><b class="ab"></b><b class="vu"></b><b class="vd"></b><b class="sb"></b><b class="cc"></b></i><img src="img/ph-fit.webp" width="450" height="1032" alt="Manna's Stats page on a phone, in the Ember theme" loading="lazy" decoding="async"></div></div><div hidden></div></div></section>
+<section class="ld-sec" id="ld-fuel"><div class="ld-w ld-feat flip"><div class="ld-phone sm ip-silv"><i class="ip-hw" aria-hidden="true"><b class="ab"></b><b class="vu"></b><b class="vd"></b><b class="sb"></b><b class="cc"></b></i><img src="img/ph-fuel.webp" width="450" height="1032" alt="Manna's Eat page with today's protein, carbs, fat, fiber, sodium and sugar, in the Garden theme" loading="lazy" decoding="async"></div><div><div class="ld-eye">Fuel</div><h2>Eat well without the busywork</h2><p>Type what you ate the way you'd say it, and Manna fills in the rest. Your targets come from a minute of setup, and you can change them any time.</p><ul class="ld-list"><li><div>Log by sentence, barcode or photo <span>"two eggs and toast" is enough</span></div></li><li><div>Calories, protein, carbs and fat <span>plus fiber, sodium and sugar</span></div></li><li><div>Water tracking <span>in the unit you use</span></div></li><li><div>Allergy warnings <span>for the foods you tell Manna to watch</span></div></li></ul><p class="ld-fine">Nutrition numbers are estimates. Manna isn't medical advice.</p></div></div></section>
+<section class="ld-sec" id="ld-faith"><div class="ld-w ld-feat"><div><div class="ld-eye">Faith</div><h2>Time with God, built into your day</h2><p>A verse greets you every morning. When you want more, the whole Bible is there to read, chapter by chapter.</p><ul class="ld-list"><li><div>Verse of the day <span>on your Home screen, with the chapter one tap away</span></div></li><li><div>The full Bible <span>in the Berean Standard Bible, with adjustable text size</span></div></li><li><div>Highlights, saved verses and notes <span>all in one place</span></div></li><li><div>Share a verse <span>with a friend in a tap</span></div></li></ul></div><div class="ld-phone sm ip-glac"><i class="ip-hw" aria-hidden="true"><b class="ab"></b><b class="vu"></b><b class="vd"></b><b class="sb"></b><b class="cc"></b></i><img src="img/ph-faith.webp" width="450" height="1032" alt="The daily verse in Manna, in the Sky theme" loading="lazy" decoding="async"></div></div></section>
 <section class="ld-sec" id="ld-plans"><div class="ld-w"><div class="ld-eye">Free and Pro</div><h2>Free means free</h2><p>Logging food and workouts, the Bible, friends and AI food logging are all free, with no time limit. Pro is for when you want more: deeper insights, plans made for you and every theme.</p><div class="ld-plans"><div class="ld-plan"><h3>Free <span class="tag">Always</span></h3><div class="pr">$0</div><ul class="ld-list"><li><div>Log food and workouts</div></li><li><div>Type or say food, and AI adds it</div></li><li><div>Barcode scanning and saved meals</div></li><li><div>Verse of the day and the full Bible</div></li><li><div>Bible help with AI <span>explain a chapter, devotionals, Bible studies</span></div></li><li><div>5 AI uses a day</div></li><li><div>Friends, groups and cheers</div></li><li><div>Workout and rest timers, the last 30 days of history</div></li><li><div>4 themes</div></li></ul></div><div class="ld-plan"><h3>Pro <span class="tag soon" id="ldProTag">Coming soon</span></h3><div class="pr" id="ldProPrice"><small>Not on sale yet</small></div><ul class="ld-list"><li><div>Unlimited AI uses <span>free gets 5 a day</span></div></li><li><div>Unlimited food photos <span>snap a meal and AI logs it</span></div></li><li><div>Progress charts <span>strength and weight over time</span></div></li><li><div>Food trends <span>see your eating patterns by week and month</span></div></li><li><div>A weekly recap written for you <span>what went well and what to try next</span></div></li><li><div>Meal plans and grocery lists <span>built around your targets</span></div></li><li><div>AI goal plans and weekly schedules <span>for cutting, bulking or staying steady</span></div></li><li><div>Training-day and rest-day targets <span>eat more when you train, less when you rest</span></div></li><li><div>Import recipes from a link <span>and fix any food with AI</span></div></li><li><div>Compare workouts <span>side by side, to see what improved</span></div></li><li><div>All 15 themes and every music mood</div></li><li><div>Unlimited saved routines <span>and up to 3 schedules</span></div></li></ul></div></div></div></section>
 <section class="ld-sec" id="ld-faq"><div class="ld-w"><div class="ld-eye">Questions</div><h2>Good to know</h2><div class="ld-faq">
 <details><summary>Is Manna free?</summary><p>Yes. Logging food, workouts, reading the Bible and Bible help with AI are free, with no time limit. Pro adds extras if you want more.</p></details>
@@ -3803,7 +3803,9 @@ html.sp-pro[data-vtheme="paper"] body #splash,html.sp-pro[data-vtheme="ink"] bod
       </div>
       <div class="vsec" data-name="AI">
       <div class="card stack" id="w-ai">
-          <h3>Build with AI</h3>
+          <h3>Make a workout with AI</h3>
+          <div class="seg aimseg" role="radiogroup" aria-label="How to make it"><button type="button" role="radio" aria-checked="true" data-act="aimode" data-k="ai">Describe it</button><button type="button" role="radio" aria-checked="false" data-act="aimode" data-k="nt">From text or a photo</button></div>
+          <div class="stack" id="aim-ai">
           <p class="small muted aicost">1 AI use per build.</p>
           <textarea id="ai-text" aria-label="Describe the workout you want" placeholder="30 minutes, dumbbells only, upper body, go easy on my knee"></textarea>
           <div class="stack" style="gap:.35rem"><b class="small">Difficulty</b><div class="seg" role="radiogroup" aria-label="Difficulty" id="ai-lvl"><button type="button" role="radio" data-act="ailvl" data-k="easy">Beginner</button><button type="button" role="radio" data-act="ailvl" data-k="mid">Intermediate</button><button type="button" role="radio" data-act="ailvl" data-k="hard">Advanced</button></div></div>
@@ -3812,17 +3814,15 @@ html.sp-pro[data-vtheme="paper"] body #splash,html.sp-pro[data-vtheme="ink"] bod
           <div class="row"><button class="btn primary" data-act="aigen">Build workout</button></div>
           <div id="ai-out" aria-live="polite"></div>
           <pre id="ai-prompt" hidden></pre>
-        </div>
-      </div>
-      <div class="vsec" data-name="Import">
-      <div class="card stack">
-        <h3>Import a routine</h3>
-        <p class="small muted">Paste a routine, like "squats 4x8" or "run 20 min". Or add a photo or screenshot of one and AI reads it.</p>
+          </div>
+          <div class="stack" id="aim-nt" hidden>
+        <p class="small muted">Paste a routine, like "squats 4x8" or "run 20 min", or add a photo or screenshot of one and AI reads it. Pasting text is free.</p>
         <textarea id="nt-text" aria-label="Routine text to import" placeholder="Leg day&#10;squats 4x8&#10;lunges 3x10&#10;plank 3x40s&#10;run 10 min"></textarea>
         <div class="row"><button class="btn primary" data-act="ntparse">Convert to routine</button><button class="btn" data-act="ntsample">Load an example</button><label class="btn" for="nt-file" style="cursor:pointer">Choose text file</label><input type="file" id="nt-file" accept=".txt,.md,text/plain" hidden></div>
         <div class="row imp-ph"><button class="btn sm" data-act="impcam" data-k="nt"><span aria-hidden="true">📷</span> Photo</button><button class="btn sm" data-act="impup" data-k="nt"><span aria-hidden="true">🖼️</span> Upload photo</button><span class="small muted aicost">1 AI use</span><input type="file" id="nt-cam" accept="image/*" capture="environment" hidden><input type="file" id="nt-up" accept="image/*,.heic,.heif" hidden></div>
         <div id="nt-out" aria-live="polite"></div>
-      </div>
+          </div>
+        </div>
       </div>
       </div><button type="button" class="vnext" aria-hidden="true" tabindex="-1"></button></div>
       </div>
@@ -4184,6 +4184,7 @@ html.sp-pro[data-vtheme="paper"] body #splash,html.sp-pro[data-vtheme="ink"] bod
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="mpro-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ef2b4"/><stop offset=".5" stop-color="#5aa8ff"/><stop offset="1" stop-color="#a47bff"/></linearGradient></defs></svg>
 <div class="modal" id="prom" role="dialog" aria-modal="true" aria-labelledby="prom-t" hidden><div class="mback" data-act="proclose"></div><div class="mcard procard" id="prom-card"></div></div>
 <div class="modal" id="shm" role="dialog" aria-modal="true" aria-labelledby="shm-t" hidden><div class="mback" data-act="shmclose"></div><div class="mcard shcard" id="shm-card"></div></div>
+<div class="modal" id="dmm" role="dialog" aria-modal="true" aria-labelledby="dmm-t" hidden><div class="mback" data-act="dmclose"></div><div class="mcard dmcard" id="dmm-card"><div class="row spread dmhd"><h3 id="dmm-t" style="margin:0">Message</h3><button class="btn sm" data-act="dmclose">Close</button></div><div class="dmlist" id="dm-list" aria-live="polite"></div><div class="dmbar"><label class="vh-only" for="dm-in">Message</label><textarea id="dm-in" rows="1" maxlength="1000" placeholder="Message" enterkeyhint="send"></textarea><button class="btn primary dmsend" data-act="dmsend" aria-label="Send">Send</button></div></div></div>
 <div class="modal" id="wwm" role="dialog" aria-modal="true" aria-labelledby="wwm-t" hidden><div class="mback" data-act="wwclose"></div><div class="mcard wwcard" id="wwm-card"></div></div>
 <div class="modal" id="a2" role="dialog" aria-modal="true" aria-labelledby="a2-t" hidden><div class="mback" data-act="a2later"></div><div class="mcard a2card" id="a2-card"></div></div>
 <div class="modal" id="terms" role="dialog" aria-modal="true" aria-labelledby="terms-t" hidden><div class="mback" data-act="termsclose"></div><div class="mcard termscard" id="terms-card"></div></div><div class="modal" id="dpk" role="dialog" aria-modal="true" aria-labelledby="dpk-t" hidden><div class="mback" data-act="dpkclose"></div><div class="mcard dpkcard" id="dpk-card"></div></div><div class="modal" id="cmp" role="dialog" aria-modal="true" aria-labelledby="cmp-t" hidden><div class="mback" data-act="cmpclose"></div><div class="mcard cmpcard" id="cmp-card"></div></div>
@@ -5194,6 +5195,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+  {v:258,name:'1.1.33',d:'Dec 15, 2026',big:1,lead:'Messages with friends, rest days that keep your streak, and a bottom bar that stays put.',t:'Messages, rest days and your meals',s:['Message your friends: tap Message on a friend in Friends. New messages show a dot on the Friends tab.','Rest days: tap Take a rest day on Home (up to 2 a week). Days your schedule leaves empty count as rest too, and neither breaks your streak.','The bottom bar stays at the bottom of the screen after you type, scroll or come back to the app.','Your meals: saved meals and starred foods are together in one place on Eat, most used first. The separate Favorites list is gone.','Change how much of each part of a meal you had, like extra chicken or half the rice. Open the meal and use the plus and minus on each part.','Fix the weight and reps of a finished workout: tap Fix weights or reps on the Done screen, or Edit on the workout in History.','Make a workout with AI now does both: describe what you want, or paste text or a photo of a plan.','Making a schedule no longer saves every one of its workouts to your list.','Setup makes it clear that tapping Food or Fitness turns it off, and Manna tells you when you do.','Friends show Yesterday with the date when that was their last log.','Log as much water as you drink. There is no top limit any more.','Verse of the day matches YouVersion\'s verse for the day again.','Reminders use your name and change wording from day to day, and friends get a heads-up when you tag them in a workout.','Pro openings for Devotion, Counsel, Grace, Dawn, Still, Harvest, Vigil, Sky, Olive and Fitness are smoother and richer.','The Pro badge next to the Manna logo is better balanced.','Pop-ups and the tour card fit the part of the screen you can see, so their buttons are never hidden behind Safari\'s bars.','In Safari, the bar at the top now matches your theme instead of staying white.','Repeating a meal that has nothing in it says so, instead of "Logged 0 food".','Names in pop-up messages use proper curly quotes, and buttons say "Not now" and "Got it" the same way everywhere.','Messages are shorter and friendlier, and the help now names the real Sign in button.','Pictures on the welcome page and friends\' photos load without slowing scrolling, and links to Manna point to its current address.']},
   {v:257,name:'1.1.32',d:'Dec 14, 2026',t:'50 small fixes',s:['Counts read right everywhere: 1 workout, 1 set, 1 rep, 1 verse, 1 person and 1 day instead of "1 workouts" and the like (20 places).','"Just now", minutes and hours ago round properly, so you never see "60 min ago" or "24 h ago".','Bigger tap areas on the This week goal buttons, the plan day dots, remove and rename buttons, and the Pro close button.','Typing is smoother: no surprise autofill in name boxes, no spell-check lines in search, email and link boxes, and the box you type in stays above the bottom bar.','Onboarding boxes say "Like 175" instead of "e.g.", and weights can\'t go below zero. Recipe and saved meal names have a sensible length limit.','Taps feel quicker with no double-tap zoom, the bottom bar and chips don\'t select text when held, and numbers in tables and set rings line up.']},
   {v:256,name:'1.1.31',d:'Dec 14, 2026',t:'Cleaner Pro opening',s:['Your theme\'s opening now plays straight away, without the plain screen or the old blue and purple Pro welcome showing first.']},
   {v:255,name:'1.1.30',d:'Dec 14, 2026',t:'Small fixes',s:['Long workout and exercise names now wrap neatly on Today\'s workout, the live workout screen and the finish screen instead of running off the edge.','Number boxes show a Done key on the phone keyboard.','Scrolling with a mouse or trackpad no longer changes a number you\'re typing.','The offline notice and pop-up messages wrap on small phones instead of being cut off.','The quick buttons under the rings on Home fit on smaller phones.','Pressing and holding an icon no longer opens the phone\'s save-image menu.']},
@@ -5234,7 +5236,7 @@ var CHANGES=[
  {v:220,d:'Dec 7, 2026',t:'A tidier, more consistent Manna',s:['Every button, search box and Pro card now uses the Manna font, and disabled buttons finally look disabled.','Colors follow your theme everywhere: the quick add +, the You have Pro badge, Goal met and BMI pills, switches and the Bible\'s red letters are all easy to read on dark themes.','Reminders use the same on and off switches as the rest of Settings, and the Look tab\'s pickers fit on one line.','Stats counts this week from Monday, the same as Schedule and History, and its goal line sits where it should.','The workout player stays fully dark on light themes, and Skip rest is green like the other player buttons.','Friends: names in groups and requests no longer squeeze into a column, and avatars match your theme.','Popups close the same way, sit flat on the bottom of phones, and toasts no longer cover them on computers.','Empty states share one look, and the words match: Sign in, saved workouts and Fuel everywhere.']},
  {v:219,d:'Dec 7, 2026',t:'Manna Pro logo in your colors',s:['The Manna Pro logo now matches your theme: the wordmark uses your theme\'s text color on light and dark themes, with no black box around it.']},
  {v:218,d:'Dec 7, 2026',t:'A cleaner Pro screen',s:['The Manna Pro screen is simpler: six things Pro adds, then Yearly, Monthly and Lifetime as clear rows with the price beside each one.','The full Free and Pro comparison is still there. Tap Compare Free and Pro to open it.','Shorter fine print, and a Close button in the corner.']},
- {v:217,d:'Dec 6, 2026',t:'Lifetime Pro',s:['Manna Pro now has a Lifetime option: pay $150 once and keep Pro for good, with no renewals.','Already on a monthly or yearly plan? Pick Lifetime on the Pro screen to switch, and your subscription is cancelled so you\'re never charged twice.','The Terms explain how Lifetime Pro works.']},
+ {v:217,d:'Dec 6, 2026',t:'Lifetime Pro',s:['Manna Pro now has a Lifetime option: pay $150 once and keep Pro for good, with no renewals.','Already on a monthly or yearly plan? Pick Lifetime on the Pro screen to switch, and your subscription is canceled so you\'re never charged twice.','The Terms explain how Lifetime Pro works.']},
  {v:216,d:'Dec 6, 2026',t:'The Manna Pro logo',s:['With Manna Pro, the logo at the top of Manna becomes the Manna Pro logo.']},
  {v:215,d:'Dec 6, 2026',t:'Ready for Manna Pro',s:['Deleting your account now cancels a Manna Pro subscription at the same time, and the warning says so. If the cancel can\'t go through, your account is kept and nothing changes.','The privacy summary explains what happens when you buy Pro: Stripe handles your card, and Manna only keeps your plan and renewal date.','Terms now cover buying Pro when you\'re under 18 and how tax is shown at checkout.','Download my data and the workout spreadsheet now work inside claude.ai too.','The Free and Pro comparison is accurate: Free has 4 themes and the last 30 days of history.','Already paid? A Check my Pro button on the Pro screen switches Pro on if it didn\'t show up.']},
  {v:214,d:'Dec 6, 2026',t:'Ten refinements',s:['Setup keeps Back and Next pinned to the bottom of the screen, along with any message about what to fill in, so you never have to hunt for them.','Setup asks for age and height together, then weight and target weight.','Pick a look in setup now describes the themes you actually see: Paper for light, Ink for dark.','Settings and Workouts tabs fit on phones, so About and Search are no longer cut off.','Logging food without AI matches whole words, so eggplant is no longer logged as an egg. When Manna has to guess, it says so and tells you how to fix it.','Food you log by typing now shows the calories for each item and the total.','Today\'s plan no longer says "No workout yesterday" before you\'ve done your first one.','Stats only offers Google Health where it works, and otherwise says steps aren\'t tracked yet.','Settings, Body shows the full activity level.','Display size settings use the same layout for phones and computers.']},
@@ -5254,7 +5256,7 @@ var CHANGES=[
  {v:199,d:'Nov 29, 2026',t:'Finishing touches',s:['Smoother everywhere: numbers count up to their new value, the highlight glides to the tab you pick (bottom bar, Faith tabs, History and Settings pickers), and phone popups can be dragged down to close. Esc closes any popup on a computer.','Settings on/off options are now smooth switches, like on your phone. On a computer, the Coach button in the sidebar shows its Ctrl K shortcut, and number boxes no longer have tiny arrows.','Removed a food or deleted a chat by mistake? Tap Undo on the message that pops up.','Finish everything in Today\'s plan and Manna celebrates with a little burst of confetti (once a day).','Coach tells you what it\'s doing with what you sent, like Looking at your photo or Listening to your recording.','History shows your average heart rate on each workout that has one. The Pro recap card is now called AI weekly recap, so it isn\'t confused with the free Week in review.','Food search on phones shows compact rows, so you see many foods at once, and common foods like grilled chicken breast come before community entries.','On a computer, press Ctrl+K (Cmd+K on a Mac) to open Coach, and / to jump to the search or log box on the page you\'re on.','Before you start a workout: tidy rows on computers, and Cancel and Start workout stay at the bottom on phones.','When you\'re offline, a small note says what you log is still saved. Loading the Bible or friends shows soft shimmering lines.','Setup and the welcome screen show the real Manna logo, and Pick a look explains the themes more clearly.','Faith: the tabs sit at the same height as other pages, and an empty notes list has the same calm look as other empty sections.','Cleaner details: matching pill links on cards (Edit, History, Week in review), centred cards on computers, easier-to-read grey text in the Grace, Vigil, Stone, Olive, Sky and Ember themes, the right keyboard button in every box, and Psalm quotes without the heading above the psalm. In Settings, Home Screen is now called Home cards.']},
  
  {v:198,d:'Nov 29, 2026',t:'Week in review',s:['New: Week in review. Tap Recap on the This week card on Home (it says Week in review on Sundays and Mondays) to see your workouts and active minutes compared with last week, a chart of each day, your best day, food, protein, heart rate and steps, plus a verse for the week.','From the recap, tap Plan next week with Coach and Coach will help you set 3 simple goals for next week.']},
- {v:197,d:'Nov 29, 2026',t:'Heart rate graphs and Log in',s:['A big polish pass across the whole app. Buttons and chips press in gently when you tap them, the page tab highlight glides to the tab you pick, and open-and-close sections slide in.','On phones, Eat / Drink / Diary / Recipes and the other page tabs slide away when you scroll down and come back when you scroll up.','On phones, small buttons, chips, tabs and links are easier to tap, and iPhone no longer flashes grey when you tap.','Small text is never tiny anymore, and grey helper text is a little darker so it\'s easier to read.','Getting started in Settings is a tidy list on phones. The This week tiles fill the card on tablets and computers.','Upload now has a picture icon and Scan barcode has a barcode icon. On computers, the music button matches the phone one.','Empty sections, like Saved workouts and Quick add, all look the same. Section dots no longer cover buttons, and Coach\'s message box has one clean outline.','Focus outlines only show when you use a keyboard, not after you tap.','Workouts from Google Health now show a graph of your heart rate from start to finish, with your average and highest heart rate. It appears after the workout once your watch has synced. It isn\'t live.','If you connected Google Health before this update, tap Reconnect on the Google Health card once so Manna can read heart rate.','You can log in from the welcome page: tap Log in at the top, or under Start free. In the app, a Sign in tile sits in the Getting started card at the top of Settings until you\'re signed in.']},
+ {v:197,d:'Nov 29, 2026',t:'Heart rate graphs and Log in',s:['A big polish pass across the whole app. Buttons and chips press in gently when you tap them, the page tab highlight glides to the tab you pick, and open-and-close sections slide in.','On phones, Eat / Drink / Diary / Recipes and the other page tabs slide away when you scroll down and come back when you scroll up.','On phones, small buttons, chips, tabs and links are easier to tap, and iPhone no longer flashes grey when you tap.','Small text is never tiny anymore, and grey helper text is a little darker so it\'s easier to read.','Getting started in Settings is a tidy list on phones. The This week tiles fill the card on tablets and computers.','Upload now has a picture icon and Scan barcode has a barcode icon. On computers, the music button matches the phone one.','Empty sections, like Saved workouts and Quick add, all look the same. Section dots no longer cover buttons, and Coach\'s message box has one clean outline.','Focus outlines only show when you use a keyboard, not after you tap.','Workouts from Google Health now show a graph of your heart rate from start to finish, with your average and highest heart rate. It appears after the workout once your watch has synced. It isn\'t live.','If you connected Google Health before this update, tap Reconnect on the Google Health card once so Manna can read heart rate.','You can log in from the welcome page: tap Sign in at the top, or under Start free. In the app, a Sign in tile sits in the Getting started card at the top of Settings until you\'re signed in.']},
  {v:196,d:'Nov 29, 2026',t:'Coach gets chats and attachments',s:['Coach looks and works more like Claude. You can keep several chats, switch between them, rename them and delete them. On a computer the chats sit in a list on the left. On a phone, tap the menu button at the top left of Coach.','You can send Coach photos, voice notes or other audio, PDFs and text files with the + button, or by dragging or pasting them in. Coach reads, looks at or listens to each one before it answers, and points out the details it noticed. Try a photo of your plate, a food label or a workout plan.','Workouts from Google Health now show how many minutes you spent in each heart rate zone (Light, Moderate, Hard, Peak), plus Active Zone Minutes, climb and VO2 max when your watch records them. Coach can see your heart rate too.','The This week card on Home is a tidy 2 by 2 grid. Labels like Food logged and Steps a day show in full, and the day letters always fit inside their tile.','On phones, the Settings, Coach and Music buttons at the top are now the same size, line up with the Manna title and the edge of the screen, and no longer crowd the Workouts tabs.','The Free and Pro section on the welcome page is clearer about what stays free.','The tutorial on computers: each Next up step can also be done with a Take me there button, so it never gets stuck, and the Settings steps point at the page tabs at the top.','In the tutorial, the Faith highlights fit what they describe: the Bible\'s book picker, the search box, your notes and your saved verses.','On the welcome page, each feature\'s detail now sits on its own line as a proper sentence.','On computers, Settings shows every page by name (You, Look, Body, Data, About) as tabs you can click, instead of dots and arrows. Workouts\' pages work the same way.','The Faith prompts button is gone from setup. You can still turn them on in Settings.','Run setup, Take the tour and What\'s new now sit together in a Getting started card at the very top of Settings, instead of tucked away on different pages.']},
  {v:195,d:'Nov 29, 2026',t:'Faster food logging',s:['Logging food with AI is much faster and more reliable: Manna now asks the quickest AI first and stops waiting on a slow one after a few seconds.']},
  {v:194,d:'Nov 29, 2026',t:'Nicer goal picker',s:['Picking your goals in setup looks better: each goal has its own icon, a tick shows what you chose, and the pace switch and Pick with AI box are tidier.','Foods show regular food emoji again (🍎 🥑 🍳 🍕) instead of drawn icons.','The This week tiles on Home now stretch to fill the card, so labels like Workouts and Food logged stay on one line and the day letters under each tile have room to breathe.']},
@@ -5551,7 +5553,7 @@ function onbSrc(){return ONB.in||(S.onboarded?{a:S.age,kg:S.weight,h:S.height}:{
 function onbOk(x){return isFinite(x)&&x>0}
 function onbH(){var h=onbSrc().h,i=onbOk(h)?Math.round(h/2.54):NaN;return S.units==='lb'?'<div class="onb-hpair"><label class="f" for="onb-ft">Height (ft)<input type="number" id="onb-ft" data-oi="1" min="3" max="7" inputmode="numeric" enterkeyhint="next" placeholder="ft" value="'+(onbOk(i)?Math.floor(i/12):'')+'"></label><label class="f" for="onb-in">(in)<input type="number" id="onb-in" data-oi="1" min="0" max="11" inputmode="numeric" enterkeyhint="next" placeholder="in" value="'+(onbOk(i)?i%12:'')+'"></label></div>':'<label class="f" for="onb-cm">Height (cm)<input type="number" id="onb-cm" data-oi="1" min="120" max="230" inputmode="numeric" enterkeyhint="next" placeholder="Like 175" value="'+(onbOk(h)?Math.round(h):'')+'"></label>'}
 function onbPanel(n){
-  if(n===0)return '<div class="onb-panel go"><div class="onb-ic onb-brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M13 40.5V27.6C8.4 25.9 5.6 22.3 5.6 18.1 5.6 11.7 11.7 7 19.1 7h9.8c7.4 0 13.5 4.7 13.5 11.1 0 4.2-2.8 7.8-7.4 9.5v12.9a3.5 3.5 0 0 1-3.5 3.5H16.5a3.5 3.5 0 0 1-3.5-3.5zM22.25 14.6a1.75 1.75 0 0 1 3.5 0v3.9h3.9a1.75 1.75 0 0 1 0 3.5h-3.9v9.4a1.75 1.75 0 0 1-3.5 0V22h-3.9a1.75 1.75 0 0 1 0-3.5h3.9z"/></svg></div><h2 id="onb-h" tabindex="-1">Let\'s set up Manna</h2><p>A few quick questions, about a minute in all, and Manna will suggest daily targets that fit your goals. You can change anything later in Settings.</p><label class="f" for="onb-name"><span>What should we call you? <span class="muted">(optional)</span></span><input type="text" id="onb-name" maxlength="20" autocomplete="given-name" placeholder="Your name" value="'+esc(!S.onboarded&&(S.name==='Fimi'||S.name==='Friend')?'':S.name)+'" enterkeyhint="next"></label><label class="f" for="onb-un">Pick a username<span class="onb-un"><span class="mono" aria-hidden="true">@</span><input type="text" id="onb-un" maxlength="20" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder="your_name" value="'+esc(S.uname||'')+'" enterkeyhint="next" aria-required="true" aria-describedby="onb-un-h"></span><span class="small muted" id="onb-un-h">Friends find and add you by this. Use 3 to 20 lowercase letters, numbers or underscores.</span></label><div class="onb-focus"><b>Will you use Manna for these too?</b><span class="small muted">Tap Food or Fitness to turn it off if you won\'t use it. You can change this in Settings.</span><div class="onb-seg" role="group" aria-label="Use Manna for">'+focusChips('data-onb')+'</div>'+onbRemHtml()+'</div><div id="ob-acct" class="onb-acct"></div></div>';
+  if(n===0)return '<div class="onb-panel go"><div class="onb-ic onb-brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M13 40.5V27.6C8.4 25.9 5.6 22.3 5.6 18.1 5.6 11.7 11.7 7 19.1 7h9.8c7.4 0 13.5 4.7 13.5 11.1 0 4.2-2.8 7.8-7.4 9.5v12.9a3.5 3.5 0 0 1-3.5 3.5H16.5a3.5 3.5 0 0 1-3.5-3.5zM22.25 14.6a1.75 1.75 0 0 1 3.5 0v3.9h3.9a1.75 1.75 0 0 1 0 3.5h-3.9v9.4a1.75 1.75 0 0 1-3.5 0V22h-3.9a1.75 1.75 0 0 1 0-3.5h3.9z"/></svg></div><h2 id="onb-h" tabindex="-1">Let\'s set up Manna</h2><p>A few quick questions, about a minute in all, and Manna will suggest daily targets that fit your goals. You can change anything later in Settings.</p><label class="f" for="onb-name"><span>What should we call you? <span class="muted">(optional)</span></span><input type="text" id="onb-name" maxlength="20" autocomplete="given-name" placeholder="Your name" value="'+esc(!S.onboarded&&(S.name==='Fimi'||S.name==='Friend')?'':S.name)+'" enterkeyhint="next"></label><label class="f" for="onb-un">Pick a username<span class="onb-un"><span class="mono" aria-hidden="true">@</span><input type="text" id="onb-un" maxlength="20" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder="your_name" value="'+esc(S.uname||'')+'" enterkeyhint="next" aria-required="true" aria-describedby="onb-un-h"></span><span class="small muted" id="onb-un-h">Friends find and add you by this. Use 3 to 20 lowercase letters, numbers or underscores.</span></label><div class="onb-focus"><b>Will you use Manna for these too?</b><span class="small muted">Both are <b>on</b>. Tapping Food or Fitness <b>turns it off</b>, so only tap one you won\'t use. You can turn it back on in Settings.</span><div class="onb-seg" role="group" aria-label="Use Manna for">'+focusChips('data-onb')+'</div>'+onbRemHtml()+'</div><div id="ob-acct" class="onb-acct"></div></div>';
   if(n===1)return '<div class="onb-panel go"><h2 id="onb-h" tabindex="-1">What are your goals?</h2><p>Pick one or more. Manna blends them into one plan and sets your calories and protein to match.</p><div class="onb-opts" role="group" aria-label="Goals">'+GOALS.map(function(g){return '<button type="button" class="onb-opt og" data-onb="gtog" data-k="'+g[0]+'" aria-pressed="'+((S.goals||[]).indexOf(g[0])>-1)+'"><span class="og-ic noemi" aria-hidden="true">'+(GOALIC[g[0]]||'')+'</span><span class="og-tx"><b>'+g[1]+'</b><span>'+g[2]+'</span></span><span class="og-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></span></button>'}).join('')+'</div>'
     +'<div class="onb-gx og-x"><div class="og-lbl"><b>Pace</b><span>How quickly you want to get there</span></div><div class="seg og-pace" role="radiogroup" aria-label="Pace" id="onb-pace">'+['gentle','steady','fast'].map(function(k){return '<button type="button" role="radio" data-onb="gpace" data-k="'+k+'" aria-checked="'+((S.gPace||'steady')===k)+'">'+PACEN[k]+'</button>'}).join('')+'</div>'
     +'</div><div class="og-ai"><div class="og-lbl"><b><span class="og-spark noemi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg></span>Not sure? Describe it</b><span>Manna\'s AI picks the goals that fit</span></div><textarea id="onb-gai" data-oi="1" aria-label="Describe your goal" placeholder="Lose a little weight and get stronger for basketball"></textarea><button type="button" class="btn primary og-aibtn" data-onb="gai">Set goals with AI</button></div></div>';
@@ -5618,7 +5620,7 @@ function onbClose(tour){var first=!S.toured||!!tour;S.onboarded=true;var o=$('#o
 function onbValid(){var m='',f='',lb=S.units==='lb',x=ONB.in||{a:NaN,kg:NaN,h:NaN},miss=[];
   if(!onbOk(x.a))miss.push(['onb-age','age']);if(!onbOk(x.h))miss.push([lb?'onb-ft':'onb-cm','height']);if(!onbOk(x.kg))miss.push(['onb-wt','weight']);
   if(miss.length){f=miss[0][0];var w=miss.map(function(y){return y[1]});m='Add your '+(w.length>1?w.slice(0,-1).join(', ')+' and '+w[w.length-1]:w[0])+' so Manna can work out your targets.'}
-  else if(!(x.a>=10&&x.a<=120)){f='onb-age';m='Manna is made for ages 10 to 120. Please check your age.'}
+  else if(!(x.a>=10&&x.a<=120)){f='onb-age';m='Manna is made for ages 10 to 120. Check your age.'}
   else if(!(x.h>=120&&x.h<=230)){f=lb?'onb-ft':'onb-cm';m=lb?'That height looks a little off. Try something between 4 ft and 7 ft 6 in.':'That height looks a little off. Try something between 120 and 230 cm.'}
   else if(!(x.kg>=35&&x.kg<=250)){f='onb-wt';m=lb?'That weight looks a little off. Try something between 77 and 551 lb.':'That weight looks a little off. Try something between 35 and 250 kg.'}
   onbErr(f,m);return !m}
@@ -5631,14 +5633,17 @@ function onbSum(){var b=$('#onb-sum');if(!b)return;try{var T=targets(),nm=(S.nam
 /* Version 159: what someone uses Manna for. Hides the tabs they did not pick. */
 var FOCUS=[['faith','✝️','Faith'],['food','🍎','Food'],['fit','💪','Fitness']],FOCUSG={faith:'faith',food:'fuel',fit:'train'};
 function focusOn(k){if(k==='faith')return true;var f=S.focus;return !f||typeof f!=='object'||f[k]!==false}
-function focusChips(attr){return FOCUS.filter(function(x){return x[0]!=='faith'}).map(function(x){var fx=x[0]==='faith';return '<button type="button" class="chip fchip'+(fx?' fixed':'')+'" '+attr+'="focus" data-k="'+x[0]+'" aria-pressed="'+focusOn(x[0])+'"'+(fx?' aria-disabled="true" title="Faith is always part of Manna"':'')+'><span aria-hidden="true">'+x[1]+'</span> '+x[2]+(fx?' <span class="fxlock" aria-hidden="true">· always on</span>':'')+'</button>'}).join('')}
+function focusChips(attr){return FOCUS.filter(function(x){return x[0]!=='faith'}).map(function(x){var fx=x[0]==='faith';return '<button type="button" class="chip fchip'+(fx?' fixed':'')+'" '+attr+'="focus" data-k="'+x[0]+'" aria-pressed="'+focusOn(x[0])+'"'+(fx?' aria-disabled="true" title="Faith is always part of Manna"':'')+'><span aria-hidden="true">'+x[1]+'</span> '+x[2]+(fx?' <span class="fxlock" aria-hidden="true">· always on</span>':'<span class="fpst fon133" aria-hidden="true">'+(focusOn(x[0])?'On':'Off')+'</span>')+'</button>'}).join('')}
+/* 1.1.33: keep every Food and Fitness switch on the page in step, with a word on what changed */
+function focusPaint(k){$$('.fchip[data-k="'+k+'"]').forEach(function(x){var on=focusOn(k);x.setAttribute('aria-pressed',String(on));var t=x.querySelector('.fon133');if(t)t.textContent=on?'On':'Off'})}
+function focusSay(k){var n=k==='food'?'Food':'Fitness';toast(focusOn(k)?n+' is on.':n+' is off. Manna won\'t show '+(k==='food'?'food tracking':'workouts')+'. Tap it again to turn it back on.')}
 function focusTog(k){if(k==='faith'){toast('Faith is always part of Manna, so it stays on.');return false}if(!S.focus||typeof S.focus!=='object')S.focus={faith:true,food:true,fit:true};var on=focusOn(k);S.focus[k]=!on;applyFocus();return true}
 function applyFocus(){FOCUS.forEach(function(x){document.body.classList.toggle('no'+x[0],!focusOn(x[0]))})}
 function focusHidden(id){var g=VGROUP[id];return Object.keys(FOCUSG).some(function(k){return FOCUSG[k]===g&&!focusOn(k)})}
 var ONBACT={
   rem:function(b){var R=remS(),k=b.dataset.k,ks=k==='meals'?['breakfast','lunch','dinner']:[k],on=!ks.some(function(x){return R[x].on});ks.forEach(function(x){R[x].on=on});b.setAttribute('aria-pressed',String(on));try{if(on&&remSupported()&&!remIOSBrowser()&&!(S.push&&S.push.on))remOn();else if(S.push&&S.push.on)remLater()}catch(e){}},
   fprompt:function(b){S.faithPrompts=S.faithPrompts!==true;b.setAttribute('aria-pressed',String(S.faithPrompts));var t=b.querySelector('.fpst');if(t)t.textContent=S.faithPrompts?'On':'Off'},
-  focus:function(b){if(focusTog(b.dataset.k))$$('#onb [data-onb=focus]').forEach(function(x){x.setAttribute('aria-pressed',String(focusOn(x.dataset.k)))})},
+  focus:function(b){if(focusTog(b.dataset.k)){focusPaint(b.dataset.k);focusSay(b.dataset.k)}},
   gpace:function(b){S.gPace=b.dataset.k;$$('#onb-pace [data-k]').forEach(function(x){x.setAttribute('aria-checked',String(x.dataset.k===S.gPace))})},
   gai:function(){var t=($('#onb-gai')&&$('#onb-gai').value||'').trim();if(!t){onbErr('onb-gai','Write a sentence about what you want, then tap Set goals with AI.');return}gAI('make',t,function(){if(ONB.step===1)onbRender()})},
   next:function(){
@@ -5700,7 +5705,7 @@ function onbInput(e){
     if(t===o||(t.closest&&t.closest('#onb-body'))){e.preventDefault();ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='257',APPNAME='1.1.32';
+var heroLast='',APPV='258',APPNAME='1.1.33';
 /* APPV is the build number (used for update checks). APPNAME is the version people see. Builds 222 and older were the beta. */
 function vName(n){n=+n;if(String(n)===String(APPV))return APPNAME;for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].v===n&&CHANGES[i].name)return CHANGES[i].name;return n&&n<=222?'Beta '+n:String(n)}
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'||id==='veil'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
@@ -6130,7 +6135,7 @@ function mkRender(){
   var c=$('#mk-card');if(!c||!MK)return;var h;
   if(MK.phase==='busy'){var st=MKSTEPS[MK.kind];
     h='<h3 id="mk-t" class="vh-only">Making with AI</h3><div class="mkx"><div class="mkx-aur" aria-hidden="true"><i></i><i></i><i></i></div><div class="mkorb mkx-orb'+(MK.kind==='food'||MK.kind==='photo'?' mkx-ld':'')+'" aria-hidden="true"><i></i><u></u><em></em>'+(MK.kind==='food'||MK.kind==='photo'?'<svg class="mkx-sp" viewBox="0 0 100 100" focusable="false"><circle class="tr" cx="50" cy="50" r="46"/><circle class="arc" cx="50" cy="50" r="46"/></svg>':'')+'<b>'+MKICON[MK.kind]+'</b><s></s><s></s><s></s><s></s></div><p class="mkx-eb"><span aria-hidden="true">✦</span> Making with AI</p><h3 class="mkx-t">'+esc(MK.title)+'</h3><div class="mkx-pr"><div class="mkbar" id="mk-barw" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="mk-bar"></i></div><div class="mkpct" id="mk-pct" aria-hidden="true">0%</div></div><ol class="mkx-steps" aria-hidden="true">'+st.map(function(x,i){return '<li class="'+(i<MK.step?'done':i===MK.step?'on':'')+'"><span class="mkx-dot"></span>'+esc(x)+'</li>'}).join('')+'</ol><p class="mkstep vh-only" id="mk-step" role="status" aria-live="polite">'+st[MK.step]+'…</p><button class="btn sm mkx-c" data-act="mkclose">Cancel</button></div>'}
-  else if(MK.phase==='err'){h='<div class="mkres stack"><h3 id="mk-t">That didn\'t work</h3><p class="muted">'+esc(MK.msg||'Something went wrong.')+'</p><div class="row" style="justify-content:center">'+(MK.kind==='workout'&&MK.ask?'<button class="btn primary" data-act="mkagain">Try again</button>':'')+'<button class="btn" data-act="mkclose">Close</button></div></div>'}
+  else if(MK.phase==='err'){h='<div class="mkres stack"><h3 id="mk-t">That didn\'t work</h3><p class="muted">'+esc(MK.msg||'Something went wrong. Try again.')+'</p><div class="row" style="justify-content:center">'+(MK.kind==='workout'&&MK.ask?'<button class="btn primary" data-act="mkagain">Try again</button>':'')+'<button class="btn" data-act="mkclose">Close</button></div></div>'}
   else{var o=S.ai;if(!o){mkClose();return}
     h='<div class="mkres stack"><p class="eyebrow" style="margin:0">Made with AI</p><h3 id="mk-t" style="margin:0">'+esc(o.name)+'</h3><div class="stack" style="gap:.3rem"><span class="small muted">Make it again as:</span><div class="seg" role="group" aria-label="Difficulty">'+['easy','mid','hard'].map(function(k){return '<button type="button" data-act="mklvl" data-k="'+k+'" aria-pressed="'+(o.lvl===k)+'"'+(o.lvl===k?' disabled':'')+'>'+AILVL[k][0]+'</button>'}).join('')+'</div><span class="small muted">Remaking uses 1 AI use.</span></div><div>'+o.items.map(function(e){return '<div class="ex"><div><b>'+esc(e.name)+'</b>'+howI(e.name)+' '+exBadge(e.state)+howHtml(e.name,e.how)+'</div><span class="mono">'+esc(e.rx)+'</span></div>'}).join('')+'</div>'+muPreview(o.items)
       +'<div class="row" style="justify-content:center"><button class="btn primary" data-act="mkstart">Start now</button><button class="btn" data-act="mksave">Save workout</button></div><div class="row" style="justify-content:center"><button class="btn sm" data-act="mkagain">Make another</button><button class="btn sm" data-act="mkclose">Close</button></div></div>'}
@@ -6368,7 +6373,7 @@ function raSave(){if(!RA||!RA.items.length)return;var nm=(($('#ra-name')&&$('#ra
   var o={id:'r'+Date.now().toString(36)+(uid++),name:nm,region:'My meals',serv:'1 serving',al:[],src:'recipe',keys:[nm.toLowerCase()],em:emojiFor(nm+' '+RA.items.map(function(x){return x.name}).join(' ')),
     parts:RA.items.slice(0,20).map(function(x){var n={};KEYS.forEach(function(k){n[k]=+((x[k]||0)/sv).toFixed(2)});n.sug=+(x.sug/sv).toFixed(1);return {name:x.name,em:emojiFor(x.name),serv:x.amount+' ÷ '+sv,n:n}})};
   KEYS.forEach(function(k){o[k]=+((t[k]||0)/sv).toFixed(2)});o.sug=Math.round(t.sug/sv*10)/10;
-  S.recipes.push(o);RA=null;var ta=$('#ra-text');if(ta)ta.value='';toast('Saved "'+nm+'" to Your meals, one serving at a time. Add it any time from Quick add on Eat.',{title:'Recipe saved',icon:'🍲',kind:'ok'});try{sfxTap()}catch(e){}}
+  S.recipes.push(o);RA=null;var ta=$('#ra-text');if(ta)ta.value='';toast('Saved “'+nm+'” to Your meals, one serving at a time. Add it any time from Quick add on Eat.',{title:'Recipe saved',icon:'🍲',kind:'ok'});try{sfxTap()}catch(e){}}
 /* Pro: after a goal change, offer to adjust the AI-made schedule (more or fewer workouts, harder or easier days) to fit the new goal */
 function aiSchedId(){var isAi=function(id){return (S.plans[id]||[]).some(function(w){var c=w&&S.customW.filter(function(x){return x.id===w})[0];return c&&c.focus==='Built by AI'})};if(S.plans[S.planId]&&isAi(S.planId))return S.planId;return (schedList()||[]).filter(isAi)[0]||''}
 function schDays(pid){return (S.plans[pid]||[]).map(function(w){if(!w)return null;var c=S.customW.filter(function(x){return x.id===w})[0]||wById(w);if(!c)return null;return {id:w,name:c.name,mins:c.mins,items:(c.ex||[]).map(function(e){return {name:e[0],rx:e[1]}})}})}
@@ -6399,7 +6404,7 @@ function gSchApply(){var A=S.schAdj,R=S.schRes;if(!A||!R)return;var pid=A.pid,cu
     if(!d){cur[i]=null;if(S.plansX&&S.plansX[pid])S.plansX[pid][i]=[];return}
     if(c){c.name=d.name;c.mins=d.mins;c.ex=d.items.map(function(x){return [x.name,x.rx]})}
     else{var wid='c'+(uid++);S.customW.push({id:wid,name:d.name,mins:d.mins,level:'Custom',cat:'custom',eq:['bodyweight'],focus:'Built by AI',pl:'strength',ex:d.items.map(function(x){return [x.name,x.rx]})});cur[i]=wid}});
-  S.plans[pid]=cur;syncSched();var nm=schedName(pid);S.schAdj=null;S.schRes=null;toast('"'+nm+'" now fits your new goal.',{title:'Schedule updated',icon:'📅',kind:'ok'})}
+  S.plans[pid]=cur;syncSched();var nm=schedName(pid);S.schAdj=null;S.schRes=null;toast('“'+nm+'” now fits your new goal.',{title:'Schedule updated',icon:'📅',kind:'ok'})}
 /* Settings › Body › Goals: step 1 picks the goal, step 2 shows the options that fit it */
 var GPICK=[['cut','Cut','Lose fat and keep your muscle','📉'],['bulk','Bulk','Gain size and strength','💪'],['maintain','Keep stable','Stay at the weight you are','⚖️'],['recomp','Get lean','Lose fat and build muscle together','✨'],['lean','Gain lean muscle','Slow, clean muscle gain','🌱'],['endurance','Endurance','Go longer and get fitter','🏃'],['health','General health','Feel better day to day','🍎']],GMORE=[];
 function gPickPaint(){var pk=$('#g-pick'),op=$('#g-opts');if(!pk||!op)return;var g=goalSet(),chosen=(S.goals||[]).length>0,step=S.gStep||(chosen?'opts':'pick'),cur=g[0],h;
@@ -6600,7 +6605,7 @@ function shmSend(){var us=Object.keys(SH.sel).filter(function(k){return SH.sel[k
     .catch(function(e){SH.busy=false;SH.ok=false;SH.msg=(e&&(e.status===404||/PGRST202|share_items/.test(String(e.code||e.message||''))))?'Sharing with friends isn\'t available right now. You can still copy it as text.':frErr(e);shmRender()})}
 function inboxSave(id){if(!proRoutineOk())return;var it=(FR.inbox||[]).filter(function(x){return String(x.id)===String(id)})[0];if(!it)return;var p=it.payload||{},ex=(p.ex||[]).filter(function(e){return e&&e[0]}).slice(0,30).map(function(e){return [String(e[0]).slice(0,60),String(e[1]||'3×10').slice(0,24)]});if(!ex.length){toast('There are no exercises in that one.');return}
   var nid='c'+(uid++);S.customW.push({id:nid,name:String(p.name||'Shared workout').slice(0,60),mins:p.mins||(p.ms?Math.max(10,Math.round(p.ms/60000)):Math.max(10,ex.length*6)),level:'From @'+it.from,cat:'custom',eq:['bodyweight'],focus:'Shared',pl:'custom',ex:ex});
-  if(S.savedW.indexOf(nid)<0)S.savedW.unshift(nid);toast('"'+String(p.name)+'" is in your saved workouts.',{title:'Saved',icon:'💪',kind:'ok'});
+  if(S.savedW.indexOf(nid)<0)S.savedW.unshift(nid);toast('“'+String(p.name)+'” is in your saved workouts.',{title:'Saved',icon:'💪',kind:'ok'});
   rpc('shared_update',{p_id:+id,p_action:'seen'}).catch(function(){});it.seen=true;it.saved=true}
 function inboxHtml(){var L=FR.inbox||[];if(!L.length)return '';
   return '<div class="card stack"><div class="row spread"><h3>Shared with you</h3><span class="small muted">'+L.length+'</span></div>'+L.slice(0,12).map(function(it){var p=it.payload||{},ex=p.ex||[];
@@ -6729,6 +6734,7 @@ function renderFriends(){
     if(d.incoming.length||d.outgoing.length){
       h+='<div class="card stack"><h3>Requests</h3><ul class="list">'+d.incoming.map(function(r){return '<li>'+frAv(r.username,r.display||r.username,(FR.pics||{})[r.username])+'<div style="flex:1;min-width:0"><b>'+esc(r.display||r.username)+'</b> <span class="small muted">@'+esc(r.username)+' wants to be friends</span></div><span class="row" style="gap:.35rem"><button class="btn sm primary" data-act="fracc" data-u="'+esc(r.username)+'">Accept</button><button class="btn sm" data-act="frrem" data-u="'+esc(r.username)+'">Decline</button><button class="btn sm" data-act="frask" data-u="'+esc(r.username)+'" data-a="report" aria-label="Report @'+esc(r.username)+'">Report</button></span>'+(S.frConfirm&&S.frConfirm.u===r.username&&S.frConfirm.a==='report'?'<div style="flex-basis:100%">'+frConfirmHtml(r.username,'report')+'</div>':'')+'</li>'}).join('')
         +d.outgoing.map(function(r){return '<li><div><span class="small muted">Waiting for</span> <b>@'+esc(r.username)+'</b></div><button class="btn sm" data-act="frrem" data-u="'+esc(r.username)+'">Cancel</button></li>'}).join('')+'</ul></div>'}
+    h+=dmThreadsHtml();
     h+=groupsHtml();
     h+=inboxHtml();
     var allCh=(d.cheers||[]).concat((GR.data&&GR.data.cheers)||[]).sort(function(a,b){return String(b.at).localeCompare(String(a.at))});if(allCh.length)h+='<div class="card stack"><h3>Cheers for you</h3><ul class="list">'+allCh.slice(0,8).map(function(c){var k=CHEER[c.kind]||['👏',''];return '<li><div><span aria-hidden="true">'+k[0]+'</span> <b>@'+esc(c.username)+'</b> <span class="small muted">'+esc(k[1])+'</span></div><span class="small muted">'+frAgo(c.at)+'</span></li>'}).join('')+'</ul></div>';
@@ -6736,11 +6742,11 @@ function renderFriends(){
     d.friends.forEach(function(f){var nm=f.name||f.display||f.username,ch=f.cheered||[],cf=S.frConfirm&&S.frConfirm.u===f.username?S.frConfirm.a:'';
       var x='<div class="card frc"><div class="fh">'+frAv(f.username,nm,(FR.pics||{})[f.username])+'<div class="nm"><b>'+esc(nm)+'</b><span class="small muted">@'+esc(f.username)+(f.updated?' · updated '+frAgo(f.updated):'')+'</span></div>'+(f.streak>1?'<span class="badge">🔥 '+f.streak+' days</span>':'')+'</div>';
       if(f.workouts){x+='<div class="frsec"><p class="frh">This week</p>'+(f.workouts.length?'<ul class="fl">'+f.workouts.slice(0,6).map(function(w){return '<li><span>💪 '+esc(w.n)+(w.min?' <span class="muted">· '+w.min+' min</span>':'')+'</span><span class="small muted">'+esc(new Date(w.ts).toLocaleDateString(undefined,{weekday:'short'}))+'</span></li>'}).join('')+'</ul>':'<span class="small muted">No workouts yet this week.</span>')+'</div>'}
-      if(f.meals){var today=f.meals.d===todayStamp();x+='<div class="frsec"><p class="frh">'+(today?'Eaten today':'Last day they logged')+'</p>'+(f.meals.items&&f.meals.items.length?'<ul class="fl">'+f.meals.items.slice(0,10).map(function(m){return '<li><span>'+esc(m.em||'🍽️')+' '+esc(m.n)+'</span><span class="small muted">'+(S.hideNums?'':kc(m.kcal)+' kcal')+'</span></li>'}).join('')+'</ul>'+(S.hideNums?'':'<span class="small"><b>'+kc(f.meals.kcal)+' kcal</b> in total</span>'):'<span class="small muted">Nothing logged yet.</span>')+(today&&f.meals.water?'<div class="frwater"><span>💧 Water</span><b>'+wQ(f.meals.water)+'</b></div>':'')+'</div>'}
+      if(f.meals){var today=f.meals.d===todayStamp(),yd=(function(){var d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})(),mdl=(function(v){var p=String(v||'').split('-');if(p.length<3)return '';return new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})})(f.meals.d);x+='<div class="frsec"><p class="frh">'+(today?'Eaten today':f.meals.d===yd?'Yesterday'+(mdl?' · '+esc(mdl):''):'Last logged'+(mdl?' · '+esc(mdl):''))+'</p>'+(f.meals.items&&f.meals.items.length?'<ul class="fl">'+f.meals.items.slice(0,10).map(function(m){return '<li><span>'+esc(m.em||'🍽️')+' '+esc(m.n)+'</span><span class="small muted">'+(S.hideNums?'':kc(m.kcal)+' kcal')+'</span></li>'}).join('')+'</ul>'+(S.hideNums?'':'<span class="small"><b>'+kc(f.meals.kcal)+' kcal</b> in total</span>'):'<span class="small muted">Nothing logged yet.</span>')+(today&&f.meals.water?'<div class="frwater"><span>💧 Water</span><b>'+wQ(f.meals.water)+'</b></div>':'')+'</div>'}
       if(f.weight&&f.weight.ch!=null){var lb=S.units==='lb',cv=lb?Math.round(f.weight.ch*2.20462*10)/10:f.weight.ch;x+='<div class="frsec"><p class="frh">Weight</p><span class="small">'+(cv>0?'+':cv<0?'−':'')+Math.abs(cv)+(lb?' lb':' kg')+' over '+f.weight.days+' days</span></div>'}
       if(!f.workouts&&!f.meals&&!(f.weight&&f.weight.ch!=null))x+='<p class="small muted">'+esc(nm)+' isn\'t sharing anything right now.</p>';
       x+='<div class="row spread"><div class="cheer" role="group" aria-label="Cheer '+esc(nm)+'">'+Object.keys(CHEER).map(function(k){var on=ch.indexOf(k)>-1;return '<button class="chip" data-act="frcheer" data-u="'+esc(f.username)+'" data-k="'+k+'" aria-pressed="'+on+'" title="'+esc(CHEER[k][1])+'">'+CHEER[k][0]+(on?' Sent':'')+'</button>'}).join('')+'</div>'
-        +(cf?frConfirmHtml(f.username,cf):'<details class="frmore"><summary aria-label="More for '+esc(nm)+'" title="More"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg></summary><div class="frmenu" role="menu"><button type="button" role="menuitem" class="themed" data-act="frask" data-u="'+esc(f.username)+'" data-a="remove">Remove friend</button><button type="button" role="menuitem" class="themed frbad" data-act="frask" data-u="'+esc(f.username)+'" data-a="block">Block</button><button type="button" role="menuitem" class="themed frbad" data-act="frask" data-u="'+esc(f.username)+'" data-a="report">Report</button></div></details>')+'</div></div>';
+        +((!DM||DM.off)?'':'<button type="button" class="btn sm frdm" data-act="dmopen" data-u="'+esc(f.username)+'" aria-label="Message '+esc(nm)+'">'+DMIC+'<span>Message</span>'+((DM.unread[f.username]|0)?'<b class="dmdot">'+(DM.unread[f.username]>9?'9+':DM.unread[f.username])+'</b>':'')+'</button>')+(cf?frConfirmHtml(f.username,cf):'<details class="frmore"><summary aria-label="More for '+esc(nm)+'" title="More"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg></summary><div class="frmenu" role="menu"><button type="button" role="menuitem" class="themed" data-act="frask" data-u="'+esc(f.username)+'" data-a="remove">Remove friend</button><button type="button" role="menuitem" class="themed frbad" data-act="frask" data-u="'+esc(f.username)+'" data-a="block">Block</button><button type="button" role="menuitem" class="themed frbad" data-act="frask" data-u="'+esc(f.username)+'" data-a="report">Report</button></div></details>')+'</div></div>';
       h+=x});
     var al=S.fshare||{};
     h+='<div class="card stack"><div class="sh"><h3>What your friends can see</h3><p class="small muted">Only your friends see what you switch on.</p></div>'
@@ -6753,7 +6759,7 @@ function renderFriends(){
   if(frOn()&&!FR.busy&&(FR.handle===undefined||FR.cached||Date.now()-FR.at>45000)&&!FR.err)frLoad();
 }
 /* Friends: profile photos. Shrunk to a small square on the phone before it is uploaded. */
-function frAv(u,nm,pic,big){return pic?'<img class="av avp'+(big?' big':'')+'" src="'+esc(pic)+'" alt="" width="'+(big?64:40)+'" height="'+(big?64:40)+'">':'<span class="av'+(big?' big':'')+'" aria-hidden="true">'+esc(String(nm||u||'?').charAt(0).toUpperCase())+'</span>'}
+function frAv(u,nm,pic,big){return pic?'<img class="av avp'+(big?' big':'')+'" src="'+esc(pic)+'" alt="" loading="lazy" decoding="async" width="'+(big?64:40)+'" height="'+(big?64:40)+'">':'<span class="av'+(big?' big':'')+'" aria-hidden="true">'+esc(String(nm||u||'?').charAt(0).toUpperCase())+'</span>'}
 /* Your own avatar: the profile photo if you have one, else your initial. Same on Settings, setup and Friends. */
 function myPicGet(){var me=FR&&FR.handle&&FR.handle.username;return (me&&FR.pics&&FR.pics[me])||S.myPic||''}
 function myInit(){var a=(typeof authGet==='function'&&authGet())||{};return String((FR&&FR.handle&&FR.handle.display)||(S.name&&S.name!=='Friend'?S.name:'')||a.name||(FR&&FR.handle&&FR.handle.username)||a.email||'?').trim().charAt(0).toUpperCase()||'?'}
@@ -6829,6 +6835,9 @@ function todayRings(extra){var t=totals(),T=targets();return bigRing(t.kcal,T.kc
 var FP={list:[],mode:''};
 function fpFind(id){var L=S.meals.concat(S.mday&&S.dayLogs&&S.dayLogs[S.mday]||[]);for(var i=0;i<L.length;i++){var m=L[i];if(String(m.k||m.id)===String(id))return m}return null}
 function fpOpen(list,mode){FP.saved=false;FP.list=list.map(function(m){return m.k||m.id});FP.mode=mode;SWMEM['fp-sw']=0;fpRender();modalOpen($('#fp'))}
+/* 1.1.33: add the parts you changed on top of the whole dish's numbers */
+function fpPartApply(m){if(!m||!Array.isArray(m.parts))return;var q=+m.q||1;m.parts.forEach(function(x){if(!x||typeof x!=='object'||!x.n||x.pq==null)return;var d=+x.pq-1;
+  KEYS.forEach(function(k){m.n[k]=Math.max(0,+((+m.n[k]||0)+d*(+x.n[k]||0)*q).toFixed(2))});if(m.n.sug!=null&&x.n.sug!=null)m.n.sug=Math.max(0,+(m.n.sug+d*(+x.n.sug)*q).toFixed(1))})}
 function fpRender(){
   var ms=FP.list.map(fpFind).filter(Boolean),card=$('#fp-card');
   if(!ms.length){modalHide($('#fp'));return}
@@ -6846,10 +6855,11 @@ function fpRender(){
         +'<div class="fpe-ai"><input type="text" id="fpx-'+id+'" maxlength="200" placeholder="Tell AI what to fix, like “big bowl, no cheese”"'+(busy?' disabled':'')+' enterkeyhint="done" autocomplete="off"><button class="btn sm primary" data-act="fpfix" data-id="'+id+'"'+(busy?' disabled':'')+'>'+(busy?'Fixing…':'Fix')+'</button></div>'
         +'</div>'})():'')
       +'<div class="row" style="justify-content:center">'+(m.fid&&find(m.fid)?'<button class="btn sm" data-act="fpfav" data-id="'+esc(m.fid)+'" aria-pressed="'+((S.favs||[]).indexOf(m.fid)>-1)+'">'+((S.favs||[]).indexOf(m.fid)>-1?'★ Favorite':'☆ Add to favorites')+'</button>':'')+'<button class="btn sm" data-act="fpsavemeal"'+(FP.saved?' disabled':'')+'>'+(FP.saved?'Saved ✓':'Save as a meal')+'</button><button class="btn sm" data-act="fpshare" data-id="'+esc(m.k||m.id)+'">Share</button><button class="btn sm" data-act="fpdel" data-id="'+esc(m.k||m.id)+'">Remove from today</button></div></div></div>')});
-  var withParts=[];pages.forEach(function(pg,i){withParts.push(pg);var m=ms[i],P=m&&(m.parts||((find(m.fid)||{}).parts));P=(P||[]).filter(function(x){return x&&typeof x==='object'&&x.n&&x.name});if(!P.length)return;var q=+m.q||1;
-    P.forEach(function(x){var n={};KEYS.forEach(function(k){n[k]=(+x.n[k]||0)*q});n.sug=x.n.sug!=null?+x.n.sug*q:null;withParts.push('<div class="swpage" data-name="'+esc(x.name.split(',')[0].slice(0,18))+'" data-ic="food" data-em="'+esc(x.em||emojiFor(x.name))+'"><div class="fpg fpfood fppart">'
+  var withParts=[];pages.forEach(function(pg,i){withParts.push(pg);var m=ms[i],P0=m&&(m.parts||((find(m.fid)||{}).parts)),P=(P0||[]).filter(function(x){return x&&typeof x==='object'&&x.n&&x.name});if(!P.length)return;var q=+m.q||1;
+    P.forEach(function(x){var pi=(P0||[]).indexOf(x),pq=x.pq!=null?+x.pq:1,n={};KEYS.forEach(function(k){n[k]=(+x.n[k]||0)*q*pq});n.sug=x.n.sug!=null?+x.n.sug*q*pq:null;withParts.push('<div class="swpage" data-name="'+esc(x.name.split(',')[0].slice(0,18))+'" data-ic="food" data-em="'+esc(x.em||emojiFor(x.name))+'"><div class="fpg fpfood fppart">'
       +'<p class="eyebrow" style="margin:0">PART OF '+esc(m.name.toUpperCase().slice(0,40))+'</p><div class="femo">'+esc(x.em||emojiFor(x.name))+'</div><h3>'+esc(x.name)+'</h3>'
       +'<div class="fkc"><b>'+kc(Math.round(n.kcal))+'</b> kcal'+(q!==1?' · for '+(Math.round(q*100)/100)+' × the dish':'')+'</div><p class="small muted" style="margin:0">'+esc(x.serv||'')+'</p>'
+      +(FP.mode!=='preview'&&pi>-1?'<div class="fq fpq-part" role="group" aria-label="How much '+esc(x.name)+'"><button class="btn sm" data-act="fppq" data-id="'+esc(m.k||m.id)+'" data-p="'+pi+'" data-d="-1" aria-label="Less '+esc(x.name)+'"'+(pq<=0?' disabled':'')+'>−</button><span>'+(pq<=0?'Left out':pq===1?'Normal amount':(pq<1?'Less · ':'Extra · ')+'×'+(Math.round(pq*100)/100))+'</span><button class="btn sm" data-act="fppq" data-id="'+esc(m.k||m.id)+'" data-p="'+pi+'" data-d="1" aria-label="More '+esc(x.name)+'"'+(pq>=5?' disabled':'')+'>+</button></div>':'')
       +targetRings(n,T)+'</div></div>')})});pages=withParts;
   if(todayPg)pages.push(todayPg);
   card.innerHTML='<div class="row spread"><h3 id="fp-t">'+(FP.mode==='logged'?'Logged '+ms.length+' food'+(ms.length>1?'s':''):esc(ms[0].name))+'</h3><button class="btn sm" data-act="fpclose">Close</button></div>'
@@ -7120,9 +7130,13 @@ function renderLog(){
   var chip=function(id){var f=find(id);if(!f)return '';var lm=null;for(var z=S.meals.length-1;z>=0;z--)if(S.meals[z].fid===id){lm=S.meals[z];break}
     return '<button class="fcard qcard" data-act="addfood" data-id="'+id+'" aria-label="Add '+esc(f.name)+' again"><span class="femo" aria-hidden="true">'+(lm?mealEmoji(lm):femo(f))+'</span><span class="fn">'+esc(f.name.split(',')[0])+'</span><span class="fs">'+esc(f.serv||'')+'</span><span class="fm2"><span>'+cardMetrics(f).slice(0,2).join(' · ')+'</span></span><span class="qplus" aria-hidden="true">+</span></button>'};
   var qa='';
-  var fv=(S.favs||[]).filter(function(id){return find(id)});if(fv.length)qa+='<div class="stack" style="gap:.4rem"><h4 class="fu-sub">Favorites</h4><div class="smgrid">'+fv.slice(0,8).map(chip).join('')+'</div></div>';
-  if(rec.length)qa+='<div class="stack" style="gap:.4rem"><h4 class="fu-sub">Your meals</h4><div class="fgrid smgrid">'+rec.map(savedCard).join('')+'</div></div>';
-  recent=recent.filter(function(id){return find(id)});
+  var fv=(S.favs||[]).filter(function(id){return find(id)&&!rec.some(function(r){return r.id===id})});
+  /* 1.1.33: the meals you log most come first, then newest saved */
+  var lastU={};S.meals.forEach(function(m,ix){lastU[m.fid]=ix+1});
+  rec=rec.map(function(r,ix){return {r:r,u:lastU[r.id]||0,ix:ix}}).sort(function(a,b){return (b.u-a.u)||(a.ix-b.ix)}).map(function(o){return o.r});
+  var star=function(id){return chip(id).replace('<span class="fn">','<span class="fn"><span class="ymstar" aria-label="Starred">★</span> ')};
+  if(rec.length||fv.length)qa+='<div class="stack ym133" style="gap:.4rem"><h4 class="fu-sub">Your meals</h4>'+(rec.length?'<div class="fgrid smgrid">'+rec.map(savedCard).join('')+'</div>':'')+(fv.length?'<div class="smgrid">'+fv.slice(0,8).map(star).join('')+'</div>':'')+'</div>';
+  recent=recent.filter(function(id){return find(id)&&fv.indexOf(id)<0});
   if(recent.length)qa+='<div class="stack" style="gap:.4rem"><h4 class="fu-sub">Recently logged</h4><div class="smgrid">'+recent.slice(0,6).map(chip).join('')+'</div></div>';
   var _rb=repeatBtns();if(_rb)qa='<div class="stack" style="gap:.4rem"><h4 class="fu-sub">Eat the same again</h4><div class="smgrid">'+_rb+'</div></div>'+(qa||'');
   /* Version 165: only redraw Quick add when it changed, so the icons do not pop in again on every tap */
@@ -7734,10 +7748,15 @@ function wSearch(){var t=(S.wq||'').toLowerCase().split(/\s+/).filter(Boolean);i
 var BOOKMARK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 3.5h11a1 1 0 0 1 1 1V21l-6.5-4.2L5.5 21V4.5a1 1 0 0 1 1-1z"/></svg>';
 var BOOKMARK_ON='<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 3.5h11a1 1 0 0 1 1 1V21l-6.5-4.2L5.5 21V4.5a1 1 0 0 1 1-1z"/></svg>';
 function isSaved(id){return (S.savedW||[]).indexOf(id)>-1}
+/* 1.1.33: Make a workout with AI has two ways in: describe it, or paste text or a photo */
+function aimSet(k){var a=$('#aim-ai'),n=$('#aim-nt');if(!a||!n)return;a.hidden=k==='nt';n.hidden=k!=='nt';$$('.aimseg [data-k]').forEach(function(x){x.setAttribute('aria-checked',String(x.dataset.k===k))})}
 function savedSync(){
   if(!Array.isArray(S.savedW))S.savedW=[];if(!Array.isArray(S.savedSeen))S.savedSeen=[];
   /* Workouts you build, customise or import are saved automatically, once */
-  S.customW.forEach(function(w){if(S.savedSeen.indexOf(w.id)<0){S.savedSeen.push(w.id);if(!isSaved(w.id))S.savedW.unshift(w.id)}});
+  /* 1.1.33: but not the ones that arrive on a schedule. Those live on the schedule; save one yourself if you want it */
+  var onS={};Object.keys(S.plans||{}).forEach(function(pid){(S.plans[pid]||[]).forEach(function(id){if(id)onS[id]=1})});
+  if(S.plansX&&typeof S.plansX==='object')Object.keys(S.plansX).forEach(function(pid){(S.plansX[pid]||[]).forEach(function(L){(Array.isArray(L)?L:[]).forEach(function(id){onS[id]=1})})});
+  S.customW.forEach(function(w){if(S.savedSeen.indexOf(w.id)<0){S.savedSeen.push(w.id);if(!isSaved(w.id)&&!onS[w.id])S.savedW.unshift(w.id)}});
   var ids={};allWorkouts().forEach(function(w){ids[w.id]=1});S.savedW=S.savedW.filter(function(id){return ids[id]});
 }
 function whenDone(ts){var d=new Date(ts),t=new Date();t.setHours(0,0,0,0);var day=new Date(ts);day.setHours(0,0,0,0);var n=Math.round((t-day)/86400000);
@@ -8233,6 +8252,7 @@ function renderHistory(){
         +'<div class="hedg"><label class="hedf"><span>Date</span><input id="hed-d" type="date" max="'+dk(Date.now())+'" value="'+dk(x.ts)+'"></label>'
         +'<label class="hedf"><span>Time</span><input id="hed-t" type="time" value="'+pad(dd.getHours())+':'+pad(dd.getMinutes())+'"></label>'
         +'<label class="hedf"><span>Minutes</span><input id="hed-m" type="number" inputmode="numeric" min="1" max="600" value="'+(x.ms?Math.max(1,Math.round(x.ms/60000)):'')+'"></label></div>'
+        +((x.log&&x.log.length)?'<div class="hedsets"><p class="eyebrow">Sets</p><p class="small muted" style="margin:0">Fix any weight or rep count. Set the reps to 0 to remove a set.</p>'+x.log.map(function(l,li){var kd=l.k||'reps',ul=kd==='min'?'min':kd==='sec'?'s':kd==='dist'?'m':'reps';return '<div class="hedx"><b>'+esc(l.n)+'</b>'+(l.s||[]).map(function(st,si){return '<div class="hedsr"><span class="hedsn">'+(si+1)+'</span>'+(kd==='reps'?'<label><span class="vis-hide">'+esc(l.n)+' set '+(si+1)+' weight</span><input id="hes-w-'+li+'-'+si+'" type="number" inputmode="decimal" min="0" step="0.5" value="'+(st.w||0)+'"><i>'+esc(x.unit||S.units)+'</i></label><span class="hedsx" aria-hidden="true">×</span>':'')+'<label><span class="vis-hide">'+esc(l.n)+' set '+(si+1)+' '+ul+'</span><input id="hes-r-'+li+'-'+si+'" type="number" inputmode="'+(kd==='dist'?'decimal':'numeric')+'" min="0" step="1" value="'+(st.r||0)+'"><i>'+ul+'</i></label></div>'}).join('')+'</div>'}).join('')+'</div>':'')
         +'<label class="hedf"><span>Note</span><textarea id="hed-o" rows="2" maxlength="500" placeholder="How did it feel?">'+esc(x.note||'')+'</textarea></label>'
         +'<div class="row" style="gap:.4rem"><button class="btn sm primary" data-act="hedsave" data-id="'+esc(x.id)+'">Save changes</button><button class="btn sm" data-act="hedcancel" data-id="'+esc(x.id)+'">Cancel</button></div></div>'}
     else body='<div class="hstats">'+stats.map(function(t){return '<div><span>'+t[0]+'</span><b>'+t[1]+'</b></div>'}).join('')+'</div>'
@@ -8285,7 +8305,7 @@ function finSum(d){
     +(log.length?'<div class="fin-log"><p class="eyebrow" style="margin:0">What you did</p><ol>'+log.map(function(l){var b=l.s.reduce(function(a,x){return prScore(x,l.k)>prScore(a,l.k)?x:a},l.s[0]);return '<li><span class="fin-ex">'+esc(l.n)+'</span><span class="fin-st">'+l.s.length+' set'+(l.s.length===1?'':'s')+' · best '+esc(setLabel(b,l.k,d.unit||S.units))+'</span></li>'}).join('')+'</ol></div>':'')
     +wwFin(H)+finVerse()
     +'<div class="stack fin-note" style="gap:.4rem"><label for="fn-in"><b>How did it feel?</b> <span class="small muted">Optional, only you see it</span></label><textarea id="fn-in" maxlength="500" placeholder="Energy, form, anything to remember next time">'+esc(d.note||'')+'</textarea><div class="row"><button class="btn sm" data-act="fnsave">Save note</button></div></div>'
-    +'<div class="fin-acts"><a class="btn primary fin-home" href="#today" style="text-decoration:none">Back to Home</a><div class="fin-more">'+(H.id?'<button class="btn" data-act="hshare1" data-id="'+esc(H.id)+'">Share</button>':'')+'<a class="btn" href="#history" style="text-decoration:none">See history</a><a class="btn" href="#workouts" style="text-decoration:none">Workouts</a></div></div>'
+    +'<div class="fin-acts"><a class="btn primary fin-home" href="#today" style="text-decoration:none">Back to Home</a><div class="fin-more">'+(H.id?'<button class="btn" data-act="hshare1" data-id="'+esc(H.id)+'">Share</button>':'')+''+(H.id&&log.length?'<a class="btn" href="#history" data-act="hedit1" data-id="'+esc(H.id)+'" style="text-decoration:none">Fix weights or reps</a>':'')+'<a class="btn" href="#history" style="text-decoration:none">See history</a><a class="btn" href="#workouts" style="text-decoration:none">Workouts</a></div></div>'
     +'<p class="small muted fin-saved">Saved to Today and to your workout history.'+(S.showBurn?' Calories are an estimate.':'')+'</p></div></div>';
   return h}
 /* 1.1.11 freestyle: a timer, no sets */
@@ -8841,10 +8861,16 @@ function X(k){return !!(S.xp&&S.xp[k])}
 /* Days you worked out are remembered on their own, so deleting a workout from History never breaks a streak you earned. */
 function wdaysSync(){if(!S.wdays||typeof S.wdays!=='object')S.wdays={};S.hist.forEach(function(h){if(!h.sample&&h.ts)S.wdays[new Date(h.ts).toDateString()]=1});
   var ks=Object.keys(S.wdays);if(ks.length>500){ks.sort(function(a,b){return Date.parse(a)-Date.parse(b)});ks.slice(0,ks.length-400).forEach(function(k){delete S.wdays[k]})}return S.wdays}
+/* 1.1.33: a rest day is a day with no workout on your active schedule, or one you mark yourself.
+   It doesn't add to the streak and doesn't break it. */
+function restDay(d){var k=d.toDateString();if(S.restD&&typeof S.restD==='object'&&S.restD[k])return 'own';
+  if(S.useSched===false)return '';var pid=S.planId,P=S.plans&&S.plans[pid];if(!Array.isArray(P)||!P.some(Boolean))return '';
+  var di=(d.getDay()+6)%7;return (!P[di]&&!dayX(pid,di).length)?'plan':''}
+function restOwnWeek(){var st=weekStart(),n=0;Object.keys(S.restD||{}).forEach(function(k){var d=new Date(k);if(S.restD[k]&&d>=st)n++});return n}
 function streakDays(){
   var days=wdaysSync();
-  var d=new Date(),n=0;if(!days[d.toDateString()])d.setDate(d.getDate()-1);
-  while(days[d.toDateString()]){n++;d.setDate(d.getDate()-1)}
+  var d=new Date(),n=0,gap=0,g=0;if(!days[d.toDateString()])d.setDate(d.getDate()-1);
+  while(g++<800){if(days[d.toDateString()]){n++;gap=0}else if(restDay(d)&&gap<6){gap++}else break;d.setDate(d.getDate()-1)}
   return n;
 }
 /* Water is stored in ounces; people on kilograms see millilitres */
@@ -8875,7 +8901,7 @@ function renderExtras(){
     ew.hidden=!X('water');var doff=$('#d-off');if(doff)doff.hidden=X('water');
     if(X('water')){
       var G=wGoalOz(),p=Math.min(100,Math.round(wn/G*100));
-      var wb=$('#e-water-body'),wh='<div class="row spread wtop"><div class="stack" style="gap:.3rem"><h3 style="margin:0">💧 Water</h3><span class="wpct"><b>'+p+'%</b> of your goal</span><span class="small muted">'+(wn>=G?'Goal reached. Well done!':wQ(G-wn)+' to go')+'</span></div>'+(S.wedit?'<span class="row"><label class="f small muted" for="wo-set" style="flex-direction:row;align-items:center;gap:.4rem">Total '+wU()+'<input type="number" id="wo-set" min="0" max="'+(wMl()?9000:300)+'" step="1" inputmode="decimal" value="'+wNum(wn).replace(/,/g,'')+'" style="width:5.5rem"></label><button class="btn sm primary" data-act="wtsave">Save</button><button class="btn sm" data-act="wtotal">Cancel</button></span>':'<button type="button" class="wbtl'+(p>=100?' full':'')+'" data-act="wtotal" aria-label="Water bottle: '+wQ(wn)+' of '+wQ(G)+'. Tap to edit"><span class="wcap"></span><span class="wneck"></span><span class="wbody"><span class="wliq" style="height:'+(WPREV==null?p:WPREV)+'%"></span><span class="wtick" style="bottom:25%"></span><span class="wtick" style="bottom:50%"></span><span class="wtick" style="bottom:75%"></span></span><span class="wlab"><b>'+wNum(wn)+'</b> / '+wQ(G)+(p>=100?' 🎉':'')+'</span></button>')+'</div><p class="small muted'+(wn>0?'':' a05-w0')+'">'+(wn>0?(function(g){return g+(g===1?' glass':' glasses')})(Math.round(wn/wGlass()*10)/10)+' so far.':'No water logged yet today. Tap a glass below each time you drink.')+'</p><div class="chips">'+(wMl()?[[250,'+250 mL glass'],[330,'+330 mL can'],[500,'+500 mL bottle'],[750,'+750 mL bottle'],[-250,'−250 mL']].map(function(x){return '<button class="chip" data-act="wadd" data-d="'+(Math.round(x[0]/29.5735*100)/100)+'">'+x[1]+'</button>'}).join(''):'<button class="chip" data-act="wadd" data-d="8">+8 oz glass</button><button class="chip" data-act="wadd" data-d="12">+12 oz can</button><button class="chip" data-act="wadd" data-d="16">+16 oz bottle</button><button class="chip" data-act="wadd" data-d="20">+20 oz bottle</button><button class="chip" data-act="wadd" data-d="-8">−8 oz</button>')+'</div>';
+      var wb=$('#e-water-body'),wh='<div class="row spread wtop"><div class="stack" style="gap:.3rem"><h3 style="margin:0">💧 Water</h3><span class="wpct"><b>'+p+'%</b> of your goal</span><span class="small muted">'+(wn>=G?'Goal reached. Well done!':wQ(G-wn)+' to go')+'</span></div>'+(S.wedit?'<span class="row"><label class="f small muted" for="wo-set" style="flex-direction:row;align-items:center;gap:.4rem">Total '+wU()+'<input type="number" id="wo-set" min="0" step="1" inputmode="decimal" value="'+wNum(wn).replace(/,/g,'')+'" style="width:5.5rem"></label><button class="btn sm primary" data-act="wtsave">Save</button><button class="btn sm" data-act="wtotal">Cancel</button></span>':'<button type="button" class="wbtl'+(p>=100?' full':'')+'" data-act="wtotal" aria-label="Water bottle: '+wQ(wn)+' of '+wQ(G)+'. Tap to edit"><span class="wcap"></span><span class="wneck"></span><span class="wbody"><span class="wliq" style="height:'+(WPREV==null?p:WPREV)+'%"></span><span class="wtick" style="bottom:25%"></span><span class="wtick" style="bottom:50%"></span><span class="wtick" style="bottom:75%"></span></span><span class="wlab"><b>'+wNum(wn)+'</b> / '+wQ(G)+(p>=100?' 🎉':'')+'</span></button>')+'</div><p class="small muted'+(wn>0?'':' a05-w0')+'">'+(wn>0?(function(g){return g+(g===1?' glass':' glasses')})(Math.round(wn/wGlass()*10)/10)+' so far.':'No water logged yet today. Tap a glass below each time you drink.')+'</p><div class="chips">'+(wMl()?[[250,'+250 mL glass'],[330,'+330 mL can'],[500,'+500 mL bottle'],[750,'+750 mL bottle'],[-250,'−250 mL']].map(function(x){return '<button class="chip" data-act="wadd" data-d="'+(Math.round(x[0]/29.5735*100)/100)+'">'+x[1]+'</button>'}).join(''):'<button class="chip" data-act="wadd" data-d="8">+8 oz glass</button><button class="chip" data-act="wadd" data-d="12">+12 oz can</button><button class="chip" data-act="wadd" data-d="16">+16 oz bottle</button><button class="chip" data-act="wadd" data-d="20">+20 oz bottle</button><button class="chip" data-act="wadd" data-d="-8">−8 oz</button>')+'</div>';
       if(wb.dataset.h!==wh){wb.dataset.h=wh;wb.innerHTML=wh;var lq=wb.querySelector('.wliq');if(lq&&WPREV!==p){void lq.offsetHeight;requestAnimationFrame(function(){lq.style.height=p+'%'})}}WPREV=p;
     }
   }
@@ -9141,10 +9167,10 @@ var ACT={
     var f=F('q'+(uid++),'Calories entered','Manual','1 entry',v,0,0,0,0,0,0,0,0,0,[],'label',[]);
     S.meals.push(mkMeal(f,1,'manual'));$('#t-cal').value='';toast('Added '+v+' calories to today.',{title:'Logged',icon:'🔥',kind:'ok'});try{sfxTap()}catch(e){}
   },
-  wadd:function(b){var n=waterN()+(+b.dataset.d);S.water={d:todayStamp(),n:Math.round(Math.max(0,Math.min(300,n))*100)/100}},
-  wcust:function(){var e=$('#wo-amt'),v=parseFloat(e.value),ml=wMl(),oz=ml?v/29.5735:v;if(!(oz>0)||oz>100){toast(ml?'Enter an amount between 30 and 3,000 mL.':'Enter an amount between 1 and 100 oz.');return}S.water={d:todayStamp(),n:Math.round(Math.min(300,waterN()+oz)*100)/100};e.value=''},
+  wadd:function(b){var n=waterN()+(+b.dataset.d);S.water={d:todayStamp(),n:Math.round(Math.max(0,n)*100)/100}},
+  wcust:function(){var e=$('#wo-amt'),v=parseFloat(e.value),ml=wMl(),oz=ml?v/29.5735:v;if(!(oz>0)||!isFinite(oz)){toast(ml?'Enter an amount in mL.':'Enter an amount in oz.');return}S.water={d:todayStamp(),n:Math.round((waterN()+oz)*100)/100};e.value=''},
   wtotal:function(){S.wedit=!S.wedit;if(S.wedit)setTimeout(function(){var e=$('#wo-set');if(e){e.focus();e.select()}},50)},
-  wtsave:function(){var e=$('#wo-set'),v=e?parseFloat(e.value):NaN,ml=wMl();if(ml)v=v/29.5735;if(!isFinite(v)||v<0||v>300){toast(ml?'Enter a total between 0 and 8,800 mL.':'Enter a total between 0 and 300 oz.');return}S.water={d:todayStamp(),n:Math.round(v*100)/100};S.wedit=false},
+  wtsave:function(){var e=$('#wo-set'),v=e?parseFloat(e.value):NaN,ml=wMl();if(ml)v=v/29.5735;if(!isFinite(v)||v<0){toast(ml?'Enter a total in mL, 0 or more.':'Enter a total in oz, 0 or more.');return}S.water={d:todayStamp(),n:Math.round(v*100)/100};S.wedit=false},
   tedit:function(){S.tedit=!S.tedit},
   treset:function(){S.tord=['actions','refl','week','energy','plan','streak','macros','check','strip'];S.thide={};S.hsLast=''},
   thide:function(b){S.thide[b.dataset.id]=!S.thide[b.dataset.id];S.hsLast=b.dataset.id},
@@ -9202,7 +9228,7 @@ var ACT={
     shaPull();if(rp){planMadeNow(id);if(S.plansX)delete S.plansX[id]}S.planNames[id]=nm;SHA.days.forEach(function(L,i){if(!L||!L.length){S.plans[id][i]=null;dayXSet(id,i,[]);return}
       var ids=L.map(function(d){var wid='c'+(uid++);S.customW.push({id:wid,name:d.name,mins:d.mins,level:LVLNAME[S.aiLvl]||'Custom',cat:'custom',eq:['bodyweight'],focus:'Built by AI',pl:'strength',ex:d.items.map(function(x){return [x.name,x.rx]})});return wid});
       S.plans[id][i]=ids[0];dayXSet(id,i,isPro()?ids.slice(1):[])});
-    S.planId=id;syncSched();SHA=null;smDone();toast('"'+nm+'" is saved and selected.',{title:'Schedule saved',icon:'📅',kind:'ok'})},
+    S.planId=id;syncSched();SHA=null;smDone();toast('“'+nm+'” is saved and selected.',{title:'Schedule saved',icon:'📅',kind:'ok'})},
   ailvl:function(b){S.aiLvl=b.dataset.k},
   aimins:function(b){S.aiMins=+b.dataset.m},
   mklvl:function(b){var k=b.dataset.k,t=MK&&MK.ask,ti=MK&&MK.title;if(!t||!AILVL[k])return;mkWorkout(t,ti,k)},
@@ -9211,7 +9237,7 @@ var ACT={
   howtog:function(b){var k=b.dataset.hk;if(HOWOPEN[k]){if(HOWCLOSE[k])return;HOWCLOSE[k]=1;$$('.howp').forEach(function(p){if(p.dataset.hk===k)p.classList.add('out')});$$('.howi').forEach(function(x){if(x.dataset.hk===k){x.classList.remove('on');x.setAttribute('aria-expanded','false')}});setTimeout(function(){delete HOWOPEN[k];delete HOWCLOSE[k];refresh()},230)}else{delete HOWCLOSE[k];HOWOPEN[k]=1}},
   howai:function(b){var n=b.dataset.n;delete HOWFAIL[String(n).toLowerCase().trim()];howQueue(n)},
   mkagain:function(){var t=MK&&MK.ask,ti=MK&&MK.title;if(t)mkWorkout(t,ti,S.ai&&S.ai.lvl)},
-  mksave:function(){var n=S.customW.length;ACT.aisave();var w=S.customW[S.customW.length-1];mkClose();if(S.customW.length>n&&w)toast('"'+w.name+'" is in your saved workouts.',{title:'Saved',icon:'💪'})},
+  mksave:function(){var n=S.customW.length;ACT.aisave();var w=S.customW[S.customW.length-1];mkClose();if(S.customW.length>n&&w)toast('“'+w.name+'” is in your saved workouts.',{title:'Saved',icon:'💪'})},
   mkstart:function(){var n=S.customW.length;ACT.aisave();var w=S.customW[S.customW.length-1];mkClose();if(S.customW.length>n&&w)ACT.wstart({dataset:{id:w.id}})},
   wsearchai:function(){var q=(S.wq||'').trim();if(q)mkWorkout(q,q.charAt(0).toUpperCase()+q.slice(1))},
   frname:function(){var e=$('#fr-un'),u=(e&&e.value||'').trim().replace(/^@/,'').toLowerCase();if(!/^[a-z0-9_]{3,20}$/.test(u)){FR.ok=false;FR.msgAt=Date.now();FR.msg='Use 3 to 20 lowercase letters, numbers or underscores.';return}frAct(rpc('set_username',{p_username:u,p_display:S.name&&S.name!=='Friend'?S.name:''}),function(r){S.frEditName=false;FR.handle=undefined;return 'You\'re @'+r.username+'. Tell friends your username so they can add you.'})},
@@ -9293,7 +9319,7 @@ var ACT={
     modalHide($('#rpk'));if(added.length){toast('Logged '+added.length+' food'+(added.length>1?'s':'')+' from '+prevDayLabel()+' '+MGN[RPK.k]+'.',{title:'Repeated',icon:'↻'});setTimeout(function(){fpOpen(added,'logged')},350)}},
   repmeal:function(b){var k=b.dataset.k,pm=S.prevMeals;if(!pm||!pm.m)return;var hm=new Date(),tt=('0'+hm.getHours()).slice(-2)+':'+('0'+hm.getMinutes()).slice(-2),n=0;
     pm.m.filter(function(m){return mealGroup(m.t)===k}).forEach(function(m){var c=JSON.parse(JSON.stringify(m));c.id=uid++;c.k=Date.now().toString(36)+Math.random().toString(36).slice(2,7);c.t=tt;c.via='repeat';S.meals.push(c);n++});
-    toast('Logged '+n+' food'+(n>1?'s':'')+' from '+prevDayLabel()+' '+MGN[k]+'.',{title:'Repeated',icon:'↻'})},
+    toast(n?'Logged '+plu(n,'food','foods')+' from '+prevDayLabel()+' '+MGN[k]+'.':'There\'s nothing from '+prevDayLabel()+' '+MGN[k]+' to repeat.',n?{title:'Repeated',icon:'↻'}:{})},
   pntog:function(){S.pnOpen=!S.pnOpen;S.pnFocus=S.pnOpen},
   pnsave:function(){var e=$('#pn-in'),t=e?(e.value||'').trim():'';if(!t){toast('Write something first.');return}S.pnotes.push({id:'pn'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),d:todayStamp(),ref:S.votd&&S.votd.ref||'',t:t.slice(0,1000)});if(S.pnotes.length>500)S.pnotes=S.pnotes.slice(-500);e.value='';e.blur();S.pnOpen=false;toast('Saved privately.',{title:'Prayer note',icon:'🙏'})},
   pnsave2:function(b){var e=$('#pn-in2'),t=e?(e.value||'').trim():'';if(!t){toast('Write something first.');if(e)e.focus();return}S.pnotes.push({id:'pn'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),d:todayStamp(),ref:'',t:t.slice(0,1000)});if(S.pnotes.length>500)S.pnotes=S.pnotes.slice(-500);e.value='';e.blur();toast('Saved privately.',{title:'Prayer note',icon:'🙏'});try{sfxTap()}catch(x){}},
@@ -9310,7 +9336,7 @@ var ACT={
   shsave:function(){var p=S.shIn;if(!p)return;var f;
     if(p.i.length===1){f=shFood(p.i[0])}else{f=shFood({n:p.t,s:'1 meal',a:[],v:KEYS.map(function(k,j){return p.i.reduce(function(t,x){return t+(+x.v[j]||0)},0)})})}
     f.id='r'+(uid++);f.region=p.k==='recipe'?'My recipes':'My meals';f.src='recipe';f.keys=[f.name.toLowerCase()];S.recipes.push(f);
-    toast('Saved "'+f.name+'". It\'s now in Quick add on Eat.',{title:'Saved',icon:'★'});ACT.shclose()},
+    toast('Saved “'+f.name+'”. It\'s now in Quick add on Eat.',{title:'Saved',icon:'★'});ACT.shclose()},
   ffav:function(){var id=S.fsel;if(!id)return;if(S.favs[id])delete S.favs[id];else S.favs[id]=1},
   totop:function(){window.scrollTo({top:0,behavior:'smooth'})},
   tgl:function(b){S.track[b.dataset.k]=!S.track[b.dataset.k]},
@@ -9321,8 +9347,13 @@ var ACT={
   fadd:function(){var f=find(S.fsel);if(!f)return;var ml=mkMeal(f,S.fq,'food menu');if(Array.isArray(f.parts)&&f.parts.some(function(x){return x&&x.n}))ml.parts=f.parts;S.meals.push(ml);setTimeout(function(){fpOpen([ml],'logged')},80);var hit=f.al.filter(function(a){return S.allergy[a]});S.fsel=null;toast(hit.length?'Added '+f.name+'. It contains '+hit.join(', ')+'.':'Added '+f.name+' to today.')},
   addfood:function(b){var f=find(b.dataset.id);if(!f)return;var ml=mkMeal(f,1,'tap');if(Array.isArray(f.parts)&&f.parts.some(function(x){return x&&x.n}))ml.parts=f.parts;S.meals.push(ml);setTimeout(function(){fpOpen([ml],'logged')},80);var hit=f.al.filter(function(a){return S.allergy[a]});toast(hit.length?'Added '+f.name+'. It contains '+hit.join(', ')+'.':'Added '+f.name+'.')},
   estdel:function(b){S.est=S.est.filter(function(o){return o.id!==b.dataset.id});estSave();if(S.fsel===b.dataset.id)S.fsel=null},
-  focus:function(b){focusTog(b.dataset.k)},
+  focus:function(b){if(focusTog(b.dataset.k)){focusPaint(b.dataset.k);focusSay(b.dataset.k)}},
   dayxdel:function(b){var di=+b.dataset.d,k=+b.dataset.k,L=(S.plansX&&S.plansX[S.planId]&&S.plansX[S.planId][di]||[]).slice();var X=dayX(S.planId,di),id=X[k];L=L.filter(function(x){return x!==id});dayXSet(S.planId,di,L);syncSched();var w=wById(id);toast('Removed '+(w?w.name:'workout')+' from '+DAYN[di]+'.')},
+  restday:function(){if(!S.restD||typeof S.restD!=='object')S.restD={};var k=new Date().toDateString();
+    if(S.restD[k]){delete S.restD[k];toast('Rest day removed.');return}
+    if(restOwnWeek()>=2){toast('You can mark 2 rest days a week. Your schedule\'s rest days don\'t count toward that.');return}
+    /* keep only this year's marks */var cut=Date.now()-400*864e5;Object.keys(S.restD).forEach(function(x){if(new Date(x).getTime()<cut)delete S.restD[x]});
+    S.restD[k]=1;toast('Rest day. Your streak is safe today.',{kind:'ok'})},
   restpick:function(){var f=$('#rest-file');if(f){f.value='';f.click()}},
   restno:function(){REST=null;var x=$('#rest-box');if(x){x.hidden=true;x.innerHTML=''}},
   restgo:function(){if(!REST)return;try{var d=REST.data;localStorage.setItem('manna.prefs.v1',JSON.stringify(d));if(Array.isArray(REST.foods))localStorage.setItem('manna.est.v1',JSON.stringify(REST.foods));prefLast=JSON.stringify(d)}catch(e){toast('Couldn\'t restore that file. It may be too big for this browser.');return}
@@ -9349,7 +9380,12 @@ var ACT={
   mealinfo:function(b){var m=fpFind(b.dataset.id);if(m)fpOpen([m],'view')},
   fpclose:function(){modalHide($('#fp'))},
   fpdel:function(b){var id=b.dataset.id,m=fpFind(id);S.meals=S.meals.filter(function(x){return String(x.k||x.id)!==id});FP.list=FP.list.filter(function(x){return String(x)!==id});if(m)toast('Removed '+m.name+'.');setTimeout(fpRender,0)},
-  fpq:function(b){var m=fpFind(b.dataset.id),f=m&&find(m.fid);if(!m||!f)return;var dd=parseFloat(b.dataset.d),q=Math.max(1,Math.min(30,dd>0?Math.floor(m.q+1e-9)+1:Math.ceil(m.q-1e-9)-1)),o0=m.q*(m.sc||1);m.q=q;var sc=m.sc||1;KEYS.forEach(function(k){m.n[k]=+((+f[k]||0)*q*sc).toFixed(2)});if(m.n.sug!=null&&o0>0)m.n.sug=+(m.n.sug*q*sc/o0).toFixed(1);setTimeout(fpRender,0)},
+  fpq:function(b){var m=fpFind(b.dataset.id),f=m&&find(m.fid);if(!m||!f)return;var dd=parseFloat(b.dataset.d),q=Math.max(1,Math.min(30,dd>0?Math.floor(m.q+1e-9)+1:Math.ceil(m.q-1e-9)-1)),o0=m.q*(m.sc||1);m.q=q;var sc=m.sc||1;KEYS.forEach(function(k){m.n[k]=+((+f[k]||0)*q*sc).toFixed(2)});if(m.n.sug!=null&&o0>0)m.n.sug=+(m.n.sug*q*sc/o0).toFixed(1);fpPartApply(m);setTimeout(fpRender,0)},
+  fppq:function(b){var m=fpFind(b.dataset.id);if(!m)return;var src=m.parts||((find(m.fid)||{}).parts);if(!Array.isArray(src))return;
+    if(!m.pown){m.parts=JSON.parse(JSON.stringify(src));m.pown=1}var i=+b.dataset.p,x=m.parts[i];if(!x||typeof x!=='object'||!x.n)return;
+    var a=x.pq!=null?+x.pq:1,st=a<1||(a===1&&+b.dataset.d<0)?.25:.5,nb=Math.max(0,Math.min(5,Math.round((a+(+b.dataset.d)*st)*100)/100)),q=+m.q||1;if(nb===a)return;
+    KEYS.forEach(function(k){m.n[k]=Math.max(0,+((+m.n[k]||0)+(nb-a)*(+x.n[k]||0)*q).toFixed(2))});if(m.n.sug!=null&&x.n.sug!=null)m.n.sug=Math.max(0,+(m.n.sug+(nb-a)*(+x.n.sug)*q).toFixed(1));
+    if(nb===1)delete x.pq;else x.pq=nb;toast(nb<=0?'Left out '+x.name.split(',')[0]+'.':'Updated '+x.name.split(',')[0]+'.');setTimeout(fpRender,0)},
   fpkcal:function(b){var m=fpFind(b.dataset.id),f=m&&find(m.fid),i=$('#fpk-'+b.dataset.id),v=i?parseFloat(i.value):NaN;if(!m||!f)return;
     if(!(v>=0&&v<=10000)){toast('Type the calories as a number.');return}var base=f.kcal*m.q;if(!(base>0)){toast('Couldn\'t change this one.');return}
     var o1=m.q*(m.sc||1);m.sc=v/base;KEYS.forEach(function(k){m.n[k]=+((+f[k]||0)*m.q*m.sc).toFixed(2)});if(m.n.sug!=null&&o1>0)m.n.sug=+(m.n.sug*m.q*m.sc/o1).toFixed(1);m.n.kcal=v;toast('Set to '+Math.round(v)+' kcal.');setTimeout(fpRender,0)},
@@ -9381,7 +9417,7 @@ var ACT={
     S.recipe.forEach(function(r){var f=find(r.id);KEYS.forEach(function(k){t[k]+=f[k]*r.q});f.al.forEach(function(a){if(al.indexOf(a)<0)al.push(a)})});
     var o={id:'r'+(uid++),name:name,region:'My recipes',serv:'1 serving',al:al,src:'recipe',keys:[name.toLowerCase()]};
     KEYS.forEach(function(k){o[k]=+(t[k]/sv).toFixed(2)});
-    S.recipes.push(o);S.recipe=[];$('#r-name').value='';toast('Saved "'+name+'". It\'s now in Quick add on Eat.');
+    S.recipes.push(o);S.recipe=[];$('#r-name').value='';toast('Saved “'+name+'”. It\'s now in Quick add on Eat.');
   },
   goalapply:function(){
     var v=parseFloat($('#sg-goal').value);if(isNaN(v))return;
@@ -9478,7 +9514,8 @@ var ACT={
   wnclose:function(){modalHide($('#wn'));document.body.classList.remove('modal-open');S.seenV=String(APPV)},
   wnopen:function(){wnOpen()},
   schedon:function(){S.useSched=true;setTimeout(show,0);toast('Schedules are on.')},
-  wtext:function(){var t=$('#nt-text');if(t){t.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){t.focus()},350)}},
+  wtext:function(){aimSet('nt');try{swReveal($('#w-ai'));var vp=VPG['mk-vp'];if(vp){var si=vp.secs.findIndex(function(x){return x.contains($('#w-ai'))});if(si>=0)vpGo(vp,si)}}catch(e){}var t=$('#nt-text');if(t)setTimeout(function(){try{t.focus({preventScroll:true})}catch(e){t.focus()}},450)},
+  aimode:function(b){aimSet(b.dataset.k)},
   wesave:function(){if(S.edit&&!S.edit.id&&!proRoutineOk())return;
     syncEdit();var e=S.edit;if(!e)return;
     var ex=e.ex.filter(function(x){return x[0]});
@@ -9583,6 +9620,12 @@ var ACT={
     if(!isFinite(ts)){toast('Pick a date for this session.',{kind:'warn'});return}
     if(ts>Date.now()+60000){toast('That time is still ahead. Pick a time that has passed.',{kind:'warn'});return}
     if(isFinite(mv)&&mv>0){mv=Math.min(600,mv);var nms=mv*60000;if(x.kcal&&x.ms)x.kcal=Math.round(x.kcal*nms/x.ms);x.ms=nms}
+    /* 1.1.33: sets you changed, with the totals worked out again */
+    if(x.log&&x.log.length){var bad=false,nl=[];x.log.forEach(function(l,li){var kd=l.k||'reps',ns=[];(l.s||[]).forEach(function(st,si){var re=document.getElementById('hes-r-'+li+'-'+si),we=document.getElementById('hes-w-'+li+'-'+si);if(!re){ns.push(st);return}
+        var r=parseFloat(re.value),w=we?parseFloat(we.value):0;if(!isFinite(r)||r<0||(we&&(!isFinite(w)||w<0))){bad=true;return}if(r===0)return;var c={};for(var k in st)c[k]=st[k];c.r=kd==='reps'?Math.round(r):Math.round(r*100)/100;if(we)c.w=Math.round(w*100)/100;ns.push(c)});if(ns.length){var cl={};for(var k in l)cl[k]=l[k];cl.s=ns;nl.push(cl)}});
+      if(bad){toast('Use numbers of 0 or more for weights and reps.',{kind:'warn'});return}
+      var nn=0,vv=0;nl.forEach(function(l){(l.s||[]).forEach(function(st){nn++;if((l.k||'reps')==='reps')vv+=(st.w||0)*st.r})});x.log=nl;x.sets=nn;x.vol=Math.round(vv);
+      if(S.done&&S.done.hid===x.id){S.done.n=nn;S.done.vol=Math.round(vv)}}
     x.name=nm;x.ts=ts;x.date=nd.toLocaleDateString(undefined,{month:'short',day:'numeric'});var no=v('hed-o').trim().slice(0,500);if(no)x.note=no;else delete x.note;
     S.hist.sort(function(a,c){return a.ts-c.ts});HED=null;HOPEN=x.id;try{wdaysSync()}catch(e){}syncSched();toast('Session updated.',{kind:'ok'})},
   hsamples:function(){S.hist=S.hist.filter(function(x){return !x.sample});syncSched();toast('Sample sessions removed.')},
@@ -9719,7 +9762,7 @@ var ACT={
   ntsample:function(){$('#nt-text').value=NOTE_SAMPLE;S.notes=parseNotes(NOTE_SAMPLE)},
   ntdel:function(){if(!S.ntDelArm){S.ntDelArm=true;clearTimeout(ACT.ntdel.t);ACT.ntdel.t=setTimeout(function(){S.ntDelArm=false;refresh()},3000);return}
     clearTimeout(ACT.ntdel.t);S.ntDelArm=false;S.notes=null;S.ntMsg='';var t=$('#nt-text');if(t)t.value='';try{delete draft['nt-text']}catch(e){}toast('Imported routine deleted.')},
-  ntsave:function(){var o=S.notes;if(!o||!o.items.length)return;if(!proRoutineOk())return;var ti=$('#nt-title');if(ti&&ti.value.trim())o.title=ti.value.trim().slice(0,60);var id='c'+(uid++);S.customW.push({id:id,name:tidyName(o.title,'Imported routine'),mins:o.mins||Math.max(10,o.items.length*6),level:'Imported',cat:'custom',eq:['bodyweight'],focus:'Imported',pl:'strength',ex:o.items.map(function(i){return [i.name,i.rx]})});S.selW=id;toast('Saved "'+o.title+'" to your saved workouts.')},
+  ntsave:function(){var o=S.notes;if(!o||!o.items.length)return;if(!proRoutineOk())return;var ti=$('#nt-title');if(ti&&ti.value.trim())o.title=ti.value.trim().slice(0,60);var id='c'+(uid++);S.customW.push({id:id,name:tidyName(o.title,'Imported routine'),mins:o.mins||Math.max(10,o.items.length*6),level:'Imported',cat:'custom',eq:['bodyweight'],focus:'Imported',pl:'strength',ex:o.items.map(function(i){return [i.name,i.rx]})});S.selW=id;toast('Saved “'+o.title+'” to your saved workouts.')},
   hidenums:function(){S.hideNums=true;$('#sg-hide').checked=true;toast('Calorie numbers are now hidden.')},
   maint:function(){S.goals=['maintain'];S.macroOv={p:null,c:null,f:null};S.goal='maintain';S.goalKcal=null;S.coachMsg='Switched to a maintenance week. Targets are at maintenance and the plateau check is paused.';toast('Goal set to maintenance.')},
   goal:function(b){S.goals=[{lose:'cut',maintain:'maintain',gain:'lean'}[b.dataset.k]||'maintain'];S.macroOv={p:null,c:null,f:null};S.goal=b.dataset.k;S.goalKcal=null;S.coachMsg='Goal changed. Calorie and protein targets updated on every screen.'},
@@ -9945,7 +9988,7 @@ function billGo(action,plan){
   authToken().then(function(tok){if(!tok)throw {code:'login'};return fetch(API+'/api/billing',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+tok},body:JSON.stringify({action:action,plan:plan==='m'?'month':plan==='l'?'lifetime':'year'})})})
   .then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok||!j.url)throw j||{};return j})})
   .then(function(j){location.assign(j.url)})   /* Stripe's own secure page; it sends people back here */
-  .catch(function(e){BILL.busy=false;proRender();var c=e&&e.code;toast(c==='login'?'Please sign in again, then try once more.':c==='rate_limited'?'Too many tries. Wait a minute and try again.':c==='nocustomer'?'There\'s no subscription on this account yet.':c==='already'?'You already have Lifetime Pro.':c==='plan'?'That plan isn\'t available right now.':'Couldn\'t open checkout. Check your connection and try again.',{title:'Manna Pro',kind:'warn'})});
+  .catch(function(e){BILL.busy=false;proRender();var c=e&&e.code;toast(c==='login'?'Sign in again, then try once more.':c==='rate_limited'?'Too many tries. Wait a minute and try again.':c==='nocustomer'?'There\'s no subscription on this account yet.':c==='already'?'You already have Lifetime Pro.':c==='plan'?'That plan isn\'t available right now.':'Couldn\'t open checkout. Check your connection and try again.',{title:'Manna Pro',kind:'warn'})});
 }
 /* Back from Stripe: #pro-success or #pro-cancel */
 function billRecheck(){if(!signedIn()){toast('Sign in to the account you paid with, and Pro switches on.',{title:'Manna Pro'});return}
@@ -10229,7 +10272,7 @@ function saveMealFrom(sel,nm){
   var sgAll=sel.every(function(m){return m.n&&m.n.sug!=null});
   var o={id:'r'+Date.now().toString(36)+(uid++),name:name,region:'My meals',serv:'1 meal',al:al,src:'recipe',keys:[name.toLowerCase()],parts:P.slice(0,20),em:sel.length===1?mealEmoji(sel[0]):emojiFor(name+' '+sel.map(function(m){return m.name}).join(' '))};
   KEYS.forEach(function(k){o[k]=+t[k].toFixed(2)});o.sug=sgAll?Math.round(sel.reduce(function(a,m){return a+(+m.n.sug||0)},0)*10)/10:null;
-  S.recipes.push(o);toast('Saved "'+name+'" to Your meals. Add it any time from Quick add on Eat.',{title:'Added to Your meals',icon:'🍽',kind:'ok'});return true}
+  S.recipes.push(o);toast('Saved “'+name+'” to Your meals. Add it any time from Quick add on Eat.',{title:'Added to Your meals',icon:'🍽',kind:'ok'});return true}
 function svmRender(){var L=$('#svm-list');if(!L)return;
   L.innerHTML=S.meals.map(function(m){var on=SVM.sel.indexOf(String(m.id))>-1;return '<li><label class="row" style="gap:.6rem;flex-wrap:nowrap;width:100%"><input type="checkbox" data-svm="'+m.id+'"'+(on?' checked':'')+'><span style="flex:1">'+esc(m.name)+'</span><span class="small muted mono">'+kc(Math.round(m.n.kcal))+' kcal</span></label></li>'}).join('');
   svmSum()}
@@ -10619,7 +10662,7 @@ function recipeLink(){var u=($('#rl-url')&&$('#rl-url').value||'').trim();if(!/^
     var n=function(v,m){v=+v;return isFinite(v)&&v>=0?Math.min(v,m):0},name=String(r.name).slice(0,60);
     var o={id:'r'+Date.now().toString(36)+(uid++),name:name,region:'My recipes',serv:String(r.serving||'1 serving').slice(0,50),al:[],src:'recipe',keys:[name.toLowerCase()],parts:(Array.isArray(r.ingredients)?r.ingredients:[]).slice(0,20).map(function(x){return String(x).slice(0,80)}),from:u.slice(0,300),
       kcal:Math.round(n(r.kcal,4000)),p:+n(r.protein,400).toFixed(1),c:+n(r.carbs,600).toFixed(1),f:+n(r.fat,300).toFixed(1),fib:+n(r.fiber,100).toFixed(1),fe:0,b12:0,vd:0,na:Math.round(n(r.sodium,10000)),k:0};
-    S.recipes.push(o);RLK={busy:false,msg:'',last:o.name+' · '+o.kcal+' kcal per serving'};if($('#rl-url'))$('#rl-url').value='';toast('Saved "'+o.name+'" to Your meals.',{title:'Recipe added',icon:'🍲',kind:'ok'});refresh()})
+    S.recipes.push(o);RLK={busy:false,msg:'',last:o.name+' · '+o.kcal+' kcal per serving'};if($('#rl-url'))$('#rl-url').value='';toast('Saved “'+o.name+'” to Your meals.',{title:'Recipe added',icon:'🍲',kind:'ok'});refresh()})
   .catch(function(e){var c=e&&e.code;RLK={busy:false,msg:c==='bad_url'?'That link can\'t be read. Use a normal https recipe page.':c==='page'?'That page couldn\'t be opened. Try another link.':c==='notrecipe'?'That page doesn\'t look like a recipe.':c==='pro'?'Recipe links are part of Manna Pro.':aiErr(c)};refresh()})}
 function renderRecipeLink(){var el=$('#r-link');if(!el)return;var h;
   if(!isPro())h=proLock('Import from a link','Paste a recipe page and AI works out the calories and macros per serving, then saves it to Your meals.','rlink');
@@ -10639,7 +10682,7 @@ function remB64(k){var p='='.repeat((4-k.length%4)%4),b=atob((k+p).replace(/-/g,
 var REMK=[['verse','📖','Morning verse','A verse to start your day'],['workout','💪','Workout','Today\'s workout from your schedule. Quiet on rest days'],['breakfast','🍳','Breakfast','A nudge to eat and log it'],['lunch','🥗','Lunch','A nudge to eat and log it'],['water','💧','Water','A nudge to drink and log it'],['dinner','🍝','Dinner','A nudge to eat and log it'],['log','🌙','Evening check-in','Log anything you missed today']];
 function remS(){var d={workout:{on:true,t:'17:00'},water:{on:false,t:'15:00'},verse:{on:true,t:'07:00'},breakfast:{on:false,t:'08:00'},lunch:{on:false,t:'12:30'},dinner:{on:false,t:'18:30'},log:{on:true,t:'20:00'}};if(!S.rem||typeof S.rem!=='object')S.rem={};REMK.forEach(function(k){var x=S.rem[k[0]];if(!x||typeof x!=='object'||!/^\d\d:\d\d$/.test(x.t||''))S.rem[k[0]]=d[k[0]]});return S.rem}
 function remPlan(){try{var P=(S.plans&&S.plans[S.planId])||[];return [0,1,2,3,4,5,6].map(function(i){var w=P[i]&&wById(P[i]);return w?String(w.name).slice(0,40):null})}catch(e){return null}}
-function remPrefs(){var R=remS(),o={};REMK.forEach(function(k){o[k[0]]=R[k[0]].on?R[k[0]].t:null});o.plan=remPlan();o.friends=S.remFr!==false;return o}
+function remPrefs(){var R=remS(),o={};REMK.forEach(function(k){o[k[0]]=R[k[0]].on?R[k[0]].t:null});o.plan=remPlan();o.friends=S.remFr!==false;var nm=S.name&&S.name!=='Friend'?String(S.name).trim().split(/\s+/)[0].slice(0,20):'';if(nm)o.name=nm;return o}
 /* Version 175: tell a friend's phone about a request, an accepted request or a cheer. The server checks it really happened. */
 function frNotify(kind,to,cheer){try{if(!accOn()||!signedIn())return;authToken().then(function(tok){if(!tok)return;return fetch(API+'/api/push',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+tok},body:JSON.stringify({notify:{kind:kind,to:to,cheer:cheer||''}})})}).catch(function(){})}catch(e){}}
 function remAny(){var R=remS();return S.remFr!==false||REMK.some(function(k){return R[k[0]].on})}
@@ -10711,7 +10754,7 @@ function renderAic(){var el=$('#aic-card');if(!el)return;var on=isPro()&&accOn()
 /* Version 159: keep data safe. Signed-out people with real progress get a gentle nudge to sign in or download a backup. */
 var REST=null;
 function restRead(file){var r=new FileReader();r.onload=function(){var j=null;try{j=JSON.parse(r.result)}catch(e){}var box=$('#rest-box');if(!box)return;box.hidden=false;
-  if(!j||j.app!=='Manna'||!j.data||typeof j.data!=='object'){REST=null;box.innerHTML='<b>That isn\'t a Manna backup.</b><span class="small">Pick the file named manna-data-… that you downloaded from Manna.</span><div class="row"><button class="btn sm" data-act="restno">OK</button></div>';return}
+  if(!j||j.app!=='Manna'||!j.data||typeof j.data!=='object'){REST=null;box.innerHTML='<b>That isn\'t a Manna backup.</b><span class="small">Pick the file named manna-data-… that you downloaded from Manna.</span><div class="row"><button class="btn sm" data-act="restno">Got it</button></div>';return}
   REST=j;var d=j.data,nw=(d.hist||[]).length,nd=Object.keys(d.dayLogs||{}).length,when='';try{when=new Date(j.exported).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}catch(e){}
   box.innerHTML='<b>Restore the backup from '+esc(when||'this file')+'?</b><span class="small">It has '+nw+' workout'+(nw===1?'':'s')+' and '+nd+' day'+(nd===1?'':'s')+' of food. It replaces what is on this device now. If you want to keep what is here, download it first.</span><div class="row"><button class="btn primary sm" data-act="restgo">Restore</button><button class="btn sm" data-act="restno">Cancel</button></div>'};r.readAsText(file)}
 document.addEventListener('change',function(e){if(e.target&&e.target.id==='rest-file'&&e.target.files&&e.target.files[0])restRead(e.target.files[0])});
@@ -11096,7 +11139,7 @@ function upCheck(){
     UPV.shown=v;
     $('#up-card').innerHTML='<div class="upic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5"/></svg></div>'
       +'<h3 id="up-t">A new version of Manna is ready</h3><p class="small muted">Version '+esc(upName())+' is out. You\'re on Version '+esc(APPNAME)+'. Relaunch to update. Your data stays as it is.</p>'
-      +'<div class="row"><button class="btn primary" data-act="uprelaunch">Relaunch now</button><button class="btn" data-act="uplater">Later</button></div>';
+      +'<div class="row"><button class="btn primary" data-act="uprelaunch">Relaunch now</button><button class="btn" data-act="uplater">Not now</button></div>';
     modalOpen($('#up'));
   }).catch(function(){});
 }
@@ -11111,11 +11154,13 @@ function streakHtml(sfx){
   var n=streakDays(),now=new Date(),today=streakDone(now),best=n;
   var start=new Date(now);start.setDate(now.getDate()-todayIdx());
   var wk='';for(var i=0;i<7;i++){var d=new Date(start);d.setDate(start.getDate()+i);var isT=d.toDateString()===now.toDateString(),fut=d>now&&!isT,on=!fut&&streakDone(d);
-    wk+='<div class="stk-d'+(on?' on':'')+(isT?' today':'')+(fut?' fut':'')+'"><i>'+(on?FLAME_S:'')+'</i>'+'MTWTFSS'[i]+'</div>'}
+    var rs=!on&&restDay(d);wk+='<div class="stk-d'+(on?' on':'')+(rs?' rest':'')+(isT?' today':'')+(fut?' fut':'')+'"'+(rs?' title="Rest day"':'')+'><i>'+(on?FLAME_S:rs?'<span class="stk-moon" aria-hidden="true">☾</span>':'')+'</i>'+'MTWTFSS'[i]+(rs?'<span class="vis-hide"> rest day</span>':'')+'</div>'}
   var msg=n===0?'Finish a workout to start a streak.':today?(n===1?'Day one done. Come back tomorrow to keep it going.':'Nice work today. See you tomorrow.'):'Work out today to make it '+plu(n+1,'day')+'.';
   if(n>0&&!today&&now.getHours()>=18)msg='Still time today to make it '+plu(n+1,'day')+'.';
+  var rT=!today&&restDay(now);if(rT)msg=n?'Rest day today. Your '+plu(n,'day')+' streak is safe.':'Rest day today. Enjoy it.';
   var sNew=sfx==='t'&&!n&&!S.hist.some(function(h){return !h.sample});if(sNew)msg='One workout starts your streak. Even 10 minutes counts.';
-  return '<div class="stk-top"><div class="stk-fl'+(n?'':' off')+'">'+FLAME.replace(/\b(flo|fli|flm)\b/g,'$1'+(sfx||''))+'</div><div><div class="stk-n">'+(sNew?'<span class="stk-none">No streak yet</span>':'<b>'+n+'</b><span>day streak</span>')+'</div><p class="small muted stk-msg">'+msg+'</p>'+(sNew?'<a class="btn sm primary stk-go" href="#workouts" style="text-decoration:none">Find a workout</a>':'')+'</div></div><div class="stk-wk" aria-label="This week">'+wk+'</div>';
+  var rBtn=(!today&&!sNew&&rT!=='plan')?'<button type="button" class="linkbtn stk-rest" data-act="restday">'+(rT==='own'?'Undo rest day':'Take a rest day')+'</button>':'';
+  return '<div class="stk-top"><div class="stk-fl'+(n?'':' off')+'">'+FLAME.replace(/\b(flo|fli|flm)\b/g,'$1'+(sfx||''))+'</div><div><div class="stk-n">'+(sNew?'<span class="stk-none">No streak yet</span>':'<b>'+n+'</b><span>day streak</span>')+'</div><p class="small muted stk-msg">'+msg+'</p>'+(sNew?'<a class="btn sm primary stk-go" href="#workouts" style="text-decoration:none">Find a workout</a>':'')+rBtn+'</div></div><div class="stk-wk" aria-label="This week">'+wk+'</div>';
 }
 function renderStreaks(){
   var on=X('streak'),n=streakDays();
@@ -11297,7 +11342,7 @@ function ghImport(token,quiet){if(GH.busy)return;GH.busy=true;intPaint();if(!qui
   fetch(API+'/api/ghealth',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:token,days:14,hrHave:ghHrHave()})}).then(function(r){return r.json().then(function(j){j._s=r.status;return j})}).then(function(j){ghApply(j,quiet)}).catch(function(){GH.busy=false;intPaint();if(!quiet)toast('You look offline. Try again when you\'re connected.',{kind:'warn'})})}
 function ghApply(j,quiet){
     GH.busy=false;if(j&&(j.error==='relink'||j.error==='not_linked')){if(S.gh)S.gh.linked=false;intPaint();if(!quiet||j.error==='relink')toast('Google Health needs you to connect again. Tap Connect in Settings › Data › Connected apps.',{kind:'warn',title:'Google Health'});return}
-    if(!j||!j.ok){if(j&&j.error==='expired'){try{sessionStorage.removeItem('manna.gh.tok')}catch(e){}}intPaint();if(!quiet)toast(j&&j.error==='expired'?'Google sign-in ran out. Tap Connect and import again.':'Google Health didn\'t send anything back. Please try again later.',{kind:'warn'});return}
+    if(!j||!j.ok){if(j&&j.error==='expired'){try{sessionStorage.removeItem('manna.gh.tok')}catch(e){}}intPaint();if(!quiet)toast(j&&j.error==='expired'?'Google sign-in ran out. Tap Connect and import again.':'Google Health didn\'t send anything back. Try again later.',{kind:'warn'});return}
     var add=0,merged=0,today=new Date().toDateString(),g=S.gh||{tot:0,steps:{}};
     (j.workouts||[]).forEach(function(w){if(!w.start)return;var ms=w.ms||0,end=w.start+ms;
       /* 1.1.2: Google can send one workout under two ids. Match by any id seen before, then by time, so it never comes in as new again */
@@ -11321,7 +11366,7 @@ function ghTokExp(t){try{var o=JSON.parse(sessionStorage.getItem('manna.gh.tok')
 document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible')return;if(S.gh&&S.gh.linked){ghAuto(3*60000);return}var tk=ghTok();if(tk&&S.gh&&Date.now()-(S.gh.at||0)>10*60000)ghImport(tk,true)});
 function ghReturn(raw){var m=/^(ok|err)\.(.*)\.([a-z0-9]*)$/i.exec(raw||''),want=lsGet('manna.gh.nonce');lsSet('manna.gh.nonce',null);
   if(!m||!want||m[3]!==want){toast('That Google Health sign-in didn\'t come from this device, so Manna ignored it.');return}
-  if(m[1]==='err'){var why=decodeURIComponent(m[2]);toast(why==='access_denied'?'No problem. Manna didn\'t connect to Google Health.':'Google Health didn\'t connect. Please try again.');return}
+  if(m[1]==='err'){var why=decodeURIComponent(m[2]);toast(why==='access_denied'?'No problem. Manna didn\'t connect to Google Health.':'Google Health didn\'t connect. Try again.');return}
   if(m[2]==='linked'){S.gh=Object.assign({tot:0,steps:{}},S.gh||{},{linked:true,at:0});toast('Google Health is connected. Manna will check for new workouts by itself.',{kind:'ok',title:'Google Health'});ghSync(true);return}
   ghImport(decodeURIComponent(m[2]))}
 /* ---------- Fast logging: import a finished workout from a .gpx or .tcx file ---------- */
@@ -11526,20 +11571,20 @@ function spTheme(sp,rm){try{var id=currentTheme().id,art=SPART[id]||HEROART[id];
     return {
       veil:function(calm){return '<div class="pv-night"></div><div class="pv-glow"></div>'+(calm?'':rain()+'<div class="pv-cur pv-l"></div><div class="pv-cur pv-r"></div><div class="pv-seam"></div><div class="pv-flash"></div>')},
       devotion:only(function(){return sc('rays','<b></b>')+sc('bloom')}),
-      counsel:only(function(){return sc('rays','<b></b>')+sc('bloom')}),
-      grace:only(function(){return sc('halo')+sc('bloom')+rise('#F3D27A',24)}),
-      dawn:only(function(){return sc('sun','<b></b><i></i>')+sc('rays sunrays','<b></b>')}),
+      counsel:only(function(){return sc('halo hacc')+sc('bloom')+rise('color-mix(in srgb,var(--accent) 70%,#fff)',14)}),
+      grace:only(function(){return sc('halo','<i></i>')+sc('bloom')+rise('#F3D27A',16)}),
+      dawn:only(function(){return sc('dawnsky')+sc('sun','<b></b><i></i>')+sc('rays sunrays','<b></b>')}),
       still:only(function(){return sc('rings','<b></b><i></i><i></i><i></i><i></i>')+sc('shimmer')}),
       garden:only(function(){return sc('bloom')+fall()}),
       harvest:only(function(){return sc('dusk')+stalks()+rise('#F3D27A',10)}),
-      vigil:only(function(){return sc('flame','<b></b>')+sparks('#FFC46B',14)}),
+      vigil:only(function(){return sc('flame','<b></b>')+rise('#FFC46B',12)+sparks('#FFC46B',8)}),
       stone:only(function(){return sc('doors pd-stone','<b></b><b></b>')+sparks('color-mix(in srgb,var(--muted) 80%,#fff)',16,'spark dust')}),
       sky:only(function(){return sc('rays skyrays','<b></b>')+sc('doors pd-sky','<b></b><b></b>')}),
       ember:only(function(){return sc('emglow')+rise('#FF9A3C',28)}),
       paper:only(function(){return sc('sheet','<b></b>')}),
       ink:only(function(){return sc('ink','<i></i><b></b>')+sparks('var(--bg)',12,'spark splat')}),
       olive:only(wreath),
-      fitness:only(function(){return sc('pulse',beat)+sc('beatring','<i></i><i></i>')})
+      fitness:only(function(){return sc('pulse',beat)+sc('beatring','<i></i><i></i><i></i>')})
     };
   })();
   /* 1.1.29: warmer greetings. The time of day picks the words, the date picks the line, so it stays the same all day. */
@@ -11639,7 +11684,7 @@ function wwPayload(x,me){var w=wById(x.wid)||{};return {n:String(x.name||'Workou
 function wwSend(x,quiet){var us=(x.with||[]).filter(function(p){return p.u}).map(function(p){return p.u});
   if(!us.length&&!(x.tagU&&x.tagU.length))return Promise.resolve({skip:true});
   if(!frOn())return Promise.resolve({signin:true});
-  return rpc('tag_workout',{p_ref:wwRef(x),p_usernames:us,p_payload:wwPayload(x)}).then(function(r){if(r&&r.ok){x.tagU=us.slice();return {ok:true,n:r.tagged||0}}return {fail:true,err:r&&r.error}})
+  var was=(x.tagU||[]).slice();return rpc('tag_workout',{p_ref:wwRef(x),p_usernames:us,p_payload:wwPayload(x)}).then(function(r){if(r&&r.ok){x.tagU=us.slice();/* 1.1.33: a phone alert for each friend tagged just now */us.filter(function(u){return was.indexOf(u)<0}).forEach(function(u){frNotify('tag',u)});return {ok:true,n:r.tagged||0}}return {fail:true,err:r&&r.error}})
     .catch(function(e){return {fail:true,off:!!(e&&(e.status===404||/PGRST202|tag_workout/.test(String(e.code||e.message||''))))}})}
 function wwSave(){var x=wwHist(WW.hid);if(!x)return;var n=$('#ww-in');if(n&&String(n.value).trim())wwAddName();
   var fl=(FR.data&&FR.data.friends)||[],L=Object.keys(WW.sel).map(function(u){var f=fl.filter(function(z){return z.username===u})[0];return {u:u,n:f?wwFriendName(f):WW.sel[u]||''}}).concat(WW.others.map(function(o){return {n:o}}));
@@ -11671,15 +11716,58 @@ function tgAdd(id){var it=TG.items.filter(function(t){return String(t.id)===Stri
   S.hist.push(x);if(dk(at)===dk(Date.now()))S.imported.push({d:todayStamp(),name:nm,min:Math.max(1,Math.round(ms/60000)),kcal:kc,src:'workout with friends'});
   tgMark(it.id);TG.items=TG.items.filter(function(t){return t!==it});try{syncSched()}catch(e){}
   rpc('tag_answer',{p_id:+it.id,p_action:'add'}).catch(function(){});
-  toast('"'+nm+'" is on '+(dk(at)===dk(Date.now())?'today':hDayLbl(at))+' in your history.',{title:'Added to your day',icon:'🤝',kind:'ok'})}
+  toast('“'+nm+'” is on '+(dk(at)===dk(Date.now())?'today':hDayLbl(at))+' in your history.',{title:'Added to your day',icon:'🤝',kind:'ok'})}
 function tgNo(id){var it=TG.items.filter(function(t){return String(t.id)===String(id)})[0];if(!it)return;tgMark(it.id);TG.items=TG.items.filter(function(t){return t!==it});rpc('tag_answer',{p_id:+it.id,p_action:'dismiss'}).catch(function(){});toast('Dismissed.')}
 function tgHtml(where){var L=TG.items||[];if(!L.length)return '';var max=where==='home'?2:6;
   return '<div class="tgbox" role="region" aria-label="Workouts friends tagged you in">'+L.slice(0,max).map(function(it){var p=it.payload||{},who=String(it.display||p.by||'').trim()||'@'+it.from,at=+p.at||Date.parse(it.at),me=wwMe(),oth=(p.w||[]).filter(function(q){return q&&!(q.u&&me&&q.u===me)}),
       tm=isFinite(at)?hDayLbl(at)+' · '+new Date(at).toLocaleTimeString([],S.h24?{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}:{hour:'numeric',minute:'2-digit',hourCycle:'h12'}):'';
     return '<div class="card tgc"><div class="tgc-h"><span class="ww-av tgc-av" aria-hidden="true">'+esc(who.replace(/^@/,'').charAt(0).toUpperCase())+'</span><div class="tgc-t"><b>'+esc(who)+' tagged you in a workout</b><span class="small muted">@'+esc(it.from)+' · '+esc(frAgo(it.at))+'</span></div></div>'
       +'<div class="tgc-w"><b>'+esc(String(p.n||'Workout'))+'</b><span class="small muted">'+esc(tm)+(p.ms?' · '+esc(hMin(p.ms)):'')+'</span>'+(oth.length?'<span class="small">Also with '+esc(wwNames(oth))+'</span>':'')+'</div>'
-      +'<div class="row tgc-b"><button class="btn sm primary" type="button" data-act="tgadd" data-id="'+esc(it.id)+'">Add to my day</button><button class="btn sm" type="button" data-act="tgno" data-id="'+esc(it.id)+'">Dismiss</button></div></div>'}).join('')
+      +'<div class="row tgc-b"><button class="btn sm primary" type="button" data-act="tgadd" data-id="'+esc(it.id)+'">Add to my day</button><button class="btn sm" type="button" data-act="tgno" data-id="'+esc(it.id)+'">Not now</button></div></div>'}).join('')
     +(L.length>max?'<p class="small muted tg-more">'+(L.length-max)+' more on the <a href="#friends">Friends page</a>.</p>':'')+'</div>'}
+/* ---------- 1.1.33: messages between friends ---------- */
+var DM={u:null,items:[],threads:[],unread:{},off:false,busy:false,at:0,sending:false,err:'',poll:0};
+var DMIC='<svg class="dmic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.1A8 8 0 1 1 20 12z"/></svg>';
+function dmMissing(e){return !!(e&&(e.status===404||/PGRST202|dm_/.test(String(e.code||e.message||''))))}
+function dmName(u){var f=((FR.data&&FR.data.friends)||[]).filter(function(z){return z.username===u})[0];return f&&f.display?f.display:'@'+u}
+function dmThreads(force){if(!frOn()||DM.off||DM.busy)return;if(!force&&Date.now()-DM.at<20000)return;DM.busy=true;DM.at=Date.now();
+  rpc('dm_threads').then(function(r){DM.busy=false;if(!r||!r.ok)return;DM.threads=r.items||[];var u={};DM.threads.forEach(function(t){if(t.unread)u[t.username]=t.unread});DM.unread=u;if(curId==='friends')refresh();dmBadge()})
+   .catch(function(e){DM.busy=false;if(dmMissing(e)){DM.off=true;if(curId==='friends')refresh()}})}
+function dmBadge(){var n=0;Object.keys(DM.unread).forEach(function(k){n+=DM.unread[k]|0});$$('.tabs a[href="#friends"],.side a[href="#friends"]').forEach(function(a){var b=a.querySelector('.dmtab');if(!n){if(b)b.remove();return}if(!b){b=document.createElement('b');b.className='dmtab';b.setAttribute('aria-label',plu(n,'unread message'));a.appendChild(b)}b.textContent=n>9?'9+':String(n)})}
+function dmThreadsHtml(){if(!DM||DM.off||!DM.threads.length)return '';var n=0;DM.threads.forEach(function(t){n+=t.unread|0});
+  return '<div class="card stack dmthreads"><div class="row spread"><h3>Messages</h3>'+(n?'<span class="badge">'+plu(n,'new message')+'</span>':'')+'</div><ul class="list dmtl">'+DM.threads.slice(0,8).map(function(t){var nm=t.display||'@'+t.username;
+    return '<li><button type="button" class="dmrow'+(t.unread?' new':'')+'" data-act="dmopen" data-u="'+esc(t.username)+'">'+frAv(t.username,nm,(FR.pics||{})[t.username])+'<span class="dmrt"><b>'+esc(nm)+'</b><span class="small muted">'+(t.mine?'You: ':'')+esc(String(t.body||'').slice(0,70))+'</span></span><span class="small muted dmrw">'+esc(frAgo(t.at))+(t.unread?'<b class="dmdot">'+(t.unread>9?'9+':t.unread)+'</b>':'')+'</span></button></li>'}).join('')+'</ul></div>'}
+function dmTime(t){var d=new Date(t);if(!isFinite(d))return '';var k=hDayLbl(+d);return (k==='Today'?'':k+' · ')+d.toLocaleTimeString([],S.h24?{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}:{hour:'numeric',minute:'2-digit',hourCycle:'h12'})}
+function dmPaint(stick){var el=$('#dm-list');if(!el||!DM.u)return;var near=el.scrollHeight-el.scrollTop-el.clientHeight<80;
+  var h=DM.items.length?DM.items.map(function(m,i){var prev=DM.items[i-1],gap=!prev||Date.parse(m.at)-Date.parse(prev.at)>15*60000;
+      return (gap?'<p class="dmts small muted">'+esc(dmTime(m.at))+'</p>':'')+'<div class="dmb'+(m.mine?' me':'')+(m.pend?' pend':'')+'"><span>'+esc(m.body)+'</span>'+(m.mine&&m.id&&!m.pend?'<button type="button" class="dmx" data-act="dmdel" data-id="'+esc(m.id)+'" aria-label="Delete this message">×</button>':'')+'</div>'}).join('')
+      +((function(){var L=DM.items[DM.items.length-1];return L&&L.mine&&L.read?'<p class="dmseen small muted">Seen</p>':''})())
+    :(DM.busy?'<p class="small muted dmempty">Loading…</p>':'<p class="small muted dmempty">No messages yet. Say hi to '+esc(dmName(DM.u))+'.</p>');
+  if(DM.err)h+='<p class="note warn small">'+esc(DM.err)+'</p>';
+  if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h;if(stick||near)el.scrollTop=el.scrollHeight}}
+function dmLoad(stick){if(!DM.u||!frOn())return;var u=DM.u;rpc('dm_list',{p_with:u}).then(function(r){if(DM.u!==u)return;if(r&&r.ok){var pend=DM.items.filter(function(m){return m.pend});DM.items=(r.items||[]).concat(pend);DM.err='';if(DM.unread[u]){delete DM.unread[u];dmBadge();DM.threads.forEach(function(t){if(t.username===u)t.unread=0})}}else if(r&&r.error==='friend')DM.err='You can only message friends.';dmPaint(stick)})
+  .catch(function(e){if(dmMissing(e)){DM.off=true;DM.err='Messages aren\'t switched on yet.'}else DM.err='Couldn\'t load messages. Check your connection.';dmPaint()})}
+function dmOpen(u){if(!u)return;if(!frOn()){toast('Sign in to send messages.');return}DM.u=u;DM.items=[];DM.err='';var t=$('#dmm-t');if(t)t.textContent=dmName(u);var el=$('#dm-list');if(el){el.dataset.h='';el.innerHTML='<p class="small muted dmempty">Loading…</p>'}
+  modalOpen($('#dmm'));dmLoad(true);clearInterval(DM.poll);DM.poll=setInterval(function(){var m=$('#dmm');if(!m||m.hidden||!DM.u){clearInterval(DM.poll);return}if(!document.hidden)dmLoad()},6000)}
+function dmClose(){DM.u=null;clearInterval(DM.poll);modalHide($('#dmm'));dmThreads(true)}
+function dmSend(){var i=$('#dm-in'),b=i?String(i.value).trim():'';if(!b||!DM.u||DM.sending)return;if(b.length>1000){toast('Keep a message under 1,000 characters.');return}
+  var u=DM.u,tmp={body:b,mine:true,pend:1,at:new Date().toISOString()};DM.items.push(tmp);i.value='';dmGrow();DM.sending=true;dmPaint(true);
+  rpc('dm_send',{p_to:u,p_body:b}).then(function(r){DM.sending=false;var k=DM.items.indexOf(tmp);if(r&&r.ok){if(k>-1){tmp.pend=0;tmp.id=r.id;tmp.at=r.at}frNotify('dm',u);dmLoad(true)}
+      else{if(k>-1)DM.items.splice(k,1);if(i&&!i.value)i.value=b;DM.err=r&&r.error==='slow'?'That\'s a lot of messages at once. Wait a minute and try again.':r&&r.error==='friend'?'You can only message friends.':'Couldn\'t send that. Try again.';dmPaint(true)}})
+   .catch(function(e){DM.sending=false;var k=DM.items.indexOf(tmp);if(k>-1)DM.items.splice(k,1);if(i&&!i.value)i.value=b;DM.err=dmMissing(e)?'Messages aren\'t switched on yet.':'Couldn\'t send that. Check your connection and try again.';dmPaint(true)})}
+function dmGrow(){var i=$('#dm-in');if(!i)return;i.style.height='auto';i.style.height=Math.min(140,i.scrollHeight)+'px'}
+document.addEventListener('input',function(e){if(e.target&&e.target.id==='dm-in')dmGrow()});
+document.addEventListener('keydown',function(e){if(e.target&&e.target.id==='dm-in'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();dmSend()}});
+(function(){var fl=frLoad;frLoad=function(){var r=fl.apply(this,arguments);try{dmThreads(true)}catch(e){}return r}})();
+setTimeout(function(){try{dmThreads(true)}catch(e){}},3200);
+setInterval(function(){try{if(!document.hidden&&(curId==='friends'||Date.now()-DM.at>120000))dmThreads()}catch(e){}},30000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)try{dmThreads()}catch(e){}});
+Object.assign(ACT,{
+  dmopen:function(b){dmOpen(b.dataset.u)},
+  dmclose:function(){dmClose()},
+  dmsend:function(){dmSend()},
+  dmdel:function(b){var id=+b.dataset.id;if(!id)return;rpc('dm_delete',{p_id:id}).then(function(r){if(r&&r.ok){DM.items=DM.items.filter(function(m){return m.id!==id});dmPaint();toast('Message deleted.')}}).catch(function(){toast('Couldn\'t delete that. Try again.')})}
+});
 function tgPaint(){var el=$('#t-tag');if(!el)return;var h=tgHtml('home');if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}}
 (function(){var rt=renderToday;renderToday=function(){rt.apply(this,arguments);try{tgPaint()}catch(e){}};
   var ih=inboxHtml;inboxHtml=function(){var a='';try{a=tgHtml('fr')}catch(e){}return a+ih.apply(this,arguments)};
@@ -13635,7 +13723,8 @@ html.toon body:not(#_) #coach.co-full>.mcard.cocard{border:0!important}
 /* 1.1.19: note when a text box is in use, so pop-ups follow the keyboard then and the full screen otherwise */
 (function(){var R=document.documentElement;function txt(t){return t&&t.matches&&t.matches('textarea,select,[contenteditable=""],[contenteditable=true],input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]):not([type=file]):not([type=color])')}
   document.addEventListener('focusin',function(e){if(txt(e.target))R.classList.add('kb')},true);
-  document.addEventListener('focusout',function(){setTimeout(function(){if(!txt(document.activeElement))R.classList.remove('kb')},120)},true)})();
+  document.addEventListener('focusout',function(){setTimeout(function(){if(!txt(document.activeElement))R.classList.remove('kb')},120)},true);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden&&!txt(document.activeElement))R.classList.remove('kb')})})();
 </script>
 <style id="v1120">
 /* ===== 1.1.20 ===== */
@@ -13661,20 +13750,39 @@ html.toon body:not(#_) .frmenu{border:var(--tw,2px) solid var(--edge,#000)}
 <script id="v1120js">
 /* 1.1.20: on a Home Screen iPhone app, iPhone can leave the page shorter than the screen after the keyboard closes.
    Measure the gap and move the bottom bar, the back to top button and pop-ups down by it. Only while no text box is in use. */
-(function(){var R=document.documentElement,P=null,t=0;
+(function(){var R=document.documentElement,P=null,t=0,raf=0,HM={},VV=window.visualViewport;
+  /* 1.1.33: steadier. Knows the full screen height from three places (the screen itself in the Home Screen app,
+     the tallest height seen with no keyboard, and 100lvh), and treats the keyboard as open only while a text box
+     is in use AND the visible area is really shorter. Checks again while you scroll, so a short page never sticks. */
   function sa(){try{return window.navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)}catch(e){return false}}
+  function txt(t){return t&&t.matches&&t.matches('textarea,select,[contenteditable=""],[contenteditable=true],input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]):not([type=file]):not([type=color])')}
   function probe(){if(P)return P;P=document.createElement('div');P.setAttribute('aria-hidden','true');P.style.cssText='position:fixed;left:0;top:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none';(document.body||R).appendChild(P);return P}
-  function fit(){if(!sa()||R.classList.contains('kb')){R.classList.remove('vgap');return}
-    var full=probe().getBoundingClientRect().height,h=window.innerHeight,g=Math.round(full-h);
-    if(g>40&&g<full*.6){R.style.setProperty('--vgap',g+'px');R.classList.add('vgap')}else{R.classList.remove('vgap');R.style.removeProperty('--vgap')}}
+  function scr(){try{var w=window.innerWidth,a=screen.width,b=screen.height;if(Math.abs(w-a)<2)return b;if(Math.abs(w-b)<2)return a}catch(e){}return 0}
+  function fit(){var w=window.innerWidth,h=window.innerHeight,focus=txt(document.activeElement),S=sa();
+    var vh=VV?VV.height:h,vt=VV?VV.offsetTop:0,zoom=VV&&VV.scale>1.01;
+    if(!focus&&!zoom)HM[w]=Math.max(HM[w]||0,h);
+    var lv=0;try{lv=probe().getBoundingClientRect().height}catch(e){}
+    var ref=S?Math.max(HM[w]||0,lv,scr()):0;
+    var kbOpen=focus&&((ref||HM[w]||h)-vh>150);
+    if(kbOpen){R.classList.add('kb');R.classList.remove('vgap');return}
+    if(!focus)R.classList.remove('kb');
+    if(zoom){R.classList.remove('vgap');return}
+    var g=Math.max(Math.round(vt+vh-h),S?Math.round(ref-h):0);
+    if(g>30&&g<(ref||h+g)*.6){R.style.setProperty('--vgap',g+'px');R.classList.add('vgap')}else{R.classList.remove('vgap');R.style.removeProperty('--vgap')}}
   function soon(d){clearTimeout(t);t=setTimeout(fit,d||60)}
+  function frame(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;fit()})}
+  window.mannaFitBar=fit;
   window.addEventListener('resize',function(){soon()});
-  if(window.visualViewport)visualViewport.addEventListener('resize',function(){soon(120)});
+  window.addEventListener('scroll',frame,{passive:true});
+  if(VV){VV.addEventListener('resize',function(){soon(80)});VV.addEventListener('scroll',frame)}
   window.addEventListener('orientationchange',function(){soon(400)});
-  window.addEventListener('pageshow',function(){soon(50)});
-  document.addEventListener('visibilitychange',function(){if(!document.hidden)soon(150)});
-  document.addEventListener('focusout',function(){setTimeout(function(){if(R.classList.contains('kb'))return;try{window.scrollTo(window.scrollX,window.scrollY)}catch(e){}fit();setTimeout(fit,500)},250)},true);
-  document.addEventListener('focusin',function(){R.classList.remove('vgap')},true);
+  window.addEventListener('pageshow',function(){soon(50);soon(600)});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden){soon(150);setTimeout(fit,700)}});
+  document.addEventListener('focusout',function(){setTimeout(function(){if(txt(document.activeElement))return;R.classList.remove('kb');
+    try{var y=window.scrollY;window.scrollTo(window.scrollX,y+1);window.scrollTo(window.scrollX,y)}catch(e){}fit();setTimeout(fit,350);setTimeout(fit,900)},200)},true);
+  document.addEventListener('focusin',function(e){if(txt(e.target)){R.classList.remove('vgap');setTimeout(fit,450)}},true);
+  document.addEventListener('touchstart',function(){if(!txt(document.activeElement))frame()},{passive:true,capture:true});
+  setInterval(function(){if(!document.hidden)fit()},2500);
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){soon(0)});else soon(0);
   /* Friends: close an open ••• menu when you tap somewhere else, or pick from it */
   document.addEventListener('click',function(e){var all=document.querySelectorAll('details.frmore[open]');for(var i=0;i<all.length;i++){var d=all[i];if(!d.contains(e.target)||(e.target.closest&&e.target.closest('.frmenu button')))d.removeAttribute('open')}},true);
@@ -14021,6 +14129,138 @@ html body #tabs,html body #tabs *{-webkit-user-select:none;user-select:none;-web
 html body :is(.chip,.btn,button){-webkit-user-select:none;user-select:none}
 /* numbers line up */
 html body .cmpt :is(td,th),html body .fxring span{font-variant-numeric:tabular-nums}
+</style>
+<style id="v1133">
+/* 1.1.33: pop-ups fit the part of the screen you can see, even with Safari's bars showing */
+@supports (height:1dvh){
+html body .mcard{max-height:92dvh}
+html body .fpcard{max-height:92dvh}
+html body :is(.svmcard,.mptcard,.rpkcard){max-height:88dvh}
+html body :is(.cmpcard,.glcard,.mkcard){max-height:85dvh}
+html body .bpcard{max-height:80dvh}
+html body #tour-card{max-height:calc(100dvh - 28px)}
+}
+html body #tour-card{overscroll-behavior:contain}
+</style>
+<style id="v1133b">
+/* 1.1.33 History edit: sets */
+.hedsets{display:flex;flex-direction:column;gap:.55rem;margin:.2rem 0 .4rem}
+.hedx{display:flex;flex-direction:column;gap:.3rem;padding:.55rem .65rem;border-radius:14px;background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.hedx>b{font-size:.95rem}
+.hedsr{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+.hedsn{min-width:1.4rem;height:1.4rem;border-radius:50%;display:inline-grid;place-items:center;font:600 .75rem/1 var(--f-body,system-ui);background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.hedsr label{display:inline-flex;align-items:center;gap:.3rem}
+.hedsr input{width:4.6rem;min-height:40px;padding:.3rem .5rem;font-size:16px;font-variant-numeric:tabular-nums}
+.hedsr i{font-style:normal;font-size:.85rem;color:var(--muted,inherit);opacity:.8}
+.hedsx{opacity:.6}
+.ymstar{color:#e0a100}
+/* 1.1.33 rest days */
+.stk-d.rest .stk-moon{font-size:.95em;line-height:1;opacity:.85}
+.stk-d.rest:not(.fut) i{background:color-mix(in srgb,var(--accent) 16%,transparent)!important}
+.stk-d.fut.rest .stk-moon{opacity:.5}
+.stk-rest{display:inline-block;margin-top:.35rem;font-size:.85rem}
+/* 1.1.33 Make a workout with AI: two ways in */
+#w-ai [hidden]{display:none!important}
+#w-ai .aimseg{align-self:flex-start;max-width:100%}
+#w-ai .aimseg button{white-space:normal}
+/* 1.1.33 Pro logo proportions */
+html body:not(#_) .mpro{gap:.3em}
+html body:not(#_) .mpro-p{font-size:.52em;letter-spacing:.015em;padding:.2em .7em .25em .58em;margin-left:.16em;align-self:center;transform:translateY(-.02em)}
+html body:not(#_) .mpro-p::before{padding:max(1.25px,.075em)}
+html body:not(#_) .procard .mpro-p{font-size:.5em}
+/* 1.1.33 Pro openings, refined: Devotion, Counsel, Grace, Dawn, Still, Harvest, Vigil, Sky, Olive, Fitness */
+#prointro .ps-halo.hacc::before{background:radial-gradient(closest-side,transparent 58%,color-mix(in srgb,var(--accent) 55%,transparent) 66%,color-mix(in srgb,var(--accent) 16%,transparent) 78%,transparent)}
+#prointro .ps-halo i{left:50%;top:42%;width:76vmin;height:76vmin;margin:-38vmin 0 0 -38vmin;border-radius:50%;border:1.5px solid rgba(243,210,122,.45)}
+#prointro .ps-dawnsky{background:linear-gradient(180deg,color-mix(in srgb,#2B3A67 40%,var(--bg)) 0%,color-mix(in srgb,#FFB36B 22%,var(--bg)) 70%,transparent);opacity:0}
+#prointro.pi-still .ps-rings i{border-width:1.5px}
+#prointro.pi-harvest .ps-stalks i{opacity:.85}
+#prointro.pi-vigil .ps-flame b{width:22px;height:44px;margin:-22px 0 0 -11px}
+#prointro.pi-sky .ps-skyrays::before{background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.34) 0 3deg,transparent 3deg 12deg)}
+#prointro.pi-olive .ps-branch::before{content:"";position:absolute;left:50%;top:42%;width:70vmin;height:70vmin;margin:-35vmin 0 0 -35vmin;border-radius:50%;background:radial-gradient(closest-side,rgba(243,210,122,.22),transparent);opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  /* Devotion: the light opens slowly from the middle and settles, instead of snapping in */
+  #prointro.pi-devotion .ps-rays::before{animation:ps133Open 2.3s cubic-bezier(.16,.8,.24,1) .05s both}
+  #prointro.pi-devotion .ps-rays b{animation:ps133Open2 2.4s cubic-bezier(.16,.8,.24,1) .2s both}
+  #prointro.pi-devotion .ps-bloom{animation:psFade 1s ease .15s both}
+  /* Counsel: a calm ring of light and a few motes rising, its own scene instead of Devotion's */
+  #prointro.pi-counsel .ps-halo::before{animation:psHalo 1.5s cubic-bezier(.2,.7,.3,1) .2s both}
+  #prointro.pi-counsel .ps-rise i{animation-duration:calc(var(--t) * 1.15)}
+  /* Grace: a second, wider ring that breathes out after the first */
+  #prointro.pi-grace .ps-halo::before{animation:psHalo 1.4s cubic-bezier(.2,.75,.3,1) .2s both}
+  #prointro.pi-grace .ps-halo i{animation:ps133Ring 1.8s cubic-bezier(.2,.7,.3,1) .55s both}
+  #prointro.pi-grace .ps-rise i{animation-duration:calc(var(--t) * 1.1)}
+  /* Dawn: the sky warms from night to morning while the sun comes up, and the sun is up in time */
+  #prointro.pi-dawn .ps-dawnsky{animation:ps133Sky 2.2s ease both}
+  #prointro.pi-dawn .ps-sun b{animation:psSun 1.35s cubic-bezier(.2,.75,.2,1) both}
+  #prointro.pi-dawn .ps-sunrays::before{animation:ps133Open 2s cubic-bezier(.2,.8,.25,1) .6s both}
+  #prointro.pi-dawn .ps-sunrays b{animation:ps133Open2 2s cubic-bezier(.2,.8,.25,1) .75s both}
+  /* Still: ripples spread flat like on water, evenly spaced */
+  #prointro.pi-still .ps-rings i{animation:ps133Flat 1.6s cubic-bezier(.2,.6,.3,1) .4s both}
+  #prointro.pi-still .ps-rings i:nth-child(3){animation-delay:.68s}#prointro.pi-still .ps-rings i:nth-child(4){animation-delay:.96s}#prointro.pi-still .ps-rings i:nth-child(5){animation-delay:1.24s}
+  /* Harvest: wheat grows in a softer wave and sways gently */
+  #prointro.pi-harvest .ps-stalks i{animation:psGrow .8s cubic-bezier(.3,1.2,.5,1) var(--d) both,ps133Sway 1.8s ease-in-out calc(var(--d) + .8s) infinite alternate}
+  #prointro.pi-harvest .ps-rise i{animation-duration:calc(var(--t) * 1.2)}
+  /* Vigil: the candle lights, holds steady, and glows. Embers drift up instead of bursting */
+  #prointro.pi-vigil .ps-flame b{animation:ps133Flame 2.4s ease both}
+  #prointro.pi-vigil .ps-flame::after{animation:ps133Glow 2.4s ease-out .3s both}
+  #prointro.pi-vigil .ps-rise i{animation-duration:calc(var(--t) * 1.3)}
+  /* Sky: the clouds part more gently, drifting up a little as they go */
+  #prointro.pi-sky .pd-sky b:first-child{animation:ps133CloudL 1.5s cubic-bezier(.4,0,.2,1) .1s both}
+  #prointro.pi-sky .pd-sky b:last-child{animation:ps133CloudR 1.5s cubic-bezier(.4,0,.2,1) .1s both}
+  /* Olive: the branches draw a little faster, and a soft glow sits behind the wreath */
+  #prointro.pi-olive .ps-branch .pb{animation:spDraw .85s cubic-bezier(.5,0,.2,1) .05s forwards}
+  #prointro.pi-olive .ps-branch::before{animation:psFade 1.2s ease .6s both}
+  /* Fitness: the line beats twice and three rings pulse with it; the logo thumps on each beat */
+  #prointro.pi-fitness .ps-pulse path{animation:psBeat .9s cubic-bezier(.4,0,.2,1) .05s forwards}
+  #prointro.pi-fitness .ps-beatring i{animation:psRing .9s cubic-bezier(.2,.6,.3,1) .35s both}
+  #prointro.pi-fitness .ps-beatring i:nth-child(2){animation-delay:.68s}#prointro.pi-fitness .ps-beatring i:nth-child(3){animation-delay:1.25s}
+  #prointro.pi-th.pi-fitness:not(.pi-veil):not(.pi-calm) .pi-logo{animation:pvLogo .8s cubic-bezier(.2,.8,.2,1) .55s both,ps133Thump .36s ease-out 1.28s 1}
+}
+@keyframes ps133Open{0%{opacity:0;transform:rotate(-6deg) scale(.55)}45%{opacity:1}100%{opacity:.7;transform:rotate(4deg) scale(1)}}
+@keyframes ps133Open2{0%{opacity:0;transform:rotate(6deg) scale(.6)}50%{opacity:.9}100%{opacity:.6;transform:rotate(-3deg) scale(1)}}
+@keyframes ps133Ring{0%{opacity:0;transform:scale(.7)}40%{opacity:.9}100%{opacity:0;transform:scale(1.25)}}
+@keyframes ps133Sky{0%{opacity:0}35%{opacity:1}100%{opacity:.55}}
+@keyframes ps133Flat{0%{opacity:.8;transform:scale(.2,.08)}100%{opacity:0;transform:scale(3.2,1.3)}}
+@keyframes ps133Sway{0%{opacity:.85;transform:rotate(-2deg)}100%{opacity:.85;transform:rotate(2deg)}}
+@keyframes ps133Flame{0%{opacity:0;transform:scale(.3)}22%{opacity:1;transform:scale(1)}55%{opacity:1;transform:scale(1.08)}80%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.35)}}
+@keyframes ps133Glow{0%{opacity:0;transform:scale(.2)}45%{opacity:1;transform:none}70%{opacity:.8}100%{opacity:1}}
+@keyframes ps133CloudL{0%{transform:none;opacity:1}100%{transform:translate(-112%,-4%);opacity:.5}}
+@keyframes ps133CloudR{0%{transform:scaleX(-1);opacity:1}100%{transform:translate(112%,-4%) scaleX(-1);opacity:.5}}
+@keyframes ps133Thump{0%{scale:1}40%{scale:1.07}100%{scale:1}}
+/* 1.1.33 messages */
+.frdm{display:inline-flex;align-items:center;gap:.35rem;position:relative}
+.dmic{width:1.05em;height:1.05em;flex:none}
+.dmdot{display:inline-grid;place-items:center;min-width:1.25rem;height:1.25rem;padding:0 .3rem;border-radius:999px;background:var(--accent);color:var(--on-accent,#fff);font:700 .7rem/1 var(--f-body,system-ui);margin-left:.2rem}
+.dmtab{position:absolute;top:2px;right:calc(50% - 22px);min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#e5484d;color:#fff;font:700 10px/16px var(--f-body,system-ui);text-align:center;pointer-events:none}
+.tabs a[href="#friends"],.side a[href="#friends"]{position:relative}
+.dmtl{gap:.2rem}
+.dmtl li{padding:0!important;border:0!important}
+.dmrow{display:flex;align-items:center;gap:.65rem;width:100%;padding:.55rem .35rem;border:0;background:none;color:inherit;text-align:left;border-radius:14px;cursor:pointer;font:inherit}
+.dmrow:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.dmrow.new .dmrt b{font-weight:800}
+.dmrt{flex:1;min-width:0;display:flex;flex-direction:column}
+.dmrt span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dmrw{flex:none;display:flex;align-items:center;gap:.2rem}
+#dmm .dmcard{display:flex;flex-direction:column;height:min(640px,88dvh);padding-bottom:max(.8rem,env(safe-area-inset-bottom,0px))}
+.dmhd{flex:none;margin-bottom:.4rem}
+.dmlist{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:.3rem;padding:.3rem .1rem .6rem;overscroll-behavior:contain}
+.dmempty{margin:auto;text-align:center}
+.dmts{align-self:center;margin:.5rem 0 .1rem;font-size:.75rem}
+.dmb{align-self:flex-start;max-width:80%;display:flex;align-items:flex-end;gap:.25rem}
+.dmb>span{padding:.5rem .75rem;border-radius:18px 18px 18px 6px;background:color-mix(in srgb,var(--ink) 8%,var(--surface,transparent));white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.35}
+.dmb.me{align-self:flex-end;flex-direction:row-reverse}
+.dmb.me>span{border-radius:18px 18px 6px 18px;background:var(--accent);color:var(--on-accent,#fff)}
+.dmb.pend{opacity:.6}
+.dmx{border:0;background:none;color:inherit;opacity:0;cursor:pointer;font-size:1rem;line-height:1;padding:.2rem;border-radius:50%;min-width:28px;min-height:28px}
+.dmb:hover .dmx,.dmx:focus-visible{opacity:.6}
+@media (hover:none){.dmx{opacity:.35}}
+.dmseen{align-self:flex-end;margin:0 .2rem;font-size:.72rem}
+.dmbar{flex:none;display:flex;align-items:flex-end;gap:.45rem;padding-top:.5rem;border-top:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+.dmbar textarea{flex:1;min-height:44px;max-height:140px;resize:none;font-size:16px;line-height:1.35;padding:.6rem .8rem;border-radius:22px}
+.dmsend{min-height:44px;border-radius:22px}
+/* 1.1.33 part portions */
+.fpq-part{margin:.2rem auto .3rem}
+.fpq-part span{min-width:9.5rem;text-align:center}
 </style>
 <style id="v1131">/* 1.1.31: every style is read, so the Pro welcome can show */
 :root{--pi-ok:1}
