@@ -1,4 +1,4 @@
-<!DOCTYPE html><meta charset="utf-8"><title>Manna</title>
+<!DOCTYPE html><meta charset="utf-8"><title>Manna Test</title>
 <script>try{document.documentElement.lang="en"}catch(e){}</script>
 <script>
 var API=/\.github\.io$/i.test(location.hostname)?'https://themannaapp.vercel.app':'';
@@ -5195,6 +5195,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+  {v:259,name:'1.1.34',d:'Dec 16, 2026',t:'A steadier bottom bar, smoother messages and portions',s:['In the Home Screen app, the bottom bar stays at the bottom of the screen after you type, scroll or come back to Manna. It no longer floats up over the page.','Starting a message to a different friend no longer carries over what you were typing to someone else.','Deleting a message takes two taps, so a stray tap can\'t remove it.','Manna tells you if a message couldn\'t be deleted.','Long names fit on one line in your messages list and at the top of a chat.','The unread count on the Friends tab has a ring so it stands out on any theme.','Message rows no longer stay highlighted after you tap them on a phone.','The Send button keeps its size on small screens.','Meal parts show amounts as ¼, ½ and ¾ portion, and Extra · 1½ portions, instead of decimals like ×0.25.','Take a rest day is easier to tap.']},
   {v:258,name:'1.1.33',d:'Dec 15, 2026',big:1,lead:'Messages with friends, rest days that keep your streak, and a bottom bar that stays put.',t:'Messages, rest days and your meals',s:['Message your friends: tap Message on a friend in Friends. New messages show a dot on the Friends tab.','Rest days: tap Take a rest day on Home (up to 2 a week). Days your schedule leaves empty count as rest too, and neither breaks your streak.','The bottom bar stays at the bottom of the screen after you type, scroll or come back to the app.','Your meals: saved meals and starred foods are together in one place on Eat, most used first. The separate Favorites list is gone.','Change how much of each part of a meal you had, like extra chicken or half the rice. Open the meal and use the plus and minus on each part.','Fix the weight and reps of a finished workout: tap Fix weights or reps on the Done screen, or Edit on the workout in History.','Make a workout with AI now does both: describe what you want, or paste text or a photo of a plan.','Making a schedule no longer saves every one of its workouts to your list.','Setup makes it clear that tapping Food or Fitness turns it off, and Manna tells you when you do.','Friends show Yesterday with the date when that was their last log.','Log as much water as you drink. There is no top limit any more.','Verse of the day matches YouVersion\'s verse for the day again.','Reminders use your name and change wording from day to day, and friends get a heads-up when you tag them in a workout.','Pro openings for Devotion, Counsel, Grace, Dawn, Still, Harvest, Vigil, Sky, Olive and Fitness are smoother and richer.','The Pro badge next to the Manna logo is better balanced.','Pop-ups and the tour card fit the part of the screen you can see, so their buttons are never hidden behind Safari\'s bars.','In Safari, the bar at the top now matches your theme instead of staying white.','Repeating a meal that has nothing in it says so, instead of "Logged 0 food".','Names in pop-up messages use proper curly quotes, and buttons say "Not now" and "Got it" the same way everywhere.','Messages are shorter and friendlier, and the help now names the real Sign in button.','Pictures on the welcome page and friends\' photos load without slowing scrolling, and links to Manna point to its current address.']},
   {v:257,name:'1.1.32',d:'Dec 14, 2026',t:'50 small fixes',s:['Counts read right everywhere: 1 workout, 1 set, 1 rep, 1 verse, 1 person and 1 day instead of "1 workouts" and the like (20 places).','"Just now", minutes and hours ago round properly, so you never see "60 min ago" or "24 h ago".','Bigger tap areas on the This week goal buttons, the plan day dots, remove and rename buttons, and the Pro close button.','Typing is smoother: no surprise autofill in name boxes, no spell-check lines in search, email and link boxes, and the box you type in stays above the bottom bar.','Onboarding boxes say "Like 175" instead of "e.g.", and weights can\'t go below zero. Recipe and saved meal names have a sensible length limit.','Taps feel quicker with no double-tap zoom, the bottom bar and chips don\'t select text when held, and numbers in tables and set rings line up.']},
   {v:256,name:'1.1.31',d:'Dec 14, 2026',t:'Cleaner Pro opening',s:['Your theme\'s opening now plays straight away, without the plain screen or the old blue and purple Pro welcome showing first.']},
@@ -5705,7 +5706,7 @@ function onbInput(e){
     if(t===o||(t.closest&&t.closest('#onb-body'))){e.preventDefault();ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='258',APPNAME='1.1.33';
+var heroLast='',APPV='259',APPNAME='1.1.34';
 /* APPV is the build number (used for update checks). APPNAME is the version people see. Builds 222 and older were the beta. */
 function vName(n){n=+n;if(String(n)===String(APPV))return APPNAME;for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].v===n&&CHANGES[i].name)return CHANGES[i].name;return n&&n<=222?'Beta '+n:String(n)}
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'||id==='veil'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
@@ -6859,7 +6860,7 @@ function fpRender(){
     P.forEach(function(x){var pi=(P0||[]).indexOf(x),pq=x.pq!=null?+x.pq:1,n={};KEYS.forEach(function(k){n[k]=(+x.n[k]||0)*q*pq});n.sug=x.n.sug!=null?+x.n.sug*q*pq:null;withParts.push('<div class="swpage" data-name="'+esc(x.name.split(',')[0].slice(0,18))+'" data-ic="food" data-em="'+esc(x.em||emojiFor(x.name))+'"><div class="fpg fpfood fppart">'
       +'<p class="eyebrow" style="margin:0">PART OF '+esc(m.name.toUpperCase().slice(0,40))+'</p><div class="femo">'+esc(x.em||emojiFor(x.name))+'</div><h3>'+esc(x.name)+'</h3>'
       +'<div class="fkc"><b>'+kc(Math.round(n.kcal))+'</b> kcal'+(q!==1?' · for '+(Math.round(q*100)/100)+' × the dish':'')+'</div><p class="small muted" style="margin:0">'+esc(x.serv||'')+'</p>'
-      +(FP.mode!=='preview'&&pi>-1?'<div class="fq fpq-part" role="group" aria-label="How much '+esc(x.name)+'"><button class="btn sm" data-act="fppq" data-id="'+esc(m.k||m.id)+'" data-p="'+pi+'" data-d="-1" aria-label="Less '+esc(x.name)+'"'+(pq<=0?' disabled':'')+'>−</button><span>'+(pq<=0?'Left out':pq===1?'Normal amount':(pq<1?'Less · ':'Extra · ')+'×'+(Math.round(pq*100)/100))+'</span><button class="btn sm" data-act="fppq" data-id="'+esc(m.k||m.id)+'" data-p="'+pi+'" data-d="1" aria-label="More '+esc(x.name)+'"'+(pq>=5?' disabled':'')+'>+</button></div>':'')
+      +(FP.mode!=='preview'&&pi>-1?'<div class="fq fpq-part" role="group" aria-label="How much '+esc(x.name)+'"><button class="btn sm" data-act="fppq" data-id="'+esc(m.k||m.id)+'" data-p="'+pi+'" data-d="-1" aria-label="Less '+esc(x.name)+'"'+(pq<=0?' disabled':'')+'>−</button><span>'+(pq<=0?'Left out':pq===1?'Normal amount':(function(v){var w=Math.floor(v),f=Math.round((v-w)*100),F={25:'¼',50:'½',75:'¾'}[f];var t=F?(w?w:'')+F:String(v);return v<1?t+' portion':'Extra · '+t+' portions'})(Math.round(pq*100)/100))+'</span><button class="btn sm" data-act="fppq" data-id="'+esc(m.k||m.id)+'" data-p="'+pi+'" data-d="1" aria-label="More '+esc(x.name)+'"'+(pq>=5?' disabled':'')+'>+</button></div>':'')
       +targetRings(n,T)+'</div></div>')})});pages=withParts;
   if(todayPg)pages.push(todayPg);
   card.innerHTML='<div class="row spread"><h3 id="fp-t">'+(FP.mode==='logged'?'Logged '+ms.length+' food'+(ms.length>1?'s':''):esc(ms[0].name))+'</h3><button class="btn sm" data-act="fpclose">Close</button></div>'
@@ -11747,7 +11748,7 @@ function dmPaint(stick){var el=$('#dm-list');if(!el||!DM.u)return;var near=el.sc
   if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h;if(stick||near)el.scrollTop=el.scrollHeight}}
 function dmLoad(stick){if(!DM.u||!frOn())return;var u=DM.u;rpc('dm_list',{p_with:u}).then(function(r){if(DM.u!==u)return;if(r&&r.ok){var pend=DM.items.filter(function(m){return m.pend});DM.items=(r.items||[]).concat(pend);DM.err='';if(DM.unread[u]){delete DM.unread[u];dmBadge();DM.threads.forEach(function(t){if(t.username===u)t.unread=0})}}else if(r&&r.error==='friend')DM.err='You can only message friends.';dmPaint(stick)})
   .catch(function(e){if(dmMissing(e)){DM.off=true;DM.err='Messages aren\'t switched on yet.'}else DM.err='Couldn\'t load messages. Check your connection.';dmPaint()})}
-function dmOpen(u){if(!u)return;if(!frOn()){toast('Sign in to send messages.');return}DM.u=u;DM.items=[];DM.err='';var t=$('#dmm-t');if(t)t.textContent=dmName(u);var el=$('#dm-list');if(el){el.dataset.h='';el.innerHTML='<p class="small muted dmempty">Loading…</p>'}
+function dmOpen(u){if(!u)return;if(!frOn()){toast('Sign in to send messages.');return}if(DM.last!==u){var di=$('#dm-in');if(di){di.value='';try{dmGrow()}catch(e){}}}DM.last=u;DM.u=u;DM.items=[];DM.err='';var t=$('#dmm-t');if(t)t.textContent=dmName(u);var el=$('#dm-list');if(el){el.dataset.h='';el.innerHTML='<p class="small muted dmempty">Loading…</p>'}
   modalOpen($('#dmm'));dmLoad(true);clearInterval(DM.poll);DM.poll=setInterval(function(){var m=$('#dmm');if(!m||m.hidden||!DM.u){clearInterval(DM.poll);return}if(!document.hidden)dmLoad()},6000)}
 function dmClose(){DM.u=null;clearInterval(DM.poll);modalHide($('#dmm'));dmThreads(true)}
 function dmSend(){var i=$('#dm-in'),b=i?String(i.value).trim():'';if(!b||!DM.u||DM.sending)return;if(b.length>1000){toast('Keep a message under 1,000 characters.');return}
@@ -11766,7 +11767,7 @@ Object.assign(ACT,{
   dmopen:function(b){dmOpen(b.dataset.u)},
   dmclose:function(){dmClose()},
   dmsend:function(){dmSend()},
-  dmdel:function(b){var id=+b.dataset.id;if(!id)return;rpc('dm_delete',{p_id:id}).then(function(r){if(r&&r.ok){DM.items=DM.items.filter(function(m){return m.id!==id});dmPaint();toast('Message deleted.')}}).catch(function(){toast('Couldn\'t delete that. Try again.')})}
+  dmdel:function(b){var id=+b.dataset.id;if(!id)return;if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='Delete';b.setAttribute('aria-label','Tap again to delete');setTimeout(function(){if(b.isConnected){b.classList.remove('arm');b.textContent='×';b.setAttribute('aria-label','Delete this message')}},3000);return}rpc('dm_delete',{p_id:id}).then(function(r){if(r&&r.ok){DM.items=DM.items.filter(function(m){return m.id!==id});dmPaint();toast('Message deleted.')}else toast('Couldn\'t delete that. Try again.')}).catch(function(){toast('Couldn\'t delete that. Try again.')})}
 });
 function tgPaint(){var el=$('#t-tag');if(!el)return;var h=tgHtml('home');if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}}
 (function(){var rt=renderToday;renderToday=function(){rt.apply(this,arguments);try{tgPaint()}catch(e){}};
@@ -13762,24 +13763,37 @@ html.toon body:not(#_) .frmenu{border:var(--tw,2px) solid var(--edge,#000)}
     var vh=VV?VV.height:h,vt=VV?VV.offsetTop:0,zoom=VV&&VV.scale>1.01;
     if(!focus&&!zoom)HM[w]=Math.max(HM[w]||0,h);
     var lv=0;try{lv=probe().getBoundingClientRect().height}catch(e){}
-    var ref=S?Math.max(HM[w]||0,lv,scr()):0;
+    var sc=scr(),ref=S?Math.max(HM[w]||0,lv,sc):0;
+    if(S&&sc&&ref>sc)ref=sc;
     var kbOpen=focus&&((ref||HM[w]||h)-vh>150);
+    /* 1.1.34: in the Home Screen app on a phone, the bar is placed from the TOP of the screen, at the screen's full height.
+       iPhone can leave the bottom edge of the page short after the keyboard closes (sometimes without telling the page),
+       and anything pinned to the bottom then floats up. The top edge never moves, so the bar can't float. */
+    var fh=S?((HM[w]||0)||lv||sc):0;if(S&&sc&&fh>sc)fh=sc;
+    if(S&&w<=860&&fh>300){R.classList.add('sabar');R.style.setProperty('--barref',Math.round(fh)+'px');
+      R.style.setProperty('--vvt',(!focus&&!zoom&&vt>1&&vt<fh*.6)?Math.round(vt)+'px':'0px');
+      R.classList.remove('vgap');R.style.removeProperty('--vgap');
+      if(kbOpen)R.classList.add('kb');else if(!focus)R.classList.remove('kb');return}
+    R.classList.remove('sabar');
     if(kbOpen){R.classList.add('kb');R.classList.remove('vgap');return}
     if(!focus)R.classList.remove('kb');
     if(zoom){R.classList.remove('vgap');return}
     var g=Math.max(Math.round(vt+vh-h),S?Math.round(ref-h):0);
     if(g>30&&g<(ref||h+g)*.6){R.style.setProperty('--vgap',g+'px');R.classList.add('vgap')}else{R.classList.remove('vgap');R.style.removeProperty('--vgap')}}
   function soon(d){clearTimeout(t);t=setTimeout(fit,d||60)}
+  /* 1.1.34: redraw the bar and the up arrow in place, so iPhone can't keep showing them where they were */
+  function kick(){['tabs','totop'].forEach(function(id){var b=document.getElementById(id);if(!b||b.style.display)return;b.style.display='none';void b.offsetHeight;b.style.display=''})}
+  window.mannaKickBar=kick;
   function frame(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;fit()})}
   window.mannaFitBar=fit;
   window.addEventListener('resize',function(){soon()});
   window.addEventListener('scroll',frame,{passive:true});
   if(VV){VV.addEventListener('resize',function(){soon(80)});VV.addEventListener('scroll',frame)}
   window.addEventListener('orientationchange',function(){soon(400)});
-  window.addEventListener('pageshow',function(){soon(50);soon(600)});
-  document.addEventListener('visibilitychange',function(){if(!document.hidden){soon(150);setTimeout(fit,700)}});
+  window.addEventListener('pageshow',function(){soon(50);setTimeout(function(){fit();kick()},600)});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden){soon(150);setTimeout(function(){fit();kick()},700)}});
   document.addEventListener('focusout',function(){setTimeout(function(){if(txt(document.activeElement))return;R.classList.remove('kb');
-    try{var y=window.scrollY;window.scrollTo(window.scrollX,y+1);window.scrollTo(window.scrollX,y)}catch(e){}fit();setTimeout(fit,350);setTimeout(fit,900)},200)},true);
+    try{var y=window.scrollY,d=y>0?-1:1;window.scrollTo(window.scrollX,y+d);requestAnimationFrame(function(){window.scrollTo(window.scrollX,y)})}catch(e){}fit();kick();setTimeout(fit,350);setTimeout(function(){fit();kick()},900)},200)},true);
   document.addEventListener('focusin',function(e){if(txt(e.target)){R.classList.remove('vgap');setTimeout(fit,450)}},true);
   document.addEventListener('touchstart',function(){if(!txt(document.activeElement))frame()},{passive:true,capture:true});
   setInterval(function(){if(!document.hidden)fit()},2500);
@@ -14261,6 +14275,30 @@ html body:not(#_) .procard .mpro-p{font-size:.5em}
 /* 1.1.33 part portions */
 .fpq-part{margin:.2rem auto .3rem}
 .fpq-part span{min-width:9.5rem;text-align:center}
+
+/* 1.1.34 messages and portions polish */
+.dmrt b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dmm-t{min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-right:.5rem!important}
+.dmtab{box-shadow:0 0 0 2px var(--bg,#fff)}
+.dmrow:hover{background:none}
+@media (hover:hover){.dmrow:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}}
+.dmrow:active{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.dmsend{flex:none}
+.dmx.arm{opacity:1!important;width:auto;font:700 .72rem/1 var(--f-body,system-ui);padding:.35rem .6rem;border-radius:999px;background:#e5484d;color:#fff}
+.stk-rest{padding:.45rem .25rem;margin-top:.1rem;min-height:32px}
+
+/* 1.1.34 bottom bar: in the Home Screen app on a phone, the bar, the up arrow, the verse toolbar and pop-ups
+   are placed from the top of the screen at its full height, so a page left short after the keyboard can't lift them */
+@media (display-mode: standalone) and (max-width:860px){
+html:not(#x) body:not(#_):not(#__) #tabs.tabs{top:calc(var(--barref,100lvh) + var(--vvt,0px) - max(10px,calc(env(safe-area-inset-bottom,0px) - 14px)))!important;bottom:auto!important;translate:0 -100%!important}
+html:not(#x) body:not(#_):not(#__) #totop{top:calc(var(--barref,100lvh) + var(--vvt,0px) - max(10px,calc(env(safe-area-inset-bottom,0px) - 14px)) - 80px)!important;bottom:auto!important;translate:0 -100%!important}
+html:not(#x) body:not(#_):not(#__) #bbar{top:calc(var(--barref,100lvh) + var(--vvt,0px) - env(safe-area-inset-bottom,0px) - 104px)!important;bottom:auto!important;translate:0 -100%!important}
+html:not(#x):not(.kb) body:not(#_):not(#__) .modal{top:var(--vvt,0px)!important;bottom:auto!important;height:var(--barref,100lvh)!important}
+}
+html.sabar:not(#x) body:not(#_):not(#__) #tabs.tabs{top:calc(var(--barref,100lvh) + var(--vvt,0px) - max(10px,calc(env(safe-area-inset-bottom,0px) - 14px)))!important;bottom:auto!important;translate:0 -100%!important}
+html.sabar:not(#x) body:not(#_):not(#__) #totop{top:calc(var(--barref,100lvh) + var(--vvt,0px) - max(10px,calc(env(safe-area-inset-bottom,0px) - 14px)) - 80px)!important;bottom:auto!important;translate:0 -100%!important}
+html.sabar:not(#x) body:not(#_):not(#__) #bbar{top:calc(var(--barref,100lvh) + var(--vvt,0px) - env(safe-area-inset-bottom,0px) - 104px)!important;bottom:auto!important;translate:0 -100%!important}
+html.sabar:not(#x):not(.kb) body:not(#_):not(#__) .modal{top:var(--vvt,0px)!important;bottom:auto!important;height:var(--barref,100lvh)!important}
 </style>
 <style id="v1131">/* 1.1.31: every style is read, so the Pro welcome can show */
 :root{--pi-ok:1}
