@@ -5195,6 +5195,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+  {v:260,name:'1.1.35',d:'Dec 16, 2026',t:'Fewer typos in your numbers',s:['Typing more than 5,000 calories in Calories only now tells you, instead of quietly adding 5,000.','The calories you add show with a comma, like 1,200.','A water amount over 5,000 mL (169 oz) at once, or a total over 20,000 mL, asks you to check it first.','Logging a set catches typos like 1,000 reps, a 5-hour plank or a 5,000 kg weight.','Adding a recipe ingredient tells you when the servings are missing or over 20, instead of doing nothing.','Typing your weight or water goal no longer flashes a warning before you finish the number.','Pressing Enter logs the set in a workout, and adds calories or a recipe ingredient, like the button beside the box.']},
   {v:259,name:'1.1.34',d:'Dec 16, 2026',t:'A steadier bottom bar, smoother messages and portions',s:['In the Home Screen app, the bottom bar stays at the bottom of the screen after you type, scroll or come back to Manna. It no longer floats up over the page.','You see "Back online." again when your connection comes back.','The celebration when you finish everything in today\'s plan shows its message again.','Pulling down to refresh in the Home Screen app saves your changes first.','Messages tell you when they couldn\'t load, instead of staying blank.','Friends and messages say "yesterday" and "3 days ago" instead of "1 d ago", and older ones show the date.','Pressing Enter in the water amount boxes adds or saves it, like the button beside them.','Starting a message to a different friend no longer carries over what you were typing to someone else.','Deleting a message takes two taps, so a stray tap can\'t remove it.','Manna tells you if a message couldn\'t be deleted.','Long names fit on one line in your messages list and at the top of a chat.','The unread count on the Friends tab has a ring so it stands out on any theme.','Message rows no longer stay highlighted after you tap them on a phone.','The Send button keeps its size on small screens.','Meal parts show amounts as ¼, ½ and ¾ portion, and Extra · 1½ portions, instead of decimals like ×0.25.','Take a rest day is easier to tap.']},
   {v:258,name:'1.1.33',d:'Dec 15, 2026',big:1,lead:'Messages with friends, rest days that keep your streak, and a bottom bar that stays put.',t:'Messages, rest days and your meals',s:['Message your friends: tap Message on a friend in Friends. New messages show a dot on the Friends tab.','Rest days: tap Take a rest day on Home (up to 2 a week). Days your schedule leaves empty count as rest too, and neither breaks your streak.','The bottom bar stays at the bottom of the screen after you type, scroll or come back to the app.','Your meals: saved meals and starred foods are together in one place on Eat, most used first. The separate Favorites list is gone.','Change how much of each part of a meal you had, like extra chicken or half the rice. Open the meal and use the plus and minus on each part.','Fix the weight and reps of a finished workout: tap Fix weights or reps on the Done screen, or Edit on the workout in History.','Make a workout with AI now does both: describe what you want, or paste text or a photo of a plan.','Making a schedule no longer saves every one of its workouts to your list.','Setup makes it clear that tapping Food or Fitness turns it off, and Manna tells you when you do.','Friends show Yesterday with the date when that was their last log.','Log as much water as you drink. There is no top limit any more.','Verse of the day matches YouVersion\'s verse for the day again.','Reminders use your name and change wording from day to day, and friends get a heads-up when you tag them in a workout.','Pro openings for Devotion, Counsel, Grace, Dawn, Still, Harvest, Vigil, Sky, Olive and Fitness are smoother and richer.','The Pro badge next to the Manna logo is better balanced.','Pop-ups and the tour card fit the part of the screen you can see, so their buttons are never hidden behind Safari\'s bars.','In Safari, the bar at the top now matches your theme instead of staying white.','Repeating a meal that has nothing in it says so, instead of "Logged 0 food".','Names in pop-up messages use proper curly quotes, and buttons say "Not now" and "Got it" the same way everywhere.','Messages are shorter and friendlier, and the help now names the real Sign in button.','Pictures on the welcome page and friends\' photos load without slowing scrolling, and links to Manna point to its current address.']},
   {v:257,name:'1.1.32',d:'Dec 14, 2026',t:'50 small fixes',s:['Counts read right everywhere: 1 workout, 1 set, 1 rep, 1 verse, 1 person and 1 day instead of "1 workouts" and the like (20 places).','"Just now", minutes and hours ago round properly, so you never see "60 min ago" or "24 h ago".','Bigger tap areas on the This week goal buttons, the plan day dots, remove and rename buttons, and the Pro close button.','Typing is smoother: no surprise autofill in name boxes, no spell-check lines in search, email and link boxes, and the box you type in stays above the bottom bar.','Onboarding boxes say "Like 175" instead of "e.g.", and weights can\'t go below zero. Recipe and saved meal names have a sensible length limit.','Taps feel quicker with no double-tap zoom, the bottom bar and chips don\'t select text when held, and numbers in tables and set rings line up.']},
@@ -5706,7 +5707,7 @@ function onbInput(e){
     if(t===o||(t.closest&&t.closest('#onb-body'))){e.preventDefault();ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='259',APPNAME='1.1.34';
+var heroLast='',APPV='260',APPNAME='1.1.35';
 /* APPV is the build number (used for update checks). APPNAME is the version people see. Builds 222 and older were the beta. */
 function vName(n){n=+n;if(String(n)===String(APPV))return APPNAME;for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].v===n&&CHANGES[i].name)return CHANGES[i].name;return n&&n<=222?'Beta '+n:String(n)}
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'||id==='veil'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
@@ -9164,14 +9165,14 @@ var ACT={
   caladd:function(){
     var v=parseFloat($('#t-cal').value);
     if(!isFinite(v)||v<=0){try{sfxSad()}catch(e){}var ci=$('#t-cal');if(ci){ci.classList.remove('shake');void ci.offsetWidth;ci.classList.add('shake');ci.focus()}toast('Type the calories first.',{title:'Just know the calories',icon:'🔢',kind:'warn'});return}
-    v=Math.min(5000,Math.round(v));
+    v=Math.round(v);if(v>5000){try{sfxSad()}catch(e){}toast('Enter 5,000 calories or less at a time.',{kind:'warn'});return}
     var f=F('q'+(uid++),'Calories entered','Manual','1 entry',v,0,0,0,0,0,0,0,0,0,[],'label',[]);
-    S.meals.push(mkMeal(f,1,'manual'));$('#t-cal').value='';toast('Added '+v+' calories to today.',{title:'Logged',icon:'🔥',kind:'ok'});try{sfxTap()}catch(e){}
+    S.meals.push(mkMeal(f,1,'manual'));$('#t-cal').value='';toast('Added '+v.toLocaleString('en-US')+' calories to today.',{title:'Logged',icon:'🔥',kind:'ok'});try{sfxTap()}catch(e){}
   },
   wadd:function(b){var n=waterN()+(+b.dataset.d);S.water={d:todayStamp(),n:Math.round(Math.max(0,n)*100)/100}},
-  wcust:function(){var e=$('#wo-amt'),v=parseFloat(e.value),ml=wMl(),oz=ml?v/29.5735:v;if(!(oz>0)||!isFinite(oz)){toast(ml?'Enter an amount in mL.':'Enter an amount in oz.');return}S.water={d:todayStamp(),n:Math.round((waterN()+oz)*100)/100};e.value=''},
+  wcust:function(){var e=$('#wo-amt'),v=parseFloat(e.value),ml=wMl(),oz=ml?v/29.5735:v;if(!(oz>0)||!isFinite(oz)){toast(ml?'Enter an amount in mL.':'Enter an amount in oz.');return}if(oz>169.1){toast(ml?'That\u2019s over 5,000 mL at once. Check the amount.':'That\u2019s over 169 oz at once. Check the amount.',{kind:'warn'});return}S.water={d:todayStamp(),n:Math.round((waterN()+oz)*100)/100};e.value=''},
   wtotal:function(){S.wedit=!S.wedit;if(S.wedit)setTimeout(function(){var e=$('#wo-set');if(e){e.focus();e.select()}},50)},
-  wtsave:function(){var e=$('#wo-set'),v=e?parseFloat(e.value):NaN,ml=wMl();if(ml)v=v/29.5735;if(!isFinite(v)||v<0){toast(ml?'Enter a total in mL, 0 or more.':'Enter a total in oz, 0 or more.');return}S.water={d:todayStamp(),n:Math.round(v*100)/100};S.wedit=false},
+  wtsave:function(){var e=$('#wo-set'),v=e?parseFloat(e.value):NaN,ml=wMl();if(ml)v=v/29.5735;if(!isFinite(v)||v<0){toast(ml?'Enter a total in mL, 0 or more.':'Enter a total in oz, 0 or more.');return}if(v>676.3){toast(ml?'Enter a total of 20,000 mL or less.':'Enter a total of 676 oz or less.',{kind:'warn'});return}S.water={d:todayStamp(),n:Math.round(v*100)/100};S.wedit=false},
   tedit:function(){S.tedit=!S.tedit},
   treset:function(){S.tord=['actions','refl','week','energy','plan','streak','macros','check','strip'];S.thide={};S.hsLast=''},
   thide:function(b){S.thide[b.dataset.id]=!S.thide[b.dataset.id];S.hsLast=b.dataset.id},
@@ -9410,7 +9411,7 @@ var ACT={
   svmsave:function(){var sel=S.meals.filter(function(m){return SVM.sel.indexOf(String(m.id))>-1});if(!sel.length){toast('Check at least one food.');return}if(saveMealFrom(sel,$('#svm-name').value))modalHide($('#svm'))},
   recclear:function(){if(!S.recClr){S.recClr=1;setTimeout(function(){if(S.recClr){S.recClr=0;refresh()}},4000);return}S.recClr=0;var n=S.recipes.length;S.recipes=[];S.fsel=null;sfxSad&&sfxSad();toast('Removed '+n+' saved meal'+(n===1?'':'s')+'.')},
   delrecipe:function(b){S.recipes=S.recipes.filter(function(r){return r.id!==b.dataset.id});if(S.fsel===b.dataset.id)S.fsel=null;toast('Removed from Your meals.')},
-  recipeadd:function(){var q=parseFloat($('#r-qty').value);if(!(q>0))return;S.recipe.push({id:$('#r-ing').value,q:q})},
+  recipeadd:function(){var q=parseFloat($('#r-qty').value);if(!(q>0)||!isFinite(q)){toast('Enter how many servings of this ingredient.');return}if(q>20){toast('Enter 20 servings or less.',{kind:'warn'});return}S.recipe.push({id:$('#r-ing').value,q:q})},
   recipedel:function(b){S.recipe.splice(parseInt(b.dataset.id,10),1)},
   recipesave:function(){
     var sv=Math.max(1,parseInt($('#r-serv').value,10)||1),name=($('#r-name').value||'').trim()||'My recipe',t={},al=[];
@@ -9681,6 +9682,9 @@ var ACT={
     var i=b.dataset.i,w=sessW();if(!w)return;
     var swEl=$('#sw-'+i),wt=swEl?parseFloat(swEl.value):0,r=parseFloat($('#sr-'+i).value);
     if(!(r>0)||(wt<0)){toast('Enter the reps, seconds or minutes first.');return}
+    var kd0=w.ex[+i]?exKind(w.ex[+i][0],w.ex[+i][1]):'reps',mx0={reps:500,sec:7200,min:600,dist:100000}[kd0]||500;
+    if(r>mx0){toast({reps:'That\u2019s more than 500 reps. Check the number.',sec:'That\u2019s more than 2 hours. Check the seconds.',min:'That\u2019s more than 10 hours. Check the minutes.',dist:'That\u2019s more than 100 km. Check the metres.'}[kd0]||'Check the number.',{kind:'warn'});return}
+    if(wt>2000){toast('That weight looks too high. Check the number.',{kind:'warn'});return}
     var k=w.id+'|'+i,a=S.sess,now=Date.now(),t=Math.max(1,Math.round((now-(a.mark||a.last||now))/1000));(S.sets[k]=S.sets[k]||[]).push({w:wt>0?wt:0,r:r,t:t});S.sess.tg=S.sess.tg||{};S.sess.tg[i]={s:Math.max(sessTg(w,+i).s,S.sets[k].length),r:String(r)};S.cancelAsk=false;
     var _pr=prCheer(w,+i,S.sets[k][S.sets[k].length-1]);
     var more=(S.sets[k]||[]).length<sessTg(w,+i).s;
@@ -10223,9 +10227,9 @@ var INPUT={
   'g-cm':function(t){var v=parseFloat(t.value);if(v>=120&&v<=230)S.height=Math.round(v)},
   'g-ft':function(){var f=parseFloat($('#g-ft').value),n=parseFloat($('#g-in').value)||0,c=(f*12+n)*2.54;if(c>=120&&c<=230)S.height=Math.round(c)},
   'g-in':function(){var f=parseFloat($('#g-ft').value),n=parseFloat($('#g-in').value)||0,c=(f*12+n)*2.54;if(c>=120&&c<=230)S.height=Math.round(c)},
-  't-wt':function(t){var v=parseFloat(t.value);if(!isFinite(v))return;var kg=S.units==='lb'?v/2.20462:v;if(kg>=35&&kg<=250){S.weight=Math.round(kg*1000)/1000;wlogAdd(S.weight)}else S.goalMsg=['warn','Enter a weight between '+(S.units==='lb'?'77 and 551 lb':'35 and 250 kg')+'.']},
+  't-wt':function(t){var v=parseFloat(t.value);if(!isFinite(v))return;var kg=S.units==='lb'?v/2.20462:v;if(kg>=35&&kg<=250){S.weight=Math.round(kg*1000)/1000;wlogAdd(S.weight)}else if(INPUT._ev!=='input')S.goalMsg=['warn','Enter a weight between '+(S.units==='lb'?'77 and 551 lb':'35 and 250 kg')+'.']},
   't-cal':function(){},
-  's-wg':function(t){var v=parseFloat(t.value),ml=wMl();if(ml)v=Math.round(v/29.5735*100)/100;else v=Math.round(v);if(isFinite(v)&&v>=16&&v<=300)S.waterGoal=v;else S.goalMsg=['warn',ml?'Enter a water goal between 500 and 8,800 mL.':'Enter a water goal between 16 and 300 oz.']},
+  's-wg':function(t){var v=parseFloat(t.value),ml=wMl();if(ml)v=Math.round(v/29.5735*100)/100;else v=Math.round(v);if(isFinite(v)&&v>=16&&v<=300)S.waterGoal=v;else if(INPUT._ev!=='input')S.goalMsg=['warn',ml?'Enter a water goal between 500 and 8,800 mL.':'Enter a water goal between 16 and 300 oz.']},
   'fm-amt':function(t){var v=parseFloat(t.value),f=find(S.fsel);if(!f||!isFinite(v)||v<=0)return;var g=v*uG(S.fu,f);S.fq=Math.min(30,Math.max(.05,Math.round(g/servG(f).g*1000)/1000))},'f-cam':function(t){var f=t.files&&t.files[0];t.value='';if(f)askFood('',f)},'f-up':function(t){var f=t.files&&t.files[0];t.value='';if(f)askFood('',f)},'l-mname':function(){},'r-serv':function(){},'ph-portion':function(){},
   'i-pain':function(t){S.pain=parseInt(t.value,10)},
   'i-free':function(t){S.free=parseInt(t.value,10)},
@@ -10799,7 +10803,7 @@ function onInput(e){
   if(t.dataset&&t.dataset.share){S.share[t.dataset.share]=t.value;refresh();return}
   if(t.id==='sch-name'){if(e.type==='input'){S.planNames[S.planId]=t.value.slice(0,30);var tt=$('#sch-title');if(tt)tt.textContent=schedName();var bb=document.querySelector('[data-sn="'+S.planId+'"]');if(bb)bb.textContent=schedName();prefSave()}return}
   if(t.id==='w-q'){if(e.type==='input'&&S.wq!==t.value){S.wq=t.value;renderWorkouts()}return}
-  var h=INPUT[t.id];if(!h)return;
+  var h=INPUT[t.id];if(!h)return;INPUT._ev=e.type;
   if(t.id==='l-text')return;
   h(t);refresh();
   if(/^(sch-\d|w-day)$/.test(t.id)){var n=document.getElementById(t.id);if(n)n.focus()}
@@ -11759,7 +11763,7 @@ function dmSend(){var i=$('#dm-in'),b=i?String(i.value).trim():'';if(!b||!DM.u||
 function dmGrow(){var i=$('#dm-in');if(!i)return;i.style.height='auto';i.style.height=Math.min(140,i.scrollHeight)+'px'}
 document.addEventListener('input',function(e){if(e.target&&e.target.id==='dm-in')dmGrow()});
 /* 1.1.34: Enter in the water boxes does what the button beside them does */
-document.addEventListener('keydown',function(e){if(e.key!=='Enter'||e.isComposing||!e.target)return;var k={'wo-amt':'wcust','wo-set':'wtsave'}[e.target.id];if(!k)return;var b=document.querySelector('[data-act="'+k+'"]');if(b){e.preventDefault();b.click()}});
+document.addEventListener('keydown',function(e){if(e.key!=='Enter'||e.isComposing||!e.target)return;var id=e.target.id,k={'wo-amt':'wcust','wo-set':'wtsave','t-cal':'caladd','r-qty':'recipeadd'}[id],sel=k?'[data-act="'+k+'"]':'';if(!k&&/^s[rw]-\d+$/.test(id)){sel='[data-act="setadd"][data-i="'+id.slice(3)+'"]'}if(!sel)return;var b=document.querySelector(sel);if(b){e.preventDefault();b.click()}});
 document.addEventListener('keydown',function(e){if(e.target&&e.target.id==='dm-in'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();dmSend()}});
 (function(){var fl=frLoad;frLoad=function(){var r=fl.apply(this,arguments);try{dmThreads(true)}catch(e){}return r}})();
 setTimeout(function(){try{dmThreads(true)}catch(e){}},3200);
