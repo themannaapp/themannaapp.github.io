@@ -13,6 +13,7 @@
 import { supaEnv, bearer, getUser, rpc, cors, usernameOf, mannaOrigin, overRate } from './_supa.js';
 import { lookup } from 'node:dns/promises';
 import { subOf, rowIsPro } from './_billing.js';
+import { perkPro } from './_perks.js';
 
 const MAX_PROMPT = 8000;          // characters
 const MAX_COACH_PROMPT = 24000;   // Coach sends memory, a running summary and recent messages
@@ -110,6 +111,7 @@ const PRO_SEEN = new Map();
 async function isPro(env, u) {
   if (!u) return false;
   if (u.email && PRO.has(String(u.email).toLowerCase())) return true;
+  if (perkPro(u)) return true;   // 1.1.37: a free Pro week from the trial or an invite (api/perks.js)
   const hit = PRO_SEEN.get(u.id);
   if (hit && Date.now() - hit.t < 60e3) return hit.v;   // a minute, so a new subscription counts almost at once
   // a paid Manna Pro subscription (Stripe, kept up to date by /api/stripe-webhook)
@@ -254,17 +256,39 @@ async function askFoods(gem, ant, prompt) {
     catch (e) {
       last = e;
       if (e.name === 'TimeoutError' || e.name === 'AbortError' || [400, 404, 500, 503].includes(e.status) || /JSON/.test(e.message || '')) continue;
+      if (ant && tryNext(e)) break;
       throw e;
     }
     if (foods.length) return foods;
     console.log('ai food empty', model);
     if (++empties >= 2) break;
   }
+  // 1.1.38: Claude gets one try when Gemini failed or named no foods, but only if ANTHROPIC_API_KEY is set.
+  if (ant && (empties || tryNext(last) || /JSON/.test((last && last.message) || ''))) {
+    try {
+      console.error('ai food backup claude after', empties ? 'empty' : (last.status || last.name || ''));
+      return cleanFoods(parseJson(await askClaude(ant, prompt, null, { timeout: 15_000 })));
+    } catch (e) { if (!empties) throw e; console.error('ai food claude failed', e.status || e.name || '', e.message); }
+  }
   if (empties) return [];
   throw last;
 }
 
 export { askGemini as _askGemini, askFoods as _askFoods, cleanFoods as _cleanFoods }; // for tests
+
+// 1.1.37: when every Gemini model fails or is too slow, Claude answers instead, but only if ANTHROPIC_API_KEY is set.
+// Without that key nothing changes. Errors that a second AI can't fix (a bad picture, audio) are passed on as they are.
+async function askAI(gem, ant, prompt, img, opt) {
+  if (!gem) return askClaude(ant, prompt, img, opt);
+  try { return await askGemini(gem, prompt, img, opt); }
+  catch (e) {
+    const audio = [].concat(img || []).some(f => f && String(f.type || '').startsWith('audio/'));
+    if (!ant || audio || !tryNext(e)) throw e;
+    console.error('ai backup claude after', e.status || e.name || '', e.message);
+    return askClaude(ant, prompt, img, { ...(opt || {}), timeout: Math.min((opt && opt.timeout) || TIMEOUT_MS, 15_000) });
+  }
+}
+export { askAI as _askAI }; // for tests
 
 async function askClaude(key, prompt, img, opt) {
   opt = opt || {};
@@ -319,7 +343,7 @@ export default async function handler(req, res) {
     if (!names.length) return res.status(400).json({ ok: false, code: 'empty' });
     if (!pro && await overRate(env, 'how', ip, HOW_PER_IP_DAY, 86400)) return res.status(429).json({ ok: false, code: 'rate_limited' });
     try {
-      const text = gem ? await askGemini(gem, howPrompt(names), null) : await askClaude(ant, howPrompt(names), null);
+      const text = await askAI(gem, ant, howPrompt(names), null);
       const d = parseJson(text), out = {};
       const src = d && typeof d.how === 'object' && d.how ? d.how : {};
       for (const n of names) {
@@ -372,6 +396,7 @@ export default async function handler(req, res) {
     }
     try {
       // Food logging should feel instant: the fast model goes first, and a slow model is dropped after 8 seconds (Version 195).
+      // A model that answers with no foods hands over to the next one, and Claude steps in if Gemini fails and its key is set (1.1.38).
       const foods = await askFoods(gem, ant, foodPrompt(text, amt, catalog));
       return res.status(200).json({ ok: true, data: { foods }, free: true });
     } catch (e) {
@@ -387,7 +412,7 @@ export default async function handler(req, res) {
     if (!u) return res.status(400).json({ ok: false, code: 'bad_url' });
     try {
       const page = await fetchRecipeText(u);
-      const out = await (gem ? askGemini(gem, recipePrompt(page), null) : askClaude(ant, recipePrompt(page), null));
+      const out = await askAI(gem, ant, recipePrompt(page), null);
       return res.status(200).json({ ok: true, data: parseJson(out), usage: PRO_USAGE });
     } catch (e) {
       const code = e.code || (e.name === 'TimeoutError' || e.name === 'AbortError' ? 'timeout' : 'failed');
@@ -427,8 +452,8 @@ export default async function handler(req, res) {
   }
 
   try {
-    // Gemini is Manna's main AI; Claude is only used when no Gemini key is set.
-    const text = gem ? await askGemini(gem, prompt, img, bigJob) : await askClaude(ant, prompt, img, bigJob);
+    // Gemini is Manna's main AI; Claude answers when there's no Gemini key, or as a backup when Gemini fails (1.1.37).
+    const text = await askAI(gem, ant, prompt, img, bigJob);
     const data = parseJson(text);
     return res.status(200).json({ ok: true, data, usage });
   } catch (e) {
