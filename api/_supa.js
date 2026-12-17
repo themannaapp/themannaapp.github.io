@@ -84,7 +84,35 @@ export async function getUser(env, token) {
   const r = await fetch(env.url + '/auth/v1/user', { headers: keyHeaders(env.anon, token), signal: AbortSignal.timeout(8000) });
   if (!r.ok) return null;
   const u = await r.json().catch(() => null);
-  return u && u.id ? { id: u.id, email: u.email || '' } : null;
+  // app_metadata can only be set with the server key, so a person can't give themselves a Pro week (1.1.37)
+  return u && u.id ? { id: u.id, email: u.email || '', created: u.created_at || '', app: (u.app_metadata && typeof u.app_metadata === 'object') ? u.app_metadata : {} } : null;
+}
+
+// 1.1.37: read or change one account's app_metadata with the server key (Supabase admin API). Returns the new metadata or null.
+export async function adminUser(env, id) {
+  if (!env.ready || !id) return null;
+  const r = await fetch(env.url + '/auth/v1/admin/users/' + encodeURIComponent(id), { headers: keyHeaders(env.service), signal: AbortSignal.timeout(8000) });
+  if (!r.ok) return null;
+  return r.json().catch(() => null);
+}
+export async function setAppMeta(env, id, patch) {
+  const u = await adminUser(env, id);
+  if (!u) return null;
+  const app_metadata = { ...(u.app_metadata || {}), ...patch };
+  const r = await fetch(env.url + '/auth/v1/admin/users/' + encodeURIComponent(id), {
+    method: 'PUT', headers: { ...keyHeaders(env.service), 'content-type': 'application/json' },
+    body: JSON.stringify({ app_metadata }), signal: AbortSignal.timeout(8000),
+  });
+  return r.ok ? app_metadata : null;
+}
+// The account id for a Manna username (or '').
+export async function idOfUsername(env, name) {
+  const n = String(name || '').toLowerCase().replace(/^@/, '').replace(/[^a-z0-9_]/g, '').slice(0, 20);
+  if (!env.ready || !n) return '';
+  const r = await fetch(env.url + '/rest/v1/handles?select=id&username=eq.' + encodeURIComponent(n), { headers: keyHeaders(env.service), signal: AbortSignal.timeout(5000) });
+  if (!r.ok) return '';
+  const j = await r.json().catch(() => []);
+  return (Array.isArray(j) && j[0] && j[0].id) || '';
 }
 
 // Call a database function with the server's key.
