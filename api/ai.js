@@ -45,9 +45,12 @@ function foodPrompt(text, amt, catalog) {
     '\nIf the text is not about food or drink, return {"foods": []}. Return JSON only: {"foods": [ ' + FOODSPEC + ' ]}.';
 }
 function cleanFoods(d) {
-  const L = d && Array.isArray(d.foods) ? d.foods : [];
+  // 1.1.37: models sometimes answer with a bare list, "items", or one food on its own. Take those too.
+  const L = Array.isArray(d) ? d : d && Array.isArray(d.foods) ? d.foods : d && Array.isArray(d.items) ? d.items
+    : d && typeof d.name === 'string' ? [d] : [];
   const num = (v, max) => { const n = Number(v); return Number.isFinite(n) && n >= 0 ? Math.min(n, max) : 0; };
-  return L.slice(0, 12).filter(x => x && typeof x.name === 'string' && x.name.trim()).map(x => ({
+  return L.slice(0, 12).map(x => x && typeof x.name !== 'string' && typeof x.food === 'string' ? { ...x, name: x.food } : x)
+    .filter(x => x && typeof x.name === 'string' && x.name.trim()).map(x => ({
     emoji: typeof x.emoji === 'string' ? x.emoji.slice(0, 8) : '', name: x.name.slice(0, 80), dish: typeof x.dish === 'string' && x.dish.trim() ? x.dish.trim().slice(0, 60) : null,
     matchId: typeof x.matchId === 'string' ? x.matchId.slice(0, 40) : null, confidence: num(x.confidence, 1),
     count: num(x.count, 50) || 1, unit: typeof x.unit === 'string' ? x.unit.slice(0, 40) : '',
@@ -238,7 +241,30 @@ async function askGemini(key, prompt, img, opt) {
   throw last;
 }
 
-export { askGemini as _askGemini }; // for tests
+// Food: the fast model goes first. If a model answers with no foods, or with broken JSON, the next model gets one more try,
+// so a weak answer no longer leaves the person with nothing logged (1.1.37).
+async function askFoods(gem, ant, prompt) {
+  if (!gem) return cleanFoods(parseJson(await askClaude(ant, prompt, null)));
+  const models = process.env.AI_MODEL ? [process.env.AI_MODEL] : FOOD_MODELS;
+  const body = geminiBody(prompt, null, {});
+  let last = null, empties = 0;
+  for (const model of models) {
+    let foods;
+    try { foods = cleanFoods(parseJson(await geminiOnce(gem, model, body, 8000))); }
+    catch (e) {
+      last = e;
+      if (e.name === 'TimeoutError' || e.name === 'AbortError' || [400, 404, 500, 503].includes(e.status) || /JSON/.test(e.message || '')) continue;
+      throw e;
+    }
+    if (foods.length) return foods;
+    console.log('ai food empty', model);
+    if (++empties >= 2) break;
+  }
+  if (empties) return [];
+  throw last;
+}
+
+export { askGemini as _askGemini, askFoods as _askFoods, cleanFoods as _cleanFoods }; // for tests
 
 async function askClaude(key, prompt, img, opt) {
   opt = opt || {};
@@ -346,8 +372,8 @@ export default async function handler(req, res) {
     }
     try {
       // Food logging should feel instant: the fast model goes first, and a slow model is dropped after 8 seconds (Version 195).
-      const out = await (gem ? askGemini(gem, foodPrompt(text, amt, catalog), null, { models: FOOD_MODELS, timeout: 8000 }) : askClaude(ant, foodPrompt(text, amt, catalog), null));
-      return res.status(200).json({ ok: true, data: { foods: cleanFoods(parseJson(out)) }, free: true });
+      const foods = await askFoods(gem, ant, foodPrompt(text, amt, catalog));
+      return res.status(200).json({ ok: true, data: { foods }, free: true });
     } catch (e) {
       const code = e.name === 'TimeoutError' || e.name === 'AbortError' ? 'timeout' : e.status === 429 || e.status === 503 ? 'rate_limited' : 'failed';
       console.error('ai food error', e.status || '', e.message);

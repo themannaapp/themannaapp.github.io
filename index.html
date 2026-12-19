@@ -6963,7 +6963,12 @@ function askFood(text,file,opt){
           L=L.filter(function(x){return x&&x.name}).slice(0,12);
           /* v210: the same food named twice in one answer ("whole bread, whole bread") is logged once */
           var seenF={};L=L.filter(function(x){var k=foodNm(x.name).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()+'|'+Math.round(num(x.kcal,5000))+'|'+(x.matchId||'');if(seenF[k])return false;seenF[k]=1;return true});
-          if(!L.length){ASK={busy:false,msg:'Couldn\'t tell what that is. Try again, or type the food name.',img:''};refresh();return}
+          if(!L.length){
+            /* 1.1.37: AI sometimes answers with no foods. Typed food then falls back to Manna's own list, and the words go back in the box if nothing matches */
+            if(!blob&&opt&&opt.fallback){var r0=null;try{r0=doLog(String(text),opt.fallback)}catch(x){}var n0=r0&&r0.hits?r0.hits.length:0;
+              if(n0){logged=true;ASK={busy:false,ok:true,msg:'AI couldn\'t name '+(n0===1?'that food':'those foods')+', so Manna logged '+n0+' from its own list. Check '+(n0===1?'it':'them')+' in today\'s meals.',img:''};refresh();return}
+              try{var lt0=$('#l-text');if(lt0&&!lt0.value.trim())lt0.value=String(text)}catch(x){}}
+            ASK={busy:false,msg:'Couldn\'t tell what that is. Check the spelling and try again, or search the food list.',img:''};refresh();return}
           AITXT=blob?'':String(text||'');var added=(amt?L.map(function(x){return {items:[x]}}):aiDishGroups(L,text)).map(function(g){var meal;if(g.dish){meal=aiDishMeal(g,amt,blob)}else{var x=g.items[0],m=aiFoodItem(x,amt,blob);meal=aiMeal(m,'AI');meal.em=emojiOk(x.emoji)||emojiFor(m.f.name)}S.meals.push(meal);logged=true;return meal});
           var hit=[];added.forEach(function(m){(m.al||[]).forEach(function(a){if(S.allergy[a]&&hit.indexOf(a)<0)hit.push(a)})});
           ASK={busy:false,ok:true,msg:'Added '+added.length+' food'+(added.length>1?'s':'')+' to today.'+(hit.length?' Heads up: this contains '+hit.join(', ')+'.':''),img:''};
@@ -6974,7 +6979,7 @@ function askFood(text,file,opt){
     }).catch(function(e){
       var code=e&&e.code;
       if(logged){ASK={busy:false,ok:true,msg:'Added to today.',img:''};try{refresh()}catch(x){}return}
-      if(!file&&opt&&opt.fallback){var rr=null;try{rr=doLog(String(text),opt.fallback)}catch(x){}var nh=rr&&rr.hits?rr.hits.length:0,ms=rr&&rr.miss?rr.miss:[];ASK={busy:false,ok:nh>0,msg:(nh?'AI couldn\'t be reached, so Manna logged '+nh+' food'+(nh===1?'':'s')+' from its own list.'+(rr.near&&rr.near.length?' Closest match'+(rr.near.length>1?'es':'')+': '+rr.near.map(function(x){return x.said+' as '+x.f.name}).join(', ')+'. Check '+(rr.near.length>1?'them':'it')+' in today\'s meals.':''):'AI couldn\'t be reached, and Manna couldn\'t match any foods on its own.')+(ms.length?' Skipped: '+ms.join(', ')+'. Search the food list to add '+(ms.length===1?'it':'them')+'.':''),img:''};refresh();return}
+      if(!file&&opt&&opt.fallback){var rr=null;try{rr=doLog(String(text),opt.fallback)}catch(x){}try{var lt1=$('#l-text');if(!(rr&&rr.hits&&rr.hits.length)&&lt1&&!lt1.value.trim())lt1.value=String(text)}catch(x){}var nh=rr&&rr.hits?rr.hits.length:0,ms=rr&&rr.miss?rr.miss:[];ASK={busy:false,ok:nh>0,msg:(nh?'AI couldn\'t be reached, so Manna logged '+nh+' food'+(nh===1?'':'s')+' from its own list.'+(rr.near&&rr.near.length?' Closest match'+(rr.near.length>1?'es':'')+': '+rr.near.map(function(x){return x.said+' as '+x.f.name}).join(', ')+'. Check '+(rr.near.length>1?'them':'it')+' in today\'s meals.':''):'AI couldn\'t be reached, and Manna couldn\'t match any foods on its own.')+(ms.length?' Skipped: '+ms.join(', ')+'. Search the food list to add '+(ms.length===1?'it':'them')+'.':''),img:''};refresh();return}
       ASK={busy:false,msg:['limit','food_limit','nokey','rate_limited','offline','too_big','timeout','login'].indexOf(code)>-1?aiErr(code):code==='noimg'?'Photos can\'t be sent from here. Type the food name instead.':code==='not_granted'?'Claude access was declined, so photo and estimate lookups are off. You can still search the list.':code==='rate_limited'?'Too many requests. Wait a moment and try again.':'AI couldn\'t look that up. Try again, or search the list.',img:''};refresh();
     });
   });
