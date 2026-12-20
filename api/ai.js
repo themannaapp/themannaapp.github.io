@@ -338,6 +338,23 @@ export default async function handler(req, res) {
   let body = req.body;
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch { body = {}; } }
 
+  // 1.1.40: one more credit after a short video, at most 2 a day (counted in the database by ai_bonus).
+  // The video is a stand-in until a rewarded-ad network is set up; when it is, check its server-side reward callback here.
+  if (body?.action === 'adbonus') {
+    if (!user) return res.status(401).json({ ok: false, code: 'login' });
+    if (pro) return res.status(200).json({ ok: true, usage: PRO_USAGE });
+    if (await overRate(env, 'adbonus', user.id, 4, 86400)) return res.status(429).json({ ok: false, code: 'bonus_max' });
+    try {
+      const r = await rpc(env, 'ai_bonus', { p_user: user.id });
+      if (!r || !r.ok) return res.status(200).json({ ok: false, code: (r && r.error) || 'bonus_max' });
+      const usage = await rpc(env, 'ai_today', { p_user: user.id }).catch(() => null);
+      return res.status(200).json({ ok: true, usage });
+    } catch (e) {
+      // 404: supabase/v265-social.sql hasn't been run yet
+      return res.status(503).json({ ok: false, code: e.status === 404 ? 'bonus_off' : 'failed' });
+    }
+  }
+
   if (body?.kind === 'how') {
     const names = (Array.isArray(body.names) ? body.names : []).map(n => String(n || '').replace(/[\r\n"{}<>]/g, ' ').trim().slice(0, 60)).filter(Boolean).slice(0, 12);
     if (!names.length) return res.status(400).json({ ok: false, code: 'empty' });
