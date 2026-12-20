@@ -182,8 +182,48 @@ function cleanPrefs(p) {
   // 1.1.33: first name for a friendlier hello. Letters, spaces, ' and - only.
   const nm = p && typeof p.name === 'string' ? p.name.trim().split(/\s+/)[0].replace(/[^\p{L}'\-]/gu, '').slice(0, 20) : '';
   o.name = nm || null;
+  // 1.1.40: workout wake-ups (Monday first, {t, w} or null), the streak saver, Coach check-ins (Pro), Pro tips (free),
+  // and a short note on how today is going, so the evening reminder can say the right thing.
+  o.wake = Array.isArray(p && p.wake) ? p.wake.slice(0, 7).map(x => (x && hhmm(x.t) !== null ? { t: x.t, w: typeof x.w === 'string' && x.w.trim() ? x.w.trim().slice(0, 40) : null } : null)) : null;
+  o.streak = !(p && p.streak === false);
+  o.coach = !!(p && p.coach === true);
+  o.pro = !!(p && p.pro === true);
+  const c = p && p.ctx;
+  o.ctx = c && /^\d{4}-\d\d-\d\d$/.test(String(c.d || '')) ? { d: c.d, act: !!c.act, ls: Math.max(0, Math.min(5000, parseInt(c.ls, 10) || 0)), w: typeof c.w === 'string' ? c.w.slice(0, 40) : null, fed: !!c.fed } : null;
   return o;
 }
+// The day before a YYYY-MM-DD day.
+const dayBefore = d => new Date(Date.parse(d + 'T12:00:00Z') - 864e5).toISOString().slice(0, 10);
+// The streak still to keep tonight: only when today has nothing logged yet.
+function atRisk(pr, now) {
+  const c = pr && pr.ctx; if (!c || !c.ls) return 0;
+  if (c.d === now.day) return c.act ? 0 : c.ls;
+  if (c.d === dayBefore(now.day) && c.act) return c.ls;
+  return 0;
+}
+const WAKE = [
+  ['Rise and train{n} 💪', '{w} is on today. Get up, drink some water and start with the first set.'],
+  ['Good morning{n}', 'Today’s plan: {w}. Your future self will thank you.'],
+  ['Time to move 🏋️', '{w} is ready in Manna. Lace up and go.'],
+  ['Up and at it{n}', '{w} today. Five minutes in, you’ll be glad you started.'],
+];
+const STREAK = [
+  ['Your {s}-day streak ends at midnight 🔥', 'Log a meal, a glass of water or a workout to keep it going.'],
+  ['Keep your {s}-day streak{n}', 'One quick log before bed keeps it alive.'],
+  ['Don’t lose {s} days 🔥', 'Nothing is logged today yet. It takes a few seconds.'],
+];
+const COAM = [
+  ['Coach: today’s plan{n}', '{w}. Open Manna for a short check-in and your plan for the day.'],
+  ['Morning check-in ☀️', 'Coach has your plan for today: {w}. Two minutes to get set.'],
+];
+const COPM = [
+  ['Coach: how did today go{n}?', 'Two minutes for your evening review, and one thing to do tomorrow.'],
+  ['Evening review 🌙', 'Tell Coach how today went. Small steps add up.'],
+];
+const PRO = [
+  ['Want a training partner? 🤝', 'Manna Pro adds Coach check-ins, deeper stats and Bible help. Try it free for 7 days.'],
+  ['Go further with Manna Pro', 'Coach plans your day and follows up when you slip. Free for 7 days.'],
+];
 // The day number since 1970, so each day lands on a different line.
 const dayNo = d => Math.floor(Date.parse(d + 'T12:00:00Z') / 864e5) || 0;
 function turn(list, now, salt) { return list[(dayNo(now.day) * 3 + salt) % list.length]; }
@@ -200,6 +240,7 @@ function pick(slot, pr, now) {
     const x = fill(turn(WORK, now, salt), pr, w, now);
     return { title: x[0], body: x[1], url: '/#workouts', tag: 'manna-workout' };
   }
+  if (slot === 'log' && pr && pr.streak) { const n = atRisk(pr, now); if (n > 1) { const x = fill(turn(STREAK, now, salt), pr, '', now); return { title: x[0].replace('{s}', n), body: x[1].replace('{s}', n), url: '/#eat', tag: 'manna-log' }; } }
   const m = MSGS[slot], extra = (m.days && m.days[(now.dow + 1) % 7]) || [];
   // on a day with its own line, use it every other week so it stays special
   const useDay = extra.length && Math.floor(dayNo(now.day) / 7) % 2 === 0;
@@ -219,6 +260,22 @@ function localNow(tz) {
 }
 const hhmm = t => { const m = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(String(t || '')); return m ? +m[1] * 60 + +m[2] : null; };
 
+// 1.1.40: wake-ups, the streak saver (when the evening check-in is off), Coach check-ins and a weekly Pro tip.
+function due(t, now) { const m = hhmm(t); if (m === null) return false; const late = now.mins - m; return late >= 0 && late <= 25; }
+function extraJobs(pr, now) {
+  const out = [], salt = now.dow;
+  const wk = Array.isArray(pr.wake) ? pr.wake[now.dow] : null;
+  if (wk && due(wk.t, now)) { const w = wk.w || (Array.isArray(pr.plan) ? pr.plan[now.dow] : null) || 'Your workout'; const x = fill(turn(WAKE, now, salt), pr, w, now); out.push({ slot: 'wake', msg: { title: x[0], body: x[1], url: '/#workouts', tag: 'manna-wake' } }); }
+  if (pr.streak && !pr.log && due('20:00', now)) { const n = atRisk(pr, now); if (n > 1) { const x = fill(turn(STREAK, now, salt), pr, '', now); out.push({ slot: 'strk', msg: { title: x[0].replace('{s}', n), body: x[1].replace('{s}', n), url: '/#eat', tag: 'manna-strk' } }); } }
+  if (pr.coach) {
+    const w = (pr.ctx && pr.ctx.d === now.day && pr.ctx.w) || (Array.isArray(pr.plan) ? pr.plan[now.dow] : null) || 'A rest day, or a short walk';
+    if (due('07:30', now)) { const x = fill(turn(COAM, now, salt), pr, w, now); out.push({ slot: 'coam', msg: { title: x[0], body: x[1], url: '/#today', tag: 'manna-coach' } }); }
+    if (due('20:30', now)) { const x = fill(turn(COPM, now, salt), pr, w, now); out.push({ slot: 'copm', msg: { title: x[0], body: x[1], url: '/#today', tag: 'manna-coach' } }); }
+  }
+  if (pr.pro && now.dow === 3 && due('18:00', now) && Math.floor(dayNo(now.day) / 7) % 2 === 0) { const x = fill(turn(PRO, now, salt), pr, '', now); out.push({ slot: 'pro', msg: { title: x[0], body: x[1], url: '/#settings', tag: 'manna-pro' } }); }
+  return out;
+}
+
 // Called every few minutes. Sends each reminder that is due for each phone, once a day.
 // Safe to call any number of times: each reminder is claimed in the database before it is sent.
 async function tick(env, v, res) {
@@ -234,6 +291,7 @@ async function tick(env, v, res) {
       const late = now.mins - t;
       if (late >= 0 && late <= 25) { const msg = pick(slot, pr, now); if (msg) jobs.push({ row, slot, day: now.day, msg }); }
     }
+    for (const j of extraJobs(pr, now)) if (last[j.slot] !== now.day) jobs.push({ row, slot: j.slot, day: now.day, msg: j.msg });
   }
   let sent = 0;
   const gone = new Set();
@@ -268,7 +326,7 @@ async function notify(env, v, req, body, res) {
   const user = token ? await getUser(env, token).catch(() => null) : null;
   if (!user) return res.status(401).json({ ok: false, code: 'signin' });
   const n = body.notify || {}, kind = String(n.kind || ''), to = String(n.to || '').toLowerCase().replace(/^@/, '');
-  if (!/^[a-z0-9_]{3,20}$/.test(to) || !['request', 'accept', 'cheer', 'tag', 'dm'].includes(kind)) return res.status(400).json({ ok: false });
+  if (!/^[a-z0-9_]{3,20}$/.test(to) || !['request', 'accept', 'cheer', 'tag', 'dm', 'kudos', 'comment'].includes(kind)) return res.status(400).json({ ok: false });
   const me = await one(env, 'handles?select=id,username,display&id=eq.' + user.id);
   const them = await one(env, 'handles?select=id,username&username=eq.' + to);
   if (!me || !them || me.id === them.id) return res.status(200).json({ ok: true, sent: 0 });
@@ -296,6 +354,14 @@ async function notify(env, v, req, body, res) {
       const b = String(m.body || '').replace(/\s+/g, ' ').trim();
       msg = { title: (me.display && me.display.trim() ? me.display.trim().slice(0, 30) : '@' + me.username) + ' 💬', body: b.length > 90 ? b.slice(0, 89) + '…' : b, url: '/#friends', tag: 'manna-dm-' + me.username };
     }
+  }
+  else if (kind === 'kudos' && f && f.status === 'accepted') {
+    const k = await one(env, 'kudos?select=ts,created_at&from_id=eq.' + me.id + '&owner=eq.' + them.id + '&order=created_at.desc&limit=1');
+    if (k && Date.now() - new Date(k.created_at).getTime() < 10 * 60 * 1000) msg = { title: '👍 Kudos from ' + who, body: who + ' gave your workout kudos.', url: '/#friends', tag: 'manna-kudos-' + me.username };
+  }
+  else if (kind === 'comment' && f && f.status === 'accepted') {
+    const c = await one(env, 'comments?select=body,created_at&from_id=eq.' + me.id + '&owner=eq.' + them.id + '&order=created_at.desc&limit=1');
+    if (c && Date.now() - new Date(c.created_at).getTime() < 2 * 60 * 1000) { const b = String(c.body || '').replace(/\s+/g, ' ').trim(); msg = { title: who + ' commented 💬', body: b.length > 90 ? b.slice(0, 89) + '…' : b, url: '/#friends', tag: 'manna-cmt-' + me.username }; }
   }
   if (!msg) return res.status(200).json({ ok: true, sent: 0 });
   const r = await rest(env, 'push_subs?select=endpoint,sub,prefs&user_id=eq.' + them.id);
