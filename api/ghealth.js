@@ -49,13 +49,13 @@ const secs = (s) => (typeof s === 'string' ? parseFloat(s) : Number(s)) || 0;
 async function gget(token, url) {
   const r = await fetch(url, { headers: { authorization: 'Bearer ' + token } });
   const j = await r.json().catch(() => ({}));
-  if (!r.ok) { const e = new Error((j.error && j.error.status) || ('http_' + r.status)); e.code = r.status; throw e; }
+  if (!r.ok) { const e = new Error((j.error && j.error.status) || ('http_' + r.status)); e.code = r.status; e.detail = String((j.error && j.error.message) || '').slice(0, 200); throw e; }
   return j;
 }
 async function gpost(token, url, body) {
   const r = await fetch(url, { method: 'POST', headers: { authorization: 'Bearer ' + token, 'content-type': 'application/json' }, body: JSON.stringify(body) });
   const j = await r.json().catch(() => ({}));
-  if (!r.ok) { const e = new Error((j.error && j.error.status) || ('http_' + r.status)); e.code = r.status; throw e; }
+  if (!r.ok) { const e = new Error((j.error && j.error.status) || ('http_' + r.status)); e.code = r.status; e.detail = String((j.error && j.error.message) || '').slice(0, 200); throw e; }
   return j;
 }
 
@@ -70,8 +70,9 @@ async function readWorkouts(token, days) {
   const f = 'exercise.interval.civil_start_time >= "' + from.toISOString().slice(0, 10) + 'T00:00:00"';
   const out = [];
   let page = '';
-  for (let i = 0; i < 5; i++) {
-    const j = await gget(token, BASE + 'exercise/dataPoints?pageSize=100&filter=' + encodeURIComponent(f) + (page ? '&pageToken=' + encodeURIComponent(page) : ''));
+  for (let i = 0; i < 12; i++) {
+    // Version 264 (1.1.39): Google's largest page for exercise is 25. Asking for 100 is refused, so ask for 25 and page.
+    const j = await gget(token, BASE + 'exercise/dataPoints?pageSize=25&filter=' + encodeURIComponent(f) + (page ? '&pageToken=' + encodeURIComponent(page) : ''));
     for (const p of j.dataPoints || []) {
       const x = p.exercise || {};
       const iv = x.interval || {};
@@ -153,7 +154,14 @@ async function addHeart(token, workouts, have, notes) {
 async function readSteps(token, days) {
   const end = new Date(); end.setUTCDate(end.getUTCDate() + 1);
   const start = new Date(end.getTime() - (days + 1) * 864e5);
-  const j = await gpost(token, BASE + 'steps/dataPoints:dailyRollUp', { range: { start: civil(start), end: civil(end) }, windowSizeDays: 1, pageSize: 90 });
+  let j;
+  try { j = await gpost(token, BASE + 'steps/dataPoints:dailyRollUp', { range: { start: civil(start), end: civil(end) }, windowSizeDays: 1, pageSize: 90 }); }
+  catch (e) {
+    // Some accounts refuse a range that ends tomorrow. Try once more, ending today.
+    if (e.code !== 400) throw e;
+    const end2 = new Date(end.getTime() - 864e5), start2 = new Date(end2.getTime() - days * 864e5);
+    j = await gpost(token, BASE + 'steps/dataPoints:dailyRollUp', { range: { start: civil(start2), end: civil(end2) }, windowSizeDays: 1, pageSize: 90 });
+  }
   const out = {};
   for (const p of j.rollupDataPoints || []) {
     const d = ymd(p.civilStartTime);
@@ -195,15 +203,32 @@ async function accessFromRefresh(E, rt) {
     body: new URLSearchParams({ client_id: E.id, client_secret: E.secret, refresh_token: rt, grant_type: 'refresh_token' }).toString(),
   });
   const j = await r.json().catch(() => ({}));
-  if (!r.ok || !j.access_token) { const e = new Error(j.error || 'refresh'); e.code = j.error === 'invalid_grant' ? 'relink' : 'refresh'; throw e; }
-  return j.access_token;
+  if (!r.ok || !j.access_token) {
+    console.error('ghealth refresh failed', r.status, j.error || '', String(j.error_description || '').slice(0, 160));
+    const e = new Error(j.error || 'refresh'); e.code = j.error === 'invalid_grant' ? 'relink' : 'refresh'; throw e;
+  }
+  return { at: j.access_token, scope: String(j.scope || '') };
+}
+// Google lets people untick a permission on its consent page. Without the activity one, nothing can be read.
+const ACT_SCOPE = 'googlehealth.activity_and_fitness.readonly';
+const hasActivity = (scope) => !scope || scope.indexOf(ACT_SCOPE) > -1;
+// Turn Google's failures into one short reason the app can explain (never a token or anything personal).
+function why(notes) {
+  const n = notes.filter((x) => !x.startsWith('hr:')).join(' ');
+  if (/PERMISSION_DENIED|http_403/.test(n)) return 'denied';
+  if (/RESOURCE_EXHAUSTED|http_429/.test(n)) return 'busy';
+  if (/INVALID_ARGUMENT|http_400/.test(n)) return 'bad_request';
+  if (/UNAVAILABLE|INTERNAL|http_5/.test(n)) return 'down';
+  return 'google';
 }
 async function readAll(token, days, have) {
   const result = { ok: true, workouts: [], steps: {}, notes: [] };
-  try { result.workouts = await readWorkouts(token, days); } catch (e) { if (e.code === 401) throw Object.assign(new Error('expired'), { expired: true }); result.notes.push('workouts:' + e.message); }
+  const detail = [];
+  try { result.workouts = await readWorkouts(token, days); } catch (e) { if (e.code === 401) throw Object.assign(new Error('expired'), { expired: true }); result.notes.push('workouts:' + e.message); detail.push('workouts ' + e.code + ' ' + e.message + ' ' + (e.detail || '')); }
   try { await addHeart(token, result.workouts, have, result.notes); } catch (e) { result.notes.push('hr:' + e.message); }
-  try { result.steps = await readSteps(token, days); } catch (e) { if (e.code === 401) throw Object.assign(new Error('expired'), { expired: true }); result.notes.push('steps:' + e.message); }
-  if (result.notes.filter((n) => !n.startsWith('hr:')).length === 2) result.ok = false;
+  try { result.steps = await readSteps(token, days); } catch (e) { if (e.code === 401) throw Object.assign(new Error('expired'), { expired: true }); result.notes.push('steps:' + e.message); detail.push('steps ' + e.code + ' ' + e.message + ' ' + (e.detail || '')); }
+  if (detail.length) console.error('ghealth read failed:', detail.join(' | '));
+  if (result.notes.filter((n) => !n.startsWith('hr:')).length === 2) { result.ok = false; result.error = why(result.notes); }
   return result;
 }
 
@@ -248,7 +273,8 @@ export default async function handler(req, res) {
         body: new URLSearchParams({ code: String(q.code), client_id: E.id, client_secret: E.secret, redirect_uri: selfUrl(req), grant_type: 'authorization_code' }).toString(),
       });
       const j = await r.json();
-      if (!r.ok || !j.access_token) return backTo(res, back, 'ghealth=err.token.' + n);
+      if (!r.ok || !j.access_token) { console.error('ghealth code swap failed', r.status, j.error || ''); return backTo(res, back, 'ghealth=err.token.' + n); }
+      if (!hasActivity(String(j.scope || ''))) return backTo(res, back, 'ghealth=err.scope.' + n);
       const tk = unsign(st.t), env = supaEnv();
       if (tk && j.refresh_token && env.ready) {
         try { await rpc(env, 'gh_link_set', { p_user: tk.u, p_rt: enc(j.refresh_token) }); return backTo(res, back, 'ghealth=ok.linked.' + n); } catch (e) { /* fall back to the one-hour token */ }
@@ -286,12 +312,20 @@ export default async function handler(req, res) {
         const days = Math.max(1, Math.min(30, parseInt(b.days, 10) || 14));
         const blob = await rpc(env, 'gh_link_get', { p_user: user.id }).catch(() => null);
         if (!blob) return res.status(200).json({ ok: false, error: 'not_linked' });
-        let at;
-        try { at = await accessFromRefresh(E, dec(blob)); } catch (e) {
-          if (e.code === 'relink') { await rpc(env, 'gh_link_del', { p_user: user.id }).catch(() => null); return res.status(200).json({ ok: false, error: 'relink' }); }
-          return res.status(200).json({ ok: false, error: 'google' });
+        let at, scope = '';
+        let rt = '';
+        try { rt = dec(blob); } catch (e) {
+          // The saved link can't be opened (the server key changed), so it is useless: ask to connect again.
+          console.error('ghealth sync: saved link could not be decrypted');
+          await rpc(env, 'gh_link_del', { p_user: user.id }).catch(() => null);
+          return res.status(200).json({ ok: false, error: 'relink' });
         }
-        try { return res.status(200).json(await readAll(at, days, b.hrHave)); } catch (e) { return res.status(200).json({ ok: false, error: 'google' }); }
+        try { ({ at, scope } = await accessFromRefresh(E, rt)); } catch (e) {
+          if (e.code === 'relink') { await rpc(env, 'gh_link_del', { p_user: user.id }).catch(() => null); return res.status(200).json({ ok: false, error: 'relink' }); }
+          return res.status(200).json({ ok: false, error: 'refresh' });
+        }
+        if (!hasActivity(scope)) { console.error('ghealth sync: activity permission not granted'); return res.status(200).json({ ok: false, error: 'scope' }); }
+        try { return res.status(200).json(await readAll(at, days, b.hrHave)); } catch (e) { console.error('ghealth sync failed', e.expired ? 'expired' : e.message); return res.status(200).json({ ok: false, error: e.expired ? 'relink' : 'google' }); }
       }
       return res.status(400).json({ ok: false, error: 'action' });
     }
@@ -299,12 +333,7 @@ export default async function handler(req, res) {
     const days = Math.max(1, Math.min(30, parseInt(b.days, 10) || 14));
     if (!token || token.length > 4096) return res.status(400).json({ ok: false, error: 'no_token' });
     res.setHeader('cache-control', 'no-store');
-    const result = { ok: true, workouts: [], steps: {}, notes: [] };
-    try { result.workouts = await readWorkouts(token, days); } catch (e) { if (e.code === 401) return res.status(401).json({ ok: false, error: 'expired' }); result.notes.push('workouts:' + e.message); }
-    try { await addHeart(token, result.workouts, b.hrHave, result.notes); } catch (e) { result.notes.push('hr:' + e.message); }
-    try { result.steps = await readSteps(token, days); } catch (e) { if (e.code === 401) return res.status(401).json({ ok: false, error: 'expired' }); result.notes.push('steps:' + e.message); }
-    if (result.notes.filter((n) => !n.startsWith('hr:')).length === 2) result.ok = false;
-    return res.status(200).json(result);
+    try { return res.status(200).json(await readAll(token, days, b.hrHave)); } catch (e) { return res.status(e.expired ? 401 : 200).json({ ok: false, error: e.expired ? 'expired' : 'google' }); }
   }
 
   // Status check for the app.
