@@ -46,6 +46,7 @@ begin
   return json_build_object('ok', true, 'bonus', v_b);
 end $$;
 revoke all on function public.ai_bonus(uuid) from public, anon, authenticated;
+grant execute on function public.ai_bonus(uuid) to service_role;
 
 -- 2) Kudos and comments on workouts in the feed. Only friends (and the owner) can see or add them.
 create table if not exists public.kudos (
