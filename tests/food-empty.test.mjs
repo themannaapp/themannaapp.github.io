@@ -44,3 +44,26 @@ test('other shapes of answer are understood', () => {
   assert.equal(_cleanFoods({ foods: [{ food: 'Apple' }] })[0].name, 'Apple');
   assert.deepEqual(_cleanFoods({ foods: [] }), []);
 });
+
+// 1.1.38: with ANTHROPIC_API_KEY set, Claude gets one try when Gemini fails or names no foods.
+function withClaude(plan, calls, claudeText) {
+  const g = fake(plan, calls);
+  return (url, init) => {
+    if (String(url).includes('anthropic')) { calls.push('claude'); return Promise.resolve(new Response(JSON.stringify({ content: [{ type: 'text', text: claudeText }] }), { status: 200 })); }
+    return g(url, init);
+  };
+}
+test('two empty answers: Claude answers when its key is set', async () => {
+  const calls = []; globalThis.fetch = withClaude({}, calls, egg);
+  const f = await _askFoods('k', 'c', 'p');
+  assert.equal(f[0].name, 'Egg'); assert.equal(calls.at(-1), 'claude'); assert.equal(calls.length, 3);
+});
+test('every Gemini model overloaded: Claude answers when its key is set', async () => {
+  const calls = []; const down = { status: 503 };
+  globalThis.fetch = withClaude({ 'gemini-3.5-flash-lite': down, 'gemini-3.6-flash': down, 'gemini-3.8-flash': down }, calls, egg);
+  assert.equal((await _askFoods('k', 'c', 'p'))[0].name, 'Egg'); assert.equal(calls.at(-1), 'claude');
+});
+test('Claude names no foods either: no foods, no error', async () => {
+  const calls = []; globalThis.fetch = withClaude({}, calls, '{"foods":[]}');
+  assert.deepEqual(await _askFoods('k', 'c', 'p'), []);
+});
