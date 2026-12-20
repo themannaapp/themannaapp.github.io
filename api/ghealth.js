@@ -71,7 +71,7 @@ async function readWorkouts(token, days) {
   const out = [];
   let page = '';
   for (let i = 0; i < 12; i++) {
-    // Version 264 (1.1.38): Google's largest page for exercise is 25. Asking for 100 is refused, so ask for 25 and page.
+    // Version 264 (1.1.39): Google's largest page for exercise is 25. Asking for 100 is refused, so ask for 25 and page.
     const j = await gget(token, BASE + 'exercise/dataPoints?pageSize=25&filter=' + encodeURIComponent(f) + (page ? '&pageToken=' + encodeURIComponent(page) : ''));
     for (const p of j.dataPoints || []) {
       const x = p.exercise || {};
