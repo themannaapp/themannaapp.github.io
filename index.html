@@ -5204,6 +5204,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+ {v:270,name:'1.1.45',d:'Dec 23, 2026',t:'Full-screen workouts on your side',s:['Turn your phone sideways during a workout: the exercise, weight, reps and Log set now fill the whole screen, with nothing covered by the tab bar','Freestyle timer, rest and workout controls fit the screen on its side too','Before you start is compact on its side: a two-column setup list with Start workout always in view']},
  {v:269,name:'1.1.44',d:'Dec 23, 2026',t:'Easier every day',s:['Today\'s plan is now near the top of Home. If you arranged Home yourself, it stays your way','Logged the wrong thing? Tap Undo right after logging food','Your workout streak and your daily streak now have their own names','Bigger tabs and buttons, easier small text, and less repeated on Home']},
  {v:268,name:'1.1.43',d:'Dec 23, 2026',t:'A brighter Manna',s:['A new look: big rounded tiles, bold colors and bigger type','Meet the bread. Stickers now live on Home, Faith, Fitness and Fuel','A new floating tab bar on phones that names the page you are on','Your data, themes and settings are the same as before']},
   {v:267,name:'1.1.42',d:'Dec 22, 2026',t:'A calmer, clearer look',s:['Manna has a flatter new look: open pages with simple lines instead of floating cards, in every color theme.','Paper and Ink have new colors: navy and wheat on cream, or on deep blue.','Tabs, buttons and labels share one style, and small text is easier to read.','On phones the menu sits flat along the bottom of the screen.','The welcome page, first setup, pop-ups and the Pro screen match the new look.','Fixed: the welcome page now says free accounts get 3 credits a day.']},
@@ -5725,7 +5726,7 @@ function onbInput(e){
     if(t===o||(t.closest&&t.closest('#onb-body'))){e.preventDefault();ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='269',APPNAME='1.1.44';
+var heroLast='',APPV='270',APPNAME='1.1.45';
 /* APPV is the build number (used for update checks). APPNAME is the version people see. Builds 222 and older were the beta. */
 function vName(n){n=+n;if(String(n)===String(APPV))return APPNAME;for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].v===n&&CHANGES[i].name)return CHANGES[i].name;return n&&n<=222?'Beta '+n:String(n)}
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'||id==='veil'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
@@ -16048,4 +16049,80 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-schedule b,html:not(#
 </style>
 <style id="v1131">/* 1.1.31: every style is read, so the Pro welcome can show */
 :root{--pi-ok:1}
+</style>
+<style id="v1142x">
+/* ===== 1.1.45: phone on its side — workouts and "Before you start" use the whole screen ===== */
+/* 1. The floating tab bar and its Settings tile step aside while a workout or its setup sheet is open */
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:is(.fitmode,:has(#v-session:not([hidden]))) .tabs{display:none!important}
+
+/* 2. Active workout: full-height card, details on the left, weight / reps / Log set on the right */
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.fitmode .fxtop{padding:0 .25rem .05rem!important;margin-bottom:.2rem!important}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.fitmode .wslide.fxs:not(.fxdone){grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);column-gap:clamp(1rem,2.4vw,1.6rem);padding:.85rem 2.1rem .85rem 1.15rem!important}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.fitmode .wslide.fxs .fxcolL{justify-content:flex-start;gap:.55rem;padding-bottom:0}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.fitmode .wslide.fxs .fxcolL>.fxnext{margin-top:auto!important}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.fitmode .wslide.fxs .fxcolR{justify-content:flex-end;gap:.6rem}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.fitmode .wslide.fxs .fxcolR>.fxsets{margin:0 0 auto!important}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.fitmode .fxstep button{width:clamp(2.35rem,5.2vw,2.9rem);height:3.5rem;font-size:clamp(1.45rem,3vw,1.75rem)}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.fitmode .fxstep input{height:3.5rem;font-size:clamp(1.4rem,2.8vw,1.65rem)}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.fitmode .fxlog{height:3.7rem;font-size:1.18rem}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.fitmode .wslide.fxs .fxring{width:3.9rem;height:3.9rem}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.fitmode .wslide.fxs .wname{font-size:clamp(1.6rem,3.6vw,2.15rem)!important}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.fitmode .wslide.fxs .fxrx{font-size:clamp(1.1rem,2.2vw,1.28rem)!important}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.fitmode .fxadj button{width:2.4rem;height:2.4rem}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.fitmode .wslide.fxs .fxnext{margin-top:auto!important;padding:.6rem .9rem}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.fitmode .wslide.fxs .fxwarn{margin:0}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.fitmode .wslide.fxdone{padding-block:.6rem!important;gap:.45rem}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.fitmode .fxhint{top:-2.35rem}
+
+/* 3. Freestyle timer: timer ring on the left, stats and Finish on the right */
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.fitmode .frw{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"hd st" "ring note" "ring btns" "ring x";align-items:center;column-gap:clamp(1.1rem,3vw,2rem);row-gap:.5rem;max-width:min(100%,860px);width:100%;margin:0 auto;padding:.2rem 0 0;text-align:left}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.fitmode .frw-hd{grid-area:hd;align-self:end;gap:.6rem}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.fitmode .frw-hd h2{font-size:clamp(1.35rem,3.2vw,1.9rem)}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.fitmode .frw-eb{font-size:.64rem}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.fitmode .frw-ic{width:2.5rem;height:2.5rem;border-radius:13px;font-size:1.3rem}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.fitmode .frw-ring{grid-area:ring;width:min(46vh,250px);justify-self:center}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.fitmode .frw-ring circle{stroke-width:11}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.fitmode .frw-in b{font-size:clamp(2rem,9vh,3.3rem)}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.fitmode .frw-in span{font-size:.68rem}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.fitmode .frw-st{grid-area:st;align-self:end}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.fitmode .frw-st>div{padding:.45rem .6rem}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.fitmode .frw-st b{font-size:1.05rem}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.fitmode .frw-st small{font-size:.66rem}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.fitmode .frw-note{grid-area:note;max-width:none;font-size:.82rem;line-height:1.35}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.fitmode .frw-btns{grid-area:btns;align-self:end;gap:.55rem}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.fitmode .frw-btns .btn{min-height:3rem;font-size:1.02rem;border-radius:16px}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.fitmode .frw .frw-x{grid-area:x;justify-self:center;align-self:start;font-size:.8rem;min-height:2.2rem;padding:.2rem .6rem}
+
+/* 4. Before you start on its side: no sidebar, a compact two-column list, Cancel / Start always in view */
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(.fitmode):has(#v-session:not([hidden])) .side{display:none!important}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(.fitmode):has(#v-session:not([hidden])) :is(.setfab,.ambtop,.clockbar){display:none!important}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(.fitmode):has(#v-session:not([hidden])) .shell{grid-template-columns:minmax(0,1fr)!important;max-width:none!important;padding-top:6px!important}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(.fitmode):has(#v-session:not([hidden])) main{max-width:none!important;padding:2px 12px 8px!important}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(.fitmode):has(#v-session:not([hidden])) #v-session{max-width:none!important}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(.fitmode):has(#v-session:not([hidden])) #v-session .vh{margin:0 0 .35rem!important;padding:0 .15rem;min-height:0!important}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(.fitmode):has(#v-session:not([hidden])) #v-session .vh .eyebrow{margin:0 0 1px;font-size:.64rem;letter-spacing:.09em}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(.fitmode):has(#v-session:not([hidden])) #v-session .vh h2{font:600 clamp(1.4rem,3.6vw,1.85rem)/1.1 var(--f-body,system-ui)!important;letter-spacing:-.015em!important;margin:0;color:var(--ink)!important}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(.fitmode):has(#v-session:not([hidden])) #v-session .vh .lede{display:none}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(.fitmode):has(#v-session:not([hidden])) #v-session .card.stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:.3rem 1rem!important;padding:.5rem .75rem .45rem!important;margin:0!important;max-height:calc(100svh - 68px);overflow-y:auto;overscroll-behavior:contain}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(.fitmode):has(#v-session:not([hidden])) #v-session .card.stack>.ex{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:.5rem;min-width:0;margin:0!important;padding:.28rem 0!important;border:0!important;border-bottom:1px solid rgba(127,127,127,.16)!important;border-radius:0!important;background:transparent!important}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(.fitmode):has(#v-session:not([hidden])) #v-session .card.stack>.ex>.exh{min-width:0;align-items:center}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(.fitmode):has(#v-session:not([hidden])) #v-session .card.stack>.ex>.exh b{display:inline;font-size:.9rem!important;line-height:1.15}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(.fitmode):has(#v-session:not([hidden])) #v-session .card.stack>.ex>.exh .small{font-size:.66rem!important;margin-top:1px;line-height:1.15}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(.fitmode):has(#v-session:not([hidden])) #v-session .card.stack>.ex>.exh .howi{width:1.15rem;height:1.15rem;font-size:.6rem;vertical-align:middle;margin-left:.15rem}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(.fitmode):has(#v-session:not([hidden])) #v-session .card.stack .setform{display:flex!important;align-items:flex-end;gap:.3rem!important;margin:0!important;flex:none}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(.fitmode):has(#v-session:not([hidden])) #v-session .card.stack .setform label{display:flex;flex-direction:column;gap:1px;font-size:.6rem!important;line-height:1.1;text-align:center;min-width:0;margin:0}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(.fitmode):has(#v-session:not([hidden])) #v-session .card.stack .setform input[type=number]{width:3.3rem!important;height:2rem!important;min-height:0!important;font-size:.95rem!important;line-height:1!important;padding:0 .2rem!important;border-radius:9px!important;text-align:center}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(.fitmode):has(#v-session:not([hidden])) #v-session .card.stack .setform label:has(input[type=checkbox]){flex-direction:row;align-items:center;align-self:center;font-size:.7rem!important;gap:.25rem}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(.fitmode):has(#v-session:not([hidden])) #v-session .card.stack .restpick{grid-column:1/-1;display:flex!important;flex-direction:row!important;align-items:center;flex-wrap:wrap;gap:.25rem .55rem!important;margin:0!important;padding:.1rem 0 0!important}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(.fitmode):has(#v-session:not([hidden])) #v-session .card.stack .restpick>b{font-size:.74rem;white-space:nowrap}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(.fitmode):has(#v-session:not([hidden])) #v-session .card.stack .restpick .chips{gap:.25rem}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(.fitmode):has(#v-session:not([hidden])) #v-session .card.stack .restpick .chip{min-height:30px;padding:.15rem .55rem;font-size:.72rem}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(.fitmode):has(#v-session:not([hidden])) #v-session .card.stack .restpick>p.small{display:none}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(.fitmode):has(#v-session:not([hidden])) #v-session .card.stack>.row.spread{grid-column:1/-1;position:sticky;bottom:-1px;z-index:3;background:var(--card,#1c1c1e);margin:0!important;padding:.4rem 0 .1rem!important;border-top:1px solid rgba(127,127,127,.16)}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(.fitmode):has(#v-session:not([hidden])) #v-session .card.stack>.row.spread .btn{min-height:2.3rem;padding:.35rem .95rem;font-size:.86rem}
+@media (max-width:740px){
+  html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(.fitmode):has(#v-session:not([hidden])) #v-session .card.stack{grid-template-columns:minmax(0,1fr);gap:.15rem .8rem!important;max-height:calc(100svh - 64px)}
+  html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(.fitmode):has(#v-session:not([hidden])) #v-session .card.stack>.ex{padding:.2rem 0!important}
+  html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(.fitmode):has(#v-session:not([hidden])) #v-session .card.stack .setform input[type=number]{height:1.9rem!important;width:3.1rem!important}
+}
 </style>
