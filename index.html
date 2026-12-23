@@ -5207,7 +5207,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
-  {v:275,name:'1.1.50',d:'Dec 23, 2026',t:'Home in your colors',s:['The bread, dumbbell, apple and streak flame on Home are redrawn, and their colors follow your theme.','Every button on Home has the same rounded shape, in your theme\'s colors.','The round buttons at the top and the marker for the page you\'re on match your theme too.']},
+  {v:276,name:'1.1.50',d:'Dec 23, 2026',t:'Home in your colors',s:['The bread, dumbbell, apple and streak flame on Home are redrawn, and their colors follow your theme.','Every button on Home has the same rounded shape, in your theme\'s colors.','The round buttons at the top and the marker for the page you\'re on match your theme too.']},
   {v:274,name:'1.1.49',d:'Dec 23, 2026',t:'A new yellow and black logo',s:['Manna\'s icon is a black loaf on yellow now, in your browser tab, on your Home Screen and when you share a link.','The tab icon stays the same in every theme.','If Manna is already on your Home Screen, that icon may stay green. Everything in it works the same.']},
   {v:273,name:'1.1.48',d:'Dec 23, 2026',t:'Full-width workouts on your side',s:['Turn your phone sideways in a workout and it fills the screen, clear of the notch, even if your browser\'s page zoom is below 100%.','Rest, pause and the workout controls use the width too.','In light themes, the small buttons in a workout, like Plates and +15 s, are readable again.']},
   {v:272,name:'1.1.47',d:'Dec 23, 2026',lead:'Friends tabs that fit every phone, a full bottom bar again, and lots of polish.',t:'Tabs that fit',s:['The Friends tabs are icons on phones now, and the one you\'re on shows its name, so the words no longer run into each other.','The bottom bar is back to its full height when you open Manna from your Home Screen.','Colored numbers, like calories, protein and minutes, are easier to read in every theme.','If you skip setup, Manna no longer shows a typical adult\'s weight and BMI as if they were yours. Add your details, and your real numbers appear.','Home is calmer in your first days: Your first steps leads, the other buttons stay quiet, and there\'s one streak card until your first workout.','Letters like g and y no longer get cut off in the protein, carbs, fat and water cards.','Card titles sit closer to their own text, so each card reads as one piece.','This list shows the biggest changes first, with the rest one tap away.','Verses use the right quotation marks when someone is speaking inside them.','The tabs in Faith have the same rounded bar as every other page.','The welcome page now has the right number of free credits and themes.','In Themes, the one you\'re using looks selected instead of looking like a button to tap.','The shine on the Pro button and the floating phone on the welcome page play a few times, then rest.','Screen readers hear one state for each choice in Make your schedule, not two.','Timed sets on a workout card read like 3 × 1:30 instead of rounding to whole minutes.','Exercises logged without reps or weight now say 3 sets instead of showing a question mark.','When two friends give kudos, the card names them both.','Weeks with nothing logged in Last 8 weeks say so when you point at them, instead of showing a blank time.','Times in the feed follow your 24-hour time setting.','When you add a title to a workout, Enter takes you to the note, and Ctrl or ⌘ Enter in the note saves it.','On a workout\'s own page, long exercise names wrap so you can read them in full.','Workout titles only underline when you point at them with a mouse, so the underline doesn\'t stay after a tap.','A workout with more than 30 comments says it\'s showing the latest 30.','Cards with more than two comments have a View all comments link that opens the workout.','Short timed sets read like 3 × 0:45, matching longer ones, and never show 1:60.','Feed times always use the same clock style as the rest of Manna.','Recent activities only shows See all when there are more than five.','Challenges in your Trophy case from an earlier year show the year.','On the kudos and comment bar, long words end with … instead of spilling over.','The feed filter says Everyone or Just you, so it isn\'t confused with the You tab.','Screen readers skip the flame on the days together badge.','This week says Nothing logged last week instead of comparing with an empty week.','Clearing a workout\'s title and note says so instead of Saved.','Coach check-ins you send say 1 day and 1 food instead of 1 days and 1 foods.','A workout with one kudos says 1 kudos, not 1 kudo.','This week\'s note reads the same way whether you\'ve logged or not.','Workouts with rows in the name keep the weights icon. Only rowing gets the cardio one.','Feed cards with more than three exercises say how many more there are.','Very long exercise names end with … instead of stopping mid-word.','A workout\'s own page says how many exercises weren\'t shared.','Pace is hidden when it would be over an hour per mile or kilometer.','Minutes on the friends\' leaderboard use commas, like 1,240 min.','Screen readers read streak badges and friends\' streaks without the emoji names.','Screen readers say which days this week counted toward your streak.','Workouts that land near a clock change count on the right day and week.','In This week, a workout with no time logged shows a tick instead of a made-up 10 minutes.','Timed sets with weight, like a weighted plank, show both the time and the weight.','Rides show your average speed.','Walking lunges and farmer\'s walks keep the weights icon instead of the walking one.','The note on a workout shows how many of its 160 characters you\'ve used.','Saving a title and note you didn\'t change says Nothing changed.','If a comment can\'t be posted, it goes back in the box so you don\'t lose it.','The Trophy case says how many more trophies you have past the first 12.','A workout\'s own page lists personal records once instead of twice.','A group\'s join code box shows its hint in normal letters while your code still types in capitals.','A long group name wraps so the invite code and Copy button stay on screen.','Screen readers hear which group the Copy button copies the invite code for.','When two or more friends nudge you, the note names them like @ann, @ben and @cam.','Screen readers skip the waving hand on the nudge note and the flame on group streaks.','Long member names in a group wrap instead of running past the edge.','The Yes, remove button tells screen readers who you\'re removing from the group.','The Devotion tab tells screen readers whether you\'ve read today, instead of reading out a dot or tick.','The Prayer tab tells screen readers how many prayers are still open.','The Yes, leave button tells screen readers which group you\'re leaving.']},
@@ -5734,7 +5734,7 @@ function onbInput(e){
     if(t===o||(t.closest&&t.closest('#onb-body'))){e.preventDefault();ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='275',APPNAME='1.1.50';
+var heroLast='',APPV='276',APPNAME='1.1.50';
 /* APPV is the build number (used for update checks). APPNAME is the version people see. Builds 222 and older were the beta. */
 function vName(n){n=+n;if(String(n)===String(APPV))return APPNAME;for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].v===n&&CHANGES[i].name)return CHANGES[i].name;return n&&n<=222?'Beta '+n:String(n)}
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'||id==='veil'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
@@ -16238,20 +16238,20 @@ html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.fitmode 
 body.fitmode{--in:#2c2c2e;--tile:#1c1c1e}
 </style>
 <style id="v1150">/* ===== 1.1.50: Home's stickers and buttons follow the theme ===== */
-/* --hd dark and --hl light come with the stickers (script below); --hb is the page you are on, in the bar and the sidebar */
-html{--hb:var(--accent);--hbi:var(--accent-ink);--hs:var(--accent-soft)}
-html:is([data-vtheme="devotion"],[data-vtheme="counsel"],[data-vtheme="ink"],[data-vtheme="veil"]){--hs:color-mix(in srgb,var(--accent) 16%,var(--accent-soft))}
-html:is([data-vtheme="paper"],[data-vtheme="ink"]){--hb:#FFC531;--hbi:#15161A}
+/* --x50d dark and --x50l light come with the stickers (script below); --x50b is the page you are on, in the bar and the sidebar */
+html{--x50b:var(--accent);--x50bi:var(--accent-ink);--x50s:var(--accent-soft)}
+html:is([data-vtheme="devotion"],[data-vtheme="counsel"],[data-vtheme="ink"],[data-vtheme="veil"]){--x50s:color-mix(in srgb,var(--accent) 16%,var(--accent-soft))}
+html:is([data-vtheme="paper"],[data-vtheme="ink"]){--x50b:#FFC531;--x50bi:#15161A}
 /* stickers */
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-today .hero::after{background-image:var(--h-loaf,var(--s-loaf))!important}
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-today .actions .action::after{background-image:var(--h-dumb,var(--s-dumb))!important}
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-today .actions .action+.action::after{background-image:var(--h-apple,var(--s-apple))!important}
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-today :is(.stk-fl,.x40fl){background-image:var(--h-flame,var(--s-flame))!important}
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-today .savedempty::before{background-image:var(--h-dumb,var(--s-dumb))!important}
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-today .a05-qempty::before{background-image:var(--h-apple,var(--s-apple))!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-today .hero::after{background-image:var(--x50-loaf,var(--s-loaf))!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-today .actions .action::after{background-image:var(--x50-dumb,var(--s-dumb))!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-today .actions .action+.action::after{background-image:var(--x50-apple,var(--s-apple))!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-today :is(.stk-fl,.x40fl){background-image:var(--x50-flame,var(--s-flame))!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-today .savedempty::before{background-image:var(--x50-dumb,var(--s-dumb))!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-today .a05-qempty::before{background-image:var(--x50-apple,var(--s-apple))!important}
 /* on the colored tiles: the main button is the theme's dark with its light text, the second is white with a hint of the theme */
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-today :is(.hero .tw-acts>.rd,.actions .action .yd-chip,#t-streak .btn.primary){background:var(--hd,#15161A)!important;color:var(--hl,#fff)!important}
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-today :is(.hero .tw-acts>.tw-share,#t-streak :is(.btn:not(.primary),.linkbtn,.seelink,.chip)){background:#fff!important;background:color-mix(in srgb,var(--hl,#fff) 28%,#fff)!important;color:var(--hd,#15161A)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-today :is(.hero .tw-acts>.rd,.actions .action .yd-chip,#t-streak .btn.primary){background:var(--x50d,#15161A)!important;color:var(--x50l,#fff)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-today :is(.hero .tw-acts>.tw-share,#t-streak :is(.btn:not(.primary),.linkbtn,.seelink,.chip)){background:#fff!important;background:color-mix(in srgb,var(--x50l,#fff) 28%,#fff)!important;color:var(--x50d,#15161A)!important}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-today :is(.hero .tw-acts>*,.actions .action .yd-chip){font-weight:600!important}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-today .hero .tw-acts>* :is(svg,span){color:inherit!important}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-today .actions .action .yd-chip{padding:.42rem .85rem!important}
@@ -16259,18 +16259,18 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-today .action
 /* on the cards: the main button is the theme's color, the rest are its soft shade */
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-today :is(.btn,.chip,.seelink,.linkbtn,a.small,.wk2-gbtn){border-radius:99px!important;font-weight:600!important;text-decoration:none!important;opacity:1!important;box-shadow:none!important}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-today :is(.btn,.seelink,.linkbtn):disabled{opacity:.5!important}
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-today :is(.btn:not(.primary),.chip:not([aria-pressed="true"],.on),.seelink,.linkbtn,a.small){background:var(--hs)!important;color:var(--ink)!important}
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-today :is(.btn:not(.primary),.seelink,.linkbtn,a.small):hover{background:color-mix(in srgb,var(--hs) 86%,var(--ink))!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-today :is(.btn:not(.primary),.chip:not([aria-pressed="true"],.on),.seelink,.linkbtn,a.small){background:var(--x50s)!important;color:var(--ink)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-today :is(.btn:not(.primary),.seelink,.linkbtn,a.small):hover{background:color-mix(in srgb,var(--x50s) 86%,var(--ink))!important}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-today .linkbtn{display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:0 1rem!important;margin-left:0!important}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-today .updchip{background:var(--accent)!important;color:var(--accent-ink)!important;border-radius:99px!important;min-height:44px}
 /* Goal sits beside a label: a slimmer pill in the same tap area */
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-today #t-week .wk2-gbtn{background:var(--hs) padding-box!important;border:solid transparent!important;border-width:7px 3px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-today #t-week .wk2-gbtn{background:var(--x50s) padding-box!important;border:solid transparent!important;border-width:7px 3px!important}
 @media (max-width:480px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-today #t-week .wk2-gbtn{padding:0 .15rem!important;justify-content:center!important}}
 /* the round buttons on top, and the page you are on */
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .topl :is(.setfab,.ambtop){background:var(--hs)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .topl :is(.setfab,.ambtop){background:var(--x50s)!important}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .topl :is(.setfab,.ambtop:not(.off)){color:var(--ink)!important}
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) :is(.tabs,.nav) a[aria-current=page]{background:var(--hb)!important;color:var(--hbi)!important}
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) :is(.tabs,.nav) a[aria-current=page] *{color:var(--hbi)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) :is(.tabs,.nav) a[aria-current=page]{background:var(--x50b)!important;color:var(--x50bi)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) :is(.tabs,.nav) a[aria-current=page] *{color:var(--x50bi)!important}
 </style>
 <script>/* 1.1.50: Home stickers drawn in the theme's colors. Stands alone: reads only data-vtheme, so nothing in the app waits for it.
    Each theme: dark (outline, pill), light (text on the pill), main color, second color, fruit, leaf, and flame colors where the main one would look put out. */
@@ -16330,7 +16330,7 @@ flame=st(p(O),p(O,'fill="'+mix(fo,k,.25)+'" stroke="none"')+clip('o',O,'<g trans
 return {loaf:loaf,dumb:dumb,apple:apple,flame:flame}}
 var R0=document.documentElement,last='';
 function set(){var id=R0.getAttribute('data-vtheme')||'paper';if(id===last)return;var c=T[id]||T.paper,s=draw(c),z=R0.style;last=id;
-z.setProperty('--hd',c[0]);z.setProperty('--hl',c[1]);for(var n in s)z.setProperty('--h-'+n,s[n])}
+z.setProperty('--x50d',c[0]);z.setProperty('--x50l',c[1]);for(var n in s)z.setProperty('--x50-'+n,s[n])}
 try{set();new MutationObserver(function(){try{set()}catch(e){}}).observe(R0,{attributes:true,attributeFilter:['data-vtheme']})}catch(e){}
 })();
 </script>
