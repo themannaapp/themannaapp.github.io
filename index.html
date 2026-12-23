@@ -5204,6 +5204,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+ {v:269,name:'1.1.44',d:'Dec 23, 2026',t:'Easier every day',s:['Today\'s plan is now near the top of Home. If you arranged Home yourself, it stays your way','Logged the wrong thing? Tap Undo right after logging food','Your workout streak and your daily streak now have their own names','Bigger tabs and buttons, easier small text, and less repeated on Home']},
  {v:268,name:'1.1.43',d:'Dec 23, 2026',t:'A brighter Manna',s:['A new look: big rounded tiles, bold colors and bigger type','Meet the bread. Stickers now live on Home, Faith, Fitness and Fuel','A new floating tab bar on phones that names the page you are on','Your data, themes and settings are the same as before']},
   {v:267,name:'1.1.42',d:'Dec 22, 2026',t:'A calmer, clearer look',s:['Manna has a flatter new look: open pages with simple lines instead of floating cards, in every color theme.','Paper and Ink have new colors: navy and wheat on cream, or on deep blue.','Tabs, buttons and labels share one style, and small text is easier to read.','On phones the menu sits flat along the bottom of the screen.','The welcome page, first setup, pop-ups and the Pro screen match the new look.','Fixed: the welcome page now says free accounts get 3 credits a day.']},
   {v:266,name:'1.1.41',d:'Dec 21, 2026',t:'Refined social bars and a better workout page',s:['A better workout page with your phone on its side: the exercise on the left, and weight, reps and Log set on the right, all on one screen.','The Swipe right for controls hint no longer covers the top of the exercise card.','Last time\'s sets line up neatly instead of being cut off at the edges, and fade out when there are more to scroll.','The exercise dots are slimmer, so each exercise has more room.','The sets you\'ve logged now sit just above the weight and reps boxes.','Your theme\'s wallpaper dims during a workout, so the timer and card stand out.','The kudos and comment bar on each workout is clearer: who gave kudos sits on its own line, with two even buttons below, Give kudos and Comment, each with its count.','Kudos you give light up in your theme\'s color with a small pop.','Kudos from people Manna can\'t name now say "2 kudos given" instead of "2 kudos gave kudos", and "1 kudo given" reads the same way.','Editing a workout\'s title and note has its own heading, so screen readers announce the pop-up.','Screen readers hear the kudos count on the Give kudos button, like "Give kudos, 3 kudos".','Screen readers hear the comment count on the Comment button, like "Comment, 2 comments".','A long name at the top of a workout\'s page wraps instead of pushing the Close button off the edge.','Very long words in workout titles and notes wrap instead of running past the card.','Long words in comments wrap inside the card.','A long name on your profile in Friends ends with … instead of spilling over.','Feed numbers sit closer together on small phones, so three stats fit on one line.','This week shows the minutes over each day, last week as a faint bar behind, and today\'s letter in a circle. Days still to come stay empty.','Screen readers now hear each day\'s minutes, and last week\'s, in This week.','The Friends tabs show how many unread messages and friend requests you have, keep the tab you picked in view, and fade at the edges when there\'s more to scroll.','Long distances show a comma, like 1,204.5 km.','An exercise with weight but no reps reads "3 sets · 50 lb" instead of "3 × ?".','Last 8 weeks says "0m this week" before your first workout of the week, and screen readers hear each week\'s minutes.','On a workout\'s page, names in kudos read "Ann, Ben and You" with an and before the last one.','Screen readers hear the kudos count on the kudos button of a workout\'s page.','Saving a title and note now works on older workouts too.','Minutes over the This week bars stay short past an hour, like 1h30, so they fit on small phones.','The This week key only shows Last week when last week has workouts.','A long name at the top of a feed card wraps instead of pushing past the edge.']},
@@ -5724,7 +5725,7 @@ function onbInput(e){
     if(t===o||(t.closest&&t.closest('#onb-body'))){e.preventDefault();ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='268',APPNAME='1.1.43';
+var heroLast='',APPV='269',APPNAME='1.1.44';
 /* APPV is the build number (used for update checks). APPNAME is the version people see. Builds 222 and older were the beta. */
 function vName(n){n=+n;if(String(n)===String(APPV))return APPNAME;for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].v===n&&CHANGES[i].name)return CHANGES[i].name;return n&&n<=222?'Beta '+n:String(n)}
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'||id==='veil'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
@@ -6881,7 +6882,7 @@ function fpRender(){
       +(FP.mode!=='preview'&&pi>-1?'<div class="fq fpq-part" role="group" aria-label="How much '+esc(x.name)+'"><button class="btn sm" data-act="fppq" data-id="'+esc(m.k||m.id)+'" data-p="'+pi+'" data-d="-1" aria-label="Less '+esc(x.name)+'"'+(pq<=0?' disabled':'')+'>−</button><span>'+(pq<=0?'Left out':pq===1?'Normal amount':(function(v){var w=Math.floor(v),f=Math.round((v-w)*100),F={25:'¼',50:'½',75:'¾'}[f];var t=F?(w?w:'')+F:String(v);return v<1?t+' portion':'Extra · '+t+' portions'})(Math.round(pq*100)/100))+'</span><button class="btn sm" data-act="fppq" data-id="'+esc(m.k||m.id)+'" data-p="'+pi+'" data-d="1" aria-label="More '+esc(x.name)+'"'+(pq>=5?' disabled':'')+'>+</button></div>':'')
       +targetRings(n,T)+'</div></div>')})});pages=withParts;
   if(todayPg)pages.push(todayPg);
-  card.innerHTML='<div class="row spread"><h3 id="fp-t">'+(FP.mode==='logged'?'Logged '+ms.length+' food'+(ms.length>1?'s':''):esc(ms[0].name))+'</h3><button class="btn sm" data-act="fpclose">Close</button></div>'
+  card.innerHTML='<div class="row spread"><h3 id="fp-t">'+(FP.mode==='logged'?'Logged '+ms.length+' food'+(ms.length>1?'s':''):esc(ms[0].name))+'</h3><span class="row" style="gap:.4rem">'+(FP.mode==='logged'?undoBtn(ms):'')+'<button class="btn sm" data-act="fpclose">Close</button></span></div>'
     +'<div class="swp" id="fp-sw"><div class="swbar" aria-label="Foods"></div><div class="swtrack">'+pages.join('')+'</div></div>';
   swInit($('#fp-sw'));
 }
@@ -7845,7 +7846,7 @@ function renderRecentSaved(z){
     +(L.length?'<div class="wgrid">'+L.map(function(w){return wcardHtml(w)}).join('')+'</div>'
       :G.length?'<p class="small muted savednone">Workouts you save that aren\'t on a schedule show here.</p>'
       :'<div class="small muted savedempty"><span class="bmk">'+BOOKMARK+'</span>Saved workouts appear here. Save one from Templates, or make your own.<div class="row" style="justify-content:center"><button type="button" class="btn sm primary" data-act="wjump" data-k="2">Browse templates</button><button type="button" class="btn sm" data-act="wjump" data-k="1">Make your own</button></div></div>')+GH;
-  if(show&&!L.length&&!G.length&&!S.hist.length){var F=['m1','b1','r6'].map(function(id){return byId[id]}).filter(Boolean);if(F.length)sv.innerHTML+='<div class="stack wfirst"><h4>Good first workouts</h4><p class="small muted">Short, gentle and no equipment needed. Tap one to see every move before you start.</p><div class="wgrid">'+F.map(function(w){return wcardHtml(w)}).join('')+'</div></div>'}
+  if(show&&!L.length&&!G.length&&!S.hist.length){var F=['m1','b1','r6'].map(function(id){return byId[id]}).filter(Boolean);if(F.length)sv.insertAdjacentHTML('afterbegin','<div class="stack wfirst"><h4>Good first workouts</h4><p class="small muted">Short, gentle and no equipment needed. Tap one to see every move before you start.</p><div class="wgrid">'+F.map(function(w){return wcardHtml(w)}).join('')+'</div></div>')}
 }
 function renderWorkouts(){
   if(S.wf.cat!=='all'&&S.wf.cat!=='home'&&S.wf.cat!=='custom'||S.wf.cat==='custom')S.wf.access=accFor(S.wf.cat);
@@ -8933,7 +8934,7 @@ function renderExtras(){
   }
   if(X('macros')&&!S.hideNums){
     var bar=function(n,v,t){var p=Math.min(100,Math.round(v/t*100));return '<div class="mbar"><div class="row spread"><span>'+n+'</span><span class="mono small">'+Math.round(v)+' / '+t+' g</span></div><div class="mtrack"><i style="width:'+p+'%"></i></div></div>'};
-    hm='<div class="card stack"><h3>Macros today</h3>'+(!S.meals.length&&!tot.p&&!tot.c&&!tot.f?'<div class="mac-new"><p>Log a meal and your protein, carbs and fat fill in here.</p><p class="small muted">Your daily targets: <b>'+gfmt(T.protein)+'</b> protein, <b>'+gfmt(T.carb)+'</b> carbs, <b>'+gfmt(T.fat)+'</b> fat.</p><div class="row"><a class="btn sm primary" href="#eat" data-act="logfood" style="text-decoration:none">Log a meal</a></div></div>':macroRings({p:tot.p,c:tot.c,f:tot.f},T,'of')+'<p class="small muted">Carbs and fat are estimates.</p>')+'</div>';
+    if(S.meals.length||tot.p||tot.c||tot.f)hm='<div class="card stack"><h3>Macros today</h3>'+macroRings({p:tot.p,c:tot.c,f:tot.f},T,'of')+'<p class="small muted">Carbs and fat are estimates.</p></div>';
   }
   if(X('check')||X('streak')){
     var items=[['Do a workout',done],['Log a meal',S.meals.length>0]];
@@ -8948,13 +8949,15 @@ function renderExtras(){
   _ci=$('#cl-in');if(_ci&&_cv){_ci.value=_cv;if(_cf)_ci.focus()}
   renderOrder();
 }
+var TORD0=['actions','refl','plan','energy','week','streak','macros','check','strip'];
 var TW=[['plan','Today\'s plan'],['actions','Your day'],['refl','Daily reflection'],['energy','Today\'s progress'],['streak','Workout streak'],['week','This week'],['macros','Macros today'],['check','Checklist'],['strip','Verse strip']];
 function renderOrder(){
   if(S.tord.indexOf('plan')<0)S.tord.unshift('plan');
   if(S.tord.indexOf('streak')<0){var ei=S.tord.indexOf('energy');S.tord.splice(ei<0?0:ei+1,0,'streak')}
   if(S.tord.indexOf('week')<0){var si=S.tord.indexOf('streak');S.tord.splice(si<0?S.tord.length:si+1,0,'week')}
   if(S.style==='cartoon'){S.style='calm';S.homeV=0}
-  if(!S.homeV||S.homeV<179){S.homeV=179;if(S.style!=='cartoon'){var nw=['actions','refl','week','energy','plan','streak','macros','check','strip'];S.tord=nw.concat(S.tord.filter(function(k){return nw.indexOf(k)<0}))}}
+  if(S.homeV>=179&&S.homeV<269){S.homeV=269;if(S.tord.join()==='actions,refl,week,energy,plan,streak,macros,check,strip')S.tord=TORD0.slice()}
+  if(!S.homeV||S.homeV<179){S.homeV=269;if(S.style!=='cartoon'){var nw=TORD0.slice();S.tord=nw.concat(S.tord.filter(function(k){return nw.indexOf(k)<0}))}}
   var ord=S.tord.filter(function(k){return TW.some(function(t){return t[0]===k})});TW.forEach(function(t){if(ord.indexOf(t[0])<0)ord.push(t[0])});S.tord=ord;
   /* Heads-up always sits right before Today's plan, and cannot be moved or hidden: it has to reach you */
   var dom=[];ord.forEach(function(k){if(k==='plan')dom.push('tf');dom.push(k)});if(S.thide&&S.thide.tf)delete S.thide.tf;
@@ -9176,13 +9179,14 @@ function parseText(txt){
   });
   return {hits:hits,miss:miss,near:hits.filter(function(h){return h.guess})};
 }
+function undoBtn(ms){return '<button type="button" class="btn sm" data-act="undolog" data-k="'+ms.map(function(m){return esc(String(m.k||m.id))}).join(',')+'">Undo</button>'}
 function doLog(txt,via){
   var r=parseText(txt),secs=t0?((performance.now()-t0)/1000):null;
-  r.hits.forEach(function(h){S.meals.push(mkMeal(h.f,h.q,via))});
+  var made=r.hits.map(function(h){return mkMeal(h.f,h.q,via)});S.meals=S.meals.concat(made);
   var h='';
   if(r.hits.length){
     var kt=r.hits.reduce(function(a,x){return a+(+x.f.kcal||0)*x.q},0);
-    h+='<div class="note ok"><b>Logged '+r.hits.length+' item'+(r.hits.length>1?'s':'')+' · '+kc(Math.round(kt))+' kcal'+(secs!==null?' in '+secs.toFixed(1)+' s':'')+'.</b><br>'+r.hits.map(function(x){return esc(x.f.name)+(x.q!==1?' ×'+x.q:'')+' <span class="muted">· '+kc(Math.round((+x.f.kcal||0)*x.q))+' kcal</span>'+(x.guess?'<br><small class="muted">Closest match for “'+esc(x.said)+'”</small>':'')}).join('<br>')+'</div>';
+    h+='<div class="note ok"><b>Logged '+r.hits.length+' item'+(r.hits.length>1?'s':'')+' · '+kc(Math.round(kt))+' kcal'+(secs!==null?' in '+secs.toFixed(1)+' s':'')+'.</b><br>'+r.hits.map(function(x){return esc(x.f.name)+(x.q!==1?' ×'+x.q:'')+' <span class="muted">· '+kc(Math.round((+x.f.kcal||0)*x.q))+' kcal</span>'+(x.guess?'<br><small class="muted">Closest match for “'+esc(x.said)+'”</small>':'')}).join('<br>')+'<div class="row" style="margin-top:.6rem">'+undoBtn(made)+'<a class="btn sm" href="#meals" style="text-decoration:none">See today\'s food</a></div></div>';
     if(r.near.length)h+='<p class="small muted" style="margin:.45rem 0 0">Not quite right? Tap '+(r.near.length>1?'those foods':'that food')+' in today\'s meals to change it, or search the food list.</p>';
   }
   if(r.miss.length)h+='<div class="note warn" style="margin-top:.5rem">Couldn\'t match: '+r.miss.map(esc).join(', ')+'. Try Search the food list, under More ways to log.</div>';
@@ -9215,7 +9219,7 @@ var ACT={
   wtotal:function(){S.wedit=!S.wedit;if(S.wedit)setTimeout(function(){var e=$('#wo-set');if(e){e.focus();e.select()}},50)},
   wtsave:function(){var e=$('#wo-set'),v=e?parseFloat(e.value):NaN,ml=wMl();if(ml)v=v/29.5735;if(!isFinite(v)||v<0){toast(ml?'Enter a total in mL, 0 or more.':'Enter a total in oz, 0 or more.');return}if(v>676.3){toast(ml?'Enter a total of 20,000 mL or less.':'Enter a total of 676 oz or less.',{kind:'warn'});return}S.water={d:todayStamp(),n:Math.round(v*100)/100};S.wedit=false},
   tedit:function(){S.tedit=!S.tedit},
-  treset:function(){S.tord=['actions','refl','week','energy','plan','streak','macros','check','strip'];S.thide={};S.hsLast=''},
+  treset:function(){S.tord=TORD0.slice();S.thide={};S.hsLast=''},
   thide:function(b){S.thide[b.dataset.id]=!S.thide[b.dataset.id];S.hsLast=b.dataset.id},
   tmove:function(b){var o=S.tord,i=o.indexOf(b.dataset.id),j=i+(+b.dataset.d);if(i<0||j<0||j>=o.length)return;var t=o[i];o[i]=o[j];o[j]=t;S.hsLast=b.dataset.id},
   xall:function(b){XP.forEach(function(x){S.xp[x[0]]=b.dataset.k==='on'})},
@@ -9419,6 +9423,9 @@ var ACT={
   mday:function(b){var d=b.dataset.d||'';S.mday=d===todayStamp()?'':d},
   daydel:function(b){var d=S.mday,L=S.dayLogs&&S.dayLogs[d];if(!L)return;var id=b.dataset.id,gone=L.filter(function(m){return String(m.k||m.id)===id})[0];S.dayLogs[d]=L.filter(function(m){return String(m.k||m.id)!==id});foodDaySaveFor(d,S.dayLogs[d]);if(gone)toast('Removed '+gone.name+' from '+dayName(d)+'.')},
   daycopy:function(b){var m=fpFind(b.dataset.id);if(!m)return;var c=JSON.parse(JSON.stringify(m));c.id=uid++;c.k=Date.now().toString(36)+Math.random().toString(36).slice(2,7);c.t=nowTime();S.meals.push(c);toast('Added '+m.name+' to today.')},
+  undolog:function(b){var ks=b.dataset.k.split(','),hit=function(m){return ks.indexOf(String(m.k||m.id))>-1},gone=S.meals.filter(hit);$('#l-res').innerHTML='';if(!gone.length)return;
+    S.meals=S.meals.filter(function(m){return !hit(m)});if(b.closest('.modal'))ACT.fpclose();
+    toast('Removed '+(gone.length>1?gone.length+' foods':gone[0].name)+'.',{action:{label:'Put back',fn:function(){S.meals=S.meals.concat(gone);refresh();prefSave()}}})},
   delmeal:function(b){var id=b.dataset.id,gone=S.meals.filter(function(m){return String(m.k||m.id)===id||String(m.id)===id})[0];S.meals=S.meals.filter(function(m){return String(m.k||m.id)!==id&&String(m.id)!==id});if(gone){var at=S.meals.length;toast('Removed '+gone.name+'.',{action:{label:'Undo',fn:function(){S.meals.push(gone);refresh();prefSave();toast('Put back '+gone.name+'.',{kind:'ok'})}}})}},
   mealinfo:function(b){var m=fpFind(b.dataset.id);if(m)fpOpen([m],'view')},
   fpclose:function(){modalHide($('#fp'))},
@@ -11222,7 +11229,7 @@ function streakHtml(sfx){
   var rT=!today&&restDay(now);if(rT)msg=n?'Rest day today. Your '+plu(n,'day')+' streak is safe.':'Rest day today. Enjoy it.';
   var sNew=sfx==='t'&&!n&&!S.hist.some(function(h){return !h.sample});if(sNew)msg='One workout starts your streak. Even 10 minutes counts.';
   var rBtn=(!today&&!sNew&&rT!=='plan')?'<button type="button" class="linkbtn stk-rest" data-act="restday">'+(rT==='own'?'Undo rest day':'Take a rest day')+'</button>':'';
-  return '<div class="stk-top"><div class="stk-fl'+(n?'':' off')+'">'+FLAME.replace(/\b(flo|fli|flm)\b/g,'$1'+(sfx||''))+'</div><div><div class="stk-n">'+(sNew?'<span class="stk-none">No streak yet</span>':'<b>'+n+'</b><span>day streak</span>')+'</div><p class="small muted stk-msg">'+msg+'</p>'+(sNew?'<a class="btn sm primary stk-go" href="#workouts" style="text-decoration:none">Find a workout</a>':'')+rBtn+'</div></div><div class="stk-wk" aria-label="This week">'+wk+'</div>';
+  return '<div class="stk-top"><div class="stk-fl'+(n?'':' off')+'">'+FLAME.replace(/\b(flo|fli|flm)\b/g,'$1'+(sfx||''))+'</div><div><div class="stk-n">'+(sNew?'<span class="stk-none">No workout streak yet</span>':'<b>'+n+'</b><span>day workout streak</span>')+'</div><p class="small muted stk-msg">'+msg+'</p>'+rBtn+'</div></div><div class="stk-wk" aria-label="This week">'+wk+'</div>';
 }
 function renderStreaks(){
   var on=X('streak'),n=streakDays();
@@ -12244,7 +12251,7 @@ function x40streakHtml(){var o=x40st(),n=x40streak(),t=x40active(todayStamp()),n
   if(o.badges.length)h+='<div class="x40bdg">'+o.badges.slice().sort(function(a,b){return a-b}).map(function(m){return '<span class="chip" title="'+esc(X40BN[m]||'')+'">🏅 '+m+'</span>'}).join('')+'</div>';
   var fs=x40friendStreaks().filter(function(f){return f.n>0}).slice(0,3);
   if(fs.length)h+='<p class="small" style="margin:0"><b>With friends:</b> '+fs.map(function(f){return esc(f.nm)+' 🔥 '+f.n}).join(' · ')+'</p>';
-  return '<div class="row spread"><h3 style="margin:0">Your streak</h3></div>'+h}
+  return '<div class="row spread"><h3 style="margin:0">Daily streak</h3></div>'+h}
 
 /* ---------- 2. Friend streaks: days in a row you both showed up ---------- */
 function x40fdays(f){var o={};try{(Array.isArray(f.days)?f.days:[]).forEach(function(d){o[d]=1});(f.workouts||[]).forEach(function(w){if(w&&w.ts)o[dk(w.ts)]=1});if(f.meals&&f.meals.d&&f.meals.items&&f.meals.items.length)o[f.meals.d]=1}catch(e){}return o}
@@ -16021,6 +16028,23 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .gt-card>:first-chi
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #land .ld-pill span{background:none!important}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #onb .onb-rail{background-position:center bottom 62px,0 0!important}
 @media (max-width:480px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-week .wk2-l{font-size:.8rem!important;overflow:visible!important;text-overflow:clip!important}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-week .wk2-gbtn{font-size:.8rem!important}}
+
+/* easier to tap, easier to read */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) :is(.subnav a,.sctabs .sctab,main .swbar .swdot,main .seg button,main .seelink,.hero .tw-acts>*,main .chip,main a.small){min-height:44px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .btn.sm{min-height:44px!important;min-width:44px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main :is([hidden],.vh-only,.vis-hide){min-height:0!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main [hidden]{display:none!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) :is(.wk2-dl,.stk-d,.badge,.tw-tr,.wk2-key span,.gt-top,.gt-card span,.gt-rl,.x40wk span,.eyebrow,.vs-tag){font-size:12px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .gt-card :is(.gt-top,span){white-space:normal!important;overflow:visible!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-macros:empty{display:none!important}
+/* notices sit on top of the page, so they are solid */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .mtoast{background:#15161A!important;color:#fff!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .mtoast :is(b,.mt-m,.mt-s){color:#fff!important;opacity:1!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .mtoast .mt-act{background:#FFC531!important;color:#15161A!important;min-height:44px!important}
+@media (max-width:899px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) :is(#v-workouts,#v-schedule,#v-history,#v-stats,#v-eat,#v-drink,#v-meals,#v-foods)>.vh{margin:0 0 -8px!important}}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .linkbtn{min-height:44px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .wk2-gic{min-height:44px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-schedule b,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-history span,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-stats span{font-size:max(12px,1em)}
 </style>
 <style id="v1131">/* 1.1.31: every style is read, so the Pro welcome can show */
 :root{--pi-ok:1}
