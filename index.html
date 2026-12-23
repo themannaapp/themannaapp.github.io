@@ -5204,6 +5204,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+ {v:271,name:'1.1.46',d:'Dec 23, 2026',t:'Smarter loading motion',s:['Skeleton lines and typing text now sweep once with a smooth ease instead of a linear slide','Reduced motion and the lite mode get static loading states']},
  {v:270,name:'1.1.45',d:'Dec 23, 2026',t:'Full-screen workouts on your side',s:['Turn your phone sideways during a workout: the exercise, weight, reps and Log set now fill the whole screen, with nothing covered by the tab bar','Freestyle timer, rest and workout controls fit the screen on its side too','Before you start is compact on its side: a two-column setup list with Start workout always in view']},
  {v:269,name:'1.1.44',d:'Dec 23, 2026',t:'Easier every day',s:['Today\'s plan is now near the top of Home. If you arranged Home yourself, it stays your way','Logged the wrong thing? Tap Undo right after logging food','Your workout streak and your daily streak now have their own names','Bigger tabs and buttons, easier small text, and less repeated on Home']},
  {v:268,name:'1.1.43',d:'Dec 23, 2026',t:'A brighter Manna',s:['A new look: big rounded tiles, bold colors and bigger type','Meet the bread. Stickers now live on Home, Faith, Fitness and Fuel','A new floating tab bar on phones that names the page you are on','Your data, themes and settings are the same as before']},
@@ -5726,7 +5727,7 @@ function onbInput(e){
     if(t===o||(t.closest&&t.closest('#onb-body'))){e.preventDefault();ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='270',APPNAME='1.1.45';
+var heroLast='',APPV='271',APPNAME='1.1.46';
 /* APPV is the build number (used for update checks). APPNAME is the version people see. Builds 222 and older were the beta. */
 function vName(n){n=+n;if(String(n)===String(APPV))return APPNAME;for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].v===n&&CHANGES[i].name)return CHANGES[i].name;return n&&n<=222?'Beta '+n:String(n)}
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'||id==='veil'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
@@ -16125,4 +16126,18 @@ html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(.fit
   html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(.fitmode):has(#v-session:not([hidden])) #v-session .card.stack>.ex{padding:.2rem 0!important}
   html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(.fitmode):has(#v-session:not([hidden])) #v-session .card.stack .setform input[type=number]{height:1.9rem!important;width:3.1rem!important}
 }
+</style>
+<style id="v1143ld">
+/* ===== 1.1.45: refined loading motion (ui-ux-pro-max: subtle sine sweep, reduced-motion static) ===== */
+/* Skeleton shimmer lines sweep once per cycle with ease-in-out instead of a linear slide */
+.frsk i{animation:frskshimmer 1.4s ease-in-out infinite}
+.pol-skel i{animation:frskshimmer 1.4s ease-in-out infinite}
+@keyframes frskshimmer{0%{background-position:0% 0}50%{background-position:100% 0}100%{background-position:0% 0}}
+/* Coach typing text uses the same sweep */
+#coach .cb-typing.lbl span,html body:not(#_) #coach .cb-typing.lbl span{animation:frskshimmer 1.6s ease-in-out infinite}
+/* Lite / reduced motion: static skeleton lines, no shimmer anywhere */
+html.rm .frsk i,html.rm .pol-skel i,html.rm #coach .cb-typing.lbl span,.frsk i,.pol-skel i,#coach .cb-typing.lbl span{animation:none}
+@media (prefers-reduced-motion:reduce){.frsk i,.pol-skel i,#coach .cb-typing.lbl span{animation:none}}
+/* Image fade-in: smoother settle per the plugin motion catalog */
+html:not(.rm) img.pol-load{transition:opacity .5s cubic-bezier(.2,.8,.2,1)}
 </style>
