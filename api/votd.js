@@ -68,7 +68,7 @@ async function tryPage(url, want, tries) {
     const shown = d[3] + '-' + String(MONTHS.indexOf(d[1].toLowerCase()) + 1).padStart(2, '0') + '-' + String(d[2]).padStart(2, '0');
     const off = Math.abs(Date.parse(shown + 'T12:00:00Z') - Date.parse(want + 'T12:00:00Z')) / 864e5;
     // A nearby but different day means YouVersion ignored the day we asked for, so the verse would be wrong.
-    if (off >= 1 && off <= 3) { tries.push(url.replace('https://www.bible.com', '') + ' showed ' + shown); return null; }
+    if (off >= 1) { tries.push(url.replace('https://www.bible.com', '') + ' showed ' + shown); return null; }
   }
   return ref;
 }

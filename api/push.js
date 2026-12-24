@@ -279,9 +279,16 @@ function extraJobs(pr, now) {
 // Called every few minutes. Sends each reminder that is due for each phone, once a day.
 // Safe to call any number of times: each reminder is claimed in the database before it is sent.
 async function tick(env, v, res) {
-  const r = await rest(env, 'push_subs?select=endpoint,sub,prefs,last,tz&limit=5000');
-  if (!r.ok) return res.status(503).json({ ok: false, code: 'db' });
-  const rows = await r.json();
+  // Read every phone in pages of 1000 (the database answers at most 1000 rows at once), in endpoint order so pages never overlap.
+  const rows = [];
+  for (let off = 0; off < 100000; off += 1000) {
+    const r = await rest(env, 'push_subs?select=endpoint,sub,prefs,last,tz&order=endpoint.asc&limit=1000&offset=' + off);
+    if (!r.ok) return res.status(503).json({ ok: false, code: 'db' });
+    const page = await r.json().catch(() => null);
+    if (!Array.isArray(page)) return res.status(503).json({ ok: false, code: 'db' });
+    rows.push(...page);
+    if (page.length < 1000) break;
+  }
   const jobs = [];
   for (const row of rows) {
     const pr = row.prefs || {}, last = row.last || {}, now = localNow(row.tz);

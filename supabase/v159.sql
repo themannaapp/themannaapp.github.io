@@ -42,4 +42,4 @@ alter table public.push_subs add column if not exists last  jsonb not null defau
 create extension if not exists pg_cron;
 create extension if not exists pg_net;
 select cron.schedule('manna-reminders', '*/5 * * * *',
-  $$select net.http_get('https://manna-beta-five.vercel.app/api/push?run=tick')$$);
+  $$select net.http_get('https://themannaapp.vercel.app/api/push?run=tick')$$);
