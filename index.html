@@ -2492,6 +2492,22 @@ button[data-sure="1"]{background:#E5484D!important;color:#fff!important;border-c
 #coach .cb-ai{align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:6px}
 #coach .cb-me{align-self:flex-end;background:var(--accent);color:var(--accent-ink);border:0;border-bottom-right-radius:6px}
 #coach .cb-err{border-color:color-mix(in srgb,#E5484D 45%,var(--line))}
+/* Version 278: running routes in Coach: a small map, distance, time and a Maps link for each loop */
+#coach .rt-wrap{align-self:flex-start;display:flex;flex-direction:column;gap:.5rem;max-width:86%;margin-top:-.15rem}
+#coach .rt-card{display:flex;flex-direction:column;gap:.4rem;padding:.6rem .65rem .55rem;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink)}
+#coach .rt-hd{display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap}
+#coach .rt-opt{font-size:.72rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+#coach .rt-len{font-weight:600;font-size:.98rem}
+#coach .rt-min{font-size:.82rem;color:var(--muted);margin-left:auto}
+#coach .rt-map{display:block;width:100%;height:auto;max-height:170px;color:var(--accent);background:color-mix(in srgb,var(--accent) 6%,var(--surface));border-radius:12px}
+#coach .rt-st{fill:var(--accent);stroke:var(--surface);stroke-width:2}
+#coach .rt-via{margin:0;font-size:.8rem;color:var(--muted);overflow-wrap:anywhere}
+#coach .rt-open{align-self:flex-start;display:inline-flex;align-items:center;padding:.42rem .8rem;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:999px;background:var(--surface);color:var(--accent);font-size:.84rem;font-weight:600;text-decoration:none}
+#coach .rt-open:hover{background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
+#coach .rt-open:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#coach .rt-attr{margin:.1rem .15rem 0;font-size:.7rem;line-height:1.35;color:var(--muted)}
+#coach .rt-attr a{color:inherit;text-decoration:underline}
+@media (max-width:560px){#coach .rt-wrap{max-width:94%}}
 #coach .co-chips{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:.4rem;scrollbar-width:none;padding-bottom:.1rem}
 #coach .co-chips:empty{display:none}
 #coach .co-chips .chip{flex:none;font-size:.82rem}
@@ -5209,6 +5225,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+  {v:278,name:'1.1.52',d:'Dec 24, 2026',t:'Running routes near you',s:['Ask Coach for a running route by distance, like "5k route near me", and it finds loops that start near you.','Each route shows its distance, an easy-pace time, a small map and the streets or paths it uses.','Tap Open in Google Maps to follow the loop with walking directions.','Ask for another route, or a shorter or longer one, right in the chat.','Routes use free OpenStreetMap map data. Your location is only used to make the route.']},
   {v:277,name:'1.1.51',d:'Dec 23, 2026',t:'Steadier days and a cleaner offline app',s:['Day labels, weekly recaps and food trends stay on the right day when the clocks change for daylight saving.','Your food favorites no longer mix with your fasting list, so the star button and the Favorites filter work again.','Reminders reach every phone again, including phones past the first thousand.','The app saves itself for offline use more reliably, and opening the privacy page no longer replaces the saved app.','The app can turn to landscape, and the browser tab says Manna again.']},
   {v:276,name:'1.1.50',d:'Dec 23, 2026',t:'Home in your colors',s:['The bread, dumbbell, apple and streak flame on Home are redrawn, and their colors follow your theme.','Every button on Home has the same rounded shape, in your theme\'s colors.','The round buttons at the top and the marker for the page you\'re on match your theme too.']},
   {v:274,name:'1.1.49',d:'Dec 23, 2026',t:'A new yellow and black logo',s:['Manna\'s icon is a black loaf on yellow now, in your browser tab, on your Home Screen and when you share a link.','The tab icon stays the same in every theme.','If Manna is already on your Home Screen, that icon may stay green. Everything in it works the same.']},
@@ -5737,7 +5754,7 @@ function onbInput(e){
     if(t===o||(t.closest&&t.closest('#onb-body'))){e.preventDefault();ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='277',APPNAME='1.1.51';
+var heroLast='',APPV='278',APPNAME='1.1.52';
 /* APPV is the build number (used for update checks). APPNAME is the version people see. Builds 222 and older were the beta. */
 function vName(n){n=+n;if(String(n)===String(APPV))return APPNAME;for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].v===n&&CHANGES[i].name)return CHANGES[i].name;return n&&n<=222?'Beta '+n:String(n)}
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'||id==='veil'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
@@ -10453,7 +10470,7 @@ Object.assign(ACT,{
   wkrcoach:function(){modalHide($('#wkr'));var w=wkrData();setTimeout(function(){coachOpen('Here\'s my week: '+plu(w.n,'workout')+', '+w.mins+' active minutes'+(focusOn('food')?', food logged on '+w.food+' of 7 days, average protein '+w.prot+' g':'')+'. Help me plan next week with 3 simple goals.')},250)}
 });
 /* ---------- Coach: chat with AI about workouts, food and faith (Version 178) ---------- */
-var CO_CHIPS=['What should I train today?','Ideas for a high-protein dinner','Help me plan my week','A verse for when I\'m tired'];
+var CO_CHIPS=['What should I train today?','Ideas for a high-protein dinner','Help me plan my week','A verse for when I\'m tired','Make me a 5k route near me'];
 var CO_MANNA=['Plan today\'s workout','Ideas for a high-protein meal','A verse for today'],CO_OFF=/\b(python|java(script)?|code|coding|program(ming)?|math|algebra|calculus|equation|homework|essay|poem|trivia|riddle|joke)\b/i;
 function coChipFix(ch,M){ch=(ch||[]).slice(0,3);var said=(M||[]).slice(-6).map(function(m){return String(m.t||'')}).join(' ');
   var last=(M||[]).filter(function(m){return m.r==='me'}).slice(-1)[0],bye=last&&/^\s*(thanks?|thank you|thx|ty|ok(ay)?|cool|great|nice|got it|bye|goodbye|perfect|awesome|amen)\b[\s!.,a-z]{0,24}$/i.test(String(last.t||''));
@@ -10485,6 +10502,7 @@ function coPrompt(att){var c=coCur(),all=(c.msgs||[]).filter(function(m){return 
     'Sound like a warm, sharp friend: plain words, honest, specific. Match the length to the question: a line or two for quick ones, fuller answers with short lists or steps when the question needs depth. Use **bold** sparingly and - for list items. Stay under about 600 words unless they ask for more.',
     att.length?'The person attached '+att.map(function(a){return 'a '+({image:'photo',audio:'voice or audio recording',pdf:'PDF',text:'text file'}[a.kind]||'file')+' ("'+String(a.name).slice(0,60)+'")'}).join(', ')+' to their last message. Look at every attachment carefully and base your answer on what is actually in it; mention specific details. If something can\'t be made out, say so instead of guessing.':'',
     'If the question is unclear, ask one short question back. If you are not sure of a fact, say so.',
+    'You can\'t see their location or plan streets. If they ask for a running route near them, tell them to ask for one by distance, like "5k route near me", and the app will map it. Never make up street names or directions.',
     'Faith: you can share a fitting Bible verse (Berean Standard Bible wording, with the reference) when it helps or when asked, without preaching.'+(S.faithPrompts!==true?' They turned faith prompts off: only bring up the Bible if they ask.':''),
     'Safety: never diagnose or give medicine doses; suggest a doctor for pain, injury, illness or anything worrying. Never push extreme diets, very low calories, fasting for weight loss or exercising through sharp pain. Never shame food or bodies.'+(S.hideNums?' This person hides food numbers: don\'t mention calories or grams.':'')+(S.age>0&&S.age<18?' This person is under 18: never suggest weight loss, calorie cutting or body changes; suggest they talk with a parent or doctor about health worries.':''),
     'If someone talks about hurting themselves or being in crisis, answer with care and urge them to call or text 988 (US) or their local emergency number right away.',
@@ -10527,10 +10545,10 @@ function coAttRender(){var A=$('#co-atts');if(!A)return;var L=S.coAtt||[];A.inne
   var sb=$('#co-send'),i=$('#co-in');if(sb)sb.disabled=!!S.coachBusy;if(i)i.placeholder=L.length?'Ask about '+(L.length>1?'these':'this')+'…':'Ask your coach…'}
 function coachRender(){var L=$('#co-list');if(!L)return;var cM=document.getElementById('coach');if(cM)cM.classList.toggle('co-busy',!!S.coachBusy);var c=coCur(),M=c.msgs,h='',nm=(S.name&&S.name!=='Friend')?S.name:'';
   var empty=!M.length;
-  if(empty)h+='<div class="co-hello"><span class="co-av big noemi" aria-hidden="true">'+(($('.co-head .co-av')||{}).innerHTML||'')+'</span><h4>Hi'+(nm?' '+esc(nm):'')+', how can I help?</h4><p class="small muted">Ask me anything: training, food, faith, school, writing or life. I remember what matters between chats. Add a photo, file or voice note with <b>+</b>.</p><div class="co-sugg">'+CO_CHIPS.map(function(q,i){return '<button type="button" class="co-sg" data-act="coachchip" data-q="'+esc(q)+'"><span class="co-sgi">'+['🏋️','🍽️','🗓️','📖'][i%4]+'</span><span>'+esc(q)+'</span><span class="co-sga" aria-hidden="true">›</span></button>'}).join('')+'</div></div>';
+  if(empty)h+='<div class="co-hello"><span class="co-av big noemi" aria-hidden="true">'+(($('.co-head .co-av')||{}).innerHTML||'')+'</span><h4>Hi'+(nm?' '+esc(nm):'')+', how can I help?</h4><p class="small muted">Ask me anything: training, food, faith, school, writing or life. Ask for a running route near you by distance, like 5k route near me. I remember what matters between chats. Add a photo, file or voice note with <b>+</b>.</p><div class="co-sugg">'+CO_CHIPS.map(function(q,i){return '<button type="button" class="co-sg" data-act="coachchip" data-q="'+esc(q)+'"><span class="co-sgi">'+['🏋️','🍽️','🗓️','📖','🏃'][i%5]+'</span><span>'+esc(q)+'</span><span class="co-sga" aria-hidden="true">›</span></button>'}).join('')+'</div></div>';
   M.forEach(function(m){var at=m.att&&m.att.length?'<div class="co-mat">'+m.att.map(function(a){return coAttHtml(a,false)}).join('')+'</div>':'';
     if(m.r==='me')h+='<div class="co-me">'+at+(m.t?'<div class="cb cb-me"><p>'+esc(m.t).replace(/\n/g,'<br>')+'</p></div>':'')+'</div>';
-    else h+='<div class="cb cb-ai'+(m.err?' cb-err':'')+'">'+coFmt(m.t)+'</div>'});
+    else h+='<div class="cb cb-ai'+(m.err?' cb-err':'')+'">'+coFmt(m.t)+'</div>'+rtHtml(m)});
   if(S.coachBusy===c.id){var lm=M.filter(function(m){return m.r==='me'}).slice(-1)[0],ks=lm&&lm.att?lm.att.map(function(x){return x.k}):[],lbl=ks.indexOf('audio')>-1?'Listening to your recording':ks.indexOf('image')>-1?'Looking at your photo'+(ks.filter(function(k){return k==='image'}).length>1?'s':''):ks.indexOf('pdf')>-1||ks.indexOf('text')>-1?'Reading your file':'';
     h+='<div class="cb cb-ai cb-typing'+(lbl?' lbl':'')+'" role="status" aria-label="'+(lbl||'Coach is typing')+'">'+(lbl?'<span>'+lbl+'</span>':'')+'<i></i><i></i><i></i></div>'}
   L.innerHTML=h;var last=M.slice(-1)[0],ch=S.coachBusy?[]:(last&&last.r==='ai'&&!last.err&&last.chips&&last.chips.length?coChipFix(last.chips,M):[]);
@@ -10539,7 +10557,9 @@ function coachRender(){var L=$('#co-list');if(!L)return;var cM=document.getEleme
   requestAnimationFrame(function(){L.scrollTop=L.scrollHeight})}
 function coachSend(text){text=String(text||'').trim().slice(0,4000);var att=(S.coAtt||[]).slice();if((!text&&!att.length)||S.coachBusy)return;
   var c=coCur();if(!text)text='';
+  var rt=!att.length?rtAsk(text,c):null; /* v278: a running route request goes to the route planner, not the AI */
   c.msgs.push({r:'me',t:text,att:att.length?att.map(function(a){return {k:a.kind,n:a.name,th:a.thumb||''}}):undefined,at:Date.now()});c.at=Date.now();if(!c.title)c.title=coAutoTitle(c.msgs);
+  if(rt){coRouteSend(c,rt);return}
   S.coAtt=[];S.coachBusy=c.id;var inp=$('#co-in');if(inp){inp.value='';inp.style.height=''}coachRender();prefSave();
   var t0=Date.now(),img=null,files=[];att.forEach(function(a){if(a.kind==='image'&&!img&&a.blob)img=a.blob;else files.push(a.url)});
   var P=coPrompt(att),pr=P.text;
@@ -10549,7 +10569,121 @@ function coachSend(text){text=String(text||'').trim().slice(0,4000);var att=(S.c
     c.msgs.push({r:'ai',t:rep.slice(0,6000),chips:(Array.isArray(r.chips)?r.chips:[]).slice(0,3).map(function(x){return String(x).slice(0,60)}).filter(Boolean),at:Date.now()});
     try{aiLogAdd('coach',true,att.length?att.map(function(a){return a.kind}).join('+'):'',Date.now()-t0)}catch(e){}
   }).catch(function(e){c.msgs.push({r:'ai',t:aiErr(e&&e.code),err:1,at:Date.now()});if(att.length&&!(S.coAtt||[]).length)S.coAtt=att;try{aiLogAdd('coach',false,e&&e.code,Date.now()-t0)}catch(x){}})
-  .then(function(){var cut=Math.max(0,c.msgs.length-60),k=c.msgs.slice(cut);c.msgs.length=0;Array.prototype.push.apply(c.msgs,k);if(cut&&c.sumN)c.sumN=Math.max(0,c.sumN-cut);c.at=Date.now();S.coachBusy=false;coChats().sort(function(x,y){return (y.at||0)-(x.at||0)});S.chats=S.chats.slice(0,30);S.chats.forEach(function(ch,ci){if(ci>=5)ch.msgs.forEach(function(m){if(m.att)m.att.forEach(function(x){if(x.th)x.th=''})})});coachRender();prefSave();try{sfxPop&&sfxPop('more')}catch(e){}})}
+  .then(function(){coFinish(c)})}
+/* ---------- Version 278: running routes near you, by distance ---------- */
+var RT_MAX=50000,RT_RANGE='0.2 to 31 miles (0.3 to 50 km)';
+function rtUnit(){return S.units==='lb'?'mi':'km'}
+function rtDist(m,u){if(!(m>0))return '';var x=Math.round((u==='mi'?m/1609.344:m/1000)*100)/100;return x+' '+(u==='mi'?'mi':'km')}
+function rtMins(sec){var n=Math.max(1,Math.round((sec||0)/60));if(n<60)return n+' min';var h=Math.floor(n/60),r=n%60;return h+' h'+(r?' '+r+' min':'')}
+function rtErr(code){
+  if(code==='locno')return 'I need your location to find a loop near you. Allow location access for Manna in your browser, then ask me again.';
+  if(code==='noloc')return 'This browser can\'t share your location, so I can\'t make a route near you here.';
+  if(code==='locfail')return 'I couldn\'t get your location just now. Check that location services are on, then try again.';
+  if(code==='no_route')return 'I couldn\'t find a loop of that distance near you. Try a shorter or longer distance.';
+  if(code==='bad_distance')return 'I can plan loops from '+RT_RANGE+'.';
+  if(code==='bad_place')return 'I couldn\'t use that location. Try again in a moment.';
+  if(code==='rate_limited')return 'You have reached today\'s limit for routes. Try again tomorrow.';
+  return aiErr(code);
+}
+function rtParseDist(t){
+  if(/\bhalf[\s-]+marathon\b/.test(t))return {m:21097,u:rtUnit()};
+  if(/\bmarathon\b/.test(t))return {m:42195,u:rtUnit()};
+  var k=t.match(/(\d+(?:\.\d+)?)[\s-]*(?:k|kms?|km|kilometers?|kilometres?)\b/);
+  if(k)return {m:Math.round(parseFloat(k[1])*1000),u:'km'};
+  var mi=t.match(/(\d+(?:\.\d+)?)[\s-]*(?:mi|mile|miles)\b/);
+  if(mi)return {m:Math.round(parseFloat(mi[1])*1609.344),u:'mi'};
+  var mt=t.match(/(\d+(?:\.\d+)?)[\s-]*(?:m|meters?|metres?)\b/);
+  if(mt)return {m:Math.round(parseFloat(mt[1])),u:'km'};
+  return null;
+}
+function rtBase(dist,v){
+  if(!(dist.m>=300)||dist.m>RT_MAX)return {oob:true,u:dist.u};
+  return {m:dist.m,u:dist.u,v:v||0};
+}
+function rtAsk(text,c){
+  var t=String(text||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(!t)return null;
+  var routeW=/\b(route|routes|loop|loops|circuit|trail|path|paths|course)\b/.test(t);
+  var runW=/\b(run|runs|running|jog|jogs|jogging|runner|walk|walking|half marathon|marathon)\b/.test(t);
+  var nearW=/\b(near me|nearby|near by|near my|around me|around here|close to me|my area|my location|my neighbourhood|my neighborhood|where i am|from here|from my (home|house|place|location|flat|apartment)|at my (home|house|place|location))\b/.test(t);
+  var dist=rtParseDist(t);
+  if(c&&c.rt&&/\b(another|different|other|more|shorter|longer|further|next|one more)\b/.test(t)&&(routeW||runW||nearW||/\b(it|one|option)\b/.test(t))){
+    var b=c.rt;
+    if(dist)return rtBase(dist,0);
+    if(/\b(shorter|short|less|smaller)\b/.test(t))return rtBase({m:Math.max(300,Math.round(b.m*0.75)),u:b.u},b.v+1);
+    if(/\b(longer|long|further|farther|bigger)\b/.test(t))return rtBase({m:Math.min(RT_MAX,Math.round(b.m*1.3)),u:b.u},b.v+1);
+    return {m:b.m,u:b.u,v:b.v+2};
+  }
+  /* a how-to or general question with no place or distance goes to Coach, not the route planner */
+  if(!dist&&!nearW&&/^(how (do|can|should|would|to)|what('s| is|are)|why|is it|does)\b/.test(t))return null;
+  /* "should I run 5k near my house?" is a question for Coach, not an order for a route */
+  if(/^(should (i|we)|do (i|we)|can i|may i|am i)\b/.test(t)&&!/\b(make|give|find|plan|show|create|suggest|route|routes|loop|loops|get|please|pls)\b/.test(t))return null;
+  if(routeW&&/\b(another|different|other)\b/.test(t)&&!dist)return {need:true};
+  var askW=/\b(make|give|plan|find|show|suggest|need|want|get|create|build|map|pick|send|any|can|could|would|please|where|route|routes|loop|loops)\b/.test(t)||/\?\s*$/.test(t);
+  if(!((routeW&&(runW||nearW||dist))||(runW&&nearW)||(nearW&&dist&&askW)))return null;
+  if(!dist)return {need:true};
+  return rtBase(dist,0);
+}
+function rtLoc(){return new Promise(function(ok,no){
+  if(!navigator.geolocation||!navigator.geolocation.getCurrentPosition)return no({code:'noloc'});
+  navigator.geolocation.getCurrentPosition(function(p){ok({lat:p.coords.latitude,lon:p.coords.longitude})},function(e){no({code:e&&(e.code===1||e.code===e.PERMISSION_DENIED)?'locno':'locfail'})},{enableHighAccuracy:false,timeout:12000,maximumAge:300000});
+})}
+function rtGet(pos,m,v){
+  var u=API+'/api/routes?lat='+pos.lat.toFixed(5)+'&lon='+pos.lon.toFixed(5)+'&d='+Math.round(m)+'&v='+Math.max(0,Math.min(11,v|0));
+  return fetch(u,{headers:{accept:'application/json'}}).then(function(r){return r.json().catch(function(){return {ok:false,code:'failed'}})},function(){throw {code:'offline'}}).then(function(j){if(!j||!j.ok)throw {code:(j&&j.code)||'failed'};return j.routes||[]});
+}
+function rtMaps(r){
+  if(!r||!r.st||!r.en)return '';
+  var ll=function(p){return Number(p[0]).toFixed(5)+','+Number(p[1]).toFixed(5)};
+  var u='https://www.google.com/maps/dir/?api=1&origin='+ll(r.st)+'&destination='+ll(r.en)+'&travelmode=walking';
+  var w=(r.via||[]).slice(0,5).map(ll).join('|');
+  return w?u+'&waypoints='+encodeURIComponent(w):u;
+}
+function rtSvg(r,lb){
+  var P=r.pts||[];if(P.length<2)return '';
+  var W=280,H=150,pad=16,co=Math.cos((P[0][0]+P[P.length-1][0])/2*Math.PI/180),xs=[],ys=[],i;
+  for(i=0;i<P.length;i++){xs.push(P[i][1]*co);ys.push(-P[i][0])}
+  var x0=Math.min.apply(null,xs),x1=Math.max.apply(null,xs),y0=Math.min.apply(null,ys),y1=Math.max.apply(null,ys);
+  var k=Math.min((W-2*pad)/Math.max(1e-9,x1-x0),(H-2*pad)/Math.max(1e-9,y1-y0)),ox=(W-(x1-x0)*k)/2-x0*k,oy=(H-(y1-y0)*k)/2-y0*k,xy=[];
+  for(i=0;i<P.length;i++)xy.push([Math.round((ox+xs[i]*k)*10)/10,Math.round((oy+ys[i]*k)*10)/10]);
+  var d='M'+xy.map(function(q){return q[0]+' '+q[1]}).join('L'),s=xy[0];
+  return '<svg class="rt-map" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Map of the '+esc(lb)+'"><path d="'+d+'" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle class="rt-st" cx="'+s[0]+'" cy="'+s[1]+'" r="5"/></svg>';
+}
+function rtCard(r,i,n,u){
+  var lb=rtDist(r.m,u)+' loop',link=rtMaps(r),via=(r.names||[]).slice(0,3);
+  return '<section class="rt-card" aria-label="'+(n>1?'Option '+(i+1)+': ':'')+esc(lb)+'">'
+    +'<div class="rt-hd">'+(n>1?'<span class="rt-opt">Option '+(i+1)+'</span>':'')+'<b class="rt-len">'+esc(lb)+'</b><span class="rt-min">about '+esc(rtMins(r.sec))+'</span></div>'
+    +rtSvg(r,lb)
+    +(via.length?'<p class="rt-via">via '+esc(via.join(' · '))+'</p>':'')
+    +(link?'<a class="rt-open" href="'+esc(link)+'" target="_blank" rel="noopener">Open in Google Maps</a>':'')
+    +'</section>';
+}
+function rtHtml(m){
+  if(!m||!m.routes||!m.routes.length)return '';
+  var u=m.u==='mi'?'mi':'km',R=m.routes;
+  return '<div class="rt-wrap">'+R.map(function(r,i){return rtCard(r,i,R.length,u)}).join('')
+    +'<p class="rt-attr">Routes from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors. The time is at an easy pace.</p></div>';
+}
+function coFinish(c){var cut=Math.max(0,c.msgs.length-60),k=c.msgs.slice(cut);c.msgs.length=0;Array.prototype.push.apply(c.msgs,k);if(cut&&c.sumN)c.sumN=Math.max(0,c.sumN-cut);c.at=Date.now();S.coachBusy=false;coChats().sort(function(x,y){return (y.at||0)-(x.at||0)});S.chats=S.chats.slice(0,30);S.chats.forEach(function(ch,ci){if(ci>=5)ch.msgs.forEach(function(m){if(m.att)m.att.forEach(function(x){if(x.th)x.th=''})})});coachRender();prefSave();try{sfxPop&&sfxPop('more')}catch(e){}}
+function coRouteSend(c,rt){
+  S.coAtt=[];S.coachBusy=c.id;var inp=$('#co-in');if(inp){inp.value='';inp.style.height=''}coachRender();prefSave();
+  var say=function(t,extra){var o={r:'ai',t:t,at:Date.now()};if(extra)Object.keys(extra).forEach(function(k){if(extra[k])o[k]=extra[k]});c.msgs.push(o)};
+  var two=(rt.u==='mi'?['3 mile route near me','5 mile route near me','5k route near me']:['5k route near me','10k route near me','3 mile route near me']);
+  if(rt.need){say('Sure. How far would you like to run?',{chips:two});coFinish(c);return}
+  if(rt.oob){say('I can plan loops from '+RT_RANGE+'. How far would you like to run?',{chips:two});coFinish(c);return}
+  rtLoc().then(function(pos){return rtGet(pos,rt.m,rt.v)}).then(function(routes){
+    if(!routes.length)throw {code:'no_route'};
+    c.rt={m:rt.m,u:rt.u,v:rt.v};
+    var u=rt.u==='mi'?'mi':'km',d1=rtDist(routes[0].m,u),d2=routes[1]?rtDist(routes[1].m,u):'';
+    var msg=routes.length>1?(d1===d2?'Here are two loops near you, about '+d1+' each. Open one in Google Maps to follow it.':'Here are two loops near you: '+d1+' and '+d2+'. Open one in Google Maps to follow it.'):'Here is a loop near you, about '+d1+'. Open it in Google Maps to follow it.';
+    say(msg,{routes:routes,u:u,chips:['Another route near me','Shorter route near me','Longer route near me']});
+  }).catch(function(e){
+    var code=(e&&e.code)||'failed',x={};
+    if(code==='failed'||code==='offline'||code==='timeout'||code==='rate_limited')x.err=1;
+    if(code!=='locno'&&code!=='noloc'&&code!=='locfail')x.chips=(c.rt?['Shorter route near me','Longer route near me']:two);
+    say(rtErr(code),x);
+  }).then(function(){coFinish(c)});
+}
 /* Attachments: photos are shrunk on the phone first, text files are read as text, audio and PDFs go as they are. */
 var CO_MAXB=3300000;
 function coKind(f){var t=(f.type||'').toLowerCase(),n=(f.name||'').toLowerCase();
