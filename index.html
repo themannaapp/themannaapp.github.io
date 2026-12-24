@@ -4,78 +4,80 @@
 var API=/\.github\.io$/i.test(location.hostname)?'https://themannaapp.vercel.app':'';
 /* Style and font before first paint, so the page doesn't flash */try{var pp0=JSON.parse(localStorage.getItem('manna.prefs.v1')||'{}')||{},st0=false,f0=pp0.fontPicked&&pp0.font!=='clean'?pp0.font:(st0?'toon':'classic');if(st0)document.documentElement.classList.add('toon');if(f0==='classic')document.documentElement.classList.add('fclassic')}catch(e){}try{var sa0=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);if(location.hash==='#welcome'||(!pp0.onboarded&&!sa0&&!localStorage.getItem('manna.landed')))document.documentElement.classList.add('landing')}catch(e){}
 /* Email sign-in links */try{var hh=location.hash||'';if(/(^#|&)(access_token|error_description)=/.test(hh)){var q={};hh.slice(1).split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0)q[decodeURIComponent(kv.slice(0,i))]=decodeURIComponent(kv.slice(i+1).replace(/\+/g,' '))});localStorage.setItem('manna.auth.pending',JSON.stringify({access_token:q.access_token,refresh_token:q.refresh_token,expires_in:q.expires_in,type:q.type,error:q.error_description}));history.replaceState(null,'',location.pathname+location.search+'#settings')}}catch(e){}/* Apply the last-used theme before first paint so the default red never flashes */var de=document.documentElement;var dk0=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'ink':'paper';de.setAttribute('data-vtheme',dk0);try{var mt=JSON.parse(localStorage.getItem('manna.theme.v1')||'null');if(mt&&/^[a-z]+$/.test(mt.id)){if(mt.id==='linen'||mt.id==='plain')mt.id=dk0;de.setAttribute('data-vtheme',mt.id);var fsx=innerWidth<=860?mt.fsP:mt.fsD;if(fsx||mt.fs)de.style.fontSize=(fsx||mt.fs)+'px';if(mt.hc)de.classList.add('hc');if(mt.rm)de.classList.add('rm');if(mt.ng)de.classList.add('noglass')}}catch(e){}/* 1.1.29: hide the plain opening until the theme's own one is ready, so it never flashes */try{if(localStorage.getItem('manna.pro.v1')==='1'&&localStorage.getItem('manna.auth.v1'))de.classList.add('sp-pro');else de.classList.add('sp-wait')}catch(e){}try{var nv=navigator,lvs=localStorage.getItem('manna.lite.v1')||'',gfx=localStorage.getItem('manna.gfx.v1')||'auto',slowHint=!!((nv.connection&&nv.connection.saveData)||(nv.deviceMemory&&nv.deviceMemory<=2)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=2)||(window.matchMedia&&matchMedia('(prefers-reduced-transparency: reduce)').matches)),midHint=!!((nv.deviceMemory&&nv.deviceMemory<=4)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=4)),lite=gfx==='low'||(gfx==='auto'&&(lvs==='1'||(lvs.indexOf('0')!==0&&slowHint)));if(lite)de.classList.add('lite');else if(gfx==='med'||(gfx==='auto'&&lvs.indexOf('0')!==0&&midHint))de.classList.add('gfx-med')}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Manna</title><meta name="description" content="Manna is a free food, calorie and workout tracker with personalized targets and a daily Bible verse."><link rel="canonical" href="https://themannaapp.vercel.app/">
-<link rel="manifest" href="manifest.webmanifest?v=284">
+<link rel="manifest" href="manifest.webmanifest?v=286">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Manna">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="favicon.ico?v=284" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=284"><link rel="icon" type="image/png" sizes="32x32" href="icons/manna-icon-32.png?v=284"><link rel="icon" type="image/png" sizes="192x192" href="icons/manna-icon-192.png?v=284"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=284"><link rel="mask-icon" href="safari-pinned-tab.svg?v=284" color="#000000"><meta property="og:type" content="website"><meta property="og:title" content="Manna"><meta property="og:description" content="Track food and workouts with personalized targets and a daily Bible verse."><meta property="og:url" content="https://themannaapp.vercel.app/"><meta property="og:image" content="https://themannaapp.vercel.app/img/og-image.png?v=284"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Manna: faith, fitness and food"><meta name="twitter:card" content="summary_large_image"><style>[hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}</style><style id="tokens-style">
-/* ===== Version 186: one set of sizes for the whole app, loaded last so it wins ===== */
-:root{--t-xs:.72rem;--t-sm:.82rem;--t-md:.95rem;--t-h3:1.12rem;--r-card:20px;--r-in:14px;--r-ctl:999px;--h-btn:40px;--h-btn-sm:34px}
-/* buttons: every button is a pill, two sizes only */
-html:not(.toon) body main .btn,html:not(.toon) body .modal .btn,html:not(.toon) body .sheet .btn{border-radius:var(--r-ctl)!important;min-height:var(--h-btn);padding:.45rem 1.1rem;font:600 var(--t-md)/1.2 var(--f-body,system-ui)!important;letter-spacing:-.005em}
-html:not(.toon) body main .btn.sm,html:not(.toon) body .modal .btn.sm,html:not(.toon) body .sheet .btn.sm{min-height:var(--h-btn-sm);padding:.3rem .9rem;font-size:var(--t-sm)!important}
-html:not(.toon) body main .btn:not(.primary):not(.is-del){background:color-mix(in srgb,var(--ink) 6%,var(--surface));border:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
-html:not(.toon) body main .btn.primary{border:0;box-shadow:0 2px 8px -3px color-mix(in srgb,var(--accent) 70%,transparent)}
-/* chips: same pill, same height */
-html:not(.toon) body main .chip:not(.ftrange .chip){min-height:var(--h-btn-sm);font-size:var(--t-sm)!important;border-radius:var(--r-ctl)!important}
-/* headings: one card-title size everywhere (Home included), one page-title style */
-html:not(.toon) body main .card h3,html:not(.toon) body main #v-today h3,html:not(.toon) body .modal h3,html:not(.toon) body .sheet h3,html:not(.toon) body #wnew h3,html:not(.toon) body .wn-t{font-family:var(--f-body,system-ui)!important;font-size:var(--t-h3)!important;font-weight:650!important;font-style:normal!important;letter-spacing:-.01em!important;line-height:1.25!important}
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="favicon.ico?v=286" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=286"><link rel="icon" type="image/png" sizes="32x32" href="icons/manna-icon-32.png?v=286"><link rel="icon" type="image/png" sizes="192x192" href="icons/manna-icon-192.png?v=286"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=286"><link rel="mask-icon" href="safari-pinned-tab.svg?v=286" color="#52101A"><meta property="og:type" content="website"><meta property="og:title" content="Manna"><meta property="og:description" content="Track food and workouts with personalized targets and a daily Bible verse."><meta property="og:url" content="https://themannaapp.vercel.app/"><meta property="og:image" content="https://themannaapp.vercel.app/img/og-image.png?v=286"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Manna: faith, fitness and food"><meta name="twitter:card" content="summary_large_image"><style>[hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}</style><style id="tokens-style">
+/* ===== Version 286: one consistent UI system (sizes, radii, colors, controls) ===== */
+:root{
+  --t-xs:.72rem;--t-sm:.82rem;--t-md:.95rem;--t-lg:1.05rem;--t-h3:1.12rem;
+  --r-card:20px;--r-in:14px;--r-ctl:999px;--r-tile:16px;--r-chip:999px;
+  --h-btn:40px;--h-btn-sm:34px;--h-field:44px;
+  --danger:#D95A5A;--danger-soft:color-mix(in srgb,var(--danger) 14%,transparent);
+  --ok-live:var(--ok,#2E7D46);--warn-live:var(--warn,#C98A1A);
+}
+/* buttons: one pill system */
+html:not(.toon) body :is(main,.modal,.sheet) .btn,html:not(.toon) body .vs-btn{border-radius:var(--r-ctl)!important;min-height:var(--h-btn);padding:.45rem 1.1rem;font:600 var(--t-md)/1.2 var(--f-body,system-ui)!important;letter-spacing:-.005em;box-sizing:border-box}
+html:not(.toon) body :is(main,.modal,.sheet) .btn.sm{min-height:var(--h-btn-sm);padding:.3rem .9rem;font-size:var(--t-sm)!important}
+html:not(.toon) body :is(main,.modal,.sheet) .btn:not(.primary):not(.is-del){background:color-mix(in srgb,var(--ink) 6%,var(--surface));border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);color:var(--ink)}
+html:not(.toon) body :is(main,.modal,.sheet) .btn.primary{border:0;box-shadow:0 2px 8px -3px color-mix(in srgb,var(--accent) 45%,transparent)}
+html:not(.toon) body :is(main,.modal,.sheet) .btn:focus-visible,html:not(.toon) body :is(main,.modal,.sheet) :is(a,button,input,select,textarea,[role="button"]):focus-visible{outline:2px solid color-mix(in srgb,var(--accent) 75%,#fff 0%);outline-offset:2px}
+/* chips: same pill */
+html:not(.toon) body main .chip:not(.ftrange .chip){min-height:var(--h-btn-sm);font-size:var(--t-sm)!important;border-radius:var(--r-chip)!important}
+/* headings: one card-title size */
+html:not(.toon) body main .card h3,html:not(.toon) body main #v-today h3,html:not(.toon) body .modal h3,html:not(.toon) body .sheet h3,html:not(.toon) body #wnew h3,html:not(.toon) body .wn-t,html:not(.toon) body main h3:not(#_):not(.vs-x),html:not(.toon) body .modal h3:not(#_){font-family:var(--f-body,system-ui)!important;font-size:var(--t-h3)!important;font-weight:650!important;font-style:normal!important;letter-spacing:-.01em!important;line-height:1.25!important}
 html:not(.toon) body main .card h4{font:600 var(--t-md)/1.3 var(--f-body,system-ui)!important;font-style:normal!important}
 /* small labels: one style */
-html:not(.toon) body :is(.eyebrow,.stt-k,.tr-k,.stt-lbl,.tw-eye,.yd-cat){font:600 var(--t-xs)/1.3 var(--f-body,system-ui)!important;letter-spacing:.08em!important;text-transform:uppercase!important;font-style:normal!important}
-/* secondary text: one size */
-html:not(.toon) body main :is(p.small,.small,small){font-size:var(--t-sm)}
+html:not(.toon) body :is(.eyebrow,.stt-k,.tr-k,.stt-lbl,.tw-eye,.yd-cat,.co-label){font:600 var(--t-xs)/1.3 var(--f-body,system-ui)!important;letter-spacing:.08em!important;text-transform:uppercase!important;font-style:normal!important}
+/* secondary text */
+html:not(.toon) body main :is(p.small,.small,small),html:not(.toon) body .modal :is(p.small,.small,small),html:not(.toon) body .sheet :is(p.small,.small,small){font-size:var(--t-sm)}
 html:not(.toon) body main :is(.tr-tiles em,.wk-t>b small,.stt-li small,.ghs-tiles small,.tr-col>span,.ghs-steps em,.wk-dots i){font-size:var(--t-xs)}
-/* fields: one height, one radius; 16px text on phones so iPhone never zooms in */
-html:not(.toon) body :is(main,.modal,.sheet) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select){min-height:44px;border-radius:var(--r-in)!important;font-size:var(--t-md)!important}
+/* fields: one height/radius */
+html:not(.toon) body :is(main,.modal,.sheet) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select){min-height:var(--h-field);border-radius:var(--r-in)!important;font-size:var(--t-md)!important}
 html:not(.toon) body :is(main,.modal,.sheet) textarea{border-radius:var(--r-in)!important;font-size:var(--t-md)!important}
-@media (max-width:860px){html body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){font-size:16px!important}}
-/* cards: one radius, one padding */
-html:not(.toon) body main .card{border-radius:var(--r-card)!important}
-html:not(.toon) body main .card :is(.tr-hero,.stt-hero,.tr-tiles>div,.wk-t,.ghs-tiles>div,.wk-tip){border-radius:var(--r-in)!important}
-html:not(.toon) body main h3:not(#_):not(.vs-x),html:not(.toon) body .modal h3:not(#_){font-family:var(--f-body,system-ui)!important;font-size:var(--t-h3)!important;font-weight:650!important;font-style:normal!important;letter-spacing:-.01em!important}
 @media (max-width:860px){html body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea):not(#_){font-size:16px!important}}
-/* big numbers: three sizes only (hero, section, tile), all bold in the clean font */
+/* cards + modals: one radius */
+html:not(.toon) body main .card{border-radius:var(--r-card)!important}
+html:not(.toon) body .modal>.card,html:not(.toon) body .modal .mcard,html:not(.toon) body .sheet{border-radius:var(--r-card)!important}
+html:not(.toon) body main .card :is(.tr-hero,.stt-hero,.tr-tiles>div,.wk-t,.ghs-tiles>div,.wk-tip,.st-tile,.st-cell,.stt-tiles>div,.ft-stat,.st-hero){border-radius:var(--r-tile)!important}
+/* big numbers: three sizes only */
 html:not(.toon) body main :is(.stt-head .stt-big,.st-bmi-n,.pgb b,.pg-big,.win,.st-hero b,#st-gh .ghs-tiles b.big){font:700 1.75rem/1.1 var(--f-body,system-ui)!important;letter-spacing:-.015em!important;font-style:normal!important}
 html:not(.toon) body main :is(.wk-t>b,.tr-tiles b,.ghs-tiles b,.st-tile b,.stt-tiles>div>b,.st-cell b){font:700 1.35rem/1.15 var(--f-body,system-ui)!important;letter-spacing:-.01em!important}
-html:not(.toon) body main .pb-big .pb-v b{font-size:1.5rem!important}
-html:not(.toon) body main :is(.wpct,.win,.st-bmi-n) b,html:not(.toon) body main :is(.win,.st-bmi-n):not(:has(b)){font:700 1.75rem/1.1 var(--f-body,system-ui)!important;letter-spacing:-.015em!important}
 html:not(.toon) body main .pb-big .pb-v b{font-size:1.75rem!important}
 html:not(.toon) body main .wpct{font:500 var(--t-md)/1.2 var(--f-body,system-ui)!important;display:flex;align-items:baseline;gap:.35rem;color:var(--muted)}
 html:not(.toon) body #v-history>.card{margin-block:0!important}html:not(.toon) body #v-history{display:flex;flex-direction:column;gap:16px}
 html:not(.toon) body main .stk-n b{font-weight:800!important}
-/* icons inside buttons and chips: one size that follows the text */
 html:not(.toon) body :is(.btn,.chip,.badge,.vs-btn) svg.emi{width:1.1em!important;height:1.1em!important;vertical-align:-.15em}
-/* cards in a page are always 16px apart */
 html:not(.toon) body main>section{row-gap:16px}
-html:not(.toon) body main>section>.card+.card,html:not(.toon) body #v-history>.card+.card{margin-top:0}
-html:not(.toon) body main .stack>.card+.card{margin-top:0}
-/* body text inside cards: one size and line height */
+html:not(.toon) body main>section>.card+.card,html:not(.toon) body #v-history>.card+.card,html:not(.toon) body main .stack>.card+.card{margin-top:0}
 html:not(.toon) body main .card p:not(.small):not(.muted):not([class*=big]){font-size:var(--t-md);line-height:1.5}
-/* links: accent colour, no underline, semi-bold */
 html:not(.toon) body main a:not(.btn):not(.chip):not(.fcard):not(.action):not(.thbtn):not([class*=tab]):not(.subnav a){color:var(--accent);text-decoration:none;font-weight:600}
-/* inner panels inside cards (tiles, hero strips, stat boxes): one soft look */
 html:not(.toon) body main .card :is(.wk-t,.tr-tiles>div,.ghs-tiles>div,.st-tile,.st-cell,.stt-tiles>div,.ft-stat,.ftst>div){background:color-mix(in srgb,var(--ink) 5%,transparent)!important;border:1px solid color-mix(in srgb,var(--ink) 8%,transparent)!important;box-shadow:none!important}
-/* grey helper text: one colour */
-html:not(.toon) body main :is(.muted,.small.muted,small.muted){color:var(--muted)!important;opacity:1!important}
-/* list rows inside cards: same divider and spacing */
+html:not(.toon) body main :is(.muted,.small.muted,small.muted),html:not(.toon) body .modal :is(.muted,.small.muted,small.muted),html:not(.toon) body .sheet :is(.muted,.small.muted,small.muted){color:var(--muted)!important;opacity:1!important}
 html:not(.toon) body main .card ul:not(.tr-legend):not(.wk-dots)>li+li{border-top-color:color-mix(in srgb,var(--ink) 8%,transparent)}
-/* pop-ups and sheets: same corners and padding as cards */
-html:not(.toon) body .modal>.card,html:not(.toon) body .modal .mcard,html:not(.toon) body .sheet{border-radius:24px!important}
-/* the verse feed buttons match the other pills */
 html:not(.toon) body .vs-btn{min-height:var(--h-btn-sm)!important}
+/* icon/control consistency */
+html:not(.toon) body :is(.co-plus,.co-cm){min-width:40px;min-height:40px;border-radius:var(--r-ctl)!important}
+html:not(.toon) body .co-acx{width:28px;height:28px;border-radius:50%!important}
+html:not(.toon) body .co-rin,html:not(.toon) body .co-newb{border-radius:var(--r-in)!important}
+/* modal header/close consistency */
+html:not(.toon) body .modal .mcard>.row.spread:first-child{align-items:center;gap:.75rem;margin-bottom:.25rem}
+html:not(.toon) body .modal .mcard>.row.spread:first-child .btn{flex:none}
+/* nav consistency */
+html:not(.toon) body #tabs a,html:not(.toon) body #tabs button{font-family:var(--f-body,system-ui)!important}
 </style>
 <style id="ev-style">
 /* ===== Version 189: inspired by Rivian and Tesla: calm, flat surfaces, hairline edges, control tiles, light big numbers. Fonts unchanged. ===== */
 :root{--ev-hair:color-mix(in srgb,var(--ink) 9%,transparent);--ev-tile:color-mix(in srgb,var(--ink) 4.5%,var(--surface));--ev-raise:color-mix(in srgb,var(--surface) 86%,#fff 14%)}
 /* cards: flat, hairline border, no drop shadow, generous padding */
-html:not(.toon) body main .card{box-shadow:none!important;border:1px solid var(--ev-hair)!important;border-radius:24px!important;padding:1.15rem 1.15rem!important;background-image:none!important}
+html:not(.toon) body main .card{box-shadow:none!important;border:1px solid var(--ev-hair)!important;border-radius:var(--r-card)!important;padding:1.15rem 1.15rem!important;background-image:none!important}
 @media (min-width:861px){html:not(.toon) body main .card{padding:1.35rem 1.4rem!important}}
-/* control tiles (like the climate and door tiles): soft fill, no border, big radius */
-html:not(.toon) body main .card :is(.wk-t,.tr-tiles>div,.ghs-tiles>div,.st-tile,.st-cell,.stt-tiles>div,.ft-stat,.tr-hero,.stt-hero,.st-hero){background:var(--ev-tile)!important;border:0!important;border-radius:18px!important;box-shadow:none!important}
+/* control tiles (like the climate and door tiles): soft fill, no border, consistent radius */
+html:not(.toon) body main .card :is(.wk-t,.tr-tiles>div,.ghs-tiles>div,.st-tile,.st-cell,.stt-tiles>div,.ft-stat,.tr-hero,.stt-hero,.st-hero){background:var(--ev-tile)!important;border:0!important;border-radius:var(--r-tile)!important;box-shadow:none!important}
 html:not(.toon) body main .card :is(.wk-ic,.tr-ti){border-radius:50%!important;background:color-mix(in srgb,var(--ink) 7%,transparent)!important}
 /* Your day cards act like vehicle control tiles */
-html:not(.toon) body #v-today .actions :is(.fcard,.action){background:var(--ev-tile)!important;border:0!important;box-shadow:none!important;border-radius:22px!important}
+html:not(.toon) body #v-today .actions :is(.fcard,.action){background:var(--ev-tile)!important;border:0!important;box-shadow:none!important;border-radius:var(--r-tile)!important}
 /* big numbers: light and large, tight tracking */
 html:not(.toon) body main :is(.stt-head .stt-big,.st-bmi-n,.pgb b,.pg-big,.win,.st-hero b,.pb-big .pb-v b){font-weight:500!important;letter-spacing:-.03em!important}
 html:not(.toon) body main :is(.wpct,.win,.st-bmi-n) b{font-weight:500!important;letter-spacing:-.03em!important}
@@ -173,7 +175,7 @@ html:not(.toon) body :is(main,.modal,.sheet) :is(input,select,textarea):focus{bo
 #coach:not(#_) .co-cm svg{width:15px;height:15px}
 #coach:not(#_) .co-cm:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
 #coach:not(#_) .co-ci:hover .co-cm,#coach:not(#_) .co-ci.on .co-cm,#coach:not(#_) .co-cm:focus-visible,#coach:not(#_) .co-cm.sure{opacity:1}
-#coach:not(#_) .co-cm.sure{color:#fff;background:#D93F3F;font-size:.74rem}
+#coach:not(#_) .co-cm.sure{color:#fff;background:var(--danger,#D95A5A);font-size:.74rem}
 #coach:not(#_) .co-ci.ren{padding:.25rem}
 #coach:not(#_) .co-rin{width:100%;min-width:0;padding:.42rem .55rem;border-radius:8px;border:1px solid var(--accent);background:var(--surface);color:var(--ink);font:inherit;font-size:.9rem;outline:none}
 /* composer, like Claude: text on top, + and send underneath */
@@ -274,16 +276,16 @@ html body:not(#_) #t-week div.wk-grid .wk-t>b{white-space:nowrap;overflow:hidden
 <style id="hrc-style">
 .hrc{margin:.55rem 0 .1rem;max-width:460px;display:flex;flex-direction:column;gap:.3rem}
 .hrc figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;font-size:.78rem;color:var(--muted)}
-.hrc figcaption .noemi{color:#E5484D}
+.hrc figcaption .noemi{color:var(--crit,#E5484D)}
 .hrc-k b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
 .hrc-plot{position:relative;height:96px;margin-top:.75rem}
 .hrc-plot svg{display:block;width:100%;height:100%;overflow:visible}
 .hrc-g{stroke:color-mix(in srgb,var(--ink) 9%,transparent);stroke-width:1;vector-effect:non-scaling-stroke;stroke-dasharray:3 4}
-.hrc-l{fill:none;stroke:#E5484D;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-.hrc-pk{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#E5484D;box-shadow:0 0 0 3px color-mix(in srgb,#E5484D 25%,transparent)}
+.hrc-l{fill:none;stroke:var(--crit,#E5484D);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.hrc-pk{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--crit,#E5484D);box-shadow:0 0 0 3px color-mix(in srgb,var(--crit,#E5484D) 25%,transparent)}
 .hrc-y{position:absolute;right:0;transform:translateY(-120%);font-size:.66rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .hrc-x{display:flex;justify-content:space-between;font-size:.68rem;color:var(--muted);font-variant-numeric:tabular-nums}
-.gh-hrnote{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.6rem .75rem;border-radius:12px;background:color-mix(in srgb,#E5484D 8%,var(--surface));font-size:.82rem}
+.gh-hrnote{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.6rem .75rem;border-radius:var(--r-in,12px);background:color-mix(in srgb,var(--crit,#E5484D) 10%,var(--surface));font-size:var(--t-sm,.82rem)}
 .gh-hrnote p{margin:0;flex:1;min-width:12rem}
 </style>
 <style id="login-style">
@@ -439,14 +441,14 @@ html body:not(#_) .card .savedempty .bmk{display:inline-flex;opacity:.7}
 .wkr-tiles>div{display:flex;flex-direction:column;gap:.1rem;padding:.8rem .9rem;border-radius:16px;background:color-mix(in srgb,var(--ink) 5%,transparent)}
 .wkr-tiles b{font:700 1.7rem/1.1 var(--f-ui,var(--f-body));font-variant-numeric:tabular-nums}
 .wkr-tiles span{font-size:.8rem;color:var(--muted)}
-.wkr-d{font-size:.72rem;color:var(--muted);margin-top:.15rem}.wkr-d.up{color:var(--ok,#2E7D46)}.wkr-d.dn{color:#C0573E}
+.wkr-d{font-size:.72rem;color:var(--muted);margin-top:.15rem}.wkr-d.up{color:var(--ok,#2E7D46)}.wkr-d.dn{color:var(--crit,#C0573E)}
 .wkr-bars{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;height:118px;align-items:end;padding:.2rem 0}
 .wkr-bars>span{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px}
 .wkr-bars i{display:block;width:100%;max-width:30px;border-radius:8px 8px 4px 4px;background:color-mix(in srgb,var(--ink) 10%,transparent);flex:none}
 .wkr-bars .on i{background:color-mix(in srgb,var(--accent) 70%,transparent)}
 .wkr-bars .best i{background:var(--accent)}
 .wkr-bars b{font-size:.72rem;color:var(--muted);font-weight:600}
-.wkr-bars em{position:absolute;bottom:-2px;right:calc(50% - 15px);width:7px;height:7px;border-radius:50%;background:#3fbf6a}
+.wkr-bars em{position:absolute;bottom:-2px;right:calc(50% - 15px);width:7px;height:7px;border-radius:50%;background:var(--ok,#3fbf6a)}
 html:not(.rm) #wkr:not([hidden]) .wkr-bars i{animation:wkrGrow .7s cubic-bezier(.2,.8,.2,1) both;transform-origin:bottom}
 html:not(.rm) #wkr:not([hidden]) .wkr-bars span:nth-child(2) i{animation-delay:.04s}html:not(.rm) #wkr:not([hidden]) .wkr-bars span:nth-child(3) i{animation-delay:.08s}html:not(.rm) #wkr:not([hidden]) .wkr-bars span:nth-child(4) i{animation-delay:.12s}html:not(.rm) #wkr:not([hidden]) .wkr-bars span:nth-child(5) i{animation-delay:.16s}html:not(.rm) #wkr:not([hidden]) .wkr-bars span:nth-child(6) i{animation-delay:.2s}html:not(.rm) #wkr:not([hidden]) .wkr-bars span:nth-child(7) i{animation-delay:.24s}
 @keyframes wkrGrow{from{transform:scaleY(0)}to{transform:none}}
@@ -481,7 +483,7 @@ html:not(.rm) body:not(#_) #coach .cb-typing.lbl span{background:linear-gradient
 html body:not(#_) .mtoast .mt-act{appearance:none;flex:none;align-self:center;margin-left:.4rem;min-height:34px;padding:0 .85rem;border-radius:999px;border:0;background:color-mix(in srgb,var(--accent) 14%,var(--surface));color:var(--accent);font:700 .82rem var(--f-ui,var(--f-body));cursor:pointer}
 @media (hover:hover){html body:not(#_) .mtoast .mt-act:hover{background:color-mix(in srgb,var(--accent) 22%,var(--surface))}}
 .pol-off{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);z-index:9000;transform:translate(-50%,160%);opacity:0;white-space:nowrap;display:flex;align-items:center;gap:.5rem;max-width:calc(100vw - 32px);padding:.5rem .9rem;border-radius:999px;background:var(--ink);color:var(--surface);font:600 .8rem/1.3 var(--f-ui,var(--f-body));box-shadow:0 8px 24px rgba(var(--shr,0,0,0),.18);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.pol-off.in{transform:translate(-50%,0);opacity:1}@media (min-width:861px){.pol-off{bottom:24px}}.pol-off span{width:8px;height:8px;border-radius:50%;background:#F2A93B;flex:none}
+.pol-off.in{transform:translate(-50%,0);opacity:1}@media (min-width:861px){.pol-off{bottom:24px}}.pol-off span{width:8px;height:8px;border-radius:50%;background:var(--warn,#F2A93B);flex:none}
 /* Loading placeholders: soft shimmering lines instead of a bare "Loading…" */
 .pol-skel{display:flex;flex-direction:column;gap:.55rem;margin-top:.4rem}
 .pol-skel i{display:block;height:.8rem;border-radius:8px;background:linear-gradient(90deg,color-mix(in srgb,var(--ink) 7%,transparent) 0%,color-mix(in srgb,var(--ink) 13%,transparent) 50%,color-mix(in srgb,var(--ink) 7%,transparent) 100%);background-size:200% 100%}
@@ -569,7 +571,7 @@ html body:not(#_) .dayxv{overflow:hidden;text-overflow:ellipsis;white-space:nowr
 <link rel="preload" href="fonts/changa-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/changa-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/jost-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cormorant-garamond-latin-600-italic.woff2" as="font" type="font/woff2" crossorigin>
-<meta name="theme-color" content="#000000" id="meta-theme">
+<meta name="theme-color" content="#52101A" id="meta-theme">
 <style id="font-faces">@font-face{font-family:'Changa';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/changa-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Changa';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/changa-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Changa';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/changa-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'Changa';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/changa-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'Changa One';font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/changa-one-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Jost';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/jost-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Jost';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/jost-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Jost';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/jost-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format('woff2')}@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:600;font-display:swap;src:url(fonts/cormorant-garamond-latin-600-italic.woff2) format('woff2')}@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/cormorant-garamond-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:700;font-display:swap;src:url(fonts/cormorant-garamond-latin-700-italic.woff2) format('woff2')}@font-face{font-family:'Pinyon Script';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/pinyon-script-latin-400-normal.woff2) format('woff2')}</style>
 <style>
 /* Layout: grouped left rail beside a single working panel; sample data throughout. */
@@ -633,7 +635,7 @@ main{min-width:0}
 .lede{color:var(--muted);max-width:64ch}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
 .grid2>*{min-width:0}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1rem 1.1rem;min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card,20px);padding:1rem 1.1rem;min-width:0}
 .card>h3,.card>.row>h3{margin-bottom:.6rem}
 .card.plain{background:transparent}
 .stack{display:flex;flex-direction:column;gap:.75rem}
@@ -645,16 +647,16 @@ main{min-width:0}
 .big{font:700 2.6rem/1 var(--f-display);letter-spacing:-.02em}
 label.f{display:flex;flex-direction:column;gap:5px;font-weight:500}
 label.f .row{font-weight:500}
-input[type=text],input[type=number],select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.5rem .65rem;min-width:0;width:100%}
+input[type=text],input[type=number],select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:var(--r-in,14px);padding:.5rem .65rem;min-width:0;width:100%}
 textarea{resize:vertical;min-height:4.5rem}
 input[type=range]{width:100%;accent-color:var(--accent)}
 input[type=checkbox]{accent-color:var(--accent);width:1.1rem;height:1.1rem;margin:0;flex:none}
 .check{display:flex;gap:.6rem;align-items:flex-start;font-weight:500;cursor:pointer}
 .check small{display:block;font-weight:400;color:var(--muted)}
-.btn{font:inherit;font-weight:600;padding:.5rem .9rem;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.btn{font:inherit;font-weight:600;padding:.5rem .9rem;border-radius:var(--r-ctl,999px);border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;min-height:var(--h-btn,40px)}
 .btn:hover{border-color:var(--accent)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.btn.sm{padding:.28rem .6rem;font-size:.82rem}
+.btn.sm{padding:.28rem .6rem;font-size:var(--t-sm,.82rem);min-height:var(--h-btn-sm,34px)}
 .btn:disabled{opacity:.55;cursor:default}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -5274,6 +5276,8 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+  {v:286,name:'1.1.60',d:'Dec 24, 2026',t:'UI consistency pass',s:['Buttons, fields, cards, chips and modals now follow one size and radius system across the app, so screens feel more consistent.','Headings, labels and small text were normalized to a shared type scale for cleaner hierarchy.','Hardcoded colors for alerts, heart-rate, status dots and theme chrome were aligned to theme tokens for more consistent theming.','Modal spacing and close/action layout were tightened so pop-ups feel more uniform.','Focus outlines and control hit areas were standardized for clearer, more accessible interactions.']},
+  {v:285,name:'1.1.59',d:'Dec 24, 2026',t:'A clear workout screen',s:['The tab bar now stays hidden during a workout, so nothing covers the workout card, the swipe hint or the Log set button.','The workout screen no longer scrolls the whole page; only the exercise cards move.']},
   {v:284,name:'1.1.58',d:'Dec 24, 2026',t:'Tidier code under the hood',s:['The new tab bar and the Day score now live in the main styles and script, with one owner for each. The look and the behavior are the same, and future updates are simpler to merge.']},
   {v:283,name:'1.1.57',d:'Dec 24, 2026',t:'A day score and a glassy tab bar',lead:'A daily score out of 100 with a sunrise when you reach it, plus a glass tab bar with a liquid highlight.',s:['Home shows a Day score ring out of 100. It adds up your three daily things, your food targets and your water.','The phone tab bar is frosted glass now. The highlight starts from the tab you tap, winds up, stretches across and settles in 300 ms, and icons pop when picked.','Hold a tab to see its name, and watch a small ripple grow from the point you touch.','Swipe left or right between the main pages. At the first or last page the page stretches a little, then springs back.','Reach 100 on the Day score and the sun rises once that day. Later visits show a calm sun, so the big moment stays special.','The tab bar shrinks to icons while you scroll down, and comes back when you scroll up. The Day score chips arrive one after another.']},
   {v:282,name:'1.1.56',d:'Dec 24, 2026',t:'A tidier Themes page',s:['On the Themes page, the lock on Pro themes sits in the top corner now, so you can read the whole sample verse.']},
@@ -5809,7 +5813,7 @@ function onbInput(e){
     if(t===o||(t.closest&&t.closest('#onb-body'))){e.preventDefault();ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='284',APPNAME='1.1.58';
+var heroLast='',APPV='285',APPNAME='1.1.59';
 /* APPV is the build number (used for update checks). APPNAME is the version people see. Builds 222 and older were the beta. */
 function vName(n){n=+n;if(String(n)===String(APPV))return APPNAME;for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].v===n&&CHANGES[i].name)return CHANGES[i].name;return n&&n<=222?'Beta '+n:String(n)}
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'||id==='veil'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
@@ -6626,7 +6630,7 @@ var A2BR={safari:'Safari',chrome:'Chrome',firefox:'Firefox',edge:'Edge'};
 /* small drawings of the screens people will see */
 var A2SHARE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10.5H6.5A1.5 1.5 0 0 0 5 12v7.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V12a1.5 1.5 0 0 0-1.5-1.5H16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
 var A2PLUS='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8.5v7M8.5 12h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
-var A2ICON='<span class="a2app"><img src="icons/manna-icon-180.png?v=284" alt=""></span>';
+var A2ICON='<span class="a2app"><img src="icons/manna-icon-180.png?v=286" alt=""></span>';
 function a2Steps(E){
   var br=E.br,bn=A2BR[br]||'Safari',top=E.ipad||br==='chrome'||br==='edge',S2=[];
   S2.push({t:'Get the Manna app',h:'<div class="a2home"><div class="a2grid">'+'<i></i><i></i><i></i>'+A2ICON+'<i></i><i></i><i></i><i></i></div></div>',
@@ -11892,7 +11896,7 @@ function tabNextId(dx){
 }
 document.addEventListener('touchstart',function(e){
   tabSwipe=null;
-  if(e.touches.length!==1||document.body.classList.contains('modal-open')||document.body.classList.contains('sheet')||tabRoot.classList.contains('touring'))return;
+  if(e.touches.length!==1||document.body.classList.contains('modal-open')||document.body.classList.contains('sheet')||document.body.classList.contains('fitmode')||tabRoot.classList.contains('touring'))return;
   if(!document.querySelector('.modal:not([hidden])')&&tabSwipeOK(e.target)){var t=e.touches[0];tabSwipe={x:t.clientX,y:t.clientY,t0:Date.now(),on:false,edge:false}}
 },{passive:true,capture:true});
 document.addEventListener('touchmove',function(e){
@@ -16384,6 +16388,9 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .tabs a svg{flex:none}
   html.tabs-compact:not(.toon):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(#_) #tabs.tabs svg{width:23px!important;height:23px!important}
   @keyframes tabPop{0%{transform:scale(.86) rotate(-10deg)}45%{transform:scale(1.24) rotate(6deg)}75%{transform:scale(.96) rotate(-2deg)}100%{transform:none}}
 }
+/* A workout fills the screen: the tab bar steps aside, so it never covers the card or its swipe hint, and the page needs no space for it */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.fitmode .tabs{display:none!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.fitmode .shell{padding-bottom:0!important}
 /* liquid highlight, hold-to-peek label, press ripple and the swipe slide-in */
 html body:not(#_) #tabs.tabs .tab-liq{position:absolute;z-index:1;border-radius:999px;pointer-events:none;background:var(--sun,#ffd84d);border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 18px -4px rgba(0,0,0,.45)}
 html[data-vtheme="paper"] body:not(#_) #tabs.tabs .tab-liq,html[data-vtheme="plain"] body:not(#_) #tabs.tabs .tab-liq{background:color-mix(in srgb,var(--accent) 88%,#fff 6%);border-color:rgba(0,0,0,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 4px 14px -4px rgba(0,0,0,.28)}
