@@ -10406,7 +10406,7 @@ function weekFacts(){var now=Date.now(),wk=S.hist.filter(function(h){return !h.s
     foodDaysLogged:days.length,avgCalories:avg('k'),avgProtein:avg('p'),calorieTarget:T.kcal,proteinTarget:T.protein,streak:streakDays(),goal:S.goal}}
 /* ---------- Version 198: Week in review ---------- */
 function wkrData(){var now=Date.now(),D=864e5,ymd=function(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)};
-  var H=S.hist.filter(function(h){return !h.sample}),wk=H.filter(function(h){return h.ts>now-7*D}),pw=H.filter(function(h){return h.ts>now-14*D&&h.ts<=now-7*D});
+  var H=S.hist.filter(function(h){return !h.sample}),w0=dayBack(6),w1=dayBack(13),wk0=new Date(w0.getFullYear(),w0.getMonth(),w0.getDate()).getTime(),pw0=new Date(w1.getFullYear(),w1.getMonth(),w1.getDate()).getTime(),wk=H.filter(function(h){return h.ts>=wk0}),pw=H.filter(function(h){return h.ts>=pw0&&h.ts<wk0});   /* calendar weeks, so the vs-last-week numbers hold across daylight saving */
   var mins=function(L){return L.reduce(function(a,h){return a+Math.round((h.ms||0)/6e4)},0)},FD=S.foodDays||{},days=[],best=null,steps=[];
   for(var i=6;i>=0;i--){var d=dayBack(i),k=ymd(d),d0=new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime(),d1=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1).getTime(),m=wk.filter(function(h){return h.ts>=d0&&h.ts<d1}).reduce(function(a,h){return a+Math.round((h.ms||0)/6e4)},0);
     days.push({d:d,m:m,f:FD[k]&&FD[k].k>0?FD[k]:null});if(m&&(!best||m>best.m))best={d:d,m:m};var st=S.gh&&S.gh.steps&&S.gh.steps[k];if(st)steps.push(st)}
