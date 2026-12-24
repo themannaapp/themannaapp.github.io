@@ -2,7 +2,7 @@
    - The page itself: try the network first (so updates arrive straight away), fall back to the saved copy when offline.
    - Data, fonts and icons: they never change once published (their names include a version), so serve the saved copy instantly.
    - The /api functions are never cached. */
-const CACHE = 'manna-v11';
+const CACHE = 'manna-v12';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'favicon.svg', 'apple-touch-icon.png',
   'fonts/changa-latin-400-normal.woff2', 'fonts/changa-latin-600-normal.woff2', 'fonts/changa-one-latin-400-normal.woff2', 'fonts/jost-latin-400-normal.woff2', 'fonts/jost-latin-500-normal.woff2', 'fonts/jost-latin-600-normal.woff2',
   'fonts/cormorant-garamond-latin-600-italic.woff2', 'fonts/cormorant-garamond-latin-600-normal.woff2'];
@@ -52,7 +52,7 @@ self.addEventListener('push', e => {
   try { m = e.data ? e.data.json() : {}; } catch (err) {}
   const title = m.title || 'Manna';
   e.waitUntil(self.registration.showNotification(title, {
-    body: m.body || '', tag: m.tag || 'manna', icon: '/icons/manna-icon-192.png?v=288', badge: '/icons/manna-icon-32.png?v=288', data: { url: m.url || '/' },
+    body: m.body || '', tag: m.tag || 'manna', icon: '/icons/manna-icon-192.png?v=289', badge: '/icons/manna-icon-32.png?v=289', data: { url: m.url || '/' },
   }));
 });
 self.addEventListener('notificationclick', e => {
