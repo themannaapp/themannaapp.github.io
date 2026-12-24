@@ -52,7 +52,7 @@ self.addEventListener('push', e => {
   try { m = e.data ? e.data.json() : {}; } catch (err) {}
   const title = m.title || 'Manna';
   e.waitUntil(self.registration.showNotification(title, {
-    body: m.body || '', tag: m.tag || 'manna', icon: '/icons/manna-icon-192.png?v=282', badge: '/icons/manna-icon-32.png?v=282', data: { url: m.url || '/' },
+    body: m.body || '', tag: m.tag || 'manna', icon: '/icons/manna-icon-192.png?v=283', badge: '/icons/manna-icon-32.png?v=283', data: { url: m.url || '/' },
   }));
 });
 self.addEventListener('notificationclick', e => {

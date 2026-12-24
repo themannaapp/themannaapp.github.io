@@ -4,11 +4,11 @@
 var API=/\.github\.io$/i.test(location.hostname)?'https://themannaapp.vercel.app':'';
 /* Style and font before first paint, so the page doesn't flash */try{var pp0=JSON.parse(localStorage.getItem('manna.prefs.v1')||'{}')||{},st0=false,f0=pp0.fontPicked&&pp0.font!=='clean'?pp0.font:(st0?'toon':'classic');if(st0)document.documentElement.classList.add('toon');if(f0==='classic')document.documentElement.classList.add('fclassic')}catch(e){}try{var sa0=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);if(location.hash==='#welcome'||(!pp0.onboarded&&!sa0&&!localStorage.getItem('manna.landed')))document.documentElement.classList.add('landing')}catch(e){}
 /* Email sign-in links */try{var hh=location.hash||'';if(/(^#|&)(access_token|error_description)=/.test(hh)){var q={};hh.slice(1).split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0)q[decodeURIComponent(kv.slice(0,i))]=decodeURIComponent(kv.slice(i+1).replace(/\+/g,' '))});localStorage.setItem('manna.auth.pending',JSON.stringify({access_token:q.access_token,refresh_token:q.refresh_token,expires_in:q.expires_in,type:q.type,error:q.error_description}));history.replaceState(null,'',location.pathname+location.search+'#settings')}}catch(e){}/* Apply the last-used theme before first paint so the default red never flashes */var de=document.documentElement;var dk0=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'ink':'paper';de.setAttribute('data-vtheme',dk0);try{var mt=JSON.parse(localStorage.getItem('manna.theme.v1')||'null');if(mt&&/^[a-z]+$/.test(mt.id)){if(mt.id==='linen'||mt.id==='plain')mt.id=dk0;de.setAttribute('data-vtheme',mt.id);var fsx=innerWidth<=860?mt.fsP:mt.fsD;if(fsx||mt.fs)de.style.fontSize=(fsx||mt.fs)+'px';if(mt.hc)de.classList.add('hc');if(mt.rm)de.classList.add('rm');if(mt.ng)de.classList.add('noglass')}}catch(e){}/* 1.1.29: hide the plain opening until the theme's own one is ready, so it never flashes */try{if(localStorage.getItem('manna.pro.v1')==='1'&&localStorage.getItem('manna.auth.v1'))de.classList.add('sp-pro');else de.classList.add('sp-wait')}catch(e){}try{var nv=navigator,lvs=localStorage.getItem('manna.lite.v1')||'',gfx=localStorage.getItem('manna.gfx.v1')||'auto',slowHint=!!((nv.connection&&nv.connection.saveData)||(nv.deviceMemory&&nv.deviceMemory<=2)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=2)||(window.matchMedia&&matchMedia('(prefers-reduced-transparency: reduce)').matches)),midHint=!!((nv.deviceMemory&&nv.deviceMemory<=4)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=4)),lite=gfx==='low'||(gfx==='auto'&&(lvs==='1'||(lvs.indexOf('0')!==0&&slowHint)));if(lite)de.classList.add('lite');else if(gfx==='med'||(gfx==='auto'&&lvs.indexOf('0')!==0&&midHint))de.classList.add('gfx-med')}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Manna</title><meta name="description" content="Manna is a free food, calorie and workout tracker with personalized targets and a daily Bible verse."><link rel="canonical" href="https://themannaapp.vercel.app/">
-<link rel="manifest" href="manifest.webmanifest?v=282">
+<link rel="manifest" href="manifest.webmanifest?v=283">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Manna">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="favicon.ico?v=282" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=282"><link rel="icon" type="image/png" sizes="32x32" href="icons/manna-icon-32.png?v=282"><link rel="icon" type="image/png" sizes="192x192" href="icons/manna-icon-192.png?v=282"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=282"><link rel="mask-icon" href="safari-pinned-tab.svg?v=282" color="#000000"><meta property="og:type" content="website"><meta property="og:title" content="Manna"><meta property="og:description" content="Track food and workouts with personalized targets and a daily Bible verse."><meta property="og:url" content="https://themannaapp.vercel.app/"><meta property="og:image" content="https://themannaapp.vercel.app/img/og-image.png?v=282"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Manna: faith, fitness and food"><meta name="twitter:card" content="summary_large_image"><style>[hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}</style><style id="tokens-style">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="favicon.ico?v=283" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=283"><link rel="icon" type="image/png" sizes="32x32" href="icons/manna-icon-32.png?v=283"><link rel="icon" type="image/png" sizes="192x192" href="icons/manna-icon-192.png?v=283"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=283"><link rel="mask-icon" href="safari-pinned-tab.svg?v=283" color="#000000"><meta property="og:type" content="website"><meta property="og:title" content="Manna"><meta property="og:description" content="Track food and workouts with personalized targets and a daily Bible verse."><meta property="og:url" content="https://themannaapp.vercel.app/"><meta property="og:image" content="https://themannaapp.vercel.app/img/og-image.png?v=283"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Manna: faith, fitness and food"><meta name="twitter:card" content="summary_large_image"><style>[hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}</style><style id="tokens-style">
 /* ===== Version 186: one set of sizes for the whole app, loaded last so it wins ===== */
 :root{--t-xs:.72rem;--t-sm:.82rem;--t-md:.95rem;--t-h3:1.12rem;--r-card:20px;--r-in:14px;--r-ctl:999px;--h-btn:40px;--h-btn-sm:34px}
 /* buttons: every button is a pill, two sizes only */
@@ -3731,6 +3731,7 @@ html.sp-pro[data-vtheme="paper"] body #splash,html.sp-pro[data-vtheme="ink"] bod
       <header class="mhead"><div class="mh-l"><p class="mh-word"><svg class="mh-logo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M13 40.5V27.6C8.4 25.9 5.6 22.3 5.6 18.1 5.6 11.7 11.7 7 19.1 7h9.8c7.4 0 13.5 4.7 13.5 11.1 0 4.2-2.8 7.8-7.4 9.5v12.9a3.5 3.5 0 0 1-3.5 3.5H16.5a3.5 3.5 0 0 1-3.5-3.5zM22.25 14.6a1.75 1.75 0 0 1 3.5 0v3.9h3.9a1.75 1.75 0 0 1 0 3.5h-3.9v9.4a1.75 1.75 0 0 1-3.5 0V22h-3.9a1.75 1.75 0 0 1 0-3.5h3.9z"/></svg>Manna<span>.</span><span class="mpro mh-pro" role="img" aria-label="Manna Pro"><svg class="mpro-i" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="url(#mpro-g)" fill-rule="evenodd" d="M13 40.5V27.6C8.4 25.9 5.6 22.3 5.6 18.1 5.6 11.7 11.7 7 19.1 7h9.8c7.4 0 13.5 4.7 13.5 11.1 0 4.2-2.8 7.8-7.4 9.5v12.9a3.5 3.5 0 0 1-3.5 3.5H16.5a3.5 3.5 0 0 1-3.5-3.5zM22.25 14.6a1.75 1.75 0 0 1 3.5 0v3.9h3.9a1.75 1.75 0 0 1 0 3.5h-3.9v9.4a1.75 1.75 0 0 1-3.5 0V22h-3.9a1.75 1.75 0 0 1 0-3.5h3.9z"/></svg><i class="mpro-w">Manna</i><span class="mpro-p">Pro</span></span></p><p class="mh-greet" id="mh-greet"></p></div></header>
       <div class="hero">
         <div class="heart" id="hero-art"></div>
+        <i class="ds-dawn" aria-hidden="true"></i><i class="ds-sun" aria-hidden="true"></i>
         <div class="scrap" aria-hidden="true"></div>
         <a class="gear" href="#settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></a>
         <svg class="cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 3v18M6 8h12"/></svg>
@@ -3751,6 +3752,7 @@ html.sp-pro[data-vtheme="paper"] body #splash,html.sp-pro[data-vtheme="ink"] bod
         <a class="action" href="#workouts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/></svg><span id="t-logw">Log a workout</span><span class="yd-cat">Fitness</span><span class="yd-t">Workout</span><small class="yd-s" id="yd-w">View today's plan</small></a>
         <a class="action" href="#eat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3v6.5a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3M8 3v18M17.5 21V3c-2 0-3.5 2.6-3.5 6.5S15.5 15 17.5 15"/></svg><span id="t-logf">Log food</span><span class="yd-cat">Fuel</span><span class="yd-t">Food diary</span><small class="yd-s" id="yd-f">Log a meal</small></a>
       </div>
+      <div class="card stack" id="t-score" data-w="score"></div>
       <div class="card stack" id="t-refl" data-w="refl"></div>
       <div class="card stack tplan" id="t-plan" data-w="plan"></div>
       <div class="card" id="t-energy" data-w="energy"></div>
@@ -5226,6 +5228,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+  {v:283,name:'1.1.57',d:'Dec 24, 2026',t:'A day score and a glassy tab bar',lead:'A daily score out of 100 with a sunrise when you reach it, plus a glass tab bar with a liquid highlight.',s:['Home shows a Day score ring out of 100. It adds up your three daily things, your food targets and your water.','The phone tab bar is frosted glass now. The highlight starts from the tab you tap, winds up, stretches across and settles in 300 ms, and icons pop when picked.','Hold a tab to see its name, and watch a small ripple grow from the point you touch.','Swipe left or right between the main pages. At the first or last page the page stretches a little, then springs back.','Reach 100 on the Day score and the sun rises once that day. Later visits show a calm sun, so the big moment stays special.','The tab bar shrinks to icons while you scroll down, and comes back when you scroll up. The Day score chips arrive one after another.']},
   {v:282,name:'1.1.56',d:'Dec 24, 2026',t:'A tidier Themes page',s:['On the Themes page, the lock on Pro themes sits in the top corner now, so you can read the whole sample verse.']},
   {v:281,name:'1.1.55',d:'Dec 24, 2026',t:'Small fixes to theme colors',s:['The verse card in Faith now fills the screen when you open it from another page, with no gap above the bottom bar.','The Share button on the verse card is easier to see, most of all in the Fitness theme.','The small round icons and rings on Home and Stats now follow your theme too.']},
   {v:280,name:'1.1.54',d:'Dec 24, 2026',t:'Every tile in your theme\'s colors',s:['The verse card, Workout, Food, streak and goal tiles now change color with your theme, on every page. Paper keeps its original colors.','The wheat field, bread, book and sun pictures match your theme too, and so do badges, notices and the bottom bar.','Fixed a thin dark line across the cloud on the verse card on iPhone.','The five buttons under a verse in Faith fit on one row on a phone.','Cleaner edges on Home: the verse, the tiles and the cards line up.','Small text is a little bolder, shadows and the keyboard focus ring take your theme\'s color, and fades are smoother.']},
@@ -5759,7 +5762,7 @@ function onbInput(e){
     if(t===o||(t.closest&&t.closest('#onb-body'))){e.preventDefault();ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='282',APPNAME='1.1.56';
+var heroLast='',APPV='283',APPNAME='1.1.57';
 /* APPV is the build number (used for update checks). APPNAME is the version people see. Builds 222 and older were the beta. */
 function vName(n){n=+n;if(String(n)===String(APPV))return APPNAME;for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].v===n&&CHANGES[i].name)return CHANGES[i].name;return n&&n<=222?'Beta '+n:String(n)}
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'||id==='veil'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
@@ -6576,7 +6579,7 @@ var A2BR={safari:'Safari',chrome:'Chrome',firefox:'Firefox',edge:'Edge'};
 /* small drawings of the screens people will see */
 var A2SHARE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10.5H6.5A1.5 1.5 0 0 0 5 12v7.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V12a1.5 1.5 0 0 0-1.5-1.5H16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
 var A2PLUS='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8.5v7M8.5 12h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
-var A2ICON='<span class="a2app"><img src="icons/manna-icon-180.png?v=282" alt=""></span>';
+var A2ICON='<span class="a2app"><img src="icons/manna-icon-180.png?v=283" alt=""></span>';
 function a2Steps(E){
   var br=E.br,bn=A2BR[br]||'Safari',top=E.ipad||br==='chrome'||br==='edge',S2=[];
   S2.push({t:'Get the Manna app',h:'<div class="a2home"><div class="a2grid">'+'<i></i><i></i><i></i>'+A2ICON+'<i></i><i></i><i></i><i></i></div></div>',
@@ -12906,6 +12909,52 @@ function x43sync(){try{var de=document.documentElement,ls=x43land(),fit=document
 /* 1.1.34: the small scripts outside this one need these */
 try{window.mannaToast=toast;window.prefSave=prefSave}catch(e){}
 
+/* 1.1.54: Day score out of 100, and the sunrise when you reach it */
+function dayScore(){
+  var T=targets(),tot=totals(),st=todayStamp(),pt=Math.round(tot.p||0),pg=Math.max(1,T.protein||1);
+  var sv=null;try{sv=sessionView(0)}catch(e){}
+  var trainDone=!!(S.sched&&S.sched[0]&&S.sched[0].st==='done')||!!wdaysSync()[new Date().toDateString()];
+  var rest=!!(S.ill||(!sv&&hasSchedule())),read=S.readD===st;
+  var protein=Math.min(1,Math.max(0,pt/pg)),eatOk=pt>=pg*.9;
+  var kcal=Math.round(tot.kcal||0),kratio=kcal/Math.max(1,T.kcal||1);
+  var kcalK=kratio===0?0:(kratio>=.85&&kratio<=1.1)?1:(kratio<.85?Math.min(1,kratio/.85):Math.max(0,Math.min(1,1-(kratio-1.1)/.4)));
+  var planN=(eatOk?1:0)+((trainDone||rest)?1:0)+(read?1:0);
+  var parts=[{k:'plan',label:"Today's plan",got:planN*15,max:45,val:planN+' of 3'}];
+  parts.push({k:'food',label:'Food targets',got:protein*20+kcalK*15,max:35,val:Math.round((protein*.57+kcalK*.43)*100)+'%'});
+  try{
+    if(typeof X==='function'&&X('water')&&S.waterGoal>0){var wn=Math.round(waterN()),wg=Math.max(1,Math.round(wGoalOz())),wk=Math.max(0,Math.min(1,wn/wg));parts.push({k:'water',label:'Water',got:wk*20,max:20,val:wn+' of '+wg});}
+  }catch(e){}
+  var got=0,max=0;parts.forEach(function(p){got+=p.got;max+=p.max});
+  return {score:Math.max(0,Math.min(100,Math.round(got/Math.max(1,max)*100))),parts:parts,plan:planN,goal:max,got:got};
+}
+function sunSeen(){try{return JSON.parse(localStorage.getItem('manna.sunrise.v1')||'{}').d===todayStamp()}catch(e){return false}}
+function sunMark(){try{localStorage.setItem('manna.sunrise.v1',JSON.stringify({d:todayStamp()}))}catch(e){}}
+function renderDayScore(){
+  var el=$('#t-score'),vt=$('#v-today');if(!el||!vt)return;
+  var d=dayScore(),C=2*Math.PI*31,off=C*(1-d.score/100),done=d.score>=100,h,wasDone=vt.classList.contains('ds-done'),seen=sunSeen();
+  h='<div class="ds-wrap"><div class="ds-ring" role="img" aria-label="Day score '+d.score+' out of 100"><svg viewBox="0 0 76 76" aria-hidden="true" focusable="false"><circle class="ds-bg" cx="38" cy="38" r="31"/><circle class="ds-fg" cx="38" cy="38" r="31" stroke-dasharray="'+C.toFixed(2)+'" stroke-dashoffset="'+(el._dsOff==null?C:el._dsOff).toFixed(2)+'"/></svg><div class="ds-num"><b>'+d.score+'</b><span>of 100</span></div></div>'
+    +'<div class="ds-info"><div class="row spread"><h3>Day score</h3><span class="badge">'+(done?'Sunrise':d.score+' / 100')+'</span></div>'
+    +'<p class="small muted">'+(done?'Day complete. The sun is up.':d.plan===3?'All 3 things done. Finish your targets to reach 100.':d.score===0?'Three things a day. Each day starts fresh.':'Three things a day. Reach 100 and the sun comes up.')+'</p>'
+    +'<ul class="ds-parts">'+d.parts.map(function(p){var ok=p.got>=p.max-0.01;return '<li class="'+(ok?'ok':'')+'"><i></i>'+p.label+' · '+p.val+'</li>'}).join('')+'</ul></div></div>';
+  if(el.dataset.h!==h){
+    el.dataset.h=h;el.innerHTML=h;var fg=el.querySelector('.ds-fg');
+    if(fg)requestAnimationFrame(function(){fg.style.strokeDashoffset=off.toFixed(2)});
+    el._dsOff=off;
+  }else{
+    var f2=el.querySelector('.ds-fg');if(f2)f2.style.strokeDashoffset=off.toFixed(2);el._dsOff=off;
+  }
+  /* peak-end: the sunrise plays the first time you reach 100 today; after that it stays up calmly */
+  if(done){var first=vt.classList.contains('ds-first')||!seen;if(first)sunMark();vt.classList.add('ds-done');vt.classList.toggle('ds-first',first)}
+  else vt.classList.remove('ds-done','ds-first');
+  if(done&&!wasDone){el.classList.remove('ds-pop');void el.offsetWidth;el.classList.add('ds-pop');setTimeout(function(){el.classList.remove('ds-pop')},520)}
+  if(!el._dsEntered&&d.score>0){el._dsEntered=1;el.classList.add('ds-enter');setTimeout(function(){el.classList.remove('ds-enter')},720)}
+}
+try{window.__mannaDayScore=dayScore}catch(e){}
+try{var dsRefresh0=refresh;refresh=function(){var r=dsRefresh0.apply(this,arguments);try{renderDayScore()}catch(e){mErr(e,'dayScore')}return r}}catch(e){}
+addEventListener('hashchange',function(){try{renderDayScore()}catch(e){}});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){try{renderDayScore()}catch(e){mErr(e,'dayScore')}},350)});
+else setTimeout(function(){try{renderDayScore()}catch(e){mErr(e,'dayScore')}},350);
+
 })();
 </script>
 <script>
@@ -13126,7 +13175,7 @@ function end(){if(!D)return;var d=D;D=null;if(!d.on)return;var v=d.dy/Math.max(1
   else{d.c.style.transform='';d.c.style.opacity='';setTimeout(function(){d.c.style.transition=''},300)}}
 document.addEventListener('touchend',end);document.addEventListener('touchcancel',end)})();</script>
 <script>/* Version 199: the highlight glides between options in the bottom bar, Faith tabs, History's range switch and Settings pickers */
-(function(){var R=document.documentElement,last=new WeakMap(),GROUPS='#nav,#tabs,.sctabs,.hptabs,.seg';
+(function(){var R=document.documentElement,last=new WeakMap(),GROUPS='#nav,.sctabs,.hptabs,.seg';
 function act(el){var v=el.getAttribute('aria-current')||el.getAttribute('aria-pressed')||el.getAttribute('aria-selected');return v&&v!=='false'}
 function glide(box,from,to){if(R.classList.contains('rm')||R.classList.contains('lite')||!to.animate||!from.isConnected||from===to)return;var a=from.getBoundingClientRect(),b=to.getBoundingClientRect(),cb=box.getBoundingClientRect();if(!a.width||!b.width||Math.abs(a.top-b.top)>4)return;
   var cs=getComputedStyle(to);if(!cs.backgroundColor||cs.backgroundColor==='rgba(0, 0, 0, 0)')return;var g=document.createElement('i');g.setAttribute('aria-hidden','true');
@@ -16601,3 +16650,208 @@ z.setProperty('--s-scene',field(F[id]||F.paper))}
 try{set();new MutationObserver(function(){try{set()}catch(e){}}).observe(R0,{attributes:true,attributeFilter:['data-vtheme']})}catch(e){}
 })();
 </script>
+
+<style id="v1117">
+/* 1.1.54: day score, sunrise, frosted glass tab bar with a liquid highlight */
+#t-score .ds-wrap{display:flex;align-items:center;gap:1rem}
+#t-score .ds-ring{position:relative;flex:none;width:92px;height:92px}
+#t-score .ds-ring svg{width:100%;height:100%;transform:rotate(-90deg);display:block}
+#t-score .ds-ring circle{fill:none;stroke-width:8;stroke-linecap:round}
+#t-score .ds-bg{stroke:color-mix(in srgb,var(--ink) 10%,transparent)}
+#t-score .ds-fg{stroke:var(--accent);transition:stroke-dashoffset .7s cubic-bezier(.2,.8,.2,1),stroke .3s}
+html[data-vtheme="paper"] #t-score .ds-fg,html[data-vtheme="plain"] #t-score .ds-fg{stroke:var(--ink)}
+#t-score .ds-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+#t-score .ds-num b{font:700 1.55rem/1 var(--f-display);font-variant-numeric:tabular-nums}
+#t-score .ds-num span{font:600 .62rem/1 var(--f-ui);color:var(--muted);margin-top:2px;letter-spacing:.02em}
+#t-score .ds-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:.3rem}
+#t-score .ds-info h3{margin:0}
+#t-score .ds-parts{display:flex;flex-wrap:wrap;gap:.3rem;list-style:none;margin:.15rem 0 0;padding:0}
+#t-score .ds-parts li{display:inline-flex;align-items:center;gap:.3rem;font:600 .7rem/1 var(--f-ui);padding:.32rem .55rem;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--muted)}
+#t-score .ds-parts li.ok{color:color-mix(in srgb,var(--accent) 72%,var(--ink));background:color-mix(in srgb,var(--accent) 13%,transparent)}
+html[data-vtheme="paper"] #t-score .ds-parts li.ok,html[data-vtheme="plain"] #t-score .ds-parts li.ok{color:var(--ink);background:color-mix(in srgb,var(--ink) 9%,transparent)}
+#t-score .ds-parts li i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.65;font-style:normal}
+#v-today.ds-done #t-score{border-color:color-mix(in srgb,#f2b21b 45%,transparent)!important;background-image:linear-gradient(135deg,color-mix(in srgb,#ffcf6b 13%,transparent),transparent 62%)}
+#v-today.ds-done #t-score .ds-fg{stroke:#f2b21b}
+#v-today.ds-done #t-score .ds-num b{color:#c98a0a}
+#v-today.ds-done #t-score .badge{background:#f2b21b;color:#2b1a00;border-color:transparent}
+#v-today .hero .ds-sun,#v-today .hero .ds-dawn{display:none;position:absolute;pointer-events:none}
+#v-today .hero .ds-dawn{inset:0;z-index:0;border-radius:inherit;background:linear-gradient(205deg,rgba(255,196,96,.5),rgba(255,130,80,.16) 55%,transparent 80%)}
+#v-today .hero .ds-sun{z-index:1;right:-46px;bottom:-86px;width:230px;height:230px;border-radius:50%;
+  background:radial-gradient(circle at 50% 44%,#fffbe0 0%,#ffe07a 26%,#ffab3d 48%,rgba(255,150,60,0) 68%),repeating-conic-gradient(from 0deg,rgba(255,205,90,.55) 0deg 5deg,transparent 5deg 20deg);
+  -webkit-mask:radial-gradient(circle at 50% 44%,#000 0 46%,rgba(0,0,0,.55) 55%,transparent 70%);mask:radial-gradient(circle at 50% 44%,#000 0 46%,rgba(0,0,0,.55) 55%,transparent 70%)}
+#v-today.ds-done .hero .ds-dawn{display:block;opacity:1}
+#v-today.ds-done .hero .ds-sun{display:block;transform-origin:50% 44%}
+/* the sunrise plays once a day (peak-end), on repeat visits the sun just sits there calmly */
+#v-today.ds-done.ds-first .hero .ds-dawn{animation:dsDawn .9s ease both}
+#v-today.ds-done.ds-first .hero .ds-sun{animation:dsSunrise 1.4s cubic-bezier(.22,.8,.2,1) both,dsSunSpin 28s linear 1.4s infinite}
+@keyframes dsSunrise{0%{transform:translate(-72px,128px) scale(.55) rotate(-35deg);opacity:0}18%{transform:translate(-62px,130px) scale(.58) rotate(-30deg);opacity:.55}58%{transform:translate(-4px,-12px) scale(1.04) rotate(4deg);opacity:1}78%{transform:translate(3px,5px) scale(.97) rotate(-1deg)}100%{transform:none;opacity:1}}
+@keyframes dsSunSpin{to{rotate:360deg}}
+@keyframes dsDawn{from{opacity:0}to{opacity:1}}
+html.rm #v-today.ds-done .hero .ds-sun,html.rm #v-today.ds-done .hero .ds-dawn{animation:none}
+@media (prefers-reduced-motion:reduce){#v-today.ds-done .hero .ds-sun,#v-today.ds-done .hero .ds-dawn{animation:none}}
+/* glass floating tab bar (beats the v50 phone-bar rules on specificity, all non-toon themes) */
+@media (max-width:899px){
+  html:not(.toon):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(#_) #tabs.tabs{background:linear-gradient(180deg,rgba(40,42,50,.74),rgba(21,22,26,.64))!important;-webkit-backdrop-filter:blur(22px) saturate(1.8)!important;backdrop-filter:blur(22px) saturate(1.8)!important;border:1px solid rgba(255,255,255,.15)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.04),0 16px 36px -12px rgba(0,0,0,.55)!important;transition:transform .28s cubic-bezier(.2,.8,.2,1),padding .24s cubic-bezier(.2,.8,.2,1),opacity .2s!important;transform-origin:50% 100%}
+  html.lite:not(.toon):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(#_) #tabs.tabs,html.noglass:not(.toon):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(#_) #tabs.tabs{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:linear-gradient(180deg,#23252c,#15161a)!important}
+  html:not(.toon):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(#_) #tabs.tabs a,html:not(.toon):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(#_) #tabs.tabs button{position:relative;z-index:2;transition:transform .18s cubic-bezier(.2,.8,.2,1),color .2s,background-color .2s}
+  html body:not(#_) #tabs.tabs a:active,html body:not(#_) #tabs.tabs button:active{transform:scale(.9)}
+  html body:not(#_) #tabs.tabs a svg,html body:not(#_) #tabs.tabs button svg{transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+  html body:not(#_) #tabs.tabs [aria-current=page] svg{animation:tabPop .3s cubic-bezier(.2,.8,.2,1)}
+  html.rm body:not(#_) #tabs.tabs [aria-current=page] svg{animation:none}
+  html.tabs-compact:not(.toon):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(#_) #tabs.tabs{transform:translateY(16px) scale(.9)!important;opacity:.94}
+  html.tabs-compact:not(.toon):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(#_) #tabs.tabs a,html.tabs-compact:not(.toon):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(#_) #tabs.tabs button{padding-top:.28rem!important;padding-bottom:.28rem!important;min-height:40px!important}
+  html.tabs-compact:not(.toon):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(#_) #tabs.tabs a>span,html.tabs-compact:not(.toon):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(#_) #tabs.tabs button>span{display:none!important}
+  html.tabs-compact:not(.toon):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(#_) #tabs.tabs svg{width:23px!important;height:23px!important}
+  @keyframes tabPop{0%{transform:scale(.86) rotate(-10deg)}45%{transform:scale(1.24) rotate(6deg)}75%{transform:scale(.96) rotate(-2deg)}100%{transform:none}}
+}
+html body:not(#_) #tabs.tabs .tab-liq{position:absolute;z-index:1;border-radius:999px;pointer-events:none;background:var(--sun,#ffd84d);border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 18px -4px rgba(0,0,0,.45)}
+html[data-vtheme="paper"] body:not(#_) #tabs.tabs .tab-liq,html[data-vtheme="plain"] body:not(#_) #tabs.tabs .tab-liq{background:color-mix(in srgb,var(--accent) 88%,#fff 6%);border-color:rgba(0,0,0,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 4px 14px -4px rgba(0,0,0,.28)}
+/* press-and-hold label, drawn above the bar */
+html body:not(#_) .tab-peek.tab-peek{position:fixed;z-index:70;transform:translate(-50%,-100%);padding:.42rem .72rem;border-radius:999px;font:600 .78rem/1 var(--f-ui);color:#fff;background:rgba(24,26,32,.94);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 24px rgba(0,0,0,.35);pointer-events:none;animation:peekIn .16s cubic-bezier(.2,.8,.2,1) both}
+@keyframes peekIn{from{opacity:0;transform:translate(-50%,-100%) translateY(6px) scale(.92)}to{opacity:1;transform:translate(-50%,-100%) scale(1)}}
+/* origin-aware press ripple: grows out of the exact point you touched */
+html body:not(#_) #tabs.tabs .tab-fx{position:absolute;z-index:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.55),rgba(255,255,255,0) 70%);animation:tabFx .3s ease-out forwards}
+@keyframes tabFx{from{transform:scale(.2);opacity:.9}to{transform:scale(6.5);opacity:0}}
+/* day score: chips arrive one after another (stagger), ring gives a little squash when it fills */
+#t-score.ds-enter .ds-parts li{animation:dsChip .3s cubic-bezier(.2,.8,.2,1) both}
+#t-score.ds-enter .ds-parts li:nth-child(2){animation-delay:.045s}
+#t-score.ds-enter .ds-parts li:nth-child(3){animation-delay:.09s}
+@keyframes dsChip{from{opacity:0;transform:translateY(7px) scale(.94)}to{opacity:1;transform:none}}
+#t-score.ds-pop .ds-ring{animation:dsRingPop .42s cubic-bezier(.2,.8,.2,1)}
+@keyframes dsRingPop{0%{transform:scale(1)}40%{transform:scale(1.08)}72%{transform:scale(.985)}100%{transform:scale(1)}}
+html.rm #t-score.ds-enter .ds-parts li,html.rm #t-score.ds-pop .ds-ring,html.rm #tabs.tabs .tab-fx{animation:none}
+@media (prefers-reduced-motion:reduce){#t-score.ds-enter .ds-parts li,#t-score.ds-pop .ds-ring,#tabs.tabs .tab-fx{animation:none}}
+/* page swipes slide in on a soft arc, under 250 ms */
+.sw-in-l{animation:swInL .24s cubic-bezier(.4,0,.2,1) both}
+.sw-in-r{animation:swInR .24s cubic-bezier(.4,0,.2,1) both}
+@keyframes swInL{from{opacity:.45;transform:translate(18px,6px)}to{opacity:1;transform:none}}
+@keyframes swInR{from{opacity:.45;transform:translate(-18px,6px)}to{opacity:1;transform:none}}
+</style>
+
+<script>/* 1.1.54: liquid glass tab bar, hold-to-peek labels, swipe between the main pages */
+(function(){
+  var R=document.documentElement,tabs=document.querySelector('#tabs'),liq=null,lastOn=null,liqAn=null;
+  function q1(s,r){return (r||document).querySelector(s)}
+  function qa(s,r){return [].slice.call((r||document).querySelectorAll(s))}
+  function activeTab(){return tabs&&q1('[aria-current="page"]',tabs)}
+  function clearLiq(){
+    if(liqAn){try{liqAn.onfinish=liqAn.oncancel=null;liqAn.cancel()}catch(e){}liqAn=null}
+    if(liq&&liq.parentNode)liq.parentNode.removeChild(liq);liq=null;
+    if(tabs)qa('[data-tab]',tabs).forEach(function(t){t.style.removeProperty('background-color');t.style.removeProperty('background')});
+  }
+  function phoneBar(){return !!(window.matchMedia&&matchMedia('(max-width:899px)').matches)}
+  function curView(){var vs=document.querySelectorAll('.view');for(var i=0;i<vs.length;i++)if(!vs[i].hidden)return vs[i];return null}
+  function springBack(el){if(!el)return;el.style.transition='transform .3s cubic-bezier(.3,1.5,.55,1)';el.style.transform='';setTimeout(function(){if(el.style)el.style.transition=''},340)}
+  function morph(from,to){
+    /* liquid indicator: winds up, stretches across on an arc, overshoots, settles (300 ms). Tapping again mid-flight restarts from where the blob is now. */
+    if(!tabs||!from||!to||from===to||!phoneBar()||R.classList.contains('rm')||R.classList.contains('toon'))return;
+    var tr=tabs.getBoundingClientRect(),b=to.getBoundingClientRect();if(!b.width||!tr.width)return;
+    var prev=null;try{prev=liq?liq.getBoundingClientRect():null}catch(e){}
+    clearLiq();
+    var l1=b.left-tr.left,r1=b.right-tr.left,pad=7,a=from.getBoundingClientRect();
+    var usePrev=!!(prev&&prev.width>0&&prev.right>tr.left&&prev.left<tr.right);
+    var l0=usePrev?prev.left-tr.left:a.left-tr.left,w0=usePrev?prev.width:a.width;
+    if(!usePrev&&!a.width)return;
+    var r0=l0+w0;
+    var el=document.createElement('i');el.className='tab-liq';el.setAttribute('aria-hidden','true');tabs.appendChild(el);liq=el;
+    to.style.setProperty('background-color','transparent','important');
+    var lo=Math.min(l0,l1)-pad,hi=Math.max(r0,r1)+pad,mid=hi-lo;
+    el.style.left=l0+'px';el.style.width=w0+'px';el.style.top=(b.top-tr.top)+'px';el.style.height=b.height+'px';
+    var an;try{
+      an=el.animate([
+        {left:(l0+2)+'px',width:Math.max(14,w0-5)+'px',transform:'scaleY(1.05) scaleX(.94)',offset:0},
+        {left:lo+'px',width:mid+'px',transform:'translateY(-2px) scaleY(.8) scaleX(1.03)',offset:.45},
+        {left:(l1-5)+'px',width:Math.max(24,b.width+10)+'px',transform:'translateY(1px) scaleY(1.07) scaleX(.99)',offset:.78},
+        {left:l1+'px',width:b.width+'px',transform:'none',offset:1}
+      ],{duration:300,easing:'cubic-bezier(.4,0,.2,1)'});
+    }catch(e){to.style.removeProperty('background-color');if(el.parentNode)el.parentNode.removeChild(el);liq=null;return}
+    liqAn=an;
+    var fin=false,settle=function(){if(fin)return;fin=true;var tgt=to;setTimeout(function(){/* handoff: the tab turns yellow at once, no fade under the leaving blob */tgt.style.setProperty('transition','none','important');tgt.style.removeProperty('background-color');if(el.parentNode)el.parentNode.removeChild(el);if(liq===el)liq=null;if(liqAn===an)liqAn=null;requestAnimationFrame(function(){tgt.style.removeProperty('transition')})},30)};
+    an.onfinish=settle;an.oncancel=settle;
+  }
+  if(tabs&&window.MutationObserver){
+    lastOn=activeTab();
+    new MutationObserver(function(){var on=activeTab();if(on&&lastOn&&on!==lastOn)morph(lastOn,on);lastOn=on}).observe(tabs,{subtree:true,attributes:true,attributeFilter:['aria-current']});
+  }
+  /* the bar shrinks to icons on scroll down and comes back on scroll up */
+  var lastY=window.scrollY||0,scTick=false;
+  addEventListener('scroll',function(){
+    if(scTick)return;scTick=true;requestAnimationFrame(function(){
+      scTick=false;var y=Math.max(0,window.scrollY||0),d=y-lastY;lastY=y;
+      if(y<80||!phoneBar()||document.body.classList.contains('modal-open')||document.body.classList.contains('sheet')||R.classList.contains('touring')){R.classList.remove('tabs-compact');return}
+      if(d>6)R.classList.add('tabs-compact');else if(d<-4)R.classList.remove('tabs-compact');
+    });
+  },{passive:true});
+  addEventListener('hashchange',function(){R.classList.remove('tabs-compact');lastY=0});
+  /* press and hold a tab to see its name */
+  var peekEl=null,peekT=null,pStart=null;
+  function hidePeek(){if(peekT){clearTimeout(peekT);peekT=null}if(peekEl&&peekEl.parentNode)peekEl.parentNode.removeChild(peekEl);peekEl=null;pStart=null}
+  if(tabs){
+    tabs.addEventListener('pointerdown',function(e){
+      var t=e.target.closest&&e.target.closest('[data-tab]');if(!t||t.id==='more'||e.pointerType==='mouse')return;
+      pStart={x:e.clientX,y:e.clientY};
+      if(!R.classList.contains('rm')){try{var tr=tabs.getBoundingClientRect(),fx=document.createElement('i');fx.className='tab-fx';fx.setAttribute('aria-hidden','true');fx.style.left=(e.clientX-tr.left)+'px';fx.style.top=(e.clientY-tr.top)+'px';tabs.appendChild(fx);setTimeout(function(){if(fx.parentNode)fx.parentNode.removeChild(fx)},320);if(tabs.querySelectorAll('.tab-fx').length>5)tabs.querySelector('.tab-fx').remove()}catch(x){}}
+      peekT=setTimeout(function(){
+        if(!t.isConnected)return;
+        var sp=t.querySelector('span'),label=((sp&&sp.textContent)||t.getAttribute('aria-label')||'').trim();if(!label)return;
+        hidePeek();
+        var r=t.getBoundingClientRect();peekEl=document.createElement('span');peekEl.className='tab-peek';peekEl.setAttribute('aria-hidden','true');peekEl.textContent=label;document.body.appendChild(peekEl);
+        peekEl.style.left=Math.max(54,Math.min(window.innerWidth-54,r.left+r.width/2))+'px';peekEl.style.top=Math.max(54,r.top-10)+'px';
+        try{navigator.vibrate&&navigator.vibrate(6)}catch(x){}
+      },300);
+    },{passive:true});
+    tabs.addEventListener('pointermove',function(e){if(pStart&&(Math.abs(e.clientX-pStart.x)>10||Math.abs(e.clientY-pStart.y)>10))hidePeek()},{passive:true});
+    ['pointerup','pointercancel','pointerleave'].forEach(function(ev){tabs.addEventListener(ev,hidePeek,{passive:true})});
+    addEventListener('scroll',hidePeek,{passive:true});
+  }
+  /* swipe left or right between the main pages */
+  var ORD=['today','workouts','eat','friends','scripture'],byTab={},sw=null;
+  qa('[data-tab]',tabs||document).forEach(function(t){byTab[t.dataset.tab]=t});
+  function mainTabs(){return ORD.filter(function(id){var t=byTab[id];return t&&t.getClientRects().length&&getComputedStyle(t).display!=='none'})}
+  function swipeOK(t){
+    if(!t||!t.closest||!t.closest('.view'))return false;
+    if(t.closest('#tabs,#subnav,.modal,[role=dialog],.sheet,input,textarea,select,[contenteditable],.swtrack,.hpscroll,.chips,.co-list,.vtrack,.sctabs,.hptabs,.vfeed,.swipe,.swrow,[data-swipe]'))return false;
+    var el=t,stop=t.closest('main')||document.body;
+    while(el&&el!==stop.parentNode){if(el.scrollWidth&&el.clientWidth&&el.scrollWidth>el.clientWidth+12){var ox=getComputedStyle(el).overflowX;if(ox==='auto'||ox==='scroll')return false}el=el.parentElement}
+    return true;
+  }
+  function nextTab(dx){
+    var L=mainTabs(),at=activeTab(),cur=at&&at.dataset?at.dataset.tab:'',i=L.indexOf(cur);
+    if(i<0)return null;var tg=L[i+(dx<0?1:-1)];return tg&&tg!==cur?tg:null;
+  }
+  document.addEventListener('touchstart',function(e){
+    sw=null;
+    if(e.touches.length!==1||document.body.classList.contains('modal-open')||document.body.classList.contains('sheet')||R.classList.contains('touring'))return;
+    if(!document.querySelector('.modal:not([hidden])')&&swipeOK(e.target)){var t=e.touches[0];sw={x:t.clientX,y:t.clientY,t0:Date.now(),on:false,edge:false}}
+  },{passive:true,capture:true});
+  document.addEventListener('touchmove',function(e){
+    if(!sw)return;if(e.touches.length!==1){sw=null;return}
+    var t=e.touches[0],dx=t.clientX-sw.x,dy=t.clientY-sw.y;
+    if(!sw.on){
+      if(Math.abs(dx)>16&&Math.abs(dx)>Math.abs(dy)*1.4)sw.on=true;
+      else if(Math.abs(dy)>16){sw=null;return}
+    }
+    if(sw.on){
+      /* rubber band: at the first or last page the page itself stretches a little with your finger */
+      var v=curView(),tg=nextTab(dx);
+      if(!tg){sw.edge=true;if(v&&!R.classList.contains('rm')){v.style.transition='none';v.style.transform='translateX('+Math.max(-24,Math.min(24,dx*0.28))+'px)'}}
+      else if(sw.edge){sw.edge=false;if(v){v.style.transition='none';v.style.transform=''}}
+    }
+  },{passive:true,capture:true});
+  document.addEventListener('touchend',function(e){
+    var s=sw;sw=null;if(!s||!s.on)return;var t=e.changedTouches&&e.changedTouches[0];if(!t)return;
+    var dx=t.clientX-s.x,dy=t.clientY-s.y,dt=Date.now()-s.t0;
+    if(s.edge){springBack(curView());return}
+    if(Math.abs(dx)<64||Math.abs(dx)<Math.abs(dy)*1.6||dt>750)return;
+    var tg=nextTab(dx);if(!tg)return;
+    try{sessionStorage.setItem('manna.swdir',dx<0?'l':'r')}catch(x){}
+    location.hash='#'+tg;
+  },{passive:true,capture:true});
+  document.addEventListener('touchcancel',function(){if(sw){sw=null;springBack(curView())}},{passive:true,capture:true});
+  addEventListener('hashchange',function(){
+    var dir='';try{dir=sessionStorage.getItem('manna.swdir')||'';sessionStorage.removeItem('manna.swdir')}catch(x){}
+    var v=curView();if(v){v.style.transition='';v.style.transform=''}
+    if(!dir||!v)return;
+    v.classList.remove('sw-in-l','sw-in-r');void v.offsetWidth;v.classList.add(dir==='l'?'sw-in-l':'sw-in-r');setTimeout(function(){v.classList.remove('sw-in-l','sw-in-r')},280);
+  });
+})();</script>
