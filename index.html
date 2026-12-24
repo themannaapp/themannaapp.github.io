@@ -4,11 +4,11 @@
 var API=/\.github\.io$/i.test(location.hostname)?'https://themannaapp.vercel.app':'';
 /* Style and font before first paint, so the page doesn't flash */try{var pp0=JSON.parse(localStorage.getItem('manna.prefs.v1')||'{}')||{},st0=false,f0=pp0.fontPicked&&pp0.font!=='clean'?pp0.font:(st0?'toon':'classic');if(st0)document.documentElement.classList.add('toon');if(f0==='classic')document.documentElement.classList.add('fclassic')}catch(e){}try{var sa0=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);if(location.hash==='#welcome'||(!pp0.onboarded&&!sa0&&!localStorage.getItem('manna.landed')))document.documentElement.classList.add('landing')}catch(e){}
 /* Email sign-in links */try{var hh=location.hash||'';if(/(^#|&)(access_token|error_description)=/.test(hh)){var q={};hh.slice(1).split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0)q[decodeURIComponent(kv.slice(0,i))]=decodeURIComponent(kv.slice(i+1).replace(/\+/g,' '))});localStorage.setItem('manna.auth.pending',JSON.stringify({access_token:q.access_token,refresh_token:q.refresh_token,expires_in:q.expires_in,type:q.type,error:q.error_description}));history.replaceState(null,'',location.pathname+location.search+'#settings')}}catch(e){}/* Apply the last-used theme before first paint so the default red never flashes */var de=document.documentElement;var dk0=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'ink':'paper';de.setAttribute('data-vtheme',dk0);try{var mt=JSON.parse(localStorage.getItem('manna.theme.v1')||'null');if(mt&&/^[a-z]+$/.test(mt.id)){if(mt.id==='linen'||mt.id==='plain')mt.id=dk0;de.setAttribute('data-vtheme',mt.id);var fsx=innerWidth<=860?mt.fsP:mt.fsD;if(fsx||mt.fs)de.style.fontSize=(fsx||mt.fs)+'px';if(mt.hc)de.classList.add('hc');if(mt.rm)de.classList.add('rm');if(mt.ng)de.classList.add('noglass')}}catch(e){}/* 1.1.29: hide the plain opening until the theme's own one is ready, so it never flashes */try{if(localStorage.getItem('manna.pro.v1')==='1'&&localStorage.getItem('manna.auth.v1'))de.classList.add('sp-pro');else de.classList.add('sp-wait')}catch(e){}try{var nv=navigator,lvs=localStorage.getItem('manna.lite.v1')||'',gfx=localStorage.getItem('manna.gfx.v1')||'auto',slowHint=!!((nv.connection&&nv.connection.saveData)||(nv.deviceMemory&&nv.deviceMemory<=2)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=2)||(window.matchMedia&&matchMedia('(prefers-reduced-transparency: reduce)').matches)),midHint=!!((nv.deviceMemory&&nv.deviceMemory<=4)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=4)),lite=gfx==='low'||(gfx==='auto'&&(lvs==='1'||(lvs.indexOf('0')!==0&&slowHint)));if(lite)de.classList.add('lite');else if(gfx==='med'||(gfx==='auto'&&lvs.indexOf('0')!==0&&midHint))de.classList.add('gfx-med')}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Manna</title><meta name="description" content="Manna is a free food, calorie and workout tracker with personalized targets and a daily Bible verse."><link rel="canonical" href="https://themannaapp.vercel.app/">
-<link rel="manifest" href="manifest.webmanifest?v=281">
+<link rel="manifest" href="manifest.webmanifest?v=282">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Manna">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="favicon.ico?v=281" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=281"><link rel="icon" type="image/png" sizes="32x32" href="icons/manna-icon-32.png?v=281"><link rel="icon" type="image/png" sizes="192x192" href="icons/manna-icon-192.png?v=281"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=281"><link rel="mask-icon" href="safari-pinned-tab.svg?v=281" color="#000000"><meta property="og:type" content="website"><meta property="og:title" content="Manna"><meta property="og:description" content="Track food and workouts with personalized targets and a daily Bible verse."><meta property="og:url" content="https://themannaapp.vercel.app/"><meta property="og:image" content="https://themannaapp.vercel.app/img/og-image.png?v=281"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Manna: faith, fitness and food"><meta name="twitter:card" content="summary_large_image"><style>[hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}</style><style id="tokens-style">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="favicon.ico?v=282" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=282"><link rel="icon" type="image/png" sizes="32x32" href="icons/manna-icon-32.png?v=282"><link rel="icon" type="image/png" sizes="192x192" href="icons/manna-icon-192.png?v=282"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=282"><link rel="mask-icon" href="safari-pinned-tab.svg?v=282" color="#000000"><meta property="og:type" content="website"><meta property="og:title" content="Manna"><meta property="og:description" content="Track food and workouts with personalized targets and a daily Bible verse."><meta property="og:url" content="https://themannaapp.vercel.app/"><meta property="og:image" content="https://themannaapp.vercel.app/img/og-image.png?v=282"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Manna: faith, fitness and food"><meta name="twitter:card" content="summary_large_image"><style>[hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}</style><style id="tokens-style">
 /* ===== Version 186: one set of sizes for the whole app, loaded last so it wins ===== */
 :root{--t-xs:.72rem;--t-sm:.82rem;--t-md:.95rem;--t-h3:1.12rem;--r-card:20px;--r-in:14px;--r-ctl:999px;--h-btn:40px;--h-btn-sm:34px}
 /* buttons: every button is a pill, two sizes only */
@@ -3836,7 +3836,7 @@ html.sp-pro[data-vtheme="paper"] body #splash,html.sp-pro[data-vtheme="ink"] bod
         <p class="small muted">Paste a routine, like "squats 4x8" or "run 20 min", or add a photo or screenshot of one and Manna reads it. Pasting text is free.</p>
         <textarea id="nt-text" aria-label="Routine text to import" placeholder="Leg day&#10;squats 4x8&#10;lunges 3x10&#10;plank 3x40s&#10;run 10 min"></textarea>
         <div class="row"><button class="btn primary" data-act="ntparse">Convert to routine</button><button class="btn" data-act="ntsample">Load an example</button><label class="btn" for="nt-file" style="cursor:pointer">Choose text file</label><input type="file" id="nt-file" accept=".txt,.md,text/plain" hidden></div>
-        <div class="row imp-ph"><button class="btn sm" data-act="impcam" data-k="nt"><span aria-hidden="true">📷</span> Photo</button><button class="btn sm" data-act="impup" data-k="nt"><span aria-hidden="true">🖼️</span> Upload photo</button><span class="small muted aicost">1 credit</span><input type="file" id="nt-cam" accept="image/*" capture="environment" hidden><input type="file" id="nt-up" accept="image/*,.heic,.heif" hidden></div>
+        <div class="row imp-ph"><button class="btn sm" data-act="impcam" data-k="nt"><svg class="x56i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.500-2.500h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.200" r="3.400"/></svg> Photo</button><button class="btn sm" data-act="impup" data-k="nt"><svg class="x56i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="4.500" width="17" height="15" rx="2.500"/><circle cx="9" cy="10" r="1.600"/><path d="M4 17l5-4.500 3.500 3L16 12l4.500 4.500"/></svg> Upload photo</button><span class="small muted aicost">1 credit</span><input type="file" id="nt-cam" accept="image/*" capture="environment" hidden><input type="file" id="nt-up" accept="image/*,.heic,.heif" hidden></div>
         <div id="nt-out" aria-live="polite"></div>
           </div>
         </div>
@@ -3889,7 +3889,7 @@ html.sp-pro[data-vtheme="paper"] body #splash,html.sp-pro[data-vtheme="ink"] bod
         <p class="small muted">Paste a weekly plan, one day per line, like <span class="mono">Monday: Push Day</span>. Or add a photo or screenshot of one and Manna reads it.</p>
         <textarea id="si-text" aria-label="Paste your weekly schedule" placeholder="Monday: Push Day&#10;Tuesday: rest&#10;Wednesday: Legs&#10;  Squat 4x8&#10;  Lunges 3x10&#10;Thu/Sat: 30 min run&#10;Friday: Pull Day"></textarea>
         <div class="row"><button class="btn primary" data-act="siread">Read schedule</button><button class="btn sm" data-act="sisample">Try an example</button></div>
-        <div class="row imp-ph"><button class="btn sm" data-act="impcam" data-k="si"><span aria-hidden="true">📷</span> Photo</button><button class="btn sm" data-act="impup" data-k="si"><span aria-hidden="true">🖼️</span> Upload photo</button><span class="small muted aicost">1 credit</span><input type="file" id="si-cam" accept="image/*" capture="environment" hidden><input type="file" id="si-up" accept="image/*,.heic,.heif" hidden></div>
+        <div class="row imp-ph"><button class="btn sm" data-act="impcam" data-k="si"><svg class="x56i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.500-2.500h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.200" r="3.400"/></svg> Photo</button><button class="btn sm" data-act="impup" data-k="si"><svg class="x56i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="4.500" width="17" height="15" rx="2.500"/><circle cx="9" cy="10" r="1.600"/><path d="M4 17l5-4.500 3.500 3L16 12l4.500 4.500"/></svg> Upload photo</button><span class="small muted aicost">1 credit</span><input type="file" id="si-cam" accept="image/*" capture="environment" hidden><input type="file" id="si-up" accept="image/*,.heic,.heif" hidden></div>
         <div id="si-out" aria-live="polite"></div>
       </div>
     </section>
@@ -3954,7 +3954,7 @@ html.sp-pro[data-vtheme="paper"] body #splash,html.sp-pro[data-vtheme="ink"] bod
       <div class="card stack" id="e-quick">
         <h3>Log it</h3>
         <form id="l-form" class="row" autocomplete="off"><input type="text" id="l-text" placeholder="2 eggs and toast with butter" aria-label="What did you eat" style="flex:1;min-width:min(14rem,100%)" enterkeyhint="done" autocomplete="off"><button class="btn primary" type="submit">Log it</button></form>
-        <div class="row"><button class="btn sm" data-act="voice" id="l-voice">🎙 Speak it</button><button class="btn sm" data-act="lphoto"><span aria-hidden="true">📷</span> Photo</button><button class="btn sm" data-act="lupload"><span aria-hidden="true">🖼️</span> Upload photo</button><button class="btn sm" data-act="bcopen"><svg class="bc-ic" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M4 7V5.5A1.5 1.5 0 0 1 5.5 4H7M17 4h1.5A1.5 1.5 0 0 1 20 5.5V7M20 17v1.5a1.5 1.5 0 0 1-1.5 1.5H17M7 20H5.5A1.5 1.5 0 0 1 4 18.5V17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8 8v8M11 8v8M13.5 8v8M16 8v8" stroke="currentColor" stroke-width="1.6"/></svg> Scan barcode</button></div>
+        <div class="x56lg"><button class="btn sm" data-act="voice" id="l-voice"><svg class="x56i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.500 6.500 0 0 0 13 0M12 18v3"/></svg> Speak it</button><button class="btn sm" data-act="lphoto"><svg class="x56i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.500-2.500h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.200" r="3.400"/></svg> Photo</button><button class="btn sm" data-act="lupload"><svg class="x56i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="4.500" width="17" height="15" rx="2.500"/><circle cx="9" cy="10" r="1.600"/><path d="M4 17l5-4.500 3.500 3L16 12l4.500 4.500"/></svg> Upload</button><button class="btn sm" data-act="bcopen"><svg class="x56i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M8 9v6M12 9v6M16 9v6"/></svg> Barcode</button></div>
         <input type="file" id="l-cam" accept="image/*" capture="environment" hidden><input type="file" id="l-up" accept="image/*,.heic,.heif" hidden>
                 <div id="l-res" aria-live="polite"></div>
         <div id="ph-box" hidden class="note stack">
@@ -3968,23 +3968,23 @@ html.sp-pro[data-vtheme="paper"] body #splash,html.sp-pro[data-vtheme="ink"] bod
       </div>
       <div class="card stack" id="e-qadd"><h3>Quick add</h3><div id="l-freq" class="stack"></div><div id="l-saved"></div></div>
       <div class="card stack" id="e-more"><div class="sh"><h3>More ways to log</h3></div>
-        <details class="msec" id="em-find"><summary><span class="msi" aria-hidden="true">🔎</span><span class="mst"><b>Search the food list</b><span>Thousands of foods, plus photos and barcodes</span></span><span class="msc" aria-hidden="true"></span></summary><div class="stack msb">
+        <details class="msec" id="em-find"><summary><span class="msi" aria-hidden="true"><svg class="x56i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M20 20l-4.200-4.200"/></svg></span><span class="mst"><b>Search the food list</b><span>Thousands of foods, plus photos and barcodes</span></span><span class="msc" aria-hidden="true"></span></summary><div class="stack msb">
         <div class="mrow"><input type="text" id="f-q" placeholder="Type a food, like salmon or Big Mac" aria-label="Search the food list" enterkeyhint="search" autocomplete="off" spellcheck="false"></div>
-        <div class="mtools"><button class="btn sm" data-act="fcam"><span aria-hidden="true">📷</span> Photo</button><button class="btn sm" data-act="fup"><span aria-hidden="true">🖼️</span> Upload photo</button><button class="btn sm" data-act="bcopen"><svg class="bc-ic" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M4 7V5.5A1.5 1.5 0 0 1 5.5 4H7M17 4h1.5A1.5 1.5 0 0 1 20 5.5V7M20 17v1.5a1.5 1.5 0 0 1-1.5 1.5H17M7 20H5.5A1.5 1.5 0 0 1 4 18.5V17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8 8v8M11 8v8M13.5 8v8M16 8v8" stroke="currentColor" stroke-width="1.6"/></svg> Scan barcode</button></div>
+        <div class="mtools x56lg" style="grid-template-columns:repeat(3,minmax(0,1fr))"><button class="btn sm" data-act="fcam"><svg class="x56i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.500-2.500h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.200" r="3.400"/></svg> Photo</button><button class="btn sm" data-act="fup"><svg class="x56i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="4.500" width="17" height="15" rx="2.500"/><circle cx="9" cy="10" r="1.600"/><path d="M4 17l5-4.500 3.500 3L16 12l4.500 4.500"/></svg> Upload</button><button class="btn sm" data-act="bcopen"><svg class="x56i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M8 9v6M12 9v6M16 9v6"/></svg> Barcode</button></div>
         <input type="file" id="f-cam" accept="image/*" capture="environment" hidden><input type="file" id="f-up" accept="image/*" hidden>
         <div id="f-ask-out" aria-live="polite"></div>
         <div class="fgrid" id="e-res"></div>
         </div></details>
-        <details class="msec" id="em-desc"><summary><span class="msi" aria-hidden="true">✍️</span><span class="mst"><b>Describe it for an estimate</b><span>Say it your way and Manna does the numbers</span></span><span class="msc" aria-hidden="true"></span></summary><div class="stack msb">
+        <details class="msec" id="em-desc"><summary><span class="msi" aria-hidden="true"><svg class="x56i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.800 2.800 0 0 0-4-4L4 16zM13.500 6.500l4 4"/></svg></span><span class="mst"><b>Describe it for an estimate</b><span>Say it your way and Manna does the numbers</span></span><span class="msc" aria-hidden="true"></span></summary><div class="stack msb">
         <textarea id="e-ai" aria-label="Describe what you ate" rows="3" placeholder="Like “two slices of pepperoni pizza and a cola”"></textarea>
         <div class="row" style="align-items:flex-end"><label class="f" for="e-amt" style="flex:1;min-width:min(9rem,100%)">Amount, if you know it<input type="number" id="e-amt" min="0" step="any" inputmode="decimal" placeholder="Optional"></label><div class="chips" id="e-unit" role="group" aria-label="Amount units"></div></div>
-        <div class="row"><button class="btn primary" data-act="eestimate"><span aria-hidden="true">✨</span> Estimate it</button><span class="small muted">You can change the amount after.</span></div>
+        <div class="row"><button class="btn primary" data-act="eestimate">Estimate it</button><span class="small muted">You can change the amount after.</span></div>
         </div></details>
-        <details class="msec" id="em-cal"><summary><span class="msi" aria-hidden="true">🔢</span><span class="mst"><b>Just know the calories</b><span>Add a number when that's all you have</span></span><span class="msc" aria-hidden="true"></span></summary><div class="stack msb">
+        <details class="msec" id="em-cal"><summary><span class="msi" aria-hidden="true"><svg class="x56i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L7 20M17 4l-2 16M4 9h16.500M3.500 15H20"/></svg></span><span class="mst"><b>Just know the calories</b><span>Add a number when that's all you have</span></span><span class="msc" aria-hidden="true"></span></summary><div class="stack msb">
         <div class="row" style="align-items:flex-end"><label class="f" for="t-cal" style="flex:1;min-width:min(9rem,100%)">Calories you ate<input type="number" id="t-cal" min="1" max="5000" step="10" inputmode="numeric" placeholder="Like 450"></label><button class="btn primary" data-act="caladd">Add to today</button></div>
         <div class="chips" role="group" aria-label="Quick amounts"><button type="button" class="chip" data-act="calpick" data-k="100">100</button><button type="button" class="chip" data-act="calpick" data-k="250">250</button><button type="button" class="chip" data-act="calpick" data-k="500">500</button><button type="button" class="chip" data-act="calpick" data-k="750">750</button></div>
         </div></details>
-        <details class="msec" id="em-browse"><summary><span class="msi" aria-hidden="true">🗂️</span><span class="mst"><b>Browse the food list</b><span>Every food, grouped by type</span></span><span class="msc" aria-hidden="true"></span></summary><div class="stack msb">
+        <details class="msec" id="em-browse"><summary><span class="msi" aria-hidden="true"><svg class="x56i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.500"/><rect x="13" y="4" width="7" height="7" rx="1.500"/><rect x="4" y="13" width="7" height="7" rx="1.500"/><rect x="13" y="13" width="7" height="7" rx="1.500"/></svg></span><span class="mst"><b>Browse the food list</b><span>Every food, grouped by type</span></span><span class="msc" aria-hidden="true"></span></summary><div class="stack msb">
         <div class="mrow"><input type="text" id="b-q" placeholder="Filter the food list" aria-label="Filter the food list" enterkeyhint="search" autocomplete="off" spellcheck="false"></div>
         <div class="chips" id="f-cats"></div>
         <p class="small muted" id="f-meta" aria-live="polite"></p>
@@ -3999,10 +3999,10 @@ html.sp-pro[data-vtheme="paper"] body #splash,html.sp-pro[data-vtheme="ink"] bod
         <p class="lede">Save dishes you make often. Then log a serving with one tap from Quick add on Eat.</p></header>
       <div class="card stack" id="r-link"></div>
       <div class="card stack" id="r-build">
-        <div class="row spread"><h3 style="margin:0">Build a home-cooked recipe</h3><span class="badge">✨</span></div>
+        <div class="row spread"><h3 style="margin:0">Build a home-cooked recipe</h3></div>
         <p class="small muted" style="margin:0">Describe what you made.</p>
         <textarea id="ra-text" rows="3" aria-label="Describe your recipe" placeholder="Chicken stir-fry: 1 lb chicken breast, 2 cups rice, a head of broccoli, 3 tbsp soy sauce. Makes 4 servings."></textarea>
-        <div class="row"><button class="btn primary" data-act="ramake"><span aria-hidden="true">✨</span> Build my recipe</button><span class="small muted aicost">1 credit</span></div>
+        <div class="row"><button class="btn primary" data-act="ramake">Build my recipe</button><span class="small muted aicost">1 credit</span></div>
         <div id="ra-out"></div>
         <details class="rbyhand asbtn"><summary class="btn sm">✋ Build it by hand</summary><div class="stack msb">
         <div class="row"><select id="r-ing" aria-label="Ingredient" style="flex:2;min-width:min(12rem,100%)"></select><input type="number" id="r-qty" min="0.25" step="0.25" value="1" inputmode="decimal" aria-label="Servings of ingredient" style="width:6rem"><button class="btn" data-act="recipeadd">Add ingredient</button></div>
@@ -4034,7 +4034,7 @@ html.sp-pro[data-vtheme="paper"] body #splash,html.sp-pro[data-vtheme="ink"] bod
       <div class="swp" id="s-sw">
       <div class="swbar" aria-label="Settings pages"></div>
       <div class="swtrack">
-      <div class="swpage" data-name="You" data-ic="you"><div class="card stack gs-card" id="gs-set"><div class="sh"><h3>Getting started</h3><p class="small muted">Set Manna up again or take the quick tour.</p></div><div class="gs-row"><button class="gs-tile" data-act="onbopen"><span class="gs-ic" aria-hidden="true">🧭</span><b>Run setup</b><small>Goals, body and what you use</small></button><button class="gs-tile" data-act="tourstart"><span class="gs-ic" aria-hidden="true">👆</span><b>Take the tour</b><small>A 2-minute walkthrough</small></button><button class="gs-tile" data-act="wnopen"><span class="gs-ic" aria-hidden="true">✨</span><b>What's new</b><small>Latest updates</small></button><button class="gs-tile gs-in" data-act="signin" hidden><span class="gs-ic" aria-hidden="true">👤</span><b>Sign in</b><small>Back up and sync your data</small></button></div></div><div class="card stack proset" id="pro-set"></div><div class="grid2">
+      <div class="swpage" data-name="You" data-ic="you"><div class="card stack gs-card" id="gs-set"><div class="sh"><h3>Getting started</h3><p class="small muted">Set Manna up again or take the quick tour.</p></div><div class="gs-row"><button class="gs-tile" data-act="onbopen"><span class="gs-ic" aria-hidden="true"><svg class="x56i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/></svg></span><b>Run setup</b><small>Goals, body and what you use</small></button><button class="gs-tile" data-act="tourstart"><span class="gs-ic" aria-hidden="true"><svg class="x56i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v16l14-8z"/></svg></span><b>Take the tour</b><small>A 2-minute walkthrough</small></button><button class="gs-tile" data-act="wnopen"><span class="gs-ic" aria-hidden="true"><svg class="x56i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h4l2.500-7 3.500 14 2.500-7H20"/></svg></span><b>What's new</b><small>Latest updates</small></button><button class="gs-tile gs-in" data-act="signin" hidden><span class="gs-ic" aria-hidden="true"><svg class="x56i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.600"/><path d="M5 20c.8-3.800 3.500-5.800 7-5.800s6.200 2 7 5.800"/></svg></span><b>Sign in</b><small>Back up and sync your data</small></button></div></div><div class="card stack proset" id="pro-set"></div><div class="grid2">
         <div class="card stack" id="acct-card" hidden></div>
         <div class="card stack">
           <div class="sh"><h3>Profile</h3></div>
@@ -5226,6 +5226,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+  {v:282,name:'1.1.56',d:'Dec 24, 2026',big:true,t:'A clearer, bolder Manna',lead:'Every tab has its name, a new + logs anything from anywhere, and Home scores your day out of 100.',s:['The bottom bar names every tab. It gets smaller as you scroll down and comes back when you scroll up.','Tap + on the bar to log a meal, scan a barcode, add water, start a workout or write a prayer from any page.','Today\'s progress is now a score out of 100, with points for eating, moving, drinking and the verse.','The daily streak is now a month you fill in. A day you miss stays empty and takes nothing away. Your streak, freezes and badges are still there.','Today\'s plan and your lists are simple rows with fewer boxes, and the checklist has circles that fill in.','Fuel: four clear ways to log, and protein, carbs and fat tiles that fill up through the day.','Fitness: each workout shows how long it takes first, colored by the kind of workout.','On phones, each page shows its name at the top.']},
   {v:281,name:'1.1.55',d:'Dec 24, 2026',t:'Small fixes to theme colors',s:['The verse card in Faith now fills the screen when you open it from another page, with no gap above the bottom bar.','The Share button on the verse card is easier to see, most of all in the Fitness theme.','The small round icons and rings on Home and Stats now follow your theme too.']},
   {v:280,name:'1.1.54',d:'Dec 24, 2026',t:'Every tile in your theme\'s colors',s:['The verse card, Workout, Food, streak and goal tiles now change color with your theme, on every page. Paper keeps its original colors.','The wheat field, bread, book and sun pictures match your theme too, and so do badges, notices and the bottom bar.','Fixed a thin dark line across the cloud on the verse card on iPhone.','The five buttons under a verse in Faith fit on one row on a phone.','Cleaner edges on Home: the verse, the tiles and the cards line up.','Small text is a little bolder, shadows and the keyboard focus ring take your theme\'s color, and fades are smoother.']},
   {v:279,name:'1.1.53',d:'Dec 24, 2026',t:'Small fixes that make Manna easier to use',s:['Buttons and controls are easier to tap.','The New chat button in Coach and the delete swipe on meals and workouts now work with screen readers and keyboards.','"More to watch" only shows up when you have fiber, sodium, or sugar targets set.','App icons and install files use the current version so they stay up to date.']},
@@ -5431,7 +5432,7 @@ function tourList(){var L=TOUR.filter(function(s){try{return !focusHidden(s.v)&&
 function tourSwPage(st){if(!st||st.v!=='settings')return null;var s=typeof st.sel==='function'?st.sel():st.sel,e=s&&$(s),pg=e&&e.closest('.swpage');if(!pg)return null;var rt=pg.closest('.swp'),k=[].indexOf.call(pg.parentNode.children,pg);return {k:k,nm:pg.dataset.name||'that page',root:rt&&rt.id||'s-sw'}}
 var TOUR=[
  {g:'home',v:'today',sel:'.hero',t:'This is Home',p:'Each day starts with a verse. Tap Read the chapter to read the whole passage in the Bible reader.'},
- {g:'home',v:'today',sel:'#t-energy',t:"Today's progress",p:'Your day at a glance: calories, workout time and protein. Tap Edit to pick what shows, like water or carbs.'},
+ {g:'home',v:'today',sel:'#t-energy',t:"Today's progress",p:'Your day out of 100: points for eating, moving, drinking and the verse. Calories, workout time and protein are under it. Tap Edit to pick what shows, like water or carbs.'},
  {g:'home',v:'today',sel:'#t-plan',t:"Today's plan",p:'Three things for today: eat, train and read. Short on time? It suggests a quick workout, a different one each day.'},
  {g:'home',v:'today',sel:'#t-check',t:'Daily checklist',p:'Small habits for the day. You can add your own.'},
  {g:'fit',v:'workouts',sel:'#w-sbox',t:'Find a workout',p:'Search by name, sport or exercise, or answer a few questions and Manna finds one for you.'},
@@ -5758,7 +5759,7 @@ function onbInput(e){
     if(t===o||(t.closest&&t.closest('#onb-body'))){e.preventDefault();ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='281',APPNAME='1.1.55';
+var heroLast='',APPV='282',APPNAME='1.1.56';
 /* APPV is the build number (used for update checks). APPNAME is the version people see. Builds 222 and older were the beta. */
 function vName(n){n=+n;if(String(n)===String(APPV))return APPNAME;for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].v===n&&CHANGES[i].name)return CHANGES[i].name;return n&&n<=222?'Beta '+n:String(n)}
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'||id==='veil'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
@@ -5794,8 +5795,10 @@ function renderToday(){
     ['sleep','Sleep last night','moon',function(){return '<b>'+S.sleep.toFixed(1)+'</b> h sleep'}]];
   var ps=PO.filter(function(o){return S.pshow.indexOf(o[0])>-1});
   var pedit=S.pedit?'<div class="stack" style="gap:.5rem;margin-top:.8rem"><span class="eyebrow">Choose what Today\'s progress shows</span><div class="chips">'+PO.map(function(o){var on=S.pshow.indexOf(o[0])>-1;return '<button class="chip" data-act="ptog" data-k="'+o[0]+'" aria-pressed="'+on+'">'+(on?'✓ ':'')+o[1]+'</button>'}).join('')+'</div><div class="row"><button class="btn sm" data-act="preset">Reset</button><button class="btn sm primary" data-act="pedit">Done</button></div></div>':'';
+  var x56o=!!$('#t-energy .x56how[open]');
   $('#t-energy').innerHTML='<div class="row spread"><h3>'+L('progress')+'</h3><span class="row" style="gap:.6rem"><button class="seelink" data-act="pedit" style="background:none;border:0;cursor:pointer;font:inherit;color:inherit;text-decoration:underline;opacity:.8" aria-expanded="'+S.pedit+'">'+(S.pedit?'Close':'Edit')+'</button></span></div>'+
-    '<div class="prog"><div class="ringwrap">'+ring+'</div><i></i><div class="pstats">'+(ps.length?ps.map(function(o){return stat(o[2],o[3](),o[0])}).join(''):'<p class="muted small">Nothing selected. Tap Edit to choose what to show.</p>')+'</div></div>'+(pNew&&!S.pedit?'<div class="pg-new"><p class="small">Log your first meal or workout and this fills in through the day.</p><a class="btn sm primary" href="#eat" data-act="logfood" style="text-decoration:none">Log a meal</a></div>':'')+pedit;
+    x56score()+'<div class="prog"><div class="pstats">'+(ps.length?ps.map(function(o){return stat(o[2],o[3](),o[0])}).join(''):'<p class="muted small">Nothing selected. Tap Edit to choose what to show.</p>')+'</div></div>'+pedit;
+  if(x56o){var x56d=$('#t-energy .x56how');if(x56d)x56d.open=true}
   var moreW=(T.fiber||T.sodium||T.sugar);
   $('#t-targets').innerHTML='<h3>'+L('targets')+'</h3>'+fuelGt(tot,T)+(moreW?'<h4 class="fu-sub">More to watch</h4>'+fuMore(tot,T):'')+
     '<p class="small muted" style="margin-top:.6rem">'+(S.meals.length?'':'Nothing logged yet today. These bars fill in as you log. ')+T.notes.map(esc).join(' ')+(tot.sugU?' Sugar only counts foods that list it ('+tot.sugU+' today '+(tot.sugU===1?'does':'do')+' not).':'')+'</p>'+(bodyTyp()&&S.goalKcal==null&&!S.hideNums?'<p class="small muted" style="margin:0">These targets are for a typical adult. <button type="button" class="linkbtn" data-act="gobody">Add your details</button></p>':'');
@@ -5814,6 +5817,22 @@ function renderToday(){
   if(false&&tops.length)note+='<p class="eyebrow" style="margin-top:.8rem">Your top '+tops.length+'</p><div class="wgrid">'+tops.map(function(w){var lv=wMuscles(w),top=MKEYS.filter(function(k){return lv[k]===2}).slice(0,3).map(function(k){return MUS[k]});return '<a class="wcard" data-cat="'+w.cat+'" href="#workouts" data-act="wsel" data-id="'+w.id+'" style="text-decoration:none"><span class="wcat"><i class="cdot"></i>'+esc(CATS[w.cat]||w.cat)+'</span><b>'+esc(w.name)+'</b><span class="wmeta">'+w.mins+' min'+lvlHtml(w.level)+'</span><span class="wmu">'+esc(top.join(', ')||'Cardio')+'</span></a>'}).join('')+'</div>';
   $('#t-train').innerHTML='<div class="row spread"><h3>'+L('workouts')+'</h3><a class="seelink" href="#workouts">'+L('seeall')+' ›</a></div><div class="stackrows">'+rows+'</div>'+note;
 }
+/* 1.1.56: the day out of 100. Each part has its own share, and only the parts you use count. Nothing takes points away:
+   eating more than the goal, a rest day or being ill never lowers it. Reads what is already logged and saves nothing. */
+function x56parts(){var T=targets(),t=totals(),st=todayStamp(),now=new Date(),P=[],c=function(x){x=+x||0;return x<0?0:x>1?1:x};
+  if(focusOn('food')){var n=(S.meals||[]).length;P.push({n:'Eat',w:35,f:.6*c(n/3)+.4*c(t.p/(T.protein||1)),c:'--sun',m:n?'More protein or another food logged':'Logging what you eat'})}
+  if(focusOn('fit')){var mins=impToday().reduce(function(a,w){return a+w.min},0),goal=45;try{goal=wPlan().mins||45}catch(e){}
+    var done=(S.sched&&S.sched[0]&&S.sched[0].st==='done')||!!wdaysSync()[now.toDateString()],off=!!S.ill||!!restDay(now);
+    P.push({n:'Move',w:30,f:done||off?1:c(mins/goal),c:'--org',m:'A workout',off:off&&!done})}
+  if(X('water'))P.push({n:'Drink',w:15,f:c(waterN()/(wGoalOz()||64)),c:'--sky',m:'Water'});
+  P.push({n:'Faith',w:20,f:S.readD===st?1:0,c:'--pnk',m:'Today\'s verse'});
+  var W=P.reduce(function(a,p){return a+p.w},0),left=100;P.forEach(function(p,i){p.max=i===P.length-1?left:Math.round(p.w/W*100);left-=p.max;p.pt=Math.min(p.max,Math.round(p.max*p.f))});return P}
+function x56score(){var P;try{P=x56parts()}catch(e){mErr(e,'day score');return ''}
+  var sum=P.reduce(function(a,p){return a+p.pt},0),nx=P.filter(function(p){return p.pt<p.max}).sort(function(a,b){return (b.max-b.pt)-(a.max-a.pt)})[0],hr=new Date().getHours();
+  var head=sum>=100?'A full day':sum>=75?'Nearly there':sum>=40?'Good progress':sum>0?'A good start':hr<17?'A fresh day':'There is still time';
+  return '<div class="x56sc"><b>'+sum+'</b><span><strong>'+head+'</strong>out of 100'+'</span></div><p class="small" style="margin:.5rem 0 0">'+(nx?nx.m+' adds up to '+plu(nx.max-nx.pt,'point')+'.':'Everything is in. Rest well.')+'</p>'
+    +'<ul class="x56sb" aria-label="Your points today">'+P.map(function(p){return '<li style="--w:'+Math.max(18,p.max)+'"><i aria-hidden="true" style="--c:var('+p.c+');--f:'+Math.round(p.pt/p.max*100)+'%"></i>'+p.n+'<small>'+p.pt+' of '+p.max+(p.off?'<span class="vh-only">, rest day</span>':'')+'</small></li>'}).join('')+'</ul>'
+    +'<details class="x56how"><summary>How your day is scored</summary><p>Points come from logging food and protein, a workout, water and the verse of the day. A rest day counts as a full Move. Eating past a goal never takes points away, and every day starts fresh.</p></details>'}
 function renderSleep(){
   var rd=readiness();
   $('#s-v1').textContent=S.sleep.toFixed(1)+' h';$('#s-v2').textContent=S.hrv+' ms';$('#s-v3').textContent=S.sore+' / 5';
@@ -6575,7 +6594,7 @@ var A2BR={safari:'Safari',chrome:'Chrome',firefox:'Firefox',edge:'Edge'};
 /* small drawings of the screens people will see */
 var A2SHARE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10.5H6.5A1.5 1.5 0 0 0 5 12v7.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V12a1.5 1.5 0 0 0-1.5-1.5H16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
 var A2PLUS='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8.5v7M8.5 12h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
-var A2ICON='<span class="a2app"><img src="icons/manna-icon-180.png?v=281" alt=""></span>';
+var A2ICON='<span class="a2app"><img src="icons/manna-icon-180.png?v=282" alt=""></span>';
 function a2Steps(E){
   var br=E.br,bn=A2BR[br]||'Safari',top=E.ipad||br==='chrome'||br==='edge',S2=[];
   S2.push({t:'Get the Manna app',h:'<div class="a2home"><div class="a2grid">'+'<i></i><i></i><i></i>'+A2ICON+'<i></i><i></i><i></i><i></i></div></div>',
@@ -6773,7 +6792,7 @@ function frConfirmHtml(u,cf){if(cf==='report')return '<div class="stack frrep" s
 function renderFriends(){
   var el=$('#fr-body');if(!el||curId!=='friends')return;var h='';if(FR.msg&&Date.now()-(FR.msgAt||0)>10000)FR.msg='';
   if(!ACC.cfg||!ACC.cfg.accounts)h='<div class="card stack"><h3>Friends isn\'t available here</h3><p class="muted">Friends needs accounts, which aren\'t available on this copy of Manna.</p></div>';
-  else if(!frOn())h='<div class="card stack"><h3>Sign in to add friends</h3><p class="muted">Friends needs an account so your friends can see what you share. Everything else in Manna works without one.</p><div class="row"><a class="btn primary" href="#settings" >Sign in or create an account</a></div></div>';
+  else if(!frOn())h='<div class="card stack x56fr0"><h3>Train and pray with friends</h3><ul><li><svg class="x56i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.500 6.500v11M3.500 9v6M17.500 6.500v11M20.500 9v6M6.500 12h11"/></svg>See each other\'s workouts and cheer them on</li><li><svg class="x56i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.600"/><path d="M5 20c.8-3.800 3.500-5.800 7-5.800s6.200 2 7 5.800"/></svg>Start a group, or keep a streak together</li><li><svg class="x56i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>You choose what to share</li></ul><div class="row"><a class="btn primary" href="#settings">Sign in to add friends</a></div><p class="small">Friends needs an account. Everything else in Manna works without one.</p></div>';
   else if(FR.handle===undefined||(FR.busy&&!FR.data&&FR.handle===undefined))h=FR.err?'<div class="note warn">'+esc(FR.err)+'</div><div class="row" style="justify-content:center"><button class="btn sm" data-act="frrefresh">Try again</button></div>':frSkel();
   else if(!FR.handle||S.frEditName){
     h='<div class="card stack"><h3>'+(FR.handle?'Change your username':'Pick a username')+'</h3><p class="muted">Friends add you by your username. Use 3 to 20 lowercase letters, numbers or underscores. There is no public search, so only people you tell can find you.</p>'
@@ -7719,14 +7738,14 @@ function waterCard(){var n=Math.round(waterN()),G=wGoalOz(),left=G-n;
   return {c:'#22a6e6',ic:'drop',top:'Water',h:'#drink',aria:'Water: '+wQ(n)+' of '+wQ(G)+'. Open Drink',v:S.hideNums?'•••':wNum(n)+'<small> / '+wQ(G)+'</small>',s:S.hideNums?'':left>0?wQ(left)+' to go':'Goal met'}}
 function fuelGt(t,T,more,o){o=o||{};var h=S.hideNums,dl=o.day||'today',f=function(n){return h?'•••':fmt(Math.round(+n||0))},k=+t.kcal||0,K=+T.kcal||0,ov=K&&k>K*1.02;
   var mac=function(top,have,goal,c,ic){have=+have||0;goal=+goal||0;var left=Math.round(goal-have);
-    return {c:c,ic:ic,top:top,v:f(have)+(h||!goal?'':'<small> / '+fmt(Math.round(goal))+' g</small>'),s:h||!goal?'':left>0?left+(o.day?' g under':' g to go'):'Goal met'}};
+    return {p:h||!goal?null:Math.min(100,Math.round(have/goal*100)),c:c,ic:ic,top:top,v:f(have)+(h||!goal?'':'<small> / '+fmt(Math.round(goal))+' g</small>'),s:h||!goal?'':left>0?left+(o.day?' g under':' g to go'):'Goal met'}};
   return '<div class="fu-gt">'+gtBlock({fr:K?k/K:0,c:ov?'#ff9f0a':'var(--org,#ff7a1a)',lab:'Calories',val:f(k),of:h||!K?'':ov?fmt(Math.round(k-K))+' over':'of '+fmt(Math.round(K)),
     aria:h?'Calories '+dl:'Calories '+dl+': '+fmt(Math.round(k))+(K?' of '+fmt(Math.round(K)):'')},
     [mac(L('protein'),t.p,T.protein,'#ff5d5d','bolt'),mac('Carbs',t.c,T.carb,'#3fbf6a','leaf'),mac('Fat',t.f,T.fat,'#4a9dff','avo')].concat(more||[]),[])+'</div>'}
 function gtSvg(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(GT_IC[k]||'')+'</svg>'}
 function gtBlock(r,cards,acts){var fr=Math.max(0,Math.min(1,r.fr||0)),R=42,C=2*Math.PI*R,dash=Math.max(.01,C*fr);
   var ring='<div class="gt-ring'+(fr>=1?' full':'')+'" style="--c:'+r.c+'" role="img" aria-label="'+esc(r.aria||'')+'"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="'+R+'" class="tr"/><circle cx="50" cy="50" r="'+R+'" class="fg" stroke-dasharray="'+dash.toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 50 50)"/></svg><div class="gt-rc"><span class="gt-rl">'+esc(r.lab)+'</span><b>'+r.val+'</b><span class="gt-ro">'+esc(r.of)+'</span></div></div>';
-  var cs='<div class="gt-cards">'+cards.map(function(c){var tg=c.h?'a':'div';return '<'+tg+' class="gt-card'+(c.h?' gt-link':'')+'"'+(c.h?' href="'+c.h+'" aria-label="'+esc(c.aria||c.top||'')+'"':'')+' style="--c:'+c.c+(c.h?';text-decoration:none':'')+'"><span class="gt-ib">'+gtSvg(c.ic)+'</span><div class="gt-ct">'+(c.top?'<span class="gt-top">'+esc(c.top)+'</span>':'')+'<b>'+c.v+'</b>'+(c.s?'<span>'+esc(c.s)+'</span>':'')+'</div></'+tg+'>'}).join('')+'</div>';
+  var cs='<div class="gt-cards">'+cards.map(function(c){var tg=c.h?'a':'div';return '<'+tg+' class="gt-card'+(c.h?' gt-link':'')+(c.p!=null?' x56p':'')+'"'+(c.h?' href="'+c.h+'" aria-label="'+esc(c.aria||c.top||'')+'"':'')+' style="--c:'+c.c+(c.p!=null?';--p:'+c.p+'%':'')+(c.h?';text-decoration:none':'')+'"><span class="gt-ib">'+gtSvg(c.ic)+'</span><div class="gt-ct">'+(c.top?'<span class="gt-top">'+esc(c.top)+'</span>':'')+'<b>'+c.v+'</b>'+(c.s?'<span>'+esc(c.s)+'</span>':'')+'</div></'+tg+'>'}).join('')+'</div>';
   var a=acts&&acts.length?'<div class="gt-acts">'+acts.map(function(x){return '<a class="gt-act" href="'+x.h+'" style="text-decoration:none">'+gtSvg(x.ic)+'<span>'+esc(x.l)+'</span></a>'}).join('')+'</div>':'';
   return '<div class="gt-wrap">'+ring+cs+'</div>'+a}
 function durTxt(m){m=Math.max(0,Math.round(m||0));var h=Math.floor(m/60),r=m%60;return h?h+' h'+(r?' '+r+' min':''):m+' min'}
@@ -7797,7 +7816,7 @@ function wTopMu(w){var sc={},mx=0;w.ex.forEach(function(e){var m=muOf(e[0]);m[0]
   var ks=MKEYS.filter(function(k){return sc[k]});ks.forEach(function(k){mx=Math.max(mx,sc[k])});var a=ks.filter(function(k){return sc[k]>=mx*0.6&&sc[k]>=2});
   ks.filter(function(k){return a.indexOf(k)<0&&sc[k]>=2&&sc[k]>=mx*0.3}).sort(function(x,y){return sc[y]-sc[x]}).forEach(function(k){if(a.length<3)a.push(k)});
   return a.slice(0,3).map(function(k){return MUS[k]})}
-function wcardHtml(w,pick,sch){var card,top=wTopMu(w);var on=pick===undefined?S.selW===w.id:!!pick;card='<button type="button" class="wcard" data-cat="'+w.cat+'" '+(pick===undefined?'data-act="wsel"':'data-onb="wk"')+' data-id="'+w.id+'" aria-pressed="'+(on?'true':'false')+'"><span class="wcat"><i class="cdot"></i>'+esc(CATS[w.cat]||w.cat)+'</span><b>'+esc(w.name)+'</b><span class="wmeta">'+w.mins+' min'+lvlHtml(w.level)+'</span><span class="wmu">'+esc(top.join(', ')||'Cardio')+(Array.isArray(w.eq)&&w.eq.length&&w.eq.every(function(k){return k==='bodyweight'})?'<span class="weq"> · No equipment</span>':'')+'</span>'+(sch?'<span class="wsch">'+SCH_ICN+esc(sch)+'</span>':'')+'</button>';
+function wcardHtml(w,pick,sch){var card,top=wTopMu(w);var on=pick===undefined?S.selW===w.id:!!pick;card='<button type="button" class="wcard" data-cat="'+w.cat+'" '+(pick===undefined?'data-act="wsel"':'data-onb="wk"')+' data-id="'+w.id+'" aria-pressed="'+(on?'true':'false')+'"><span class="wcat"><i class="cdot"></i>'+esc(CATS[w.cat]||w.cat)+'</span><b>'+esc(w.name)+'</b><span class="wmeta"><span class="x56mn"><b>'+w.mins+'</b> min</span>'+lvlHtml(w.level)+'</span><span class="wmu">'+esc(top.join(', ')||'Cardio')+(Array.isArray(w.eq)&&w.eq.length&&w.eq.every(function(k){return k==='bodyweight'})?'<span class="weq"> · No equipment</span>':'')+'</span>'+(sch?'<span class="wsch">'+SCH_ICN+esc(sch)+'</span>':'')+'</button>';
   if(sch)card=card.replace('class="wcard"','class="wcard hassch"');
   if(pick!==undefined||w.cat!=='custom')return card;
   return '<div class="wcwrap'+(WDELARM===w.id?' armed':'')+'">'+card+'<button type="button" class="wcdel'+(WDELARM===w.id?' armed':'')+'" data-act="wdelask" data-id="'+w.id+'" aria-label="Delete '+esc(w.name)+'" title="Delete"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M5.5 7l1 12.5a1.5 1.5 0 0 0 1.5 1.5h8a1.5 1.5 0 0 0 1.5-1.5L18.5 7M9 7V4.5h6V7"/></svg><span>Delete?</span></button></div>'}
@@ -8977,7 +8996,7 @@ function renderExtras(){
     items.push(['Read the verse of the day',S.readD===todayStamp()]);
     S.cl.items.forEach(function(c){items.push([c.t,S.cl.done[c.id]===todayStamp(),c.id])});
     var dn=items.filter(function(i){return i[1]}).length;
-    hc='<div class="card stack"><div class="row spread"><h3>Today\'s checklist</h3>'+''+'</div>'+(X('check')?'<ul class="list">'+items.map(function(i){return i[2]?'<li><div>'+esc(i[0])+'</div><span class="row" style="gap:.35rem"><button class="badge '+(i[1]?'ok':'')+'" style="cursor:pointer" data-act="cltog" data-id="'+i[2]+'" aria-label="Mark '+esc(i[0])+(i[1]?' as to do':' as done')+'">'+(i[1]?'Done':'To do')+'</button><button class="btn sm" data-act="cldel" data-id="'+i[2]+'" aria-label="Remove '+esc(i[0])+'">Remove</button></span></li>':'<li><div>'+esc(i[0])+'</div><span class="badge '+(i[1]?'ok':'')+'">'+(i[1]?'Done':'To do')+'</span></li>'}).join('')+'</ul><div class="row"><label class="vh-only" for="cl-in">Add a checklist item</label><input type="text" id="cl-in" maxlength="60" placeholder="Add your own item" style="flex:1;min-width:min(10rem,100%)" enterkeyhint="done" autocomplete="off"><button class="btn sm" data-act="cladd">Add</button></div><p class="small muted">'+(dn?dn+' of '+items.length+' done.':'Nothing checked off yet. Start with the easiest one.')+'</p>':'')+'</div>';
+    hc='<div class="card stack"><div class="row spread"><h3>Today\'s checklist</h3>'+''+'</div>'+(X('check')?'<ul class="list x56ck">'+items.map(function(i){return i[2]?'<li'+(i[1]?' class="ok"':'')+'><button type="button" class="x56t" data-act="cltog" data-id="'+i[2]+'" aria-pressed="'+(i[1]?'true':'false')+'" aria-label="'+esc(i[0])+', done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 12.500l4.300 4.300 8.700-9.600"/></svg></button><div>'+esc(i[0])+'</div><button class="btn sm" data-act="cldel" data-id="'+i[2]+'" aria-label="Remove '+esc(i[0])+'">Remove</button></li>':'<li'+(i[1]?' class="ok"':'')+'><span class="x56t" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 12.500l4.300 4.300 8.700-9.600"/></svg></span><div>'+esc(i[0])+'<span class="vh-only">'+(i[1]?': done':': to do')+'</span></div></li>'}).join('')+'</ul><div class="row"><label class="vh-only" for="cl-in">Add a checklist item</label><input type="text" id="cl-in" maxlength="60" placeholder="Add your own item" style="flex:1;min-width:min(10rem,100%)" enterkeyhint="done" autocomplete="off"><button class="btn sm" data-act="cladd">Add</button></div><p class="small muted">'+(dn?dn+' of '+items.length+' done.':'Nothing checked off yet. Start with the easiest one.')+'</p>':'')+'</div>';
   }
   var _ci=$('#cl-in'),_cv=_ci?_ci.value:'',_cf=_ci&&document.activeElement===_ci;
   $('#t-macros').innerHTML=hm;$('#t-check').innerHTML=hc;renderPlan();
@@ -11390,7 +11409,7 @@ function streakHtml(sfx){
 }
 function renderStreaks(){
   var on=X('streak'),n=streakDays();
-  ['#t-streak','#w-streak'].forEach(function(id){var el=$(id);if(!el)return;el.hidden=!on;var h=on?streakHtml(id.charAt(1)):'';if(on&&el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h;el.setAttribute('aria-label','Workout streak: '+plu(n,'day'))}});
+  ['#t-streak','#w-streak'].forEach(function(id){var el=$(id);if(!el)return;el.hidden=!on||(id==='#t-streak'&&!n);var h=on?streakHtml(id.charAt(1)):'';if(on&&el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h;el.setAttribute('aria-label','Workout streak: '+plu(n,'day'))}});
   if(on&&n>(S.stkSeen||0)){S.stkSeen=n;['#t-streak','#w-streak'].forEach(function(id){var el=$(id);if(el){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}})}
   else if(n<(S.stkSeen||0))S.stkSeen=n;
 }
@@ -11405,11 +11424,11 @@ function voiceLog(){
   btn.textContent='● Listening… tap to stop';btn.classList.add('primary');
   r.onresult=function(ev){var t='';for(var i=0;i<ev.results.length;i++){t+=ev.results[i][0].transcript;if(ev.results[i].isFinal)fin=t}inp.value=t};
   r.onerror=function(ev){toast(ev.error==='not-allowed'||ev.error==='service-not-allowed'?'Allow microphone access for Manna to use voice.':'Couldn\'t hear that. Try again.')};
-  r.onend=function(){VREC=null;btn.innerHTML='🎙 Speak it';btn.classList.remove('primary');var t=(fin||inp.value||'').trim();
+  r.onend=function(){VREC=null;btn.innerHTML='<svg class="x56i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.500 6.500 0 0 0 13 0M12 18v3"/></svg> Speak it';btn.classList.remove('primary');var t=(fin||inp.value||'').trim();
     if(!t)return;inp.value='';
     if(location.protocol!=='file:'){askFood(t,null,{noAmt:true,fallback:'voice'});return}
     t0=performance.now();doLog(t,'voice');refresh();if(aiLeft()<=0)toast(aiLeftText()||'No credits left today, so this was logged the simple way.')};
-  try{r.start()}catch(e){VREC=null;btn.innerHTML='🎙 Speak it';btn.classList.remove('primary')}
+  try{r.start()}catch(e){VREC=null;btn.innerHTML='<svg class="x56i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.500 6.500 0 0 0 13 0M12 18v3"/></svg> Speak it';btn.classList.remove('primary')}
 }
 /* ---------- This week on Home, plus a daily tip and an optional reflection question ---------- */
 var REFQ=['Where did you notice God\'s care for you today?','What is one thing you are thankful for about your body today?','What is weighing on you that you could hand over in prayer?','Who could you encourage this week?','What would rest look like for you this week?','When did you feel strong today, in any sense?','What habit is helping you most right now?','What do you want to ask God for this week?','Where do you need patience with yourself?','What verse or idea has stayed with you lately?','How can you care for your body as a gift this week?','What small win can you celebrate today?','What is one thing you want to let go of?','Who has been a blessing to you lately?'];
@@ -11691,7 +11710,7 @@ function snSlide(sn,prev){if(!prev||document.documentElement.classList.contains(
   var na=sn.querySelector('a[aria-current=page]');if(!na||na.textContent===prev.t)return;var rs=sn.getBoundingClientRect(),r1=na.getBoundingClientRect(),cs=getComputedStyle(na);
   var g=document.createElement('i');g.className='sn-ghost';g.style.cssText='position:absolute;pointer-events:none;z-index:0;top:'+(r1.top-rs.top)+'px;height:'+r1.height+'px;left:'+(r1.left-rs.left)+'px;width:'+r1.width+'px;border-radius:'+cs.borderRadius+';background:'+cs.backgroundColor+';box-shadow:'+cs.boxShadow;
   if(getComputedStyle(sn).position==='static')sn.style.position='relative';sn.appendChild(g);na.style.position='relative';na.style.zIndex='1';var keep=na.style.backgroundColor;na.style.backgroundColor='transparent';
-  var an=g.animate([{transform:'translateX('+(prev.x-(r1.left-rs.left))+'px)',width:prev.w+'px'},{transform:'none',width:r1.width+'px'}],{duration:300,easing:'cubic-bezier(.2,.8,.2,1)'});
+  var dx=prev.x-(r1.left-rs.left),an=g.animate([{transform:'translateX('+dx+'px)',width:prev.w+'px'},{transform:'translateX('+Math.min(dx,0)*.92+'px) scaleY(.88)',width:(dx<0?r1.width-dx:dx+prev.w)*.94+'px',offset:.42},{transform:'none',width:r1.width+'px'}],{duration:380,easing:'cubic-bezier(.3,.7,.3,1)'});
   an.onfinish=an.oncancel=function(){na.style.backgroundColor=keep;g.remove()}}
 var curId='today',TABMAP={today:'today',friends:'friends',train:'workouts',fuel:'eat',faith:'scripture'};
 function updateTabs(){
@@ -12397,18 +12416,23 @@ function x40checkin(){var o=x40st();o.days[todayStamp()]=1;x40onActive();prefSav
 function x40weekRow(){var D=['M','T','W','T','F','S','S'],ws=weekStart(),h='';for(var i=0;i<7;i++){var d=new Date(ws);d.setDate(ws.getDate()+i);var k=x40ymd(d),fut=d>new Date(),fz=x40st().frzUsed[k],on=!fut&&x40active(k);
   h+='<li class="'+(on?(fz?'fz':'on'):'')+(k===todayStamp()?' now':'')+'"><i aria-hidden="true">'+(fz?'🧊':on?'🔥':'')+'</i><span aria-hidden="true">'+D[i]+'</span><span class="vh-only">'+['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][i]+(fut?'':fz?': kept by a streak freeze':on?': counted':': not counted')+'</span></li>'}return '<ol class="x40wk" aria-label="This week">'+h+'</ol>'}
 function x40nextMs(n){for(var i=0;i<X40MS.length;i++)if(X40MS[i]>n)return X40MS[i];return n+100}
+/* 1.1.56: this month as a calendar you fill in, instead of a count that drops to zero */
+function x56month(o,n){var now=new Date(),y=now.getFullYear(),m=now.getMonth(),last=new Date(y,m+1,0).getDate(),lead=(new Date(y,m,1).getDay()+6)%7,k0=todayStamp(),c=0,h='';
+  ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach(function(d){h+='<li class="h" aria-hidden="true">'+d.charAt(0)+'</li>'});for(var j=0;j<lead;j++)h+='<li class="b" aria-hidden="true"></li>';
+  for(var i=1;i<=last;i++){var k=x40ymd(new Date(y,m,i,12)),fut=k>k0,fz=!fut&&!!o.frzUsed[k],on=!fut&&x40active(k);if(on&&!fz)c++;
+    h+='<li class="'+(fz?'fz':on?'on':'')+(fut?' fut':'')+(k===k0?' now':'')+'"'+(fut?' aria-hidden="true"':'')+'>'+i+(fut?'':'<span class="vh-only">'+(fz?', kept by a streak freeze':on?', counted':', nothing logged')+'</span>')+'</li>'}
+  return '<div class="x56mo"><b>'+c+'</b><span>'+(c===1?'day':'days')+' so far in '+now.toLocaleDateString('en-US',{month:'long'})+'</span></div><ol class="x56cal" aria-label="'+now.toLocaleDateString('en-US',{month:'long',year:'numeric'})+'">'+h+'</ol>'}
 function x40streakHtml(){var o=x40st(),n=x40streak(),t=x40active(todayStamp()),nx=x40nextMs(n),hr=new Date().getHours();
-  var h='<div class="x40sk'+(t?' done':'')+'"><div class="x40fl" aria-hidden="true">🔥</div><div class="x40sn"><b>'+n+'</b><span>day streak</span></div>'
-    +'<div class="x40fz" title="Streak freezes cover a day you miss"><span aria-hidden="true">🧊</span> '+o.frz+'<span class="vh-only"> streak freezes</span></div></div>'+x40weekRow();
+  var h=x56month(o,n);
   if(t)h+='<p class="small" style="margin:0">Today counts. '+(n>=nx-3&&nx-n>0?plu(nx-n,'more day')+' to your '+nx+'-day badge.':'Come back tomorrow to keep it going.')+'</p>';
   else h+='<p class="small'+(hr>=18&&n>0?' x40risk':'')+'" style="margin:0">'+(n>0?(hr>=18?'Your '+plu(n,'day')+' streak ends at midnight. Log anything to keep it.':'Log a meal, water or a workout, or check in, to keep your '+plu(n,'day')+' streak.'):'Log one thing today to start a streak.')+'</p>'
     +'<div class="row"><button class="btn sm primary" data-act="x40checkin">Read today\'s verse and check in</button></div>';
-  h+='<div class="x40bar" role="progressbar" aria-label="Progress to your next badge" aria-valuemin="0" aria-valuemax="'+nx+'" aria-valuenow="'+n+'"><i style="width:'+Math.min(100,Math.round(n/nx*100))+'%"></i></div>'
-    +'<p class="small muted" style="margin:0">Next badge at '+nx+' days. Best streak: '+plu(x40best(),'day')+'. You get a streak freeze every 7 days, up to '+x40frzMax()+'.</p>';
+  h+='<p class="x56facts"><span>Streak <b>'+plu(n,'day')+'</b></span><span>Best <b>'+plu(x40best(),'day')+'</b></span><span>Next badge at <b>'+nx+' days</b></span><span><b>'+plu(o.frz,'streak freeze')+'</b> left</span></p>'
+    +'<p class="small muted" style="margin:0">A day you miss stays empty and takes nothing away. A streak freeze covers one missed day, and you get one every 7 days, up to '+x40frzMax()+'.</p>';
   if(o.badges.length)h+='<div class="x40bdg">'+o.badges.slice().sort(function(a,b){return a-b}).map(function(m){return '<span class="chip" title="'+esc(X40BN[m]||'')+'"><span aria-hidden="true">🏅</span> '+m+'<span class="vh-only"> day badge</span></span>'}).join('')+'</div>';
   var fs=x40friendStreaks().filter(function(f){return f.n>0}).slice(0,3);
   if(fs.length)h+='<p class="small" style="margin:0"><b>With friends:</b> '+fs.map(function(f){return esc(f.nm)+' <span aria-hidden="true">🔥</span> '+f.n+'<span class="vh-only"> day streak</span>'}).join(' · ')+'</p>';
-  return '<div class="row spread"><h3 style="margin:0">Daily streak</h3></div>'+h}
+  return '<div class="row spread"><h3 style="margin:0">Your month</h3></div>'+h}
 
 /* ---------- 2. Friend streaks: days in a row you both showed up ---------- */
 function x40fdays(f){var o={};try{(Array.isArray(f.days)?f.days:[]).forEach(function(d){o[d]=1});(f.workouts||[]).forEach(function(w){if(w&&w.ts)o[dk(w.ts)]=1});if(f.meals&&f.meals.d&&f.meals.items&&f.meals.items.length)o[f.meals.d]=1}catch(e){}return o}
@@ -12626,6 +12650,15 @@ function x40paint(){try{x40daily();x40onActive()}catch(e){}
   try{if(curId==='friends')x40ftabsPaint()}catch(e){}
   try{x40ctxSync()}catch(e){}}
 (function(){var rf=refresh;refresh=function(){var r=rf.apply(this,arguments);x40paint();return r}})();
+/* 1.1.56: quick add on the bottom bar */
+window.__x56can=function(){return {meal:focusOn('food'),scan:focusOn('food'),water:X('water'),work:focusOn('fit')}};
+window.__x56do=function(k){
+  if(k==='meal')ACT.logfood({dataset:{}});
+  else if(k==='scan')ACT.bcopen({dataset:{}});
+  else if(k==='water'){var g=wGlass(),was=waterN();ACT.wadd({dataset:{d:String(g)}});prefSave();refresh();toast(wQ(waterN())+' of '+wQ(wGoalOz())+' today.',{title:'Water added',kind:'ok',action:{label:'Undo',fn:function(){S.water={d:todayStamp(),n:was};prefSave();refresh()}}})}
+  else if(k==='work')location.hash=S.sess?'session':'workouts';
+  else if(k==='verse'){S.sctab='feed';VF.key='';if(curId==='scripture'){refresh();window.scrollTo(0,0)}else location.hash='scripture'}
+  else if(k==='pray'){S.sctab='notes';VF.key='';if(curId==='scripture')refresh();else location.hash='scripture';setTimeout(function(){refresh();var t=$('#pn-in2');if(t){t.scrollIntoView({block:'center'});t.focus({preventScroll:true})}},260)}};
 
 /* Bible help is part of Pro now. Plans can be any length. */
 function x40bpN(){var n=+S.bpN;return n>=3&&n<=30?Math.round(n):7}
@@ -13131,7 +13164,7 @@ function glide(box,from,to){if(R.classList.contains('rm')||R.classList.contains(
   var cs=getComputedStyle(to);if(!cs.backgroundColor||cs.backgroundColor==='rgba(0, 0, 0, 0)')return;var g=document.createElement('i');g.setAttribute('aria-hidden','true');
   g.style.cssText='position:absolute;pointer-events:none;z-index:0;left:'+(b.left-cb.left+box.scrollLeft-box.clientLeft)+'px;top:'+(b.top-cb.top-box.clientTop)+'px;width:'+b.width+'px;height:'+b.height+'px;border-radius:'+cs.borderRadius+';background:'+cs.backgroundColor;
   if(getComputedStyle(box).position==='static')box.style.position='relative';var keep=to.style.backgroundColor,kz=to.style.zIndex,kp=to.style.position;to.style.backgroundColor='transparent';if(getComputedStyle(to).position==='static')to.style.position='relative';to.style.zIndex='1';box.insertBefore(g,box.firstChild);
-  var an=g.animate([{transform:'translateX('+(a.left-b.left)+'px)',width:a.width+'px'},{transform:'none',width:b.width+'px'}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'});
+  var dx=a.left-b.left,an=g.animate([{transform:'translateX('+dx+'px)',width:a.width+'px'},{transform:'translateX('+Math.min(dx,0)*.92+'px) scaleY(.88)',width:(dx<0?b.right-a.left:a.right-b.left)*.94+'px',offset:.42},{transform:'none',width:b.width+'px'}],{duration:380,easing:'cubic-bezier(.3,.7,.3,1)'});
   an.onfinish=an.oncancel=function(){to.style.backgroundColor=keep;to.style.zIndex=kz;to.style.position=kp;g.remove()}}
 function scan(){document.querySelectorAll(GROUPS).forEach(function(box){var on=[].slice.call(box.children).filter(act)[0];if(on&&!last.get(box))last.set(box,on)})}
 new MutationObserver(function(ms){ms.forEach(function(m){if(m.type!=='attributes')return;var el=m.target,box=el.parentElement;if(!box||!box.matches||!box.matches(GROUPS)||!act(el))return;var prev=last.get(box);last.set(box,el);if(prev&&prev!==el)glide(box,prev,el)})}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['aria-current','aria-pressed','aria-selected']});
@@ -16592,5 +16625,206 @@ function set(){var id=R0.getAttribute('data-vtheme')||'paper';if(id===last)retur
 z.setProperty('--x50d',c[0]);z.setProperty('--x50l',c[1]);for(var n in s){z.setProperty('--x50-'+n,s[n]);z.setProperty('--s-'+n,s[n])}
 z.setProperty('--s-scene',field(F[id]||F.paper))}
 try{set();new MutationObserver(function(){try{set()}catch(e){}}).observe(R0,{attributes:true,attributeFilter:['data-vtheme']})}catch(e){}
+})();
+</script>
+<style id="v1156">/* ===== 1.1.56: a clearer Manna. Labeled bar with quick add, page titles, a day score, flatter cards ===== */
+/* --- small print: sentence case everywhere, no wide-spaced capitals --- */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) :is(.eyebrow,.vs-tag,.vs-ref,.date,.wtag,.a05-exl,.fu-sub,.stt-k,.tr-k,.sch-k,.rp11-eye,.rp11-tag,.howp .howh,.hstats span,.sstats small,.pstats small,.wk2-stats small,.x40stats small,.x41st small,.x41sub,.x41wk h4,.pnlist .pn-month,#h-list .hedf>span,.co-rl,.wk2-dl){text-transform:none!important;letter-spacing:0!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) :is(main,.modal) .eyebrow{font:600 .85rem/1.3 var(--f-body,system-ui)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .modal .eyebrow{color:var(--muted)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .a05-exl{font:600 .9rem/1.3 var(--f-body,system-ui)!important;opacity:1!important}
+
+/* --- phones: the bar. Every tab has its name, + opens quick add, and it gets smaller while you scroll down --- */
+.x56add,.x56menu,.x56veil{display:none}
+@media (max-width:899px){
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #tabs.tabs{--x56h:62px;min-height:var(--x56h)!important;max-width:480px!important;border-radius:31px!important;padding:5px!important;gap:0!important;overflow:visible!important;transition:min-height .28s cubic-bezier(.2,.8,.2,1),max-width .28s cubic-bezier(.2,.8,.2,1)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .tabs a,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .tabs a[aria-current=page]{flex:1 1 0!important;flex-direction:column!important;gap:2px!important;padding:0 2px!important;min-height:52px!important;border-radius:26px!important;color:#D5DADF!important;transition:min-height .28s cubic-bezier(.2,.8,.2,1),color .2s ease!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .tabs a>span,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .tabs a[aria-current=page]>span{display:block!important;max-width:100%;font:600 .75rem/1.1 var(--f-body,system-ui)!important;color:inherit!important;letter-spacing:0!important;overflow:hidden;white-space:nowrap;height:auto!important;max-height:1.1em;opacity:1!important;transition:max-height .28s cubic-bezier(.2,.8,.2,1),opacity .16s ease!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .tabs a svg{width:23px!important;height:23px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .tabs a[aria-current=page]{color:var(--x50bi)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .tabs .x56add{display:grid!important;place-items:center;flex:none!important;width:52px!important;height:52px!important;min-height:0!important;margin:0 0 0 4px!important;padding:0!important;border:0!important;border-radius:50%!important;background:rgba(255,255,255,.14)!important;color:#fff!important;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:width .28s cubic-bezier(.2,.8,.2,1),height .28s cubic-bezier(.2,.8,.2,1),background-color .2s ease!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .tabs .x56add svg{width:24px!important;height:24px!important;transition:transform .28s cubic-bezier(.3,1.4,.5,1)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .tabs .x56add[aria-expanded=true] svg{transform:rotate(45deg)}
+html.sub-hide:not(.x56open):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #tabs.tabs{--x56h:48px;max-width:min(330px,calc(100vw - 24px))!important;border-radius:24px!important;padding:4px!important}
+html.sub-hide:not(.x56open):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .tabs a{min-height:40px!important;gap:0!important;border-radius:20px!important}
+html.sub-hide:not(.x56open):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .tabs a>span{max-height:0!important;opacity:0!important}
+html.sub-hide:not(.x56open):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .tabs .x56add{width:40px!important;height:40px!important}
+/* quick add: the bar itself grows upward */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .tabs .x56menu:not([hidden]){display:grid!important;position:absolute;left:0;right:0;bottom:0;z-index:-1;padding:14px 12px calc(var(--x56h) + 8px);border-radius:31px;background:var(--k);box-shadow:0 0 0 1px rgba(255,255,255,.1);grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;transform-origin:50% 100%;animation:x56grow .32s cubic-bezier(.2,.9,.25,1) both}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .tabs .x56menu:not([hidden]) button:not([hidden]){display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:space-between!important;gap:12px!important;min-width:0;min-height:88px!important;padding:12px!important;border:0!important;border-radius:20px!important;background:var(--c)!important;color:var(--k)!important;font:600 .95rem/1.15 var(--f-body,system-ui)!important;text-align:left;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .tabs .x56menu button svg{width:24px!important;height:24px!important}
+.x56veil:not([hidden]){display:block;position:fixed;inset:0;z-index:34;background:rgba(8,9,11,.5);animation:x56fade .2s ease both}
+}
+@media (max-width:359px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .tabs a>span,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .tabs a[aria-current=page]>span{font-size:.68rem!important}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .tabs .x56add{width:44px!important;height:44px!important}}
+@keyframes x56grow{from{clip-path:inset(calc(100% - var(--x56h)) 0 0 0 round 31px);opacity:.6}to{clip-path:inset(0 0 0 0 round 31px);opacity:1}}
+@keyframes x56fade{from{opacity:0}}
+
+/* --- phones: the page's name sits on the top line, beside the round buttons, and gets smaller as you scroll --- */
+.x56tt{display:none}
+@media (max-width:860px){
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .topl{left:max(16px,env(safe-area-inset-left,0px))!important;justify-content:flex-end!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .topl .x56tt:not(:empty){display:block!important;margin-right:auto!important;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 2rem/44px var(--f-body,system-ui)!important;letter-spacing:-.02em!important;-webkit-text-stroke:.024em currentColor;color:var(--ink)!important;pointer-events:none!important;transform:none!important;transform-origin:0 50%;transition:font-size .24s cubic-bezier(.2,.8,.2,1)!important}
+html.x56down:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .topl .x56tt{font-size:1.3rem!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) :is(#v-friends,#v-settings,#v-themes)>.vh :is(h2,.eyebrow){position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;margin:0!important;padding:0!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) :is(#v-friends,#v-settings,#v-themes)>.vh{min-height:30px!important;margin:0!important;gap:0!important}
+}
+
+/* --- lists are rows with a line between them, not boxes inside boxes --- */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .card .list{gap:0!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .card .list:not(.x40cl)>li{background:none!important;border-radius:0!important;margin:0!important;padding:.7rem 0!important;border-bottom:1px solid color-mix(in srgb,var(--ink) 11%,transparent)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .card .list>li:last-child{border-bottom:0!important}
+
+/* --- Home: today's plan as one line of steps --- */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-plan .pst{background:none!important;border-radius:0!important;padding:0 0 1.35rem!important;gap:.85rem!important;position:relative}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-plan .pst:last-child{padding-bottom:0!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-plan .pst .pn{width:36px!important;height:36px!important;font-size:.95rem!important;background:var(--x50s)!important;color:var(--ink)!important;position:relative;z-index:1}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-plan .pst.ok .pn{background:var(--accent)!important;color:var(--accent-ink)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-plan .pst:not(:last-child)::before{content:"";position:absolute;left:17px;top:42px;bottom:6px;width:2px;border-radius:2px;background:color-mix(in srgb,var(--ink) 14%,transparent)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-plan .pst.ok:not(:last-child)::before{background:var(--accent)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-plan .pst .pb{padding-top:.4rem;gap:.45rem!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-plan .pst .pb>b,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-plan .pst .pb>.row>b{font-size:1.08rem;font-weight:600}
+
+/* --- Home: the day, scored out of 100 --- */
+.x56sc{display:flex;align-items:flex-end;gap:.7rem;margin:.55rem 0 .15rem}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-energy .x56sc>b{font:600 clamp(3.9rem,19vw,5.2rem)/.82 var(--f-body,system-ui)!important;letter-spacing:-.05em!important;color:var(--ink);font-variant-numeric:tabular-nums;-webkit-text-stroke:.02em currentColor}
+.x56sc>span{display:flex;flex-direction:column;font:500 .95rem/1.3 var(--f-body,system-ui);color:var(--muted);padding-bottom:.1rem}
+.x56sc>span strong{font-weight:600;color:var(--ink)}
+.x56sb{display:flex;gap:6px;margin:.95rem 0 0;padding:0;list-style:none}
+.x56sb li{flex:var(--w) 1 0;min-width:0;font:600 .88rem/1.25 var(--f-body,system-ui);color:var(--ink)}
+.x56sb i{display:block;height:22px;border-radius:8px;margin-bottom:.4rem;background:color-mix(in srgb,var(--ink) 11%,transparent);overflow:hidden;position:relative}
+.x56sb i::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--f);background:var(--c);border-radius:inherit;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.x56sb small{display:block;font:500 .8rem/1.3 var(--f-body,system-ui);color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-energy .prog{display:block!important;margin:1.05rem 0 0!important;padding-top:.95rem;border-top:1px solid color-mix(in srgb,var(--ink) 11%,transparent)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-energy .pstats{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(8.6rem,1fr))!important;gap:.55rem 1rem!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-energy .pstats .stat{background:none!important;padding:0!important;border-radius:0!important;gap:.5rem!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-energy .pstats .stat .si{width:26px!important;height:26px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-energy .pstats .stat .si svg{width:15px!important;height:15px!important}
+.x56how{margin-top:.8rem}
+.x56how>summary{cursor:pointer;font:600 .88rem/1.3 var(--f-body,system-ui);color:var(--muted);min-height:32px;display:inline-flex;align-items:center;list-style:none;text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--muted) 50%,transparent)}
+.x56how>summary::-webkit-details-marker{display:none}
+.x56how p{margin:.3rem 0 0;font-size:.9rem;color:var(--muted)}
+
+/* --- Home: This week, flatter --- */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-week .wk2-s{background:none!important;padding:0!important;border-radius:0!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-week .wk2-stats{gap:1rem 1.4rem!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-week .wk2-tip{background:none!important;padding:.95rem 0 0!important;border-radius:0!important;border-top:1px solid color-mix(in srgb,var(--ink) 11%,transparent)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-week .wk2-tipic{display:none!important}
+
+/* --- Home: the month. A day you miss stays empty and takes nothing away --- */
+.x56mo{display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap}
+.x56mo b{font:600 2.9rem/.95 var(--f-body,system-ui);letter-spacing:-.04em;color:var(--ink);font-variant-numeric:tabular-nums;-webkit-text-stroke:.022em currentColor}
+.x56mo span{font:600 1.02rem/1.3 var(--f-body,system-ui);color:var(--ink)}
+.x56cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:0;padding:0;list-style:none;max-width:26rem}
+.x56cal li{display:grid;place-items:center;aspect-ratio:1.25;border-radius:10px;font:600 .82rem/1 var(--f-body,system-ui);color:var(--muted);background:color-mix(in srgb,var(--ink) 7%,transparent);font-variant-numeric:tabular-nums}
+.x56cal li.h{aspect-ratio:auto;background:none;font-weight:500;font-size:.78rem;padding:.1rem 0}
+.x56cal li.b,.x56cal li.fut{background:none}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .x56cal li.on{background:var(--accent);color:var(--accent-ink)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .x56cal li.fz{background:var(--sky);color:var(--k)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .x56cal li.now:not(.on,.fz){box-shadow:inset 0 0 0 2px var(--accent);color:var(--ink)}
+.x56facts{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;margin:0;font:500 .9rem/1.35 var(--f-body,system-ui);color:var(--muted)}
+.x56facts b{color:var(--ink);font-weight:600}
+
+/* --- Home: checklist circles --- */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .x56ck>li{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:.8rem!important;min-height:48px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .x56ck>li>div{flex:1;min-width:0}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .x56ck .x56t{flex:none;display:grid;place-items:center;width:26px;height:26px;min-width:0!important;min-height:0!important;padding:0!important;border-radius:50%!important;background:none!important;border:2px solid color-mix(in srgb,var(--ink) 34%,transparent)!important;color:transparent!important;box-shadow:none!important;position:relative}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .x56ck button.x56t{cursor:pointer}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .x56ck button.x56t::after{content:"";position:absolute;inset:-11px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .x56ck .x56t svg{width:15px;height:15px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .x56ck li.ok .x56t{background:var(--accent)!important;border-color:var(--accent)!important;color:var(--accent-ink)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .x56ck li.ok>div{color:var(--muted)}
+
+/* --- Home: the Coach card for free accounts is one short card --- */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-x40p .plk-prev{display:none!important}
+
+/* --- Fuel: four ways to log, side by side --- */
+.x56lg{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .x56lg .btn{flex-direction:column!important;gap:.35rem!important;min-height:66px!important;min-width:0!important;padding:.55rem .2rem!important;border-radius:18px!important;font:600 .85rem/1.15 var(--f-body,system-ui)!important;white-space:normal!important;text-align:center;display:flex!important;align-items:center!important;justify-content:center!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .x56lg .btn svg{width:23px!important;height:23px!important}
+.x56i{width:1.25em;height:1.25em;flex:none;vertical-align:-.25em}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .x56lg .btn.primary{grid-column:1/-1}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #e-quick #l-res:empty{display:none!important}
+/* the protein, carbs and fat tiles fill up through the day */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .gt-card.x56p,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .gt-card.x56p:nth-of-type(n){background:linear-gradient(90deg,var(--x56c) var(--p),color-mix(in srgb,var(--x56c) 42%,#fff) var(--p))!important;padding:.6rem .85rem!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .gt-card.x56p{--x56c:var(--pnk)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .gt-card.x56p:nth-of-type(2){--x56c:var(--sun)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .gt-card.x56p:nth-of-type(3){--x56c:var(--sky)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .gt-card.x56p>.gt-ib{display:none!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .gt-card.x56p .gt-ct{width:100%}
+/* fiber, sodium and sugar in three short columns */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-eat #t-targets .fuw{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:1rem!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-eat #t-targets .fuw-h{flex-direction:column!important;align-items:flex-start!important;gap:.1rem!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-eat #t-targets .fuw-s>span:first-child{display:none!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #e-more .msec{background:none!important;border:0!important;border-radius:0!important;border-top:1px solid color-mix(in srgb,var(--ink) 11%,transparent)!important;padding:.1rem 0!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #e-more .sh+.msec{border-top:0!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #e-more .msi{width:26px!important;height:26px!important;color:var(--accent)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #e-more .msi svg{width:24px;height:24px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #e-qadd .a05-qempty{background:none!important;padding:0!important}
+
+/* --- Fitness: how long a workout takes is the first thing you see --- */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-workouts #w-streak{padding:1rem 1.15rem!important;gap:.7rem!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-workouts #w-streak .stk-fl{width:52px!important;height:56px!important;min-width:52px!important;min-height:56px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-workouts #w-streak .stk-n b{font-size:2.1rem!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-workouts #w-streak .stk-top>div:last-child{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:.6rem;align-items:center;flex:1;min-width:0}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-workouts #w-streak :is(.stk-n,.stk-msg){grid-column:1}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-workouts #w-streak .stk-rest{grid-column:2;grid-row:1/3;margin:0!important;background:var(--in)!important;color:var(--ink)!important;text-decoration:none!important;border-radius:99px!important;padding:0 .95rem!important;font-weight:600!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .wcard:has(>.wmeta>.x56mn){display:grid!important;grid-template-columns:62px minmax(0,1fr)!important;grid-template-areas:"mn name" "mn cat" "mn mu"!important;column-gap:.9rem!important;row-gap:.12rem!important;align-content:center!important;align-items:center!important;padding:.65rem!important;padding-right:1rem!important;border-radius:20px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .card .wcard:has(>.wmeta>.x56mn){background:var(--in)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .wcwrap>.wcard:has(>.wmeta>.x56mn){padding-right:3.2rem!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .wcard.hassch:has(>.wmeta>.x56mn){grid-template-areas:"mn name" "mn cat" "mn mu" "mn sch"!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .wcard>.wmeta:has(>.x56mn){display:contents!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .wcard .x56mn{grid-area:mn;align-self:stretch;display:flex!important;flex-direction:column;align-items:center;justify-content:center;min-height:66px;border-radius:14px;background:var(--org)!important;color:var(--k)!important;font:600 .8rem/1.1 var(--f-body,system-ui)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .wcard .x56mn b{font:600 1.6rem/1 var(--f-body,system-ui)!important;letter-spacing:-.03em!important;color:inherit!important;font-variant-numeric:tabular-nums}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .wcard:is([data-cat=run],[data-cat=cardio],[data-cat=cycle],[data-cat=swim],[data-cat=treadmill]) .x56mn{background:var(--sky)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .wcard[data-cat=mobility] .x56mn{background:var(--pnk)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .wcard:is([data-cat=ball],[data-cat=soccer],[data-cat=fball],[data-cat=base],[data-cat=tennis],[data-cat=golf],[data-cat=volley],[data-cat=hockey],[data-cat=wrestle],[data-cat=bjj]) .x56mn{background:var(--sun)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .wcard:has(>.wmeta>.x56mn)>b{grid-area:name;font-size:1.08rem!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .wcard:has(>.wmeta>.x56mn)>.wcat{grid-area:cat;justify-self:start;font-size:.88rem!important;color:var(--ink)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .wcard:has(>.wmeta>.x56mn)>.wcat .cdot{display:none!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .wcard:has(>.wmeta>.x56mn) .lvl{grid-area:cat;justify-self:end;transform:none!important;background:none!important;border:0!important;padding:0!important;font-size:.82rem!important;font-weight:500!important;color:var(--muted)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .wcard:has(>.wmeta>.x56mn)>.wmu{grid-area:mu;font-size:.85rem!important}
+
+/* --- Friends, signed out: a welcome instead of an empty page --- */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .card.x56fr0{background:var(--s-loaf) right 88px bottom 16px/92px no-repeat,var(--s-dumb) right 16px bottom 22px/74px no-repeat,var(--s-scene) center bottom/max(100%,760px) auto no-repeat,var(--sky)!important;padding:1.35rem 1.15rem 168px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .card.x56fr0 :is(h3,p,li){color:var(--k)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .card.x56fr0 h3{font-size:1.75rem!important;line-height:1.12!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .card.x56fr0 ul{margin:0;padding:0;list-style:none;display:grid;gap:.4rem;font-weight:500}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .card.x56fr0 li{display:flex;gap:.6rem;align-items:center}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .card.x56fr0 li svg{width:22px;height:22px;flex:none}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .card.x56fr0 .btn.primary{background:var(--k)!important;color:#fff!important}
+
+/* --- calmer motion --- */
+@media (prefers-reduced-motion:reduce){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .tabs .x56menu,.x56veil{animation:none!important}}
+html.rm:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .tabs .x56menu,html.rm .x56veil{animation:none!important}
+</style>
+<script>/* 1.1.56: page names on the top line, and the + that grows the bottom bar into quick add. Uses the app's own actions, so nothing here keeps data */
+(function(){var R=document.documentElement,nav=document.getElementById('tabs'),topl=document.querySelector('.topl');if(!nav)return;
+var T={workouts:'Fitness',schedule:'Fitness',history:'Fitness',stats:'Fitness',eat:'Fuel',drink:'Fuel',meals:'Fuel',foods:'Fuel',friends:'Friends',scripture:'Faith',settings:'Settings',themes:'Themes'};
+var tt=null;if(topl){tt=document.createElement('div');tt.className='x56tt';tt.setAttribute('aria-hidden','true');topl.insertBefore(tt,topl.firstChild)}
+function title(){if(!tt)return;var v=[].slice.call(document.querySelectorAll('main .view')).filter(function(x){return !x.hidden})[0],id=v?v.id.slice(2):'',t=T[id]||'';if(tt.textContent!==t)tt.textContent=t}
+var tick=false;function down(){tick=false;R.classList.toggle('x56down',scrollY>36)}
+addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(down)}},{passive:true});
+addEventListener('hashchange',function(){close();setTimeout(title,0);setTimeout(title,60)});setTimeout(title,0);setTimeout(title,900);
+var mw=document.querySelector('main');if(mw&&window.MutationObserver)new MutationObserver(title).observe(mw,{subtree:true,attributes:true,attributeFilter:['hidden']});
+var ic=function(d){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'};
+var IT=[['meal','Log a meal','sun','<path d="M6 3v6.5a2 2 0 0 0 4 0V3M8 3v18M17.500 21V3c-2 0-3.500 2.600-3.500 6.500s1.500 5.500 3.500 5.500"/>'],
+['scan','Scan a barcode','sun','<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M8 9v6M12 9v6M16 9v6"/>'],
+['water','Add water','sky','<path d="M12 3s6 6.500 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/>'],
+['work','Start a workout','org','<path d="M6.500 6.500v11M3.500 9v6M17.500 6.500v11M20.500 9v6M6.500 12h11"/>'],
+['verse','Read today\'s verse','pnk','<path d="M12 6.500C10.300 5.200 7.600 4.500 3.500 4.500v13c4.100 0 6.800.7 8.500 2 1.700-1.300 4.400-2 8.500-2v-13c-4.100 0-6.800.7-8.500 2zM12 6.500v13"/>'],
+['pray','Write a prayer','pnk','<path d="M4 20h4L19 9a2.800 2.800 0 0 0-4-4L4 16zM13.500 6.500l4 4"/>']];
+var b=document.createElement('button');b.type='button';b.className='x56add';b.setAttribute('aria-label','Quick add');b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','x56menu');b.innerHTML=ic('<path d="M12 5v14M5 12h14"/>');
+var m=document.createElement('div');m.className='x56menu';m.id='x56menu';m.hidden=true;m.setAttribute('role','group');m.setAttribute('aria-label','Quick add');
+m.innerHTML=IT.map(function(x){return '<button type="button" data-x56="'+x[0]+'" style="--c:var(--'+x[2]+')">'+ic(x[3])+'<span>'+x[1]+'</span></button>'}).join('');
+var veil=document.createElement('div');veil.className='x56veil';veil.hidden=true;
+nav.appendChild(b);nav.appendChild(m);nav.parentNode.insertBefore(veil,nav);
+function open(){try{var can=window.__x56can?window.__x56can():{};IT.forEach(function(x){var e=m.querySelector('[data-x56='+x[0]+']');if(e)e.hidden=can[x[0]]===false})}catch(e){}
+  m.hidden=false;veil.hidden=false;R.classList.add('x56open');b.setAttribute('aria-expanded','true');b.setAttribute('aria-label','Close quick add')}
+function close(back){if(m.hidden)return;m.hidden=true;veil.hidden=true;R.classList.remove('x56open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Quick add');if(back)try{b.focus({preventScroll:true})}catch(e){}}
+b.addEventListener('click',function(){if(m.hidden){open();if(R.classList.contains('kbd')){var f=m.querySelector('button:not([hidden])');if(f)f.focus()}}else close(true)});
+veil.addEventListener('click',function(){close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){e.preventDefault();e.stopPropagation();close(true)}},true);
+m.addEventListener('click',function(e){var x=e.target.closest&&e.target.closest('[data-x56]');if(!x)return;var k=x.getAttribute('data-x56');close();try{if(window.__x56do)window.__x56do(k)}catch(er){try{window.__mannaErr&&window.__mannaErr('quick add: '+er.message,er.stack)}catch(z){}}});
+nav.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))close()});
 })();
 </script>
