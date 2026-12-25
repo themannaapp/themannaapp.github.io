@@ -4,11 +4,11 @@
 var API=/\.github\.io$/i.test(location.hostname)?'https://themannaapp.vercel.app':'';
 /* Style and font before first paint, so the page doesn't flash */try{var pp0=JSON.parse(localStorage.getItem('manna.prefs.v1')||'{}')||{},st0=false,f0=pp0.fontPicked&&pp0.font!=='clean'?pp0.font:(st0?'toon':'classic');if(st0)document.documentElement.classList.add('toon');if(f0==='classic')document.documentElement.classList.add('fclassic')}catch(e){}try{var sa0=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);if(location.hash==='#welcome'||(!pp0.onboarded&&!sa0&&!localStorage.getItem('manna.landed')))document.documentElement.classList.add('landing')}catch(e){}
 /* Email sign-in links */try{var hh=location.hash||'';if(/(^#|&)(access_token|error_description)=/.test(hh)){var q={};hh.slice(1).split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0)q[decodeURIComponent(kv.slice(0,i))]=decodeURIComponent(kv.slice(i+1).replace(/\+/g,' '))});localStorage.setItem('manna.auth.pending',JSON.stringify({access_token:q.access_token,refresh_token:q.refresh_token,expires_in:q.expires_in,type:q.type,error:q.error_description}));history.replaceState(null,'',location.pathname+location.search+'#settings')}}catch(e){}/* Apply the last-used theme before first paint so the default red never flashes */var de=document.documentElement;var dk0=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'ink':'paper';de.setAttribute('data-vtheme',dk0);try{var mt=JSON.parse(localStorage.getItem('manna.theme.v1')||'null');if(mt&&/^[a-z]+$/.test(mt.id)){if(mt.id==='linen'||mt.id==='plain')mt.id=dk0;de.setAttribute('data-vtheme',mt.id);var fsx=(window.matchMedia?matchMedia('(max-width:899px)').matches:innerWidth<=899)?mt.fsP:mt.fsD;if(fsx||mt.fs)de.style.fontSize=(fsx||mt.fs)+'px';if(mt.hc)de.classList.add('hc');if(mt.rm)de.classList.add('rm');if(mt.ng)de.classList.add('noglass')}}catch(e){}/* 1.1.29: hide the plain opening until the theme's own one is ready, so it never flashes */try{if(localStorage.getItem('manna.pro.v1')==='1'&&localStorage.getItem('manna.auth.v1'))de.classList.add('sp-pro');else de.classList.add('sp-wait')}catch(e){}try{var nv=navigator,lvs=localStorage.getItem('manna.lite.v1')||'',gfx=localStorage.getItem('manna.gfx.v1')||'auto',slowHint=!!((nv.connection&&nv.connection.saveData)||(nv.deviceMemory&&nv.deviceMemory<=2)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=2)||(window.matchMedia&&matchMedia('(prefers-reduced-transparency: reduce)').matches)),midHint=!!((nv.deviceMemory&&nv.deviceMemory<=4)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=4)),lite=gfx==='low'||(gfx==='auto'&&(lvs==='1'||(lvs.indexOf('0')!==0&&slowHint)));if(lite)de.classList.add('lite');else if(gfx==='med'||(gfx==='auto'&&lvs.indexOf('0')!==0&&midHint))de.classList.add('gfx-med')}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Manna</title><meta name="description" content="Manna is a free food, calorie and workout tracker with personalized targets and a daily Bible verse."><link rel="canonical" href="https://themannaapp.vercel.app/">
-<link rel="manifest" href="manifest.webmanifest?v=294">
+<link rel="manifest" href="manifest.webmanifest?v=295">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Manna">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="favicon.ico?v=294" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=294"><link rel="icon" type="image/png" sizes="32x32" href="icons/manna-icon-32.png?v=294"><link rel="icon" type="image/png" sizes="192x192" href="icons/manna-icon-192.png?v=294"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=294"><link rel="mask-icon" href="safari-pinned-tab.svg?v=294" color="#52101A"><meta property="og:type" content="website"><meta property="og:title" content="Manna"><meta property="og:description" content="Track food and workouts with personalized targets and a daily Bible verse."><meta property="og:url" content="https://themannaapp.vercel.app/"><meta property="og:image" content="https://themannaapp.vercel.app/img/og-image.png?v=294"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Manna: faith, fitness and food"><meta name="twitter:card" content="summary_large_image"><style>[hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}</style><style id="tokens-style">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="favicon.ico?v=295" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=295"><link rel="icon" type="image/png" sizes="32x32" href="icons/manna-icon-32.png?v=295"><link rel="icon" type="image/png" sizes="192x192" href="icons/manna-icon-192.png?v=295"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=295"><link rel="mask-icon" href="safari-pinned-tab.svg?v=295" color="#52101A"><meta property="og:type" content="website"><meta property="og:title" content="Manna"><meta property="og:description" content="Track food and workouts with personalized targets and a daily Bible verse."><meta property="og:url" content="https://themannaapp.vercel.app/"><meta property="og:image" content="https://themannaapp.vercel.app/img/og-image.png?v=295"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Manna: faith, fitness and food"><meta name="twitter:card" content="summary_large_image"><style>[hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}</style><style id="tokens-style">
 /* ===== Version 286: one consistent UI system (sizes, radii, colors, controls) ===== */
 :root{
   --t-xs:.72rem;--t-sm:.82rem;--t-md:.95rem;--t-lg:1.05rem;--t-h3:1.12rem;
@@ -5316,6 +5316,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+  {v:295,name:'1.1.69',d:'Dec 25, 2026',big:true,t:'A clearer, bolder Manna',lead:'Every tab shows its name, a new + logs anything from anywhere, and Home is easier to read.',s:['The bottom bar names every tab. It gets smaller as you scroll down and comes back when you scroll up.','Tap + on the bar to log a meal, scan a barcode, add water, start a workout or write a prayer from any page. The menu is frosted glass, like the bar.','The round buttons on top and the page tabs are frosted glass too.','Day score: bigger, clearer numbers, and a bar for each part so you can see what is left.','The daily streak is now a month you fill in. A day you miss stays empty and takes nothing away. Your streak, freezes and badges are still there.','Today\'s plan and your lists are simple rows with fewer boxes, and the checklist has circles that fill in.','Fuel: four clear ways to log, and protein, carbs and fat tiles that fill up through the day.','Fitness: each workout shows how long it takes first, colored by the kind of workout.','On phones, each page shows its name at the top.']},
   {v:294,name:'1.1.68',d:'Dec 25, 2026',t:'A cleaner phone bar, clearer pop-ups, and safer checks',s:['Pop-ups now take keyboard focus when they open. Tab stays inside the pop-up, and focus goes back to the button that opened it when it closes.','When the on-screen keyboard opens, the bottom tab bar now gets out of the way. On short screens the compact bar stays fully on screen, and its buttons are easier to tap.','Inactive tab bar buttons now have names for screen readers like VoiceOver and TalkBack.','Small phones no longer cut off the bottom Faith verse buttons or push Memorize onto two lines.','One phone breakpoint (899px) is now used everywhere, so no page can pick the wrong layout.','Sliders are easier to grab on touch screens.',]},
   {v:293,name:'1.1.67',d:'Dec 25, 2026',t:'Faith on its side, and the bar clear on every phone',s:['On a phone held sideways, the Faith verse card now fits its window: the verse, the reference and all five buttons, including Memorize, sit above the bottom tab bar.','On small phones the five verse buttons stay on one row, so Memorize no longer splits onto two lines.','Phones up to 899px wide now use the phone layout, so the bottom tab bar no longer covers content on the widest phones held sideways (like iPhone 11 and XR).','The app now shows its real version again (it said 1.1.65 after the 1.1.66 update). Every page was checked at phone sizes, so nothing hides under the bottom tab bar.']},
   {v:292,name:'1.1.66',d:'Dec 24, 2026',t:'Faster tabs and cleaner day score',s:['Tab switching feels faster: the bottom bar now gives instant feedback and the highlight animation uses smooth transform-based motion.','Removed extra tab-update work and avoided unnecessary day score rerenders during page switches to reduce lag.','The Day score ring and text were refined for clearer hierarchy and smoother progress animation.']},
@@ -5534,7 +5535,7 @@ function tourList(){var L=TOUR.filter(function(s){try{return !focusHidden(s.v)&&
 function tourSwPage(st){if(!st||st.v!=='settings')return null;var s=typeof st.sel==='function'?st.sel():st.sel,e=s&&$(s),pg=e&&e.closest('.swpage');if(!pg)return null;var rt=pg.closest('.swp'),k=[].indexOf.call(pg.parentNode.children,pg);return {k:k,nm:pg.dataset.name||'that page',root:rt&&rt.id||'s-sw'}}
 var TOUR=[
  {g:'home',v:'today',sel:'.hero',t:'This is Home',p:'Each day starts with a verse. Tap Read the chapter to read the whole passage in the Bible reader.'},
- {g:'home',v:'today',sel:'#t-energy',t:"Today's progress",p:'Your day out of 100: points for eating, moving, drinking and the verse. Calories, workout time and protein are under it. Tap Edit to pick what shows, like water or carbs.'},
+ {g:'home',v:'today',sel:'#t-energy',t:"Today's progress",p:'Your day at a glance: calories, workout time and protein. Tap Edit to pick what shows, like water or carbs.'},
  {g:'home',v:'today',sel:'#t-plan',t:"Today's plan",p:'Three things for today: eat, train and read. Short on time? It suggests a quick workout, a different one each day.'},
  {g:'home',v:'today',sel:'#t-check',t:'Daily checklist',p:'Small habits for the day. You can add your own.'},
  {g:'fit',v:'workouts',sel:'#w-sbox',t:'Find a workout',p:'Search by name, sport or exercise, or answer a few questions and Manna finds one for you.'},
@@ -5861,7 +5862,7 @@ function onbInput(e){
     if(t===o||(t.closest&&t.closest('#onb-body'))){e.preventDefault();ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='294',APPNAME='1.1.68';
+var heroLast='',APPV='295',APPNAME='1.1.69';
 /* APPV is the build number (used for update checks). APPNAME is the version people see. Builds 222 and older were the beta. */
 function vName(n){n=+n;if(String(n)===String(APPV))return APPNAME;for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].v===n&&CHANGES[i].name)return CHANGES[i].name;return n&&n<=222?'Beta '+n:String(n)}
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'||id==='veil'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
@@ -5897,10 +5898,8 @@ function renderToday(){
     ['sleep','Sleep last night','moon',function(){return '<b>'+S.sleep.toFixed(1)+'</b> h sleep'}]];
   var ps=PO.filter(function(o){return S.pshow.indexOf(o[0])>-1});
   var pedit=S.pedit?'<div class="stack" style="gap:.5rem;margin-top:.8rem"><span class="eyebrow">Choose what Today\'s progress shows</span><div class="chips">'+PO.map(function(o){var on=S.pshow.indexOf(o[0])>-1;return '<button class="chip" data-act="ptog" data-k="'+o[0]+'" aria-pressed="'+on+'">'+(on?'✓ ':'')+o[1]+'</button>'}).join('')+'</div><div class="row"><button class="btn sm" data-act="preset">Reset</button><button class="btn sm primary" data-act="pedit">Done</button></div></div>':'';
-  var x56o=!!$('#t-energy .x56how[open]');
   $('#t-energy').innerHTML='<div class="row spread"><h3>'+L('progress')+'</h3><span class="row" style="gap:.6rem"><button class="seelink" data-act="pedit" style="background:none;border:0;cursor:pointer;font:inherit;color:inherit;text-decoration:underline;opacity:.8" aria-expanded="'+S.pedit+'">'+(S.pedit?'Close':'Edit')+'</button></span></div>'+
-    x56score()+'<div class="prog"><div class="pstats">'+(ps.length?ps.map(function(o){return stat(o[2],o[3](),o[0])}).join(''):'<p class="muted small">Nothing selected. Tap Edit to choose what to show.</p>')+'</div></div>'+pedit;
-  if(x56o){var x56d=$('#t-energy .x56how');if(x56d)x56d.open=true}
+    '<div class="prog"><div class="pstats">'+(ps.length?ps.map(function(o){return stat(o[2],o[3](),o[0])}).join(''):'<p class="muted small">Nothing selected. Tap Edit to choose what to show.</p>')+'</div></div>'+pedit;
   var moreW=(T.fiber||T.sodium||T.sugar);
   $('#t-targets').innerHTML='<h3>'+L('targets')+'</h3>'+fuelGt(tot,T)+(moreW?'<h4 class="fu-sub">More to watch</h4>'+fuMore(tot,T):'')+
     '<p class="small muted" style="margin-top:.6rem">'+(S.meals.length?'':'Nothing logged yet today. These bars fill in as you log. ')+T.notes.map(esc).join(' ')+(tot.sugU?' Sugar only counts foods that list it ('+tot.sugU+' today '+(tot.sugU===1?'does':'do')+' not).':'')+'</p>'+(bodyTyp()&&S.goalKcal==null&&!S.hideNums?'<p class="small muted" style="margin:0">These targets are for a typical adult. <button type="button" class="linkbtn" data-act="gobody">Add your details</button></p>':'');
@@ -5919,22 +5918,6 @@ function renderToday(){
   if(false&&tops.length)note+='<p class="eyebrow" style="margin-top:.8rem">Your top '+tops.length+'</p><div class="wgrid">'+tops.map(function(w){var lv=wMuscles(w),top=MKEYS.filter(function(k){return lv[k]===2}).slice(0,3).map(function(k){return MUS[k]});return '<a class="wcard" data-cat="'+w.cat+'" href="#workouts" data-act="wsel" data-id="'+w.id+'" style="text-decoration:none"><span class="wcat"><i class="cdot"></i>'+esc(CATS[w.cat]||w.cat)+'</span><b>'+esc(w.name)+'</b><span class="wmeta">'+w.mins+' min'+lvlHtml(w.level)+'</span><span class="wmu">'+esc(top.join(', ')||'Cardio')+'</span></a>'}).join('')+'</div>';
   $('#t-train').innerHTML='<div class="row spread"><h3>'+L('workouts')+'</h3><a class="seelink" href="#workouts">'+L('seeall')+' ›</a></div><div class="stackrows">'+rows+'</div>'+note;
 }
-/* 1.1.56: the day out of 100. Each part has its own share, and only the parts you use count. Nothing takes points away:
-   eating more than the goal, a rest day or being ill never lowers it. Reads what is already logged and saves nothing. */
-function x56parts(){var T=targets(),t=totals(),st=todayStamp(),now=new Date(),P=[],c=function(x){x=+x||0;return x<0?0:x>1?1:x};
-  if(focusOn('food')){var n=(S.meals||[]).length;P.push({n:'Eat',w:35,f:.6*c(n/3)+.4*c(t.p/(T.protein||1)),c:'--sun',m:n?'More protein or another food logged':'Logging what you eat'})}
-  if(focusOn('fit')){var mins=impToday().reduce(function(a,w){return a+w.min},0),goal=45;try{goal=wPlan().mins||45}catch(e){}
-    var done=(S.sched&&S.sched[0]&&S.sched[0].st==='done')||!!wdaysSync()[now.toDateString()],off=!!S.ill||!!restDay(now);
-    P.push({n:'Move',w:30,f:done||off?1:c(mins/goal),c:'--org',m:'A workout',off:off&&!done})}
-  if(X('water'))P.push({n:'Drink',w:15,f:c(waterN()/(wGoalOz()||64)),c:'--sky',m:'Water'});
-  P.push({n:'Faith',w:20,f:S.readD===st?1:0,c:'--pnk',m:'Today\'s verse'});
-  var W=P.reduce(function(a,p){return a+p.w},0),left=100;P.forEach(function(p,i){p.max=i===P.length-1?left:Math.round(p.w/W*100);left-=p.max;p.pt=Math.min(p.max,Math.round(p.max*p.f))});return P}
-function x56score(){var P;try{P=x56parts()}catch(e){mErr(e,'day score');return ''}
-  var sum=P.reduce(function(a,p){return a+p.pt},0),nx=P.filter(function(p){return p.pt<p.max}).sort(function(a,b){return (b.max-b.pt)-(a.max-a.pt)})[0],hr=new Date().getHours();
-  var head=sum>=100?'A full day':sum>=75?'Nearly there':sum>=40?'Good progress':sum>0?'A good start':hr<17?'A fresh day':'There is still time';
-  return '<div class="x56sc"><b>'+sum+'</b><span><strong>'+head+'</strong>out of 100'+'</span></div><p class="small" style="margin:.5rem 0 0">'+(nx?nx.m+' adds up to '+plu(nx.max-nx.pt,'point')+'.':'Everything is in. Rest well.')+'</p>'
-    +'<ul class="x56sb" aria-label="Your points today">'+P.map(function(p){return '<li style="--w:'+Math.max(18,p.max)+'"><i aria-hidden="true" style="--c:var('+p.c+');--f:'+Math.round(p.pt/p.max*100)+'%"></i>'+p.n+'<small>'+p.pt+' of '+p.max+(p.off?'<span class="vh-only">, rest day</span>':'')+'</small></li>'}).join('')+'</ul>'
-    +'<details class="x56how"><summary>How your day is scored</summary><p>Points come from logging food and protein, a workout, water and the verse of the day. A rest day counts as a full Move. Eating past a goal never takes points away, and every day starts fresh.</p></details>'}
 function renderSleep(){
   var rd=readiness();
   $('#s-v1').textContent=S.sleep.toFixed(1)+' h';$('#s-v2').textContent=S.hrv+' ms';$('#s-v3').textContent=S.sore+' / 5';
@@ -6696,7 +6679,7 @@ var A2BR={safari:'Safari',chrome:'Chrome',firefox:'Firefox',edge:'Edge'};
 /* small drawings of the screens people will see */
 var A2SHARE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10.5H6.5A1.5 1.5 0 0 0 5 12v7.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V12a1.5 1.5 0 0 0-1.5-1.5H16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
 var A2PLUS='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8.5v7M8.5 12h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
-var A2ICON='<span class="a2app"><img src="icons/manna-icon-180.png?v=294" alt=""></span>';
+var A2ICON='<span class="a2app"><img src="icons/manna-icon-180.png?v=295" alt=""></span>';
 function a2Steps(E){
   var br=E.br,bn=A2BR[br]||'Safari',top=E.ipad||br==='chrome'||br==='edge',S2=[];
   S2.push({t:'Get the Manna app',h:'<div class="a2home"><div class="a2grid">'+'<i></i><i></i><i></i>'+A2ICON+'<i></i><i></i><i></i><i></i></div></div>',
@@ -9014,7 +8997,7 @@ function dayScore(){
   var parts=[{k:'plan',label:"Today's plan",got:planN*15,max:45,val:planN+' of 3'}];
   parts.push({k:'food',label:'Food targets',got:protein*20+kcalK*15,max:35,val:Math.round((protein*.57+kcalK*.43)*100)+'%'});
   try{
-    if(typeof X==='function'&&X('water')&&S.waterGoal>0){var wn=Math.round(waterN()),wg=Math.max(1,Math.round(wGoalOz())),wk=Math.max(0,Math.min(1,wn/wg));parts.push({k:'water',label:'Water',got:wk*20,max:20,val:wn+' of '+wg});}
+    if(typeof X==='function'&&X('water')&&S.waterGoal>0){var wn=Math.round(waterN()),wg=Math.max(1,Math.round(wGoalOz())),wk=Math.max(0,Math.min(1,wn/wg));parts.push({k:'water',label:'Water',got:wk*20,max:20,val:wNum(waterN())+' of '+wQ(wGoalOz())});}
   }catch(e){}
   var got=0,max=0;parts.forEach(function(p){got+=p.got;max+=p.max});
   return {score:Math.max(0,Math.min(100,Math.round(got/Math.max(1,max)*100))),parts:parts,plan:planN,goal:max,got:got};
@@ -9025,9 +9008,9 @@ function renderDayScore(){
   var el=$('#t-score'),vt=$('#v-today');if(!el||!vt)return;
   var d=dayScore(),C=2*Math.PI*31,off=C*(1-d.score/100),done=d.score>=100,h,wasDone=vt.classList.contains('ds-done'),seen=sunSeen();
   h='<div class="ds-wrap"><div class="ds-ring" role="img" aria-label="Day score '+d.score+' out of 100"><svg viewBox="0 0 76 76" aria-hidden="true" focusable="false"><circle class="ds-bg" cx="38" cy="38" r="31"/><circle class="ds-fg" cx="38" cy="38" r="31" stroke-dasharray="'+C.toFixed(2)+'" stroke-dashoffset="'+(el._dsOff==null?C:el._dsOff).toFixed(2)+'"/></svg><div class="ds-num"><b>'+d.score+'</b><span>of 100</span></div></div>'
-    +'<div class="ds-info"><div class="row spread"><h3>Day score</h3><span class="badge">'+(done?'Complete':d.score+' / 100')+'</span></div>'
-    +'<p class="small muted">'+(done?'You hit 100 today. Everything counted.':d.plan===3?'All 3 daily habits are done. Finish your targets to reach 100.':d.score===0?'Build your day with habits, food, and movement.':'Keep going — reach 100 for a full day.')+'</p>'
-    +'<ul class="ds-parts">'+d.parts.map(function(p){var ok=p.got>=p.max-0.01;return '<li class="'+(ok?'ok':'')+'"><i></i><span>'+esc(p.label)+'</span><b>'+esc(p.val)+'</b></li>'}).join('')+'</ul></div></div>';
+    +'<div class="ds-info"><div class="row spread"><h3>Day score</h3>'+(done?'<span class="badge">Complete</span>':'')+'</div>'
+    +'<p class="small muted">'+(done?'You hit 100 today. Everything counted.':d.plan===3?'All 3 daily habits are done. Finish your targets to reach 100.':d.score===0?'Build your day with habits, food, and movement.':'Keep going. Reach 100 for a full day.')+'</p>'
+    +'</div></div><ul class="ds-parts x56dp">'+d.parts.map(function(p){var ok=p.got>=p.max-0.01;return '<li class="'+(ok?'ok':'')+'" style="--w:'+p.max+';--f:'+Math.round(p.got/p.max*100)+'%"><i aria-hidden="true"></i><span>'+esc(p.label)+'</span><b>'+esc(p.val)+'</b></li>'}).join('')+'</ul>';
   if(el.dataset.h!==h){
     el.dataset.h=h;el.innerHTML=h;var fg=el.querySelector('.ds-fg');
     if(fg)requestAnimationFrame(function(){fg.style.strokeDashoffset=off.toFixed(2)});
@@ -12687,7 +12670,7 @@ function x40checkin(){var o=x40st();o.days[todayStamp()]=1;x40onActive();prefSav
 function x40weekRow(){var D=['M','T','W','T','F','S','S'],ws=weekStart(),h='';for(var i=0;i<7;i++){var d=new Date(ws);d.setDate(ws.getDate()+i);var k=x40ymd(d),fut=d>new Date(),fz=x40st().frzUsed[k],on=!fut&&x40active(k);
   h+='<li class="'+(on?(fz?'fz':'on'):'')+(k===todayStamp()?' now':'')+'"><i aria-hidden="true">'+(fz?'🧊':on?'🔥':'')+'</i><span aria-hidden="true">'+D[i]+'</span><span class="vh-only">'+['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][i]+(fut?'':fz?': kept by a streak freeze':on?': counted':': not counted')+'</span></li>'}return '<ol class="x40wk" aria-label="This week">'+h+'</ol>'}
 function x40nextMs(n){for(var i=0;i<X40MS.length;i++)if(X40MS[i]>n)return X40MS[i];return n+100}
-/* 1.1.56: this month as a calendar you fill in, instead of a count that drops to zero */
+/* 1.1.69: this month as a calendar you fill in, instead of a count that drops to zero */
 function x56month(o,n){var now=new Date(),y=now.getFullYear(),m=now.getMonth(),last=new Date(y,m+1,0).getDate(),lead=(new Date(y,m,1).getDay()+6)%7,k0=todayStamp(),c=0,h='';
   ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach(function(d){h+='<li class="h" aria-hidden="true">'+d.charAt(0)+'</li>'});for(var j=0;j<lead;j++)h+='<li class="b" aria-hidden="true"></li>';
   for(var i=1;i<=last;i++){var k=x40ymd(new Date(y,m,i,12)),fut=k>k0,fz=!fut&&!!o.frzUsed[k],on=!fut&&x40active(k);if(on&&!fz)c++;
@@ -12921,7 +12904,7 @@ function x40paint(){try{x40daily();x40onActive()}catch(e){}
   try{if(curId==='friends')x40ftabsPaint()}catch(e){}
   try{x40ctxSync()}catch(e){}}
 (function(){var rf=refresh;refresh=function(){var r=rf.apply(this,arguments);x40paint();return r}})();
-/* 1.1.56: quick add on the bottom bar */
+/* 1.1.69: quick add on the bottom bar */
 window.__x56can=function(){return {meal:focusOn('food'),scan:focusOn('food'),water:X('water'),work:focusOn('fit')}};
 window.__x56do=function(k){
   if(k==='meal')ACT.logfood({dataset:{}});
@@ -13429,14 +13412,13 @@ function end(){if(!D)return;var d=D;D=null;if(!d.on)return;var v=d.dy/Math.max(1
   else{d.c.style.transform='';d.c.style.opacity='';setTimeout(function(){d.c.style.transition=''},300)}}
 document.addEventListener('touchend',end);document.addEventListener('touchcancel',end)})();</script>
 <script>/* Version 199: the highlight glides between options in the bottom bar, Faith tabs, History's range switch and Settings pickers */
-(function(){var R=document.documentElement,last=new WeakMap(),GROUPS='#nav,.sctabs,.hptabs,.seg';
+(function(){var R=document.documentElement,last=new WeakMap(),GROUPS='#nav,.sctabs,.hptabs,.seg,.swdots';
 function act(el){var v=el.getAttribute('aria-current')||el.getAttribute('aria-pressed')||el.getAttribute('aria-selected');return v&&v!=='false'}
 function glide(box,from,to){if(R.classList.contains('rm')||R.classList.contains('lite')||!to.animate||!from.isConnected||from===to)return;var a=from.getBoundingClientRect(),b=to.getBoundingClientRect(),cb=box.getBoundingClientRect();if(!a.width||!b.width||Math.abs(a.top-b.top)>4)return;
   var cs=getComputedStyle(to);if(!cs.backgroundColor||cs.backgroundColor==='rgba(0, 0, 0, 0)')return;var g=document.createElement('i');g.setAttribute('aria-hidden','true');
   g.style.cssText='position:absolute;pointer-events:none;z-index:0;left:'+(b.left-cb.left+box.scrollLeft-box.clientLeft)+'px;top:'+(b.top-cb.top-box.clientTop)+'px;width:'+b.width+'px;height:'+b.height+'px;border-radius:'+cs.borderRadius+';background:'+cs.backgroundColor;
   if(getComputedStyle(box).position==='static')box.style.position='relative';var keep=to.style.backgroundColor,kz=to.style.zIndex,kp=to.style.position;to.style.backgroundColor='transparent';if(getComputedStyle(to).position==='static')to.style.position='relative';to.style.zIndex='1';box.insertBefore(g,box.firstChild);
   var dx=a.left-b.left,an=g.animate([{transform:'translateX('+dx+'px)',width:a.width+'px'},{transform:'translateX('+Math.min(dx,0)*.92+'px) scaleY(.88)',width:(dx<0?b.right-a.left:a.right-b.left)*.94+'px',offset:.42},{transform:'none',width:b.width+'px'}],{duration:380,easing:'cubic-bezier(.3,.7,.3,1)'});
-  if(box.id==='tabs')try{var K=[].slice.call(box.querySelectorAll('a')),i0=K.indexOf(from),i1=K.indexOf(to),st=i1>i0?1:-1;for(var q=i0+st,w=0;i0>-1&&i1>-1&&w<6;q+=st,w++){var ic=K[q]&&K[q].querySelector('svg');if(ic)ic.animate([{scale:'1'},{scale:q===i1?'1.22':'1.34'},{scale:'1'}],{duration:300,delay:60+w*45,easing:'ease-out'});if(q===i1)break}box.animate([{scale:'1'},{scale:'1.015 .955',offset:.4},{scale:'1'}],{duration:380,easing:'ease-out'})}catch(e){}
   an.onfinish=an.oncancel=function(){to.style.backgroundColor=keep;to.style.zIndex=kz;to.style.position=kp;g.remove()}}
 function scan(){document.querySelectorAll(GROUPS).forEach(function(box){var on=[].slice.call(box.children).filter(act)[0];if(on&&!last.get(box))last.set(box,on)})}
 new MutationObserver(function(ms){ms.forEach(function(m){if(m.type!=='attributes')return;var el=m.target,box=el.parentElement;if(!box||!box.matches||!box.matches(GROUPS)||!act(el))return;var prev=last.get(box);last.set(box,el);if(prev&&prev!==el)glide(box,prev,el)})}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['aria-current','aria-pressed','aria-selected']});
@@ -17055,7 +17037,7 @@ z.setProperty('--s-scene',field(F[id]||F.paper))}
 try{set();new MutationObserver(function(){try{set()}catch(e){}}).observe(R0,{attributes:true,attributeFilter:['data-vtheme']})}catch(e){}
 })();
 </script>
-<style id="v1156r">/* ===== 1.1.56: a clearer Manna. Labeled bar with quick add, page titles, a day score, flatter cards ===== */
+<style id="v1169">/* ===== 1.1.69: a clearer Manna. Labeled bar with quick add, page titles, a day score, flatter cards ===== */
 /* --- small print: sentence case everywhere, no wide-spaced capitals --- */
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) :is(.eyebrow,.vs-tag,.vs-ref,.date,.wtag,.a05-exl,.fu-sub,.stt-k,.tr-k,.sch-k,.rp11-eye,.rp11-tag,.howp .howh,.hstats span,.sstats small,.pstats small,.wk2-stats small,.x40stats small,.x41st small,.x41sub,.x41wk h4,.pnlist .pn-month,#h-list .hedf>span,.co-rl,.wk2-dl){text-transform:none!important;letter-spacing:0!important}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) :is(main,.modal) .eyebrow{font:600 .85rem/1.3 var(--f-body,system-ui)!important}
@@ -17073,13 +17055,17 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) 
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .tabs .x56add{display:grid!important;place-items:center;flex:none!important;width:52px!important;height:52px!important;min-height:0!important;margin:0 0 0 4px!important;padding:0!important;border:0!important;border-radius:50%!important;background:rgba(255,255,255,.14)!important;color:#fff!important;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:width .28s cubic-bezier(.2,.8,.2,1),height .28s cubic-bezier(.2,.8,.2,1),background-color .2s ease!important}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .tabs .x56add svg{width:24px!important;height:24px!important;transition:transform .28s cubic-bezier(.3,1.4,.5,1)!important}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .tabs .x56add[aria-expanded=true] svg{transform:rotate(45deg)}
-html.sub-hide:not(.x56open):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #tabs.tabs{--x56h:48px;max-width:min(330px,calc(100vw - 24px))!important;border-radius:24px!important;padding:4px!important}
-html.sub-hide:not(.x56open):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .tabs a{min-height:40px!important;gap:0!important;border-radius:20px!important}
-html.sub-hide:not(.x56open):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .tabs a>span{max-height:0!important;opacity:0!important}
-html.sub-hide:not(.x56open):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .tabs .x56add{width:40px!important;height:40px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #tabs.tabs{opacity:1!important}
+html.tabs-compact:not(.x56open):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #tabs.tabs{--x56h:52px;max-width:min(330px,calc(100vw - 24px))!important;border-radius:26px!important;padding:4px!important}
+html.tabs-compact:not(.x56open):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .tabs a{min-height:44px!important;padding-top:0!important;padding-bottom:0!important;gap:0!important;border-radius:22px!important}
+html.tabs-compact:not(.x56open):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .tabs a>span{max-height:0!important;opacity:0!important}
+html.tabs-compact:not(.x56open):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .tabs .x56add{width:44px!important;height:44px!important}
 /* quick add: the bar itself grows upward */
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .tabs .x56menu:not([hidden]){display:grid!important;position:absolute;left:0;right:0;bottom:0;z-index:-1;padding:14px 12px calc(var(--x56h) + 8px);border-radius:31px;background:var(--k);box-shadow:0 0 0 1px rgba(255,255,255,.1);grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;transform-origin:50% 100%;animation:x56grow .32s cubic-bezier(.2,.9,.25,1) both}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .tabs .x56menu:not([hidden]) button:not([hidden]){display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:space-between!important;gap:12px!important;min-width:0;min-height:88px!important;padding:12px!important;border:0!important;border-radius:20px!important;background:var(--c)!important;color:var(--k)!important;font:600 .95rem/1.15 var(--f-body,system-ui)!important;text-align:left;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .tabs .x56menu button>span{display:block!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #tabs.tabs{transform:none!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #tabs.tabs .tab-liq{background:var(--x50b)!important}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .tabs .x56menu button svg{width:24px!important;height:24px!important}
 .x56veil:not([hidden]){display:block;position:fixed;inset:0;z-index:34;background:rgba(8,9,11,.5);animation:x56fade .2s ease both}
 }
@@ -17089,7 +17075,7 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) 
 
 /* --- phones: the page's name sits on the top line, beside the round buttons, and gets smaller as you scroll --- */
 .x56tt{display:none}
-@media (max-width:860px){
+@media (max-width:899px){
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .topl{left:max(16px,env(safe-area-inset-left,0px))!important;justify-content:flex-end!important}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .topl .x56tt:not(:empty){display:block!important;margin-right:auto!important;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 2rem/44px var(--f-body,system-ui)!important;letter-spacing:-.02em!important;-webkit-text-stroke:.024em currentColor;color:var(--ink)!important;pointer-events:none!important;transform:none!important;transform-origin:0 50%;transition:font-size .24s cubic-bezier(.2,.8,.2,1)!important}
 html.x56down:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .topl .x56tt{font-size:1.3rem!important}
@@ -17098,6 +17084,7 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) 
 }
 
 /* --- lists are rows with a line between them, not boxes inside boxes --- */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #land .ld-eye,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #land .ld-pill span{text-transform:none!important;letter-spacing:0!important}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .card .list{gap:0!important}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .card .list:not(.x40cl)>li{background:none!important;border-radius:0!important;margin:0!important;padding:.7rem 0!important;border-bottom:1px solid color-mix(in srgb,var(--ink) 11%,transparent)!important}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .card .list>li:last-child{border-bottom:0!important}
@@ -17112,25 +17099,25 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) 
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-plan .pst .pb{padding-top:.4rem;gap:.45rem!important}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-plan .pst .pb>b,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-plan .pst .pb>.row>b{font-size:1.08rem;font-weight:600}
 
-/* --- Home: the day, scored out of 100 --- */
-.x56sc{display:flex;align-items:flex-end;gap:.7rem;margin:.55rem 0 .15rem}
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-energy .x56sc>b{font:600 clamp(3.9rem,19vw,5.2rem)/.82 var(--f-body,system-ui)!important;letter-spacing:-.05em!important;color:var(--ink);font-variant-numeric:tabular-nums;-webkit-text-stroke:.02em currentColor}
-.x56sc>span{display:flex;flex-direction:column;font:500 .95rem/1.3 var(--f-body,system-ui);color:var(--muted);padding-bottom:.1rem}
-.x56sc>span strong{font-weight:600;color:var(--ink)}
-.x56sb{display:flex;gap:6px;margin:.95rem 0 0;padding:0;list-style:none}
-.x56sb li{flex:var(--w) 1 0;min-width:0;font:600 .88rem/1.25 var(--f-body,system-ui);color:var(--ink)}
-.x56sb i{display:block;height:22px;border-radius:8px;margin-bottom:.4rem;background:color-mix(in srgb,var(--ink) 11%,transparent);overflow:hidden;position:relative}
-.x56sb i::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--f);background:var(--c);border-radius:inherit;transition:width .6s cubic-bezier(.2,.8,.2,1)}
-.x56sb small{display:block;font:500 .8rem/1.3 var(--f-body,system-ui);color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-energy .prog{display:block!important;margin:1.05rem 0 0!important;padding-top:.95rem;border-top:1px solid color-mix(in srgb,var(--ink) 11%,transparent)}
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-energy .pstats{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(8.6rem,1fr))!important;gap:.55rem 1rem!important}
+/* --- Home: the day score. Plain bold numbers, and one bar per part, as wide as the points it gives --- */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .ds-ring{width:104px!important;height:104px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .ds-num{gap:3px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .ds-num b{font:600 2.5rem/.86 var(--f-body,system-ui)!important;letter-spacing:-.045em!important;font-variant-numeric:lining-nums tabular-nums!important;-webkit-text-stroke:.02em currentColor}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .ds-num span{font:500 .78rem/1 var(--f-body,system-ui)!important;letter-spacing:0!important;text-transform:none!important;margin:0!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .x56dp{display:flex!important;flex-wrap:nowrap!important;gap:7px!important;margin:1rem 0 0!important;padding:0!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .x56dp>li,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .x56dp>li.ok{display:block!important;flex:var(--w) 1 0!important;min-width:0;padding:0!important;border:0!important;background:none!important;border-radius:0!important;color:var(--ink)!important;white-space:normal!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .x56dp>li>i{display:block!important;width:auto!important;height:14px!important;border-radius:7px!important;margin:0 0 .45rem!important;opacity:1!important;overflow:hidden;position:relative;background:color-mix(in srgb,var(--ink) 11%,transparent)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .x56dp>li>i::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--f);background:var(--c);border-radius:inherit}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .x56dp>li{--c:var(--org)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .x56dp>li:nth-child(2){--c:var(--sun)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .x56dp>li:nth-child(3){--c:var(--sky)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .x56dp>li>span{display:block!important;font:600 .85rem/1.25 var(--f-body,system-ui)!important;color:var(--ink)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .x56dp>li>b{display:block!important;margin:0!important;font:500 .8rem/1.3 var(--f-body,system-ui)!important;color:var(--muted)!important;font-variant-numeric:lining-nums tabular-nums}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-energy .prog{display:block!important;margin:.35rem 0 0!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-energy .pstats{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(8.6rem,1fr))!important;gap:.65rem 1rem!important}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-energy .pstats .stat{background:none!important;padding:0!important;border-radius:0!important;gap:.5rem!important}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-energy .pstats .stat .si{width:26px!important;height:26px!important}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-energy .pstats .stat .si svg{width:15px!important;height:15px!important}
-.x56how{margin-top:.8rem}
-.x56how>summary{cursor:pointer;font:600 .88rem/1.3 var(--f-body,system-ui);color:var(--muted);min-height:32px;display:inline-flex;align-items:center;list-style:none;text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--muted) 50%,transparent)}
-.x56how>summary::-webkit-details-marker{display:none}
-.x56how p{margin:.3rem 0 0;font-size:.9rem;color:var(--muted)}
 
 /* --- Home: This week, flatter --- */
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-week .wk2-s{background:none!important;padding:0!important;border-radius:0!important}
@@ -17236,7 +17223,7 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) 
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .tabs a[aria-current=page]{color:var(--x50bi)!important}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .tabs a[aria-current=page]{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 0 1px rgba(255,255,255,.14)!important}
 }
-@media (max-width:860px){
+@media (max-width:899px){
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .topl :is(.setfab,.ambtop){background:color-mix(in srgb,var(--x50s) 82%,transparent)!important;-webkit-backdrop-filter:blur(16px) saturate(1.6)!important;backdrop-filter:blur(16px) saturate(1.6)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 9%,transparent),inset 0 1px 0 rgba(255,255,255,.28)!important}
 }
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) :is(.subnav,.sctabs){background:color-mix(in srgb,var(--tile) 84%,transparent)!important;-webkit-backdrop-filter:blur(18px) saturate(1.6)!important;backdrop-filter:blur(18px) saturate(1.6)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 8%,transparent),inset 0 1px 0 rgba(255,255,255,.18)!important}
@@ -17249,7 +17236,7 @@ html:is(.noglass,.lite):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):
 html:is(.noglass,.lite):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) :is(.subnav,.sctabs){background:var(--tile)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html:is(.noglass,.lite):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .topl :is(.setfab,.ambtop){background:var(--x50s)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 </style>
-<script>/* 1.1.56: page names on the top line, and the + that grows the bottom bar into quick add. Uses the app's own actions, so nothing here keeps data */
+<script>/* 1.1.69: page names on the top line, and the + that grows the bottom bar into quick add. Uses the app's own actions, so nothing here keeps data */
 (function(){var R=document.documentElement,nav=document.getElementById('tabs'),topl=document.querySelector('.topl');if(!nav)return;
 var T={workouts:'Fitness',schedule:'Fitness',history:'Fitness',stats:'Fitness',eat:'Fuel',drink:'Fuel',meals:'Fuel',foods:'Fuel',friends:'Friends',scripture:'Faith',settings:'Settings',themes:'Themes'};
 var tt=null;if(topl){tt=document.createElement('div');tt.className='x56tt';tt.setAttribute('aria-hidden','true');topl.insertBefore(tt,topl.firstChild)}
