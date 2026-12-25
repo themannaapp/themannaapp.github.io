@@ -3,12 +3,12 @@
 <script>
 var API=/\.github\.io$/i.test(location.hostname)?'https://themannaapp.vercel.app':'';
 /* Style and font before first paint, so the page doesn't flash */try{var pp0=JSON.parse(localStorage.getItem('manna.prefs.v1')||'{}')||{},st0=false,f0=pp0.fontPicked&&pp0.font!=='clean'?pp0.font:(st0?'toon':'classic');if(st0)document.documentElement.classList.add('toon');if(f0==='classic')document.documentElement.classList.add('fclassic')}catch(e){}try{var sa0=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);if(location.hash==='#welcome'||(!pp0.onboarded&&!sa0&&!localStorage.getItem('manna.landed')))document.documentElement.classList.add('landing')}catch(e){}
-/* Email sign-in links */try{var hh=location.hash||'';if(/(^#|&)(access_token|error_description)=/.test(hh)){var q={};hh.slice(1).split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0)q[decodeURIComponent(kv.slice(0,i))]=decodeURIComponent(kv.slice(i+1).replace(/\+/g,' '))});localStorage.setItem('manna.auth.pending',JSON.stringify({access_token:q.access_token,refresh_token:q.refresh_token,expires_in:q.expires_in,type:q.type,error:q.error_description}));history.replaceState(null,'',location.pathname+location.search+'#settings')}}catch(e){}/* Apply the last-used theme before first paint so the default red never flashes */var de=document.documentElement;var dk0=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'ink':'paper';de.setAttribute('data-vtheme',dk0);try{var mt=JSON.parse(localStorage.getItem('manna.theme.v1')||'null');if(mt&&/^[a-z]+$/.test(mt.id)){if(mt.id==='linen'||mt.id==='plain')mt.id=dk0;de.setAttribute('data-vtheme',mt.id);var fsx=innerWidth<=860?mt.fsP:mt.fsD;if(fsx||mt.fs)de.style.fontSize=(fsx||mt.fs)+'px';if(mt.hc)de.classList.add('hc');if(mt.rm)de.classList.add('rm');if(mt.ng)de.classList.add('noglass')}}catch(e){}/* 1.1.29: hide the plain opening until the theme's own one is ready, so it never flashes */try{if(localStorage.getItem('manna.pro.v1')==='1'&&localStorage.getItem('manna.auth.v1'))de.classList.add('sp-pro');else de.classList.add('sp-wait')}catch(e){}try{var nv=navigator,lvs=localStorage.getItem('manna.lite.v1')||'',gfx=localStorage.getItem('manna.gfx.v1')||'auto',slowHint=!!((nv.connection&&nv.connection.saveData)||(nv.deviceMemory&&nv.deviceMemory<=2)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=2)||(window.matchMedia&&matchMedia('(prefers-reduced-transparency: reduce)').matches)),midHint=!!((nv.deviceMemory&&nv.deviceMemory<=4)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=4)),lite=gfx==='low'||(gfx==='auto'&&(lvs==='1'||(lvs.indexOf('0')!==0&&slowHint)));if(lite)de.classList.add('lite');else if(gfx==='med'||(gfx==='auto'&&lvs.indexOf('0')!==0&&midHint))de.classList.add('gfx-med')}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Manna</title><meta name="description" content="Manna is a free food, calorie and workout tracker with personalized targets and a daily Bible verse."><link rel="canonical" href="https://themannaapp.vercel.app/">
-<link rel="manifest" href="manifest.webmanifest?v=292">
+/* Email sign-in links */try{var hh=location.hash||'';if(/(^#|&)(access_token|error_description)=/.test(hh)){var q={};hh.slice(1).split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0)q[decodeURIComponent(kv.slice(0,i))]=decodeURIComponent(kv.slice(i+1).replace(/\+/g,' '))});localStorage.setItem('manna.auth.pending',JSON.stringify({access_token:q.access_token,refresh_token:q.refresh_token,expires_in:q.expires_in,type:q.type,error:q.error_description}));history.replaceState(null,'',location.pathname+location.search+'#settings')}}catch(e){}/* Apply the last-used theme before first paint so the default red never flashes */var de=document.documentElement;var dk0=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'ink':'paper';de.setAttribute('data-vtheme',dk0);try{var mt=JSON.parse(localStorage.getItem('manna.theme.v1')||'null');if(mt&&/^[a-z]+$/.test(mt.id)){if(mt.id==='linen'||mt.id==='plain')mt.id=dk0;de.setAttribute('data-vtheme',mt.id);var fsx=innerWidth<=899?mt.fsP:mt.fsD;if(fsx||mt.fs)de.style.fontSize=(fsx||mt.fs)+'px';if(mt.hc)de.classList.add('hc');if(mt.rm)de.classList.add('rm');if(mt.ng)de.classList.add('noglass')}}catch(e){}/* 1.1.29: hide the plain opening until the theme's own one is ready, so it never flashes */try{if(localStorage.getItem('manna.pro.v1')==='1'&&localStorage.getItem('manna.auth.v1'))de.classList.add('sp-pro');else de.classList.add('sp-wait')}catch(e){}try{var nv=navigator,lvs=localStorage.getItem('manna.lite.v1')||'',gfx=localStorage.getItem('manna.gfx.v1')||'auto',slowHint=!!((nv.connection&&nv.connection.saveData)||(nv.deviceMemory&&nv.deviceMemory<=2)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=2)||(window.matchMedia&&matchMedia('(prefers-reduced-transparency: reduce)').matches)),midHint=!!((nv.deviceMemory&&nv.deviceMemory<=4)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=4)),lite=gfx==='low'||(gfx==='auto'&&(lvs==='1'||(lvs.indexOf('0')!==0&&slowHint)));if(lite)de.classList.add('lite');else if(gfx==='med'||(gfx==='auto'&&lvs.indexOf('0')!==0&&midHint))de.classList.add('gfx-med')}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Manna</title><meta name="description" content="Manna is a free food, calorie and workout tracker with personalized targets and a daily Bible verse."><link rel="canonical" href="https://themannaapp.vercel.app/">
+<link rel="manifest" href="manifest.webmanifest?v=293">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Manna">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="favicon.ico?v=292" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=292"><link rel="icon" type="image/png" sizes="32x32" href="icons/manna-icon-32.png?v=292"><link rel="icon" type="image/png" sizes="192x192" href="icons/manna-icon-192.png?v=292"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=292"><link rel="mask-icon" href="safari-pinned-tab.svg?v=292" color="#52101A"><meta property="og:type" content="website"><meta property="og:title" content="Manna"><meta property="og:description" content="Track food and workouts with personalized targets and a daily Bible verse."><meta property="og:url" content="https://themannaapp.vercel.app/"><meta property="og:image" content="https://themannaapp.vercel.app/img/og-image.png?v=292"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Manna: faith, fitness and food"><meta name="twitter:card" content="summary_large_image"><style>[hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}</style><style id="tokens-style">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="favicon.ico?v=293" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=293"><link rel="icon" type="image/png" sizes="32x32" href="icons/manna-icon-32.png?v=293"><link rel="icon" type="image/png" sizes="192x192" href="icons/manna-icon-192.png?v=293"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=293"><link rel="mask-icon" href="safari-pinned-tab.svg?v=293" color="#52101A"><meta property="og:type" content="website"><meta property="og:title" content="Manna"><meta property="og:description" content="Track food and workouts with personalized targets and a daily Bible verse."><meta property="og:url" content="https://themannaapp.vercel.app/"><meta property="og:image" content="https://themannaapp.vercel.app/img/og-image.png?v=293"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Manna: faith, fitness and food"><meta name="twitter:card" content="summary_large_image"><style>[hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}</style><style id="tokens-style">
 /* ===== Version 286: one consistent UI system (sizes, radii, colors, controls) ===== */
 :root{
   --t-xs:.72rem;--t-sm:.82rem;--t-md:.95rem;--t-lg:1.05rem;--t-h3:1.12rem;
@@ -36,7 +36,7 @@ html:not(.toon) body main :is(.tr-tiles em,.wk-t>b small,.stt-li small,.ghs-tile
 /* fields: one height/radius */
 html:not(.toon) body :is(main,.modal,.sheet) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select){min-height:var(--h-field);border-radius:var(--r-in)!important;font-size:var(--t-md)!important}
 html:not(.toon) body :is(main,.modal,.sheet) textarea{border-radius:var(--r-in)!important;font-size:var(--t-md)!important}
-@media (max-width:860px){html body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea):not(#_){font-size:16px!important}}
+@media (max-width:899px){html body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea):not(#_){font-size:16px!important}}
 /* cards + modals: one radius */
 html:not(.toon) body main .card{border-radius:var(--r-card)!important}
 html:not(.toon) body .modal>.card,html:not(.toon) body .modal .mcard,html:not(.toon) body .sheet{border-radius:var(--r-card)!important}
@@ -109,7 +109,7 @@ html:not(.toon) body .modal .mback{background:rgba(0,0,0,.42)}
 :root{--ev-hair:color-mix(in srgb,var(--ink) 9%,transparent);--ev-tile:color-mix(in srgb,var(--ink) 4.5%,var(--surface));--ev-raise:color-mix(in srgb,var(--surface) 86%,#fff 14%)}
 /* cards: flat, hairline border, no drop shadow, generous padding */
 html:not(.toon) body main .card{box-shadow:none!important;border:1px solid var(--ev-hair)!important;border-radius:var(--r-card)!important;padding:1.15rem 1.15rem!important;background-image:none!important}
-@media (min-width:861px){html:not(.toon) body main .card{padding:1.35rem 1.4rem!important}}
+@media (min-width:900px){html:not(.toon) body main .card{padding:1.35rem 1.4rem!important}}
 /* control tiles (like the climate and door tiles): soft fill, no border, consistent radius */
 html:not(.toon) body main .card :is(.wk-t,.tr-tiles>div,.ghs-tiles>div,.st-tile,.st-cell,.stt-tiles>div,.ft-stat,.tr-hero,.stt-hero,.st-hero){background:var(--ev-tile)!important;border:0!important;border-radius:var(--r-tile)!important;box-shadow:none!important}
 html:not(.toon) body main .card :is(.wk-ic,.tr-ti){border-radius:50%!important;background:color-mix(in srgb,var(--ink) 7%,transparent)!important}
@@ -162,7 +162,7 @@ html:not(.toon) body :is(main,.modal,.sheet) :is(input,select,textarea):focus{bo
 </style>
 <style id="swdesk-style">
 /* computers: page switchers (Settings You / Look / Body / Data / About, and Workouts Saved / Create / ...) show every page name as a tab */
-@media (min-width:861px){
+@media (min-width:900px){
   html body .swbar{justify-content:flex-start!important;gap:0!important}
   html body .swbar .swnav{display:none!important}
   html body .swbar .swdots{display:inline-flex!important;flex-wrap:nowrap;gap:2px!important;padding:4px!important;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent)}
@@ -240,7 +240,7 @@ html:not(.toon) body :is(main,.modal,.sheet) :is(input,select,textarea):focus{bo
 #coach:not(#_) .co-mat .co-ac.pic img{width:132px;height:132px;border-radius:14px;border:1px solid var(--line)}
 #coach:not(#_) .co-mat .co-ac.pic .co-acn{display:none}
 #coach:not(#_) .cocard.co-drop{outline:2px dashed var(--accent);outline-offset:-6px}
-@media (min-width:861px){
+@media (min-width:900px){
   #coach:not(#_) .cocard{display:grid;grid-template-columns:268px minmax(0,1fr);width:min(1120px,95vw);max-width:none;height:min(86vh,880px);max-height:none;padding:0;gap:0;overflow:hidden}
   #coach:not(#_) .co-side{padding:1rem .75rem;border-right:1px solid var(--line)}
   #coach:not(#_) .co-main{padding:.9rem 1.25rem 1rem}
@@ -249,7 +249,7 @@ html:not(.toon) body :is(main,.modal,.sheet) :is(input,select,textarea):focus{bo
   #coach:not(#_) .co-menu,#coach:not(#_) .co-sx,#coach:not(#_) .co-scrim{display:none}
   #coach:not(#_) .co-hello .co-sugg{grid-template-columns:1fr 1fr;max-width:620px}
 }
-@media (max-width:860px){
+@media (max-width:899px){
   #coach:not(#_) .cocard{position:relative}
   #coach:not(#_) .co-side{position:absolute;top:0;bottom:0;left:0;width:min(84%,330px);z-index:6;padding:calc(1rem + env(safe-area-inset-top,0px)) .8rem calc(1rem + env(safe-area-inset-bottom,0px));border-right:1px solid var(--line);box-shadow:8px 0 30px rgba(var(--shr,0,0,0),.18);transform:translateX(-105%);visibility:hidden;transition:transform .28s cubic-bezier(.3,.8,.3,1),visibility 0s .28s;background:var(--surface)}
   #coach:not(#_) .cocard.side-on .co-side{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.3,.8,.3,1)}
@@ -273,7 +273,7 @@ html.rm #coach .co-side,html.rm #coach .co-scrim{transition:none!important}
 </style>
 <style id="topl2-style">
 /* ---- Version 196: the three round buttons at the top (settings, coach, music) on phones: same size, same look, lined up with the page edge and the Manna title ---- */
-@media (max-width:860px){
+@media (max-width:899px){
   html body:not(#_) .topl{top:calc(env(safe-area-inset-top,0px) + 14px)!important;right:max(16px,calc(env(safe-area-inset-right,0px) + 10px))!important;left:auto!important;gap:8px!important;align-items:center!important}
   html body:not(#_) .topl::before{height:calc(env(safe-area-inset-top,0px) + 62px)!important}
   html body:not(#_) .topl :is(.setfab,.ambbtn.ambtop){width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;padding:0!important;margin:0!important;border-radius:50%!important;display:grid!important;place-items:center!important;box-sizing:border-box!important;
@@ -331,7 +331,7 @@ html body:not(#_) #t-week div.wk-grid .wk-t>b{white-space:nowrap;overflow:hidden
 #land .ld-inl{appearance:none;border:0;background:none;padding:0;font:inherit;color:var(--ld-accent,var(--accent));font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 #land .ld-links button.lk.ld-login{display:inline-flex!important}
 .gs-row:has(.gs-in:not([hidden])){grid-template-columns:repeat(2,minmax(0,1fr))}
-@media (min-width:861px){.gs-row:has(.gs-in:not([hidden])){grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:900px){.gs-row:has(.gs-in:not([hidden])){grid-template-columns:repeat(4,minmax(0,1fr))}}
 .gs-in .gs-ic{filter:saturate(1.1)}
 </style>
 <style id="subhide-style">
@@ -507,10 +507,10 @@ html body:not(#_) :is(.wkr-open,#t-energy .seelink,.card .row.spread .seelink,.c
 @media (hover:hover){html body:not(#_) :is(.wkr-open,#t-energy .seelink,.card .row.spread .seelink,.card .sh>a.small,.card .row.spread>a.small):hover{background:color-mix(in srgb,var(--accent) 20%,var(--surface))!important}}
 @media (pointer:coarse){html body:not(#_) :is(.wkr-open,.card .row.spread .seelink){min-height:38px}}
 /* Today's progress and the streak card: content sits in the middle of the card when it's taller than it needs to be */
-@media (min-width:861px){html body:not(#_) #t-energy{display:flex;flex-direction:column}html body:not(#_) #t-energy>.prog{margin-block:auto}
+@media (min-width:900px){html body:not(#_) #t-energy{display:flex;flex-direction:column}html body:not(#_) #t-energy>.prog{margin-block:auto}
   html body:not(#_) #t-streak{justify-content:center}}
 /* Phone popups show a small grab handle, so you know you can drag them down */
-@media (max-width:860px){html body:not(#_) .modal>.mcard{position:relative}html body:not(#_) .modal>.mcard::before{content:"";position:absolute;top:7px;left:50%;width:38px;height:5px;margin-left:-19px;border-radius:99px;background:color-mix(in srgb,var(--ink) 16%,transparent);z-index:3;pointer-events:none}}
+@media (max-width:899px){html body:not(#_) .modal>.mcard{position:relative}html body:not(#_) .modal>.mcard::before{content:"";position:absolute;top:7px;left:50%;width:38px;height:5px;margin-left:-19px;border-radius:99px;background:color-mix(in srgb,var(--ink) 16%,transparent);z-index:3;pointer-events:none}}
 /* Coach says what it's doing while it works on an attachment */
 html body:not(#_) #coach .cb-typing.lbl{display:inline-flex;align-items:center;gap:5px}
 html body:not(#_) #coach .cb-typing.lbl span{font-size:.84rem;color:var(--muted);margin-right:4px}
@@ -520,7 +520,7 @@ html:not(.rm) body:not(#_) #coach .cb-typing.lbl span{background:linear-gradient
 html body:not(#_) .mtoast .mt-act{appearance:none;flex:none;align-self:center;margin-left:.4rem;min-height:34px;padding:0 .85rem;border-radius:999px;border:0;background:color-mix(in srgb,var(--accent) 14%,var(--surface));color:var(--accent);font:700 .82rem var(--f-ui,var(--f-body));cursor:pointer}
 @media (hover:hover){html body:not(#_) .mtoast .mt-act:hover{background:color-mix(in srgb,var(--accent) 22%,var(--surface))}}
 .pol-off{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);z-index:9000;transform:translate(-50%,160%);opacity:0;white-space:nowrap;display:flex;align-items:center;gap:.5rem;max-width:calc(100vw - 32px);padding:.5rem .9rem;border-radius:999px;background:var(--ink);color:var(--surface);font:600 .8rem/1.3 var(--f-ui,var(--f-body));box-shadow:0 8px 24px rgba(var(--shr,0,0,0),.18);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.pol-off.in{transform:translate(-50%,0);opacity:1}@media (min-width:861px){.pol-off{bottom:24px}}.pol-off span{width:8px;height:8px;border-radius:50%;background:var(--warn,#F2A93B);flex:none}
+.pol-off.in{transform:translate(-50%,0);opacity:1}@media (min-width:900px){.pol-off{bottom:24px}}.pol-off span{width:8px;height:8px;border-radius:50%;background:var(--warn,#F2A93B);flex:none}
 /* Loading placeholders: soft shimmering lines instead of a bare "Loading…" */
 .pol-skel{display:flex;flex-direction:column;gap:.55rem;margin-top:.4rem}
 .pol-skel i{display:block;height:.8rem;border-radius:8px;background:linear-gradient(90deg,color-mix(in srgb,var(--ink) 7%,transparent) 0%,color-mix(in srgb,var(--ink) 13%,transparent) 50%,color-mix(in srgb,var(--ink) 7%,transparent) 100%);background-size:200% 100%}
@@ -534,7 +534,7 @@ html:not(.rm) .pol-skel i{animation:polShim 1.4s linear infinite}
 /* Number boxes centre their numbers everywhere in a workout */
 html body:not(#_) #v-session .setform input[type=number]{font-variant-numeric:tabular-nums}
 /* Before you start on phones: Cancel and Start workout stay in reach at the bottom while you scroll */
-@media (max-width:860px){html body:not(#_) #v-session .card>.row.spread:last-child:has(.btn.primary){position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 86px);z-index:5;margin:0 -.6rem -.4rem;padding:.6rem;border-radius:20px;background:color-mix(in srgb,var(--surface) 86%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 -6px 18px color-mix(in srgb,var(--ink) 6%,transparent)}}
+@media (max-width:899px){html body:not(#_) #v-session .card>.row.spread:last-child:has(.btn.primary){position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 86px);z-index:5;margin:0 -.6rem -.4rem;padding:.6rem;border-radius:20px;background:color-mix(in srgb,var(--surface) 86%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 -6px 18px color-mix(in srgb,var(--ink) 6%,transparent)}}
 .pol-rv{opacity:0;transform:translateY(14px)}
 .pol-rv.pol-in2{opacity:1;transform:none;transition:opacity .55s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
 /* Food search results on phones: compact rows (picture, name, serving, numbers, score) so you see many at once */
@@ -551,7 +551,7 @@ html body:not(#_) #v-session .setform input[type=number]{font-variant-numeric:ta
   html body:not(#_) .fgrid>.fcard>.badge{grid-column:2/4;justify-self:start;margin-top:.2rem}
 }
 /* Faith tabs sit the same distance below the top buttons as the other page tabs */
-@media (max-width:860px){html body:not(#_) #v-scripture>.sctabs:first-child,html body:not(#_) #v-scripture .sctabs{margin-top:.7rem!important}}
+@media (max-width:899px){html body:not(#_) #v-scripture>.sctabs:first-child,html body:not(#_) #v-scripture .sctabs{margin-top:.7rem!important}}
 .pol-conf{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9500}
 /* Headings that get focus for screen readers don't show a box */
 [tabindex="-1"]:focus:not(:focus-visible),h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus,h3[tabindex="-1"]:focus{outline:none!important}
@@ -578,7 +578,7 @@ textarea{resize:vertical;max-width:100%}
 html body:not(#_) .hrow .hdur .hhr{display:block;margin-top:.1rem;font:500 .74rem var(--f-ui,var(--f-body));color:var(--muted);text-align:right}
 html body:not(#_) .hrow .hdur .hhr span{color:#E5484D}
 /* The update button sits just under the Manna title, clear of the top bar, instead of being cut off behind it */
-@media (max-width:860px){html body:not(#_) #v-today>.mhead{order:-2}html body:not(#_) #v-today>.updchip{order:-1;margin-top:.15rem}}
+@media (max-width:899px){html body:not(#_) #v-today>.mhead{order:-2}html body:not(#_) #v-today>.updchip{order:-1;margin-top:.15rem}}
 .ptr{position:fixed;left:50%;top:env(safe-area-inset-top,0px);z-index:9400;width:40px;height:40px;margin-top:0;border-radius:50%;display:none;place-items:center;transform:translate(-50%,-56px);opacity:0;background:var(--surface);color:var(--muted);box-shadow:0 6px 18px rgba(var(--shr,0,0,0),.16),0 0 0 1px color-mix(in srgb,var(--ink) 8%,transparent);pointer-events:none}
 .ptr.show{display:grid}.ptr.go{color:var(--accent)}
 .ptr.spin svg{animation:ptrSpin .7s linear infinite}@keyframes ptrSpin{to{transform:rotate(360deg)}}
@@ -750,7 +750,7 @@ input[type=checkbox]{accent-color:var(--accent);width:1.1rem;height:1.1rem;margi
 pre.json{margin:0;max-height:220px;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.7rem;font:400 .78rem/1.5 var(--f-mono)}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:.6rem 1rem;border-radius:8px;z-index:40;max-width:min(92vw,420px);font-weight:500}
 .tw{overflow-x:auto}
-@media (max-width:860px){
+@media (max-width:899px){
   .shell{grid-template-columns:minmax(0,1fr);gap:12px;padding-block:12px 40px}
   .side{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);margin-inline:-16px;padding:8px 16px 4px;gap:6px}
   .brand{flex-direction:row;align-items:baseline;gap:.6rem;padding:0}
@@ -872,7 +872,7 @@ input[type=text],input[type=number],select,textarea{background:var(--field);bord
 /* mobile tab bar */
 .tabs{display:none}
 .morerows{display:flex;flex-direction:column}.morerow{display:flex;justify-content:space-between;align-items:center;padding:.85rem .2rem;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:1.05rem;min-height:44px}.morerow:first-child{border-top:0}
-@media (max-width:860px){
+@media (max-width:899px){
   .shell{padding-block:12px calc(96px + env(safe-area-inset-bottom,0px))}
   .side{display:none}
   body.sheet .side{display:flex;position:fixed;inset:env(safe-area-inset-top,0px) 0 calc(76px + env(safe-area-inset-bottom,0px)) 0;margin:0;padding:1rem max(16px,env(safe-area-inset-right,0px)) 1rem max(16px,env(safe-area-inset-left,0px));overflow:auto;background:var(--bg);z-index:25}
@@ -1044,7 +1044,7 @@ i.mp{background:#ff5d5d}i.mc{background:#3fbf6a}i.mf{background:#4a9dff}
 .wdots{display:flex;gap:6px;flex:1;justify-content:center}.wdots i{width:14px;height:22px;border-radius:7px 7px 9px 9px;border:1.5px solid var(--accent);opacity:.55}.wdots i.on{background:var(--accent);opacity:1}
 .mbar{display:flex;flex-direction:column;gap:.3rem}.mtrack{height:10px;border-radius:99px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden}.mtrack i{display:block;height:100%;border-radius:99px;background:var(--accent)}
 .totop{position:fixed;right:16px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:34;width:44px;height:44px;border-radius:50%;font-size:1.2rem;padding:0}
-@media (min-width:861px){.totop{bottom:24px}}
+@media (min-width:900px){.totop{bottom:24px}}
 </style>
 <style id="lg-style">
 /* ---------- iOS Liquid Glass layer ---------- */
@@ -1087,7 +1087,7 @@ input[type=text],input[type=number],select,textarea{
 .morerow{border:0;border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent);background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:0}
 .mback{background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .mcard{border-radius:30px;-webkit-backdrop-filter:blur(34px) saturate(1.9);backdrop-filter:blur(34px) saturate(1.9);background-color:color-mix(in srgb,var(--bg) 62%,transparent)}
-@media (max-width:860px){
+@media (max-width:899px){
   .tabs{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));border-radius:32px;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);
     background-color:color-mix(in srgb,var(--bg) 45%,transparent);background-image:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.03));
     box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 12px 36px rgba(var(--shr,0,0,0),.4);padding:.5rem .5rem calc(.5rem)}
@@ -1492,7 +1492,7 @@ html.lite .a2step.cur .hi::after,html.lite .a2step.cur .a2tap,html.lite .a2step.
 #ai-lvl [data-k=easy][aria-checked=true],[data-act=mklvl][data-k=easy][aria-pressed=true]{background:#30d158;color:#000}#ai-lvl [data-k=mid][aria-checked=true],[data-act=mklvl][data-k=mid][aria-pressed=true]{background:#ff9f0a;color:#000}#ai-lvl [data-k=hard][aria-checked=true],[data-act=mklvl][data-k=hard][aria-pressed=true]{background:#ff453a;color:#fff}
 /* Settings icon, top left on phones, coloured by the theme */
 .topl{display:none}
-@media (max-width:860px){.tabs #more{display:none!important}.clockbar #amb-btn{display:none}
+@media (max-width:899px){.tabs #more{display:none!important}.clockbar #amb-btn{display:none}
   .topl{display:flex;align-items:center;gap:.45rem;position:fixed;z-index:30;top:calc(env(safe-area-inset-top,0px) + 3px);left:12px}.topl .ambbtn{margin:0}
   body.fitmode .topl{display:none}
   .setfab{display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);box-shadow:0 2px 6px rgba(var(--shr,0,0,0),.1);transition:transform .25s cubic-bezier(.3,1.4,.5,1),background .3s,color .3s}
@@ -2038,7 +2038,7 @@ html body .clockbar .clk{display:inline-flex;align-items:center;gap:.45rem;heigh
 html body .clockbar .clk,html body .clockbar .clk *{color:var(--accent)!important;font-size:.78rem!important;font-weight:600!important;letter-spacing:.01em}
 html body .clockbar .clk-date{opacity:.8}
 html.lite body .clockbar .clk{-webkit-backdrop-filter:none;backdrop-filter:none}
-@media (max-width:860px){html body .clockbar,html body .clockbar.under{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;overflow:visible!important;min-height:34px}html body .clockbar .clk{position:fixed;z-index:30;top:calc(env(safe-area-inset-top,0px) + 3px);right:12px}html body .clockbar::before{content:'';position:fixed;left:0;right:0;top:0;height:calc(env(safe-area-inset-top,0px) + 50px);background:linear-gradient(var(--bg) 45%,color-mix(in srgb,var(--bg) 0%,transparent));z-index:29;pointer-events:none;opacity:0;transition:opacity .25s}html body .clockbar.under::before{opacity:1}body.fitmode .clockbar::before{display:none}}
+@media (max-width:899px){html body .clockbar,html body .clockbar.under{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;overflow:visible!important;min-height:34px}html body .clockbar .clk{position:fixed;z-index:30;top:calc(env(safe-area-inset-top,0px) + 3px);right:12px}html body .clockbar::before{content:'';position:fixed;left:0;right:0;top:0;height:calc(env(safe-area-inset-top,0px) + 50px);background:linear-gradient(var(--bg) 45%,color-mix(in srgb,var(--bg) 0%,transparent));z-index:29;pointer-events:none;opacity:0;transition:opacity .25s}html body .clockbar.under::before{opacity:1}body.fitmode .clockbar::before{display:none}}
 </style>
 <style id="swdel-style">
 .swdel{position:relative;overflow:hidden;touch-action:pan-y;border-radius:14px;contain:paint}
@@ -2373,7 +2373,7 @@ html:not(.toon) #v-today .yd-h{margin-top:.1rem}
 #v-today [data-w="tf"].noflag{display:none!important}
 html:not(.toon) #v-today .yd-s{font-style:normal!important}
 html:not(.toon) .rail .brand b{color:var(--accent)}
-@media (min-width:861px){html:not(.toon) #v-today .mh-word{display:none}html:not(.toon) #v-today .mh-sub{margin:0;font-size:1.05rem}}
+@media (min-width:900px){html:not(.toon) #v-today .mh-word{display:none}html:not(.toon) #v-today .mh-sub{margin:0;font-size:1.05rem}}
 /* Day score out of 100: ring, parts, and the sunrise on the verse card when you reach 100 */
 #t-score .ds-wrap{display:flex;align-items:center;gap:1rem}
 #t-score .ds-ring{position:relative;flex:none;width:96px;height:96px}
@@ -2428,7 +2428,7 @@ html.rm #t-score.ds-enter .ds-parts li,html.rm #t-score.ds-pop .ds-ring,html.rm 
 <style id="v224-groups">.grtabs{align-self:flex-start}.grwk{margin:0}.grgoal{display:flex;align-items:center;gap:.5rem;margin-top:.3rem}.grbar{flex:0 0 5.5rem;height:6px;border-radius:99px;background:var(--line);overflow:hidden}.grbar>i{display:block;height:100%;background:var(--accent,currentColor);border-radius:inherit}.grnote{font-style:italic;margin-top:.15rem}.grgset{margin-top:.35rem}.grgoal-ed{margin-top:.4rem}.grgoal-ed input{max-width:22rem}.grcomp textarea{width:100%;min-height:3.2rem;resize:vertical}.grposts>li.grpost{align-items:flex-start}.grbody{margin:.2rem 0 .35rem;white-space:pre-wrap;overflow-wrap:anywhere}.grpost.ans .grbody{opacity:.75}.grnudge{margin:0}</style>
 <style id="desk-style">
 /* ===== Computers (wider than 860px): a sidebar panel, a wider page, and a two-column Home ===== */
-@media (min-width:861px){
+@media (min-width:900px){
   .shell{max-width:1320px;grid-template-columns:256px minmax(0,1fr);gap:28px;padding-block:18px 18px}
   .side{top:18px;height:auto;max-height:calc(100vh - 36px);max-height:calc(100svh - 36px);padding:18px 14px;border-radius:22px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--soft-sh,0 1px 2px rgba(var(--shr,0,0,0),.05));gap:10px;overflow:auto}
   .side .brand{padding:.2rem .5rem .6rem}
@@ -2634,7 +2634,7 @@ button[data-sure="1"]{background:#E5484D!important;color:#fff!important;border-c
 #land .ld-devices,#land .ld-duo{margin-bottom:2.6rem}
 #land .ld-hero{grid-template-columns:1fr 1.05fr}
 #land .ld-feat:has(.ld-duo){grid-template-columns:1fr 1.15fr}
-@media (max-width:860px){
+@media (max-width:899px){
   #land .ld-hero,#land .ld-feat:has(.ld-duo){grid-template-columns:1fr}
   #land .ld-devices,#land .ld-duo{max-width:560px;margin-inline:auto;width:100%}
 }
@@ -2824,7 +2824,7 @@ html body .smgrid:empty,html body .eyebrow:empty{display:none}
 </style>
 <style id="fix2-style">
 /* ---- phone: page content slides under the top icons instead of colliding with them ---- */
-@media (max-width:860px){
+@media (max-width:899px){
   .topl::before{content:"";position:fixed;left:0;right:0;top:0;height:calc(env(safe-area-inset-top,0px) + 50px);background:linear-gradient(var(--bg) 70%,color-mix(in srgb,var(--bg) 0%,transparent));z-index:-1;pointer-events:none}
 }
 /* ---- Home: This week tiles in a tidy 2 x 2 grid ---- */
@@ -2872,11 +2872,11 @@ html body .subnav a,html body .sctabs .sctab{flex:1 1 0;min-width:0;text-align:c
 html body .subnav a[aria-current=page],html body .sctabs .sctab[aria-selected=true]{opacity:1;background:var(--accent);color:var(--accent-ink);font-weight:600;box-shadow:0 1px 4px rgba(var(--shr,0,0,0),.18)}
 /* tab bar: exactly the width of the page content, centred, same gap on both sides */
 html body :is(.subnav,.sctabs){margin-left:0!important;margin-right:0!important;width:100%!important;max-width:none!important;box-sizing:border-box;padding:3px!important;justify-content:space-between}
-@media (min-width:861px){html body :is(.subnav,.sctabs){max-width:560px!important}}
-@media (max-width:860px){html body :is(.subnav,.sctabs){margin-top:.65rem!important}}
+@media (min-width:900px){html body :is(.subnav,.sctabs){max-width:560px!important}}
+@media (max-width:899px){html body :is(.subnav,.sctabs){margin-top:.65rem!important}}
 /* ---- phones (Version 183): one top row everywhere: Manna on the left (Home), settings, coach and music on the right;
         the page tabs float underneath as a frosted glass bar that stays put while you scroll ---- */
-@media (max-width:860px){
+@media (max-width:899px){
   html body .topl{left:auto!important;right:12px!important;flex-direction:row!important;gap:.45rem!important;top:calc(env(safe-area-inset-top,0px) + 8px)!important;z-index:60!important}
   html body .topl::before{left:-100vw!important;right:-20px!important}
   html body .clockbar{display:none!important}
@@ -2888,7 +2888,7 @@ html body :is(.subnav,.sctabs){margin-left:0!important;margin-right:0!important;
   html body #v-workouts .wgrid{grid-template-columns:1fr!important}
 }
 /* top icons get a little breathing room below the status bar */
-@media (max-width:860px){html body .topl{top:calc(env(safe-area-inset-top,0px) + 6px)}}
+@media (max-width:899px){html body .topl{top:calc(env(safe-area-inset-top,0px) + 6px)}}
 /* ---- Change theme: a compact row in the theme's own colours ---- */
 html body .thbtn{display:flex!important;align-items:center;gap:.7rem;min-height:0!important;padding:.6rem .85rem!important;border-radius:14px!important;background:color-mix(in srgb,var(--accent) 9%,var(--surface))!important;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line))!important;box-shadow:none!important;color:var(--ink);text-decoration:none;overflow:hidden}
 html body .thbtn:hover{box-shadow:none!important;background:color-mix(in srgb,var(--accent) 14%,var(--surface))!important}
@@ -2903,7 +2903,7 @@ html body .subnav a,html body .sctabs .sctab{flex:1 1 0!important}
 html:not(.toon) .mh-word{font:italic 600 1.6rem/1 var(--f-display)!important;letter-spacing:-.005em!important;color:var(--ink)!important}
 html:not(.toon) .mh-word span{color:var(--accent)!important;font-style:normal}
 html:not(.toon) .mh-logo{width:1.35rem!important;height:1.35rem!important;margin-right:.4rem!important;color:var(--accent)!important;transform:translateY(-1px)}
-@media (max-width:860px){
+@media (max-width:899px){
   html:not(.toon) #v-today .mhead{justify-content:flex-end;margin-top:calc(-1 * (env(safe-area-inset-top,0px) * 0 + 46px));min-height:38px;padding:0 .2rem .5rem;position:relative;z-index:31;pointer-events:none}
 }
 /* ---- Daily verse: verse and reference centred, actions in a tidy row at the bottom ---- */
@@ -2918,7 +2918,7 @@ html body .vslide .vs-btn i{width:30px!important;height:30px!important;box-shado
 html body .vslide .vs-btn svg{width:17px!important;height:17px!important}
 html body .vslide .vs-hint{top:1.1rem!important;color:color-mix(in srgb,var(--ink) 72%,transparent)!important;font-size:.74rem!important}
 /* page tabs keep clear of the top icons on phones */
-@media (max-width:860px){html body main>section>.subnav:first-child,html body main>section .sctabs{margin-top:.5rem}}
+@media (max-width:899px){html body main>section>.subnav:first-child,html body main>section .sctabs{margin-top:.5rem}}
 /* ---- one type style for every card title ---- */
 html:not(.toon) .card h3,html:not(.toon) .card .sh h3,html:not(.toon) .card>.row h3{font-style:normal!important;font-weight:600!important;font-size:1.2rem!important;letter-spacing:-.005em;line-height:1.25}
 /* numbers always use the same clean bold numerals */
@@ -2967,7 +2967,7 @@ html body #gr-code::placeholder{text-transform:none}
 /* 1 sidebar stays put when you scroll (fix is the overflow-x:clip rule) */
 /* 2 jumps to a section leave room for the sticky time bar */
 html{scroll-padding-top:64px}
-@media (min-width:861px){
+@media (min-width:900px){
   /* 3 sidebar runs the full height of the window, footer at the bottom */
   .side{height:calc(100vh - 36px);height:calc(100svh - 36px);scrollbar-width:none}
   .side::-webkit-scrollbar{display:none}
@@ -3117,9 +3117,9 @@ html:not(.toon) :is(.frav,.frpic img,.avatar){box-shadow:0 0 0 2px var(--surface
 .side-coach{display:flex;align-items:center;gap:.55rem;margin:.2rem .6rem .5rem;padding:.55rem .8rem;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 .92rem var(--f-ui);cursor:pointer}
 .side-coach svg{width:18px;height:18px;color:var(--accent)}
 .side-coach:hover{border-color:var(--accent)}
-@media (max-width:860px){.side-coach{display:none}}
+@media (max-width:899px){.side-coach{display:none}}
 /* Phones: the bottom bar is a floating pill, low on the screen and clear of the home indicator */
-@media (max-width:860px){
+@media (max-width:899px){
   html[data-vtheme] .tabs{left:max(14px,env(safe-area-inset-left,0px))!important;right:max(14px,env(safe-area-inset-right,0px))!important;bottom:max(10px,calc(env(safe-area-inset-bottom,0px) - 14px))!important;border-radius:999px!important;border:1px solid var(--line)!important;padding:5px 6px!important;box-shadow:0 10px 30px -8px rgba(20,30,22,.28),0 2px 6px rgba(20,30,22,.08)!important;-webkit-backdrop-filter:blur(18px) saturate(1.4)!important;backdrop-filter:blur(18px) saturate(1.4)!important;background:color-mix(in srgb,var(--tabbar,var(--surface)) 88%,transparent)!important}
   html[data-vtheme] .tabs a{padding:.42rem .2rem!important;border-radius:999px!important;min-height:0!important}
   html:not(.toon)[data-vtheme] .tabs a{min-height:46px!important;justify-content:center}
@@ -3429,7 +3429,7 @@ html.toon[data-vtheme] input[type=text],html.toon[data-vtheme] input[type=number
 html.toon[data-vtheme] input:focus-visible,html.toon[data-vtheme] select:focus-visible,html.toon[data-vtheme] textarea:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
 html.toon[data-vtheme] input[type=checkbox]{width:1.25rem;height:1.25rem}
 /* bottom tab bar (phones) and side menu (computers) */
-@media (max-width:860px){
+@media (max-width:899px){
   html.toon[data-vtheme] .tabs{-webkit-backdrop-filter:none;backdrop-filter:none;background-color:var(--surface);background-image:none;border:3px solid var(--edge);box-shadow:var(--rim),0 5px 0 var(--edge);border-radius:28px}
   html.toon[data-vtheme] .tabs [aria-current=page]{background:var(--accent);color:var(--accent-ink);border-radius:20px;box-shadow:0 0 0 2px var(--edge),inset 0 -3px 0 var(--toon-lo)}
   html[data-vtheme] .tabs a,html[data-vtheme] .tabs button{font-family:var(--f-ui);font-weight:var(--f-uiw);font-size:.74rem;letter-spacing:.02em}
@@ -3533,11 +3533,11 @@ html:not(.toon)[data-vtheme] .seg button[aria-checked=true],html:not(.toon)[data
 html:not(.toon)[data-vtheme] .badge{border:0;font-weight:600}
 html:not(.toon)[data-vtheme] :is(input[type=text],input[type=number],input[type=email],input[type=password],input[type=search],input[type=url],input[type=date],input[type=time],select,textarea){-webkit-backdrop-filter:none;backdrop-filter:none;background-color:var(--field);border:1px solid var(--line);border-radius:12px;box-shadow:none}
 html:not(.toon)[data-vtheme] :is(input,select,textarea):focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-@media (max-width:860px){
+@media (max-width:899px){
   html:not(.toon)[data-vtheme] .tabs{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--tabbar);background-image:none;border:1px solid var(--line);box-shadow:var(--soft-sh2);border-radius:24px}
   html:not(.toon)[data-vtheme] .tabs [aria-current=page]{background:var(--accent-soft);color:var(--accent);border-radius:16px;box-shadow:none}
 /* Bottom dock: icons only, the current one in green */
-@media (max-width:860px){html:not(.toon)[data-vtheme] .tabs{border-radius:999px}html:not(.toon)[data-vtheme] .tabs a>span{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}html:not(.toon)[data-vtheme] .tabs a{min-height:54px;color:var(--ink)}html:not(.toon)[data-vtheme] .tabs a svg{width:26px!important;height:26px!important}html:not(.toon)[data-vtheme] .tabs [aria-current=page] svg{stroke-width:2.1}}
+@media (max-width:899px){html:not(.toon)[data-vtheme] .tabs{border-radius:999px}html:not(.toon)[data-vtheme] .tabs a>span{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}html:not(.toon)[data-vtheme] .tabs a{min-height:54px;color:var(--ink)}html:not(.toon)[data-vtheme] .tabs a svg{width:26px!important;height:26px!important}html:not(.toon)[data-vtheme] .tabs [aria-current=page] svg{stroke-width:2.1}}
 }
 html:not(.toon)[data-vtheme] .nav a[aria-current=page]{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--accent-soft);color:var(--accent);border:0;box-shadow:none;border-radius:12px}
 html:not(.toon)[data-vtheme] :is(.setfab,.ambbtn){border:1px solid var(--line)!important;box-shadow:0 1px 3px rgba(25,35,25,.08)!important;-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--surface)!important;color:var(--accent)!important}
@@ -3672,7 +3672,7 @@ html body:not(#_) #v-today .hero,
 html body:not(#_) #v-today .actions .action{background:var(--surface)!important;background-image:none!important;border:1px solid color-mix(in srgb,var(--ink) 9%,transparent)!important;box-shadow:0 1px 2px color-mix(in srgb,var(--ink) 6%,transparent)!important}
 html body:not(#_) #v-today .actions .action:hover{border-color:color-mix(in srgb,var(--accent) 45%,transparent)!important}
 /* 2. Settings and Workouts page switcher on phones: named tabs you can scroll, instead of unlabelled dots and arrows */
-@media (max-width:860px){
+@media (max-width:899px){
   html body:not(#_) .swbar{justify-content:flex-start!important;gap:0!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
   html body:not(#_) .swbar .swnav{display:none!important}
   html body:not(#_) .swbar .swdots{display:flex!important;flex:1 1 auto!important;min-width:0;max-width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:2px!important;padding:4px!important;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent)}
@@ -3709,7 +3709,7 @@ html:not(.rm) body:not(#_) :is(main,.modal) .btn:active:not(:disabled){box-shado
 html body:not(#_) :is(.subnav,.sctabs,.swbar .swdots){box-shadow:inset 0 1px 3px color-mix(in srgb,var(--ink) 10%,transparent)!important}
 html body:not(#_) .subnav a[aria-current=page],html body:not(#_) .swbar .swdot.on{box-shadow:inset 0 1px 0 var(--d-edge),0 1px 2px rgba(var(--shr,0,0,0),.14),0 3px 8px -3px rgba(var(--shr,0,0,0),.18)!important}
 /* the bottom bar floats above the page */
-@media (max-width:860px){html body:not(#_) .tabs{box-shadow:inset 0 1px 0 var(--d-edge),0 2px 6px rgba(var(--shr,0,0,0),.08),0 16px 34px -14px rgba(var(--shr,0,0,0),.38)!important}}
+@media (max-width:899px){html body:not(#_) .tabs{box-shadow:inset 0 1px 0 var(--d-edge),0 2px 6px rgba(var(--shr,0,0,0),.08),0 16px 34px -14px rgba(var(--shr,0,0,0),.38)!important}}
 /* round buttons at the top (settings, Coach, music) */
 html body:not(#_) .topl :is(.setfab,.ambbtn.ambtop){box-shadow:inset 0 1px 0 var(--d-edge),var(--d-sh1),0 4px 10px -4px rgba(var(--shr,0,0,0),.2)!important}
 /* text fields sit slightly into the surface */
@@ -3726,7 +3726,7 @@ html body:not(#_) .dpkcard .wcard,html body:not(#_) .dpk-row{box-shadow:inset 0 
 .proterms{line-height:1.45}
 .proterms .linkbtn,.ld-foot button{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 </style><style id="refine2-style">/* ===== v213 refinements ===== */
-@media (max-width:860px){
+@media (max-width:899px){
   /* pages under a tab bar: the tab already names the page, so the big heading underneath is for screen readers only */
   html body:not(#_) :is(.subnav,.sctabs):not([hidden])~.view>.vh :is(h2,.eyebrow){position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0;padding:0}
   html body:not(#_) :is(.subnav,.sctabs):not([hidden])~.view>.vh:not(:has(:is(p,.lede,.row,button,select))){display:none}
@@ -5316,6 +5316,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+  {v:293,name:'1.1.67',d:'Dec 25, 2026',t:'Faith on its side, and the bar clear on every phone',s:['On a phone held sideways, the Faith verse card now fits its window: the verse, the reference and all five buttons, including Memorize, sit above the bottom tab bar.','On small phones the five verse buttons stay on one row, so Memorize no longer splits onto two lines.','Phones up to 899px wide now use the phone layout, so the bottom tab bar no longer covers content on the widest phones held sideways (like iPhone 11 and XR).','The app now shows its real version again (it said 1.1.65 after the 1.1.66 update). Every page was checked at phone sizes, so nothing hides under the bottom tab bar.']},
   {v:292,name:'1.1.66',d:'Dec 24, 2026',t:'Faster tabs and cleaner day score',s:['Tab switching feels faster: the bottom bar now gives instant feedback and the highlight animation uses smooth transform-based motion.','Removed extra tab-update work and avoided unnecessary day score rerenders during page switches to reduce lag.','The Day score ring and text were refined for clearer hierarchy and smoother progress animation.']},
   {v:291,name:'1.1.65',d:'Dec 24, 2026',t:'Final UI polish pass',s:['Icon buttons, tabs, badges and segmented controls were aligned to the same sizing and shape rules.','Disabled and active states are more consistent across buttons and navigation.','Modal backdrops and control states were polished for a cleaner, more accessible finish.']},
   {v:290,name:'1.1.64',d:'Dec 24, 2026',t:'Surfaces and form polish',s:['Modals and sheets now share the same border and shadow treatment for a more consistent layered feel.','Inputs and text areas use a unified border and focus state across the app.','List rows inside cards now use consistent spacing and dividers.']},
@@ -5859,7 +5860,7 @@ function onbInput(e){
     if(t===o||(t.closest&&t.closest('#onb-body'))){e.preventDefault();ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='291',APPNAME='1.1.65';
+var heroLast='',APPV='293',APPNAME='1.1.67';
 /* APPV is the build number (used for update checks). APPNAME is the version people see. Builds 222 and older were the beta. */
 function vName(n){n=+n;if(String(n)===String(APPV))return APPNAME;for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].v===n&&CHANGES[i].name)return CHANGES[i].name;return n&&n<=222?'Beta '+n:String(n)}
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'||id==='veil'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
@@ -6676,7 +6677,7 @@ var A2BR={safari:'Safari',chrome:'Chrome',firefox:'Firefox',edge:'Edge'};
 /* small drawings of the screens people will see */
 var A2SHARE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10.5H6.5A1.5 1.5 0 0 0 5 12v7.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V12a1.5 1.5 0 0 0-1.5-1.5H16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
 var A2PLUS='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8.5v7M8.5 12h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
-var A2ICON='<span class="a2app"><img src="icons/manna-icon-180.png?v=292" alt=""></span>';
+var A2ICON='<span class="a2app"><img src="icons/manna-icon-180.png?v=293" alt=""></span>';
 function a2Steps(E){
   var br=E.br,bn=A2BR[br]||'Safari',top=E.ipad||br==='chrome'||br==='edge',S2=[];
   S2.push({t:'Get the Manna app',h:'<div class="a2home"><div class="a2grid">'+'<i></i><i></i><i></i>'+A2ICON+'<i></i><i></i><i></i><i></i></div></div>',
@@ -8934,8 +8935,8 @@ function copyText(txt,el){
 }
 
 /* Display size: phones and bigger screens each have their own setting */
-var PHONEQ=window.matchMedia?matchMedia('(max-width:860px)'):null;
-function isPhone(){return PHONEQ?PHONEQ.matches:innerWidth<=860}
+var PHONEQ=window.matchMedia?matchMedia('(max-width:899px)'):null;
+function isPhone(){return PHONEQ?PHONEQ.matches:innerWidth<=899}
 function scaleD(){return S.scaleD>0?S.scaleD:S.scale}
 function curScale(){return isPhone()?S.scale:scaleD()}
 if(PHONEQ){var phq=function(){try{refresh()}catch(e){}};if(PHONEQ.addEventListener)PHONEQ.addEventListener('change',phq);else if(PHONEQ.addListener)PHONEQ.addListener(phq)}
@@ -9958,7 +9959,7 @@ var ACT={
   fpsavemeal:function(){var ms=FP.list.map(fpFind).filter(Boolean);if(!ms.length||FP.saved)return;var nm=ms.length===1?ms[0].name:'';if(saveMealFrom(ms,nm)){FP.saved=true;fpRender()}},
   coachopen:function(){coachOpen()},
   cofull:function(){coFullToggle()},
-  coachclose:function(){if(S.coSide&&matchMedia('(max-width:860px)').matches){S.coSide=false;coSideRender();return}S.coachOpen=false;modalHide($('#coach'));document.body.classList.remove('modal-open')},
+  coachclose:function(){if(S.coSide&&matchMedia('(max-width:899px)').matches){S.coSide=false;coSideRender();return}S.coachOpen=false;modalHide($('#coach'));document.body.classList.remove('modal-open')},
   coachnew:function(){var c=coCur();S.coSide=false;S.coRen=null;if(c.msgs.length){var n={id:coId(),title:'',msgs:[],at:Date.now()};coChats().unshift(n);S.chatId=n.id}coachRender();prefSave();setTimeout(function(){var i=$('#co-in');if(i)i.focus({preventScroll:true})},60)},
   coachpick:function(b){S.chatId=b.dataset.id;S.coSide=false;S.coRen=null;S.coDel=null;coachRender();prefSave()},
   coachren:function(b){S.coRen=b.dataset.id;S.coDel=null;coSideRender()},
@@ -13388,7 +13389,7 @@ new MutationObserver(function(){if(!busy){busy=true;run()}}).observe(document.qu
 function closeIt(m){var b=m&&m.querySelector(':scope>.mback[data-act]');if(b){b.click();return true}return false}
 document.addEventListener('keydown',function(e){if(e.key!=='Escape'||e.defaultPrevented)return;var m=top();if(!m||m.id==='wn'||m.id==='ap')return;if(closeIt(m))e.preventDefault()});
 var D=null;
-document.addEventListener('touchstart',function(e){if(e.touches.length!==1||document.documentElement.classList.contains('rm'))return;var m=top();if(!m||matchMedia('(min-width:861px)').matches)return;var c=m.querySelector(':scope>.mcard');if(!c||!c.contains(e.target))return;
+document.addEventListener('touchstart',function(e){if(e.touches.length!==1||document.documentElement.classList.contains('rm'))return;var m=top();if(!m||matchMedia('(min-width:900px)').matches)return;var c=m.querySelector(':scope>.mcard');if(!c||!c.contains(e.target))return;
   if(e.target.closest('input,textarea,select,[contenteditable],.co-list,.co-cl,.co-atts,input[type=range]'))return;
   var sc=e.target.closest('.mcard,[class*=scroll],ul,ol');var y=e.touches[0].clientY,r=c.getBoundingClientRect();if(y-r.top>96&&c.scrollTop>0)return;
   D={m:m,c:c,y0:y,dy:0,t0:Date.now(),on:false,st:c.scrollTop}},{passive:true});
@@ -13525,7 +13526,7 @@ html body:not(#_) .procard .probuy{margin-top:.1rem}
 .brand .pro-logo,.mh-word .mh-pro{display:none}
 html.is-pro .brand>b{display:none!important}
 html.is-pro .brand .pro-logo{display:inline-flex;font-size:1.75rem}
-@media (max-width:860px){html.is-pro .brand .pro-logo{font-size:1.45rem}}
+@media (max-width:899px){html.is-pro .brand .pro-logo{font-size:1.45rem}}
 html.is-pro .mh-word{font-size:0!important}
 html.is-pro .mh-word>:not(.mh-pro){display:none!important}
 html.is-pro .mh-word .mh-pro{display:inline-flex;font-size:1.45rem}
@@ -13608,12 +13609,12 @@ html body:not(#_) .pgb .pb-t i[style*="width:0"]{min-width:0!important}
 html body:not(#_) aside.side .nav a{border-radius:12px!important}
 @media (min-width:700px){html body:not(#_) #t-week div.wk-grid .wk-dots{max-width:none!important}}
 html:not(.toon) body main :is(.tw-eye,.vs-tag){font:600 var(--t-xs)/1.3 var(--f-body,system-ui)!important;letter-spacing:.1em!important;color:var(--muted)!important}
-@media (min-width:861px){html:not(.toon) body:not(#_) .mh-greet{font-weight:800!important;font-size:clamp(2.2rem,2.6vw,2.7rem)!important;letter-spacing:-.025em!important}}
+@media (min-width:900px){html:not(.toon) body:not(#_) .mh-greet{font-weight:800!important;font-size:clamp(2.2rem,2.6vw,2.7rem)!important;letter-spacing:-.025em!important}}
 
 /* -- Fitness -- */
 html:not(.toon) body:not(#_) main :is(#w-types,#w-sports) .chip{border-radius:16px!important}
 html:not(.toon) body:not(#_) main :is(#w-types,#w-sports) .chip svg.emi{width:1.75em!important;height:1.75em!important}
-@media (max-width:860px){html body:not(#_) .swbar .swdot.on{background:color-mix(in srgb,#fff 14%,var(--surface))!important}}
+@media (max-width:899px){html body:not(#_) .swbar .swdot.on{background:color-mix(in srgb,#fff 14%,var(--surface))!important}}
 html body:not(#_) .lvl{text-transform:none}
 html body:not(#_) #w-edit label.f:not(.small){font-size:.86rem;color:var(--muted)}
 html body:not(#_) #sh-plans:empty{display:none!important}
@@ -13638,7 +13639,7 @@ html body:not(#_) #v-session .setform input[type=number]{text-align:center}
 html body:not(#_) .fxbig{border-radius:18px;font-weight:700}
 html body.fitmode .wslide.fxs+.wslide.fxs{border-top:0}
 @media (min-width:700px){html body.fitmode .fxtop{max-width:560px;margin-left:auto;margin-right:auto;width:100%}}
-@media (max-width:860px){html body:not(#_) #v-session .card>.row.spread:last-child:has(.btn.primary){background:var(--surface)}}
+@media (max-width:899px){html body:not(#_) #v-session .card>.row.spread:last-child:has(.btn.primary){background:var(--surface)}}
 
 /* -- Fuel -- */
 @media (min-width:1000px){html body:not(#_) #v-eat>#t-targets{align-self:start!important;height:auto!important;min-height:0!important}}
@@ -13647,7 +13648,7 @@ html body:not(#_) #fp .fpg>.pbars{align-self:stretch;width:100%}
 html body:not(#_) #m-sum .mtop{align-items:end!important}
 
 /* -- Faith -- */
-@media (min-width:861px){html body:not(#_) .bbar{left:calc(50% + 142px)}}
+@media (min-width:900px){html body:not(#_) .bbar{left:calc(50% + 142px)}}
 @media (min-width:1024px){html body:not(#_) #v-scripture .yv-txt{max-width:44rem}}
 html:not(.toon) body main .card .yv-txt h4{font:600 1.35rem/1.2 var(--f-verse,var(--f-display))!important}
 
@@ -13668,7 +13669,7 @@ html body:not(#_) :is(.a2x,.procard .proclose){width:36px;height:36px;min-width:
 @media (min-width:700px){html body:not(#_) .modal>.mcard::before{content:none}}
 html body:not(#_) #mk>.mcard::before{content:none}
 @media (max-width:699px){html:not(.toon) body:not(#_) .modal:not(#mk)>.mcard{border-bottom-left-radius:0!important;border-bottom-right-radius:0!important}}
-@media (min-width:861px){html body:not(#_) .toasts{left:auto;right:20px;transform:none;align-items:flex-end;width:min(360px,calc(100vw - 40px))}}
+@media (min-width:900px){html body:not(#_) .toasts{left:auto;right:20px;transform:none;align-items:flex-end;width:min(360px,calc(100vw - 40px))}}
 html.lite body .mtoast .mt-bar,html.rm body .mtoast .mt-bar{opacity:0!important}
 @media (prefers-reduced-motion:reduce){html body .mtoast .mt-bar{opacity:0!important}}
 html body:not(#_) .a2card{padding:1.1rem 1.2rem calc(1.2rem + env(safe-area-inset-bottom,0px))}
@@ -13698,7 +13699,7 @@ html body:not(#_) #land .ld-end h2{font:500 clamp(1.9rem,4.4vw,2.8rem)/1.08 var(
 html body:not(#_) #land .ld-end p{color:var(--muted)}
 </style>
 <style id="v222-home">/* ===== v222: Home cards on wider and landscape screens ===== */
-@media (min-width:861px){
+@media (min-width:900px){
   /* Your day tiles: icon and title at the top, the plan chip and steps at the bottom, so a tall tile never looks empty */
   html body:not(#_) #v-today .actions .action{justify-content:flex-start!important}
   html body:not(#_) #v-today .actions .action>svg{width:30px;height:30px;margin-bottom:.35rem}
@@ -13715,7 +13716,7 @@ html body:not(#_) #land .ld-end p{color:var(--muted)}
   html body:not(#_) #t-plan .tplrep .fcard .fn{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 }
 /* Short landscape screens: the clock scrolls away with the page instead of sitting on top of the cards */
-@media (min-width:861px) and (max-height:700px){html body:not(#_) .clockbar{position:relative!important;top:auto!important}}
+@media (min-width:900px) and (max-height:700px){html body:not(#_) .clockbar{position:relative!important;top:auto!important}}
 /* Food details: each part of a meal gets its own emoji, and the tabs scroll sideways with full names instead of squashing */
 html body:not(#_) #fp-sw .swbar .swdots{justify-content:flex-start!important;overflow-x:auto;scrollbar-width:none;scroll-padding-inline:8px}
 html body:not(#_) #fp-sw .swbar .swdots::-webkit-scrollbar{display:none}
@@ -13727,7 +13728,7 @@ html body:not(#_) #fp-sw .swdot:not(.on){opacity:.78}
 </style>
 <style id="v221-ui">/* ===== v221: portrait and landscape consistency pass ===== */
 /* 1 Landscape: during a workout the sidebar steps aside and the workout gets the whole screen */
-@media (orientation:landscape) and (min-width:861px){
+@media (orientation:landscape) and (min-width:900px){
   html body.fitmode:not(#_) .shell{grid-template-columns:minmax(0,1fr)!important;max-width:1100px}
   html body.fitmode:not(#_) .side{display:none!important}
 }
@@ -13741,14 +13742,14 @@ html body:not(#_) #fp-sw .swdot:not(.on){opacity:.78}
   html body.fitmode:not(#_) .wslide .setform{margin-top:.4rem}
 }
 /* 3 Phone landscape and tablet portrait: the bottom bar is the same centred pill as on phones, not a full-width strip */
-@media (max-width:860px){
+@media (max-width:899px){
   html body:not(#_) .tabs{left:50%!important;right:auto!important;width:min(480px,calc(100% - 28px));transform:translateX(-50%)}
   /* 4 page tabs (Workouts, Schedule… and Daily, Saved…) keep the same width as on computers */
   html body:not(#_) :is(.subnav,.sctabs){max-width:560px!important}
   /* 18 Faith tabs line up with the Fitness and Fuel tabs on phones too */
   html body:not(#_) #v-scripture .sctabs{margin-top:10px!important}
 }
-@media (orientation:landscape) and (max-width:860px){
+@media (orientation:landscape) and (max-width:899px){
   html body:not(#_) .tabs a,html body:not(#_) .tabs button{min-height:40px}
   /* 5 Before you start: Cancel and Start workout sit just above the smaller bottom bar */
   html body:not(#_) #v-session .card>.row.spread:last-child:has(.btn.primary){bottom:calc(env(safe-area-inset-bottom,0px) + 66px)}
@@ -13762,14 +13763,14 @@ body:has(#v-session:not([hidden]) [data-act=pstart]) #totop{display:none!importa
 /* 8 Faith tabs are the same height as the Fitness and Fuel tabs */
 html body:not(#_) .sctabs .sctab{min-height:0!important;padding-block:8px!important}
 /* 9 …and sit at the same height on tablets and computers */
-@media (min-width:861px){html body:not(#_) .sctabs{margin-top:0!important}}
+@media (min-width:900px){html body:not(#_) .sctabs{margin-top:0!important}}
 /* 10 History's empty state: the same dashed box with an icon as Workouts and Schedule */
 html body:not(#_) #hs-body .hempty .sempty-ic{display:grid;place-items:center}
 html body:not(#_) #hs-body .hempty .sempty-ic svg{width:40px;height:40px;color:var(--accent)}
 /* 11 Diary: an empty list shows a calm dashed box instead of a second "Nothing logged yet" */
 html body:not(#_) #m-list>li.dempty{list-style:none;border-bottom:0}
 /* 13 Diary on wider screens: the list card is only as tall as what is in it */
-@media (min-width:861px){html body:not(#_) #v-meals>.card{align-self:start}}
+@media (min-width:900px){html body:not(#_) #v-meals>.card{align-self:start}}
 /* 14 Diary day arrows match the other small round buttons */
 html body:not(#_) #m-sum .btn.sm{min-height:40px;min-width:40px}
 /* 15 Import a routine: buttons the same height as every other button */
@@ -13906,7 +13907,7 @@ html body:not(#_) #onb .onb-pos{font:500 .78rem/1.2 var(--f-ui);letter-spacing:.
 html body:not(#_) #onb .onb-dots i.done{background:color-mix(in srgb,var(--accent) 55%,transparent)}
 html body:not(#_) #onb .onb-kbd{display:none;align-self:center;font-size:.82rem;color:var(--muted);white-space:nowrap}
 html body:not(#_) #onb .onb-kbd kbd{font:600 .74rem/1 var(--f-ui);padding:3px 7px;border-radius:6px;border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 5%,transparent)}
-@media (hover:hover) and (pointer:fine) and (min-width:861px){html body:not(#_) #onb .onb-kbd{display:inline-block;margin-left:auto;margin-right:12px}}
+@media (hover:hover) and (pointer:fine) and (min-width:900px){html body:not(#_) #onb .onb-kbd{display:inline-block;margin-left:auto;margin-right:12px}}
 html body:not(#_) #onb .onb-q{display:flex;flex-direction:column;gap:2px;margin:14px 0 8px}
 html body:not(#_) #onb .onb-q b{font-weight:600;font-size:.95rem}
 html body:not(#_) #onb .onb-q span{font-size:.86rem;color:var(--muted);line-height:1.45}
@@ -14047,7 +14048,7 @@ html:not(.toon) body:not(#_) #v-today .hero .tw-share:hover{background:color-mix
 /* very small phones: let the verse use the full width and keep buttons tappable */
 @media (max-width:360px){html:not(.toon) body:not(#_) #v-today .hero .verse.q.xlong{font-size:1.04rem!important;line-height:1.4!important}html:not(.toon) body:not(#_) #v-today .hero .tw-share span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
 /* desktop: a touch larger, with a comfortable line length */
-@media (min-width:861px){html:not(.toon) body:not(#_) #v-today .hero .verse.q{font-size:1.62rem!important;max-width:28em}html:not(.toon) body:not(#_) #v-today .hero .verse.q.long{font-size:1.42rem!important}html:not(.toon) body:not(#_) #v-today .hero .verse.q.xlong{font-size:1.24rem!important}}
+@media (min-width:900px){html:not(.toon) body:not(#_) #v-today .hero .verse.q{font-size:1.62rem!important;max-width:28em}html:not(.toon) body:not(#_) #v-today .hero .verse.q.long{font-size:1.42rem!important}html:not(.toon) body:not(#_) #v-today .hero .verse.q.xlong{font-size:1.24rem!important}}
 </style>
 <style id="v11-a08">
 /* 1.1 Bible reader: comfortable size, leading and measure */
@@ -14205,7 +14206,7 @@ html.lite body:not(#_) :is(#t-refl,#sc-pnotes) *{animation:none!important}
 </script>
 <style id="v11-a13">
 /* 1.1 Workouts browsing: tabs fit on desktop */
-@media (min-width:861px){html body:not(#_) #w-sw .swdots .swdot{flex:1 0 auto}html body:not(#_) #w-sw .swdot>span b{max-width:none!important;overflow:visible!important}}
+@media (min-width:900px){html body:not(#_) #w-sw .swdots .swdot{flex:1 0 auto}html body:not(#_) #w-sw .swdot>span b{max-width:none!important;overflow:visible!important}}
 /* denser workout cards: category and time share the top line */
 html body:not(#_) #v-workouts .wcard{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"cat meta" "name name" "mu mu";align-items:center;column-gap:.6rem;row-gap:.3rem;padding:.8rem .95rem .85rem}
 html body:not(#_) #v-workouts .wcard>.wcat{grid-area:cat;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -14230,7 +14231,7 @@ html body:not(#_) #v-workouts .wcwrap>.wcard{padding-right:3rem}
 .wonsch li>svg{color:var(--accent)}
 html body:not(#_) #v-workouts .wcwrap[hidden]{display:none!important}
 /* template grid: two columns on desktop, single on phone */
-@media (min-width:861px){html body:not(#_) #v-workouts .wgrid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))!important}}
+@media (min-width:900px){html body:not(#_) #v-workouts .wgrid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))!important}}
 /* difficulty filter and result count */
 html body:not(#_) .wlvf{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:.1rem 0 .2rem}
 html body:not(#_) .wlvf .chip{min-height:36px}
@@ -14249,7 +14250,7 @@ html body:not(#_) #w-saved .wfirst p{margin:0}
 /* preview: the workout comes first, streak steps aside */
 html body:not(#_) #v-workouts:has(#w-cur:not([hidden])) #w-streak{display:none}
 html body:not(#_) #w-detail .wexn{white-space:nowrap}
-@media (max-width:860px){html body:not(#_) #w-detail>.wdet{order:2}html body:not(#_) #w-detail>.wadd{order:3}}
+@media (max-width:899px){html body:not(#_) #w-detail>.wdet{order:2}html body:not(#_) #w-detail>.wadd{order:3}}
 </style>
 <script>/* 1.1 Workouts browsing */
 (function(){
@@ -14428,8 +14429,8 @@ html body:not(#_) #w-edit .erbtn .btn.sm[disabled]{opacity:.35;pointer-events:no
 html body:not(#_) #w-edit input[type=number]{font-variant-numeric:tabular-nums}
 html body:not(#_) #w-edit .webar{position:sticky;bottom:12px;z-index:5;margin:.6rem -.6rem 0;padding:.6rem;border-radius:18px;background:color-mix(in srgb,var(--card,var(--bg)) 88%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 6px 22px -10px rgba(var(--shr,0,0,0),.35)}
 html body:not(#_) #w-edit .webar .btn{flex:1 1 0;min-height:46px}
-@media (min-width:861px){html body:not(#_) #w-edit .webar .btn{flex:0 0 auto;min-width:9rem}}
-@media (max-width:860px){
+@media (min-width:900px){html body:not(#_) #w-edit .webar .btn{flex:0 0 auto;min-width:9rem}}
+@media (max-width:899px){
   html body:not(#_) #w-edit .webar{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
   html body:not(#_) #w-edit .erow.erow2{padding:.7rem 0 .5rem;row-gap:.45rem}
   html body:not(#_) #w-edit .erow2 .erbtn{margin-top:-.1rem}
@@ -14738,7 +14739,7 @@ html body:not(#_) .topl :is(.setfab,.ambbtn.ambtop):active{transform:translateZ(
 html body:not(#_) .topl :is(.setfab,.ambbtn.ambtop) svg{width:20px!important;height:20px!important;pointer-events:none}
 @media (max-width:360px){html body:not(#_) .topl :is(.setfab,.ambbtn.ambtop){width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important}}
 /* Bottom bar and back-to-top stay put on iPhone */
-@media (max-width:860px){
+@media (max-width:899px){
   html body:not(#_) .tabs{position:fixed!important;top:auto!important;-webkit-transform:translate3d(-50%,0,0)!important;transform:translate3d(-50%,0,0)!important;will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}
   html body:not(#_) #totop{position:fixed!important;left:auto!important;top:auto!important;right:max(14px,calc(env(safe-area-inset-right,0px) + 12px))!important;bottom:calc(max(10px,env(safe-area-inset-bottom,0px) - 14px) + 80px)!important;width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;margin:0!important;-webkit-transform:translateZ(0);transform:translateZ(0);touch-action:manipulation}
   html:not(.toon) body:not(#_) #totop{background:color-mix(in srgb,var(--surface,#fff) 96%,var(--ink))!important;color:var(--ink)!important;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent)!important;box-shadow:0 8px 18px -8px rgba(var(--shr,0,0,0),.35)!important}
@@ -15059,14 +15060,14 @@ html body:not(#_) #coach.co-full>.mcard.cocard{position:fixed!important;left:0!i
   -webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;
   background:radial-gradient(120% 46% at 50% 108%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 70%),radial-gradient(90% 40% at 50% -10%,color-mix(in srgb,var(--t-a2,var(--accent)) 10%,transparent),transparent 70%),var(--bg)!important}
 @media (display-mode: standalone){html:not(.kb) body:not(#_) #coach.co-full>.mcard.cocard{bottom:calc(0px - max(0px,100lvh - 100%))!important}}
-@media (min-width:861px){html body:not(#_) #coach.co-full>.mcard.cocard{padding:env(safe-area-inset-top,0px) 0 0!important}}
+@media (min-width:900px){html body:not(#_) #coach.co-full>.mcard.cocard{padding:env(safe-area-inset-top,0px) 0 0!important}}
 html body:not(#_) #coach.co-full .co-list{font-size:1.04rem}
 html body:not(#_) #coach.co-full .co-form{border-radius:28px!important;padding:.6rem .7rem .55rem 1.05rem!important;box-shadow:0 10px 30px -12px color-mix(in srgb,var(--accent) 45%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--accent) 30%,transparent)!important}
 html body:not(#_) #coach.co-full .co-form textarea{font-size:1.12rem!important;min-height:3rem!important;line-height:1.4!important}
 html body:not(#_) #coach.co-full .co-send{width:44px!important;height:44px!important;min-width:44px!important}
 html body:not(#_) #coach.co-full .co-fs{color:var(--accent)}
 html body:not(#_) #coach.co-full .co-glow{display:block;position:absolute;inset:0;z-index:30;pointer-events:none;border-radius:var(--co-rad,0px)}
-@media (pointer:coarse) and (max-width:860px){html body:not(#_) #coach.co-full .co-glow{--co-rad:42px}}
+@media (pointer:coarse) and (max-width:899px){html body:not(#_) #coach.co-full .co-glow{--co-rad:42px}}
 #coach .co-gr,#coach .co-gs{position:absolute;inset:0;border-radius:inherit}
 #coach .co-gr{padding:3px;background:conic-gradient(from var(--co-a),var(--accent),var(--t-a2,var(--accent)),color-mix(in srgb,var(--accent) 40%,#fff),var(--t-a2,var(--accent)),color-mix(in srgb,var(--accent) 60%,#ff9f0a),var(--accent));
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:.95}
@@ -15136,7 +15137,7 @@ html.toon body:not(#_) .frmenu{border:var(--tw,2px) solid var(--edge,#000)}
        iPhone can leave the bottom edge of the page short after the keyboard closes (sometimes without telling the page),
        and anything pinned to the bottom then floats up. The top edge never moves, so the bar can't float. */
     var fh=S?((HM[w]||0)||lv||sc):0;if(S&&sc&&fh>sc)fh=sc;
-    if(S&&w<=860&&fh>300){R.classList.add('sabar');R.style.setProperty('--barref',Math.round(fh)+'px');
+    if(S&&w<=899&&fh>300){R.classList.add('sabar');R.style.setProperty('--barref',Math.round(fh)+'px');
       R.style.setProperty('--vvt',(!focus&&!zoom&&vt>1&&vt<fh*.6)?Math.round(vt)+'px':'0px');
       R.classList.remove('vgap');R.style.removeProperty('--vgap');
       if(kbOpen)R.classList.add('kb');else if(!focus)R.classList.remove('kb');return}
@@ -15655,7 +15656,7 @@ html body:not(#_) .procard .mpro-p{font-size:.5em}
 
 /* 1.1.34 bottom bar: in the Home Screen app on a phone, the bar, the up arrow, the verse toolbar and pop-ups
    are placed from the top of the screen at its full height, so a page left short after the keyboard can't lift them */
-@media (display-mode: standalone) and (max-width:860px){
+@media (display-mode: standalone) and (max-width:899px){
 html:not(#x) body:not(#_):not(#__) #tabs.tabs{top:calc(var(--barref,100lvh) + var(--vvt,0px) - max(10px,calc(env(safe-area-inset-bottom,0px) - 14px)))!important;bottom:auto!important;translate:0 -100%!important}
 html:not(#x) body:not(#_):not(#__) #totop{top:calc(var(--barref,100lvh) + var(--vvt,0px) - max(10px,calc(env(safe-area-inset-bottom,0px) - 14px)) - 80px)!important;bottom:auto!important;translate:0 -100%!important}
 html:not(#x) body:not(#_):not(#__) #bbar{top:calc(var(--barref,100lvh) + var(--vvt,0px) - env(safe-area-inset-bottom,0px) - 104px)!important;bottom:auto!important;translate:0 -100%!important}
@@ -15935,7 +15936,7 @@ html.lite .v39aura{animation:none;filter:none;opacity:.45}
 /* Faith topics: words like "worry" no longer break with a hyphen */
 html body:not(#_) .vftop span:nth-child(2){hyphens:manual!important;-webkit-hyphens:manual!important;overflow-wrap:normal;word-break:normal}
 /* Phones: the section dots no longer sit in a strip beside the cards, and the round arrow is gone; swipe or use More below */
-@media (max-width:860px){
+@media (max-width:899px){
   html body:not(#_) .vpg:has(.vbar .vdot) .vtrack{padding-right:0!important}
   html body:not(#_) .vpg>.vbar{right:4px!important;gap:2px;pointer-events:auto;opacity:.75}
   html body:not(#_) .vpg>.vbar .vdot{padding:3px 4px;min-width:0;min-height:0}
@@ -16552,7 +16553,7 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-schedule b,html:not(#
 /* In the Home Screen app the bar is placed from the top of the screen (1.1.34). The new look also pinned its bottom edge,
    and a bar held at both ends is squeezed to a 12px strip. One end only, and never shorter than its icons. */
 @media (max-width:899px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .tabs{min-height:58px!important;box-sizing:border-box!important}}
-@media (display-mode:standalone) and (max-width:860px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #tabs.tabs{bottom:auto!important;height:auto!important}}
+@media (display-mode:standalone) and (max-width:899px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #tabs.tabs{bottom:auto!important;height:auto!important}}
 html.sabar:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #tabs.tabs{bottom:auto!important;height:auto!important}
 /* Friends tabs */
 .x45i{width:22px;height:22px;flex:none}
@@ -16784,10 +16785,18 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .vslide .vs-q{te
 /* buttons on one line: the five verse buttons share one row on a phone */
 @media (max-width:640px){
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .vslide .vs-rail{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:6px!important}
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .vslide .vs-btn{flex-direction:column!important;justify-content:center!important;gap:2px!important;padding:.45rem .1rem .5rem!important;border-radius:16px!important;font-size:.75rem!important;line-height:1.15!important;min-width:0!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .vslide .vs-btn{flex-direction:column!important;justify-content:center!important;gap:2px!important;padding:.45rem .1rem .5rem!important;border-radius:16px!important;font-size:.75rem!important;line-height:1.15!important;min-width:0!important;white-space:nowrap}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .vslide .vs-btn i{width:22px!important;height:22px!important}
 }
 @media (max-width:385px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .vslide{padding-left:1rem!important;padding-right:1rem!important}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .vslide .vs-rail{gap:4px!important}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .vslide .vs-btn{font-size:.7rem!important}}
+/* 1.1.67: very narrow phones (320px wide): tighter top and bottom space and a tighter button row, so the longest verse and all five buttons still fit the card */
+@media (max-width:340px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .vslide{padding-top:20px!important;padding-bottom:12px!important}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .vslide .vs-rail{gap:3px!important}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .vslide .vs-btn{font-size:.66rem!important}}
+/* 1.1.67: Faith in phone landscape. The verse window is 380px tall there, so the card is tightened and the five buttons share one row, all inside the card and above the tab bar. */
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .vslide{padding-top:16px!important;padding-bottom:14px!important}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .vslide .vs-q{font-size:1.32rem!important;line-height:1.3!important}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .vslide .vs-rail{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:6px!important;padding-top:.5rem!important}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .vslide .vs-btn{flex-direction:column!important;justify-content:center!important;gap:2px!important;padding:.35rem .1rem!important;border-radius:14px!important;font-size:.76rem!important;line-height:1.15!important;min-width:0!important;white-space:nowrap}
+html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .vslide .vs-btn i{width:22px!important;height:22px!important}
 /* the second button on the verse card is plain white, so it stands out on every sky */
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-today .hero .tw-acts>.tw-share{background:#fff!important}
 /* the steps bar on the Workout tile: the filled part is dark, the rest is a light trace (they were the same shade) */
