@@ -3,12 +3,12 @@
 <script>
 var API=/\.github\.io$/i.test(location.hostname)?'https://themannaapp.vercel.app':'';
 /* Style and font before first paint, so the page doesn't flash */try{var pp0=JSON.parse(localStorage.getItem('manna.prefs.v1')||'{}')||{},st0=false,f0=pp0.fontPicked&&pp0.font!=='clean'?pp0.font:(st0?'toon':'classic');if(st0)document.documentElement.classList.add('toon');if(f0==='classic')document.documentElement.classList.add('fclassic')}catch(e){}try{var sa0=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);if(location.hash==='#welcome'||(!pp0.onboarded&&!sa0&&!localStorage.getItem('manna.landed')))document.documentElement.classList.add('landing')}catch(e){}
-/* Email sign-in links */try{var hh=location.hash||'';if(/(^#|&)(access_token|error_description)=/.test(hh)){var q={};hh.slice(1).split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0)q[decodeURIComponent(kv.slice(0,i))]=decodeURIComponent(kv.slice(i+1).replace(/\+/g,' '))});localStorage.setItem('manna.auth.pending',JSON.stringify({access_token:q.access_token,refresh_token:q.refresh_token,expires_in:q.expires_in,type:q.type,error:q.error_description}));history.replaceState(null,'',location.pathname+location.search+'#settings')}}catch(e){}/* Apply the last-used theme before first paint so the default red never flashes */var de=document.documentElement;var dk0=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'ink':'paper';de.setAttribute('data-vtheme',dk0);try{var mt=JSON.parse(localStorage.getItem('manna.theme.v1')||'null');if(mt&&/^[a-z]+$/.test(mt.id)){if(mt.id==='linen'||mt.id==='plain')mt.id=dk0;de.setAttribute('data-vtheme',mt.id);var fsx=innerWidth<=899?mt.fsP:mt.fsD;if(fsx||mt.fs)de.style.fontSize=(fsx||mt.fs)+'px';if(mt.hc)de.classList.add('hc');if(mt.rm)de.classList.add('rm');if(mt.ng)de.classList.add('noglass')}}catch(e){}/* 1.1.29: hide the plain opening until the theme's own one is ready, so it never flashes */try{if(localStorage.getItem('manna.pro.v1')==='1'&&localStorage.getItem('manna.auth.v1'))de.classList.add('sp-pro');else de.classList.add('sp-wait')}catch(e){}try{var nv=navigator,lvs=localStorage.getItem('manna.lite.v1')||'',gfx=localStorage.getItem('manna.gfx.v1')||'auto',slowHint=!!((nv.connection&&nv.connection.saveData)||(nv.deviceMemory&&nv.deviceMemory<=2)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=2)||(window.matchMedia&&matchMedia('(prefers-reduced-transparency: reduce)').matches)),midHint=!!((nv.deviceMemory&&nv.deviceMemory<=4)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=4)),lite=gfx==='low'||(gfx==='auto'&&(lvs==='1'||(lvs.indexOf('0')!==0&&slowHint)));if(lite)de.classList.add('lite');else if(gfx==='med'||(gfx==='auto'&&lvs.indexOf('0')!==0&&midHint))de.classList.add('gfx-med')}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Manna</title><meta name="description" content="Manna is a free food, calorie and workout tracker with personalized targets and a daily Bible verse."><link rel="canonical" href="https://themannaapp.vercel.app/">
-<link rel="manifest" href="manifest.webmanifest?v=293">
+/* Email sign-in links */try{var hh=location.hash||'';if(/(^#|&)(access_token|error_description)=/.test(hh)){var q={};hh.slice(1).split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0)q[decodeURIComponent(kv.slice(0,i))]=decodeURIComponent(kv.slice(i+1).replace(/\+/g,' '))});localStorage.setItem('manna.auth.pending',JSON.stringify({access_token:q.access_token,refresh_token:q.refresh_token,expires_in:q.expires_in,type:q.type,error:q.error_description}));history.replaceState(null,'',location.pathname+location.search+'#settings')}}catch(e){}/* Apply the last-used theme before first paint so the default red never flashes */var de=document.documentElement;var dk0=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'ink':'paper';de.setAttribute('data-vtheme',dk0);try{var mt=JSON.parse(localStorage.getItem('manna.theme.v1')||'null');if(mt&&/^[a-z]+$/.test(mt.id)){if(mt.id==='linen'||mt.id==='plain')mt.id=dk0;de.setAttribute('data-vtheme',mt.id);var fsx=(window.matchMedia?matchMedia('(max-width:899px)').matches:innerWidth<=899)?mt.fsP:mt.fsD;if(fsx||mt.fs)de.style.fontSize=(fsx||mt.fs)+'px';if(mt.hc)de.classList.add('hc');if(mt.rm)de.classList.add('rm');if(mt.ng)de.classList.add('noglass')}}catch(e){}/* 1.1.29: hide the plain opening until the theme's own one is ready, so it never flashes */try{if(localStorage.getItem('manna.pro.v1')==='1'&&localStorage.getItem('manna.auth.v1'))de.classList.add('sp-pro');else de.classList.add('sp-wait')}catch(e){}try{var nv=navigator,lvs=localStorage.getItem('manna.lite.v1')||'',gfx=localStorage.getItem('manna.gfx.v1')||'auto',slowHint=!!((nv.connection&&nv.connection.saveData)||(nv.deviceMemory&&nv.deviceMemory<=2)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=2)||(window.matchMedia&&matchMedia('(prefers-reduced-transparency: reduce)').matches)),midHint=!!((nv.deviceMemory&&nv.deviceMemory<=4)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=4)),lite=gfx==='low'||(gfx==='auto'&&(lvs==='1'||(lvs.indexOf('0')!==0&&slowHint)));if(lite)de.classList.add('lite');else if(gfx==='med'||(gfx==='auto'&&lvs.indexOf('0')!==0&&midHint))de.classList.add('gfx-med')}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Manna</title><meta name="description" content="Manna is a free food, calorie and workout tracker with personalized targets and a daily Bible verse."><link rel="canonical" href="https://themannaapp.vercel.app/">
+<link rel="manifest" href="manifest.webmanifest?v=294">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Manna">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="favicon.ico?v=293" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=293"><link rel="icon" type="image/png" sizes="32x32" href="icons/manna-icon-32.png?v=293"><link rel="icon" type="image/png" sizes="192x192" href="icons/manna-icon-192.png?v=293"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=293"><link rel="mask-icon" href="safari-pinned-tab.svg?v=293" color="#52101A"><meta property="og:type" content="website"><meta property="og:title" content="Manna"><meta property="og:description" content="Track food and workouts with personalized targets and a daily Bible verse."><meta property="og:url" content="https://themannaapp.vercel.app/"><meta property="og:image" content="https://themannaapp.vercel.app/img/og-image.png?v=293"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Manna: faith, fitness and food"><meta name="twitter:card" content="summary_large_image"><style>[hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}</style><style id="tokens-style">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="favicon.ico?v=294" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=294"><link rel="icon" type="image/png" sizes="32x32" href="icons/manna-icon-32.png?v=294"><link rel="icon" type="image/png" sizes="192x192" href="icons/manna-icon-192.png?v=294"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=294"><link rel="mask-icon" href="safari-pinned-tab.svg?v=294" color="#52101A"><meta property="og:type" content="website"><meta property="og:title" content="Manna"><meta property="og:description" content="Track food and workouts with personalized targets and a daily Bible verse."><meta property="og:url" content="https://themannaapp.vercel.app/"><meta property="og:image" content="https://themannaapp.vercel.app/img/og-image.png?v=294"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Manna: faith, fitness and food"><meta name="twitter:card" content="summary_large_image"><style>[hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}</style><style id="tokens-style">
 /* ===== Version 286: one consistent UI system (sizes, radii, colors, controls) ===== */
 :root{
   --t-xs:.72rem;--t-sm:.82rem;--t-md:.95rem;--t-lg:1.05rem;--t-h3:1.12rem;
@@ -2427,7 +2427,7 @@ html.rm #t-score.ds-enter .ds-parts li,html.rm #t-score.ds-pop .ds-ring,html.rm 
 <style id="grp-style">.grp{display:flex;flex-direction:column;gap:.5rem;padding:.85rem .95rem;border:1px solid var(--line);border-radius:14px;background:var(--field)}.grp .list li{gap:.6rem;align-items:center}.grcode{font:600 .95rem ui-monospace,Menlo,monospace;letter-spacing:.12em;padding:.15rem .45rem;border-radius:7px;background:var(--surface);border:1px solid var(--line);user-select:all}.grow2{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}@media (max-width:620px){.grow2{grid-template-columns:1fr}}.grow2 input{flex:1;min-width:0}</style>
 <style id="v224-groups">.grtabs{align-self:flex-start}.grwk{margin:0}.grgoal{display:flex;align-items:center;gap:.5rem;margin-top:.3rem}.grbar{flex:0 0 5.5rem;height:6px;border-radius:99px;background:var(--line);overflow:hidden}.grbar>i{display:block;height:100%;background:var(--accent,currentColor);border-radius:inherit}.grnote{font-style:italic;margin-top:.15rem}.grgset{margin-top:.35rem}.grgoal-ed{margin-top:.4rem}.grgoal-ed input{max-width:22rem}.grcomp textarea{width:100%;min-height:3.2rem;resize:vertical}.grposts>li.grpost{align-items:flex-start}.grbody{margin:.2rem 0 .35rem;white-space:pre-wrap;overflow-wrap:anywhere}.grpost.ans .grbody{opacity:.75}.grnudge{margin:0}</style>
 <style id="desk-style">
-/* ===== Computers (wider than 860px): a sidebar panel, a wider page, and a two-column Home ===== */
+/* ===== Computers (900px and wider): a sidebar panel, a wider page, and a two-column Home ===== */
 @media (min-width:900px){
   .shell{max-width:1320px;grid-template-columns:256px minmax(0,1fr);gap:28px;padding-block:18px 18px}
   .side{top:18px;height:auto;max-height:calc(100vh - 36px);max-height:calc(100svh - 36px);padding:18px 14px;border-radius:22px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--soft-sh,0 1px 2px rgba(var(--shr,0,0,0),.05));gap:10px;overflow:auto}
@@ -4306,11 +4306,11 @@ html.sp-pro[data-vtheme="paper"] body #splash,html.sp-pro[data-vtheme="ink"] bod
 <div class="modal" id="fm" role="dialog" aria-modal="true" aria-labelledby="fm-t" hidden><div class="mback" data-act="fclose"></div><div class="mcard" id="fm-card"></div></div>
 <div class="toasts" id="toast" role="status" aria-live="polite" hidden></div>
 <nav class="tabs" id="tabs" aria-label="Main">
-  <a href="#today" data-tab="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a>
-  <a href="#workouts" data-tab="workouts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/></svg><span>Fitness</span></a>
-  <a href="#eat" data-tab="eat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3v6.5a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3M8 3v18M17.5 21V3c-2 0-3.5 2.6-3.5 6.5S15.5 15 17.5 15"/></svg><span>Fuel</span></a>
-  <a href="#friends" data-tab="friends"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5.2 6-5.2s5.4 1.9 6 5.2"/><circle cx="17" cy="9" r="2.5"/><path d="M16.2 14.4c2.6.1 4.3 1.8 4.8 4.6"/></svg><span>Friends</span></a>
-  <a href="#scripture" data-tab="scripture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6.5C10.3 5.2 7.6 4.5 3.5 4.5v13c4.1 0 6.8.7 8.5 2 1.7-1.3 4.4-2 8.5-2v-13c-4.1 0-6.8.7-8.5 2zM12 6.5v13"/></svg><span>Faith</span></a>
+  <a href="#today" data-tab="today" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a>
+  <a href="#workouts" data-tab="workouts" aria-label="Fitness"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/></svg><span>Fitness</span></a>
+  <a href="#eat" data-tab="eat" aria-label="Fuel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3v6.5a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3M8 3v18M17.5 21V3c-2 0-3.5 2.6-3.5 6.5S15.5 15 17.5 15"/></svg><span>Fuel</span></a>
+  <a href="#friends" data-tab="friends" aria-label="Friends"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5.2 6-5.2s5.4 1.9 6 5.2"/><circle cx="17" cy="9" r="2.5"/><path d="M16.2 14.4c2.6.1 4.3 1.8 4.8 4.6"/></svg><span>Friends</span></a>
+  <a href="#scripture" data-tab="scripture" aria-label="Faith"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6.5C10.3 5.2 7.6 4.5 3.5 4.5v13c4.1 0 6.8.7 8.5 2 1.7-1.3 4.4-2 8.5-2v-13c-4.1 0-6.8.7-8.5 2zM12 6.5v13"/></svg><span>Faith</span></a>
   <button type="button" id="more" data-tab="more" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M5.6 18.4l1.7-1.7M16.7 7.3l1.7-1.7"/></svg><span>Settings</span></button>
 </nav>
 
@@ -5316,6 +5316,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+  {v:294,name:'1.1.68',d:'Dec 25, 2026',t:'A cleaner phone bar, clearer pop-ups, and safer checks',s:['Pop-ups now take keyboard focus when they open. Tab stays inside the pop-up, and focus goes back to the button that opened it when it closes.','When the on-screen keyboard opens, the bottom tab bar now gets out of the way. On short screens the compact bar stays fully on screen, and its buttons are easier to tap.','Inactive tab bar buttons now have names for screen readers like VoiceOver and TalkBack.','Small phones no longer cut off the bottom Faith verse buttons or push Memorize onto two lines.','One phone breakpoint (899px) is now used everywhere, so no page can pick the wrong layout.','Sliders are easier to grab on touch screens.',]},
   {v:293,name:'1.1.67',d:'Dec 25, 2026',t:'Faith on its side, and the bar clear on every phone',s:['On a phone held sideways, the Faith verse card now fits its window: the verse, the reference and all five buttons, including Memorize, sit above the bottom tab bar.','On small phones the five verse buttons stay on one row, so Memorize no longer splits onto two lines.','Phones up to 899px wide now use the phone layout, so the bottom tab bar no longer covers content on the widest phones held sideways (like iPhone 11 and XR).','The app now shows its real version again (it said 1.1.65 after the 1.1.66 update). Every page was checked at phone sizes, so nothing hides under the bottom tab bar.']},
   {v:292,name:'1.1.66',d:'Dec 24, 2026',t:'Faster tabs and cleaner day score',s:['Tab switching feels faster: the bottom bar now gives instant feedback and the highlight animation uses smooth transform-based motion.','Removed extra tab-update work and avoided unnecessary day score rerenders during page switches to reduce lag.','The Day score ring and text were refined for clearer hierarchy and smoother progress animation.']},
   {v:291,name:'1.1.65',d:'Dec 24, 2026',t:'Final UI polish pass',s:['Icon buttons, tabs, badges and segmented controls were aligned to the same sizing and shape rules.','Disabled and active states are more consistent across buttons and navigation.','Modal backdrops and control states were polished for a cleaner, more accessible finish.']},
@@ -5675,7 +5676,7 @@ function welcomeThenTour(){
   setTimeout(function(){var b=w.querySelector('[data-wel=tour]');if(b)b.focus({preventScroll:true})},80);
 }
 /* 1.1: on wide screens, line the tutorial bubble up under (or over) the thing it points at, instead of the middle of the window */
-function tourAlign(r){var c=$('#tour-card');if(!c)return;if(!r||innerWidth<900){c.style.left='';c.style.right='';return}
+function tourAlign(r){var c=$('#tour-card');if(!c)return;if(!r||!isPhone()){c.style.left='';c.style.right='';return}
   var cw=Math.min(520,innerWidth-24),cx=r.left+r.width/2,l=Math.max(12,Math.min(innerWidth-cw-12,cx-cw/2));c.style.left=l+'px';c.style.right='auto';c.style.width=cw+'px'}
 /* 1.1: "Start here" on Home for the first days: three first steps (log a meal, a short workout, today's verse) that tick off as they happen */
 function startSteps(){var L=[],ref='';try{var rc=$('#t-ref').cloneNode(true);$$('.tw-tr',rc).forEach(function(x){x.remove()});ref=rc.textContent.replace(/^[\s—–-]+/,'').trim()}catch(e){}
@@ -5860,7 +5861,7 @@ function onbInput(e){
     if(t===o||(t.closest&&t.closest('#onb-body'))){e.preventDefault();ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='293',APPNAME='1.1.67';
+var heroLast='',APPV='294',APPNAME='1.1.68';
 /* APPV is the build number (used for update checks). APPNAME is the version people see. Builds 222 and older were the beta. */
 function vName(n){n=+n;if(String(n)===String(APPV))return APPNAME;for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].v===n&&CHANGES[i].name)return CHANGES[i].name;return n&&n<=222?'Beta '+n:String(n)}
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'||id==='veil'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
@@ -6677,7 +6678,7 @@ var A2BR={safari:'Safari',chrome:'Chrome',firefox:'Firefox',edge:'Edge'};
 /* small drawings of the screens people will see */
 var A2SHARE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10.5H6.5A1.5 1.5 0 0 0 5 12v7.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V12a1.5 1.5 0 0 0-1.5-1.5H16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
 var A2PLUS='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8.5v7M8.5 12h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
-var A2ICON='<span class="a2app"><img src="icons/manna-icon-180.png?v=293" alt=""></span>';
+var A2ICON='<span class="a2app"><img src="icons/manna-icon-180.png?v=294" alt=""></span>';
 function a2Steps(E){
   var br=E.br,bn=A2BR[br]||'Safari',top=E.ipad||br==='chrome'||br==='edge',S2=[];
   S2.push({t:'Get the Manna app',h:'<div class="a2home"><div class="a2grid">'+'<i></i><i></i><i></i>'+A2ICON+'<i></i><i></i><i></i><i></i></div></div>',
@@ -7206,12 +7207,6 @@ function renderFoodModal(){
 document.addEventListener('keydown',function(e){
   if(!S.fsel)return;
   if(e.key==='Escape'){S.fsel=null;refresh();return}
-  if(e.key==='Tab'){
-    var f=$$('#fm-card button, #fm-card input').filter(function(b){return !b.disabled});if(!f.length)return;
-    var a=document.activeElement,i=f.indexOf(a);
-    if(e.shiftKey&&(i<=0)){e.preventDefault();f[f.length-1].focus()}
-    else if(!e.shiftKey&&(i<0||i===f.length-1)){e.preventDefault();f[0].focus()}
-  }
 });
 /* Diary: a water bottle that sits beside the calories ring */
 function waterGauge(){var n=Math.round(waterN()),G=wGoalOz(),p=Math.min(100,Math.round(n/G*100));
@@ -7476,7 +7471,9 @@ function vfSize(){
   var f=$('#sc-feed');if(!f||f.hidden||!f.offsetParent)return;
   var top=f.getBoundingClientRect().top+window.scrollY,tb=$('#tabs'),bot=16;
   if(tb&&tb.getClientRects().length&&getComputedStyle(tb).position==='fixed'){var r=tb.getBoundingClientRect();if(r.top>window.innerHeight/2)bot=window.innerHeight-r.top+12}
-  var h=Math.max(380,Math.round(window.innerHeight-top-bot));
+  /* 1.1.68: on the smallest phone held upright (320 x 568), 350px is enough room for the verse card, so the buttons sit above the tab bar without scrolling. Sideways keeps 380px. */
+  var minH=(window.innerWidth<=340&&window.innerHeight>window.innerWidth)?350:380;
+  var h=Math.max(minH,Math.round(window.innerHeight-top-bot));
   f.style.setProperty('--fh',h+'px');
 }
 function vfBuild(){
@@ -9959,7 +9956,7 @@ var ACT={
   fpsavemeal:function(){var ms=FP.list.map(fpFind).filter(Boolean);if(!ms.length||FP.saved)return;var nm=ms.length===1?ms[0].name:'';if(saveMealFrom(ms,nm)){FP.saved=true;fpRender()}},
   coachopen:function(){coachOpen()},
   cofull:function(){coFullToggle()},
-  coachclose:function(){if(S.coSide&&matchMedia('(max-width:899px)').matches){S.coSide=false;coSideRender();return}S.coachOpen=false;modalHide($('#coach'));document.body.classList.remove('modal-open')},
+  coachclose:function(){if(S.coSide&&isPhone()){S.coSide=false;coSideRender();return}S.coachOpen=false;modalHide($('#coach'));document.body.classList.remove('modal-open')},
   coachnew:function(){var c=coCur();S.coSide=false;S.coRen=null;if(c.msgs.length){var n={id:coId(),title:'',msgs:[],at:Date.now()};coChats().unshift(n);S.chatId=n.id}coachRender();prefSave();setTimeout(function(){var i=$('#co-in');if(i)i.focus({preventScroll:true})},60)},
   coachpick:function(b){S.chatId=b.dataset.id;S.coSide=false;S.coRen=null;S.coDel=null;coachRender();prefSave()},
   coachren:function(b){S.coRen=b.dataset.id;S.coDel=null;coSideRender()},
@@ -11870,7 +11867,7 @@ window.addEventListener('hashchange',show);
    One owner with updateTabs() above: when the active tab changes, updateTabs tells tabMorph() where the highlight is going. */
 var tabBar=$('#tabs'),tabRoot=document.documentElement,tabLiq=null,tabLiqAn=null;
 function tabActive(){return tabBar?$('[aria-current="page"]',tabBar):null}
-function tabPhoneOn(){return !!(window.matchMedia&&matchMedia('(max-width:899px)').matches)}
+function tabPhoneOn(){return PHONEQ?PHONEQ.matches:innerWidth<=899}
 function tabCurView(){var vs=document.querySelectorAll('.view');for(var i=0;i<vs.length;i++)if(!vs[i].hidden)return vs[i];return null}
 function tabClearLiq(){
   if(tabLiqAn){try{tabLiqAn.onfinish=tabLiqAn.oncancel=null;tabLiqAn.cancel()}catch(e){}tabLiqAn=null}
@@ -15137,7 +15134,7 @@ html.toon body:not(#_) .frmenu{border:var(--tw,2px) solid var(--edge,#000)}
        iPhone can leave the bottom edge of the page short after the keyboard closes (sometimes without telling the page),
        and anything pinned to the bottom then floats up. The top edge never moves, so the bar can't float. */
     var fh=S?((HM[w]||0)||lv||sc):0;if(S&&sc&&fh>sc)fh=sc;
-    if(S&&w<=899&&fh>300){R.classList.add('sabar');R.style.setProperty('--barref',Math.round(fh)+'px');
+    if(S&&(window.matchMedia?matchMedia('(max-width:899px)').matches:w<=899)&&fh>300){R.classList.add('sabar');R.style.setProperty('--barref',Math.round(fh)+'px');
       R.style.setProperty('--vvt',(!focus&&!zoom&&vt>1&&vt<fh*.6)?Math.round(vt)+'px':'0px');
       R.classList.remove('vgap');R.style.removeProperty('--vgap');
       if(kbOpen)R.classList.add('kb');else if(!focus)R.classList.remove('kb');return}
@@ -16439,8 +16436,8 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .tabs a svg{flex:none}
   html body:not(#_) #tabs.tabs a svg,html body:not(#_) #tabs.tabs button svg{transition:transform .22s cubic-bezier(.2,.8,.2,1)}
   html body:not(#_) #tabs.tabs [aria-current=page] svg{animation:tabPop .3s cubic-bezier(.2,.8,.2,1)}
   html.rm body:not(#_) #tabs.tabs [aria-current=page] svg{animation:none}
-  html.tabs-compact:not(.toon):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(#_) #tabs.tabs{transform:translateY(16px) scale(.9)!important;opacity:.94}
-  html.tabs-compact:not(.toon):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(#_) #tabs.tabs a,html.tabs-compact:not(.toon):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(#_) #tabs.tabs button{padding-top:.28rem!important;padding-bottom:.28rem!important;min-height:40px!important}
+  html.tabs-compact:not(.toon):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(#_) #tabs.tabs{transform:translateY(6px) scale(.9)!important;opacity:.94}
+  html.tabs-compact:not(.toon):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(#_) #tabs.tabs a,html.tabs-compact:not(.toon):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(#_) #tabs.tabs button{padding-top:.28rem!important;padding-bottom:.28rem!important;min-height:50px!important}
   html.tabs-compact:not(.toon):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(#_) #tabs.tabs a>span,html.tabs-compact:not(.toon):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(#_) #tabs.tabs button>span{display:none!important}
   html.tabs-compact:not(.toon):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(#_) #tabs.tabs svg{width:23px!important;height:23px!important}
   @keyframes tabPop{0%{transform:scale(.86) rotate(-10deg)}45%{transform:scale(1.24) rotate(6deg)}75%{transform:scale(.96) rotate(-2deg)}100%{transform:none}}
@@ -16841,6 +16838,116 @@ html body:not(#_) #th-grid .tp.tlk .tp-top{padding-right:1.9rem}
 html body:not(#_) #th-grid .tp .tp-name{min-width:0;overflow-wrap:anywhere}
 html body:not(#_) #th-grid .tp .tp-row{flex-wrap:wrap} /* a long verse name goes on its own line instead of being cut off */
 </style>
+<style id="v1168">/* ===== 1.1.68: phone fixes found by the new layout and screen reader checks ===== */
+/* While a phone keyboard is open, the bottom bar steps away, so it never sits on the text box or the keyboard. */
+@media (max-width:899px){html.kb:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body #tabs.tabs{display:none!important}html.kb:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .tab-peek{display:none!important}}
+/* The shrunken bar on scroll stays on the screen, and its tabs stay easy to hit. */
+html.tabs-compact:not(.toon):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(#_) #tabs.tabs{transform:translateY(6px) scale(.9)!important}
+html.tabs-compact:not(.toon):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(#_) #tabs.tabs a,html.tabs-compact:not(.toon):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(#_) #tabs.tabs button{min-height:50px!important}
+/* The smallest phone (320 x 568): a slightly tighter verse card, so all five buttons stay above the tab bar without scrolling. */
+@media (max-width:340px) and (orientation:portrait){
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .vslide{gap:.4rem!important}
+}
+@media (pointer:coarse){
+html body:not(#_) input[type=range]{min-height:44px}
+}
+</style>
+<script id="v1168js">
+/* 1.1.68: pop-ups take keyboard focus when they open, keep Tab inside, and give focus back when they close.
+   The food pop-up already did this for itself; this does it for every pop-up, including ones added later. */
+(function(){
+  'use strict';
+  var back=new WeakMap(),live=[];
+  function openTop(){
+    for(var i=live.length-1;i>=0;i--){var m=live[i];if(m.hidden||m.classList.contains('closing')||!m.getClientRects().length)continue;return m}
+    var all=document.querySelectorAll('.modal:not([hidden])'),top=null;
+    for(var j=0;j<all.length;j++){if(all[j].getClientRects().length&&!all[j].classList.contains('closing'))top=all[j]}
+    return top;
+  }
+  function panel(m){return m.querySelector(':scope>.mcard')||m}
+  function shown(el){try{return !!(el&&el.isConnected&&el.getClientRects().length&&!el.closest('[hidden]'))}catch(e){return false}}
+  function focusables(m){
+    var s='a[href],button:not([disabled]),input:not([disabled]):not([type=hidden]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+    return Array.prototype.filter.call(m.querySelectorAll(s),function(e){return e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden'&&!e.closest('[hidden]')});
+  }
+  function focusIn(m){
+    var ids=(m.getAttribute('aria-labelledby')||'').split(/\s+/),h=null;
+    for(var i=0;i<ids.length&&!h;i++){var t=document.getElementById(ids[i]);if(t&&shown(t)&&m.contains(t))h=t}
+    var target=h||focusables(m)[0]||panel(m);
+    if(target===panel(m)){if(!target.hasAttribute('tabindex'))target.setAttribute('tabindex','-1')}
+    else if(!target.hasAttribute('tabindex')&&!/^(A|BUTTON|INPUT|SELECT|TEXTAREA)$/.test(target.tagName))target.setAttribute('tabindex','-1');
+    try{target.focus({preventScroll:true})}catch(e){try{target.focus()}catch(x){}}
+  }
+  function typing(el){
+    if(!el)return false;
+    if(el.isContentEditable)return true;
+    if(el.tagName==='TEXTAREA')return true;
+    return el.tagName==='INPUT'&&!/^(checkbox|radio|range|button|submit|reset|file|color|image)$/.test(el.type||'text');
+  }
+  function opened(m){
+    if(live.indexOf(m)>=0)return;
+    live.push(m);
+    var a=document.activeElement,host=(a&&a.closest)?a.closest('.modal'):null;
+    if(host===m)host=null;
+    /* Remember the control that opened this pop-up, and the pop-up it sits in (if any). */
+    back.set(m,{el:(a&&a!==document.body&&shown(a))?a:null,host:host});
+    setTimeout(function(){
+      if(openTop()!==m)return;
+      var cur=document.activeElement;
+      if(cur&&m.contains(cur))return;
+      if(typing(cur))return; /* a pop-up that opens by itself must not stop someone who is typing */
+      focusIn(m);
+    },30);
+  }
+  function pick(m,depth){
+    var r=back.get(m);
+    if(!r||depth>8)return null;
+    if(r.el&&shown(r.el))return r.el;           /* the button that opened it (in the same pop-up, or on the page) */
+    if(r.host){
+      if(shown(r.host))return {host:r.host};    /* the button is gone, but the pop-up it was in is still open */
+      return pick(r.host,depth+1);              /* that pop-up was replaced (for example Pro, then Terms): use its return button */
+    }
+    return null;
+  }
+  function closed(m){
+    var i=live.indexOf(m);if(i>=0)live.splice(i,1);
+    setTimeout(function(){
+      var a=document.activeElement;
+      if(a&&a!==document.body&&!a.closest('.modal'))return; /* focus already went somewhere useful */
+      var top=openTop();
+      if(top&&a&&top.contains(a))return;
+      var t=pick(m,0);
+      if(!t)return;
+      if(t.nodeType===1){try{t.focus({preventScroll:true})}catch(e){}}
+      else focusIn(t.host);
+    },0);
+  }
+  document.addEventListener('focusin',function(e){
+    var m=openTop();if(!m)return;
+    if(m.contains(e.target))return;
+    focusIn(m);
+  },true);
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Tab'||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return;
+    var m=openTop();if(!m)return;
+    if(!m.contains(document.activeElement)){e.preventDefault();focusIn(m);return}
+    var f=focusables(m);
+    if(!f.length){e.preventDefault();return}
+    var i=f.indexOf(document.activeElement);
+    if(e.shiftKey){if(i<=0){e.preventDefault();f[f.length-1].focus()}}
+    else if(i<0||i===f.length-1){e.preventDefault();f[0].focus()}
+  },true);
+  try{
+    new MutationObserver(function(ms){
+      for(var i=0;i<ms.length;i++){
+        var t=ms[i].target;
+        if(!t.classList||!t.classList.contains('modal')||ms[i].attributeName!=='hidden')continue;
+        if(t.hidden)closed(t);else opened(t);
+      }
+    }).observe(document.body,{attributes:true,subtree:true,attributeFilter:['hidden']});
+  }catch(e){}
+})();
+</script>
 <script>/* 1.1.50: Home stickers drawn in the theme's colors. Stands alone: reads only data-vtheme, so nothing in the app waits for it.
    Each theme: dark (outline, pill), light (text on the pill), main color, second color, fruit, leaf, and flame colors where the main one would look put out. */
 (function(){

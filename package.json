@@ -1,1 +1,11 @@
-{"name":"manna","private":true,"type":"module"}
+{
+  "name": "manna",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/",
+    "check:version": "node --test tests/version.test.mjs",
+    "check:phone": "node --test tests/phone-layout.test.mjs",
+    "check:live": "node scripts/check-live.mjs"
+  }
+}
