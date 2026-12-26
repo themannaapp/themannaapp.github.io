@@ -4,11 +4,11 @@
 var API=/\.github\.io$/i.test(location.hostname)?'https://themannaapp.vercel.app':'';
 /* Style and font before first paint, so the page doesn't flash */try{var pp0=JSON.parse(localStorage.getItem('manna.prefs.v1')||'{}')||{},st0=false,f0=pp0.fontPicked&&pp0.font!=='clean'?pp0.font:(st0?'toon':'classic');if(st0)document.documentElement.classList.add('toon');if(f0==='classic')document.documentElement.classList.add('fclassic')}catch(e){}try{var sa0=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);if(location.hash==='#welcome'||(!pp0.onboarded&&!sa0&&!localStorage.getItem('manna.landed')))document.documentElement.classList.add('landing')}catch(e){}
 /* Email sign-in links */try{var hh=location.hash||'';if(/(^#|&)(access_token|error_description)=/.test(hh)){var q={};hh.slice(1).split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0)q[decodeURIComponent(kv.slice(0,i))]=decodeURIComponent(kv.slice(i+1).replace(/\+/g,' '))});localStorage.setItem('manna.auth.pending',JSON.stringify({access_token:q.access_token,refresh_token:q.refresh_token,expires_in:q.expires_in,type:q.type,error:q.error_description}));history.replaceState(null,'',location.pathname+location.search+'#settings')}}catch(e){}/* Apply the last-used theme before first paint so the default red never flashes */var de=document.documentElement;var dk0=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'ink':'paper';de.setAttribute('data-vtheme',dk0);try{var mt=JSON.parse(localStorage.getItem('manna.theme.v1')||'null');if(mt&&/^[a-z]+$/.test(mt.id)){if(mt.id==='linen'||mt.id==='plain')mt.id=dk0;de.setAttribute('data-vtheme',mt.id);var fsx=(window.matchMedia?matchMedia('(max-width:899px)').matches:innerWidth<=899)?mt.fsP:mt.fsD;if(fsx||mt.fs)de.style.fontSize=(fsx||mt.fs)+'px';if(mt.hc)de.classList.add('hc');if(mt.rm)de.classList.add('rm');if(mt.ng)de.classList.add('noglass')}}catch(e){}/* 1.1.29: hide the plain opening until the theme's own one is ready, so it never flashes */try{if(localStorage.getItem('manna.pro.v1')==='1'&&localStorage.getItem('manna.auth.v1'))de.classList.add('sp-pro');else de.classList.add('sp-wait')}catch(e){}try{var nv=navigator,lvs=localStorage.getItem('manna.lite.v1')||'',gfx=localStorage.getItem('manna.gfx.v1')||'auto',slowHint=!!((nv.connection&&nv.connection.saveData)||(nv.deviceMemory&&nv.deviceMemory<=2)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=2)||(window.matchMedia&&matchMedia('(prefers-reduced-transparency: reduce)').matches)),midHint=!!((nv.deviceMemory&&nv.deviceMemory<=4)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=4)),lite=gfx==='low'||(gfx==='auto'&&(lvs==='1'||(lvs.indexOf('0')!==0&&slowHint)));if(lite)de.classList.add('lite');else if(gfx==='med'||(gfx==='auto'&&lvs.indexOf('0')!==0&&midHint))de.classList.add('gfx-med')}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Manna</title><meta name="description" content="Manna is a free food, calorie and workout tracker with personalized targets and a daily Bible verse."><link rel="canonical" href="https://themannaapp.vercel.app/">
-<link rel="manifest" href="manifest.webmanifest?v=295">
+<link rel="manifest" href="manifest.webmanifest?v=296">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Manna">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="favicon.ico?v=295" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=295"><link rel="icon" type="image/png" sizes="32x32" href="icons/manna-icon-32.png?v=295"><link rel="icon" type="image/png" sizes="192x192" href="icons/manna-icon-192.png?v=295"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=295"><link rel="mask-icon" href="safari-pinned-tab.svg?v=295" color="#52101A"><meta property="og:type" content="website"><meta property="og:title" content="Manna"><meta property="og:description" content="Track food and workouts with personalized targets and a daily Bible verse."><meta property="og:url" content="https://themannaapp.vercel.app/"><meta property="og:image" content="https://themannaapp.vercel.app/img/og-image.png?v=295"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Manna: faith, fitness and food"><meta name="twitter:card" content="summary_large_image"><style>[hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}</style><style id="tokens-style">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="favicon.ico?v=296" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=296"><link rel="icon" type="image/png" sizes="32x32" href="icons/manna-icon-32.png?v=296"><link rel="icon" type="image/png" sizes="192x192" href="icons/manna-icon-192.png?v=296"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=296"><link rel="mask-icon" href="safari-pinned-tab.svg?v=296" color="#52101A"><meta property="og:type" content="website"><meta property="og:title" content="Manna"><meta property="og:description" content="Track food and workouts with personalized targets and a daily Bible verse."><meta property="og:url" content="https://themannaapp.vercel.app/"><meta property="og:image" content="https://themannaapp.vercel.app/img/og-image.png?v=296"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Manna: faith, fitness and food"><meta name="twitter:card" content="summary_large_image"><style>[hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}</style><style id="tokens-style">
 /* ===== Version 286: one consistent UI system (sizes, radii, colors, controls) ===== */
 :root{
   --t-xs:.72rem;--t-sm:.82rem;--t-md:.95rem;--t-lg:1.05rem;--t-h3:1.12rem;
@@ -3840,7 +3840,6 @@ html.sp-pro[data-vtheme="paper"] body #splash,html.sp-pro[data-vtheme="ink"] bod
         <a class="action" href="#workouts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/></svg><span id="t-logw">Log a workout</span><span class="yd-cat">Fitness</span><span class="yd-t">Workout</span><small class="yd-s" id="yd-w">View today's plan</small></a>
         <a class="action" href="#eat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3v6.5a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3M8 3v18M17.5 21V3c-2 0-3.5 2.6-3.5 6.5S15.5 15 17.5 15"/></svg><span id="t-logf">Log food</span><span class="yd-cat">Fuel</span><span class="yd-t">Food diary</span><small class="yd-s" id="yd-f">Log a meal</small></a>
       </div>
-      <div class="card surf" id="t-surf" data-w="surf" hidden></div>
       <div class="card stack" id="t-score" data-w="score"></div>
       <div class="card stack" id="t-refl" data-w="refl"></div>
       <div class="card stack tplan" id="t-plan" data-w="plan"></div>
@@ -4028,7 +4027,7 @@ html.sp-pro[data-vtheme="paper"] body #splash,html.sp-pro[data-vtheme="ink"] bod
 
     <section class="view" id="v-drink" hidden>
       <header class="vh"><p class="eyebrow">Fuel</p><h2>Drink</h2>
-        <p class="lede">💧 Tap a glass each time you drink.</p></header>
+        <p class="lede">Tap a glass each time you drink.</p></header>
       <div class="card stack" id="e-water" hidden>
         <div id="e-water-body" class="stack"></div>
         <div class="row" style="align-items:flex-end"><label class="f" for="wo-amt" style="flex:1;min-width:min(8rem,100%)"><span id="wo-lab">Other amount (oz)</span><input type="number" id="wo-amt" min="1" step="1" inputmode="decimal" placeholder="Amount"></label><button class="btn" data-act="wcust">Add</button></div>
@@ -4043,7 +4042,7 @@ html.sp-pro[data-vtheme="paper"] body #splash,html.sp-pro[data-vtheme="ink"] bod
 </header>
       <div class="card" id="t-targets"></div>
       <div class="card stack" id="e-quick">
-        <h3>Log it</h3>
+        <h3>What did you eat?</h3>
         <form id="l-form" class="row" autocomplete="off"><input type="text" id="l-text" placeholder="2 eggs and toast with butter" aria-label="What did you eat" style="flex:1;min-width:min(14rem,100%)" enterkeyhint="done" autocomplete="off"><button class="btn primary" type="submit">Log it</button></form>
         <div class="row"><button class="btn sm" data-act="voice" id="l-voice">🎙 Speak it</button><button class="btn sm" data-act="lphoto"><span aria-hidden="true">📷</span> Photo</button><button class="btn sm" data-act="lupload"><span aria-hidden="true">🖼️</span> Upload photo</button><button class="btn sm" data-act="bcopen"><svg class="bc-ic" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M4 7V5.5A1.5 1.5 0 0 1 5.5 4H7M17 4h1.5A1.5 1.5 0 0 1 20 5.5V7M20 17v1.5a1.5 1.5 0 0 1-1.5 1.5H17M7 20H5.5A1.5 1.5 0 0 1 4 18.5V17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8 8v8M11 8v8M13.5 8v8M16 8v8" stroke="currentColor" stroke-width="1.6"/></svg> Scan barcode</button></div>
         <input type="file" id="l-cam" accept="image/*" capture="environment" hidden><input type="file" id="l-up" accept="image/*,.heic,.heif" hidden>
@@ -4069,7 +4068,7 @@ html.sp-pro[data-vtheme="paper"] body #splash,html.sp-pro[data-vtheme="ink"] bod
         <details class="msec" id="em-desc"><summary><span class="msi" aria-hidden="true">✍️</span><span class="mst"><b>Describe it for an estimate</b><span>Say it your way and Manna does the numbers</span></span><span class="msc" aria-hidden="true"></span></summary><div class="stack msb">
         <textarea id="e-ai" aria-label="Describe what you ate" rows="3" placeholder="Like “two slices of pepperoni pizza and a cola”"></textarea>
         <div class="row" style="align-items:flex-end"><label class="f" for="e-amt" style="flex:1;min-width:min(9rem,100%)">Amount, if you know it<input type="number" id="e-amt" min="0" step="any" inputmode="decimal" placeholder="Optional"></label><div class="chips" id="e-unit" role="group" aria-label="Amount units"></div></div>
-        <div class="row"><button class="btn primary" data-act="eestimate"><span aria-hidden="true">✨</span> Estimate it</button><span class="small muted">You can change the amount after.</span></div>
+        <div class="row"><button class="btn primary" data-act="eestimate">Estimate it</button><span class="small muted">You can change the amount after.</span></div>
         </div></details>
         <details class="msec" id="em-cal"><summary><span class="msi" aria-hidden="true">🔢</span><span class="mst"><b>Just know the calories</b><span>Add a number when that's all you have</span></span><span class="msc" aria-hidden="true"></span></summary><div class="stack msb">
         <div class="row" style="align-items:flex-end"><label class="f" for="t-cal" style="flex:1;min-width:min(9rem,100%)">Calories you ate<input type="number" id="t-cal" min="1" max="5000" step="10" inputmode="numeric" placeholder="Like 450"></label><button class="btn primary" data-act="caladd">Add to today</button></div>
@@ -4090,10 +4089,10 @@ html.sp-pro[data-vtheme="paper"] body #splash,html.sp-pro[data-vtheme="ink"] bod
         <p class="lede">Save dishes you make often. Then log a serving with one tap from Quick add on Eat.</p></header>
       <div class="card stack" id="r-link"></div>
       <div class="card stack" id="r-build">
-        <div class="row spread"><h3 style="margin:0">Build a home-cooked recipe</h3><span class="badge">✨</span></div>
+        <div class="row spread"><h3 style="margin:0">Build a home-cooked recipe</h3></div>
         <p class="small muted" style="margin:0">Describe what you made.</p>
         <textarea id="ra-text" rows="3" aria-label="Describe your recipe" placeholder="Chicken stir-fry: 1 lb chicken breast, 2 cups rice, a head of broccoli, 3 tbsp soy sauce. Makes 4 servings."></textarea>
-        <div class="row"><button class="btn primary" data-act="ramake"><span aria-hidden="true">✨</span> Build my recipe</button><span class="small muted aicost">1 credit</span></div>
+        <div class="row"><button class="btn primary" data-act="ramake">Build my recipe</button><span class="small muted aicost">1 credit</span></div>
         <div id="ra-out"></div>
         <details class="rbyhand asbtn"><summary class="btn sm">✋ Build it by hand</summary><div class="stack msb">
         <div class="row"><select id="r-ing" aria-label="Ingredient" style="flex:2;min-width:min(12rem,100%)"></select><input type="number" id="r-qty" min="0.25" step="0.25" value="1" inputmode="decimal" aria-label="Servings of ingredient" style="width:6rem"><button class="btn" data-act="recipeadd">Add ingredient</button></div>
@@ -4182,8 +4181,8 @@ html.sp-pro[data-vtheme="paper"] body #splash,html.sp-pro[data-vtheme="ink"] bod
           <div class="stack gsch" id="g-sch" hidden></div>
           <p class="small" id="g-eta"></p>
           <p class="small" id="g-plan"></p>
-          <label class="check dtg" for="g-daytgt"><input type="checkbox" id="g-daytgt"><span><b>Training-day and rest-day targets</b> <span class="badge pro">✨ Pro</span><br><span class="small muted">Eat about 10% more on days you train (mostly carbs) and a little less on rest days.</span></span></label>
-          <details class="g-aid asbtn"><summary class="btn sm">✨ Describe your goal</summary><div class="stack" style="gap:.6rem;margin-top:.6rem">
+          <label class="check dtg" for="g-daytgt"><input type="checkbox" id="g-daytgt"><span><b>Training-day and rest-day targets</b> <span class="badge pro">Pro</span><br><span class="small muted">Eat about 10% more on days you train (mostly carbs) and a little less on rest days.</span></span></label>
+          <details class="g-aid asbtn"><summary class="btn sm">Describe your goal</summary><div class="stack" style="gap:.6rem;margin-top:.6rem">
           <label class="f" for="g-ai">Describe your goal<textarea id="g-ai" placeholder="Lose a little weight and get stronger, 4 workouts a week"></textarea></label>
           <div class="row"><button class="btn primary" data-act="gaimake">Set my goals</button><button class="btn" data-act="gairefine">Refine my goals</button></div>
           <p class="small muted">You check it before it saves.<span class="aicost"> 1 credit each.</span></p></div></details>
@@ -4270,7 +4269,7 @@ html.sp-pro[data-vtheme="paper"] body #splash,html.sp-pro[data-vtheme="ink"] bod
   </main>
 </div>
 <button class="btn totop" id="totop" data-act="totop" aria-label="Back to top" hidden>↑</button>
-<div class="topl"><a class="setfab" id="setfab" href="#settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a><button type="button" class="setfab cobtn" data-act="coachopen" aria-label="Ask your coach" title="Coach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18.5 3.5 21l.6-4A8 8 0 1 1 7.4 19.4Z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></svg></button><button type="button" class="ambbtn ambtop" data-act="ambtog" aria-pressed="true" aria-label="Turn background music off" title="Background music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5.5l10-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></button></div>
+<p class="pgname" id="pgname" aria-hidden="true"></p><div class="topl"><a class="setfab" id="setfab" href="#settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a><button type="button" class="setfab cobtn" data-act="coachopen" aria-label="Ask your coach" title="Coach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18.5 3.5 21l.6-4A8 8 0 1 1 7.4 19.4Z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></svg></button><button type="button" class="ambbtn ambtop" data-act="ambtog" aria-pressed="true" aria-label="Turn background music off" title="Background music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5.5l10-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></button></div>
 <div class="modal" id="ap" role="dialog" aria-modal="true" aria-labelledby="ap-t" hidden><div class="mback" data-act="apclose"></div><div class="mcard apcard" id="ap-card"></div></div>
 <div class="modal" id="up" role="dialog" aria-modal="true" aria-labelledby="up-t" hidden><div class="mback" data-act="uplater"></div><div class="mcard upcard" id="up-card"></div></div>
 <div class="modal" id="fp" role="dialog" aria-modal="true" aria-labelledby="fp-t" hidden><div class="mback" data-act="fpclose"></div><div class="mcard fpcard" id="fp-card"></div></div>
@@ -5317,6 +5316,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+{v:296,name:'1.1.70',d:'Dec 25, 2026',t:'A brighter, simpler Manna',s:['Day score is new: the sun climbs an arc, and Eat, Move, Read and Water each have a button right there.','Home is shorter. The floating water card is gone, and the cards you may still want are in Settings, Look.','Drink shows one big number and a bar in place of the bottle.','Fitness, Fuel, Stats, History and Settings each open with one bright card.','Pro cards are calmer, and error messages say what went wrong and what to do.']},
 {v:295,name:'1.1.69',d:'Dec 25, 2026',t:'Home is a sticker board',s:['Water is on Home now. Tap + when you drink a glass and the toast floats up with the water.','The sun on your Day score rises as your score goes up.','New hand-drawn stickers for your plan, your week, Coach, the checklist and the closing verse. They match your theme.','The button that swaps the quick workout no longer slides off the card on small phones.']},
   {v:294,name:'1.1.68',d:'Dec 25, 2026',t:'A cleaner phone bar, clearer pop-ups, and safer checks',s:['Pop-ups now take keyboard focus when they open. Tab stays inside the pop-up, and focus goes back to the button that opened it when it closes.','When the on-screen keyboard opens, the bottom tab bar now gets out of the way. On short screens the compact bar stays fully on screen, and its buttons are easier to tap.','Inactive tab bar buttons now have names for screen readers like VoiceOver and TalkBack.','Small phones no longer cut off the bottom Faith verse buttons or push Memorize onto two lines.','One phone breakpoint (899px) is now used everywhere, so no page can pick the wrong layout.','Sliders are easier to grab on touch screens.',]},
   {v:293,name:'1.1.67',d:'Dec 25, 2026',t:'Faith on its side, and the bar clear on every phone',s:['On a phone held sideways, the Faith verse card now fits its window: the verse, the reference and all five buttons, including Memorize, sit above the bottom tab bar.','On small phones the five verse buttons stay on one row, so Memorize no longer splits onto two lines.','Phones up to 899px wide now use the phone layout, so the bottom tab bar no longer covers content on the widest phones held sideways (like iPhone 11 and XR).','The app now shows its real version again (it said 1.1.65 after the 1.1.66 update). Every page was checked at phone sizes, so nothing hides under the bottom tab bar.']},
@@ -5546,7 +5546,7 @@ var TOUR=[
  {g:'fit',v:'stats',sel:'#st-body',t:'Stats',p:'Your BMR, how much you burn a day, your BMI and your training numbers.'},
  {g:'fuel',v:'eat',sel:'#e-quick',t:'Log what you eat',p:'Type what you ate, like "2 eggs and toast", say it out loud, snap a photo or scan a barcode. Manna checks its food list first, then estimates anything it can\'t find.'},
  {g:'fuel',v:'eat',sel:'#t-targets',t:'Your goals for today',p:'A ring for calories, with protein, carbs and fat beside it, and bars for fiber, sodium and sugar. They fill as you log, and the goals come from your goal and your body.'},
- {g:'fuel',v:'drink',sel:function(){return $('#e-water')&&!$('#e-water').hidden?'#e-water':'#d-off'},t:'Drink',p:'Tap a glass each time you drink water and watch your bottle fill up.'},
+ {g:'fuel',v:'drink',sel:function(){return $('#e-water')&&!$('#e-water').hidden?'#e-water':'#d-off'},t:'Drink',p:'Tap a glass each time you drink water and watch the bar fill up.'},
  {g:'fuel',v:'meals',sel:function(){return tourId($('#m-list')&&$('#m-list').closest('.card'),'tour-mlist')||'#m-sum'},t:'Diary',p:'Everything you logged, day by day. Swipe back to see earlier days.'},
  {g:'fuel',v:'foods',sel:function(){return tourId($('#r-name')&&$('#r-name').closest('.card'),'tour-rbuild')||'#r-link'},t:'Recipes',p:'Describe a home-cooked recipe in your own words and Manna lists the ingredients and works out the numbers per serving. It saves to Your meals, ready to add in one tap.'},
  {g:'friends',v:'friends',sel:function(){return tourId($('#fr-body > .card'),'tour-fr')||'#fr-body'},t:'Friends',p:'Add friends by username, cheer each other on and share workouts.'},
@@ -5863,7 +5863,7 @@ function onbInput(e){
     if(t===o||(t.closest&&t.closest('#onb-body'))){e.preventDefault();ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='295',APPNAME='1.1.69';
+var heroLast='',APPV='296',APPNAME='1.1.70';
 /* APPV is the build number (used for update checks). APPNAME is the version people see. Builds 222 and older were the beta. */
 function vName(n){n=+n;if(String(n)===String(APPV))return APPNAME;for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].v===n&&CHANGES[i].name)return CHANGES[i].name;return n&&n<=222?'Beta '+n:String(n)}
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'||id==='veil'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
@@ -6294,7 +6294,7 @@ function mkRender(){
   var c=$('#mk-card');if(!c||!MK)return;var h;
   if(MK.phase==='busy'){var st=MKSTEPS[MK.kind];
     h='<h3 id="mk-t" class="vh-only">Creating</h3><div class="mkx"><div class="mkx-aur" aria-hidden="true"><i></i><i></i><i></i></div><div class="mkorb mkx-orb'+(MK.kind==='food'||MK.kind==='photo'?' mkx-ld':'')+'" aria-hidden="true"><i></i><u></u><em></em>'+(MK.kind==='food'||MK.kind==='photo'?'<svg class="mkx-sp" viewBox="0 0 100 100" focusable="false"><circle class="tr" cx="50" cy="50" r="46"/><circle class="arc" cx="50" cy="50" r="46"/></svg>':'')+'<b>'+MKICON[MK.kind]+'</b><s></s><s></s><s></s><s></s></div><p class="mkx-eb"><span aria-hidden="true">✦</span> Creating</p><h3 class="mkx-t">'+esc(MK.title)+'</h3><div class="mkx-pr"><div class="mkbar" id="mk-barw" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="mk-bar"></i></div><div class="mkpct" id="mk-pct" aria-hidden="true">0%</div></div><ol class="mkx-steps" aria-hidden="true">'+st.map(function(x,i){return '<li class="'+(i<MK.step?'done':i===MK.step?'on':'')+'"><span class="mkx-dot"></span>'+esc(x)+'</li>'}).join('')+'</ol><p class="mkstep vh-only" id="mk-step" role="status" aria-live="polite">'+st[MK.step]+'…</p><button class="btn sm mkx-c" data-act="mkclose">Cancel</button></div>'}
-  else if(MK.phase==='err'){h='<div class="mkres stack"><h3 id="mk-t">That didn\'t work</h3><p class="muted">'+esc(MK.msg||'Something went wrong. Try again.')+'</p><div class="row" style="justify-content:center">'+(MK.kind==='workout'&&MK.ask?'<button class="btn primary" data-act="mkagain">Try again</button>':'')+'<button class="btn" data-act="mkclose">Close</button></div></div>'}
+  else if(MK.phase==='err'){h='<div class="mkres stack"><h3 id="mk-t">That didn\'t work</h3><p class="muted">'+esc(MK.msg||'Manna couldn\'t open this shared item. Check your connection, then open the link again.')+'</p><div class="row" style="justify-content:center">'+(MK.kind==='workout'&&MK.ask?'<button class="btn primary" data-act="mkagain">Try again</button>':'')+'<button class="btn" data-act="mkclose">Close</button></div></div>'}
   else{var o=S.ai;if(!o){mkClose();return}
     h='<div class="mkres stack"><p class="eyebrow" style="margin:0">Made for you</p><h3 id="mk-t" style="margin:0">'+esc(o.name)+'</h3><div class="stack" style="gap:.3rem"><span class="small muted">Make it again as:</span><div class="seg" role="group" aria-label="Difficulty">'+['easy','mid','hard'].map(function(k){return '<button type="button" data-act="mklvl" data-k="'+k+'" aria-pressed="'+(o.lvl===k)+'"'+(o.lvl===k?' disabled':'')+'>'+AILVL[k][0]+'</button>'}).join('')+'</div><span class="small muted">Remaking uses 1 credit.</span></div><div>'+o.items.map(function(e){return '<div class="ex"><div><b>'+esc(e.name)+'</b>'+howI(e.name)+' '+exBadge(e.state)+howHtml(e.name,e.how)+'</div><span class="mono">'+esc(e.rx)+'</span></div>'}).join('')+'</div>'+muPreview(o.items)
       +'<div class="row" style="justify-content:center"><button class="btn primary" data-act="mkstart">Start now</button><button class="btn" data-act="mksave">Save workout</button></div><div class="row" style="justify-content:center"><button class="btn sm" data-act="mkagain">Make another</button><button class="btn sm" data-act="mkclose">Close</button></div></div>'}
@@ -6680,7 +6680,7 @@ var A2BR={safari:'Safari',chrome:'Chrome',firefox:'Firefox',edge:'Edge'};
 /* small drawings of the screens people will see */
 var A2SHARE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10.5H6.5A1.5 1.5 0 0 0 5 12v7.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V12a1.5 1.5 0 0 0-1.5-1.5H16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
 var A2PLUS='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8.5v7M8.5 12h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
-var A2ICON='<span class="a2app"><img src="icons/manna-icon-180.png?v=295" alt=""></span>';
+var A2ICON='<span class="a2app"><img src="icons/manna-icon-180.png?v=296" alt=""></span>';
 function a2Steps(E){
   var br=E.br,bn=A2BR[br]||'Safari',top=E.ipad||br==='chrome'||br==='edge',S2=[];
   S2.push({t:'Get the Manna app',h:'<div class="a2home"><div class="a2grid">'+'<i></i><i></i><i></i>'+A2ICON+'<i></i><i></i><i></i><i></i></div></div>',
@@ -6794,8 +6794,8 @@ function frSkel(){var c=function(n){var r='';for(var i=0;i<n;i++)r+='<div class=
     +[3,2,2].map(function(n){return '<div class="card frsk"><div class="frsk-h"><i class="frsk-av"></i><div style="flex:1"><i class="frsk-l" style="width:46%"></i><i class="frsk-s" style="width:32%"></i></div></div>'+c(n)+'</div>'}).join('')+'</div>'}
 /* ---------- Accountability groups (up to 12 people, join with a code) ---------- */
 var GR={data:null,off:false,busy:false,msg:'',ok:true,conf:null};
-var GRERR={signin:'Sign in again to use groups.',no_username:'Pick a username first.',name:'Give the group a name (up to 40 letters).',too_many_groups:'You can be in up to 5 groups. Leave one first.',bad_code:'That code didn\'t match a group. Check it and try again.',group_full:'That group is full (12 people).',not_owner:'Only the person who made the group can do that.',not_in_group:'You can only encourage people in your groups.',retry:'Something went wrong. Try again.'};
-function grAct(p,ok){GR.busy=true;GR.msg='';refresh();return p.then(function(r){GR.busy=false;if(r&&r.ok===false){GR.ok=false;GR.msg=GRERR[r.error]||'Something went wrong. Try again.'}else{GR.ok=true;GR.msg=typeof ok==='function'?ok(r):ok||''}return Promise.all([rpc('groups_list'),grLoadX()]).then(function(x){var d=x[0];if(d&&d.ok)GR.data=d;refresh();return r})}).catch(function(e){GR.busy=false;GR.ok=false;GR.msg=e&&(e.status===404)?'Groups aren\'t switched on yet.':frErr(e);refresh()})}
+var GRERR={signin:'Sign in again to use groups.',no_username:'Pick a username first.',name:'Give the group a name (up to 40 letters).',too_many_groups:'You can be in up to 5 groups. Leave one first.',bad_code:'That code didn\'t match a group. Check it and try again.',group_full:'That group is full (12 people).',not_owner:'Only the person who made the group can do that.',not_in_group:'You can only encourage people in your groups.',retry:'That didn\'t go through. Check your connection, then try once more.'};
+function grAct(p,ok){GR.busy=true;GR.msg='';refresh();return p.then(function(r){GR.busy=false;if(r&&r.ok===false){GR.ok=false;GR.msg=GRERR[r.error]||GRERR.retry}else{GR.ok=true;GR.msg=typeof ok==='function'?ok(r):ok||''}return Promise.all([rpc('groups_list'),grLoadX()]).then(function(x){var d=x[0];if(d&&d.ok)GR.data=d;refresh();return r})}).catch(function(e){GR.busy=false;GR.ok=false;GR.msg=e&&(e.status===404)?'Groups aren\'t switched on yet.':frErr(e);refresh()})}
 function grIsFriend(u){var d=FR.data||{};return (d.friends||[]).some(function(f){return f.username===u})||(d.outgoing||[]).some(function(f){return f.username===u})||(d.incoming||[]).some(function(f){return f.username===u})}
 function groupsHtml(){var h='<div class="card stack" id="fr-groups"><div class="row spread"><h3>Groups</h3></div><p class="small muted" style="margin:0">Up to 12 people. Read together, pray for each other and keep each other on track. Members see your weekly workouts and streak if you share workouts. Meals and weight stay private.</p>';
   if(GR.off){return h+'<p class="small">Groups aren\'t switched on yet. They\'ll appear here once they are.</p></div>'}
@@ -6869,7 +6869,7 @@ function grDevoHtml(g,gx,c){var pl=grPlan(gx),me=grMe(),h='<div class="grdevo st
 function grPrayHtml(g,gx,c){var ps=(gx.posts||[]).filter(function(p){return p.kind==='prayer'}).sort(function(a,b){return (a.answered-b.answered)||(Date.parse(b.at)-Date.parse(a.at))});
   return '<div class="grpray stack" style="gap:.6rem">'+grCompose('grx-pr-'+g.id,'Share a prayer request','What can the group pray for?','grprayreq',g)
     +(ps.length?'<ul class="list grposts">'+ps.map(function(p){return grPostHtml(g,p,c)}).join('')+'</ul>':'<p class="small muted" style="margin:0">No prayer requests in the last 3 weeks.</p>')+'</div>'}
-function grXAct(p,ok){GR.busy=true;refresh();return p.then(function(r){GR.busy=false;if(r&&r.ok===false){toast(GRXERR[r.error]||GRERR[r.error]||'Something went wrong. Try again.');return grLoadX().then(function(){refresh();return r})}if(ok)toast(ok,{kind:'ok'});return grLoadX().then(function(){refresh();return r})}).catch(function(e){GR.busy=false;toast(e&&e.status===404?'Group devotions aren\'t switched on yet.':frErr(e));refresh()})}
+function grXAct(p,ok){GR.busy=true;refresh();return p.then(function(r){GR.busy=false;if(r&&r.ok===false){toast(GRXERR[r.error]||GRERR[r.error]||GRERR.retry);return grLoadX().then(function(){refresh();return r})}if(ok)toast(ok,{kind:'ok'});return grLoadX().then(function(){refresh();return r})}).catch(function(e){GR.busy=false;toast(e&&e.status===404?'Group devotions aren\'t switched on yet.':frErr(e));refresh()})}
 /* Reading today's group chapter in the Bible marks it read in each group too */
 function grAutoRead(ref){var d=GRX.d,me=grMe();if(!d||!d.groups||!me)return;d.groups.forEach(function(gx){var pl=grPlan(gx);if(pl&&pl.ref===ref&&grReadBy(gx,ref).indexOf(me)<0){gx.reads=(gx.reads||[]).concat([{username:me,ref:ref,day:pl.today}]);rpc('group_read',{p_group:gx.id,p_ref:ref,p_read:true}).catch(function(){})}})}
 document.addEventListener('input',function(e){var t=e.target;if(t&&t.id&&t.id.indexOf('grx-')===0)GRX.draft[t.id]=t.value});
@@ -6877,7 +6877,7 @@ function frConfirmHtml(u,cf){if(cf==='report')return '<div class="stack frrep" s
   return '<span class="row" style="gap:.35rem"><button class="btn sm" data-act="frdo" data-u="'+esc(u)+'" data-a="'+cf+'">Yes, '+(cf==='block'?'block':'remove')+'</button><button class="btn sm" data-act="frcancel">No</button></span>'}
 function renderFriends(){
   var el=$('#fr-body');if(!el||curId!=='friends')return;var h='';if(FR.msg&&Date.now()-(FR.msgAt||0)>10000)FR.msg='';
-  if(!ACC.cfg||!ACC.cfg.accounts)h='<div class="card stack"><h3>Friends isn\'t available here</h3><p class="muted">Friends needs accounts, which aren\'t available on this copy of Manna.</p></div>';
+  if(!ACC.cfg||!ACC.cfg.accounts)h='<div class="card stack fr71"><i class="stk71 st-loaf" aria-hidden="true"></i><h3>Friends isn\'t available here</h3><p class="muted">Friends needs accounts, which aren\'t available on this copy of Manna.</p></div>';
   else if(!frOn())h='<div class="card stack"><h3>Sign in to add friends</h3><p class="muted">Friends needs an account so your friends can see what you share. Everything else in Manna works without one.</p><div class="row"><a class="btn primary" href="#settings" >Sign in or create an account</a></div></div>';
   else if(FR.handle===undefined||(FR.busy&&!FR.data&&FR.handle===undefined))h=FR.err?'<div class="note warn">'+esc(FR.err)+'</div><div class="row" style="justify-content:center"><button class="btn sm" data-act="frrefresh">Try again</button></div>':frSkel();
   else if(!FR.handle||S.frEditName){
@@ -6928,7 +6928,7 @@ function frPicSquare(file){return new Promise(function(ok,no){var img=new Image(
 function frPicSave(d){var me=FR.handle&&FR.handle.username;rpc('set_pic',{p_pic:d||''}).then(function(r){if(r&&r.ok===false)throw r;FR.pics=FR.pics||{};if(d)FR.pics[me]=d;else delete FR.pics[me];S.myPic=d||'';prefSave();toast(d?'Your friends will see your new photo.':'Photo removed.',{title:'Profile photo',icon:'📷',kind:'ok'});refresh()})
   .catch(function(){toast('Photos need a quick update on the server first. Try again soon.',{title:'Couldn\'t save photo',icon:'!',kind:'warn'})})}
 document.addEventListener('change',function(e){var t=e.target;if(!t||t.id!=='fr-picin'||!t.files||!t.files[0])return;var f=t.files[0];t.value='';if(!/^image\//.test(f.type)){toast('Pick a photo.',{kind:'warn'});return}frPicSquare(f).then(frPicSave,function(){toast('That photo couldn\'t be read. Try another.',{title:'Profile photo',icon:'!',kind:'warn'})})});
-function frAct(p,msgOk){FR.msg='';FR.err='';return p.then(function(r){if(r&&r.ok===false){FR.ok=false;FR.msg=({not_found:'No one has that username. Check the spelling.',self:'That\'s your own username.',no_username:'Pick a username first.',too_many:'You have too many requests waiting. Cancel some first.',not_friends:'You can only cheer friends.',taken:'That username is taken. Try another.',invalid:'Use 3 to 20 lowercase letters, numbers or underscores.'})[r.error]||'Something went wrong. Try again.'}else if(msgOk){FR.ok=true;FR.msg=typeof msgOk==='function'?msgOk(r):msgOk}FR.msgAt=Date.now();FR.at=0;FR.busy=false;frLoad();return r}).catch(function(e){FR.ok=false;FR.err=frErr(e);refresh()})}
+function frAct(p,msgOk){FR.msg='';FR.err='';return p.then(function(r){if(r&&r.ok===false){FR.ok=false;FR.msg=({not_found:'No one has that username. Check the spelling.',self:'That\'s your own username.',no_username:'Pick a username first.',too_many:'You have too many requests waiting. Cancel some first.',not_friends:'You can only cheer friends.',taken:'That username is taken. Try another.',invalid:'Use 3 to 20 lowercase letters, numbers or underscores.'})[r.error]||'That didn\'t save. Check your connection, then try once more.'}else if(msgOk){FR.ok=true;FR.msg=typeof msgOk==='function'?msgOk(r):msgOk}FR.msgAt=Date.now();FR.at=0;FR.busy=false;frLoad();return r}).catch(function(e){FR.ok=false;FR.err=frErr(e);refresh()})}
 /* ----- weight log ----- */
 function wlogAdd(kg){var d=new Date(),st=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(!Array.isArray(S.wlog))S.wlog=[];S.wlog=S.wlog.filter(function(x){return x&&x.d!==st});S.wlog.push({d:st,kg:Math.round(kg*10)/10});S.wlog.sort(function(a,b){return a.d<b.d?-1:1});if(S.wlog.length>400)S.wlog=S.wlog.slice(-400)}
 function wtRender(){
@@ -8376,7 +8376,7 @@ function hDayLbl(ts){var k=dk(ts),n=Date.now();if(k===dk(n))return 'Today';if(k=
 function hMin(ms){var m=Math.max(1,Math.round(ms/60000));return m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'')}
 var HLIM=40;
 function renderHistory(){
-  if(!S.hist.length){$('#hs-body').dataset.h='';$('#hs-body').innerHTML='<div class="card stack"><div class="stack hempty"><div class="sempty-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></div><h3>Your workout history starts here</h3><p class="muted v11e-p">Every workout you finish lands here with its time, sets and calories, grouped by day, so you can see how far you have come.</p><div class="v11e-ghost" aria-hidden="true"><div><i></i><span><b></b><em></em></span><small></small></div><div><i></i><span><b></b><em></em></span><small></small></div><div><i></i><span><b></b><em></em></span><small></small></div></div><div class="row"><a class="btn primary" href="#workouts" style="text-decoration:none">Find a workout</a></div></div></div>';return}
+  if(!S.hist.length){$('#hs-body').dataset.h='';$('#hs-body').innerHTML='<div class="card stack"><div class="stack hempty"><i class="stk71 st-lift" aria-hidden="true"></i><h3>Your workout history starts here</h3><p class="muted v11e-p">Every workout you finish lands here with its time, sets and calories, grouped by day, so you can see how far you have come.</p><div class="row"><a class="btn primary" href="#workouts" style="text-decoration:none">Find a workout</a></div></div></div>';return}
   var H=S.hist.slice().sort(function(a,b){return b.ts-a.ts}),ws=weekStart().getTime(),wk=H.filter(function(h){return h.ts>=ws});
   var ms=wk.reduce(function(a,h){return a+(h.ms||0)},0),vol=wk.reduce(function(a,h){return a+(h.vol||0)},0),kc=wk.reduce(function(a,h){return a+(h.kcal||0)},0);
   var h=histPeriods(H);
@@ -9005,31 +9005,30 @@ function dayScore(){
 }
 function sunSeen(){try{return JSON.parse(localStorage.getItem('manna.sunrise.v1')||'{}').d===todayStamp()}catch(e){return false}}
 function sunMark(){try{localStorage.setItem('manna.sunrise.v1',JSON.stringify({d:todayStamp()}))}catch(e){}}
-/* Water on Home: the water in the tile is your real total, and the toast floats on it */
-function renderSurf(){
-  var el=$('#t-surf');if(!el)return;
-  el.hidden=!X('water');if(el.hidden)return;
-  var n=waterN(),G=wGoalOz(),p=Math.max(0,Math.min(100,Math.round(n/G*100))),ml=wMl(),g=ml?250/29.5735:8;
-  el.style.setProperty('--lvl',p/100);
-  var h='<div class="sf-top"><h3>Water</h3><p class="sf-n"><b>'+wNum(n)+'</b> / '+wQ(G)+'</p><p class="sf-s">'+(p>=100?'Goal reached. Well done!':n>0?wQ(G-n)+' to go':'Tap when you drink a glass.')+'</p></div>'
-    +'<div class="sf-sea" aria-hidden="true"><i class="sf-toast"></i><i class="sf-w1"></i><i class="sf-w2"></i></div>'
-    +'<div class="sf-b"><button type="button" class="btn sm" data-act="wadd" data-d="'+g+'">+ '+(ml?'250 mL':'8 oz')+'</button>'+(n>0?'<button type="button" class="btn sm sf-u" data-act="wadd" data-d="-'+g+'" aria-label="Take away one glass">−</button>':'')+'</div>';
-  if(el.dataset.h!==h){el.dataset.h=h;var a=document.activeElement,k=a&&el.contains(a)&&a.getAttribute('aria-label');var f=a&&el.contains(a);el.innerHTML=h;if(f){var b=el.querySelectorAll('.sf-b button');(k&&b[1]||b[0]).focus({preventScroll:true})}}
-}
 function renderDayScore(){
   var el=$('#t-score'),vt=$('#v-today');if(!el||!vt)return;
   var d=dayScore(),C=2*Math.PI*31,off=C*(1-d.score/100),done=d.score>=100,h,wasDone=vt.classList.contains('ds-done'),seen=sunSeen();
-  h='<div class="ds-wrap"><div class="ds-ring" role="img" aria-label="Day score '+d.score+' out of 100"><svg viewBox="0 0 76 76" aria-hidden="true" focusable="false"><circle class="ds-bg" cx="38" cy="38" r="31"/><circle class="ds-fg" cx="38" cy="38" r="31" stroke-dasharray="'+C.toFixed(2)+'" stroke-dashoffset="'+(el._dsOff==null?C:el._dsOff).toFixed(2)+'"/></svg><div class="ds-num"><b>'+d.score+'</b><span>of 100</span></div></div>'
-    +'<div class="ds-info"><div class="row spread"><h3>Day score</h3>'+(done?'<span class="badge">Complete</span>':'')+'</div>'
-    +'<p class="small muted">'+(done?'You hit 100 today. Everything counted.':d.plan===3?'All 3 daily habits are done. Finish your targets to reach 100.':d.score===0?'Build your day with habits, food, and movement.':'Keep going — reach 100 for a full day.')+'</p>'
-    +'<ul class="ds-parts">'+d.parts.map(function(p){var ok=p.got>=p.max-0.01;return '<li class="'+(ok?'ok':'')+'"><i></i><span>'+esc(p.label)+'</span><b>'+esc(p.val)+'</b></li>'}).join('')+'</ul></div></div><i class="ds-sky" aria-hidden="true"></i>';
-  el.style.setProperty('--dsy',(100-d.score)+'%');renderSurf();
+  var T=targets(),tot=totals(),hid=S.hideNums,n0=function(x){return fmt(Math.round(x||0))},kc=tot.kcal||0,pt=tot.p||0,v=S.votd,read=S.readD===todayStamp();
+  var sv=null;try{sv=sessionView(0)}catch(e){}
+  var did=!!(S.sched&&S.sched[0]&&S.sched[0].st==='done')||!!wdaysSync()[new Date().toDateString()],rest=!!(S.ill||(!sv&&hasSchedule())),sw=shortW(),own=sv&&S.sched[0]&&sv.w===sv.orig&&S.sched[0].wid,mv=own&&wById(own)||sw;
+  var food=d.parts.filter(function(p){return p.k==='food'})[0],wat=d.parts.filter(function(p){return p.k==='water'})[0],eat=pt>=(T.protein||1)*.9;
+  var row=function(k,ic,ok,t,sub,pc,act){return '<li class="dr'+(ok?' ok':'')+'"><i class="dr-s" style="background-image:var(--s-'+ic+')" aria-hidden="true"></i><div class="dr-t"><b>'+t+'</b><span>'+sub+'</span>'+(pc==null?'':'<i class="dr-b" aria-hidden="true"><i style="width:'+Math.max(0,Math.min(100,Math.round(pc)))+'%"></i></i>')+'</div>'+act+'</li>'},
+    tick='<span class="dr-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500L10 17.500L19 7"/></svg><span class="vh-only">Done</span></span>';
+  var wml=wMl(),wg=wml?250/29.5735:8,ang=Math.PI*(1-(9+d.score*.82)/100),sx=(160+128*Math.cos(ang))/320*100,sy=(150-128*Math.sin(ang))/176*100;
+  h='<div class="da" role="img" aria-label="Day score '+d.score+' out of 100"><svg viewBox="0 0 320 176" aria-hidden="true" focusable="false"><path class="da-t" d="M32 150A128 128 0 0 1 288 150"/><path class="da-p" d="M32 150A128 128 0 0 1 288 150" pathLength="100" stroke-dasharray="'+d.score+' 200"/></svg><i class="da-sun" style="left:'+sx.toFixed(1)+'%;top:'+sy.toFixed(1)+'%"></i><i class="da-f"></i><div class="da-n"><b>'+d.score+'</b><span>Day score</span></div></div>'
+    +'<p class="da-m">'+(done?'A full day. Everything counted.':d.score===0?'The sun comes up as you go. Start anywhere.':d.score<50?'Good start. Pick the next easy one.':'Well past halfway. Finish what is left.')+'</p>'
+    +'<ul class="drs">'
+    +row('eat','apple',eat&&food.got>=food.max-.5,'Eat',hid?(eat?'Protein goal met':'Log what you eat'):n0(kc)+' of '+n0(T.kcal)+' kcal, '+n0(pt)+' of '+n0(T.protein)+' g protein',food.got/food.max*100,'<a class="btn sm" href="#eat" data-act="logfood">Log food</a>')
+    +row('move','dumb',did||rest,'Move',did?'Workout finished':rest?'Rest day, so this one counts':mv?esc(mv.name)+', '+mv.mins+' min':'Pick any workout',null,did||rest?tick:mv?'<button type="button" class="btn sm" data-act="wstart" data-id="'+esc(mv.id)+'">Start</button>':'<a class="btn sm" href="#workouts">Choose</a>')
+    +row('read','book',read,'Read',esc(v.ref),null,read?tick:'<a class="btn sm" href="#scripture">Open</a>')
+    +(wat?row('water','cup',wat.got>=wat.max-.01,'Water',wQ(waterN())+' of '+wQ(wGoalOz()),wat.got/wat.max*100,wat.got>=wat.max-.01?tick:'<button type="button" class="btn sm" data-act="wadd" data-d="'+wg+'" aria-label="Add '+(wml?'250 mL':'8 oz')+' of water">+ '+(wml?'250 mL':'8 oz')+'</button>'):'')
+    +'</ul>';
   if(el.dataset.h!==h){
-    el.dataset.h=h;el.innerHTML=h;var fg=el.querySelector('.ds-fg');
-    if(fg)requestAnimationFrame(function(){fg.style.strokeDashoffset=off.toFixed(2)});
-    el._dsOff=off;
-  }else{
-    var f2=el.querySelector('.ds-fg');if(f2)f2.style.strokeDashoffset=off.toFixed(2);el._dsOff=off;
+    var af=document.activeElement,ix=af&&el.contains(af)?[].indexOf.call(el.querySelectorAll('.dr'),af.closest('.dr')):-1,was=el._ds;
+    el.dataset.h=h;el.innerHTML=h;
+    if(ix>=0){var fb=el.querySelectorAll('.dr')[ix];fb=fb&&fb.querySelector('.btn');if(fb)fb.focus({preventScroll:true})}
+    if(was!=null&&was!==d.score){var pp=el.querySelector('.da-p'),su=el.querySelector('.da-sun'),a0=Math.PI*(1-(9+was*.82)/100),l1=su.style.left,t1=su.style.top;pp.setAttribute('stroke-dasharray',was+' 200');su.style.left=((160+128*Math.cos(a0))/3.2)+'%';su.style.top=((150-128*Math.sin(a0))/1.76)+'%';void el.offsetWidth;pp.setAttribute('stroke-dasharray',d.score+' 200');su.style.left=l1;su.style.top=t1}
+    el._ds=d.score;
   }
   /* peak-end: the sunrise plays the first time you reach 100 today; after that it stays up calmly */
   if(done){var first=vt.classList.contains('ds-first')||!seen;if(first)sunMark();vt.classList.add('ds-done');vt.classList.toggle('ds-first',first)}
@@ -9118,7 +9117,7 @@ function renderExtras(){
     ew.hidden=!X('water');var doff=$('#d-off');if(doff)doff.hidden=X('water');
     if(X('water')){
       var G=wGoalOz(),p=Math.min(100,Math.round(wn/G*100));
-      var wb=$('#e-water-body'),wh='<div class="row spread wtop"><div class="stack" style="gap:.3rem"><h3 style="margin:0">💧 Water</h3><span class="wpct"><b>'+p+'%</b> of your goal</span><span class="small muted">'+(wn>=G?'Goal reached. Well done!':wQ(G-wn)+' to go')+'</span></div>'+(S.wedit?'<span class="row"><label class="f small muted" for="wo-set" style="flex-direction:row;align-items:center;gap:.4rem">Total '+wU()+'<input type="number" id="wo-set" min="0" step="1" inputmode="decimal" value="'+wNum(wn).replace(/,/g,'')+'" style="width:5.5rem"></label><button class="btn sm primary" data-act="wtsave">Save</button><button class="btn sm" data-act="wtotal">Cancel</button></span>':'<button type="button" class="wbtl'+(p>=100?' full':'')+'" data-act="wtotal" aria-label="Water bottle: '+wQ(wn)+' of '+wQ(G)+'. Tap to edit"><span class="wcap"></span><span class="wneck"></span><span class="wbody"><span class="wliq" style="height:'+(WPREV==null?p:WPREV)+'%"></span><span class="wtick" style="bottom:25%"></span><span class="wtick" style="bottom:50%"></span><span class="wtick" style="bottom:75%"></span></span><span class="wlab"><b>'+wNum(wn)+'</b> / '+wQ(G)+(p>=100?' 🎉':'')+'</span></button>')+'</div><p class="small muted'+(wn>0?'':' a05-w0')+'">'+(wn>0?(function(g){return g+(g===1?' glass':' glasses')})(Math.round(wn/wGlass()*10)/10)+' so far.':'No water logged yet today. Tap a glass below each time you drink.')+'</p><div class="chips">'+(wMl()?[[250,'+250 mL glass'],[330,'+330 mL can'],[500,'+500 mL bottle'],[750,'+750 mL bottle'],[-250,'−250 mL']].map(function(x){return '<button class="chip" data-act="wadd" data-d="'+(Math.round(x[0]/29.5735*100)/100)+'"'+(x[0]<0?' aria-label="Take away 250 mL"':'')+'>'+x[1]+'</button>'}).join(''):'<button class="chip" data-act="wadd" data-d="8">+8 oz glass</button><button class="chip" data-act="wadd" data-d="12">+12 oz can</button><button class="chip" data-act="wadd" data-d="16">+16 oz bottle</button><button class="chip" data-act="wadd" data-d="20">+20 oz bottle</button><button class="chip" data-act="wadd" data-d="-8" aria-label="Take away 8 oz">−8 oz</button>')+'</div>';
+      var wb=$('#e-water-body'),wh='<div class="row spread wtop"><div class="stack" style="gap:.3rem"><h3 style="margin:0">Water</h3><span class="wbig"><b>'+wNum(wn)+'</b> of '+wQ(G)+'</span><span class="wbar" role="img" aria-label="'+p+'% of your goal"><i style="width:'+Math.min(100,p)+'%"></i></span><span class="small muted">'+(wn>=G?'Goal reached. Well done!':wQ(G-wn)+' to go')+'</span></div>'+(S.wedit?'<span class="row"><label class="f small muted" for="wo-set" style="flex-direction:row;align-items:center;gap:.4rem">Total '+wU()+'<input type="number" id="wo-set" min="0" step="1" inputmode="decimal" value="'+wNum(wn).replace(/,/g,'')+'" style="width:5.5rem"></label><button class="btn sm primary" data-act="wtsave">Save</button><button class="btn sm" data-act="wtotal">Cancel</button></span>':'<button type="button" class="btn sm" data-act="wtotal" aria-label="Edit the total: '+wQ(wn)+' of '+wQ(G)+'">Edit total</button>')+'</div><p class="small muted'+(wn>0?'':' a05-w0')+'">'+(wn>0?(function(g){return g+(g===1?' glass':' glasses')})(Math.round(wn/wGlass()*10)/10)+' so far.':'No water logged yet today. Tap a glass below each time you drink.')+'</p><div class="chips">'+(wMl()?[[250,'+250 mL glass'],[330,'+330 mL can'],[500,'+500 mL bottle'],[750,'+750 mL bottle'],[-250,'−250 mL']].map(function(x){return '<button class="chip" data-act="wadd" data-d="'+(Math.round(x[0]/29.5735*100)/100)+'"'+(x[0]<0?' aria-label="Take away 250 mL"':'')+'>'+x[1]+'</button>'}).join(''):'<button class="chip" data-act="wadd" data-d="8">+8 oz glass</button><button class="chip" data-act="wadd" data-d="12">+12 oz can</button><button class="chip" data-act="wadd" data-d="16">+16 oz bottle</button><button class="chip" data-act="wadd" data-d="20">+20 oz bottle</button><button class="chip" data-act="wadd" data-d="-8" aria-label="Take away 8 oz">−8 oz</button>')+'</div>';
       if(wb.dataset.h!==wh){wb.dataset.h=wh;wb.innerHTML=wh;var lq=wb.querySelector('.wliq');if(lq&&WPREV!==p){void lq.offsetHeight;requestAnimationFrame(function(){lq.style.height=p+'%'})}}WPREV=p;
     }
   }
@@ -9148,6 +9147,7 @@ function renderOrder(){
   if(S.style==='cartoon'){S.style='calm';S.homeV=0}
   if(S.homeV>=179&&S.homeV<269){S.homeV=269;if(S.tord.join()==='actions,refl,week,energy,plan,streak,macros,check,strip')S.tord=TORD0.slice()}
   if(!S.homeV||S.homeV<179){S.homeV=269;if(S.style!=='cartoon'){var nw=TORD0.slice();S.tord=nw.concat(S.tord.filter(function(k){return nw.indexOf(k)<0}))}}
+  if(!(S.homeV>=296)){S.homeV=296;S.thide=S.thide||{};['actions','plan','streak'].concat(S.cl.items.length?[]:['check']).forEach(function(k){S.thide[k]=true})}
   var ord=S.tord.filter(function(k){return TW.some(function(t){return t[0]===k})});TW.forEach(function(t){if(ord.indexOf(t[0])<0)ord.push(t[0])});S.tord=ord;
   /* Heads-up always sits right before Today's plan, and cannot be moved or hidden: it has to reach you */
   var dom=[];ord.forEach(function(k){if(k==='plan')dom.push('tf');dom.push(k)});if(S.thide&&S.thide.tf)delete S.thide.tf;
@@ -9413,7 +9413,7 @@ var ACT={
   wtotal:function(){S.wedit=!S.wedit;if(S.wedit)setTimeout(function(){var e=$('#wo-set');if(e){e.focus();e.select()}},50)},
   wtsave:function(){var e=$('#wo-set'),v=e?parseFloat(e.value):NaN,ml=wMl();if(ml)v=v/29.5735;if(!isFinite(v)||v<0){toast(ml?'Enter a total in mL, 0 or more.':'Enter a total in oz, 0 or more.');return}if(v>676.3){toast(ml?'Enter a total of 20,000 mL or less.':'Enter a total of 676 oz or less.',{kind:'warn'});return}S.water={d:todayStamp(),n:Math.round(v*100)/100};S.wedit=false},
   tedit:function(){S.tedit=!S.tedit},
-  treset:function(){S.tord=TORD0.slice();S.thide={};S.hsLast=''},
+  treset:function(){S.tord=TORD0.slice();S.thide={actions:true,plan:true,streak:true};S.hsLast=''},
   thide:function(b){S.thide[b.dataset.id]=!S.thide[b.dataset.id];S.hsLast=b.dataset.id},
   tmove:function(b){var o=S.tord,i=o.indexOf(b.dataset.id),j=i+(+b.dataset.d);if(i<0||j<0||j>=o.length)return;var t=o[i];o[i]=o[j];o[j]=t;S.hsLast=b.dataset.id},
   xall:function(b){XP.forEach(function(x){S.xp[x[0]]=b.dataset.k==='on'})},
@@ -10085,7 +10085,7 @@ function authErr(e){
   if(m.indexOf('already registered')>-1||m.indexOf('already been registered')>-1||(e&&e.code==='user_already_exists'))return 'An account with that email already exists. Sign in instead.';
   if(m.indexOf('password')>-1&&m.indexOf('least')>-1)return 'Use a longer password, at least 8 characters.';
   if(e&&e.status===429)return 'Too many tries. Wait a minute and try again.';
-  return e&&e.msg?String(e.msg).slice(0,160):'Something went wrong. Try again.';
+  return e&&e.msg?String(e.msg).slice(0,160):'Manna couldn\'t reach the server. Check your connection, then try once more.';
 }
 function accSay(msg,err){ACC.msg=msg||'';ACC.err=err==='out'?'out':!!err;ACC.busy=false;refresh()}
 function accFields(){var ob=$('#onb'),inOb=ob&&!ob.hidden&&$('#ob-email'),e=inOb?$('#ob-email'):$('#ac-email'),p=inOb?$('#ob-pass'):$('#ac-pass');return {email:e?e.value.trim():'',pass:p?p.value:''}}
@@ -16878,35 +16878,94 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-plan 
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-plan .pst:nth-of-type(4) .pn{background-image:var(--s-book)!important}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-plan .pst.ok .pn::after{content:"\2713";position:absolute;right:-3px;bottom:-3px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:700 12px/1 var(--f-body);background:var(--accent);color:var(--accent-ink)}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-plan .qwpair{display:flex!important;width:100%;max-width:100%;min-width:0}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-plan .qwpair .qwgo{min-width:0!important;flex:0 1 auto!important;max-width:calc(100% - 50px)!important}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-plan .qwpair .qwn{flex:none!important}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-plan .pst .pb{min-width:0;grid-template-columns:minmax(0,1fr)}
-/* day score: the sun rises behind the hill as the score goes up */
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main #t-score.card{position:relative;overflow:hidden;padding-bottom:4.6rem!important}
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .ds-wrap{position:relative;z-index:1}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .ds-num b{font-family:var(--f-body)!important;font-weight:700}
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .ds-sky{position:absolute;inset:auto 0 0 0;height:104px;overflow:hidden;pointer-events:none}
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .ds-sky::before{content:"";position:absolute;right:26px;bottom:20px;width:76px;height:76px;background:var(--s-sun) center/contain no-repeat;transform:translateY(calc(var(--dsy,100%)*.5));transition:transform .9s cubic-bezier(.2,.8,.2,1)}
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .ds-sky::after{content:"";position:absolute;inset:auto 0 0 0;height:58px;background:var(--s-scene) center bottom/max(100%,560px) auto no-repeat}
-/* water */
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main #t-surf.card{position:relative;overflow:hidden;min-height:216px;padding:1.15rem!important;background:color-mix(in srgb,var(--sky) 45%,#C4E5FF)!important;color:var(--k)!important;isolation:isolate}
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main #t-surf.card[hidden]{display:none!important}
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-surf :is(h3,p,b){color:var(--k)!important;margin:0}
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-surf .sf-n{font:600 1rem/1.2 var(--f-body);margin-top:.3rem}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-surf .sf-n b{font-size:2.1rem;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-surf .sf-s{font-size:.9rem;font-weight:500;margin-top:.1rem}
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-surf .sf-b{position:absolute;left:1.15rem;bottom:1rem;display:flex;gap:.5rem;z-index:2}
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-today #t-surf .sf-b .btn{background:var(--k)!important;color:#fff!important;min-height:44px;padding:0 1.15rem!important}
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-today #t-surf .sf-b .sf-u{background:#fff!important;color:var(--k)!important;min-width:44px;padding:0!important;justify-content:center}
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-surf .sf-sea{--sea:color-mix(in srgb,var(--sky) 34%,#3C9BEA);position:absolute;inset:0;z-index:-1;transform:translateY(calc(68% - var(--lvl,0)*46%));transition:transform .9s cubic-bezier(.3,1.3,.5,1)}
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-surf .sf-w1,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-surf .sf-w2{position:absolute;left:-120px;right:-120px;top:0;bottom:-120px;background:var(--sea);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='600'%3E%3Cpath d='M0 12Q30 -8 60 12T120 12V600H0Z'/%3E%3C/svg%3E") 0 0/120px 600px repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='600'%3E%3Cpath d='M0 12Q30 -8 60 12T120 12V600H0Z'/%3E%3C/svg%3E") 0 0/120px 600px repeat-x}
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-surf .sf-w1{top:-8px;opacity:.45}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-surf .sf-w2{top:6px;left:-180px}
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-surf .sf-toast{position:absolute;right:26px;top:-84px;width:112px;height:112px;background:var(--s-loaf) center/contain no-repeat;transform:rotate(6deg);transform-origin:50% 90%}
 /* closing verse: a dove above the words */
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-today .verse-strip::before{content:"";display:block;width:76px;height:76px;margin:0 auto .2rem;background:var(--s-dove) center/contain no-repeat}
-@media (min-width:900px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-surf .sf-toast{right:12%}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .ds-sky::before{bottom:34px}}
-@media (max-width:360px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-surf .sf-toast{width:84px;height:84px;top:-62px;right:12px}}
-@media (prefers-reduced-motion:no-preference){
-html:not(.rm):not(.lite) #t-surf .sf-w1{animation:sf-w 7s linear infinite}html:not(.rm):not(.lite) #t-surf .sf-w2{animation:sf-w 4.6s linear infinite reverse}
-html:not(.rm):not(.lite) #t-surf .sf-toast{animation:sf-bob 3.4s ease-in-out infinite}
-@keyframes sf-w{to{transform:translateX(120px)}}@keyframes sf-bob{0%,100%{transform:translateY(0) rotate(7deg)}50%{transform:translateY(5px) rotate(-5deg)}}}
-@media (prefers-reduced-motion:reduce){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-surf .sf-sea,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .ds-sky::before{transition:none}}
 </style>
+<style id="v1170">/* ===== 1.1.70: cream paper, one bright scene on each page, and a day score you can use ===== */
+/* Paper is really paper now: cream page, white cards, soft cream inside them */
+html[data-vtheme="paper"]:root{--bg:#FAF4E6;--tile:#FFFEFA;--surface:#FFFEFA;--in:#F6EFDF;--field:#F6EFDF;--glass:#FFFEFA;--line:#E9DFC9;--muted:#5D564A;--paper:#FFFEFA;--paper-line:#E9DFC9;--paper-muted:#5D564A;--sky:#BFE0FA}
+/* day score */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main #t-score.card{padding:0 0 .5rem!important;overflow:hidden;gap:0!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .da{position:relative;overflow:hidden;background:color-mix(in srgb,var(--pnk) 42%,#FFF3E2);color:var(--k)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .da svg{display:block;width:100%;max-height:260px;margin:14px auto 0}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .da path{fill:none;stroke-width:9;stroke-linecap:round}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .da-t{stroke:color-mix(in srgb,var(--k) 14%,transparent);stroke-dasharray:1 5.300;stroke-width:5!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .da .da-p{stroke:var(--k);transition:stroke-dasharray .9s cubic-bezier(.2,.8,.2,1)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .da-sun{position:absolute;width:74px;height:74px;margin:-30px 0 0 -37px;background:var(--s-sun) center/contain no-repeat;transition:left .9s cubic-bezier(.2,.8,.2,1),top .9s cubic-bezier(.2,.8,.2,1)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .da-f{position:absolute;inset:auto 0 0 0;height:56px;background:var(--s-scene) center bottom/max(100%,560px) auto no-repeat}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .da-n{position:absolute;left:0;right:0;bottom:62px;display:grid;justify-items:center;text-align:center;color:var(--k)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .da-n b{font:700 4.250rem/.9 var(--f-body);letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--k)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .da-n span{font:600 1rem/1.2 var(--f-body);margin-top:.35rem;color:var(--k)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .da-m{margin:0;padding:1rem 1.15rem .35rem;font:600 1.08rem/1.3 var(--f-body);color:var(--ink)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .drs{list-style:none;margin:0;padding:0 1.15rem}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .dr{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:.75rem;align-items:center;padding:.8rem 0}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .dr+.dr{border-top:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .dr-s{width:48px;height:48px;margin-left:-4px;background:center/contain no-repeat}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .dr-t{display:grid;gap:.15rem}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .dr-t b{font:600 1.08rem/1.2 var(--f-body);color:var(--ink)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .dr-t>span{font:500 .92rem/1.3 var(--f-body);color:var(--muted);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .dr-b{display:block;height:6px;border-radius:99px;margin-top:.3rem;background:color-mix(in srgb,var(--ink) 11%,transparent);overflow:hidden}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .dr-b i{display:block;height:100%;border-radius:99px;background:var(--x50b)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .dr .btn{min-height:44px;min-width:84px;justify-content:center;text-align:center;padding:0 1rem!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .dr-ok{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--x50b);color:var(--x50bi)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .dr-ok svg{width:22px;height:22px}
+/* the page name sits in the empty corner beside the round buttons */
+.pgname{display:none}
+@media (max-width:899px){html:not(.toon) .pgname:not(:empty){display:block;position:absolute;left:20px;top:calc(env(safe-area-inset-top,0px) + 12px);margin:0;font:700 1.9rem/44px var(--f-body);letter-spacing:-.025em;color:var(--ink);z-index:41}}
+/* Fitness opens with the toast lifting */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main #w-streak.card{background:var(--org)!important;color:var(--k)!important;overflow:hidden}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #w-streak :is(b,span,p,.small,.muted){color:var(--k)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #w-streak .stk-fl{width:124px!important;height:112px!important;min-width:124px;margin:-6px -2px -4px -10px;background-image:var(--s-lift)!important;filter:none!important;opacity:1!important}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #w-streak .stk-fl svg{display:none}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #w-streak .stk-d i{background:color-mix(in srgb,var(--k) 14%,transparent)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #w-streak .stk-d.on i{background:var(--k)!important;color:var(--org)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #w-streak .linkbtn{background:var(--k)!important;color:#fff!important;border-radius:99px!important;padding:0 1rem!important;min-height:44px;margin-top:.5rem;text-decoration:none!important}
+/* Fuel opens with the toast cooking, and the box you came to use */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main #e-quick.card{position:relative;background:var(--sun)!important;color:var(--k)!important;padding-top:1.4rem!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #e-quick>h3{color:var(--k)!important;font-size:1.65rem!important;line-height:1.1!important;max-width:9em;min-height:84px;display:flex;align-items:center}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #e-quick::after{content:""!important;display:block!important;position:absolute!important;inset:2px 10px auto auto!important;width:122px!important;height:122px!important;background:var(--s-cook) center/contain no-repeat!important;pointer-events:none}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #e-quick #l-text{background:#fff!important;color:#15161A!important;border-color:transparent!important;min-height:50px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #e-quick #l-text::placeholder{color:#5D564A!important;opacity:1}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #e-quick>.row .btn{background:color-mix(in srgb,#fff 62%,var(--sun))!important;color:var(--k)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #e-quick .btn.primary{background:var(--k)!important;color:#fff!important;min-height:50px}
+/* quieter type: no tiny spaced capitals */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) :is(.eyebrow,.tw-eye,.vs-eye,.dv-eye,.caps){letter-spacing:0!important;text-transform:none!important;font-weight:600!important;font-size:.95rem!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .vh .eyebrow{display:none!important}
+@media (prefers-reduced-motion:reduce){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .da .da-p,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .da-sun{transition:none}}
+</style>
+<style id="v1170b">/* ===== 1.1.70: the plain screens get one bright card each ===== */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .whid{display:none!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .stk71{display:block;width:132px;height:124px;margin:0 auto;background:center/contain no-repeat}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .st-lift{background-image:var(--s-lift)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .st-loaf{background-image:var(--s-loaf)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main #e-water.card{background:var(--sky)!important;color:var(--k)!important;border-color:transparent!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #e-water :is(h3,p,span,b,label){color:var(--k)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #e-water-body>.wtop{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;align-items:flex-start!important;flex-wrap:nowrap}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #e-water-body>.wtop>.stack{flex:1;min-width:0}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #e-water .wbig{font:600 1.1rem/1.2 var(--f-body)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #e-water .wbig b{font:700 3.6rem/1 var(--f-body);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #e-water .wbar{display:block;height:12px;border-radius:99px;background:color-mix(in srgb,var(--k) 16%,transparent);overflow:hidden;margin:.3rem 0}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #e-water .wbar i{display:block;height:100%;border-radius:99px;background:var(--k);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #e-water .btn,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #e-water .chip{background:#fff!important;color:#15161A!important;border-color:transparent!important;min-height:44px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #e-water input{background:#fff!important;color:#15161A!important;border-color:transparent!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main #st-today.card{background:var(--pnk)!important;color:var(--k)!important;border-color:transparent!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #st-today>:is(h3,p,.small,.muted),html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #st-today>.row :is(h3,p,.small,.muted),html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #st-today .sh :is(h3,p){color:var(--k)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main #hs-body .card:has(.hempty){background:var(--org)!important;color:var(--k)!important;border-color:transparent!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #hs-body .hempty{background:none!important;border:0!important;text-align:center}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #hs-body .hempty :is(h3,p){color:var(--k)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .fr71{background:var(--sky)!important;color:var(--k)!important;text-align:center}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .fr71 :is(h3,p){color:var(--k)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main #gs-set.card{background:var(--sun)!important;color:var(--k)!important;border-color:transparent!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #gs-set>.sh :is(h3,p){color:var(--k)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #gs-set .gs-tile{background:#fff!important;color:#15161A!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #gs-set .gs-tile :is(b,small){color:#15161A!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .prolock::before,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .v39lockb::before,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .badge.pro::before,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .v39card::before,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .v39gift::before{display:none!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .prolock{background:color-mix(in srgb,var(--sun) 30%,var(--surface))!important;border:0!important;color:var(--ink)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .v39lockb{background:var(--surface)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 0 0 1px var(--line)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .v39lock-i{background:var(--sun)!important;color:var(--k)!important}
+</style>
+<script id="v1170js">
+/* 1.1.70: the section name on phones, in the corner beside the round buttons */
+(function(){var G={workouts:'Fitness',schedule:'Fitness',history:'Fitness',stats:'Fitness',eat:'Fuel',drink:'Fuel',meals:'Fuel',foods:'Fuel',scripture:'Faith'};
+function set(){var e=document.getElementById('pgname');if(e)e.textContent=G[location.hash.slice(1).split(/[/?]/)[0]]||''}
+addEventListener('hashchange',set);set()})();
+</script>
 <script id="v1168js">
 /* 1.1.68: pop-ups take keyboard focus when they open, keep Tab inside, and give focus back when they close.
    The food pop-up already did this for itself; this does it for every pop-up, including ones added later. */
@@ -17038,18 +17097,26 @@ function draw(c){var k=c[0],a=c[2],b=c[3],f=c[4],l=c[5],fo=c[6]||a,fi=c[7]||b,W=
 /* toast */
 var B='M30 54C16 47 17 22 39 21C48 12 74 12 82 21C104 22 105 47 91 54V88Q91 96 83 96H38Q30 96 30 88Z',C='M38 53C27 46 29 30 43 30C52 22 70 22 78 30C92 30 94 46 83 53V84Q83 88 79 88H42Q38 88 38 84Z',
 L='M31 66L15 49M90 66L106 49M47 96V106M74 96V106',S='M35 109Q35 101 43 101H50V109ZM71 109V101H78Q86 101 86 109Z',cr=mix('#E9A03B',a,.12),cm='#FFE6B3';
-var loaf=st(p(B)+p(L)+p(S)+'<circle cx="15" cy="48" r="5"/><circle cx="106" cy="48" r="5"/>',
-p(L,'stroke-width="6"')+p(S,'fill="'+a+'" stroke-width="3.5"')+'<g fill="'+a+'" stroke-width="3.5"><circle cx="15" cy="48" r="5.5"/><circle cx="106" cy="48" r="5.5"/></g>'
-+p(B,'fill="'+mix(cr,k,.22)+'" stroke="none"')+clip('b',B,'<g transform="translate(-5 -4)">'+p(B,'fill="'+cr+'"')+'</g>')
+var body=p(B,'fill="'+mix(cr,k,.22)+'" stroke="none"')+clip('b',B,'<g transform="translate(-5 -4)">'+p(B,'fill="'+cr+'"')+'</g>')
 +p(C,'fill="'+mix(cm,cr,.45)+'" stroke="none"')+clip('c',C,'<g transform="translate(-3 -3)">'+p(C,'fill="'+cm+'"')+'</g>')
 +'<g fill="'+mix(cm,cr,.4)+'" stroke="none"><ellipse cx="48" cy="38" rx="3" ry="2"/><ellipse cx="70" cy="35" rx="2.2" ry="1.6"/><ellipse cx="76" cy="44" rx="2.6" ry="1.8"/><ellipse cx="47" cy="80" rx="2.4" ry="1.7"/><ellipse cx="72" cy="80" rx="3" ry="2"/></g>'
 +p('M29 36Q31 27 40 26','stroke="'+W+'" stroke-width="3.5" opacity=".75"')+p(B)
 +'<g stroke="none"><circle cx="50" cy="55" r="5" fill="'+k+'"/><circle cx="71" cy="55" r="5" fill="'+k+'"/><circle cx="51.8" cy="53.2" r="1.7" fill="'+W+'"/><circle cx="72.8" cy="53.2" r="1.7" fill="'+W+'"/></g>'
-+p('M52.5 65Q60.5 74 68.500 65')+'<g fill="#FF8DB8" stroke="none"><ellipse cx="42.500" cy="65" rx="4.600" ry="3.300"/><ellipse cx="78.500" cy="65" rx="4.600" ry="3.300"/></g>',k);
++p('M52.5 65Q60.5 74 68.500 65')+'<g fill="#FF8DB8" stroke="none"><ellipse cx="42.500" cy="65" rx="4.600" ry="3.300"/><ellipse cx="78.500" cy="65" rx="4.600" ry="3.300"/></g>';
+var loaf=st(p(B)+p(L)+p(S)+'<circle cx="15" cy="48" r="5"/><circle cx="106" cy="48" r="5"/>',
+p(L,'stroke-width="6"')+p(S,'fill="'+a+'" stroke-width="3.5"')+'<g fill="'+a+'" stroke-width="3.5"><circle cx="15" cy="48" r="5.5"/><circle cx="106" cy="48" r="5.5"/></g>'
++body,k);
+var ft=p(S,'fill="'+a+'" stroke-width="3.5"'),hand=function(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="5.5" fill="'+a+'" stroke-width="3.5"/>'},
+gl='<g transform="translate(12 27) scale(.8)">',AL='M31 62L10 27M90 62L110 27',BR='M-8 24H128',
+pls=function(q){return '<rect x="-8" y="0" width="11" height="48" rx="5"'+q+'/><rect x="117" y="0" width="11" height="48" rx="5"'+q+'/><rect x="4" y="8" width="8" height="32" rx="4"'+q+'/><rect x="108" y="8" width="8" height="32" rx="4"'+q+'/>'},
+lift=st(gl+p(BR)+pls('')+p(B)+p(AL)+p('M47 96V106M74 96V106')+p(S)+'</g>',gl+p(BR,'stroke-width="9"')+p(BR,'stroke="#C9D1D9" stroke-width="3"')+pls(' fill="'+b+'"')+p(AL+'M47 96V106M74 96V106','stroke-width="6"')+ft+body+hand(10,27)+hand(110,27)+'</g>',k),
+gc='<g transform="translate(14 29) scale(.76)">',HT='M36 15C18 14 20 -12 40 -9C46 -27 74 -27 80 -9C99 -12 101 14 84 15V27H36Z',FK='M112 62V12M103 -10V4Q103 13 112 13Q121 13 121 4V-10M112 -10V8',
+cook=st(gc+p(B)+p('M31 66L15 49M90 66L111 49M47 96V106M74 96V106')+p(S)+p(HT)+p(FK)+'</g>',gc+p(FK,'stroke-width="9"')+p(FK,'stroke="#E6EBF0" stroke-width="3.5"')+p('M31 66L15 49M90 66L111 49M47 96V106M74 96V106','stroke-width="6"')+ft+body+hand(15,48)+hand(112,48)+p(HT,'fill="#fff"')+p('M37 16H83M52 14V4M68 14V4','stroke-width="3"')+'</g>',k);
 /* dumbbell */
 var R=function(x,y,w,h,r,q){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'"'+(q||'')+'/>'},
 pl=function(x,y,w,h,r,z){return R(x,y,w,h,r,' fill="'+z+'" stroke="none"')+R(x+w*.62,y,w*.38,h,r*.6,' fill="'+mix(z,k,.3)+'" stroke="none"')+p('M'+(x+w*.33)+' '+(y+9)+'V'+(y+h*.46),'stroke="'+mix(z,W,.7)+'" stroke-width="3"')+R(x,y,w,h,r)},
 g='<g transform="rotate(-24 60 60)">',
+CU='M34 26H86L80 98Q79 104 73 104H47Q41 104 40 98Z',cup=st(p(CU),p(CU,'fill="#fff"')+p('M38 50H82L78 96Q77 100 73 100H47Q43 100 42 96Z','fill="#8CC8F5" stroke="none"')+p('M46 60L48 88','stroke="#fff" stroke-width="5"')+p(CU),k),
 dumb=st(g+R(14,43,13,34,5)+R(27,31,17,58,6)+R(76,31,17,58,6)+R(93,43,13,34,5)+R(43,53,34,14,2)+'</g>',
 g+R(43,53.5,34,13,1,' fill="#E6EBF0" stroke="none"')+R(43,61,34,5.5,0,' fill="#B4BEC8" stroke="none"')+R(43,53.5,34,13,1)+p('M54 54V66M60 54V66M66 54V66','stroke-width="2" opacity=".45"')
 +pl(14,43,13,34,5,b)+pl(93,43,13,34,5,b)+pl(27,31,17,58,6,a)+pl(76,31,17,58,6,a)+'</g>',k);
@@ -17068,7 +17135,7 @@ var K='M16 32Q40 22 60 36Q80 22 104 32V92Q80 82 60 96Q40 82 16 92Z',
 book=st(p(K),p(K,'fill="'+mix(c[1],W,.55)+'"')+p('M60 36V96')+p('M27 48Q40 44 50 51M27 60Q40 56 50 63M27 72Q40 68 50 75','stroke-width="3"')+p('M82 46V74M74 55H90','stroke="'+a+'" stroke-width="6"'),k);
 /* sun */
 var Q='',i;for(i=0;i<10;i++)Q+='<path d="M60 6L70 26H50Z" transform="rotate('+i*36+' 60 60)"/>';
-var sun=st(Q+'<circle cx="60" cy="60" r="34"/>','<g fill="'+a+'">'+Q+'</g><circle cx="60" cy="60" r="33" fill="'+b+'"/>'+p('M42 54Q46 40 58 37','stroke="'+W+'" stroke-width="5"'),k);
+var sun=st(Q+'<circle cx="60" cy="60" r="34"/>','<g fill="#FF8A1F">'+Q+'</g><circle cx="60" cy="60" r="33" fill="'+b+'"/>'+p('M42 54Q46 40 58 37','stroke="'+W+'" stroke-width="5"'),k);
 /* 1.1.69: clipboard, calendar, whistle, pencil, dove */
 var box=function(x,y,w,h,r,q){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'"'+(q||'')+'/>'},
 paper=mix(c[1],W,.6),
@@ -17082,7 +17149,7 @@ PN='M24 96L30 72L80 22Q87 15 95 23L98 26Q106 34 99 41L49 91Z',
 pen=st(p(PN),p(PN,'fill="'+b+'"')+p('M24 96L30 72L49 91Z','fill="#FFE6B3"')+p('M24 96L27 85L35 93Z','fill="'+k+'"')+p('M70 32L89 51L99 41Q106 34 98 26L95 23Q87 15 80 22Z','fill="#FF8DB8"')+p('M40 70L72 38','stroke="'+W+'" stroke-width="4" opacity=".8"'),k),
 DV='M12 58L28 52Q32 38 46 40Q54 42 58 52Q62 26 92 14Q96 40 84 56Q98 58 110 74Q92 78 82 76Q70 94 48 90Q28 86 26 64Z',
 dove=st(p(DV)+p('M50 92Q44 100 34 104M40 98L32 94'),p(DV,'fill="'+W+'"')+p('M58 52Q60 68 74 70Q84 66 84 56','stroke-width="3.5"')+p('M68 46Q72 32 84 26M75 53Q82 44 87 36','stroke-width="3" opacity=".4"')+'<circle cx="38" cy="52" r="3.4" fill="'+k+'" stroke="none"/>'+p('M12 58L28 52L26 63Z','fill="'+b+'"')+p('M20 62Q16 78 24 90','stroke="'+l+'" stroke-width="4"')+p('M18 72Q8 70 6 78Q14 82 19 76ZM22 84Q32 78 36 85Q30 92 23 88Z','fill="'+l+'" stroke-width="3"'),k);
-return {loaf:loaf,dumb:dumb,apple:apple,flame:flame,book:book,sun:sun,board:board,cal:cal,whis:whis,pen:pen,dove:dove}}
+return {loaf:loaf,cup:cup,lift:lift,cook:cook,dumb:dumb,apple:apple,flame:flame,book:book,sun:sun,board:board,cal:cal,whis:whis,pen:pen,dove:dove}}
 var R0=document.documentElement,last='';
 function set(){var id=R0.getAttribute('data-vtheme')||'paper';if(id===last)return;var c=T[id]||T.paper,s=draw(c),z=R0.style;last=id;
 z.setProperty('--x50d',c[0]);z.setProperty('--x50l',c[1]);for(var n in s){z.setProperty('--x50-'+n,s[n]);z.setProperty('--s-'+n,s[n])}
