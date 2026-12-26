@@ -1637,6 +1637,7 @@ html.gfx-med:not(#_):not(#_) :is(.tabs,#subnav,.topl){-webkit-backdrop-filter:bl
    Classic font everywhere, soft white cards on cream, the old Faith card, the old dark workout, a proper countdown. */
 :root{--f-body:'Jost','Avenir Next','Segoe UI',system-ui,sans-serif;--f-ui:var(--f-body);--f-display:var(--f-body);--f-mono:var(--f-body);--f-verse:'Cormorant Garamond','Iowan Old Style',Georgia,serif;--f-serif:var(--f-verse);
   --pane:color-mix(in srgb,var(--ink) 6%,var(--bg));--t12:.8125rem;--t14:.9375rem;--t16:1.0625rem;--t18:1.1875rem}
+html:not([data-vtheme=paper]):root{--fill:color-mix(in srgb,var(--ink) 13%,var(--bg));--fill2:color-mix(in srgb,var(--ink) 22%,var(--bg))}
 html[data-vtheme=paper]:root{--bg:#FAF4E8;--surface:#FAF4E8;--tabbar:#FAF4E8;--pane:#fff}
 :is(h1,h2,h3,.vh h2,.fi-en,.dh p b){letter-spacing:-.015em}
 main :is(h1,h2),.modal h2{letter-spacing:-.02em}
@@ -1647,9 +1648,11 @@ html #v-today .mh-word,html .brand :is(b,.logo),html .mh-pro .mpro-w{font-family
 
 /* ---- cards again: soft, plain, one level deep ---- */
 @media (max-width:899px){:root{--gut:16px}}
-html:not(#_):not(#_) main :is(.view:not(#v-today,#v-session,#v-themes)>.card,.swpage>.card,.vsec>.card,.ycol>.card,#sc-bible>.card,#sc-notes>.card,#sc-find,#sc-reader,.hpane,#fr-body>.card,#v-today>.card:not(#t-score),#v-today>.stack>.card):not([hidden],:empty){
+html:not(#_):not(#_) main :is(.view:not(#v-today,#v-session,#v-themes)>.card,.swpage>.card,.vsec>.card,.ycol>.card,#sc-bible>.card,#sc-notes>.card,#sc-find,#sc-reader,.hpane,#fr-body>.card,#v-today>.card:not(#t-score),#v-today>.stack>.card,#hs-body>.card):not([hidden],:empty){
   margin:0 0 12px;padding:var(--s5) var(--gut);border:0;border-radius:24px;background:var(--pane);box-sizing:border-box;overflow:clip}
+html:not(#_):not(#_):not(#_) #v-today>.card{border:0}
 html:not(#_):not(#_):not(#_) section.view:is(#v-eat,#v-foods)>:is(#e-quick,#r-build):not([hidden]){padding-top:0}
+#x40-ftabs+#fr-body,#x40-ftabs~#fr-body,#v-history #hs-body>.hperiods+.card.card:not(#_){margin-top:12px}
 html:not(#_):not(#_) main .card .card:not(#_){margin:0;padding:0;background:none;border-radius:0}
 #v-today #t-score{margin-bottom:12px}
 @media (min-width:900px){html:not(#_):not(#_) main :is(.view:not(#v-today,#v-session,#v-themes)>.card,.swpage>.card,.ycol>.card,#v-today>.card):not([hidden],:empty){padding:var(--s6)}
@@ -1711,7 +1714,7 @@ html:not(#_):not(#_) #v-scripture #sc-reader{padding-top:var(--s2)}
 .fi-wb .wk-m.wk-m{display:flex;flex-wrap:wrap;align-items:center;gap:3px 9px;margin:0 0 5px}
 .fi-wb .wk-m>span,.fi-wb .wk-m>em{display:inline-flex;align-items:center;gap:6px;font-style:normal;margin:0;font:500 .8125rem/1.3 var(--f-body);color:var(--muted)}
 .wk-m .cdot{width:8px;height:8px;border-radius:50%;background:var(--cc,#B8B8B8)}
-.fi-wb .wk-m .wk-l.wk-l{gap:0;align-items:flex-end}.wk-l i{display:block;width:4px;height:7px;margin-right:3px;border-radius:2px;background:var(--fill2)}.wk-l i:nth-child(2){height:10px}.wk-l i:nth-child(3){height:13px;margin-right:7px}
+.fi-wb .wk-m .wk-l.wk-l{gap:0;align-items:baseline}.wk-l i{display:block;width:4px;height:7px;margin-right:3px;border-radius:2px;background:var(--fill2)}.wk-l i:nth-child(2){height:10px}.wk-l i:nth-child(3){height:13px;margin-right:7px}
 .wk-l[data-l="1"] i:nth-child(-n+1){background:#3DBA6F}.wk-l[data-l="2"] i:nth-child(-n+2){background:#E8A317}.wk-l[data-l="3"] i{background:#E5533D}
 .fi-w .btn.sm{background:var(--accent);color:var(--accent-ink)}
 [data-cat=gym]{--cc:#F27C6B}[data-cat=custom]{--cc:#FFC83D}[data-cat=home]{--cc:#C792EA}[data-cat=body]{--cc:#6EC3F0}[data-cat=cali]{--cc:#F27CB4}[data-cat=run]{--cc:#4FD1D1}[data-cat=ball]{--cc:#F0975A}[data-cat=cardio]{--cc:#8FA2F5}[data-cat=mobility]{--cc:#D9C3A0}[data-cat=soccer]{--cc:#58B368}[data-cat=swim]{--cc:#3DA5E0}[data-cat=cycle]{--cc:#E27BC9}
