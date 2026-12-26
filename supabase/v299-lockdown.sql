@@ -16,3 +16,10 @@ do $$ begin
     alter table public.profiles add constraint profiles_data_size check (octet_length(data::text) <= 8000000);
   end if;
 end $$;
+
+-- Run on the live database on Dec 26, 2026. To undo it, run this:
+-- alter table public.profiles drop constraint if exists profiles_data_size;
+-- alter default privileges in schema public grant all on tables to anon, authenticated;
+-- alter default privileges in schema public grant all on sequences to anon, authenticated;
+-- grant all on table public.food_usage, public.push_runs, public.push_subs, public.stripe_events,
+--   public.kudos, public.comments, public.subscriptions to anon, authenticated;
