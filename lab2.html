@@ -26,7 +26,7 @@ window.fetch('https://raw.githubusercontent.com/themannaapp/themannaapp.github.i
   t+='<style>::-webkit-scrollbar{display:none}html *{scrollbar-width:none!important}html{scrollbar-width:none!important}vercel-live-feedback{display:none}'+(q.get('toast')==='1'?'':'.toasts{display:none!important}')+(q.get('css')?q.get('css'):'')+'</style>';
   document.open();document.write(t);document.close();
   window.addEventListener('error',function(e){errs.push(e.message+' @'+e.lineno)});
-  if(q.get('fr')==='1')SET(function(){try{window.frOn=function(){return true};FR.handle='sam';FR.data=FR.data||{friends:[]};x40ftabsPaint()}catch(e){errs.push('fr '+e.message)}},1500);
+  if(q.get('fr')==='1')SET(function(){try{ACC.cfg={accounts:true};window.frOn=function(){return true};FR.handle={username:'sam',display:'Sam'};FR.data={friends:[{username:'jo',display:'Jo',name:'Jo',workouts:[]}],incoming:[],outgoing:[],blocked:[],cheers:[]};renderFriends();x40ftabsPaint()}catch(e){errs.push('fr '+e.message)}},1500);
   var C=(q.get('C')||'').split(';').filter(Boolean),k=0;
   SET(function nx(){if(k<C.length){var e=document.querySelector(C[k++]);if(e)e.click();else errs.push('no '+C[k-1]);SET(nx,700)}else{var y=+(q.get('Y')||0);if(y)window.scrollTo({top:y,behavior:'instant'});if(q.get('X')){var z=[].slice.call(document.querySelectorAll('.modal:not([hidden]) .mcard')).pop();if(z)z.scrollTop=+q.get('X')}
     SET(function(){if(q.get('A'))parent.postMessage(audit(errs),location.origin)},900)}},+(q.get('D')||2200));
