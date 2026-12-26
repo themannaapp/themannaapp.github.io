@@ -7027,7 +7027,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
-{v:299,name:'1.1.72',d:'Dec 26, 2026',t:'The pill and the glass are back',s:['The bottom bar floats again: a glass pill, with the page you are on in color and by name. It shrinks a little while you read down.','Settings, Coach and sound sit together in one glass button at the top, and page tabs are a glass bar that slides back in when you scroll up.','Pop-ups are glass sheets that float clear of the edges.','On Home, Today rises over the wheat field as a pane of glass. In Faith, the field runs behind the bar.','Lists, numbers and pictures are laid out the way they were in 1.1.71.','Prefer it solid? Turn off Glass in Settings, Look. Manna also follows your phone\'s Reduce Transparency setting.','You can pinch to zoom again when you want bigger text.','Syncing between your devices uses much less data.']},
+{v:299,name:'1.1.72',d:'Dec 26, 2026',t:'The pill and the glass are back',s:['The bottom bar floats again: a glass pill, with the page you are on in color and by name. It shrinks a little while you read down.','Settings, Coach and sound sit together in one glass button at the top, and page tabs are a glass bar that slides back in when you scroll up.','Pop-ups are glass sheets that float clear of the edges.','On Home, Today rises over the wheat field as a pane of glass. In Faith, the field runs behind the bar.','Lists, numbers and pictures are laid out the way they were in 1.1.71.','Prefer it solid? Turn off Glass in Settings, Look. Manna also follows your phone\'s Reduce Transparency setting.','You can pinch to zoom again when you want bigger text, and Bible verses can be picked with a keyboard.','Syncing between your devices uses much less data.']},
 {v:297,name:'1.1.71',d:'Dec 26, 2026',t:'Manna, rebuilt',s:['Every screen is new, with the same features and everything you saved.','Home opens on the day\'s verse over a wheat field. The sun climbs as you eat, move and read.','Every theme has its own sky and field.','Eat starts with one box: type what you ate, or use your voice, a photo or a barcode.','Drink is a glass that fills as you add water.','The workout screen has bigger numbers and buttons, so it is easier to use mid-set.','Setup is 10 short screens, and the tour is 10 cards.','Removing or changing a food on an earlier day now updates that day.','Your data download now includes your Home checklist.']},
  {v:296,name:'1.1.70',d:'Dec 25, 2026',t:'A brighter, simpler Manna',s:['Day score is new: the sun climbs an arc, and Eat, Move, Read and Water each have a button right there.','Home is shorter. The floating water card is gone, and the cards you may still want are in Settings, Look.','Drink shows one big number and a bar in place of the bottle.','Fitness, Fuel, Stats, History and Settings each open with one bright card.','Pro cards are calmer, and error messages say what went wrong and what to do.']},
 {v:295,name:'1.1.69',d:'Dec 25, 2026',t:'Home is a sticker board',s:['Water is on Home now. Tap + when you drink a glass and the toast floats up with the water.','The sun on your Day score rises as your score goes up.','New hand-drawn stickers for your plan, your week, Coach, the checklist and the closing verse. They match your theme.','The button that swaps the quick workout no longer slides off the card on small phones.']},
@@ -9065,7 +9065,7 @@ function vfSize(){
 }
 function vfBuild(){
   var f=$('#sc-feed');if(!f)return;
-  VF.mode=S.sctab==='saved'?'saved':'feed';f.classList.toggle('vs-list',VF.mode==='saved'||!WEBB);
+  VF.mode=S.sctab==='saved'?'saved':'feed';f.classList.toggle('vs-list',VF.mode==='saved'||!WEBB);f.setAttribute('role',VF.mode==='saved'||!WEBB?'region':'feed');f.setAttribute('aria-label',VF.mode==='saved'?'Saved verses':'Verses. Swipe up for the next one.');
   if(!WEBB){f.innerHTML=typeof DecompressionStream==='undefined'?'<div class="vs-empty"><b>The Bible can\'t open in this browser</b><span>Update your browser, or open Manna in a newer one, to read here.</span></div>':webLoad.bad?'<div class="vs-empty"><b>Couldn\'t open the Bible</b><span>Check your connection, then try again.</span><button type="button" class="btn sm primary" data-act="webretry">Try again</button></div>':'<div class="vs-empty"><b>Opening the Bible…</b></div>';VF.built=0;return}
   var items=[];
   if(VF.mode==='saved'){
@@ -9195,7 +9195,7 @@ function renderReader(){
   if(pn&&pn===b+' '+c)h+='<p class="yv-line">Day '+(pst.P.ch.indexOf(pn)+1)+' of '+pst.n+' in '+esc(pst.P.name)+'</p>';
   else if(pn&&pst.behind>0)h+='<p class="yv-line yv-pl"><button class="seelink" data-act="bbgo" data-ref="'+esc(pn+':1')+'">Next in your plan: '+esc(rplLbl(pn))+'</button></p>';
   else if(X('resume')&&S.bm&&(S.bm.b!==b||S.bm.c!==c))h+='<p class="yv-line"><button class="seelink" data-act="bbgo" data-ref="'+esc(S.bm.b+' '+S.bm.c+':1')+'">Go back to '+esc(rplLbl(S.bm.b+' '+S.bm.c))+'</button></p>';
-  h+='<div class="yv-txt'+(S.rfont==='sans'?' sans':'')+'" id="yv-txt" style="--rsz:'+S.rsz+'"><h3 class="yv-h">'+esc(b==='Psalms'?'Psalm':b)+'<b>'+c+'</b></h3><p>'+vs.map(function(t,i){var v=i+1,k=b+' '+c+':'+v,hl=S.hl&&S.hl[k];var gv=S.goV,fl=gv&&gv.b===b&&gv.c===c&&v>=gv.v1&&v<=gv.v2&&Date.now()-gv.at<3200;return '<span class="bv'+(hl?' hl-'+hl:'')+(S.bsel.indexOf(v)>-1?' sel':'')+(fl?' bvflash':'')+'"'+(fl?' style="animation-delay:-'+(Date.now()-gv.at)+'ms"':'')+' data-act="bvs" data-v="'+v+'"><sup>'+v+'</sup>'+(t?wjHtml(k,t):'<i class="muted">Not in this text.</i>')+'</span> '}).join('')+'</p></div>';
+  h+='<div class="yv-txt'+(S.rfont==='sans'?' sans':'')+'" id="yv-txt" style="--rsz:'+S.rsz+'"><h3 class="yv-h">'+esc(b==='Psalms'?'Psalm':b)+'<b>'+c+'</b></h3><p>'+vs.map(function(t,i){var v=i+1,k=b+' '+c+':'+v,hl=S.hl&&S.hl[k];var gv=S.goV,fl=gv&&gv.b===b&&gv.c===c&&v>=gv.v1&&v<=gv.v2&&Date.now()-gv.at<3200;return '<span class="bv'+(hl?' hl-'+hl:'')+(S.bsel.indexOf(v)>-1?' sel':'')+(fl?' bvflash':'')+'"'+(fl?' style="animation-delay:-'+(Date.now()-gv.at)+'ms"':'')+' data-act="bvs" data-v="'+v+'" role="button" tabindex="'+(v===(S.bfoc||1)||(v===1&&(S.bfoc||1)>vs.length)?0:-1)+'" aria-pressed="'+(S.bsel.indexOf(v)>-1)+'"><sup>'+v+'</sup>'+(t?wjHtml(k,t):'<i class="muted">Not in this text.</i>')+'</span> '}).join('')+'</p></div>';
   var nbk=Object.keys(WEBB),nbi=nbk.indexOf(b),nbP=c>1?b+' '+(c-1):nbi>0?nbk[nbi-1]+' '+WEBB[nbk[nbi-1]].length:'',nbN=c<n?b+' '+(c+1):nbi<nbk.length-1?nbk[nbi+1]+' 1':'';
   var ck=b+' '+c,isR=!!(S.chRead&&S.chRead[ck])&&!rplStale(ck),nR=Object.keys(S.chRead||{}).length;
   h+='<p class="small muted yv-hint">Tap a verse to highlight it, share it or add a note. Berean Standard Bible.</p>'
@@ -9932,7 +9932,7 @@ function histPeriods(H){
       +'<p class="fi-big"><b>'+(avg>0&&avg<1?'Under 1 min':durTxt(avg))+'</b><span>'+per+'</span></p><p class="muted">'+(tot>0?plu(p.L.length,'workout')+(i===0?'':', '+durTxt(tot)+' in all')+(cmp?'. '+muCap(cmp)+'.':'.'):i===0?'No workouts yet today.':'No workouts yet.')+'</p>'
       +(tot>0?'<div class="fi-ch'+(p.thin?' thin':'')+'"><div class="fi-gl" aria-hidden="true"><span>'+fm(top)+'</span><span>'+fm(top/2)+'</span><span>0</span></div><div class="fi-cols" role="list">'+cols+'</div></div>':'')
       +(ord.length>1?'<div class="fi-rs">'+ord.slice(0,4).map(function(k){return '<div class="fi-r"><span>'+esc(CATS[k]||k)+'</span><b>'+durTxt(cats[k])+'</b></div>'}).join('')+'</div>':'')+'</section>'}).join('');
-  return '<div class="card hperiods">'+tabs+'<div class="hpscroll" id="hpscroll">'+panes+'</div></div>';
+  return '<div class="card hperiods">'+tabs+'<div class="hpscroll" id="hpscroll" role="region" aria-label="Your numbers by period" tabindex="0">'+panes+'</div></div>';
 }
 window.addEventListener('hashchange',function(){if(/history/.test(location.hash)){[30,200].forEach(function(t){setTimeout(function(){try{hperBind()}catch(e){}},t)})}});
 function hperFit(){var sc=$('#hpscroll'),p=sc&&sc.children[HPER_I];if(p&&p.offsetHeight)sc.style.height=p.offsetHeight+'px'}
@@ -10675,7 +10675,7 @@ function renderExtras(){
       var wb=$('#e-water-body'),wh='<div class="fd-wat"><div class="fd-glass" role="img" aria-label="'+p+'% of your goal"><svg viewBox="0 0 160 200" aria-hidden="true"><defs><clipPath id="wcup"><path d="'+CU+'"/></clipPath></defs><path d="'+CU+'" transform="translate(0 3)" class="gs"/><path d="'+CU+'" class="ge"/><path d="'+CU+'" fill="#fff"/><g clip-path="url(#wcup)"><g class="wliq" style="transform:translateY('+(172-(WPREV==null?p:WPREV)*1.5).toFixed(1)+'px)"><path d="M-10 14Q15 6 40 14T90 14T140 14T190 14V230H-10Z" fill="#8CC8F5"/></g><path d="M50 40L57 150" class="gl"/></g><path d="'+CU+'" class="go"/></svg></div>'
         +'<div class="fd-wn"><p class="fd-big"><b>'+wNum(wn)+'</b> <span>of '+wQ(G)+'</span></p><p class="fd-of">'+(wn>=G?'Goal met':wQ(G-wn)+' to go')+'</p></div></div>'
         +'<button class="btn primary fd-wide" data-act="wadd" data-d="'+wd(A[0][0])+'">Add a glass, '+A[0][0]+' '+u+'</button>'
-        +'<div class="fd-tools three">'+A.slice(1).map(function(x){return '<button type="button" data-act="wadd" data-d="'+wd(x[0])+'" aria-label="Add a '+x[1].toLowerCase()+', '+x[0]+' '+u+'"><b>'+x[0]+' '+u+'</b><span>'+x[1]+'</span></button>'}).join('')+'</div>'
+        +'<div class="fd-tools three">'+A.slice(1).map(function(x){return '<button type="button" data-act="wadd" data-d="'+wd(x[0])+'" aria-label="'+x[0]+' '+u+' '+x[1]+', add"><b>'+x[0]+' '+u+'</b> <span>'+x[1]+'</span></button>'}).join('')+'</div>'
         +(S.wedit?'<div class="fd-inline"><label for="wo-set">Total today ('+u+')</label><input type="number" id="wo-set" min="0" step="1" inputmode="decimal" value="'+wNum(wn).replace(/,/g,'')+'"><button type="button" class="btn" data-act="wtsave">Save</button></div>':'')
         +'<div class="fd-links"><button type="button" class="seelink" data-act="wadd" data-d="'+(-wd(A[0][0]))+'"'+(wn>0?'':' disabled')+'>Take away '+A[0][0]+' '+u+'</button><button type="button" class="seelink" data-act="wtotal" aria-expanded="'+!!S.wedit+'">'+(S.wedit?'Cancel':'Change the total')+'</button></div>';
       if(wb.dataset.h!==wh){wb.dataset.h=wh;wb.innerHTML=wh;var lq=wb.querySelector('.wliq'),ly='translateY('+(172-p*1.5).toFixed(1)+'px)';if(WPREV!=null&&WPREV!==p){void lq.getBoundingClientRect();requestAnimationFrame(function(){lq.style.transform=ly})}}WPREV=p;
@@ -11058,7 +11058,7 @@ var ACT={
   bpbook:function(b){S.bpBook=b.dataset.b},
   bpback:function(){S.bpBook=null},
   bpch:function(b){bStop();S.rb=S.bpBook;S.rc=+b.dataset.c;S.bsel=[];S.bm={b:S.rb,c:S.rc};S.readD=todayStamp();ACT.bpclose();setTimeout(function(){var r=$('#sc-reader');if(r)r.scrollIntoView({block:'start'})},60)},
-  bvs:function(b){var v=+b.dataset.v,i=S.bsel.indexOf(v);if(i>-1)S.bsel.splice(i,1);else S.bsel.push(v);S.bnote=false},
+  bvs:function(b){var v=+b.dataset.v;S.bfoc=v;var i=S.bsel.indexOf(v);if(i>-1)S.bsel.splice(i,1);else S.bsel.push(v);S.bnote=false},
   bclr:function(){S.bsel=[];S.bnote=false},
   bhl:function(b){var k=b.dataset.k;if(!S.hl||typeof S.hl!=='object')S.hl={};S.bsel.forEach(function(v){var key=S.rb+' '+S.rc+':'+v;if(k)S.hl[key]=k;else delete S.hl[key]});S.hl=JSON.parse(JSON.stringify(S.hl));S.bsel=[]},
   bcopy:function(){var t='"'+bSelText()+'" '+bRef(S.rb,S.rc,S.bsel)+' (BSB)';if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){toast('Copied '+bRef(S.rb,S.rc,S.bsel)+'.',{title:'Copied',icon:'📋'})},function(){toast('Couldn\'t copy in this browser.')})},
@@ -11983,6 +11983,12 @@ Object.assign(ACT,{
     location.href=ACC.cfg.url+'/auth/v1/authorize?provider='+encodeURIComponent(k)+'&redirect_to='+encodeURIComponent(location.origin+location.pathname)}
 });
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('#ap').hidden)apHide()});
+/* 1.1.72: Bible verses work with a keyboard. Tab reaches the chapter, arrows move between verses, Enter or Space picks one */
+document.addEventListener('keydown',function(e){var b=e.target;if(!b||!b.classList||!b.classList.contains('bv')||e.altKey||e.ctrlKey||e.metaKey)return;
+  var k=e.key,v=+b.dataset.v,at=function(n){return $('#yv-txt .bv[data-v="'+n+'"]')};
+  if(k==='Enter'||k===' '){e.preventDefault();b.click();setTimeout(function(){var n=at(v);if(n&&document.activeElement!==n)n.focus({preventScroll:true})},60);return}
+  var n=k==='ArrowDown'||k==='ArrowRight'?at(v+1):k==='ArrowUp'||k==='ArrowLeft'?at(v-1):k==='Home'?at(1):null;if(!n)return;
+  e.preventDefault();b.tabIndex=-1;n.tabIndex=0;S.bfoc=+n.dataset.v;n.focus();n.scrollIntoView({block:'nearest'})});
 /* Delete all my data clears this device only: sign out first so the account keeps its copy */
 var _resetAll=ACT.reset;ACT.gogh=function(b,ev){if(ev&&ev.preventDefault)ev.preventDefault();location.hash='#settings';setTimeout(function(){var c=document.getElementById('int-card');if(!c)return;var pg=c.closest('.swpage');if(pg&&pg.scrollIntoView)pg.scrollIntoView({inline:'start',block:'nearest'});c.scrollIntoView({block:'start'})},400)};
 ACT.reset=function(b){if(delConfirm&&signedIn()){authSet(null);syncMetaSet({});ACC.usage=null}return _resetAll(b)};
@@ -13985,7 +13991,7 @@ function x7fastHtml(){var F=S.fast,teen=S.age>0&&S.age<18,T=teen?X7FT.slice(0,1)
       +'<blockquote class="x7q">“When thou fastest, anoint thine head, and wash thy face; that thou appear not unto men to fast, but unto thy Father which is in secret.”<cite>Matthew 6:17-18 KJV</cite></blockquote>'
       +'<div class="row"><button class="btn" data-act="x7fend">End my fast</button><button class="btn" data-act="x7fnote">Write a prayer note</button></div>'}
   else{var pick=T.some(function(t){return t[0]===S.x7ft})?S.x7ft:T[0][0];
-    h+='<div class="chips" role="radiogroup" aria-label="Kind of fast">'+T.map(function(t){return '<button type="button" class="chip" role="radio" data-act="x7ftype" data-k="'+t[0]+'" aria-checked="'+(t[0]===pick)+'" aria-pressed="'+(t[0]===pick)+'">'+t[1]+'</button>'}).join('')+'</div>'
+    h+='<div class="chips" role="group" aria-label="Kind of fast">'+T.map(function(t){return '<button type="button" class="chip" data-act="x7ftype" data-k="'+t[0]+'" aria-pressed="'+(t[0]===pick)+'">'+t[1]+'</button>'}).join('')+'</div>'
       +'<p>'+esc(x7ftOf(pick)[2])+'</p>'
       +'<label class="vh-only" for="x7f-int">What you\'re praying for</label><input type="text" id="x7f-int" maxlength="120" autocomplete="off" enterkeyhint="go" placeholder="What are you praying for? (optional)">'
       +'<div class="row"><button class="btn" data-act="x7fstart">Start fast</button></div>'
