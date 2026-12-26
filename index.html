@@ -1560,11 +1560,11 @@ html:not(#_):not(#_) :is(#subnav a,.sctab,#s-sw .swdot):focus-visible{outline-of
   html:not(#_):not(#_) #subnav:not([hidden]){position:sticky;z-index:34;top:calc(env(safe-area-inset-top,0px) + 8px);margin:52px 0 var(--s3);background:var(--gl);box-shadow:inset 0 1px 0 var(--gl-top),var(--gl-sh);-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8)}
   html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
   html:not(#_):not(#_) #x40-ftabs:not([hidden]){margin:var(--s2) 0 0}html:not(#_):not(#_) #x40-ftabs .sctab{padding:0 10px;font-size:var(--t14)}
-  html:not(#_):not(#_) .sc-day .sctabs{background:var(--glk);border-color:var(--glk-rim);box-shadow:none}
-  html:not(#_):not(#_) .sc-day .sctab{color:var(--sky-ink)}html:not(#_):not(#_) .sc-day .sctab[aria-selected=true]{background:var(--glk-on);color:var(--sky-ink)}
+  html:not(#_):not(#_):not(#_) .sc-day .sctabs{background:var(--glk);border-color:var(--glk-rim);box-shadow:none}
+  html:not(#_):not(#_):not(#_) .sc-day .sctab{color:var(--sky-ink)}html:not(#_):not(#_):not(#_) .sc-day .sctab[aria-selected=true]{background:var(--glk-on);color:var(--sky-ink)}
   /* Faith: the field runs to the very bottom, behind the glass */
   html:not(#_) main:has(.sc-day:not([hidden])){padding-bottom:0}
-  .sc-day.sc-day{--wheat:176px}.sc-day.sc-day .sc-scene::after{background-size:max(100%,1320px) auto}
+  .sc-day.sc-day{--wheat:204px}.sc-day.sc-day .sc-scene::after{background-size:max(100%,1500px) auto}
   #sc-feed:not(.vs-list) .vslide{padding-bottom:max(calc(var(--wheat) + 4px),calc(var(--pill-gap) + var(--pill) + 10px))}
 }
 @media (max-width:359px){html:not(#_):not(#_) :is(#subnav a,.sctab,#s-sw .swdot){padding:0 8px;font-size:var(--t14)}}
@@ -1587,8 +1587,9 @@ html:not(#_):not(#_) :is(#subnav a,.sctab,#s-sw .swdot):focus-visible{outline-of
 
 /* Home: the first section rises over the field as a pane of glass */
 @media (max-width:899px){
-  #v-today .hero{padding-bottom:210px}#v-today .hero::before{height:152px;background-size:max(100%,1120px) auto}#v-today .hero::after{bottom:60px}#v-today .hero .ds-sun{bottom:calc(74px + var(--day,0)*.92px)}
+  #v-today .hero{padding-bottom:210px}#v-today .hero::before{height:190px;background-size:max(100%,1400px) auto}#v-today .hero::after{bottom:60px}#v-today .hero .ds-sun{bottom:calc(74px + var(--day,0)*.92px)}
   #v-today:has(#t-bk:empty) #t-score,#v-today .bknudge:not(#_){position:relative;z-index:3;margin:-44px -10px 0;padding:var(--s5) var(--s4) var(--s3);border:1px solid var(--gl-rim);border-radius:28px;background:var(--gl);box-shadow:inset 0 1px 0 var(--gl-top),var(--gl-sh);-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8)}
+  #v-today :is(#t-score,.bknudge){--fill:var(--gl-on);--fill2:color-mix(in srgb,var(--ink) 20%,transparent)}
   #v-today .bknudge:not(#_){padding-bottom:var(--s4)}
   #v-today:has(#t-tag:not(:empty),#t-reorder:not(:empty)) :is(#t-score,.bknudge):not(#_){margin-top:var(--s3)}
   #v-today #t-score~.card{border-top:0}#v-today #t-score~.card:not([hidden])~.card{border-top:1px solid var(--hair)}
