@@ -1624,10 +1624,13 @@ main .seg,.modal .seg,#v-workouts .swdots{border-radius:999px}:is(main,.modal) .
 @media (max-width:899px) and (display-mode:standalone){html:not(.kb) #bbar{top:calc(var(--barref,100lvh) + var(--vvt,0px) - var(--pill-gap) - var(--pill) - 8px);bottom:auto;translate:0 -100%}}
 
 /* ---- glass off: the Glass switch in Settings, High contrast, Low graphics, or the phone's own Reduce Transparency ---- */
-html.noglass:root,html.lite:root,html.hc:root{--gl:var(--gl-tint);--gl-sheet:var(--bg);--glk:color-mix(in srgb,var(--sky-ink) 9%,var(--sky0));--glk-on:color-mix(in srgb,var(--sky-ink) 20%,var(--sky0))}
+body:has(#v-today:is([data-sky=day],[data-sky=noon])){--skyb:var(--sky1)}
+html.noglass:root,html.lite:root,html.hc:root{--gl:var(--gl-tint);--gl-sheet:var(--bg)}
+html:is(.noglass,.lite,.hc) body{--glk:color-mix(in srgb,var(--sky-ink) 9%,var(--skyb,var(--sky0)));--glk-on:color-mix(in srgb,var(--sky-ink) 20%,var(--skyb,var(--sky0)))}
 html:is(.noglass,.lite,.hc):not(#_):not(#_):not(#_) :is(.tabs,.topl,#subnav,#bbar,#thpv,#totop,.mtoast,.frmenu,.mcard,.tw-acts *,.updchip,#t-score,.bknudge){-webkit-backdrop-filter:none;backdrop-filter:none}
 @media (prefers-reduced-transparency:reduce){
-  html:root:root{--gl:var(--gl-tint);--gl-sheet:var(--bg);--glk:color-mix(in srgb,var(--sky-ink) 9%,var(--sky0));--glk-on:color-mix(in srgb,var(--sky-ink) 20%,var(--sky0))}
+  html:root:root{--gl:var(--gl-tint);--gl-sheet:var(--bg)}
+  html body{--glk:color-mix(in srgb,var(--sky-ink) 9%,var(--skyb,var(--sky0)));--glk-on:color-mix(in srgb,var(--sky-ink) 20%,var(--skyb,var(--sky0)))}
   html:not(#_):not(#_):not(#_) :is(.tabs,.topl,#subnav,#bbar,#thpv,#totop,.mtoast,.frmenu,.mcard,.tw-acts *,.updchip,#t-score,.bknudge){-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){html:root:root{--gl:var(--gl-tint);--gl-sheet:var(--bg)}}
