@@ -1731,7 +1731,8 @@ html:not(#_):not(#_) #v-workouts #w-detail:not([hidden]){padding:var(--s5) var(-
 
 html:not(#_):not(#_) #v-session .fi-fin{padding:var(--s5) var(--gut);border-radius:24px;background:var(--pane);box-sizing:border-box;margin:var(--s2) 0}html:not(#_):not(#_) #v-session .fi-fin>.card{padding:var(--s5) 0 0;margin-top:var(--s5);border-radius:0;background:none}
 /* ---- the live workout: black, one exercise at a time, big enough to read from the floor ---- */
-html body.fitmode{--bg:#000;--ink:#fff;--muted:#A1A1A6;--pane:#1C1C1E;--fill:#2C2C2E;--fill2:#3A3A3C;--hair:rgba(255,255,255,.12);--accent:#fff;--accent-ink:#000;--go:var(--ac,#30D158);--go-ink:#000;--crit:#FF6961;background:#000;color:#fff;color-scheme:dark}
+html body.fitmode{--bg:#000;--ink:#fff;--muted:#A1A1A6;--pane:#1C1C1E;--fill:#2C2C2E;--fill2:#3A3A3C;--hair:rgba(255,255,255,.12);--accent:#fff;--accent-ink:#000;--go:var(--ac,#30D158);--go-ink:#000;--crit:#FF6961;--surface:#1C1C1E;--gl-tint:#2C2C2E;--gl:rgba(44,44,46,.86);--gl-sheet:rgba(28,28,30,.95);--gl-rim:rgba(255,255,255,.14);--gl-top:rgba(255,255,255,.12);--gl-on:rgba(255,255,255,.16);background:#000;color:#fff;color-scheme:dark}
+html:is(.noglass,.lite,.hc) body.fitmode{--gl:#2C2C2E;--gl-sheet:#1C1C1E}@media (prefers-reduced-transparency:reduce){html body.fitmode{--gl:#2C2C2E;--gl-sheet:#1C1C1E}}
 html:not(#_) body.fitmode main{box-sizing:border-box;width:100%;min-width:0;max-width:min(600px,100vw);padding:calc(env(safe-area-inset-top,0px) + 6px) 10px 0}
 html body.fitmode :is(#v-session,#ss-body){display:block;width:100%;min-width:0;max-width:none}
 .lw{display:flex;width:100%;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}.lw::-webkit-scrollbar{display:none}
