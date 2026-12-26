@@ -283,7 +283,7 @@ html.rm :is(.fd-bar i,.fd-ln u,.fd-glass .wliq){transition:none}
 .fd-acts>button.del{color:var(--crit)}.fd-acts>button:disabled{color:var(--muted)}
 
 /* ---- Eat ---- */
-main :is(#e-quick,#r-build)>h3:not(#_){display:block;min-height:0;font-size:var(--t28);line-height:1.15;margin:0 0 var(--s4)}
+
 #l-form{display:flex;gap:var(--s2);margin:0}
 #l-form input:not(#_){flex:1;min-width:0;min-height:56px}#l-form .btn{flex:none;min-height:56px}
 .fd-tools{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s2);margin:var(--s3) 0 0}.fd-tools.three{grid-template-columns:repeat(3,1fr)}
@@ -393,6 +393,12 @@ main :is(#e-qadd,#r-saved)>h3:not(#_){margin-bottom:var(--s1)}main :is(#t-target
   #f-cats{flex-wrap:wrap;margin:0;padding:0}
 }
 @media (max-width:359px){.fd-ln{grid-template-columns:3.75rem 1fr 6.75rem;gap:var(--s2)}#l-form .btn{padding:0 var(--s4)}.fd-tools{gap:6px}.fd-main{gap:var(--s2)}}
+/* a strip of Home's field behind the question, in every theme's own sky, with the toast in its cook's hat */
+section.view:is(#v-eat,#v-foods)>:is(#e-quick,#r-build){padding-top:0}
+section.view>:is(#e-quick,#r-build)>h3{position:relative;display:block;max-width:none;font-size:var(--t28);line-height:1.15;box-sizing:border-box;min-height:132px;margin:0 calc(var(--gut)*-1) var(--s5);padding:var(--s5) 136px 56px var(--gut);overflow:hidden;background:var(--sky0);color:var(--sky-ink);text-wrap:balance}
+section.view>:is(#e-quick,#r-build)>h3::before{content:"";display:block;position:absolute;inset:auto 0 0;width:auto;height:64px;margin:0;background:var(--s-scene) 50% 100%/max(100%,480px) auto no-repeat}
+section.view>:is(#e-quick,#r-build)>h3::after{content:"";display:block;position:absolute;right:var(--gut);bottom:8px;width:100px;height:100px;margin:0;background:var(--s-cook) center/contain no-repeat}
+@media (min-width:900px){#subnav.sub{max-width:none}section.view>:is(#e-quick,#r-build)>h3{margin:var(--s6) 0 var(--s5);padding-left:var(--s6);border-radius:var(--r-l)}}
 </style>
 <!-- end ui-fuel -->
 
