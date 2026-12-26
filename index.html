@@ -1504,7 +1504,7 @@ html.rm .onb-sun{transition:none}@media (prefers-reduced-motion:reduce){.onb-sun
    messages. Lists, numbers and scenes stay as they are. Every surface has a solid form for when glass is off. */
 :root{
   --gl-tint:color-mix(in srgb,var(--ink) 13%,var(--bg));
-  --gl:color-mix(in srgb,var(--gl-tint) 70%,transparent);--gl-sheet:color-mix(in srgb,color-mix(in srgb,var(--ink) 4%,var(--bg)) 86%,transparent);
+  --gl:color-mix(in srgb,var(--gl-tint) 77%,transparent);--gl-sheet:color-mix(in srgb,color-mix(in srgb,var(--ink) 4%,var(--bg)) 86%,transparent);
   --gl-rim:color-mix(in srgb,var(--ink) 16%,transparent);--gl-top:rgba(255,255,255,.2);--gl-on:color-mix(in srgb,var(--ink) 15%,transparent);
   --gl-sh:0 12px 32px -10px rgba(0,0,0,.6),0 2px 8px rgba(0,0,0,.2);
   --glk:rgba(255,255,255,.3);--glk-rim:rgba(255,255,255,.5);--glk-on:rgba(255,255,255,.55);
@@ -1545,7 +1545,7 @@ html.sabar .tabs.tabs{top:calc(var(--barref,100lvh) + var(--vvt,0px) - var(--pil
 
 /* ---- settings, Coach and sound: one glass capsule ---- */
 @media (max-width:899px){
-  .topl.topl{right:12px;border-radius:999px;padding:0 2px}
+  .topl.topl{right:12px;border-radius:999px;padding:0 2px}html body:not(#_) .topl::before{display:none}
   .topl.topl :is(.setfab,.ambbtn.ambtop){background:none;border:0;border-radius:999px;box-shadow:none}
   body:has(:is(#v-today,.sc-day):not([hidden])) .topl.topl{background:var(--glk);border-color:var(--glk-rim);box-shadow:none;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 }
