@@ -183,6 +183,23 @@ body.fitmode .topl,.landing .topl{display:none}
   #v-today #t-score,#v-today #t-week{border-top:0}
   .modal .mcard{padding:var(--s8)}
 }
+/* ---- each theme is its own place: a bright scene in its own colours on its own page ---- */
+html:not([data-vtheme=paper],[data-vtheme=ink],[data-vtheme=veil],[data-vtheme=fitness]):root{--sky1:var(--accent);--sky-ink:var(--accent-ink)}
+html[data-vtheme=devotion]:root{--sky0:#F0B8A2}html[data-vtheme=dawn]:root{--sky0:#F7B98A}html[data-vtheme=still]:root{--sky0:#F3D9B8}html[data-vtheme=garden]:root{--sky0:#F4DE9C}
+html[data-vtheme=counsel]:root{--sky0:#E3C4EE}html[data-vtheme=harvest]:root{--sky0:#F0A97C}html[data-vtheme=grace]:root{--sky0:#F8C9B4}html[data-vtheme=vigil]:root{--sky0:#EDBFDC}
+html[data-vtheme=stone]:root{--sky0:#E6CDBE}html[data-vtheme=olive]:root{--sky0:#F0CF92}html[data-vtheme=sky]:root{--sky0:#FFD3B0}html[data-vtheme=ember]:root{--sky0:#E98A5C;--sky1:#F2B27F}
+html[data-vtheme=fitness]:root{--sky0:#10301C;--sky1:#0F4A26;--sky-ink:#fff}html[data-vtheme=veil]:root{--sky0:#4A2434;--sky1:#2A4668;--sky-ink:#fff}
+@media (max-width:899px){body:has(#v-today:not([hidden])) .topl :is(.setfab,.ambbtn.ambtop){color:var(--sky-ink)}}
+/* ---- movement: pages settle in, sheets rise from where they live ---- */
+@keyframes uiIn{from{opacity:0;transform:translateY(8px)}}
+@keyframes uiUp{from{transform:translateY(32px);opacity:0}}
+@keyframes uiFade{from{opacity:0}}
+@media (prefers-reduced-motion:no-preference){
+  html:not(.rm) .view:not([hidden]){animation:uiIn .24s var(--ease)}
+  html:not(.rm) .modal:not([hidden]) .mcard{animation:uiUp .26s var(--ease)}
+  html:not(.rm) .modal:not([hidden]) .mback{animation:uiFade .2s ease-out}
+  html:not(.rm) #subnav a,html:not(.rm) .sctabs :is(a,button),html:not(.rm) .tabs a{transition:color .15s,border-color .15s}
+}
 </style>
 <style id="ui-fuel">
 /* Fuel: Eat, Drink, Diary, Recipes, foods and every food pop-up */
