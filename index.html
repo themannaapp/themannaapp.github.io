@@ -1693,12 +1693,12 @@ html:not(#_):not(#_):not(#_) :is(#subnav a[aria-current=page],.sctab[aria-select
   .vs-next{display:inline-flex;position:absolute;right:32px;bottom:36px;margin:0;color:#221A12}}
 /* a phone held sideways: the words on the left, the buttons on the right */
 @media (max-width:899px) and (max-height:500px){
-  .sc-day.sc-day{--wheat:44px}.sc-day.sc-day .sc-scene::after{height:44px;background-size:max(100%,420px) auto}.sc-day.sc-day .sc-scene{border-radius:24px}
+  .sc-day.sc-day{--wheat:0px}.sc-day.sc-day .sc-scene::after{display:none}.sc-day.sc-day .sc-scene{border-radius:24px}
   #v-scripture.sc-day .vslide{padding:8px 324px 8px 24px}
-  #v-scripture .vs-q,#v-scripture .vs-q.m{font-size:1.125rem;line-height:1.35}#v-scripture .vs-q.l{font-size:.875rem;line-height:1.35}#v-scripture .vs-foot{margin-top:var(--s2)}
+  #v-scripture .vs-q,#v-scripture .vs-q.m{font-size:1.125rem;line-height:1.35}#v-scripture .vs-q.l{font-size:.875rem;line-height:1.35}#v-scripture .vs-q:not(#_){max-width:none}#v-scripture .vs-foot{margin-top:var(--s2)}#v-scripture .vs-foot span:last-child{display:none}
   #v-scripture.sc-day .vs-rail{left:auto;right:14px;bottom:auto;top:50%;transform:translateY(-50%);width:290px;display:flex;flex-wrap:wrap}#v-scripture.sc-day .vs-btn{flex:1 0 30%;min-height:56px}
 }
-@media (min-width:900px) and (max-height:620px){#v-scripture.sc-day .vslide{padding:16px 64px 104px}#v-scripture .vs-q{font-size:1.625rem}#v-scripture .vs-q.m{font-size:1.25rem}#v-scripture .vs-q.l{font-size:1.0625rem}.sc-day.sc-day .sc-scene{background:var(--sc)}}
+@media (min-width:900px) and (max-height:620px){#v-scripture.sc-day .vslide{padding:16px 64px 104px}#v-scripture .vs-q{font-size:1.625rem}#v-scripture .vs-q.m{font-size:1.25rem}#v-scripture .vs-q.l{font-size:1.0625rem}.sc-day.sc-day .sc-scene{background:var(--sc)}#v-scripture.sc-day .sc-scene::before{display:none}}
 /* the reader opens like a book */
 #v-scripture .yv-txt p{font-size:calc(1.375rem*var(--rsz,1));line-height:1.58;font-weight:500}
 #v-scripture .yv-txt.sans p{font-size:calc(1.125rem*var(--rsz,1));font-weight:400}
