@@ -1556,7 +1556,7 @@ html:not(#_):not(#_) :is(#subnav a[aria-current=page],.sctab[aria-selected=true]
 html:not(#_):not(#_) #s-sw .swdot :is(span,b){font:inherit}
 html:not(#_):not(#_) :is(#subnav a,.sctab,#s-sw .swdot):focus-visible{outline-offset:-3px}
 @media (max-width:899px){
-  /* the page switcher stays with you, and the page slides under it */
+  /* the page switcher floats too: it leaves as you read down and slides back in over the page when you scroll up */
   html:not(#_):not(#_):not(#_) #subnav:not([hidden]){position:sticky;z-index:34;top:calc(env(safe-area-inset-top,0px) + 8px);margin:52px 0 var(--s3);background:var(--gl);box-shadow:inset 0 1px 0 var(--gl-top),var(--gl-sh);-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8)}
   html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
   html:not(#_):not(#_):not(#_) #x40-ftabs:not([hidden]){margin:var(--s2) -8px 0;gap:0}html:not(#_):not(#_):not(#_) #x40-ftabs .sctab{padding:0 6px;font-size:var(--t14)}
@@ -1601,7 +1601,7 @@ html:not(#_):not(#_) :is(#subnav a,.sctab,#s-sw .swdot):focus-visible{outline-of
 
 /* ---- softer corners, so buttons and boxes belong with the pill ---- */
 :root{--r-m:18px;--r-l:26px}
-:is(main,.modal,.sheet,.toasts,#bbar,#thpv) :is(.btn,.chip):not(#_){border-radius:999px}
+:is(main,.modal,.sheet,.toasts,#bbar,#thpv,#onb,#tour) :is(.btn,.chip):not(#_){border-radius:999px}
 :is(#l-form,.f-add,.x40cin,.wqbox) input:not(#_){border-radius:999px;padding-left:20px}
 #v-scripture .wqbox input:not(#_){padding-left:46px}
 .skbtn,main .fi-da .btn,.co-send,.co-form{border-radius:999px}.co-form{border-radius:26px}
