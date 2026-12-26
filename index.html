@@ -1559,7 +1559,7 @@ html:not(#_):not(#_) :is(#subnav a,.sctab,#s-sw .swdot):focus-visible{outline-of
   /* the page switcher stays with you, and the page slides under it */
   html:not(#_):not(#_):not(#_) #subnav:not([hidden]){position:sticky;z-index:34;top:calc(env(safe-area-inset-top,0px) + 8px);margin:52px 0 var(--s3);background:var(--gl);box-shadow:inset 0 1px 0 var(--gl-top),var(--gl-sh);-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8)}
   html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
-  html:not(#_):not(#_):not(#_) #x40-ftabs:not([hidden]){margin:var(--s2) 0 0}html:not(#_):not(#_):not(#_) #x40-ftabs .sctab{padding:0 10px;font-size:var(--t14)}
+  html:not(#_):not(#_):not(#_) #x40-ftabs:not([hidden]){margin:var(--s2) -8px 0;gap:0}html:not(#_):not(#_):not(#_) #x40-ftabs .sctab{padding:0 6px;font-size:var(--t14)}
   html:not(#_):not(#_):not(#_) .sc-day .sctabs{background:var(--glk);border-color:var(--glk-rim);box-shadow:none}
   html:not(#_):not(#_):not(#_) .sc-day .sctab{color:var(--sky-ink)}html:not(#_):not(#_):not(#_) .sc-day .sctab[aria-selected=true]{background:var(--glk-on);color:var(--sky-ink)}
   /* Faith: the field runs to the very bottom, behind the glass */
@@ -1570,6 +1570,7 @@ html:not(#_):not(#_) :is(#subnav a,.sctab,#s-sw .swdot):focus-visible{outline-of
   #sc-feed:not(.vs-list) .vslide{padding-bottom:calc(var(--wheat) + 4px)}
 }
 @media (max-width:899px) and (max-height:700px){.sc-day.sc-day{--hill:52px}}
+@media (max-width:379px){html:not(#_):not(#_):not(#_) #x40-ftabs .sctab{padding:0 4px;font-size:13px}}
 @media (max-width:359px){html:not(#_):not(#_) :is(#subnav a,.sctab,#s-sw .swdot){padding:0 8px;font-size:var(--t14)}}
 @media (min-width:900px){
   html:not(#_):not(#_) :is(#subnav,.sctabs,#s-sw .swdots):not([hidden]){width:max-content;max-width:100%}
