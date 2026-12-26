@@ -4,11 +4,11 @@
 var API=/\.github\.io$/i.test(location.hostname)?'https://themannaapp.vercel.app':'';
 /* Style and font before first paint, so the page doesn't flash */try{var pp0=JSON.parse(localStorage.getItem('manna.prefs.v1')||'{}')||{},st0=false,f0=pp0.fontPicked&&pp0.font!=='clean'?pp0.font:(st0?'toon':'classic');if(st0)document.documentElement.classList.add('toon');if(f0==='classic')document.documentElement.classList.add('fclassic')}catch(e){}try{var sa0=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);if(location.hash==='#welcome'||(!pp0.onboarded&&!sa0&&!localStorage.getItem('manna.landed')))document.documentElement.classList.add('landing')}catch(e){}
 /* Email sign-in links */try{var hh=location.hash||'';if(/(^#|&)(access_token|error_description)=/.test(hh)){var q={};hh.slice(1).split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0)q[decodeURIComponent(kv.slice(0,i))]=decodeURIComponent(kv.slice(i+1).replace(/\+/g,' '))});localStorage.setItem('manna.auth.pending',JSON.stringify({access_token:q.access_token,refresh_token:q.refresh_token,expires_in:q.expires_in,type:q.type,error:q.error_description}));history.replaceState(null,'',location.pathname+location.search+'#settings')}}catch(e){}/* Apply the last-used theme before first paint so the default red never flashes */var de=document.documentElement;var dk0=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'ink':'paper';de.setAttribute('data-vtheme',dk0);try{var mt=JSON.parse(localStorage.getItem('manna.theme.v1')||'null');if(mt&&/^[a-z]+$/.test(mt.id)){if(mt.id==='linen'||mt.id==='plain')mt.id=dk0;de.setAttribute('data-vtheme',mt.id);var fsx=(window.matchMedia?matchMedia('(max-width:899px)').matches:innerWidth<=899)?mt.fsP:mt.fsD;if(fsx||mt.fs)de.style.fontSize=(fsx||mt.fs)+'px';if(mt.hc)de.classList.add('hc');if(mt.rm)de.classList.add('rm');if(mt.ng)de.classList.add('noglass')}}catch(e){}/* 1.1.29: hide the plain opening until the theme's own one is ready, so it never flashes */try{if(localStorage.getItem('manna.pro.v1')==='1'&&localStorage.getItem('manna.auth.v1'))de.classList.add('sp-pro');else de.classList.add('sp-wait')}catch(e){}try{var nv=navigator,lvs=localStorage.getItem('manna.lite.v1')||'',gfx=localStorage.getItem('manna.gfx.v1')||'auto',slowHint=!!((nv.connection&&nv.connection.saveData)||(nv.deviceMemory&&nv.deviceMemory<=2)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=2)||(window.matchMedia&&matchMedia('(prefers-reduced-transparency: reduce)').matches)),midHint=!!((nv.deviceMemory&&nv.deviceMemory<=4)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=4)),lite=gfx==='low'||(gfx==='auto'&&(lvs==='1'||(lvs.indexOf('0')!==0&&slowHint)));if(lite)de.classList.add('lite');else if(gfx==='med'||(gfx==='auto'&&lvs.indexOf('0')!==0&&midHint))de.classList.add('gfx-med')}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Manna</title><meta name="description" content="Manna is a free food, calorie and workout tracker with personalized targets and a daily Bible verse."><link rel="canonical" href="https://themannaapp.vercel.app/">
-<link rel="manifest" href="manifest.webmanifest?v=294">
+<link rel="manifest" href="manifest.webmanifest?v=295">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Manna">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="favicon.ico?v=294" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=294"><link rel="icon" type="image/png" sizes="32x32" href="icons/manna-icon-32.png?v=294"><link rel="icon" type="image/png" sizes="192x192" href="icons/manna-icon-192.png?v=294"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=294"><link rel="mask-icon" href="safari-pinned-tab.svg?v=294" color="#52101A"><meta property="og:type" content="website"><meta property="og:title" content="Manna"><meta property="og:description" content="Track food and workouts with personalized targets and a daily Bible verse."><meta property="og:url" content="https://themannaapp.vercel.app/"><meta property="og:image" content="https://themannaapp.vercel.app/img/og-image.png?v=294"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Manna: faith, fitness and food"><meta name="twitter:card" content="summary_large_image"><style>[hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}</style><style id="tokens-style">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="favicon.ico?v=295" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=295"><link rel="icon" type="image/png" sizes="32x32" href="icons/manna-icon-32.png?v=295"><link rel="icon" type="image/png" sizes="192x192" href="icons/manna-icon-192.png?v=295"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=295"><link rel="mask-icon" href="safari-pinned-tab.svg?v=295" color="#52101A"><meta property="og:type" content="website"><meta property="og:title" content="Manna"><meta property="og:description" content="Track food and workouts with personalized targets and a daily Bible verse."><meta property="og:url" content="https://themannaapp.vercel.app/"><meta property="og:image" content="https://themannaapp.vercel.app/img/og-image.png?v=295"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Manna: faith, fitness and food"><meta name="twitter:card" content="summary_large_image"><style>[hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}</style><style id="tokens-style">
 /* ===== Version 286: one consistent UI system (sizes, radii, colors, controls) ===== */
 :root{
   --t-xs:.72rem;--t-sm:.82rem;--t-md:.95rem;--t-lg:1.05rem;--t-h3:1.12rem;
@@ -3840,6 +3840,7 @@ html.sp-pro[data-vtheme="paper"] body #splash,html.sp-pro[data-vtheme="ink"] bod
         <a class="action" href="#workouts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/></svg><span id="t-logw">Log a workout</span><span class="yd-cat">Fitness</span><span class="yd-t">Workout</span><small class="yd-s" id="yd-w">View today's plan</small></a>
         <a class="action" href="#eat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3v6.5a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3M8 3v18M17.5 21V3c-2 0-3.5 2.6-3.5 6.5S15.5 15 17.5 15"/></svg><span id="t-logf">Log food</span><span class="yd-cat">Fuel</span><span class="yd-t">Food diary</span><small class="yd-s" id="yd-f">Log a meal</small></a>
       </div>
+      <div class="card surf" id="t-surf" data-w="surf" hidden></div>
       <div class="card stack" id="t-score" data-w="score"></div>
       <div class="card stack" id="t-refl" data-w="refl"></div>
       <div class="card stack tplan" id="t-plan" data-w="plan"></div>
@@ -5316,6 +5317,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+{v:295,name:'1.1.69',d:'Dec 25, 2026',t:'Home is a sticker board',s:['Water is on Home now. Tap + when you drink a glass and the toast floats up with the water.','The sun on your Day score rises as your score goes up.','New hand-drawn stickers for your plan, your week, Coach, the checklist and the closing verse. They match your theme.','The button that swaps the quick workout no longer slides off the card on small phones.']},
   {v:294,name:'1.1.68',d:'Dec 25, 2026',t:'A cleaner phone bar, clearer pop-ups, and safer checks',s:['Pop-ups now take keyboard focus when they open. Tab stays inside the pop-up, and focus goes back to the button that opened it when it closes.','When the on-screen keyboard opens, the bottom tab bar now gets out of the way. On short screens the compact bar stays fully on screen, and its buttons are easier to tap.','Inactive tab bar buttons now have names for screen readers like VoiceOver and TalkBack.','Small phones no longer cut off the bottom Faith verse buttons or push Memorize onto two lines.','One phone breakpoint (899px) is now used everywhere, so no page can pick the wrong layout.','Sliders are easier to grab on touch screens.',]},
   {v:293,name:'1.1.67',d:'Dec 25, 2026',t:'Faith on its side, and the bar clear on every phone',s:['On a phone held sideways, the Faith verse card now fits its window: the verse, the reference and all five buttons, including Memorize, sit above the bottom tab bar.','On small phones the five verse buttons stay on one row, so Memorize no longer splits onto two lines.','Phones up to 899px wide now use the phone layout, so the bottom tab bar no longer covers content on the widest phones held sideways (like iPhone 11 and XR).','The app now shows its real version again (it said 1.1.65 after the 1.1.66 update). Every page was checked at phone sizes, so nothing hides under the bottom tab bar.']},
   {v:292,name:'1.1.66',d:'Dec 24, 2026',t:'Faster tabs and cleaner day score',s:['Tab switching feels faster: the bottom bar now gives instant feedback and the highlight animation uses smooth transform-based motion.','Removed extra tab-update work and avoided unnecessary day score rerenders during page switches to reduce lag.','The Day score ring and text were refined for clearer hierarchy and smoother progress animation.']},
@@ -5861,7 +5863,7 @@ function onbInput(e){
     if(t===o||(t.closest&&t.closest('#onb-body'))){e.preventDefault();ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='294',APPNAME='1.1.68';
+var heroLast='',APPV='295',APPNAME='1.1.69';
 /* APPV is the build number (used for update checks). APPNAME is the version people see. Builds 222 and older were the beta. */
 function vName(n){n=+n;if(String(n)===String(APPV))return APPNAME;for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].v===n&&CHANGES[i].name)return CHANGES[i].name;return n&&n<=222?'Beta '+n:String(n)}
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'||id==='veil'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
@@ -6678,7 +6680,7 @@ var A2BR={safari:'Safari',chrome:'Chrome',firefox:'Firefox',edge:'Edge'};
 /* small drawings of the screens people will see */
 var A2SHARE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10.5H6.5A1.5 1.5 0 0 0 5 12v7.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V12a1.5 1.5 0 0 0-1.5-1.5H16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
 var A2PLUS='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8.5v7M8.5 12h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
-var A2ICON='<span class="a2app"><img src="icons/manna-icon-180.png?v=294" alt=""></span>';
+var A2ICON='<span class="a2app"><img src="icons/manna-icon-180.png?v=295" alt=""></span>';
 function a2Steps(E){
   var br=E.br,bn=A2BR[br]||'Safari',top=E.ipad||br==='chrome'||br==='edge',S2=[];
   S2.push({t:'Get the Manna app',h:'<div class="a2home"><div class="a2grid">'+'<i></i><i></i><i></i>'+A2ICON+'<i></i><i></i><i></i><i></i></div></div>',
@@ -9003,13 +9005,25 @@ function dayScore(){
 }
 function sunSeen(){try{return JSON.parse(localStorage.getItem('manna.sunrise.v1')||'{}').d===todayStamp()}catch(e){return false}}
 function sunMark(){try{localStorage.setItem('manna.sunrise.v1',JSON.stringify({d:todayStamp()}))}catch(e){}}
+/* Water on Home: the water in the tile is your real total, and the toast floats on it */
+function renderSurf(){
+  var el=$('#t-surf');if(!el)return;
+  el.hidden=!X('water');if(el.hidden)return;
+  var n=waterN(),G=wGoalOz(),p=Math.max(0,Math.min(100,Math.round(n/G*100))),ml=wMl(),g=ml?250/29.5735:8;
+  el.style.setProperty('--lvl',p/100);
+  var h='<div class="sf-top"><h3>Water</h3><p class="sf-n"><b>'+wNum(n)+'</b> / '+wQ(G)+'</p><p class="sf-s">'+(p>=100?'Goal reached. Well done!':n>0?wQ(G-n)+' to go':'Tap when you drink a glass.')+'</p></div>'
+    +'<div class="sf-sea" aria-hidden="true"><i class="sf-toast"></i><i class="sf-w1"></i><i class="sf-w2"></i></div>'
+    +'<div class="sf-b"><button type="button" class="btn sm" data-act="wadd" data-d="'+g+'">+ '+(ml?'250 mL':'8 oz')+'</button>'+(n>0?'<button type="button" class="btn sm sf-u" data-act="wadd" data-d="-'+g+'" aria-label="Take away one glass">−</button>':'')+'</div>';
+  if(el.dataset.h!==h){el.dataset.h=h;var a=document.activeElement,k=a&&el.contains(a)&&a.getAttribute('aria-label');var f=a&&el.contains(a);el.innerHTML=h;if(f){var b=el.querySelectorAll('.sf-b button');(k&&b[1]||b[0]).focus({preventScroll:true})}}
+}
 function renderDayScore(){
   var el=$('#t-score'),vt=$('#v-today');if(!el||!vt)return;
   var d=dayScore(),C=2*Math.PI*31,off=C*(1-d.score/100),done=d.score>=100,h,wasDone=vt.classList.contains('ds-done'),seen=sunSeen();
   h='<div class="ds-wrap"><div class="ds-ring" role="img" aria-label="Day score '+d.score+' out of 100"><svg viewBox="0 0 76 76" aria-hidden="true" focusable="false"><circle class="ds-bg" cx="38" cy="38" r="31"/><circle class="ds-fg" cx="38" cy="38" r="31" stroke-dasharray="'+C.toFixed(2)+'" stroke-dashoffset="'+(el._dsOff==null?C:el._dsOff).toFixed(2)+'"/></svg><div class="ds-num"><b>'+d.score+'</b><span>of 100</span></div></div>'
-    +'<div class="ds-info"><div class="row spread"><h3>Day score</h3><span class="badge">'+(done?'Complete':d.score+' / 100')+'</span></div>'
+    +'<div class="ds-info"><div class="row spread"><h3>Day score</h3>'+(done?'<span class="badge">Complete</span>':'')+'</div>'
     +'<p class="small muted">'+(done?'You hit 100 today. Everything counted.':d.plan===3?'All 3 daily habits are done. Finish your targets to reach 100.':d.score===0?'Build your day with habits, food, and movement.':'Keep going — reach 100 for a full day.')+'</p>'
-    +'<ul class="ds-parts">'+d.parts.map(function(p){var ok=p.got>=p.max-0.01;return '<li class="'+(ok?'ok':'')+'"><i></i><span>'+esc(p.label)+'</span><b>'+esc(p.val)+'</b></li>'}).join('')+'</ul></div></div>';
+    +'<ul class="ds-parts">'+d.parts.map(function(p){var ok=p.got>=p.max-0.01;return '<li class="'+(ok?'ok':'')+'"><i></i><span>'+esc(p.label)+'</span><b>'+esc(p.val)+'</b></li>'}).join('')+'</ul></div></div><i class="ds-sky" aria-hidden="true"></i>';
+  el.style.setProperty('--dsy',(100-d.score)+'%');renderSurf();
   if(el.dataset.h!==h){
     el.dataset.h=h;el.innerHTML=h;var fg=el.querySelector('.ds-fg');
     if(fg)requestAnimationFrame(function(){fg.style.strokeDashoffset=off.toFixed(2)});
@@ -16852,6 +16866,47 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .vslide{gap:.4re
 html body:not(#_) input[type=range]{min-height:44px}
 }
 </style>
+<style id="v1169">/* ===== 1.1.69: Home as a sticker board. Every drawing is code and follows the theme (stickers come from draw() in the v50 script) ===== */
+/* sticker headings */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-today :is(#t-plan>.row:first-child,#t-week .wk2-head,#t-x40p>.row:first-child,#t-check .card>.row:first-child) h3{position:relative;padding-left:56px!important;min-height:44px;display:flex;align-items:center}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-today :is(#t-plan>.row:first-child,#t-week .wk2-head,#t-x40p>.row:first-child,#t-check .card>.row:first-child) h3::before{content:"";position:absolute;left:-6px;top:50%;width:56px;height:56px;margin-top:-28px;background:var(--hs,var(--s-board)) center/contain no-repeat;transform:rotate(-5deg)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-week{--hs:var(--s-cal)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-x40p{--hs:var(--s-whis)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-check{--hs:var(--s-pen)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-today #t-week .wk2-range{padding-left:56px}
+/* plan steps: a sticker for each step instead of a number, with a tick when it is done */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-plan .pst .pn{position:relative;width:46px!important;height:46px!important;flex:none;margin:-4px 0 0 -6px;font-size:0!important;background:var(--s-apple) center/contain no-repeat!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-plan .pst:nth-of-type(3) .pn{background-image:var(--s-dumb)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-plan .pst:nth-of-type(4) .pn{background-image:var(--s-book)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-plan .pst.ok .pn::after{content:"\2713";position:absolute;right:-3px;bottom:-3px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:700 12px/1 var(--f-body);background:var(--accent);color:var(--accent-ink)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-plan .qwpair{display:flex!important;width:100%;max-width:100%;min-width:0}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-plan .qwpair .qwgo{min-width:0!important;flex:0 1 auto!important;max-width:calc(100% - 50px)!important}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-plan .qwpair .qwn{flex:none!important}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-plan .pst .pb{min-width:0;grid-template-columns:minmax(0,1fr)}
+/* day score: the sun rises behind the hill as the score goes up */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main #t-score.card{position:relative;overflow:hidden;padding-bottom:4.6rem!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .ds-wrap{position:relative;z-index:1}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .ds-num b{font-family:var(--f-body)!important;font-weight:700}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .ds-sky{position:absolute;inset:auto 0 0 0;height:104px;overflow:hidden;pointer-events:none}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .ds-sky::before{content:"";position:absolute;right:26px;bottom:20px;width:76px;height:76px;background:var(--s-sun) center/contain no-repeat;transform:translateY(calc(var(--dsy,100%)*.5));transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .ds-sky::after{content:"";position:absolute;inset:auto 0 0 0;height:58px;background:var(--s-scene) center bottom/max(100%,560px) auto no-repeat}
+/* water */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main #t-surf.card{position:relative;overflow:hidden;min-height:216px;padding:1.15rem!important;background:color-mix(in srgb,var(--sky) 45%,#C4E5FF)!important;color:var(--k)!important;isolation:isolate}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main #t-surf.card[hidden]{display:none!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-surf :is(h3,p,b){color:var(--k)!important;margin:0}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-surf .sf-n{font:600 1rem/1.2 var(--f-body);margin-top:.3rem}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-surf .sf-n b{font-size:2.1rem;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-surf .sf-s{font-size:.9rem;font-weight:500;margin-top:.1rem}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-surf .sf-b{position:absolute;left:1.15rem;bottom:1rem;display:flex;gap:.5rem;z-index:2}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-today #t-surf .sf-b .btn{background:var(--k)!important;color:#fff!important;min-height:44px;padding:0 1.15rem!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-today #t-surf .sf-b .sf-u{background:#fff!important;color:var(--k)!important;min-width:44px;padding:0!important;justify-content:center}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-surf .sf-sea{--sea:color-mix(in srgb,var(--sky) 34%,#3C9BEA);position:absolute;inset:0;z-index:-1;transform:translateY(calc(68% - var(--lvl,0)*46%));transition:transform .9s cubic-bezier(.3,1.3,.5,1)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-surf .sf-w1,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-surf .sf-w2{position:absolute;left:-120px;right:-120px;top:0;bottom:-120px;background:var(--sea);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='600'%3E%3Cpath d='M0 12Q30 -8 60 12T120 12V600H0Z'/%3E%3C/svg%3E") 0 0/120px 600px repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='600'%3E%3Cpath d='M0 12Q30 -8 60 12T120 12V600H0Z'/%3E%3C/svg%3E") 0 0/120px 600px repeat-x}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-surf .sf-w1{top:-8px;opacity:.45}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-surf .sf-w2{top:6px;left:-180px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-surf .sf-toast{position:absolute;right:26px;top:-84px;width:112px;height:112px;background:var(--s-loaf) center/contain no-repeat;transform:rotate(6deg);transform-origin:50% 90%}
+/* closing verse: a dove above the words */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-today .verse-strip::before{content:"";display:block;width:76px;height:76px;margin:0 auto .2rem;background:var(--s-dove) center/contain no-repeat}
+@media (min-width:900px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-surf .sf-toast{right:12%}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .ds-sky::before{bottom:34px}}
+@media (max-width:360px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-surf .sf-toast{width:84px;height:84px;top:-62px;right:12px}}
+@media (prefers-reduced-motion:no-preference){
+html:not(.rm):not(.lite) #t-surf .sf-w1{animation:sf-w 7s linear infinite}html:not(.rm):not(.lite) #t-surf .sf-w2{animation:sf-w 4.6s linear infinite reverse}
+html:not(.rm):not(.lite) #t-surf .sf-toast{animation:sf-bob 3.4s ease-in-out infinite}
+@keyframes sf-w{to{transform:translateX(120px)}}@keyframes sf-bob{0%,100%{transform:translateY(0) rotate(7deg)}50%{transform:translateY(5px) rotate(-5deg)}}}
+@media (prefers-reduced-motion:reduce){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-surf .sf-sea,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .ds-sky::before{transition:none}}
+</style>
 <script id="v1168js">
 /* 1.1.68: pop-ups take keyboard focus when they open, keep Tab inside, and give focus back when they close.
    The food pop-up already did this for itself; this does it for every pop-up, including ones added later. */
@@ -17014,7 +17069,20 @@ book=st(p(K),p(K,'fill="'+mix(c[1],W,.55)+'"')+p('M60 36V96')+p('M27 48Q40 44 50
 /* sun */
 var Q='',i;for(i=0;i<10;i++)Q+='<path d="M60 6L70 26H50Z" transform="rotate('+i*36+' 60 60)"/>';
 var sun=st(Q+'<circle cx="60" cy="60" r="34"/>','<g fill="'+a+'">'+Q+'</g><circle cx="60" cy="60" r="33" fill="'+b+'"/>'+p('M42 54Q46 40 58 37','stroke="'+W+'" stroke-width="5"'),k);
-return {loaf:loaf,dumb:dumb,apple:apple,flame:flame,book:book,sun:sun}}
+/* 1.1.69: clipboard, calendar, whistle, pencil, dove */
+var box=function(x,y,w,h,r,q){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'"'+(q||'')+'/>'},
+paper=mix(c[1],W,.6),
+board=st(box(24,22,72,84,10)+box(44,12,32,20,8),box(24,22,72,84,10,' fill="'+b+'"')+box(33,34,54,63,4,' fill="'+paper+'" stroke-width="3"')+box(44,12,32,20,8,' fill="'+a+'"')
++p('M41 50L46 55L54 45M41 70L46 75L54 65','stroke="'+l+'" stroke-width="5"')+p('M61 51H79M61 71H79M42 88H70','stroke-width="4" opacity=".55"'),k),
+cal=st(box(18,24,84,78,12)+p('M40 14V32M80 14V32'),box(18,24,84,78,12,' fill="'+paper+'"')+p('M18 48V36Q18 24 30 24H90Q102 24 102 36V48Z','fill="'+f+'"')+p('M40 14V32M80 14V32','stroke-width="7"')
++'<g stroke="none" fill="'+mix(paper,k,.25)+'">'+[34,52,70,88].map(function(x){return '<circle cx="'+(x-1)+'" cy="62" r="5"/>'+(x<80?'<circle cx="'+(x-1)+'" cy="84" r="5"/>':'')}).join('')+'</g>'+p('M78 82L85 90L98 73','stroke="'+l+'" stroke-width="7"'),k),
+WB='M46 40H102Q108 40 108 46V56Q108 60 103 60L82 63Q84 94 52 96Q20 94 20 67Q21 42 46 40Z',
+whis=st(p(WB)+p('M52 40V26M34 18L40 26M52 10V18M70 18L64 26'),p(WB,'fill="'+a+'"')+p('M29 64Q31 51 45 49','stroke="'+mix(a,W,.65)+'" stroke-width="5"')+'<circle cx="51" cy="69" r="13" fill="'+mix(a,k,.55)+'"/><circle cx="54" cy="72" r="6" fill="'+b+'" stroke-width="3"/>'+p('M80 41V53','stroke-width="6"')+p('M34 16L39 25M52 10V22M70 16L65 25','stroke-width="5"'),k),
+PN='M24 96L30 72L80 22Q87 15 95 23L98 26Q106 34 99 41L49 91Z',
+pen=st(p(PN),p(PN,'fill="'+b+'"')+p('M24 96L30 72L49 91Z','fill="#FFE6B3"')+p('M24 96L27 85L35 93Z','fill="'+k+'"')+p('M70 32L89 51L99 41Q106 34 98 26L95 23Q87 15 80 22Z','fill="#FF8DB8"')+p('M40 70L72 38','stroke="'+W+'" stroke-width="4" opacity=".8"'),k),
+DV='M12 58L28 52Q32 38 46 40Q54 42 58 52Q62 26 92 14Q96 40 84 56Q98 58 110 74Q92 78 82 76Q70 94 48 90Q28 86 26 64Z',
+dove=st(p(DV)+p('M50 92Q44 100 34 104M40 98L32 94'),p(DV,'fill="'+W+'"')+p('M58 52Q60 68 74 70Q84 66 84 56','stroke-width="3.5"')+p('M68 46Q72 32 84 26M75 53Q82 44 87 36','stroke-width="3" opacity=".4"')+'<circle cx="38" cy="52" r="3.4" fill="'+k+'" stroke="none"/>'+p('M12 58L28 52L26 63Z','fill="'+b+'"')+p('M20 62Q16 78 24 90','stroke="'+l+'" stroke-width="4"')+p('M18 72Q8 70 6 78Q14 82 19 76ZM22 84Q32 78 36 85Q30 92 23 88Z','fill="'+l+'" stroke-width="3"'),k);
+return {loaf:loaf,dumb:dumb,apple:apple,flame:flame,book:book,sun:sun,board:board,cal:cal,whis:whis,pen:pen,dove:dove}}
 var R0=document.documentElement,last='';
 function set(){var id=R0.getAttribute('data-vtheme')||'paper';if(id===last)return;var c=T[id]||T.paper,s=draw(c),z=R0.style;last=id;
 z.setProperty('--x50d',c[0]);z.setProperty('--x50l',c[1]);for(var n in s){z.setProperty('--x50-'+n,s[n]);z.setProperty('--s-'+n,s[n])}
