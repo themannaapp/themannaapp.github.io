@@ -1,6 +1,7 @@
 <!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Manna look check</title>
 <style>body{margin:0;background:#888;font:12px sans-serif;display:flex;flex-wrap:wrap;gap:8px;padding:8px}figure{margin:0}iframe{border:0;display:block;background:#fff}pre{white-space:pre-wrap;background:#fff;margin:0;padding:4px;max-width:900px}</style>
 <script>
+(function(){
 /* Internal check page: draws one version of Manna from this repo with sample data, or several side by side.
    ?s=<commit>&f=index.html&t=<theme>&v=<view>&pro=1&y=<scroll>&c=<selectors to tap, ;>&w=&h=&n=  - lists with commas draw one frame each */
 var q=new URLSearchParams(location.search),inner=q.get('in')==='1';
@@ -44,4 +45,5 @@ if(!inner){
       var base=[255,255,255,1];while(st.length)base=over(st.pop(),base);var v=cr(over(col,base),base),big=parseFloat(s.fontSize)>=24||(parseFloat(s.fontSize)>=18.6&&+s.fontWeight>=700);if(v<(big?3:4.5)&&!e.closest(':disabled')){var key=nd.data.trim().slice(0,24)+' '+v.toFixed(1)+(img?' img':'')+' <'+e.tagName+'.'+String(e.className).slice(0,24)+'>';if(!seen[key]){seen[key]=1;bad.push(key)}}}
     if(bad.length)out.push('  LOW '+bad.slice(0,12).join(' | '));if(errs.length)out.push('  ERR '+errs.slice(0,6).join(' | '));return out.join('\n')}
 }
+})();
 </script>
