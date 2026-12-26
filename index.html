@@ -1642,7 +1642,7 @@ html[data-vtheme=paper]:root{--bg:#FAF4E8;--surface:#FAF4E8;--tabbar:#FAF4E8;--p
 :is(h1,h2,h3,.vh h2,.fi-en,.dh p b){letter-spacing:-.015em}
 main :is(h1,h2),.modal h2{letter-spacing:-.02em}
 /* the name, in its old hand */
-html #v-today .mh-word,html .brand :is(b,.logo),html .mh-pro .mpro-w{font-family:var(--f-verse);font-style:italic;font-weight:600;letter-spacing:0}
+:is(.mh-word,.mh-word span,.brand b,.brand .logo,.mpro-w,.ld-brand b,.ld-brand span):not(#_){font-family:var(--f-verse);font-style:italic;font-weight:600;letter-spacing:0}
 #v-today .hero .verse{font:500 1.4375rem/1.36 var(--f-body);letter-spacing:-.005em}
 #v-scripture .vfvt{font-size:1.3125rem;line-height:1.45;font-weight:500}
 
@@ -1662,11 +1662,11 @@ html:not(#_):not(#_) main .card .card:not(#_){margin:0;padding:0;background:none
 html:not(#_):not(#_):not(#_) :is(#subnav a[aria-current=page],.sctab[aria-selected=true],#s-sw .swdot.on){background:var(--accent);color:var(--accent-ink)}
 
 /* ---- Faith: the verse is a card again, over the field, with Manna ---- */
-.sc-day .sc-scene{border-radius:30px;background:var(--s-cloud) 80% 9%/104px auto no-repeat,var(--s-cloud) 9% 5%/56px auto no-repeat,var(--sc)}
+.sc-day .sc-scene{border-radius:30px;background:var(--s-cloud) 84% 14px/84px auto no-repeat,var(--s-cloud) 8% 34px/50px auto no-repeat,var(--sc)}
 .sc-day.sc-day{--wheat:118px}
 #v-scripture.sc-day .sc-scene::before{content:"";width:104px;height:104px;right:16px;bottom:78px;border-radius:0;background:var(--s-loaf) center/contain no-repeat}
 .sc-day.sc-day .sc-scene::after{height:118px;background:var(--s-scene) 50% 100%/max(100%,700px) auto no-repeat}
-#v-scripture.sc-day .vslide{justify-content:center;padding:24px 26px 232px}
+#v-scripture.sc-day .vslide{justify-content:center;padding:84px 26px 196px}
 #v-scripture .vs-q{font:500 1.75rem/1.3 var(--f-body);letter-spacing:-.01em;text-indent:-.4em}
 #v-scripture .vs-q.m{font-size:1.4375rem;line-height:1.36}#v-scripture .vs-q.l{font-size:1.1875rem;line-height:1.4}
 #v-scripture .vs-foot{margin-top:var(--s4);line-height:1.4}
