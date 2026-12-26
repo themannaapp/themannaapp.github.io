@@ -1642,7 +1642,7 @@ html[data-vtheme=paper]:root{--bg:#FAF4E8;--surface:#FAF4E8;--tabbar:#FAF4E8;--p
 :is(h1,h2,h3,.vh h2,.fi-en,.dh p b){letter-spacing:-.015em}
 main :is(h1,h2),.modal h2{letter-spacing:-.02em}
 /* the name, in its old hand */
-html #v-today .mh-word,html .brand :is(b,.logo),html .mh-pro .mpro-w{font-family:var(--f-verse);font-style:italic;font-weight:600;letter-spacing:0}
+:is(.mh-word,.mpro-w,.brand b,.ld-brand):not(#_):not(#_){font-family:var(--f-verse);font-style:italic;font-weight:600;letter-spacing:0}
 #v-today .hero .verse{font:500 1.4375rem/1.36 var(--f-body);letter-spacing:-.005em}
 #v-scripture .vfvt{font-size:1.3125rem;line-height:1.45;font-weight:500}
 
@@ -1662,11 +1662,11 @@ html:not(#_):not(#_) main .card .card:not(#_){margin:0;padding:0;background:none
 html:not(#_):not(#_):not(#_) :is(#subnav a[aria-current=page],.sctab[aria-selected=true],#s-sw .swdot.on){background:var(--accent);color:var(--accent-ink)}
 
 /* ---- Faith: the verse is a card again, over the field, with Manna ---- */
-.sc-day .sc-scene{border-radius:30px;background:var(--s-cloud) 80% 9%/104px auto no-repeat,var(--s-cloud) 9% 5%/56px auto no-repeat,var(--sc)}
+.sc-day .sc-scene{border-radius:30px;background:var(--s-cloud) 84% 14px/84px auto no-repeat,var(--s-cloud) 8% 34px/50px auto no-repeat,var(--sc)}
 .sc-day.sc-day{--wheat:118px}
 #v-scripture.sc-day .sc-scene::before{content:"";width:104px;height:104px;right:16px;bottom:78px;border-radius:0;background:var(--s-loaf) center/contain no-repeat}
 .sc-day.sc-day .sc-scene::after{height:118px;background:var(--s-scene) 50% 100%/max(100%,700px) auto no-repeat}
-#v-scripture.sc-day .vslide{justify-content:center;padding:24px 26px 232px}
+#v-scripture.sc-day .vslide{justify-content:center;padding:84px 26px 196px}
 #v-scripture .vs-q{font:500 1.75rem/1.3 var(--f-body);letter-spacing:-.01em;text-indent:-.4em}
 #v-scripture .vs-q.m{font-size:1.4375rem;line-height:1.36}#v-scripture .vs-q.l{font-size:1.1875rem;line-height:1.4}
 #v-scripture .vs-foot{margin-top:var(--s4);line-height:1.4}
@@ -1762,7 +1762,7 @@ main .lw .btn.fi-log.x:not(#_){min-height:48px;font-size:var(--t16);background:r
 .lw .fi-end .fi-up{align-content:center;justify-items:center;text-align:center}.lw .fi-end .fi-en{text-align:center}
 .lw-sum{display:flex;justify-content:center;gap:28px}.lw-sum b{display:block;font:600 2rem/1.1 var(--f-body);font-variant-numeric:tabular-nums}.lw-sum span{font-size:var(--t14);color:var(--muted)}
 .lw-sum :nth-child(1) b{color:#FFD60A}.lw-sum :nth-child(2) b{color:#30D158}.lw-sum :nth-child(3) b{color:#64B5FF}
-.lw .lw-c{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s5);min-height:calc(100svh - 24px);padding:var(--s4) 6px;text-align:center}
+.lw .lw-c{display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:clamp(14px,2.6svh,24px);height:calc(100svh - 24px);overflow-y:auto;scrollbar-width:none;padding:var(--s4) 6px;text-align:center}
 .lw-c h2{font-size:var(--t22);color:#30D158}.lw-c .bt{font:600 clamp(4rem,22vw,6rem)/1 var(--f-body);color:#FFD60A;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .lw-cb{display:flex;gap:22px}.lw-cb button{all:unset;display:grid;justify-items:center;gap:8px;cursor:pointer;font-size:var(--t14);color:#D1D1D6}.lw-cb i{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:rgba(142,142,147,.22);color:#fff}.lw-cb svg{width:26px;height:26px}.lw-cb .y i{background:rgba(255,214,10,.2);color:#FFD60A}.lw-cb .g i{background:rgba(48,209,88,.22);color:#30D158}.lw-cb .r i{background:rgba(255,69,58,.22);color:#FF6961}
 .lw-c .fi-rp .chips{justify-content:center}.lw-c .linkbtn.linkbtn{color:#30D158;text-decoration:none}.lw-c .fi-more .linkbtn.linkbtn{color:#D1D1D6}.lw-c .fi-more .linkbtn.fi-del{color:#FF6961}.lw-c .fi-more{justify-content:center;margin:0}
@@ -7027,7 +7027,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
-{v:299,name:'1.1.72',d:'Dec 26, 2026',t:'The pill and the glass are back',s:['The bottom bar floats again: a glass pill, with the page you are on in color and by name. It shrinks a little while you read down.','Settings, Coach and sound sit together in one glass button at the top, and page tabs are a glass bar that slides back in when you scroll up.','Pop-ups are glass sheets that float clear of the edges.','On Home, Today rises over the wheat field as a pane of glass. In Faith, the field runs behind the bar.','Lists, numbers and pictures are laid out the way they were in 1.1.71.','Prefer it solid? Turn off Glass in Settings, Look. Manna also follows your phone\'s Reduce Transparency setting.','You can pinch to zoom again when you want bigger text, and Bible verses can be picked with a keyboard.','Syncing between your devices uses much less data.']},
+{v:299,name:'1.1.72',d:'Dec 26, 2026',t:'The old Manna, tidied up',s:['The bottom bar floats again: a glass pill, with the page you are on in color and by name. The top buttons and page tabs are glass too.','The classic font is back everywhere, and the Hoop Havoc font is gone.','Faith is a verse card over the wheat field again, with Manna in the corner. The Bible reads in its old book type, and topics have their pictures back.','Workouts are cards again, with the type, minutes and level at a glance.','A workout runs on a dark screen again: big numbers, a ring that fills as you log sets, and controls when you swipe right.','A better countdown. Rest empties a big ring, turns yellow then red, beeps for the last 3 seconds, and says Go. Take 15 seconds off, add 15, or hide it while you type.','Prefer it solid? Turn off Glass in Settings, Look.','You can pinch to zoom again when you want bigger text, and Bible verses can be picked with a keyboard.','Syncing between your devices uses much less data.']},
 {v:297,name:'1.1.71',d:'Dec 26, 2026',t:'Manna, rebuilt',s:['Every screen is new, with the same features and everything you saved.','Home opens on the day\'s verse over a wheat field. The sun climbs as you eat, move and read.','Every theme has its own sky and field.','Eat starts with one box: type what you ate, or use your voice, a photo or a barcode.','Drink is a glass that fills as you add water.','The workout screen has bigger numbers and buttons, so it is easier to use mid-set.','Setup is 10 short screens, and the tour is 10 cards.','Removing or changing a food on an earlier day now updates that day.','Your data download now includes your Home checklist.']},
  {v:296,name:'1.1.70',d:'Dec 25, 2026',t:'A brighter, simpler Manna',s:['Day score is new: the sun climbs an arc, and Eat, Move, Read and Water each have a button right there.','Home is shorter. The floating water card is gone, and the cards you may still want are in Settings, Look.','Drink shows one big number and a bar in place of the bottle.','Fitness, Fuel, Stats, History and Settings each open with one bright card.','Pro cards are calmer, and error messages say what went wrong and what to do.']},
 {v:295,name:'1.1.69',d:'Dec 25, 2026',t:'Home is a sticker board',s:['Water is on Home now. Tap + when you drink a glass and the toast floats up with the water.','The sun on your Day score rises as your score goes up.','New hand-drawn stickers for your plan, your week, Coach, the checklist and the closing verse. They match your theme.','The button that swaps the quick workout no longer slides off the card on small phones.']},
