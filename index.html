@@ -1691,6 +1691,14 @@ html:not(#_):not(#_):not(#_) :is(#subnav a[aria-current=page],.sctab[aria-select
 @media (min-width:900px){#v-scripture.sc-day .vslide{padding:48px 64px 210px}#v-scripture .vs-q{font-size:2.5rem;max-width:18em}#v-scripture .vs-q.m{font-size:1.875rem}#v-scripture .vs-q.l{font-size:1.4375rem}
   #v-scripture.sc-day .vs-rail{right:auto;left:64px;bottom:28px;gap:8px}#v-scripture.sc-day .vs-btn{flex:0 0 96px}#v-scripture.sc-day .sc-scene::before{width:150px;height:150px;right:9%;bottom:92px}
   .vs-next{display:inline-flex;position:absolute;right:32px;bottom:36px;margin:0;color:#221A12}}
+/* a phone held sideways: the words on the left, the buttons on the right */
+@media (max-width:899px) and (max-height:500px){
+  .sc-day.sc-day{--wheat:0px}.sc-day.sc-day .sc-scene::after{display:none}.sc-day.sc-day .sc-scene{border-radius:24px}
+  #v-scripture.sc-day .vslide{padding:8px 324px 8px 24px}
+  #v-scripture .vs-q,#v-scripture .vs-q.m{font-size:1.125rem;line-height:1.35}#v-scripture .vs-q.l{font-size:.875rem;line-height:1.35}#v-scripture .vs-q:not(#_){max-width:none}#v-scripture .vs-foot{margin-top:var(--s2)}#v-scripture .vs-foot span:last-child{display:none}
+  #v-scripture.sc-day .vs-rail{left:auto;right:14px;bottom:auto;top:50%;transform:translateY(-50%);width:290px;display:flex;flex-wrap:wrap}#v-scripture.sc-day .vs-btn{flex:1 0 30%;min-height:56px}
+}
+@media (min-width:900px) and (max-height:620px){#v-scripture.sc-day .vslide{padding:16px 64px 104px}#v-scripture .vs-q{font-size:1.625rem}#v-scripture .vs-q.m{font-size:1.25rem}#v-scripture .vs-q.l{font-size:1.0625rem}.sc-day.sc-day .sc-scene{background:var(--sc)}#v-scripture.sc-day .sc-scene::before{display:none}}
 /* the reader opens like a book */
 #v-scripture .yv-txt p{font-size:calc(1.375rem*var(--rsz,1));line-height:1.58;font-weight:500}
 #v-scripture .yv-txt.sans p{font-size:calc(1.125rem*var(--rsz,1));font-weight:400}
@@ -7027,7 +7035,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
-{v:299,name:'1.1.72',d:'Dec 26, 2026',t:'The old Manna, tidied up',s:['The bottom bar floats again: a glass pill, with the page you are on in color and by name. The top buttons and page tabs are glass too.','The classic font is back everywhere, and the Hoop Havoc font is gone.','Faith is a verse card over the wheat field again, with Manna in the corner. The Bible reads in its old book type, and topics have their pictures back.','Workouts are cards again, with the type, minutes and level at a glance.','A workout runs on a dark screen again: big numbers, a ring that fills as you log sets, and controls when you swipe right.','A better countdown. Rest empties a big ring, turns yellow then red, beeps for the last 3 seconds, and says Go. Take 15 seconds off, add 15, or hide it while you type.','Prefer it solid? Turn off Glass in Settings, Look.','You can pinch to zoom again when you want bigger text, and Bible verses can be picked with a keyboard.','Syncing between your devices uses much less data.']},
+{v:299,name:'1.1.72',d:'Dec 26, 2026',t:'The old Manna, tidied up',s:['The bottom bar floats again: a glass pill, with the page you are on in color and by name. The top buttons and page tabs are glass too.','The classic font is back everywhere, and the Hoop Havoc font is gone.','Faith is a verse card over the wheat field again, with Manna in the corner. The Bible reads in its old book type, and topics have their pictures back.','Workouts are cards again, with the type, minutes and level at a glance.','A workout runs on a dark screen again: big numbers, a ring that fills as you log sets, and controls when you swipe right.','A better countdown. Rest empties a big ring, turns yellow then red, beeps for the last 3 seconds, and says Go. Take 15 seconds off, add 15, or hide it while you type.','Prefer it solid? Turn off Glass in Settings, Look.']},
 {v:297,name:'1.1.71',d:'Dec 26, 2026',t:'Manna, rebuilt',s:['Every screen is new, with the same features and everything you saved.','Home opens on the day\'s verse over a wheat field. The sun climbs as you eat, move and read.','Every theme has its own sky and field.','Eat starts with one box: type what you ate, or use your voice, a photo or a barcode.','Drink is a glass that fills as you add water.','The workout screen has bigger numbers and buttons, so it is easier to use mid-set.','Setup is 10 short screens, and the tour is 10 cards.','Removing or changing a food on an earlier day now updates that day.','Your data download now includes your Home checklist.']},
  {v:296,name:'1.1.70',d:'Dec 25, 2026',t:'A brighter, simpler Manna',s:['Day score is new: the sun climbs an arc, and Eat, Move, Read and Water each have a button right there.','Home is shorter. The floating water card is gone, and the cards you may still want are in Settings, Look.','Drink shows one big number and a bar in place of the bottle.','Fitness, Fuel, Stats, History and Settings each open with one bright card.','Pro cards are calmer, and error messages say what went wrong and what to do.']},
 {v:295,name:'1.1.69',d:'Dec 25, 2026',t:'Home is a sticker board',s:['Water is on Home now. Tap + when you drink a glass and the toast floats up with the water.','The sun on your Day score rises as your score goes up.','New hand-drawn stickers for your plan, your week, Coach, the checklist and the closing verse. They match your theme.','The button that swaps the quick workout no longer slides off the card on small phones.']},
@@ -9059,7 +9067,7 @@ function vfSize(){
   var top=f.getBoundingClientRect().top+window.scrollY,tb=$('#tabs'),bot=16;
   if(tb&&tb.getClientRects().length&&getComputedStyle(tb).position==='fixed'){var r=tb.getBoundingClientRect();if(r.top>window.innerHeight/2)bot=window.innerHeight-r.top+12}
   /* 1.1.68: on the smallest phone held upright (320 x 568), 350px is enough room for the verse card, so the buttons sit above the tab bar without scrolling. Sideways keeps 380px. */
-  var minH=(window.innerWidth<=340&&window.innerHeight>window.innerWidth)?350:380;
+  var minH=(window.innerWidth<=340&&window.innerHeight>window.innerWidth)?350:(window.innerHeight<=500&&window.innerWidth<900?178:380);
   var h=Math.max(minH,Math.round(window.innerHeight-top-bot));
   f.style.setProperty('--fh',h+'px');
 }
