@@ -22,7 +22,7 @@ window.fetch('https://raw.githubusercontent.com/themannaapp/themannaapp.github.i
   st.setItem('manna.gfx.v1',q.get('G')||'high');if(q.get('pro')!=='0'){st.setItem('manna.pro.v1','1');st.setItem('manna.auth.v1','{"x":1}')}
   if(q.get('new')==='1')st.clear();
   var wf=window.fetch;window.fetch=function(u){if(/version\.json/.test(String(u&&u.url||u)))return Promise.resolve(new Response(JSON.stringify({v:+VER,name:'x'}),{headers:{'Content-Type':'application/json'}}));return wf.apply(this,arguments)};
-  if(q.get('rt')==='1')t=t.replace(/prefers-reduced-transparency:reduce/g,'min-width:1px');
+  if(q.get('rt')==='1')t=t.replace(new RegExp('prefers-reduced-'+'transparency:reduce','g'),'min-width:1px');
   if(q.get('fr')==='1')t=t.replace('function frOn(){','function frOn(){return true;').replace('if(!ACC.cfg||!ACC.cfg.accounts)h=','if(false)h=').replace('var FR={busy:false,data:null,handle:undefined',"var FR={busy:false,data:{friends:[{username:'jo',display:'Jo Park',name:'Jo Park',workouts:[{ts:Date.now()-36e5,min:40,name:'Push Day'}]}],incoming:[],outgoing:[],blocked:[],cheers:[]},handle:{username:'sam',display:'Sam'}");
   t+='<style>::-webkit-scrollbar{display:none}html *{scrollbar-width:none!important}html{scrollbar-width:none!important}vercel-live-feedback{display:none}'+(q.get('toast')==='1'?'':'.toasts{display:none!important}')+(q.get('css')?q.get('css'):'')+'</style>';
   document.open();document.write(t);document.close();
