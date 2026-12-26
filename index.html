@@ -129,7 +129,6 @@ main .seg,.modal .seg{display:flex;gap:4px;padding:4px;background:var(--fill);bo
 #v-today .dr .btn{min-width:88px}
 #v-today .dr-ok{display:grid;place-items:center;width:44px;height:44px;background:none;color:var(--ok)}#v-today .dr-ok svg{width:26px;height:26px}
 
-#v-today .hero .ds-sun:is(::before,::after){display:none}
 #v-today .hero .ds-sun::before,#v-today .hero .ds-sun::after{display:none}
 /* this week: seven days, then three plain lines */
 #t-week :is(.wk2-head,.row){align-items:center}
@@ -200,11 +199,19 @@ html[data-vtheme=fitness]:root{--sky0:#10301C;--sky1:#0F4A26;--sky-ink:#fff}html
   html:not(.rm) .modal:not([hidden]) .mback{animation:uiFade .2s ease-out}
   html:not(.rm) #subnav a,html:not(.rm) .sctabs :is(a,button),html:not(.rm) .tabs a{transition:color .15s,border-color .15s}
 }
+
+/* ---- shared fixes after joining the areas ---- */
+html{scroll-padding-bottom:96px}
+html.tabs-compact .tabs.tabs{opacity:1;transform:none}
+html:not([data-vtheme=paper],[data-vtheme=ink],[data-vtheme=veil],[data-vtheme=fitness]) .hero .btn.primary{--go:var(--sky-ink);--go-ink:var(--sky1);background:var(--go);color:var(--go-ink)}
+.tgc .tgc-w{background:none;padding:0;border:0}
+@media (min-width:900px){#v-friends .fr-scene{margin-inline:0;border-radius:var(--r-l)}}
 </style>
 <style id="ui-fuel">
 /* Fuel: Eat, Drink, Diary, Recipes, foods and every food pop-up.
    The one bright thing: the Log button on Eat, the glass on Drink. Everything else is a list. */
-body:has(:is(#v-eat,#v-drink,#v-meals,#v-foods):not([hidden])) #subnav{position:relative;top:0;justify-content:flex-start;gap:var(--s6)}
+body:has(:is(#v-eat,#v-drink,#v-meals,#v-foods):not([hidden])) #subnav{position:relative;top:0}
+@media (min-width:900px){#subnav.subnav{justify-content:flex-start;gap:var(--s6)}}
 @media (max-width:899px){
   body:has(:is(#v-eat,#v-drink,#v-meals,#v-foods):not([hidden])){
     & #subnav{margin-top:48px}
@@ -407,8 +414,8 @@ section.view>:is(#e-quick,#r-build)>h3::after{content:"";display:block;position:
    One bright panel at the top of Workouts, then plain rows. fi- names are only used here. */
 main:has(>:is(#v-workouts,#v-schedule,#v-history,#v-stats):not([hidden]))>#subnav{top:0}
 @media (max-width:899px){
-  main:has(>:is(#v-workouts,#v-schedule,#v-history,#v-stats):not([hidden]))>#subnav{margin-top:52px}
-  body:has(:is(#v-workouts,#v-schedule,#v-history,#v-stats):not([hidden])) .pgname:not(#_){font:600 var(--t28)/44px var(--f-display)}
+  main:has(>:is(#v-workouts,#v-schedule,#v-history,#v-stats):not([hidden]))>#subnav{margin-top:48px}
+  body:has(:is(#v-workouts,#v-schedule,#v-history,#v-stats):not([hidden])) .pgname:not(#_){font:600 var(--t28)/44px var(--f-display);top:calc(env(safe-area-inset-top,0px) + 8px)}
 }
 :is(#v-workouts,#v-schedule,#v-history,#v-stats,#v-session){display:block;gap:0;margin:0;max-width:none}
 :is(#v-workouts,#v-schedule,#v-history,#v-stats) .card{padding:var(--s6) 0}
@@ -9687,7 +9694,7 @@ function renderHistory(){
     out+=sdWrap(row,'hdel',x.id,x.name);
   });
   if(moreN)out+='<button type="button" class="btn hmore" data-act="hmore">Show '+moreN.toLocaleString('en-US')+' older</button>';
-  if(older)out+='<button type="button" class="prolock" data-act="proopen"><span aria-hidden="true">🔒</span><span><b>'+older+' older session'+(older===1?'':'s')+'</b><small>Free shows the last '+FREE_HIST_DAYS+' days. See everything with Pro.</small></span>'+proBadge()+'</button>';
+  if(older)out+='<button type="button" class="prolock" data-act="proopen">'+LOCK+'<span><b>'+older+' older session'+(older===1?'':'s')+'</b><small>Free shows the last '+FREE_HIST_DAYS+' days. See everything with Pro.</small></span>'+proBadge()+'</button>';
   try{hperBind()}catch(e){}
   var hl=$('#h-list'),hh=out||'<p class="muted">Nothing here yet.</p>';if(hl.dataset.h!==hh||!hl.innerHTML){hl.dataset.h=hh;hl.innerHTML=hh}
 }
@@ -12749,11 +12756,11 @@ function voiceLog(){
   btn.textContent='● Listening… tap to stop';btn.classList.add('primary');
   r.onresult=function(ev){var t='';for(var i=0;i<ev.results.length;i++){t+=ev.results[i][0].transcript;if(ev.results[i].isFinal)fin=t}inp.value=t};
   r.onerror=function(ev){toast(ev.error==='not-allowed'||ev.error==='service-not-allowed'?'Allow microphone access for Manna to use voice.':'Couldn\'t hear that. Try again.')};
-  r.onend=function(){VREC=null;btn.innerHTML='🎙 Speak it';btn.classList.remove('primary');var t=(fin||inp.value||'').trim();
+  r.onend=function(){VREC=null;btn.textContent='Speak it';btn.classList.remove('primary');var t=(fin||inp.value||'').trim();
     if(!t)return;inp.value='';
     if(location.protocol!=='file:'){askFood(t,null,{noAmt:true,fallback:'voice'});return}
     t0=performance.now();doLog(t,'voice');refresh();if(aiLeft()<=0)toast(aiLeftText()||'No credits left today, so this was logged the simple way.')};
-  try{r.start()}catch(e){VREC=null;btn.innerHTML='🎙 Speak it';btn.classList.remove('primary')}
+  try{r.start()}catch(e){VREC=null;btn.textContent='Speak it';btn.classList.remove('primary')}
 }
 /* ---------- This week on Home, plus a daily tip and an optional reflection question ---------- */
 var REFQ=['Where did you notice God\'s care for you today?','What is one thing you are thankful for about your body today?','What is weighing on you that you could hand over in prayer?','Who could you encourage this week?','What would rest look like for you this week?','When did you feel strong today, in any sense?','What habit is helping you most right now?','What do you want to ask God for this week?','Where do you need patience with yourself?','What verse or idea has stayed with you lately?','How can you care for your body as a gift this week?','What small win can you celebrate today?','What is one thing you want to let go of?','Who has been a blessing to you lately?'];
@@ -13851,10 +13858,10 @@ function x40onActive(){var o=x40st(),t=todayStamp();if(o.cel===t||!x40active(t))
   prefSave()}
 function x40checkin(){var o=x40st();o.days[todayStamp()]=1;x40onActive();prefSave()}
 function x40weekRow(){var D=['M','T','W','T','F','S','S'],ws=weekStart(),h='';for(var i=0;i<7;i++){var d=new Date(ws);d.setDate(ws.getDate()+i);var k=x40ymd(d),fut=d>new Date(),fz=x40st().frzUsed[k],on=!fut&&x40active(k);
-  h+='<li class="'+(on?(fz?'fz':'on'):'')+(k===todayStamp()?' now':'')+'"><i aria-hidden="true">'+(fz?'🧊':on?'🔥':'')+'</i><span aria-hidden="true">'+D[i]+'</span><span class="vh-only">'+['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][i]+(fut?'':fz?': kept by a streak freeze':on?': counted':': not counted')+'</span></li>'}return '<ol class="x40wk" aria-label="This week">'+h+'</ol>'}
+  h+='<li class="'+(on?(fz?'fz':'on'):'')+(k===todayStamp()?' now':'')+'"><i aria-hidden="true">'+(on?'✓':'')+'</i><span aria-hidden="true">'+D[i]+'</span><span class="vh-only">'+['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][i]+(fut?'':fz?': kept by a streak freeze':on?': counted':': not counted')+'</span></li>'}return '<ol class="x40wk" aria-label="This week">'+h+'</ol>'}
 function x40nextMs(n){for(var i=0;i<X40MS.length;i++)if(X40MS[i]>n)return X40MS[i];return n+100}
 function x40streakHtml(){var o=x40st(),n=x40streak(),t=x40active(todayStamp()),nx=x40nextMs(n),hr=new Date().getHours();
-  var h='<div class="x40sk'+(t?' done':'')+'"><div class="x40fl" aria-hidden="true">🔥</div><div class="x40sn"><b>'+n+'</b><span>day streak</span></div>'
+  var h='<div class="x40sk'+(t?' done':'')+'"><div class="x40fl" aria-hidden="true"></div><div class="x40sn"><b>'+n+'</b><span>day streak</span></div>'
     +'<div class="x40fz" title="Streak freezes cover a day you miss">'+plu(o.frz,'freeze')+'</div></div>'+x40weekRow();
   if(t)h+='<p class="small" style="margin:0">Today counts. '+(n>=nx-3&&nx-n>0?plu(nx-n,'more day')+' to your '+nx+'-day badge.':'Come back tomorrow to keep it going.')+'</p>';
   else h+='<p class="small'+(hr>=18&&n>0?' x40risk':'')+'" style="margin:0">'+(n>0?(hr>=18?'Your '+plu(n,'day')+' streak ends at midnight. Log anything to keep it.':'Log a meal, water or a workout, or check in, to keep your '+plu(n,'day')+' streak.'):'Log one thing today to start a streak.')+'</p>'
@@ -13889,8 +13896,8 @@ function x40feedCard(it){var k=x40key(it),s=X40.soc[k]||{},n=+s.kudos||0,mine=!!
   var h='<article class="x40act" data-k="'+esc(k)+'"><header>'+frAv(it.me&&FR.handle?FR.handle.username:it.u,it.nm,(FR.pics||{})[it.me&&FR.handle?FR.handle.username:it.u])+'<div><b>'+esc(it.nm)+'</b>'+(it.pro?x40tick():'')+'<div class="small muted">'+esc(ago)+'</div></div></header>'
     +'<h4>'+esc(w.n||'Workout')+'</h4>'+(stats.length?'<div class="x40stats">'+stats.join('')+'</div>':'');
   if(X40.socOff){var k0=Object.keys(CHEER)[0];return h+(it.me?'':'<div class="row"><button type="button" class="chip" data-act="frcheer" data-u="'+esc(it.u)+'" data-k="'+k0+'">'+CHEER[k0][0]+' Cheer</button></div>')+'</article>'}
-  h+='<div class="x40kb"><button type="button" class="chip x40kudo" data-act="x40kudo" data-k="'+esc(k)+'" aria-pressed="'+mine+'"'+(it.me?' disabled':'')+'><span aria-hidden="true">👍</span> '+(n?n+' ':'')+'kudos'+'</button>'
-    +'<button type="button" class="chip" data-act="x40cmt" data-k="'+esc(k)+'" aria-expanded="'+!!X40.cmtOpen[k]+'"><span aria-hidden="true">💬</span> '+(cs.length?cs.length+' ':'')+(cs.length===1?'comment':'comments')+'</button></div>';
+  h+='<div class="x40kb"><button type="button" class="chip x40kudo" data-act="x40kudo" data-k="'+esc(k)+'" aria-pressed="'+mine+'"'+(it.me?' disabled':'')+'>'+(n?n+' ':'')+'kudos'+'</button>'
+    +'<button type="button" class="chip" data-act="x40cmt" data-k="'+esc(k)+'" aria-expanded="'+!!X40.cmtOpen[k]+'">'+(cs.length?cs.length+' ':'')+(cs.length===1?'comment':'comments')+'</button></div>';
   if(X40.cmtOpen[k]){h+='<ul class="x40cl">'+cs.slice(-5).map(function(c){return '<li><b>'+esc(c.u===(FR.handle&&FR.handle.username)?'You':(c.d||c.u))+'</b> '+esc(c.t)+'</li>'}).join('')+'</ul>'
     +'<div class="row x40cin"><label class="vh-only" for="x40c-'+esc(k)+'">Add a comment</label><input type="text" id="x40c-'+esc(k)+'" maxlength="200" placeholder="Say something kind" enterkeyhint="send" autocomplete="off"><button class="btn sm primary" data-act="x40cmtsend" data-k="'+esc(k)+'">Post</button></div>'}
   return h+'</article>'}
