@@ -1656,8 +1656,8 @@ html:not(#_):not(#_):not(#_) section.view:is(#v-eat,#v-foods)>:is(#e-quick,#r-bu
 html:not(#_):not(#_) main .card .card:not(#_){margin:0;padding:0;background:none;border-radius:0}
 #v-today #t-score{margin-bottom:12px}
 @media (min-width:900px){html:not(#_):not(#_) main :is(.view:not(#v-today,#v-session,#v-themes)>.card,.swpage>.card,.ycol>.card,#v-today>.card):not([hidden],:empty){padding:var(--s6)}
-  #v-today,#v-eat:not([hidden]),#v-history:not([hidden]),#v-stats,#v-workouts .fi-l,#s-sw .ycols,#s-sw .swpage{column-gap:16px}#v-today #t-score{padding:var(--s6);border-radius:24px;background:var(--pane)}}
-#h-list .sdc:not(#_){background:var(--pane)}
+  #v-today,#v-eat:not([hidden]),#v-history:not([hidden]),#v-meals:not([hidden]),#v-foods:not([hidden]),#v-stats,#v-workouts .fi-l,#v-workouts .swpage[data-name=Saved],html #s-sw .ycol{column-gap:16px}#v-today #t-score{padding:var(--s6);border-radius:24px;background:var(--pane)}}
+:is(#h-list,.fd-list) .sdc:not(#_),.fi-goal span:not(#_){background:var(--pane)}
 /* the chosen page wears ink, as it used to */
 html:not(#_):not(#_):not(#_) :is(#subnav a[aria-current=page],.sctab[aria-selected=true],#s-sw .swdot.on){background:var(--accent);color:var(--accent-ink)}
 
