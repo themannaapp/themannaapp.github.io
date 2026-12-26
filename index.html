@@ -3,7 +3,7 @@
 <script>
 var API=/\.github\.io$/i.test(location.hostname)?'https://themannaapp.vercel.app':'';
 /* Style and font before first paint, so the page doesn't flash */try{var pp0=JSON.parse(localStorage.getItem('manna.prefs.v1')||'{}')||{},st0=false;if(st0)document.documentElement.classList.add('toon');document.documentElement.classList.add('fclassic')}catch(e){}try{var sa0=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);if(location.hash==='#welcome'||(!pp0.onboarded&&!sa0&&!localStorage.getItem('manna.landed')))document.documentElement.classList.add('landing')}catch(e){}
-/* Email sign-in links */try{var hh=location.hash||'';if(/(^#|&)(access_token|error_description)=/.test(hh)){var q={};hh.slice(1).split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0)q[decodeURIComponent(kv.slice(0,i))]=decodeURIComponent(kv.slice(i+1).replace(/\+/g,' '))});localStorage.setItem('manna.auth.pending',JSON.stringify({access_token:q.access_token,refresh_token:q.refresh_token,expires_in:q.expires_in,type:q.type,error:q.error_description}));history.replaceState(null,'',location.pathname+location.search+'#settings')}}catch(e){}/* Apply the last-used theme before first paint so the default red never flashes */var de=document.documentElement;var dk0=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'ink':'paper';de.setAttribute('data-vtheme',dk0);try{var mt=JSON.parse(localStorage.getItem('manna.theme.v1')||'null');if(mt&&/^[a-z]+$/.test(mt.id)){if(mt.id==='linen'||mt.id==='plain')mt.id=dk0;de.setAttribute('data-vtheme',mt.id);var fsx=(window.matchMedia?matchMedia('(max-width:899px)').matches:innerWidth<=899)?mt.fsP:mt.fsD;if(fsx||mt.fs)de.style.fontSize=(fsx||mt.fs)+'px';if(mt.hc)de.classList.add('hc');if(mt.rm)de.classList.add('rm');if(mt.ng)de.classList.add('noglass')}}catch(e){}/* 1.1.29: hide the plain opening until the theme's own one is ready, so it never flashes */try{if(localStorage.getItem('manna.pro.v1')==='1'&&localStorage.getItem('manna.auth.v1'))de.classList.add('sp-pro');else de.classList.add('sp-wait')}catch(e){}try{var nv=navigator,lvs=localStorage.getItem('manna.lite.v1')||'',gfx=localStorage.getItem('manna.gfx.v1')||'auto',slowHint=!!((nv.connection&&nv.connection.saveData)||(nv.deviceMemory&&nv.deviceMemory<=2)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=2)||(window.matchMedia&&matchMedia('(prefers-reduced-transparency: reduce)').matches)),midHint=!!((nv.deviceMemory&&nv.deviceMemory<=4)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=4)),lite=gfx==='low'||(gfx==='auto'&&(lvs==='1'||(lvs.indexOf('0')!==0&&slowHint)));if(lite)de.classList.add('lite');else if(gfx==='med'||(gfx==='auto'&&lvs.indexOf('0')!==0&&midHint))de.classList.add('gfx-med')}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Manna</title><meta name="description" content="Manna is a free food, calorie and workout tracker with personalized targets and a daily Bible verse."><link rel="canonical" href="https://themannaapp.vercel.app/">
+/* Email sign-in links */try{var hh=location.hash||'';if(/(^#|&)(access_token|error_description)=/.test(hh)){var q={};hh.slice(1).split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0)q[decodeURIComponent(kv.slice(0,i))]=decodeURIComponent(kv.slice(i+1).replace(/\+/g,' '))});localStorage.setItem('manna.auth.pending',JSON.stringify({access_token:q.access_token,refresh_token:q.refresh_token,expires_in:q.expires_in,type:q.type,error:q.error_description}));history.replaceState(null,'',location.pathname+location.search+'#settings')}}catch(e){}/* Apply the last-used theme before first paint so the default red never flashes */var de=document.documentElement;var dk0=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'ink':'paper';de.setAttribute('data-vtheme',dk0);try{var mt=JSON.parse(localStorage.getItem('manna.theme.v1')||'null');if(mt&&/^[a-z]+$/.test(mt.id)){if(mt.id==='linen'||mt.id==='plain')mt.id=dk0;de.setAttribute('data-vtheme',mt.id);var fsx=(window.matchMedia?matchMedia('(max-width:899px)').matches:innerWidth<=899)?mt.fsP:mt.fsD;if(fsx||mt.fs)de.style.fontSize=(fsx||mt.fs)+'px';if(mt.hc)de.classList.add('hc');if(mt.rm)de.classList.add('rm');if(mt.ng)de.classList.add('noglass')}}catch(e){}/* 1.1.29: hide the plain opening until the theme's own one is ready, so it never flashes */try{if(localStorage.getItem('manna.pro.v1')==='1'&&localStorage.getItem('manna.auth.v1'))de.classList.add('sp-pro');else de.classList.add('sp-wait')}catch(e){}try{var nv=navigator,lvs=localStorage.getItem('manna.lite.v1')||'',gfx=localStorage.getItem('manna.gfx.v1')||'auto',slowHint=!!((nv.connection&&nv.connection.saveData)||(nv.deviceMemory&&nv.deviceMemory<=2)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=2)||(window.matchMedia&&matchMedia('(prefers-reduced-transparency: reduce)').matches)),midHint=!!((nv.deviceMemory&&nv.deviceMemory<=4)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=4)),lite=gfx==='low'||(gfx==='auto'&&(lvs==='1'||(lvs.indexOf('0')!==0&&slowHint)));if(lite)de.classList.add('lite');else if(gfx==='med'||(gfx==='auto'&&lvs.indexOf('0')!==0&&midHint))de.classList.add('gfx-med')}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Manna</title><meta name="description" content="Manna is a free food, calorie and workout tracker with personalized targets and a daily Bible verse."><link rel="canonical" href="https://themannaapp.vercel.app/">
 <link rel="manifest" href="manifest.webmanifest?v=299">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -886,7 +886,7 @@ body:has(#v-scripture:not([hidden])) .pgname{display:none}
 
 /* ---- daily: the verse is the page ---- */
 #sc-feed[hidden]{display:none}
-#sc-feed:not(.vs-list){height:var(--fh,70vh);overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:none;outline:0;position:relative;z-index:1}
+#sc-feed:not(.vs-list){height:var(--fh,70vh);overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:none;outline:0;position:relative;z-index:1}#sc-feed:focus-visible{box-shadow:inset 0 0 0 3px var(--accent)}
 #sc-feed::-webkit-scrollbar{display:none}
 .sc-day{--sc:var(--sky0);--wheat:120px}
 body:has(#v-today:is([data-sky=day],[data-sky=noon])) .sc-day{--sc:var(--sky1)}
@@ -3267,7 +3267,7 @@ html.lite .a2step.cur .hi::after,html.lite .a2step.cur .a2tap,html.lite .a2step.
 html.lite .mkres{animation:none}
 @media (prefers-reduced-motion:reduce){.mkres{animation:none}}
 
-html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{overflow-x:hidden;max-width:100%}@supports (overflow:clip){html,body{overflow-x:clip}}
+html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{overflow-x:hidden;max-width:100%}@supports (overflow:clip){html,body{overflow-x:clip}}
 @keyframes bbin{from{opacity:0;transform:translate(-50%,14px)}}
 
 .wtrend svg{width:100%;height:56px;display:block}.wtrend path{fill:none;stroke:var(--acc,#6b8);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}[data-cat=cycle]{--cc:#E27BC9}
@@ -7884,9 +7884,7 @@ function renderPNotes(){
   if(typingIn(el))return;
   if(el.dataset.h!==h){var k=$('#pn-in2'),kv=k?k.value:'',kf=k&&document.activeElement===k;el.dataset.h=h;el.innerHTML=h;var k2=$('#pn-in2');if(k2&&kv)k2.value=kv;if(k2&&kf)k2.focus()}
 }
-/* ----- No pinch or double-tap zoom (Safari ignores user-scalable=no, so block its gestures) ----- */
-['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()},{passive:false})});
-document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
+/* ----- Pinch to zoom works, for people who need bigger text (1.1.72). Double-tap zoom stays off (touch-action), and text boxes are 16px or more so iPhone doesn't zoom into them ----- */
 /* ----- Creating: one pop-up wherever AI builds something ----- */
 var MK=null,MKSTEPS={workout:['Reading what you asked for','Picking exercises','Balancing sets and reps','Checking your equipment and injuries','Adding the finishing touches'],food:['Looking at your food','Finding each item','Working out calories and protein','Picking an emoji for each food'],read:['Reading your text','Finding the exercises','Sorting out days and sets','Tidying up the names'],goal:['Reading your goal','Looking at your body and progress','Setting your food targets','Planning your workouts'],
   photo:['Looking at your photo','Spotting each food on the plate','Guessing the portion sizes','Working out calories and protein'],
@@ -9075,7 +9073,7 @@ function vfSize(){
 }
 function vfBuild(){
   var f=$('#sc-feed');if(!f)return;
-  VF.mode=S.sctab==='saved'?'saved':'feed';f.classList.toggle('vs-list',VF.mode==='saved'||!WEBB);
+  VF.mode=S.sctab==='saved'?'saved':'feed';f.classList.toggle('vs-list',VF.mode==='saved'||!WEBB);f.setAttribute('role',VF.mode==='saved'||!WEBB?'region':'feed');f.setAttribute('aria-label',VF.mode==='saved'?'Saved verses':'Verses. Swipe up for the next one.');
   if(!WEBB){f.innerHTML=typeof DecompressionStream==='undefined'?'<div class="vs-empty"><b>The Bible can\'t open in this browser</b><span>Update your browser, or open Manna in a newer one, to read here.</span></div>':webLoad.bad?'<div class="vs-empty"><b>Couldn\'t open the Bible</b><span>Check your connection, then try again.</span><button type="button" class="btn sm primary" data-act="webretry">Try again</button></div>':'<div class="vs-empty"><b>Opening the Bible…</b></div>';VF.built=0;return}
   var items=[];
   if(VF.mode==='saved'){
@@ -9205,7 +9203,7 @@ function renderReader(){
   if(pn&&pn===b+' '+c)h+='<p class="yv-line">Day '+(pst.P.ch.indexOf(pn)+1)+' of '+pst.n+' in '+esc(pst.P.name)+'</p>';
   else if(pn&&pst.behind>0)h+='<p class="yv-line yv-pl"><button class="seelink" data-act="bbgo" data-ref="'+esc(pn+':1')+'">Next in your plan: '+esc(rplLbl(pn))+'</button></p>';
   else if(X('resume')&&S.bm&&(S.bm.b!==b||S.bm.c!==c))h+='<p class="yv-line"><button class="seelink" data-act="bbgo" data-ref="'+esc(S.bm.b+' '+S.bm.c+':1')+'">Go back to '+esc(rplLbl(S.bm.b+' '+S.bm.c))+'</button></p>';
-  h+='<div class="yv-txt'+(S.rfont==='sans'?' sans':'')+'" id="yv-txt" style="--rsz:'+S.rsz+'"><h3 class="yv-h">'+esc(b==='Psalms'?'Psalm':b)+'<b>'+c+'</b></h3><p>'+vs.map(function(t,i){var v=i+1,k=b+' '+c+':'+v,hl=S.hl&&S.hl[k];var gv=S.goV,fl=gv&&gv.b===b&&gv.c===c&&v>=gv.v1&&v<=gv.v2&&Date.now()-gv.at<3200;return '<span class="bv'+(hl?' hl-'+hl:'')+(S.bsel.indexOf(v)>-1?' sel':'')+(fl?' bvflash':'')+'"'+(fl?' style="animation-delay:-'+(Date.now()-gv.at)+'ms"':'')+' data-act="bvs" data-v="'+v+'"><sup>'+v+'</sup>'+(t?wjHtml(k,t):'<i class="muted">Not in this text.</i>')+'</span> '}).join('')+'</p></div>';
+  h+='<div class="yv-txt'+(S.rfont==='sans'?' sans':'')+'" id="yv-txt" style="--rsz:'+S.rsz+'"><h3 class="yv-h">'+esc(b==='Psalms'?'Psalm':b)+'<b>'+c+'</b></h3><p>'+vs.map(function(t,i){var v=i+1,k=b+' '+c+':'+v,hl=S.hl&&S.hl[k];var gv=S.goV,fl=gv&&gv.b===b&&gv.c===c&&v>=gv.v1&&v<=gv.v2&&Date.now()-gv.at<3200;return '<span class="bv'+(hl?' hl-'+hl:'')+(S.bsel.indexOf(v)>-1?' sel':'')+(fl?' bvflash':'')+'"'+(fl?' style="animation-delay:-'+(Date.now()-gv.at)+'ms"':'')+' data-act="bvs" data-v="'+v+'" role="button" tabindex="'+(v===(S.bfoc||1)||(v===1&&(S.bfoc||1)>vs.length)?0:-1)+'" aria-pressed="'+(S.bsel.indexOf(v)>-1)+'"><sup>'+v+'</sup>'+(t?wjHtml(k,t):'<i class="muted">Not in this text.</i>')+'</span> '}).join('')+'</p></div>';
   var nbk=Object.keys(WEBB),nbi=nbk.indexOf(b),nbP=c>1?b+' '+(c-1):nbi>0?nbk[nbi-1]+' '+WEBB[nbk[nbi-1]].length:'',nbN=c<n?b+' '+(c+1):nbi<nbk.length-1?nbk[nbi+1]+' 1':'';
   var ck=b+' '+c,isR=!!(S.chRead&&S.chRead[ck])&&!rplStale(ck),nR=Object.keys(S.chRead||{}).length;
   h+='<p class="small muted yv-hint">Tap a verse to highlight it, share it or add a note. Berean Standard Bible.</p>'
@@ -9942,7 +9940,7 @@ function histPeriods(H){
       +'<p class="fi-big"><b>'+(avg>0&&avg<1?'Under 1 min':durTxt(avg))+'</b><span>'+per+'</span></p><p class="muted">'+(tot>0?plu(p.L.length,'workout')+(i===0?'':', '+durTxt(tot)+' in all')+(cmp?'. '+muCap(cmp)+'.':'.'):i===0?'No workouts yet today.':'No workouts yet.')+'</p>'
       +(tot>0?'<div class="fi-ch'+(p.thin?' thin':'')+'"><div class="fi-gl" aria-hidden="true"><span>'+fm(top)+'</span><span>'+fm(top/2)+'</span><span>0</span></div><div class="fi-cols" role="list">'+cols+'</div></div>':'')
       +(ord.length>1?'<div class="fi-rs">'+ord.slice(0,4).map(function(k){return '<div class="fi-r"><span>'+esc(CATS[k]||k)+'</span><b>'+durTxt(cats[k])+'</b></div>'}).join('')+'</div>':'')+'</section>'}).join('');
-  return '<div class="card hperiods">'+tabs+'<div class="hpscroll" id="hpscroll">'+panes+'</div></div>';
+  return '<div class="card hperiods">'+tabs+'<div class="hpscroll" id="hpscroll" role="region" aria-label="Your numbers by period" tabindex="0">'+panes+'</div></div>';
 }
 window.addEventListener('hashchange',function(){if(/history/.test(location.hash)){[30,200].forEach(function(t){setTimeout(function(){try{hperBind()}catch(e){}},t)})}});
 function hperFit(){var sc=$('#hpscroll'),p=sc&&sc.children[HPER_I];if(p&&p.offsetHeight)sc.style.height=p.offsetHeight+'px'}
@@ -10156,7 +10154,7 @@ function domMorph(a,b){
   while(a.childNodes.length>bc.length)a.removeChild(a.lastChild);
 }
 /* Make the workout screen fit the phone exactly, so you never scroll the page to line it up */
-function fxFit(){var f=$('#wfeed'),de=document.documentElement;if(!f||!document.body.classList.contains('fitmode')){de.style.removeProperty('--wfh');return}
+function fxFit(){if(window.visualViewport&&visualViewport.scale>1.01)return;var f=$('#wfeed'),de=document.documentElement;if(!f||!document.body.classList.contains('fitmode')){de.style.removeProperty('--wfh');return}
   var vh=(window.visualViewport&&window.visualViewport.height)||window.innerHeight,top=f.getBoundingClientRect().top+(window.scrollY||0),
       sb=parseFloat(getComputedStyle(de).getPropertyValue('--sab'))||0,h=Math.round(vh-top-Math.max(14,sb+8));
   if(h>200){var v=h+'px';if(de.style.getPropertyValue('--wfh')!==v)de.style.setProperty('--wfh',v)}}
@@ -10685,7 +10683,7 @@ function renderExtras(){
       var wb=$('#e-water-body'),wh='<div class="fd-wat"><div class="fd-glass" role="img" aria-label="'+p+'% of your goal"><svg viewBox="0 0 160 200" aria-hidden="true"><defs><clipPath id="wcup"><path d="'+CU+'"/></clipPath></defs><path d="'+CU+'" transform="translate(0 3)" class="gs"/><path d="'+CU+'" class="ge"/><path d="'+CU+'" fill="#fff"/><g clip-path="url(#wcup)"><g class="wliq" style="transform:translateY('+(172-(WPREV==null?p:WPREV)*1.5).toFixed(1)+'px)"><path d="M-10 14Q15 6 40 14T90 14T140 14T190 14V230H-10Z" fill="#8CC8F5"/></g><path d="M50 40L57 150" class="gl"/></g><path d="'+CU+'" class="go"/></svg></div>'
         +'<div class="fd-wn"><p class="fd-big"><b>'+wNum(wn)+'</b> <span>of '+wQ(G)+'</span></p><p class="fd-of">'+(wn>=G?'Goal met':wQ(G-wn)+' to go')+'</p></div></div>'
         +'<button class="btn primary fd-wide" data-act="wadd" data-d="'+wd(A[0][0])+'">Add a glass, '+A[0][0]+' '+u+'</button>'
-        +'<div class="fd-tools three">'+A.slice(1).map(function(x){return '<button type="button" data-act="wadd" data-d="'+wd(x[0])+'" aria-label="Add a '+x[1].toLowerCase()+', '+x[0]+' '+u+'"><b>'+x[0]+' '+u+'</b><span>'+x[1]+'</span></button>'}).join('')+'</div>'
+        +'<div class="fd-tools three">'+A.slice(1).map(function(x){return '<button type="button" data-act="wadd" data-d="'+wd(x[0])+'" aria-label="'+x[0]+' '+u+' '+x[1]+', add"><b>'+x[0]+' '+u+'</b> <span>'+x[1]+'</span></button>'}).join('')+'</div>'
         +(S.wedit?'<div class="fd-inline"><label for="wo-set">Total today ('+u+')</label><input type="number" id="wo-set" min="0" step="1" inputmode="decimal" value="'+wNum(wn).replace(/,/g,'')+'"><button type="button" class="btn" data-act="wtsave">Save</button></div>':'')
         +'<div class="fd-links"><button type="button" class="seelink" data-act="wadd" data-d="'+(-wd(A[0][0]))+'"'+(wn>0?'':' disabled')+'>Take away '+A[0][0]+' '+u+'</button><button type="button" class="seelink" data-act="wtotal" aria-expanded="'+!!S.wedit+'">'+(S.wedit?'Cancel':'Change the total')+'</button></div>';
       if(wb.dataset.h!==wh){wb.dataset.h=wh;wb.innerHTML=wh;var lq=wb.querySelector('.wliq'),ly='translateY('+(172-p*1.5).toFixed(1)+'px)';if(WPREV!=null&&WPREV!==p){void lq.getBoundingClientRect();requestAnimationFrame(function(){lq.style.transform=ly})}}WPREV=p;
@@ -11068,7 +11066,7 @@ var ACT={
   bpbook:function(b){S.bpBook=b.dataset.b},
   bpback:function(){S.bpBook=null},
   bpch:function(b){bStop();S.rb=S.bpBook;S.rc=+b.dataset.c;S.bsel=[];S.bm={b:S.rb,c:S.rc};S.readD=todayStamp();ACT.bpclose();setTimeout(function(){var r=$('#sc-reader');if(r)r.scrollIntoView({block:'start'})},60)},
-  bvs:function(b){var v=+b.dataset.v,i=S.bsel.indexOf(v);if(i>-1)S.bsel.splice(i,1);else S.bsel.push(v);S.bnote=false},
+  bvs:function(b){var v=+b.dataset.v;S.bfoc=v;var i=S.bsel.indexOf(v);if(i>-1)S.bsel.splice(i,1);else S.bsel.push(v);S.bnote=false},
   bclr:function(){S.bsel=[];S.bnote=false},
   bhl:function(b){var k=b.dataset.k;if(!S.hl||typeof S.hl!=='object')S.hl={};S.bsel.forEach(function(v){var key=S.rb+' '+S.rc+':'+v;if(k)S.hl[key]=k;else delete S.hl[key]});S.hl=JSON.parse(JSON.stringify(S.hl));S.bsel=[]},
   bcopy:function(){var t='"'+bSelText()+'" '+bRef(S.rb,S.rc,S.bsel)+' (BSB)';if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){toast('Copied '+bRef(S.rb,S.rc,S.bsel)+'.',{title:'Copied',icon:'📋'})},function(){toast('Couldn\'t copy in this browser.')})},
@@ -11638,6 +11636,11 @@ function cloudPull(){
   return authToken().then(function(tok){if(!tok)throw {status:401};var a=authGet();
     return fetch(ACC.cfg.url+'/rest/v1/profiles?select=data,updated_at,plan&id=eq.'+encodeURIComponent(a.id),{headers:sbHeaders(tok)}).then(sbJson).then(function(rows){return rows&&rows[0]||null})});
 }
+/* 1.1.72: ask only when the account last changed. The whole backup is downloaded only when it did, not every 30 seconds */
+function cloudHead(){
+  return authToken().then(function(tok){if(!tok)throw {status:401};var a=authGet();
+    return fetch(ACC.cfg.url+'/rest/v1/profiles?select=updated_at&id=eq.'+encodeURIComponent(a.id),{headers:sbHeaders(tok)}).then(sbJson).then(function(rows){return rows&&rows[0]||null})});
+}
 function cloudPush(){
   return authToken().then(function(tok){if(!tok)throw {status:401};var a=authGet(),now=new Date().toISOString(),s=snap(),dat=localData();
     ACC.sync='saving';
@@ -11734,7 +11737,11 @@ function syncNow(){
   if(!signedIn()||ACC.conflict)return Promise.resolve();
   if(syncRun){syncAgain=true;return syncRun}
   var a=authGet(),m=syncMeta();if(m.uid!==a.id)return Promise.resolve();
-  syncRun=cloudPull().then(function(row){
+  syncRun=cloudHead().then(function(head){
+    if(head&&(Date.parse(head.updated_at)||0)<=(m.at||0)){
+      if(hashStr(snap())!==m.h)return cloudPush();
+      ACC.sync='saved';ACC.syncErr='';ACC.syncAt=Date.now();return}
+    return cloudPull().then(function(row){
     var local=localData(),h=hashStr(snap()),localChanged=h!==m.h;
     if(!row)return cloudPush();
     var cloudAt=Date.parse(row.updated_at)||0,cloudChanged=cloudAt>(m.at||0);
@@ -11749,7 +11756,7 @@ function syncNow(){
     var merged=mergeData(local,row.data||{},syncBase()||{});
     syncLocal(merged,true);
     return cloudPush();
-  }).catch(function(e){ACC.sync='error';ACC.syncErr=syncErrText(e)}).then(function(){syncRun=null;refresh();if(syncAgain){syncAgain=false;clearTimeout(syncT);syncT=setTimeout(syncNow,4000)}});
+  })}).catch(function(e){ACC.sync='error';ACC.syncErr=syncErrText(e)}).then(function(){syncRun=null;refresh();if(syncAgain){syncAgain=false;clearTimeout(syncT);syncT=setTimeout(syncNow,4000)}});
   return syncRun;
 }
 /* Called whenever the app saves: push a couple of seconds after the last change */
@@ -11984,6 +11991,12 @@ Object.assign(ACT,{
     location.href=ACC.cfg.url+'/auth/v1/authorize?provider='+encodeURIComponent(k)+'&redirect_to='+encodeURIComponent(location.origin+location.pathname)}
 });
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('#ap').hidden)apHide()});
+/* 1.1.72: Bible verses work with a keyboard. Tab reaches the chapter, arrows move between verses, Enter or Space picks one */
+document.addEventListener('keydown',function(e){var b=e.target;if(!b||!b.classList||!b.classList.contains('bv')||e.altKey||e.ctrlKey||e.metaKey)return;
+  var k=e.key,v=+b.dataset.v,at=function(n){return $('#yv-txt .bv[data-v="'+n+'"]')};
+  if(k==='Enter'||k===' '){e.preventDefault();b.click();setTimeout(function(){var n=at(v);if(n&&document.activeElement!==n)n.focus({preventScroll:true})},60);return}
+  var n=k==='ArrowDown'||k==='ArrowRight'?at(v+1):k==='ArrowUp'||k==='ArrowLeft'?at(v-1):k==='Home'?at(1):null;if(!n)return;
+  e.preventDefault();b.tabIndex=-1;n.tabIndex=0;S.bfoc=+n.dataset.v;n.focus();n.scrollIntoView({block:'nearest'})});
 /* Delete all my data clears this device only: sign out first so the account keeps its copy */
 var _resetAll=ACT.reset;ACT.gogh=function(b,ev){if(ev&&ev.preventDefault)ev.preventDefault();location.hash='#settings';setTimeout(function(){var c=document.getElementById('int-card');if(!c)return;var pg=c.closest('.swpage');if(pg&&pg.scrollIntoView)pg.scrollIntoView({inline:'start',block:'nearest'});c.scrollIntoView({block:'start'})},400)};
 ACT.reset=function(b){if(delConfirm&&signedIn()){authSet(null);syncMetaSet({});ACC.usage=null}return _resetAll(b)};
@@ -13986,7 +13999,7 @@ function x7fastHtml(){var F=S.fast,teen=S.age>0&&S.age<18,T=teen?X7FT.slice(0,1)
       +'<blockquote class="x7q">“When thou fastest, anoint thine head, and wash thy face; that thou appear not unto men to fast, but unto thy Father which is in secret.”<cite>Matthew 6:17-18 KJV</cite></blockquote>'
       +'<div class="row"><button class="btn" data-act="x7fend">End my fast</button><button class="btn" data-act="x7fnote">Write a prayer note</button></div>'}
   else{var pick=T.some(function(t){return t[0]===S.x7ft})?S.x7ft:T[0][0];
-    h+='<div class="chips" role="radiogroup" aria-label="Kind of fast">'+T.map(function(t){return '<button type="button" class="chip" role="radio" data-act="x7ftype" data-k="'+t[0]+'" aria-checked="'+(t[0]===pick)+'" aria-pressed="'+(t[0]===pick)+'">'+t[1]+'</button>'}).join('')+'</div>'
+    h+='<div class="chips" role="group" aria-label="Kind of fast">'+T.map(function(t){return '<button type="button" class="chip" data-act="x7ftype" data-k="'+t[0]+'" aria-pressed="'+(t[0]===pick)+'">'+t[1]+'</button>'}).join('')+'</div>'
       +'<p>'+esc(x7ftOf(pick)[2])+'</p>'
       +'<label class="vh-only" for="x7f-int">What you\'re praying for</label><input type="text" id="x7f-int" maxlength="120" autocomplete="off" enterkeyhint="go" placeholder="What are you praying for? (optional)">'
       +'<div class="row"><button class="btn" data-act="x7fstart">Start fast</button></div>'
@@ -16583,7 +16596,7 @@ html body:not(#_) .smgrid>.qcard .fn,html body:not(#_) .qcard .fn{display:flex;f
     var lv=0;try{lv=probe().getBoundingClientRect().height}catch(e){}
     var sc=scr(),ref=S?Math.max(HM[w]||0,lv,sc):0;
     if(S&&sc&&ref>sc)ref=sc;
-    var kbOpen=focus&&((ref||HM[w]||h)-vh>150);
+    var kbOpen=focus&&!zoom&&((ref||HM[w]||h)-vh>150);
     /* 1.1.34: in the Home Screen app on a phone, the bar is placed from the TOP of the screen, at the screen's full height.
        iPhone can leave the bottom edge of the page short after the keyboard closes (sometimes without telling the page),
        and anything pinned to the bottom then floats up. The top edge never moves, so the bar can't float. */

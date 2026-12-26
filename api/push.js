@@ -11,7 +11,7 @@
 // are done with Node's own crypto. The signing key is derived from a server secret, so no
 // new secret has to be added. Set VAPID_SECRET to use a dedicated one instead.
 import crypto from 'node:crypto';
-import { supaEnv, bearer, getUser, cors } from './_supa.js';
+import { supaEnv, bearer, getUser, cors, overRate } from './_supa.js';
 
 const b64u = b => Buffer.from(b).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const unb64u = s => Buffer.from(String(s).replace(/-/g, '+').replace(/_/g, '/'), 'base64');
@@ -390,6 +390,8 @@ export default async function handler(req, res) {
     if (slot) {
       if (slot !== 'tick') return res.status(400).json({ ok: false });
       if (!ready) return res.status(503).json({ ok: false, code: 'off' });
+      // The database calls this every 5 minutes. Anyone else hammering the address gets a quick no.
+      if (await overRate(env, 'tick', 'all', 3, 60)) return res.status(200).json({ ok: true, skipped: true });
       return tick(env, v, res);
     }
     return res.status(200).json({ ok: true, ready, key: ready ? b64u(v.pub) : null });
@@ -397,6 +399,8 @@ export default async function handler(req, res) {
   if (!ready) return res.status(503).json({ ok: false, code: 'off' });
   let body = req.body;
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch { body = {}; } }
+  const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
+  if (await overRate(env, 'push', ip, 200, 3600)) return res.status(429).json({ ok: false, code: 'rate_limited' });
   if (req.method === 'DELETE') {
     const ep = String(body?.endpoint || '');
     if (!ep) return res.status(400).json({ ok: false });

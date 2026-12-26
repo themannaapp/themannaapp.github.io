@@ -1,5 +1,43 @@
 {
   "cleanUrls": true,
+  "functions": {
+    "api/ai.js": {
+      "maxDuration": 120
+    },
+    "api/push.js": {
+      "maxDuration": 120
+    },
+    "api/ghealth.js": {
+      "maxDuration": 60
+    },
+    "api/account.js": {
+      "maxDuration": 30
+    },
+    "api/billing.js": {
+      "maxDuration": 30
+    },
+    "api/config.js": {
+      "maxDuration": 10
+    },
+    "api/mod.js": {
+      "maxDuration": 30
+    },
+    "api/perks.js": {
+      "maxDuration": 30
+    },
+    "api/routes.js": {
+      "maxDuration": 30
+    },
+    "api/stats.js": {
+      "maxDuration": 10
+    },
+    "api/stripe-webhook.js": {
+      "maxDuration": 30
+    },
+    "api/votd.js": {
+      "maxDuration": 30
+    }
+  },
   "headers": [
     {
       "source": "/data/(.*)",

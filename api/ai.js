@@ -21,6 +21,16 @@ const MAX_IMAGE = 1_600_000;      // characters of base64 (about 1.2 MB)
 const MAX_FILES = 3_400_000;      // all Coach attachments together, base64 (about 2.5 MB; Vercel caps a request near 4.5 MB)
 const PER_IP_DAY = 40;
 const TIMEOUT_MS = 15_000;      // per model call; then the next model is tried            // safety net per server instance, not the user-facing limit
+// A ceiling on AI requests a day for the whole app, so a flood or a stuck loop can never run up the AI bill.
+// Raise it in Vercel with AI_DAY_MAX as Manna grows. Screen translations have their own, so they can't use it up.
+const dayMax = () => Math.max(1, Number(process.env.AI_DAY_MAX) || 1500);
+const UI_PER_IP_DAY = 600, UI_DAY_MAX = 1500;
+const BURST_PER_MIN = 20;        // one account in a minute (twice that for a network of guests): stops a loop, not a person
+async function overBudget(env, bucket = 'ai-all', max = dayMax()) {
+  if (!await overRate(env, bucket, 'manna', max, 86400)) return false;
+  console.error('ai daily ceiling reached', bucket, max);
+  return true;
+}
 const HOW_PER_IP_DAY = 120;      // free "how to do it" requests, per network per day
 
 
@@ -355,10 +365,14 @@ export default async function handler(req, res) {
     }
   }
 
+  // Everyone, Pro included: a burst this fast is a loop or a script, not a person.
+  if (body?.kind !== 'ui' && await overRate(env, 'aiburst', user ? user.id : ip, user ? BURST_PER_MIN : BURST_PER_MIN * 2, 60)) return res.status(429).json({ ok: false, code: 'rate_limited' });
+
   if (body?.kind === 'how') {
     const names = (Array.isArray(body.names) ? body.names : []).map(n => String(n || '').replace(/[\r\n"{}<>]/g, ' ').trim().slice(0, 60)).filter(Boolean).slice(0, 12);
     if (!names.length) return res.status(400).json({ ok: false, code: 'empty' });
     if (!pro && await overRate(env, 'how', ip, HOW_PER_IP_DAY, 86400)) return res.status(429).json({ ok: false, code: 'rate_limited' });
+    if (await overBudget(env)) return res.status(429).json({ ok: false, code: 'rate_limited' });
     try {
       const text = await askAI(gem, ant, howPrompt(names), null);
       const d = parseJson(text), out = {};
@@ -381,7 +395,7 @@ export default async function handler(req, res) {
     const lang = LN[body.lang] ? body.lang : null;
     const strings = (Array.isArray(body.strings) ? body.strings : []).map(x => String(x || '').replace(/[\r\n]+/g, ' ').slice(0, 240)).filter(x => /[A-Za-z]{2}/.test(x)).slice(0, 80);
     if (!lang || !strings.length) return res.status(400).json({ ok: false, code: 'empty' });
-    if (await overRate(env, 'ui', ip, 150, 600)) return res.status(429).json({ ok: false, code: 'rate_limited' });
+    if (await overRate(env, 'ui', ip, 150, 600) || await overRate(env, 'uiday', ip, UI_PER_IP_DAY, 86400) || await overBudget(env, 'ui-all', UI_DAY_MAX)) return res.status(429).json({ ok: false, code: 'rate_limited' });
     const pr = ['Translate these short pieces of text from a faith, food and fitness app into ' + LN[lang] + '.',
       'Use a warm, casual, everyday tone, like a friendly app. Keep them about as short as the English.',
       'Keep these exactly as they are: placeholders like {0} and {1}, emoji, numbers, and the names Manna and Manna Pro. Keep Bible book names in the usual ' + LN[lang] + ' form.',
@@ -411,6 +425,7 @@ export default async function handler(req, res) {
       const n = await rpc(env, 'use_food', { p_user: user.id }).catch(() => null);
       if (typeof n === 'number' && n > FOOD_PER_USER_DAY) return res.status(429).json({ ok: false, code: 'food_limit' });
     }
+    if (await overBudget(env)) return res.status(429).json({ ok: false, code: 'rate_limited' });
     try {
       // Food logging should feel instant: the fast model goes first, and a slow model is dropped after 8 seconds (Version 195).
       // A model that answers with no foods hands over to the next one, and Claude steps in if Gemini fails and its key is set (1.1.38).
@@ -427,6 +442,7 @@ export default async function handler(req, res) {
     if (!pro) return res.status(403).json({ ok: false, code: 'pro' });
     const u = safeRecipeUrl(body.url);
     if (!u) return res.status(400).json({ ok: false, code: 'bad_url' });
+    if (await overBudget(env)) return res.status(429).json({ ok: false, code: 'rate_limited' });
     try {
       const page = await fetchRecipeText(u);
       const out = await askAI(gem, ant, recipePrompt(page), null);
@@ -458,6 +474,9 @@ export default async function handler(req, res) {
   const hasAudio = [].concat(img || []).some(f => f.type.startsWith('audio/'));
   const bigJob = smart ? { timeout: img ? 25_000 : SMART_TIMEOUT_MS, smart, models: SMART_MODELS, hedgeMs: HEDGE_MS } : Array.isArray(img) ? { timeout: 30_000 } : undefined;
   if (hasAudio && !gem) return res.status(400).json({ ok: false, code: 'no_audio' });
+
+  // The app-wide ceiling comes first, so nobody loses a credit to it.
+  if (await overBudget(env)) return res.status(429).json({ ok: false, code: 'rate_limited' });
 
   // Count this use against the person's account before calling the AI.
   let usage = null;
