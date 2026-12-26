@@ -1547,7 +1547,7 @@ html.sabar .tabs.tabs{top:calc(var(--barref,100lvh) + var(--vvt,0px) - var(--pil
 @media (max-width:899px){
   .topl.topl{right:12px;border-radius:999px;padding:0 2px}
   .topl.topl :is(.setfab,.ambbtn.ambtop){background:none;border:0;border-radius:999px;box-shadow:none}
-  body:has(:is(#v-today,.sc-day):not([hidden])) .topl.topl{background:var(--glk);border-color:var(--glk-rim);box-shadow:none}
+  body:has(:is(#v-today,.sc-day):not([hidden])) .topl.topl{background:var(--glk);border-color:var(--glk-rim);box-shadow:none;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 }
 /* ---- switchers: a glass capsule with a soft thumb, not underlined words ---- */
 html:not(#_):not(#_) :is(#subnav,.sctabs,#s-sw .swdots):not([hidden]){display:flex;justify-content:flex-start;gap:2px;box-sizing:border-box;padding:3px;border:1px solid var(--gl-rim);border-radius:999px;background:var(--gl);box-shadow:inset 0 1px 0 var(--gl-top);overflow-x:auto;scroll-padding:0 12px}
@@ -1564,6 +1564,7 @@ html:not(#_):not(#_) :is(#subnav a,.sctab,#s-sw .swdot):focus-visible{outline-of
   html:not(#_):not(#_) .sc-day .sctab{color:var(--sky-ink)}html:not(#_):not(#_) .sc-day .sctab[aria-selected=true]{background:var(--glk-on);color:var(--sky-ink)}
   /* Faith: the field runs to the very bottom, behind the glass */
   html:not(#_) main:has(.sc-day:not([hidden])){padding-bottom:0}
+  .sc-day.sc-day{--wheat:176px}.sc-day.sc-day .sc-scene::after{background-size:max(100%,1320px) auto}
   #sc-feed:not(.vs-list) .vslide{padding-bottom:max(calc(var(--wheat) + 4px),calc(var(--pill-gap) + var(--pill) + 10px))}
 }
 @media (max-width:359px){html:not(#_):not(#_) :is(#subnav a,.sctab,#s-sw .swdot){padding:0 8px;font-size:var(--t14)}}
@@ -1578,11 +1579,20 @@ html:not(#_):not(#_) :is(#subnav a,.sctab,#s-sw .swdot):focus-visible{outline-of
 
 /* ---- on the sky: clear glass over the scene ---- */
 #v-today .tw-acts{gap:var(--s2);margin-top:var(--s3)}
-#v-today .hero .tw-acts :is(a,button),#v-today .updchip:not([hidden]){min-height:44px;padding:0 var(--s4);border:1px solid var(--glk-rim);border-radius:999px;background:var(--glk);text-decoration:none;-webkit-backdrop-filter:blur(10px) saturate(1.5);backdrop-filter:blur(10px) saturate(1.5)}
+#v-today .hero .tw-acts :is(a,button),#v-today .updchip:not([hidden]){min-height:44px;padding:0 var(--s4);border:1px solid var(--glk-rim);border-radius:999px;background:var(--glk);text-decoration:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 #v-today .tw-share svg{display:block;width:18px;height:18px}
 #v-scripture .vs-rail{padding:4px 6px;border:1px solid var(--glk-rim);border-radius:26px;background:var(--glk)}
 #v-scripture .vs-btn{flex:1 1 0;min-width:0}#v-scripture .vs-btn:first-child{margin-left:0}
 @media (min-width:900px){#v-scripture .vs-rail{align-self:flex-start;gap:var(--s2);padding:4px 10px}#v-scripture .vs-btn{min-width:84px}}
+
+/* Home: the first section rises over the field as a pane of glass */
+@media (max-width:899px){
+  #v-today .hero{padding-bottom:210px}#v-today .hero::before{height:152px;background-size:max(100%,1120px) auto}#v-today .hero::after{bottom:60px}#v-today .hero .ds-sun{bottom:calc(74px + var(--day,0)*.92px)}
+  #v-today:has(#t-bk:empty) #t-score,#v-today .bknudge:not(#_){position:relative;z-index:3;margin:-44px -10px 0;padding:var(--s5) var(--s4) var(--s3);border:1px solid var(--gl-rim);border-radius:28px;background:var(--gl);box-shadow:inset 0 1px 0 var(--gl-top),var(--gl-sh);-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8)}
+  #v-today .bknudge:not(#_){padding-bottom:var(--s4)}
+  #v-today:has(#t-tag:not(:empty),#t-reorder:not(:empty)) :is(#t-score,.bknudge):not(#_){margin-top:var(--s3)}
+  #v-today #t-score~.card{border-top:0}#v-today #t-score~.card:not([hidden])~.card{border-top:1px solid var(--hair)}
+}
 
 /* ---- softer corners, so buttons and boxes belong with the pill ---- */
 :root{--r-m:18px;--r-l:26px}
@@ -1610,10 +1620,10 @@ main .seg,.modal .seg,#v-workouts .swdots{border-radius:999px}:is(main,.modal) .
 
 /* ---- glass off: the Glass switch in Settings, Low graphics, or the phone's own Reduce Transparency ---- */
 html.noglass:root,html.lite:root{--gl:var(--gl-tint);--gl-sheet:var(--bg);--glk:color-mix(in srgb,var(--sky-ink) 9%,var(--sky0));--glk-on:color-mix(in srgb,var(--sky-ink) 20%,var(--sky0))}
-html:is(.noglass,.lite):not(#_):not(#_):not(#_) :is(.tabs,.topl,#subnav,#bbar,#thpv,#totop,.mtoast,.frmenu,.mcard,.tw-acts *,.updchip){-webkit-backdrop-filter:none;backdrop-filter:none}
+html:is(.noglass,.lite):not(#_):not(#_):not(#_) :is(.tabs,.topl,#subnav,#bbar,#thpv,#totop,.mtoast,.frmenu,.mcard,.tw-acts *,.updchip,#t-score,.bknudge){-webkit-backdrop-filter:none;backdrop-filter:none}
 @media (prefers-reduced-transparency:reduce){
   html:root:root{--gl:var(--gl-tint);--gl-sheet:var(--bg);--glk:color-mix(in srgb,var(--sky-ink) 9%,var(--sky0));--glk-on:color-mix(in srgb,var(--sky-ink) 20%,var(--sky0))}
-  html:not(#_):not(#_):not(#_) :is(.tabs,.topl,#subnav,#bbar,#thpv,#totop,.mtoast,.frmenu,.mcard,.tw-acts *,.updchip){-webkit-backdrop-filter:none;backdrop-filter:none}
+  html:not(#_):not(#_):not(#_) :is(.tabs,.topl,#subnav,#bbar,#thpv,#totop,.mtoast,.frmenu,.mcard,.tw-acts *,.updchip,#t-score,.bknudge){-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){html:root:root{--gl:var(--gl-tint);--gl-sheet:var(--bg)}}
 html.gfx-med:not(#_):not(#_) :is(.tabs,#subnav,.topl){-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4)}
