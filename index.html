@@ -217,7 +217,7 @@ main:has(>:is(#v-workouts,#v-schedule,#v-history,#v-stats):not([hidden]))>#subna
 :is(#v-workouts,#v-schedule,#v-history,#v-stats,#v-session){display:block;gap:0;margin:0;max-width:none}
 :is(#v-workouts,#v-schedule,#v-history,#v-stats) .card{padding:var(--s6) 0}
 :where(#v-workouts,#v-schedule,#v-history,#v-stats,#v-session) p{margin:0}
-:is(#v-workouts,#v-schedule,#v-history,#v-stats) h3:is(::before,::after){display:none}
+:is(#v-workouts,#v-schedule,#v-history,#v-stats) h3::before,:is(#v-workouts,#v-schedule,#v-history,#v-stats) h3::after{display:none}
 :is(#v-workouts,#v-schedule,#v-history,#v-stats) .card>h3:first-child{margin-bottom:var(--s2);padding:0;display:block}
 .fi-sh{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);min-height:44px}
 .fi-sh h3{margin:0}
@@ -550,6 +550,70 @@ main #h-list .hedit textarea{min-height:88px;height:auto;padding:var(--s3) var(-
 :is(#v-workouts,#v-schedule,#v-history,#v-session) textarea{min-height:104px;padding:var(--s3) var(--s4)}
 :is(#v-workouts,#v-history,#v-stats) .card>p+.row{margin-top:var(--s4)}
 #v-history .hempty{text-align:left;border-top:0;align-items:flex-start}#v-history .hempty .row{justify-content:flex-start}
+/* today's workout stands in the same field as Home */
+.fi-due{padding-bottom:88px}
+.fi-due::before{content:"";position:absolute;inset:auto 0 0;height:84px;background:var(--s-scene) 50% 100%/max(100%,630px) auto no-repeat}
+.fi-due>*{position:relative}
+.fi-due .fi-lift{right:10px;bottom:8px;width:108px;height:108px}
+.fi-da{padding-right:0;gap:var(--s1);margin-top:var(--s5)}
+/* where the accent is already the panel colour, buttons and rings on it turn dark */
+html:not([data-vtheme=paper],[data-vtheme=ink],[data-vtheme=veil],[data-vtheme=fitness]) :is(.fi-due,.fi-rest,.cdown){--go:var(--sky-ink);--go-ink:var(--sky1)}
+#v-workouts .swdot>span{border-radius:0;overflow:visible}
+/* the verse on a short page: words only */
+:is(#v-workouts,#v-schedule,#v-history,#v-stats)>.dverse{display:flex;align-items:flex-end;justify-content:flex-start;padding:0;margin:0;background:none;border:0;box-shadow:none}
+.dverse[hidden][hidden]{display:none}
+:is(#v-workouts,#v-schedule,#v-history,#v-stats)>.dverse p{display:block;padding:var(--s5) 0 0;border:0;border-radius:0;border-top:1px solid var(--hair);background:none;text-align:left;width:100%}
+:is(#v-workouts,#v-schedule,#v-history,#v-stats)>.dverse .bmk{display:none}
+:is(#v-workouts,#v-schedule,#v-history,#v-stats)>.dverse p::before,:is(#v-workouts,#v-schedule,#v-history,#v-stats)>.dverse p::after{display:none}
+#v-schedule #sh-make #smk-top{gap:var(--s3)}
+#cmp .cmpw{overflow-x:auto}#cmp .cmpt :is(th[scope=row],thead th:first-child){position:sticky;left:0;background:var(--bg)}
+:is(#v-workouts,#v-schedule,#v-history,#v-stats)>.dverse q{font:400 var(--t16)/1.5 var(--f-verse);color:var(--ink);quotes:none}
+:is(#v-workouts,#v-schedule,#v-history,#v-stats)>.dverse cite{margin-top:var(--s1);font:400 var(--t14)/1.4 var(--f-body);color:var(--muted)}
+/* schedule */
+#sh-make .seg button{flex:1 1 auto;padding:0 var(--s1);white-space:nowrap}
+.fi-days>.rest .fi-wb b{font-weight:400;color:var(--muted)}
+.fi-days .fi-wb{display:flex;flex-direction:column;justify-content:center}
+#v-schedule .fi-sn{margin-top:var(--s6)}
+:is(#v-history,#v-stats) .prolock{align-self:flex-start}
+/* live workout: extras are quiet links, figures fill a tall phone */
+#v-session .x7tools .chips{gap:0 var(--s5)}
+#v-session .x7tools .chips .chip{border:0;border-radius:0;background:none;color:var(--ink);padding:0;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+@media (min-height:740px) and (min-width:375px) and (max-width:899px){
+  .fi-in>div{grid-template-columns:60px minmax(0,1fr) 60px}.fi-in button{height:76px;line-height:76px}
+  main .fi-in input:not([type=checkbox],[type=radio],[type=range],[type=file]){min-height:76px;height:76px;font-size:3rem}
+}
+/* movement: only answers a tap, never under reduced motion */
+@keyframes fiY{from{transform:scaleY(0)}}
+@keyframes fiX{from{transform:scaleX(0)}}
+.fi-cols i,.fi-st i{transform-origin:50% 100%}.fi-mix i i{transform-origin:0 50%}
+.fi-wp>div>i{background:none}.fi-wp .hit>i{background:none}
+.fi-wp>div>i::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--fill2);transform-origin:50% 100%}.fi-wp .hit>i::before{background:var(--bar)}
+@media (prefers-reduced-motion:no-preference){
+  html:not(.rm) :is(.fi-cols i,.fi-st i,.fi-wp>div>i::before){animation:fiY .26s var(--ease)}
+  html:not(.rm) .fi-mix i i{animation:fiX .26s var(--ease)}
+  html:not(.rm) :is(#w-cur,#ws-0,#ws-1,#ws-2,#ws-3,#aim-ai,#aim-nt,#smk-hand,#sh-make #sh-ai,#sh-make #sh-imp):not([hidden]){animation:uiIn .2s var(--ease)}
+  html:not(.rm) :is(.fi-h[open]>.fi-hb,.howp,.fi-done li:last-child){animation:uiIn .18s var(--ease)}
+  html:not(.rm) .fi-rest{animation:uiFade .2s ease-out}
+  html:not(.rm) :is(.fi-wb,.fi-hs,.fxuse,.fi-in button,.fi-adj button){transition:opacity .15s,transform .15s var(--ease)}
+  html:not(.rm) :is(.fi-wb,.fi-hs):active{opacity:.55}
+  html:not(.rm) :is(.fxuse,.fi-in button,.fi-adj button):active{transform:scale(.96)}
+}
+@media (max-width:374px){
+  .fi-in{grid-template-columns:60px minmax(0,1fr)}main .fi-in input:not([type=checkbox],[type=radio],[type=range],[type=file]){font-size:2.25rem}
+  .fi-fa .btn{padding:0 var(--s2);white-space:nowrap}
+}
+.fi-r .btn{white-space:nowrap;flex:none}
+.fi-days .linkbtn.linkbtn{text-align:left}
+html:not([data-vtheme=paper],[data-vtheme=ink]) main .fi-rest .btn:not(.primary),html:not([data-vtheme=paper],[data-vtheme=ink]) main .fi-da .btn:not(.primary){background:color-mix(in srgb,var(--sky-ink) 12%,transparent);color:var(--sky-ink)}
+:is(.fi-pf .check,.fi-hsel) input[type=checkbox]{appearance:none;flex:none;display:grid;place-items:center;width:24px;height:24px;margin:0;border:2px solid var(--muted);border-radius:7px;background:none}
+:is(.fi-pf .check,.fi-hsel) input:checked{background:var(--ink);border-color:var(--ink)}
+:is(.fi-pf .check,.fi-hsel) input:checked::before{content:"";width:12px;height:6px;margin-top:-3px;border:solid var(--bg);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+@media (max-width:374px){.fi-due .fi-lift{width:84px;height:84px;right:10px}}
+@media (min-width:900px){.fi-due{padding-bottom:104px}.fi-due::before{height:110px;background-size:max(100%,840px) auto}.fi-due .fi-lift{right:48px;bottom:14px;width:172px;height:172px}.fi-da{gap:var(--s5)}}
+#v-workouts .swpage>#w-recent[hidden]+#w-saved{border-top:0}
+#v-schedule #sh-ai>.row.spread{justify-content:flex-start}
+:is(#v-workouts,#v-schedule,#v-history,#v-stats)>.dverse p{margin:0;max-width:40rem}
+#shm .shpi{background:var(--fill);border:0;color:var(--ink)}
 </style>
 <!-- end ui-fit -->
 
@@ -4547,7 +4611,7 @@ html.sp-pro[data-vtheme="paper"] body #splash,html.sp-pro[data-vtheme="ink"] bod
       </div>
       <div class="vsec" data-name="AI">
       <div class="card stack" id="w-ai">
-          <h3>Make a workout</h3>
+          <h3>Have Manna build it</h3>
           <div class="seg aimseg" role="radiogroup" aria-label="How to make it"><button type="button" role="radio" aria-checked="true" data-act="aimode" data-k="ai">Describe it</button><button type="button" role="radio" aria-checked="false" data-act="aimode" data-k="nt">Text or photo</button></div>
           <div class="stack" id="aim-ai">
           <p class="small muted aicost">1 credit per build.</p>
@@ -8588,7 +8652,7 @@ function renderRecentSaved(z){
   if(show&&H.length)r.innerHTML='<div class="fi-sh"><h3>Recent</h3><a class="seelink" href="#history">All history</a></div>'+H.map(function(x){return wRow(byId[x.wid],esc(hDayLbl(x.ts))+(x.ms?', '+hMin(x.ms):''))}).join('');
   var mk=$('#w-make');mk.hidden=!show;
   if(show){var lib={};LIB.forEach(function(w){(lib[w.cat]=lib[w.cat]||[]).push(w)});
-    mk.innerHTML='<h3>Make your own</h3><div class="row"><button class="btn" data-act="wnew">Start from scratch</button></div>'
+    mk.innerHTML='<h3>Build it yourself</h3><div class="row"><button class="btn" data-act="wnew">Start from scratch</button></div>'
      +'<div class="fi-copy"><label class="f" for="w-copyfrom"><span>Or change a template</span><select id="w-copyfrom">'+Object.keys(CATS).filter(function(c){return lib[c]}).map(function(c){return '<optgroup label="'+esc(CATS[c])+'">'+lib[c].map(function(w){return '<option value="'+w.id+'">'+esc(w.name)+' ('+w.mins+' min)</option>'}).join('')+'</optgroup>'}).join('')+'</select></label><button class="btn" data-act="wcopy">Edit a copy</button></div>';}
   /* Workouts on a schedule are listed under it, so Saved only holds the ones on their own */
   var G=[],inS={};if(S.useSched!==false)schedList().forEach(function(pid){var ids=[],dy={};(S.plans[pid]||[]).forEach(function(x,i){if(!x)return;[x].concat(dayX(pid,i)).forEach(function(id){if(!byId[id])return;if(!dy[id]){dy[id]=[];ids.push(id)}if(dy[id].indexOf(i)<0)dy[id].push(i)})});if(ids.length)G.push({pid:pid,ids:ids,dy:dy})});
@@ -8824,9 +8888,9 @@ function renderSchedule(){
   if(!SL.length){$('#sh-plans').innerHTML='';
     $('#sh-week').innerHTML='';
     $('#sh-week').hidden=true;renderSchedImport();smRender();return}
-  $('#sh-plans').innerHTML=SL.map(function(id){var n=S.plans[id].filter(Boolean).length;
+  $('#sh-plans').innerHTML=SL.length<2?'':SL.map(function(id){var n=S.plans[id].filter(Boolean).length;
     return '<button class="chip" data-act="splan" data-id="'+id+'" aria-pressed="'+(S.planId===id?'true':'false')+'"><span data-sn="'+id+'">'+esc(schedName(id))+'</span>, '+n+' a week</button>'}).join('')
-    +(SL.length<max?'<button class="chip" data-act="sadd">Add a schedule</button>':!isPro()?'<button class="chip" data-act="proopen" data-why="multi">More schedules (Pro)</button>':'');
+    +(SL.length<max?'<button class="chip" data-act="sadd">Add a schedule</button>':'');
   var days=planDays(),ti=todayIdx(),done=0,total=0;
   if(!days.some(Boolean))SCH_EDIT=true;var ed=SCH_EDIT;
   var rows=days.map(function(wid,di){
@@ -8836,16 +8900,16 @@ function renderSchedule(){
     var day='<b class="fi-dn">'+DAYN[di].slice(0,3)+(isT?'<small>Today</small>':'')+'</b>';
     if(!ed){var X=w?dayX(S.planId,di).map(wById).filter(Boolean):[];
       return '<li class="'+(isT?'now':'')+(w?'':' rest')+'">'+day+'<div class="fi-dm"><b>'+(w?esc(w.name):'Rest day')+'</b>'+(w?'<span>'+wFacts(w)+(X.length?'<br>Then '+X.map(function(x){return esc(x.name)}).join(', '):'')+'</span>':'')+'</div>'+act+'</li>'}
-    return '<li>'+day+'<div class="fi-dm"><button type="button" class="fi-wb" data-act="dpkopen" data-d="'+di+'" aria-label="'+DAYN[di]+': '+(w?esc(w.name):'Rest day')+'. Change"><b>'+(w?esc(w.name):'Rest day')+'</b><span>'+(w?wFacts(w):'Choose a workout')+'</span></button>'+(w?dayXHtml(di,ti):'')+'</div><button type="button" class="btn sm" data-act="dpkopen" data-d="'+di+'" tabindex="-1" aria-hidden="true">Change</button></li>';
+    return '<li class="'+(w?'':'rest')+'">'+day+'<div class="fi-dm"><button type="button" class="fi-wb" data-act="dpkopen" data-d="'+di+'" aria-label="'+DAYN[di]+': '+(w?esc(w.name):'Rest day')+'. Change"><b>'+(w?esc(w.name):'Rest day')+'</b>'+(w?'<span>'+wFacts(w)+'</span>':'')+'</button>'+(w?dayXHtml(di,ti):'')+'</div><button type="button" class="btn sm" data-act="dpkopen" data-d="'+di+'" tabindex="-1" aria-hidden="true">'+(w?'Change':'Pick')+'</button></li>';
   }).join('');
   var h='<div class="fi-sh"><h3 id="sch-title">'+esc(schedName())+'</h3>'+(ed&&days.some(Boolean)?'<button class="btn sm" data-act="schedit">Done</button>':!ed?'<button class="btn sm" data-act="schedit">Edit</button>':'')+'</div>'
-    +(ed?'<label class="f" for="sch-name"><span>Name</span><input type="text" id="sch-name" maxlength="30" autocomplete="off" placeholder="Schedule name" value="'+esc((S.planNames[S.planId]||''))+'" enterkeyhint="done"></label>':total?'<p class="muted fi-pr">'+done+' of '+total+' done this week</p>':'')
+    +(!ed&&total?'<p class="muted fi-pr">'+done+' of '+total+' done this week</p>':'')
     +'<ul class="fi-days">'+rows+'</ul>'
-    +(ed?'<div class="fi-more"><button class="linkbtn" data-act="smake" data-to="'+S.planId+'">Remake it from a description or text</button><button class="linkbtn" data-act="sreset">Clear days</button><button class="linkbtn fi-del" data-act="sdel">'+(S.sdelAsk===S.planId?'Tap again to delete':'Delete schedule')+'</button></div>':'');
+    +(ed?'<label class="f fi-sn" for="sch-name"><span>Schedule name</span><input type="text" id="sch-name" maxlength="30" autocomplete="off" placeholder="'+esc(schedName())+'" value="'+esc((S.planNames[S.planId]||''))+'" enterkeyhint="done"></label><div class="fi-more">'+(SL.length>1?'':SL.length<max?'<button class="linkbtn" data-act="sadd">Add another schedule</button>':'<button class="linkbtn" data-act="proopen" data-why="multi">More schedules (Pro)</button>')+'<button class="linkbtn" data-act="smake" data-to="'+S.planId+'">Remake it from a description or text</button><button class="linkbtn" data-act="sreset">Clear days</button><button class="linkbtn fi-del" data-act="sdel">'+(S.sdelAsk===S.planId?'Tap again to delete':'Delete schedule')+'</button></div>':'');
   $('#sh-week').innerHTML=h;
   renderSchedImport();
   /* Version 208: with a plan in use, keep the page about the plan. The schedule picker (when there's only one), AI and import come back in Edit */
-  var sp=$('#sh-plans');if(sp)sp.hidden=!ed&&SL.length<2&&!smOn();smRender();
+  var sp=$('#sh-plans');if(sp)sp.hidden=SL.length<2;smRender();
 }
 
 /* history */
@@ -8870,6 +8934,7 @@ function cmpOpen(k){
   function o0(){return 'high'}
   h+='</tbody></table></div>';
   var c=$('#cmp-card');c.innerHTML=h;var m=$('#cmp');if(m.hidden){modalOpen(m);document.body.classList.add('modal-open')}
+  var cw=c.querySelector('.cmpw');cw.scrollLeft=cw.scrollWidth; /* newest in view */
 }
 /* Swipe engine for .swdel rows: drag left to show Delete, drag far (or flick) to delete straight away.
    Built to be light: width is measured once per drag, and each frame only moves two things with transforms. */
@@ -8959,7 +9024,7 @@ function histPeriods(H){
     var cols=p.bars.map(function(b){return '<div class="'+(b.t?'now':'')+'" role="listitem" aria-label="'+esc(b.l||'')+' '+fm(b.m)+'"><i style="height:'+(b.m/top*100).toFixed(2)+'%"></i><span>'+esc(b.l)+'</span></div>'}).join('');
     return '<section class="hpane" data-i="'+i+'" aria-label="'+esc(p.name)+'">'
       +'<p class="fi-big"><b>'+(avg>0&&avg<1?'Under 1 min':durTxt(avg))+'</b><span>'+per+'</span></p><p class="muted">'+(tot>0?plu(p.L.length,'workout')+(i===0?'':', '+durTxt(tot)+' in all')+(cmp?'. '+muCap(cmp)+'.':'.'):i===0?'No workouts yet today.':'No workouts yet.')+'</p>'
-      +'<div class="fi-ch'+(p.thin?' thin':'')+'"><div class="fi-gl" aria-hidden="true"><span>'+fm(top)+'</span><span>'+fm(top/2)+'</span><span>0</span></div><div class="fi-cols" role="list">'+cols+'</div></div>'
+      +(tot>0?'<div class="fi-ch'+(p.thin?' thin':'')+'"><div class="fi-gl" aria-hidden="true"><span>'+fm(top)+'</span><span>'+fm(top/2)+'</span><span>0</span></div><div class="fi-cols" role="list">'+cols+'</div></div>':'')
       +(ord.length>1?'<div class="fi-rs">'+ord.slice(0,4).map(function(k){return '<div class="fi-r"><span>'+esc(CATS[k]||k)+'</span><b>'+durTxt(cats[k])+'</b></div>'}).join('')+'</div>':'')+'</section>'}).join('');
   return '<div class="card hperiods">'+tabs+'<div class="hpscroll" id="hpscroll">'+panes+'</div></div>';
 }
@@ -9752,7 +9817,7 @@ function stRender(){var c=$('#st-body');if(!c)return;var B=bodyStats(),hid=S.hid
     +'<div class="fi-wk" role="img" aria-label="Workouts a week for the last 8 weeks: '+ws.join(', ')+'. Goal '+goal+'"><div class="fi-wp"><div class="fi-goal" style="bottom:'+(goal/top*100).toFixed(1)+'%"><span>Goal</span></div>'
     +ws.map(function(v,k){return '<div class="'+(v>=goal?'hit':'')+(k===7?' now':'')+'"><i style="height:'+(v/top*100).toFixed(1)+'%"><em>'+v+'</em></i></div>'}).join('')+'</div><div class="fi-wx">'+ws.map(function(v,k){return '<span>'+lab(k)+'</span>'}).join('')+'</div></div></div>'
     +'<div class="fi-nums">'+fRow('Time this week',hid?'•••':durTxt(mins(wk)))+fRow('Time in the last 30 days',hid?'•••':durTxt(mins(mo)))+(kc?fRow('Calories burned in the last 30 days',N(kc)+' kcal','Estimated'):'')+fRow('Days in a row',String(sd))+fRow('Personal bests',String(pr))+fRow('Workouts so far',String(H.length))+'</div>');
-  put('st-mix',ck.length>1?'<h3>What you train</h3><div class="fi-mix">'+ck.map(function(k){var p=Math.round(cats[k]/H.length*100);return '<div><span>'+esc(CATS[k]||k)+'</span><i aria-hidden="true"><i style="width:'+Math.round(cats[k]/cats[ck[0]]*100)+'%"></i></i><b>'+p+'%</b></div>'}).join('')+'</div>':'');
+  put('st-mix',ck.length>1?'<h3>What you train</h3><div class="fi-mix">'+ck.map(function(k){var p=Math.round(cats[k]/H.length*100);return '<div><span>'+esc(CATS[k]||k)+'</span><i aria-hidden="true"><i style="width:'+p+'%"></i></i><b>'+p+'%</b></div>'}).join('')+'</div>':'');
   var mx=$('#st-mix');if(mx)mx.hidden=ck.length<2;
   try{ghStatsPaint()}catch(e){try{console.warn('gh stats',e)}catch(_){}}
   try{stTodayPaint()}catch(e){try{console.warn('today stats',e)}catch(_){}}
@@ -10340,7 +10405,7 @@ var ACT={
   smake:function(b){smOpen(b.dataset.to||'new');SCH_EDIT=false;setTimeout(function(){var m=$('#sh-make');if(m)m.scrollIntoView({block:'start',behavior:'smooth'})},60)},
   smclose:function(){smDone();SHA=null;S.siRes=null},
   smway:function(b){SMK.m=b.dataset.k},
-  smhand:function(){var t=smTo();if(t==='new'){if(!schedAdd()){toast('You already have '+schedMax()+' schedule'+(schedMax()===1?'':'s')+'. Pick one to replace.');return}}else S.planId=t;smDone();SCH_EDIT=true;toast('Tap a day to pick its workout.')},
+  smhand:function(){var t=smTo();if(t==='new'){if(!schedAdd()){toast('You already have '+schedMax()+' schedule'+(schedMax()===1?'':'s')+'. Pick one to replace.');return}}else S.planId=t;smDone();SCH_EDIT=true},
   sdel:function(){var id=S.planId;if(S.sdelAsk!==id){S.sdelAsk=id;setTimeout(function(){if(S.sdelAsk===id){S.sdelAsk=null;refresh()}},4000);return}
     S.sdelAsk=null;var nm=schedName(id);S.plans[id]=[null,null,null,null,null,null,null];S.planNames[id]='';S.schedList=schedList().filter(function(x){return x!==id});S.planId=S.schedList[0]||'S1';syncSched();toast('Deleted '+nm+'.')},
   hfilter:function(b){S.hf=b.dataset.k},
@@ -11070,7 +11135,7 @@ function svmRender(){var L=$('#svm-list');if(!L)return;var ms=svmItems().slice()
 function svmSum(){var k=0,n=0,ms=svmItems();ms.forEach(function(m){if(SVM.sel.indexOf(svk(m))>-1){k+=+m.n.kcal||0;n++}});var su=$('#svm-sum');if(su)su.textContent=n?n+' food'+(n===1?'':'s')+' · '+kc(Math.round(k))+' kcal':'Check at least one food';var g=$('#svm-go');if(g)g.disabled=!n;
   $$('#svm-list [data-act="svmgrp"]').forEach(function(b){var gm=ms.filter(function(m){return mealGroup(m.t)===b.dataset.g}),all=gm.length&&gm.every(function(m){return SVM.sel.indexOf(svk(m))>-1});b.textContent=all?'Clear':'Pick all';b.setAttribute('aria-label',(all?'Uncheck all of ':'Check all of ')+(SVMGN[b.dataset.g]||'this meal').toLowerCase())})}
 /* ================= Pro extras (Version 156) ================= */
-function proLock(title,blurb,why,preview){return '<div class="row spread"><h3 style="margin:0">'+title+'</h3>'+proBadge()+'</div><p class="small muted" style="margin:0">'+blurb+'</p>'+(preview?'<div class="plk-prev" aria-hidden="true">'+preview+'</div>':'')+'<button type="button" class="prolock" data-act="proopen" data-why="'+why+'"><span aria-hidden="true">🔒</span><span><b>Part of Manna Pro</b><small>Tap to see what Pro adds.</small></span></button>'}
+function proLock(title,blurb,why,preview){return '<div class="row spread"><h3 style="margin:0">'+title+'</h3>'+proBadge()+'</div><p class="small muted" style="margin:0">'+blurb+'</p>'+(preview?'<div class="plk-prev" aria-hidden="true">'+preview+'</div>':'')+'<button type="button" class="prolock" data-act="proopen" data-why="'+why+'"><span aria-hidden="true">🔒</span><span><b>Part of Manna Pro</b><small>See what Pro adds</small></span></button>'}
 /* simple line chart: pts=[{x:ts,y:number}] */
 function lineChart(pts,fmtY,col){if(pts.length<2)return '<p class="small muted">Log this a couple more times to see a line.</p>';
   var W=300,H=120,P=8,xs=pts.map(function(p){return p.x}),ys=pts.map(function(p){return p.y}),x0=Math.min.apply(null,xs),x1=Math.max.apply(null,xs),y0=Math.min.apply(null,ys),y1=Math.max.apply(null,ys);
@@ -12712,7 +12777,7 @@ function wwOpen(id){var x=wwHist(id);if(!x)return;var sel={},others=[];(x.with||
 function wwRender(){var c=$('#wwm-card');if(!c||!WW)return;var x=wwHist(WW.hid);if(!x){modalHide($('#wwm'));return}
   var inp=$('#ww-in'),typed=inp?inp.value:'',fl=((FR.data&&FR.data.friends)||[]).slice(),seen={};fl.forEach(function(f){seen[f.username]=1});
   Object.keys(WW.sel).forEach(function(u){if(!seen[u])fl.push({username:u,display:WW.sel[u]})});
-  var nF=Object.keys(WW.sel).length,on=frOn(),h='<div class="row spread"><h3 id="wwm-t" style="margin:0">Who did you work out with?</h3><button class="btn sm" data-act="wwclose">Close</button></div>'
+  var nF=Object.keys(WW.sel).length,on=frOn(),h='<div class="fi-sh"><h3 id="wwm-t">Who did you work out with?</h3><button class="btn sm" data-act="wwclose">Close</button></div>'
     +'<p class="small muted ww-sub">'+esc(x.name)+' · '+esc(hDayLbl(x.ts))+'</p>'
     +'<div class="ww-sec"><p class="eyebrow">Friends on Manna</p>';
   if(!on)h+='<p class="small muted">Sign in and add friends to tag people on Manna. You can still add anyone by name below.</p>';
