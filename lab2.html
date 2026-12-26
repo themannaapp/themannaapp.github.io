@@ -21,8 +21,9 @@ window.fetch('https://raw.githubusercontent.com/themannaapp/themannaapp.github.i
   st.setItem('manna.landed','1');st.setItem('manna.a2hs.v1','{"never":true}');st.setItem('manna.gfx.v1',q.get('gfx')||'high');st.setItem('manna.theme.v1',JSON.stringify({id:q.get('T')||'paper',fs:16,fsP:16,fsD:16,ng:q.get('g')==='0'}));
   st.setItem('manna.gfx.v1',q.get('G')||'high');if(q.get('pro')!=='0'){st.setItem('manna.pro.v1','1');st.setItem('manna.auth.v1','{"x":1}')}
   if(q.get('new')==='1')st.clear();
+  var wf=window.fetch;window.fetch=function(u){if(/version\.json/.test(String(u&&u.url||u)))return Promise.resolve(new Response(JSON.stringify({v:+VER,name:'x'}),{headers:{'Content-Type':'application/json'}}));return wf.apply(this,arguments)};
   if(q.get('rt')==='1')t=t.replace(/prefers-reduced-transparency:reduce/g,'min-width:1px');
-  t+='<style>::-webkit-scrollbar{display:none}*{scrollbar-width:none}vercel-live-feedback{display:none}'+(q.get('toast')==='1'?'':'.toasts{display:none!important}')+(q.get('css')?q.get('css'):'')+'</style>';
+  t+='<style>::-webkit-scrollbar{display:none}html *{scrollbar-width:none!important}html{scrollbar-width:none!important}vercel-live-feedback{display:none}'+(q.get('toast')==='1'?'':'.toasts{display:none!important}')+(q.get('css')?q.get('css'):'')+'</style>';
   document.open();document.write(t);document.close();
   window.addEventListener('error',function(e){errs.push(e.message+' @'+e.lineno)});
   var C=(q.get('C')||'').split(';').filter(Boolean),k=0;
