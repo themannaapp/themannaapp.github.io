@@ -1694,6 +1694,7 @@ html:not(#_):not(#_):not(#_) :is(#subnav a[aria-current=page],.sctab[aria-select
 /* a phone held sideways: the words on top, the five buttons in one row under them; the page scrolls the card clear of the bar */
 @media (max-width:899px) and (max-height:500px){
   .sc-day.sc-day{--wheat:0px}.sc-day.sc-day .sc-scene::after{display:none}.sc-day.sc-day .sc-scene{border-radius:24px}
+  html:not(#_):not(#_) main:has(.sc-day:not([hidden])){padding-bottom:calc(var(--pill-gap) + var(--pill) + 24px)}
   #v-scripture.sc-day .vslide{padding:12px 24px 80px}
   #v-scripture .vs-q{font-size:1.375rem;line-height:1.3}#v-scripture .vs-q.m{font-size:1.125rem;line-height:1.35}#v-scripture .vs-q.l{font-size:.9375rem;line-height:1.35}#v-scripture .vs-q:not(#_){max-width:none}#v-scripture .vs-foot{margin-top:var(--s2)}#v-scripture .vs-foot span:last-child{display:none}
   #v-scripture.sc-day .vs-rail{left:12px;right:12px;bottom:12px}#v-scripture.sc-day .vs-btn{min-height:56px}
