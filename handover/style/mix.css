@@ -289,3 +289,41 @@ H .fi-prep>ul{padding:4px 18px;border-radius:var(--card-r);background:var(--pane
 /* the verse has more air again */
 H #v-today .hero{padding:20px 20px 112px}H #v-today .hero .verse{font-size:1.375rem;line-height:1.34}
 @media (max-width:374px){H #v-today .hero .verse{font-size:1.25rem}}@media (min-width:900px){H #v-today .hero{padding:32px 36px 130px}H #v-today .hero .verse{font-size:1.75rem}H #v-today .hero::after{right:32px;bottom:10px;width:160px;height:160px}}
+
+/* ==== bars in the small stats, pop-ups included ==== */
+.fd-pc{display:block;height:6px;margin:6px 0 4px;border-radius:99px;background:var(--fill2);overflow:hidden}.fd-pc i{display:block;height:100%;border-radius:99px;background:var(--x50b,var(--bar))}.fd-stats .over .fd-pc i{background:var(--crit)}
+H #wkr-card .fd-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+H #dpk-card .fi-wb.fi-pick span{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-variant-numeric:tabular-nums}H #dpk-card .fi-pick em{font:600 .8125rem/1.3 var(--f-body);font-style:normal}
+H #dpk-card .fi-pick .wk-l{margin-left:auto;padding:4px 11px;border-radius:99px;color:var(--ink);--lc:#3DBA6F;background:color-mix(in srgb,var(--lc) 30%,var(--pane))}H #dpk-card .wk-l[data-l="2"]{--lc:#F0AE1C}H #dpk-card .wk-l[data-l="3"]{--lc:#F0705C}
+/* the sun as big as it was */
+H #t-score .da-sun{scale:1.3}
+H #prom .mx{color:#15161A;background:rgba(255,255,255,.55)}
+@media (max-width:374px){H #w-streak .stk-fl{width:104px;height:100px;min-width:104px}H main #w-streak.card .linkbtn{white-space:nowrap;padding:0 14px}H main #e-quick .fd-tools{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}H main #e-quick .fd-tools button{min-width:0;padding-inline:2px}H main #e-quick .fd-tools button span{font-size:.75rem}}
+/* the backup reminder sits below the verse card, never on the dove's feet */
+@media (max-width:899px){H #v-today #t-bk:not(:empty){margin-top:0}H #v-today #t-bk>.card{margin-top:0}}
+
+/* ==== from the ten-plugin review, each checked again on 1.1.74 ==== */
+html:not(#_) body.fitmode .modal .mcard.mcard{background:var(--pane)}
+H main .wqbox input#w-q{padding-inline:46px 20px}
+H #v-session .fi-fin>.fi-lift{width:auto;height:184px;margin:calc(var(--s5)*-1) calc(var(--gut)*-1) var(--s5);border-radius:24px 24px 0 0;background:var(--dv-joy) center 14px/158px no-repeat,var(--s-scene) center bottom/auto 72px repeat-x,var(--sky)}
+H #v-session .fi-fin>.fi-fnote{border-top:0;margin-top:0}@media (max-width:899px){H #v-session .fi-fin{margin-top:60px}}
+H #v-stats .x40wgin{grid-template-columns:96px minmax(0,1fr) auto}H #v-stats .x40wgin input{padding-inline:14px 10px}
+@media (max-width:414px){H #v-stats .x40wgin{grid-template-columns:1fr 1.6fr}H #v-stats .x40wgin .btn{grid-column:1/-1;justify-self:start}}
+#onb #onb-un#onb-un{flex:1;width:auto;min-width:0;text-align:right}
+H main .hempty{padding-right:128px;background:var(--dv-lift) right 14px bottom 14px/104px no-repeat var(--pane)}
+H #v-scripture .vs-empty:has(.btn[data-k=feed]){padding-right:128px;background:var(--dv-read) right 14px bottom 14px/100px no-repeat var(--pane)}
+H #v-stats :is(#st-wt,#st-body)>.fi-sh+p.muted{margin-top:8px}H main .card.stack>h3+p.muted{margin-top:-8px!important}
+H #v-scripture .vftopics button{align-content:center;row-gap:2px}
+.lw-nx.lw-nx{flex-wrap:wrap}
+@media (orientation:portrait){#v-scripture.sc-day:not(#_) .vs-btn{flex:1 1 auto;padding-inline:4px;font-size:min(.8125rem,15px)}}
+H main .fd-tools:not(.three){grid-template-columns:repeat(4,minmax(0,1fr))}H main .fd-tools:not(.three) button{min-width:0;font-size:min(var(--t14),16px)}
+H #x7m input:is([type=text],[type=number],[type=date],:not([type])){border-radius:999px;padding-inline:20px}H #x7m .we input{border-radius:16px;padding-inline:14px}
+H #t-week .wk2-gbtn{margin-inline-end:12px}
+@media (max-width:350px){H #v-themes #th-grid .thc>span:last-child{white-space:normal}}
+H :is(main,.modal) input[aria-invalid=true]{border:2px solid var(--crit)}
+H :is(main,.modal,#onb) :is(input,select,textarea):focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+/* movement: one thing at a time, from where it was */
+H :is(#subnav a,.sctab){animation:none}H :is(#subnav a,.sctab,.swdot){transition:color .15s}
+@media (max-width:899px) and (prefers-reduced-motion:no-preference){html:not(.rm):not(.lite) .mtoast.mtoast{transform:translate3d(0,12px,0) scale(.97)}html:not(.rm):not(.lite) .mtoast.mtoast.in{transform:none}html:not(.rm):not(.lite) .mtoast.mtoast.out{transform:translate3d(0,8px,0) scale(.98);transition:transform .2s var(--ease),opacity .18s ease-out}}
+@media (prefers-reduced-motion:no-preference){html:not(.rm):not(#_):not(#_):not(#_) :is(.fd-tools button,#w-types .chip,#w-sports .chip,.fi-sec .btn){transition:transform .16s var(--ease)}html:not(.rm):not(#_):not(#_):not(#_) :is(.fd-tools button,#w-types .chip,#w-sports .chip,.fi-sec .btn):active{transform:scale(.96)}}
+html:not(.rm):not(#_):not(#_) :is(main,.modal,#subnav) :is(.fd-main,.rd,.tw-share,.seelink,.linkbtn,.sctab,.swdot):active,html:not(.rm):not(#_):not(#_) #subnav a:active{opacity:.6}

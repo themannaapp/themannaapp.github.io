@@ -1,3 +1,5 @@
+> Status, 27 Dec 2026: everything under "Half finished" and "Not started" is done in 1.1.74 (build 301) on `claude/manna-1.1.74`. The dove lives in `handover/dove/dove.js` (drawing) and `run.js` (behaviour); `handover/style/build.py` writes both and the style into `index.html`. Remove this file and `handover/` before a release.
+
 # Hand-over: the unreleased Manna redesign
 
 Remove this file and the `handover/` folder before any release.
