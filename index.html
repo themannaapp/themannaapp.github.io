@@ -1971,7 +1971,7 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .fd-ad
 @media (max-width:899px){
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .topl.topl,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:has(:is(#v-today,.sc-day):not([hidden])) .topl.topl{gap:8px;padding:0;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .topl.topl :is(.setfab,.ambbtn.ambtop){border-radius:50%;background:var(--tint);color:var(--ink)}
-  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .tabs.tabs{background:linear-gradient(180deg,rgba(var(--shr),.66),rgba(var(--shr),.8));border-color:rgba(255,255,255,.17);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 16px 36px -12px rgba(0,0,0,.5)}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .tabs.tabs{background:linear-gradient(180deg,rgba(var(--shr),.86),rgba(var(--shr),.94));border-color:rgba(255,255,255,.17);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 16px 36px -12px rgba(0,0,0,.5)}
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .tabs a:not([aria-current=page]){color:rgba(255,255,255,.86)}
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .tabs a[aria-current=page]{background-color:var(--x50b);color:var(--x50bi)}
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body #tabs.tabs .tab-liq{background:var(--x50b)}
@@ -2275,6 +2275,31 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(#subnav
 html:not(.rm):not(#_):not(#_) :is(main,.modal,#subnav) :is(.fd-main,.rd,.tw-share,.seelink,.linkbtn,.sctab,.swdot):active,html:not(.rm):not(#_):not(#_) #subnav a:active{opacity:.6}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scripture.sc-day .sc-scene::before{width:124px;height:124px;right:12px}
 @media (max-width:899px) and (min-height:701px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score .da-w{width:min(356px,97%)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score .da-n{bottom:44px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score .da-n b{font-size:4rem}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score .da-sun{scale:1.35}}
+
+/* ==== from the signed-in, large text and long name checks ==== */
+/* a friend's invite to log a shared workout is a card like the others */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .tgbox .tgc.tgc{display:grid;gap:12px;width:auto;margin:0;padding:18px 20px;border:0;border-radius:var(--card-r);background:var(--pane)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .tgbox{margin:0}
+/* long names wrap inside the pop-up */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #wwm-card{grid-template-columns:minmax(0,1fr)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #wwm-card .ww-f{max-width:100%;min-width:0;white-space:normal;text-align:left;height:auto}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #wwm-card .ww-f>*{min-width:0;overflow-wrap:anywhere}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #wwm-card .ww-f>.ww-av{flex:none}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .frc .fra{gap:6px}
+/* twice the text size: things wrap, nothing overlaps or splits a word */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score .dr-2{display:flex;flex-wrap:wrap;gap:4px 12px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score .dr-2>*{flex:1 1 4.2rem}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score .da-n b{font-size:min(4rem,68px)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main :is(#t-week>.row.spread,.wk2-sh,.fd-links,.fd-inline,.fi-wx,.fi-sh){flex-wrap:wrap}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .fd-stats.n3{grid-template-columns:repeat(auto-fit,minmax(min(100%,4.6rem),1fr))}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .fd-ring b{font-size:min(1.95rem,34px)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .fd-ring .fd-big span{font-size:min(.8125rem,16px)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .swdots .swdot b{font-size:min(.9375rem,17px)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main :is(.wdone,.fi-mix) :is(span,b):last-child{white-space:nowrap}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .fi-mix>div>b{min-width:max-content}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .fi-nums .fi-r b{overflow-wrap:normal;word-break:normal}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .vh h2{font-size:min(1.875rem,38px)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-stats .fi-wx span{font-size:min(.8125rem,15px)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .fi-cols span{font-size:min(.75rem,14px)}
+@media (min-width:375px) and (max-width:899px) and (min-height:760px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scripture .vslide .vs-q{font-size:min(1.75rem,30px)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scripture .vslide .vs-q.m{font-size:min(1.4375rem,25px)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scripture .vslide .vs-q.l{font-size:min(1.1875rem,21px)}}
+/* unread dots sit over their word, not on the edge of the bar */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #x40-ftabs .sctab .x42n{top:5px;right:auto;left:50%;margin-left:-3px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #x40-ftabs .sctab[aria-selected=true] .x42n{background:var(--go-ink,#fff)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-stats .fi-nums{grid-template-columns:repeat(auto-fit,minmax(min(100%,7.3rem),1fr))}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .wk2-stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,7.2rem),1fr))}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #ai-lvl.seg{flex-wrap:wrap}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .fi-mix>div>b{font-size:min(1rem,18px)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-friends .tgbox{width:100%;grid-template-columns:minmax(0,1fr)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-friends .tgbox .tgc.tgc{width:100%}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .frc .fra>*{margin-inline:0}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #ai-lvl.seg>button{flex:1 1 auto}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-dn{font-size:min(1.125rem,19px);width:auto}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-dl{font-size:min(.8125rem,17px)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-l{min-width:0;font-size:min(.9375rem,17px)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-sh{flex-wrap:nowrap}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .x40t{grid-template-columns:repeat(auto-fit,minmax(min(100%,5.9rem),1fr))}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .x40t dd{flex-wrap:wrap;height:auto}
 </style>
 <!-- end ui-mix -->
 <script id="dove-js">

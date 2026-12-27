@@ -24,7 +24,7 @@ H main .fd-add{border-radius:50%;background:var(--tint)}
 @media (max-width:899px){
   H .topl.topl,H body:has(:is(#v-today,.sc-day):not([hidden])) .topl.topl{gap:8px;padding:0;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
   H body .topl.topl :is(.setfab,.ambbtn.ambtop){border-radius:50%;background:var(--tint);color:var(--ink)}
-  H .tabs.tabs{background:linear-gradient(180deg,rgba(var(--shr),.66),rgba(var(--shr),.8));border-color:rgba(255,255,255,.17);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 16px 36px -12px rgba(0,0,0,.5)}
+  H .tabs.tabs{background:linear-gradient(180deg,rgba(var(--shr),.86),rgba(var(--shr),.94));border-color:rgba(255,255,255,.17);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 16px 36px -12px rgba(0,0,0,.5)}
   H .tabs a:not([aria-current=page]){color:rgba(255,255,255,.86)}
   H .tabs a[aria-current=page]{background-color:var(--x50b);color:var(--x50bi)}
   H body #tabs.tabs .tab-liq{background:var(--x50b)}
@@ -328,3 +328,28 @@ H :is(#subnav a,.sctab){animation:none}H :is(#subnav a,.sctab,.swdot){transition
 html:not(.rm):not(#_):not(#_) :is(main,.modal,#subnav) :is(.fd-main,.rd,.tw-share,.seelink,.linkbtn,.sctab,.swdot):active,html:not(.rm):not(#_):not(#_) #subnav a:active{opacity:.6}
 H #v-scripture.sc-day .sc-scene::before{width:124px;height:124px;right:12px}
 @media (max-width:899px) and (min-height:701px){H #t-score .da-w{width:min(356px,97%)}H #t-score .da-n{bottom:44px}H #t-score .da-n b{font-size:4rem}H #t-score .da-sun{scale:1.35}}
+
+/* ==== from the signed-in, large text and long name checks ==== */
+/* a friend's invite to log a shared workout is a card like the others */
+H main .tgbox .tgc.tgc{display:grid;gap:12px;width:auto;margin:0;padding:18px 20px;border:0;border-radius:var(--card-r);background:var(--pane)}H #v-today .tgbox{margin:0}
+/* long names wrap inside the pop-up */
+H #wwm-card{grid-template-columns:minmax(0,1fr)}H #wwm-card .ww-f{max-width:100%;min-width:0;white-space:normal;text-align:left;height:auto}H #wwm-card .ww-f>*{min-width:0;overflow-wrap:anywhere}H #wwm-card .ww-f>.ww-av{flex:none}
+H main .frc .fra{gap:6px}
+/* twice the text size: things wrap, nothing overlaps or splits a word */
+H #t-score .dr-2{display:flex;flex-wrap:wrap;gap:4px 12px}H #t-score .dr-2>*{flex:1 1 4.2rem}
+H #t-score .da-n b{font-size:min(4rem,68px)}
+H main :is(#t-week>.row.spread,.wk2-sh,.fd-links,.fd-inline,.fi-wx,.fi-sh){flex-wrap:wrap}
+H main .fd-stats.n3{grid-template-columns:repeat(auto-fit,minmax(min(100%,4.6rem),1fr))}
+H main .fd-ring b{font-size:min(1.95rem,34px)}H main .fd-ring .fd-big span{font-size:min(.8125rem,16px)}
+H .swdots .swdot b{font-size:min(.9375rem,17px)}
+H main :is(.wdone,.fi-mix) :is(span,b):last-child{white-space:nowrap}H main .fi-mix>div>b{min-width:max-content}
+H main .fi-nums .fi-r b{overflow-wrap:normal;word-break:normal}
+H main .vh h2{font-size:min(1.875rem,38px)}H #v-stats .fi-wx span{font-size:min(.8125rem,15px)}H main .fi-cols span{font-size:min(.75rem,14px)}
+@media (min-width:375px) and (max-width:899px) and (min-height:760px){H #v-scripture .vslide .vs-q{font-size:min(1.75rem,30px)}H #v-scripture .vslide .vs-q.m{font-size:min(1.4375rem,25px)}H #v-scripture .vslide .vs-q.l{font-size:min(1.1875rem,21px)}}
+/* unread dots sit over their word, not on the edge of the bar */
+H #x40-ftabs .sctab .x42n{top:5px;right:auto;left:50%;margin-left:-3px}H #x40-ftabs .sctab[aria-selected=true] .x42n{background:var(--go-ink,#fff)}
+H #v-stats .fi-nums{grid-template-columns:repeat(auto-fit,minmax(min(100%,7.3rem),1fr))}H main .wk2-stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,7.2rem),1fr))}
+H main #ai-lvl.seg{flex-wrap:wrap}H main .fi-mix>div>b{font-size:min(1rem,18px)}
+H #v-friends .tgbox{width:100%;grid-template-columns:minmax(0,1fr)}H #v-friends .tgbox .tgc.tgc{width:100%}H main .frc .fra>*{margin-inline:0}
+H main #ai-lvl.seg>button{flex:1 1 auto}H #t-week .wk2-dn{font-size:min(1.125rem,19px);width:auto}H #t-week .wk2-dl{font-size:min(.8125rem,17px)}H #t-week .wk2-l{min-width:0;font-size:min(.9375rem,17px)}H #t-week .wk2-sh{flex-wrap:nowrap}
+H main .x40t{grid-template-columns:repeat(auto-fit,minmax(min(100%,5.9rem),1fr))}H main .x40t dd{flex-wrap:wrap;height:auto}
