@@ -4,11 +4,11 @@
 var API=/\.github\.io$/i.test(location.hostname)?'https://themannaapp.vercel.app':'';
 /* Style and font before first paint, so the page doesn't flash */try{var pp0=JSON.parse(localStorage.getItem('manna.prefs.v1')||'{}')||{},st0=false;if(st0)document.documentElement.classList.add('toon');document.documentElement.classList.add('fclassic')}catch(e){}try{var sa0=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);if(location.hash==='#welcome'||(!pp0.onboarded&&!sa0&&!localStorage.getItem('manna.landed')))document.documentElement.classList.add('landing')}catch(e){}
 /* Email sign-in links */try{var hh=location.hash||'';if(/(^#|&)(access_token|error_description)=/.test(hh)){var q={};hh.slice(1).split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0)q[decodeURIComponent(kv.slice(0,i))]=decodeURIComponent(kv.slice(i+1).replace(/\+/g,' '))});localStorage.setItem('manna.auth.pending',JSON.stringify({access_token:q.access_token,refresh_token:q.refresh_token,expires_in:q.expires_in,type:q.type,error:q.error_description}));history.replaceState(null,'',location.pathname+location.search+'#settings')}}catch(e){}/* Apply the last-used theme before first paint so the default red never flashes */var de=document.documentElement;var dk0=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'ink':'paper';de.setAttribute('data-vtheme',dk0);try{var mt=JSON.parse(localStorage.getItem('manna.theme.v1')||'null');if(mt&&/^[a-z]+$/.test(mt.id)){if(mt.id==='linen'||mt.id==='plain')mt.id=dk0;de.setAttribute('data-vtheme',mt.id);var fsx=(window.matchMedia?matchMedia('(max-width:899px)').matches:innerWidth<=899)?mt.fsP:mt.fsD;if(fsx||mt.fs)de.style.fontSize=(fsx||mt.fs)+'px';if(mt.hc)de.classList.add('hc');if(mt.rm)de.classList.add('rm');if(mt.ng)de.classList.add('noglass')}}catch(e){}/* 1.1.29: hide the plain opening until the theme's own one is ready, so it never flashes */try{if(localStorage.getItem('manna.pro.v1')==='1'&&localStorage.getItem('manna.auth.v1'))de.classList.add('sp-pro');else de.classList.add('sp-wait')}catch(e){}try{var nv=navigator,lvs=localStorage.getItem('manna.lite.v1')||'',gfx=localStorage.getItem('manna.gfx.v1')||'auto',slowHint=!!((nv.connection&&nv.connection.saveData)||(nv.deviceMemory&&nv.deviceMemory<=2)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=2)||(window.matchMedia&&matchMedia('(prefers-reduced-transparency: reduce)').matches)),midHint=!!((nv.deviceMemory&&nv.deviceMemory<=4)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=4)),lite=gfx==='low'||(gfx==='auto'&&(lvs==='1'||(lvs.indexOf('0')!==0&&slowHint)));if(lite)de.classList.add('lite');else if(gfx==='med'||(gfx==='auto'&&lvs.indexOf('0')!==0&&midHint))de.classList.add('gfx-med')}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Manna</title><meta name="description" content="Manna is a free food, calorie and workout tracker with personalized targets and a daily Bible verse."><link rel="canonical" href="https://themannaapp.vercel.app/">
-<link rel="manifest" href="manifest.webmanifest?v=299">
+<link rel="manifest" href="manifest.webmanifest?v=300">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Manna">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="favicon.ico?v=299" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=299"><link rel="icon" type="image/png" sizes="32x32" href="icons/manna-icon-32.png?v=299"><link rel="icon" type="image/png" sizes="192x192" href="icons/manna-icon-192.png?v=299"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=299"><link rel="mask-icon" href="safari-pinned-tab.svg?v=299" color="#52101A"><meta property="og:type" content="website"><meta property="og:title" content="Manna"><meta property="og:description" content="Track food and workouts with personalized targets and a daily Bible verse."><meta property="og:url" content="https://themannaapp.vercel.app/"><meta property="og:image" content="https://themannaapp.vercel.app/img/og-image.png?v=299"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Manna: faith, fitness and food"><meta name="twitter:card" content="summary_large_image"><style>@layer old{[hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="favicon.ico?v=300" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=300"><link rel="icon" type="image/png" sizes="32x32" href="icons/manna-icon-32.png?v=300"><link rel="icon" type="image/png" sizes="192x192" href="icons/manna-icon-192.png?v=300"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=300"><link rel="mask-icon" href="safari-pinned-tab.svg?v=300" color="#52101A"><meta property="og:type" content="website"><meta property="og:title" content="Manna"><meta property="og:description" content="Track food and workouts with personalized targets and a daily Bible verse."><meta property="og:url" content="https://themannaapp.vercel.app/"><meta property="og:image" content="https://themannaapp.vercel.app/img/og-image.png?v=300"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Manna: faith, fitness and food"><meta name="twitter:card" content="summary_large_image"><style>@layer old{[hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}
 }</style><style id="ui">/* Manna 2: the one design system. Everything older sits in @layer old, so plain rules here win.
    World: morning bread. Paper-white page, crust-brown ink, one wheat accent. The scene on Home is the bright thing.
    Serif is only ever Scripture. Lists and hairlines, not boxes in boxes. */
@@ -1816,6 +1816,115 @@ html:is(.noglass,.lite,.hc) .rt:not(.go){-webkit-backdrop-filter:none;backdrop-f
 @media (prefers-reduced-transparency:reduce){.rt:not(.go){-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#111!important}}
 </style>
 <!-- end ui-glass -->
+<style id="ui-sys">
+/* 1.1.73: one set of rules for the whole app. Every size, corner, link, field and movement has one job and one look.
+   Text: 28 page name, 22 card title, 19 big row, 17 row, 15 help, 13 chart and tab labels. Weights: 600 names and numbers,
+   500 the words on a row, 400 everything you read. */
+:root{--ease:cubic-bezier(.2,.8,.2,1);--row:500 var(--t16)/1.35 var(--f-body);--help:400 var(--t14)/1.45 var(--f-body)}
+main :is(h1,h2,h3,h4,.verse,.vs-q),.modal :is(h2,h3){text-wrap:balance}main p,.modal p,main small{text-wrap:pretty}
+main :is(b,td,time,.fd-big,.fi-r,.pb-v,.dr-t){font-variant-numeric:tabular-nums}
+
+/* help text reads the same on every page */
+html:not(#_):not(#_):not(#_) main :is(p.small,p.muted,span.small.muted,label small,.check small,.fi-r small,.dr-t>span,.wtrend .muted,.yr small,#a2-state,#th-now p,.yb>p):not(.wk-m *,.vs-foot *,.lw *,.dverse *,#ai-out *,.fi-streak *){font:var(--help)}
+html:not(#_):not(#_):not(#_) main :is(p.muted,span.small.muted){color:var(--muted)}
+html:not(#_):not(#_):not(#_) main p.small b{font-weight:600}
+/* the words on a row, on every list */
+html:not(#_):not(#_):not(#_) main :is(.fi-r>span,.fi-mix span:first-child,.fd-ln>span:first-child,.pb-l,.yr>span,.yr>label,.yb>b):not(.lw *){font:var(--row)}
+html:not(#_):not(#_):not(#_) main :is(.fi-r>span,.yr>span,.yr>label)>small{display:block}
+html:not(#_):not(#_):not(#_) main .pb-top>.pb-v{font:var(--help);color:var(--muted)}html:not(#_):not(#_):not(#_) main .pb-top>.pb-v b{font-size:var(--t16);color:var(--ink)}
+html:not(#_):not(#_):not(#_) main .x40fz{border-radius:999px;font:600 var(--t14)/1 var(--f-body)}
+.sdbtn>span:not(#_):not(#_):not(#_){font:600 var(--t14)/1 var(--f-body)}
+#v-scripture .vs-foot .vs-k:not(#_){font:500 var(--t14)/1.3 var(--f-body);letter-spacing:0;text-transform:none;margin-bottom:2px}
+
+html:not(#_):not(#_):not(#_) :is(main,.modal) :is(h2,h3){letter-spacing:-.005em}
+html:not(#_):not(#_):not(#_) main .card>.fi-sh:first-child:not(:has(a,button)){min-height:0}
+/* one card: same width, same corners, title at the same height */
+@media (max-width:899px){
+  html:not(#_):not(#_):not(#_):not(#_) #v-today .hero{padding-bottom:172px}
+  html:not(#_):not(#_):not(#_):not(#_) #v-today .hero .ds-sun{width:64px;height:64px;bottom:calc(68px + var(--day,0)*.32px)}
+  html:not(#_):not(#_):not(#_):not(#_) #v-today #t-score:not([hidden]){margin-inline:0;padding:var(--s5) var(--gut) var(--s3);border-radius:24px}
+  html:not(#_):not(#_):not(#_):not(#_) #v-today .bknudge{margin-inline:0;border-radius:24px}
+}
+html:not(#_):not(#_):not(#_) #v-today :is(#t-score,.bknudge){--fill:color-mix(in srgb,var(--ink) 11%,transparent);--fill2:color-mix(in srgb,var(--ink) 18%,transparent)}
+html[data-vtheme=paper]:not(#_):not(#_):not(#_) #v-today :is(#t-score,.bknudge){--fill:#EEE8DC;--fill2:#E2DACB}
+html:not(#_):not(#_):not(#_) main .card>:first-child:has(>h3):has(>:is(a,button,.btn)){margin-top:-9px}
+html:not(#_):not(#_):not(#_) #m-day>:first-child,html:not(#_):not(#_):not(#_) #m-day>:first-child>:first-child{margin-top:0;padding-top:0}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-history .hpane{padding:var(--s5) 0 0;margin:0}
+html:not(#_):not(#_):not(#_) #v-history .hperiods{padding-bottom:var(--s2)}
+
+/* page names line up with each other */
+@media (max-width:899px){
+  html:not(#_):not(#_):not(#_) main :is(#v-scripture,#v-friends,#v-settings,#v-themes)>.vh:not([hidden]){margin:0 0 8px;padding:8px 0 0 4px;height:44px;min-height:0;box-sizing:content-box;display:flex;align-items:center;justify-content:flex-start;gap:0}
+  html:not(#_):not(#_):not(#_) main :is(#v-scripture,#v-friends,#v-settings,#v-themes)>.vh h2{margin:0 auto 0 0;padding:0;line-height:1;width:auto;flex:0 1 auto;text-align:left}
+  html:not(#_):not(#_):not(#_):not(#_) :is(#v-settings #s-sw .swdots,#v-scripture .sctabs):not([hidden]){margin-top:0}
+}
+@media (max-width:899px){
+  html:not(#_):not(#_):not(#_):not(#_) main #v-scripture>.vh:not([hidden]){display:block;height:auto;padding:0;margin:0 0 12px}
+  html:not(#_):not(#_):not(#_):not(#_) main #v-scripture>.vh h2{display:flex;align-items:center;height:44px;padding:0 0 8px 4px;box-sizing:content-box;margin:0}
+  html:not(#_):not(#_):not(#_):not(#_) main #v-scripture>.vh .sctabs{margin:0;width:100%;min-height:52px;box-sizing:border-box}
+  html:not(#_):not(#_):not(#_):not(#_) main #v-scripture .sc-scene{margin-top:0}
+  html:not(#_):not(#_):not(#_):not(#_) main #v-settings>.vh:not([hidden]){margin-bottom:-16px}
+  html:not(#_):not(#_):not(#_):not(#_) main #v-workouts>#w-due{margin-top:0;border-radius:24px}
+  html:not(#_):not(#_):not(#_):not(#_) main #v-scripture :is(.sc-scene,.vfeed,.vslide){border-radius:24px}
+  html:not(#_):not(#_):not(#_):not(#_) main #v-friends .fr-scene{margin-top:0}
+  html:not(#_):not(#_):not(#_):not(#_) main #v-settings .swtrack{margin-top:2px}
+  html:not(#_):not(#_):not(#_):not(#_) main :is(#v-workouts,#v-schedule,#v-history,#v-stats)>.vh{margin:0;padding:0;min-height:0}
+}
+@media (max-width:899px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-friends>.vh:not([hidden]){padding:2px 0 6px 4px}}
+/* a phone held sideways: title and tabs share a line, and the five verse buttons share a row */
+@media (max-width:899px) and (max-height:430px) and (orientation:landscape){
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-scripture>.vh:not([hidden]){display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;margin:0 0 8px;padding-right:146px}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-scripture>.vh h2{padding:0 0 0 4px;flex:none}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-scripture>.vh .sctabs{flex:1;width:auto;min-width:0;min-height:44px}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-scripture>.vh .sctab{padding-inline:4px;min-width:0}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scripture .vs-rail{flex-wrap:nowrap;gap:4px;width:auto;flex:none;inset:auto 14px 12px auto;transform:none}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scripture .vs-btn{flex:1 1 0;min-width:58px;padding-inline:0}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scripture .vs-btn span{font-size:12px;letter-spacing:0}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scripture .vs-foot .vs-k{display:none}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scripture .vslide{padding:14px 24px 80px;justify-content:center}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scripture .vs-q{font-size:18px;line-height:1.25;max-width:none}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scripture .vs-foot{position:absolute;left:24px;bottom:26px;margin:0}
+}
+/* Friends and Themes sit in cards like everything else */
+html:not(#_):not(#_) #v-friends .fr-scene{margin-inline:0;border-radius:24px}
+html:not(#_):not(#_):not(#_) #v-themes>:is(.card,#th-grid):not([hidden]){box-sizing:border-box;margin:0 0 12px;padding:var(--s5) var(--gut);border:0;border-radius:24px;background:var(--pane)}
+html:not(#_):not(#_):not(#_) #v-themes>.vh{margin-bottom:8px}
+html:not(#_):not(#_):not(#_) #v-themes #th-grid>h3{margin-top:var(--s6)}html:not(#_):not(#_):not(#_) #v-themes #th-grid :is(.thp,button)>span:last-child{white-space:nowrap}
+
+#appfoot#appfoot{margin-bottom:16px}
+/* one button shape. Small tiles with an icon stay soft squares */
+html:not(#_):not(#_):not(#_) :is(main,.modal) .prolock{width:auto;display:inline-flex;align-self:flex-start;justify-self:start;min-height:48px;padding:0 var(--s5);border-radius:999px;font:600 var(--t14)/1.2 var(--f-body)}
+html:not(#_):not(#_):not(#_) :is(main,.modal) .prolock :is(b,small){font:inherit;color:var(--ink)}
+html:not(#_):not(#_):not(#_) #e-qadd .fd-row>button:last-child,html:not(#_):not(#_):not(#_) #e-qadd button[aria-label^="Log "]{border-radius:50%}
+html:not(#_):not(#_):not(#_) :is(main,.modal) :is(.btn.sm){font:600 var(--t14)/1.2 var(--f-body)}
+/* one text box */
+html:not(#_):not(#_):not(#_) :is(main,.modal) .card input:is([type=text],[type=number],[type=search],[type=url],[type=date],[type=email],:not([type])):not(.yr input,label.f>input.yv,.yg input,.lw input,.fi-in input){border-radius:999px;padding-inline:20px}
+html:not(#_):not(#_):not(#_) :is(main,.modal) .card input[type=date]:not(.yg input){padding-inline:12px 8px}html:not(#_):not(#_):not(#_) .x40wgin>label:has([type=date]){flex:1.6 1 0}
+/* one link */
+html:not(#_):not(#_):not(#_) main :is(.seelink,.linkbtn,.card .sh>a.small,.card .row.spread>a.small,.fd-h>a,.fd-h>button:not(.btn)):not(.lw *,.wk2-gbtn,.wk2-share,[class*=icon],.drs *){padding-inline:0;border-radius:0;background:none;color:var(--ink);font:600 var(--t14)/1.2 var(--f-body);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
+html:not(#_):not(#_):not(#_) main .linkbtn:is(.fi-del,.danger){color:var(--crit)}
+html:not(#_):not(#_):not(#_) main :is(#w-due,.hero,.vslide) :is(.seelink,.linkbtn){color:inherit}
+/* one red, one track */
+html:not(#_):not(#_):not(#_) .sdbtn.is-del{background:#B4232C}
+/* the verse is set the same way everywhere outside the Bible */
+html:not(#_):not(#_):not(#_) main .dverse q{font:500 var(--t16)/1.45 var(--f-body);letter-spacing:-.005em}
+html:not(#_):not(#_):not(#_) main .dverse p{border-top:0;padding:var(--s4) var(--gut)}
+:is(#v-workouts,#v-schedule,#v-history,#v-stats)>.dverse{min-height:0!important}
+
+/* ---- movement: quick, one curve, and it says where you went ---- */
+@keyframes uiIn{from{opacity:0;transform:translate(var(--pgx,0),var(--pgy,8px))}}
+html:not(.rm) main .view:not([hidden]){animation:uiIn .26s var(--ease)}
+html:not(#_):not(#_) :is(.chip,.swdot>span,.swdot.on>span){animation:none}
+@keyframes tabPop{0%{transform:scale(.88)}55%{transform:scale(1.08)}100%{transform:none}}
+html:not(.rm):not(#_):not(#_):not(#_) :is(main,.modal,#onb,.toasts,#bbar) :is(.btn,.chip,.prolock,.dot,.fd-how button,.vs-btn):not(:disabled){transition:background-color .15s ease,color .15s ease,border-color .15s ease,opacity .15s ease,transform .16s var(--ease)}
+html:not(.rm):not(#_):not(#_):not(#_) :is(main,.modal,#onb,.toasts,#bbar) :is(.btn,.chip,.prolock,.dot,.vs-btn):not(:disabled):active{transform:scale(.96)}
+html:not(#_):not(#_) .seg{position:relative}html:not(#_):not(#_) .seg>:not(.sn-ghost){position:relative;z-index:1}
+html:not(#_):not(#_) .sn-ghost{display:block;flex:none}
+.rowin{animation:rowIn .42s var(--ease)}@keyframes rowIn{from{opacity:0;transform:translateY(-10px)}}
+html.rm .rowin,html.lite .rowin{animation:none}
+@media (prefers-reduced-motion:reduce){html:not(#_) main .view:not([hidden]),html:not(#_) .rowin{animation:uiFade .16s linear}html:not(#_):not(#_):not(#_):not(#_) :is(main,.modal,#onb,.toasts,#bbar) :is(.btn,.chip,.prolock,.dot,.vs-btn):active{transform:none}}
+</style>
+<!-- end ui-sys -->
 <style id="tokens-style">@layer old{
 
 :root{
@@ -7035,6 +7144,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+{v:300,name:'1.1.73',d:'Dec 26, 2026',t:'Everything lines up',s:['Page names, tabs and cards sit in the same place on every page, with the same corners and the same width.','Text has one set of sizes. Help text, row names, links, text boxes and Pro buttons each look the same everywhere.','Your whole Today list fits on Home without the bottom bar covering Water on most phones.','Pages slide in from the side their tab is on, and the highlight glides between tabs and choices.','Themes and Friends are in cards like the other pages, and the big gap on Schedule is gone.','Amounts count when you type food without a connection. “Salmon 200 g” used to log one plain serving.']},
 {v:299,name:'1.1.72',d:'Dec 26, 2026',t:'The old Manna, tidied up',s:['The bottom bar floats again: a glass pill, with the page you are on in color and by name. The top buttons and page tabs are glass too.','The classic font is back everywhere, and the Hoop Havoc font is gone.','Faith is a verse card over the wheat field again, with Manna in the corner. The Bible reads in its old book type, and topics have their pictures back.','Workouts are cards again, with the type, minutes and level at a glance.','A workout runs on a dark screen again: big numbers, a ring that fills as you log sets, and controls when you swipe right.','A better countdown. Rest empties a big ring, turns yellow then red, beeps for the last 3 seconds, and says Go. Take 15 seconds off, add 15, or hide it while you type.','Prefer it solid? Turn off Glass in Settings, Look.']},
 {v:297,name:'1.1.71',d:'Dec 26, 2026',t:'Manna, rebuilt',s:['Every screen is new, with the same features and everything you saved.','Home opens on the day\'s verse over a wheat field. The sun climbs as you eat, move and read.','Every theme has its own sky and field.','Eat starts with one box: type what you ate, or use your voice, a photo or a barcode.','Drink is a glass that fills as you add water.','The workout screen has bigger numbers and buttons, so it is easier to use mid-set.','Setup is 10 short screens, and the tour is 10 cards.','Removing or changing a food on an earlier day now updates that day.','Your data download now includes your Home checklist.']},
  {v:296,name:'1.1.70',d:'Dec 25, 2026',t:'A brighter, simpler Manna',s:['Day score is new: the sun climbs an arc, and Eat, Move, Read and Water each have a button right there.','Home is shorter. The floating water card is gone, and the cards you may still want are in Settings, Look.','Drink shows one big number and a bar in place of the bottle.','Fitness, Fuel, Stats, History and Settings each open with one bright card.','Pro cards are calmer, and error messages say what went wrong and what to do.']},
@@ -7509,7 +7619,7 @@ function onbInput(e){
     if(t===o||(t.closest&&t.closest('#onb-body'))){e.preventDefault();ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='299',APPNAME='1.1.72';
+var heroLast='',APPV='300',APPNAME='1.1.73';
 /* APPV is the build number (used for update checks). APPNAME is the version people see. Builds 222 and older were the beta. */
 function vName(n){n=+n;if(String(n)===String(APPV))return APPNAME;for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].v===n&&CHANGES[i].name)return CHANGES[i].name;return n&&n<=222?'Beta '+n:String(n)}
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'||id==='veil'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
@@ -8315,7 +8425,7 @@ var A2BR={safari:'Safari',chrome:'Chrome',firefox:'Firefox',edge:'Edge'};
 /* small drawings of the screens people will see */
 var A2SHARE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10.5H6.5A1.5 1.5 0 0 0 5 12v7.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V12a1.5 1.5 0 0 0-1.5-1.5H16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
 var A2PLUS='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8.5v7M8.5 12h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
-var A2ICON='<span class="a2app"><img src="icons/manna-icon-180.png?v=299" alt=""></span>';
+var A2ICON='<span class="a2app"><img src="icons/manna-icon-180.png?v=300" alt=""></span>';
 function a2Steps(E){
   var br=E.br,bn=A2BR[br]||'Safari',top=E.ipad||br==='chrome'||br==='edge',S2=[];
   S2.push({t:'Get the Manna app',h:'<div class="a2home"><div class="a2grid">'+'<i></i><i></i><i></i>'+A2ICON+'<i></i><i></i><i></i><i></i></div></div>',
@@ -10894,17 +11004,22 @@ function kwWhole(s,k){return new RegExp('(^|[^a-z])'+kwRe(k)+'(e?s)?($|[^a-z])')
 var KWSTOP={a:1,an:1,the:1,of:1,some:1,my:1,small:1,large:1,medium:1,big:1,little:1,bowl:1,bowls:1,plate:1,cup:1,cups:1,slice:1,slices:1,piece:1,pieces:1,glass:1,serving:1,servings:1,g:1,grams:1,gram:1,oz:1,ml:1,tbsp:1,tsp:1,spoon:1,spoons:1,handful:1,homemade:1,fresh:1,plain:1,cooked:1,for:1,breakfast:1,lunch:1,dinner:1,snack:1,x:1,on:1,in:1,side:1};
 function kwExtra(said,f){var known=(f.name+' '+(f.keys||[]).join(' ')).toLowerCase();
   return said.split(/[^a-z]+/).filter(function(w){return w.length>2&&!KWSTOP[w]&&isNaN(w)&&known.indexOf(w.replace(/e?s$/,''))<0})}
+/* 1.1.73: "salmon 200 g" is worked out against the food's own serving size. Weight and volume never mix, except that oz may mean fl oz for a drink */
+var AMTU={kg:['g',1000],g:['g',1],gram:['g',1],oz:['g',28.35],ounce:['g',28.35],lb:['g',453.6],pound:['g',453.6],ml:['ml',1],l:['ml',1000],liter:['ml',1000],litre:['ml',1000],'fl oz':['ml',29.57]};
+function amtOf(s){var m=String(s).toLowerCase().match(/(\d+(?:\.\d+)?)\s*(kg|grams?|g|fl oz|oz|ounces?|lbs?|pounds?|ml|lit(?:er|re)s?|l)\b/);if(!m||!(+m[1]>0))return null;var u=AMTU[m[2]]||AMTU[m[2].replace(/s$/,'')];return {k:u[0],n:m[1]*u[1],oz:/^(oz|ounce)/.test(m[2])?+m[1]:0,raw:m[0]}}
+function amtQ(a,serv){var b=amtOf(serv);if(!b)return 0;var n=a.k===b.k?a.n:(a.oz&&b.k==='ml'?a.oz*29.57:0),q=Math.round(n/b.n*100)/100;return q>0&&q<=50?q:0}
 function parseText(txt){
   var parts=txt.toLowerCase().split(/\s+and\s+|,|\+|\s+with\s+|\s*&\s*/).map(function(s){return s.trim()}).filter(Boolean),hits=[],miss=[],foods=allFoods();
   parts.forEach(function(p){
+    var amt=amtOf(p);if(amt)p=p.replace(amt.raw,' ').replace(/^\s*of\s+/,'').replace(/\s+/g,' ').trim();
     var q=1,rest=p,m=p.match(/^(\d+(?:\.\d+)?|a|an|one|two|three|four|five|six|half)\b\s*(?:x\s*)?(.*)$/);
-    if(m){q=isNaN(m[1])?NUM[m[1]]:parseFloat(m[1]);rest=m[2];if(q>10||q<=0)q=1}
+    if(m){q=isNaN(m[1])?NUM[m[1]]:parseFloat(m[1]);rest=m[2];if(q>50||q<=0)q=1}
     /* v214: whole words win ("pineapple" is no longer an apple, "eggplant" no longer an egg). A part-word match is only used when nothing else fits, and is flagged as a guess */
     var best=null,bl=0,sub=null,sl=0;
     foods.forEach(function(f){(f.keys||[]).forEach(function(k){if(!k||(rest.indexOf(k)<0&&p.indexOf(k)<0))return;
       if(k.length>bl&&(kwWhole(rest,k)||kwWhole(p,k))){best=f;bl=k.length}else if(k.length>sl&&kwNear(rest,k)){sub=f;sl=k.length}})});
     var guess=false;if(!best&&sub){best=sub;guess=true}
-    if(best){var ex=kwExtra(rest,best);hits.push({f:best,q:q,said:rest,guess:guess||ex.length>0})}else miss.push(p);
+    if(best){var ex=kwExtra(rest,best),aq=amt?amtQ(amt,best.serv):0;hits.push({f:best,q:aq?Math.round(q*aq*100)/100:q,noamt:amt&&!aq?amt.raw:'',said:rest,guess:guess||ex.length>0})}else miss.push(p);
   });
   return {hits:hits,miss:miss,near:hits.filter(function(h){return h.guess})};
 }
@@ -10915,7 +11030,7 @@ function doLog(txt,via){
   var h='';
   if(r.hits.length){
     var kt=r.hits.reduce(function(a,x){return a+(+x.f.kcal||0)*x.q},0);
-    h+='<div class="note"><b>Logged '+r.hits.length+' food'+(r.hits.length>1?'s':'')+', '+kc(Math.round(kt))+' kcal</b>'+r.hits.map(function(x){return '<p>'+(x.q!==1?x.q+' × ':'')+esc(x.f.name)+', '+kc(Math.round((+x.f.kcal||0)*x.q))+' kcal'+(x.guess?'<br><small>Closest match for “'+esc(x.said)+'”</small>':'')+'</p>'}).join('')+'<div class="row">'+undoBtn(made)+'</div></div>';
+    h+='<div class="note"><b>Logged '+r.hits.length+' food'+(r.hits.length>1?'s':'')+', '+kc(Math.round(kt))+' kcal</b>'+r.hits.map(function(x){return '<p>'+(x.q!==1?x.q+' × ':'')+esc(x.f.name)+', '+kc(Math.round((+x.f.kcal||0)*x.q))+' kcal'+(x.guess?'<br><small>Closest match for “'+esc(x.said)+'”</small>':'')+(x.noamt?'<br><small>Logged as '+(x.q===1?'1 serving':x.q+' servings')+'. This food has no weight to work '+esc(x.noamt)+' out from.</small>':'')+'</p>'}).join('')+'<div class="row">'+undoBtn(made)+'</div></div>';
   }
   if(r.miss.length)h+='<p class="note">Couldn\'t match '+r.miss.map(esc).join(', ')+'. Try Search the food list below.</p>';
   if(!r.hits.length&&!r.miss.length)h='<div class="note warn">Type what you ate first.</div>';
@@ -13356,7 +13471,7 @@ function show(){
   if(!VALID[id])id='today';
   usage('view:'+id);
   if(focusHidden(id))id='today';
-  var prevId=curId;$$('.view').forEach(function(s){s.hidden=s.id!=='v-'+id});
+  var prevId=curId;pageWay(prevId,id);$$('.view').forEach(function(s){s.hidden=s.id!=='v-'+id});
   try{vEnter(id,prevId)}catch(e){}
   if(id!=='scripture'){if(S.rplay)bStop();S.bsel=[];if(prevId==='scripture'){S.bpAsk=false;if(S.bai&&S.bai.kind==='plan'&&!S.bai.started&&!(S.bai.done||[]).length&&('q' in S.bai)){S.bai=null;setTimeout(function(){refresh();prefSave()},0)}}}
   curId=id;document.body.classList.toggle('fitmode',!!(S.sess&&id==='session'));try{if(AMB.ctx&&ambPref().on)ambSetMood(ambMoodFor(id));setTimeout(ambPaint,0)}catch(e){}document.body.classList.remove('sheet');updateTabs();
@@ -13376,6 +13491,20 @@ function show(){
   if(VGROUP[id]==='fuel')usdaLoad();
   if(id==='eat'&&window.matchMedia&&matchMedia('(hover:hover)').matches){var fq=$('#l-text');if(fq)fq.focus()}
 }
+/* 1.1.73: a page slides in from the side its tab is on; anywhere without a tab rises instead */
+var PGORD=['today','workouts','schedule','history','stats','eat','drink','meals','foods','friends','scripture'];
+function pageWay(a,b){var s=document.documentElement.style,i=PGORD.indexOf(a),j=PGORD.indexOf(b),d=i<0||j<0||i===j?0:j>i?1:-1;s.setProperty('--pgx',d*20+'px');s.setProperty('--pgy',d?'0px':'8px')}
+/* 1.1.73: the thumb of any switch glides to the choice you tap, even when the tap redraws the switch */
+var SEGON='[aria-checked=true],[aria-pressed=true],[aria-selected=true],.on';
+document.addEventListener('click',function(e){
+  var t=e.target.closest&&e.target.closest('.seg>button,.seg>a'),g=t&&t.parentNode;if(!g||swCalm())return;
+  var was=g.querySelector(SEGON);if(!was||was===t)return;var a=was.getBoundingClientRect(),x=e.clientX,y=e.clientY;
+  requestAnimationFrame(function(){if(!g.isConnected){var el=x||y?document.elementFromPoint(x,y):null;g=el&&el.closest('.seg')}if(!g||!g.animate)return;
+    var now=g.querySelector(SEGON);if(!now)return;var b=now.getBoundingClientRect(),r=g.getBoundingClientRect(),cs=getComputedStyle(now);if(!b.width||Math.abs(a.top-b.top)>4||Math.abs(a.left-b.left)<2)return;
+    var i=document.createElement('i');i.className='sn-ghost';i.setAttribute('aria-hidden','true');i.style.cssText='position:absolute;pointer-events:none;z-index:0;top:'+(b.top-r.top-g.clientTop)+'px;left:'+(b.left-r.left-g.clientLeft+g.scrollLeft)+'px;width:'+b.width+'px;height:'+b.height+'px;transform-origin:0 50%;border-radius:'+cs.borderRadius+';background:'+cs.backgroundColor;
+    g.appendChild(i);now.style.setProperty('background-color','transparent','important');now.style.setProperty('transition','none');
+    var an=i.animate([{transform:'translateX('+(a.left-b.left)+'px) scaleX('+a.width/b.width+')'},{transform:'none'}],{duration:240,easing:'cubic-bezier(.2,.8,.2,1)'});
+    an.onfinish=an.oncancel=function(){now.style.removeProperty('background-color');i.remove();requestAnimationFrame(function(){now.style.removeProperty('transition')})}})},true);
 /* Version 197 polish: the highlight glides from the old page tab to the new one */
 function snSlide(sn,prev){if(!prev||swCalm()||document.documentElement.classList.contains('toon')||!sn.animate)return;
   var na=sn.querySelector('a[aria-current=page]');if(!na||na.textContent===prev.t)return;var rs=sn.getBoundingClientRect(),r1=na.getBoundingClientRect(),cs=getComputedStyle(na);
