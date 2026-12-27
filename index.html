@@ -1807,6 +1807,7 @@ html:is(.noglass,.lite,.hc) .wr{-webkit-backdrop-filter:none;backdrop-filter:non
 .we{display:grid;gap:var(--s4)}.modal .mcard .we :is(p,h3,ul,.mh){margin:0}.we .chips{display:flex;flex-wrap:wrap;gap:8px}.we textarea{box-sizing:border-box;width:100%;min-height:92px;font-size:1.0625rem;resize:none}.we .btn{width:100%}.we .linkbtn.linkbtn{justify-self:center}
 .we-l{list-style:none;padding:0}.we-l li{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s4);padding:11px 0;border-top:1px solid var(--hair)}.we-l li:first-child{border-top:0}.we-l span{min-width:0;font-weight:600;overflow-wrap:anywhere}.we-l i{flex:none;font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums}.we-l .dn span{font-weight:400;color:var(--muted)}.we-l small{margin-left:6px;padding:2px 8px;border-radius:99px;background:var(--fill2);font-size:.75rem;font-weight:600;white-space:nowrap}
 .we-bar{height:6px;border-radius:9px;background:var(--fill2);overflow:hidden}.we-bar i{display:block;width:38%;height:100%;border-radius:9px;background:var(--accent);animation:weBar 1.3s ease-in-out infinite alternate}@keyframes weBar{from{transform:translateX(0)}to{transform:translateX(163%)}}html:is(.rm,.lite) .we-bar i{animation:none;width:100%}
+@media (max-height:460px){.we textarea{min-height:0;height:52px}.we>.btn.primary{position:sticky;bottom:0;z-index:1;box-shadow:0 -10px 18px 6px #1C1C1E}}
 @media (max-width:359px){.lw-ed{padding:0 13px}.lw-top.lw-top{gap:8px}.lw-top b{font-size:2rem}}
 @media (orientation:landscape) and (max-height:500px){
   .wr-c{grid-template-columns:auto minmax(0,1fr);column-gap:28px;row-gap:8px;justify-items:start;align-items:center;text-align:left;width:min(560px,96%);padding:16px 24px}.wr-r{grid-column:1;grid-row:1/4;width:min(160px,46svh);height:min(160px,46svh)}.wr-h{align-self:end}.wr-n{align-self:center}.wr-b{justify-content:flex-start;align-self:start}.wr-t{font-size:min(42px,12svh)}.wr-t.l{font-size:min(32px,9svh)}
@@ -13957,14 +13958,18 @@ var WEQ=[['No equipment','I don\'t have the equipment for this.'],['Something hu
 var WERED=/chest (pain|hurts?|tight\w*|pressure)|(pain|tight\w*|pressure|hurts?)( \w+){0,3} chest|can'?t breathe|(trouble|hard|difficulty|struggling)( to)? breath|faint|pass(ed|ing)? out|black(ed|ing)? out|dizzy|light ?-?headed|heart (is )?(racing|skipping|flutter\w*|pain|hurts?)|palpitation|\bnumb|heard a pop|(felt|something) (a )?pop|can'?t (move|put weight|feel) my/i;
 var WEPAIN=/hurt|pain|ache|aching|sore|strain|sprain|tweak|pull(ed)? (a|my) |pinch|injur|twinge|sharp/i;
 var WEAREA={
- knee:[/knee/i,/squat|lunge|jump|hop|burpee|\brun|sprint|step-?up|leg press|leg extension|pistol|wall sit|skater|mountain climber|high knees|shuffle|slides|shots|sprawl|stride|hill/i],
- shoulder:[/shoulder|rotator/i,/press|push-?up|\bdips?\b|pull-?up|chin-?up|lateral raise|front raise|handstand|snatch|jerk|thruster|burpee|plank|fly|swim|clean|upright|pulldown|get-?up|slam|bear crawl|planche|face pull/i],
- back:[/\bback\b|spine/i,/deadlift|good morning|row\b|squat|swing|sit-?up|crunch|twist|clean|snatch|thruster|superman|leg raise|knee raise|v-?up|burpee|overhead press|farmer|slam/i],
- ankle:[/ankle|foot|feet|heel|calf|calves|shin|achilles/i,/jump|hop|\brun|sprint|skip|burpee|calf|lunge|skater|mountain climber|high knees|shuffle|slides|stride|hill|step-?up/i],
- wrist:[/wrist|hand\b|thumb|finger|grip/i,/push-?up|plank|press|curl|clean|snatch|burpee|handstand|\bdips?\b|bear crawl|mountain climber|thruster|front squat|farmer|pull-?up|chin-?up|deadlift|row\b|planche|l-sit/i],
- elbow:[/elbow|forearm|bicep|tricep/i,/curl|press|\bdips?\b|pull-?up|chin-?up|row\b|push-?up|skull|triceps|pushdown|thruster|clean|pulldown/i],
- hip:[/\bhips?\b|groin|glute|hamstring|quad|thigh/i,/squat|lunge|deadlift|\brun|sprint|jump|swing|step-?up|leg raise|knee raise|burpee|split|thruster|leg press|leg curl|leg extension|high knees|skater|good morning|hip thrust|stride|hill/i],
- neck:[/neck|trap/i,/shrug|deadlift|sit-?up|crunch|handstand|pull-?up|clean|snatch|thruster|neck|overhead press|pike|farmer/i]};
+ knee:[/knees?\b/i,/squat|lunge|jump|hop|burpee|\brun|jog|sprint|repeats|shuttle|step-?up|leg press|leg extension|pistol|wall sit|skater|mountain climber|high knees|shuffle|slides|shots|layup|\bgame\b|jacks|sprawl|stride|hill|child's pose|pigeon|kick/i],
+ shoulder:[/shoulders?|rotator/i,/press|push-?up|\bdips?\b|pull-?up|chin-?up|lateral raise|front raise|handstand|snatch|jerk|thruster|burpee|plank|fly|swim|clean|upright|pull-?down|get-?up|slam|bear crawl|planche|face pull|pull-?apart|downward dog|inverted row|hanging|mountain climber|shooting|throws|layup|boxing|swing|triceps extension|skull|shoulder.*stretch/i],
+ back:[/\bback\b(?! (squat|of))|spine/i,/deadlift|good morning|row\b|squat|jump|hip thrust|hamstring|greatest stretch|swing|sit-?up|crunch|twist|rotation|clean|snatch|thruster|superman|leg raise|knee raise|v-?up|burpee|overhead press|farmer|slam|forward fold|toe touch|cobra|l-sit/i],
+ ankle:[/ankles?|\bfoot\b|\bfeet\b|heels?|calf|calves|shins?|achilles/i,/jump|hop|\brun|jog|sprint|repeats|shuttle|skip|burpee|calf|lunge|skater|mountain climber|high knees|shuffle|slides|layup|\bgame\b|jacks|stride|hill|step-?up|incline walk|downward dog/i],
+ wrist:[/wrists?|\bhands?\b(?! ?stand)|thumb|fingers?|\bgrip/i,/push-?up|plank|press|curl|clean|snatch|burpee|handstand|\bdips?\b|bear crawl|mountain climber|thruster|front squat|farmer|pull-?up|chin-?up|deadlift|row\b|planche|l-sit|downward dog|dribbling|hanging|swing|bird dog|cat-cow/i],
+ elbow:[/elbows?|forearms?|biceps?|triceps?|\barms?\b/i,/(?<!leg )curl|press|\bdips?\b|pull-?up|chin-?up|row\b|push-?up|skull|triceps|pushdown|thruster|clean|snatch|pull-?down|planche|l-sit|burpee|boxing/i],
+ hip:[/\bhips?\b|groin|glutes?/i,/squat|lunge|deadlift|\brun|jog|sprint|repeats|shuttle|jump|hop|swing|step-?up|leg raise|knee raise|burpee|split|thruster|leg press|high knees|skater|slides|\bgame\b|good morning|hip|glute|stride|hill|pigeon|lateral walk|kick|layup|l-sit|jacks|mountain climber|greatest stretch/i],
+ hamstring:[/hamstrings?/i,/hamstring|deadlift|good morning|leg curl|swing|lunge|split|glute bridge|hip thrust|\brun|jog|sprint|repeats|shuttle|jump|hop|burpee|skater|high knees|slides|\bgame\b|stride|hill|mountain climber|toe touch|forward fold|downward dog|kick|layup|pistol|greatest stretch|jacks/i],
+ thigh:[/thighs?|quads?\b|\blegs?\b(?! (press|curl|raise|extension|day))/i,/squat|lunge|deadlift|good morning|leg (curl|press|extension)|swing|split|step-?up|wall sit|hip thrust|\brun|jog|sprint|repeats|shuttle|jump|hop|burpee|skater|high knees|slides|\bgame\b|stride|hill|mountain climber|hamstring|hip flexor|calf|glute bridge|quad|thruster|kick|layup|greatest stretch|jacks|pistol/i],
+ pec:[/\bpecs?\b|pectoral/i,/press|push-?up|\bdips?\b|fly|planche|burpee|chest|handstand|muscle-?up|swim/i],
+ core:[/\babs?\b|abdom|\bcore\b|oblique|\bribs?\b/i,/crunch|sit-?up|plank|leg raise|knee raise|twist|rotation|v-?up|dead bug|l-sit|mountain climber|burpee|slam|swing|hanging|hollow|greatest stretch/i],
+ neck:[/necks?\b|\btraps?\b/i,/shrug|deadlift|sit-?up|crunch|handstand|pull-?up|clean|snatch|thruster|neck|overhead press|pike|farmer/i]};
 var WEGEAR={
  bench:[/\bbench/i,/bench|incline|decline|hip thrust|skull|bulgarian/i],
  barbell:[/barbell|\brack\b/i,/barbell|^(back|front) squat|^bench press|^deadlift|^overhead press|^romanian deadlift|good morning|^bent-over row|skull crusher|hip thrust|(power|hang) clean/i],
@@ -14010,7 +14015,7 @@ function weLocal(why,C,areas){
   if(blocked.length){hit=true;var n0=0;L=L.map(function(x){if(!gone(x.n))return x;n0++;return swap(x)}).filter(Boolean);
     note.push(n0?(blocked===G?'Everything left works with no equipment.':'You can do everything left with what you have.'):'Nothing left needed that, so the exercises stay.')}
   if(pain){hit=true;
-    if(areas.length){L=L.map(function(x){return weBad(x.n,areas)?swap(x):x}).filter(Boolean);note.push('Moves that load your '+wList(areas.map(function(a){return a==='back'?'lower back':a}))+' are out.')}
+    if(areas.length){L=L.map(function(x){return weBad(x.n,areas)?swap(x):x}).filter(Boolean);note.push('Moves that work your '+wList(areas.map(function(a){return t.match(WEAREA[a][0])[0]}))+' are out.')}
     else{var bad=C[cur]&&C[cur].left>0?C[cur]:C.filter(function(x){return x.left>0})[0],bm=muOf(bad.n)[0];
       L=L.filter(function(x){return x.i!==bad.i&&!muOf(x.n)[0].some(function(m){return bm.indexOf(m)>-1})});note.push(bad.n+' is out, and so is anything that works the same muscles.');
       if(!L.length)L=[{n:'Walking',rx:'5 min'}]}
