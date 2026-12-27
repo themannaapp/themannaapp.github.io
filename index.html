@@ -1941,6 +1941,9 @@ html:not(#_):not(#_) #v-workouts .fi-w .btn.sm{min-width:72px;background:var(--f
 html:not(#_):not(#_):not(#_):not(#_) main .fi-back{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:0;text-decoration:none}
 .fi-back::before{content:'';width:8px;height:8px;margin-left:3px;border:solid currentColor;border-width:0 0 2px 2px;border-radius:1px;transform:rotate(45deg)}
 html:not(#_) #t-week .wk2-gbtn{margin-inline-end:var(--s2)}
+/* the Today card keeps the same gap to the next card as every other card, and a date shows in full */
+html:not(#_):not(#_):not(#_):not(#_) #v-today :is(#t-score,.bknudge):not([hidden]){margin-bottom:12px}
+@media (max-width:479px){html:not(#_) #v-stats .x40wgin{grid-template-columns:minmax(72px,1fr) minmax(146px,auto) auto}html:not(#_) #v-stats .x40wgin .btn{padding-inline:16px}}
 </style>
 <!-- end ui-sys -->
 <style id="tokens-style">@layer old{
