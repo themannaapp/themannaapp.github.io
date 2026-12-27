@@ -1813,6 +1813,12 @@ html:is(.noglass,.lite,.hc) .wr{-webkit-backdrop-filter:none;backdrop-filter:non
 @media (orientation:landscape) and (max-height:500px){
   .wr-c{grid-template-columns:auto minmax(0,1fr);column-gap:28px;row-gap:8px;justify-items:start;align-items:center;text-align:left;width:min(560px,96%);padding:16px 24px}.wr-r{grid-column:1;grid-row:1/4;width:min(160px,46svh);height:min(160px,46svh)}.wr-h{align-self:end}.wr-n{align-self:center}.wr-b{justify-content:flex-start;align-self:start}.wr-t{font-size:min(42px,12svh)}.wr-t.l{font-size:min(32px,9svh)}
 }
+/* ==== 1.1.73 review: small fixes ==== */
+/* the drink glass is drawn in the theme's own ink, so it reads as an empty glass on dark themes too */
+.fd-glass svg>path[fill="#fff"]{fill:color-mix(in srgb,var(--ink) 6%,transparent)}.fd-glass .go.go{stroke:var(--ink);stroke-width:5}.fd-glass .gl{stroke-opacity:.7}
+.fi-mu{margin-inline:auto}
+/* the four levels sit on one line from 360px up */
+@media (min-width:360px) and (max-width:599px){#w-wiz .wlvf{gap:6px}#w-wiz .wlvf .chip{flex:1 0 auto;justify-content:center;padding-inline:8px;font-size:var(--t14)}}
 </style>
 <!-- end ui-glass -->
 <style id="tokens-style">@layer old{
@@ -7034,7 +7040,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
-{v:300,name:'1.1.73',d:'Dec 26, 2026',t:'Change a workout midway',s:['Tap Edit while you work out and say what is not working: no equipment, something hurts, too hard, or short on time. Manna changes the rest and keeps the sets you logged.','No connection or no AI credits left? Built-in swaps still work, and they are free.','The rest timer and the 3, 2, 1 before a workout are back to how they were, and the numbers always fit inside the ring.','On a phone held sideways, Faith keeps all five verse buttons in one row.','Pinch to zoom works when you want bigger text, and you can pick Bible verses with a keyboard.','Syncing between your devices uses much less data.']},
+{v:300,name:'1.1.73',d:'Dec 26, 2026',t:'Change a workout midway',s:['Tap Edit while you work out and say what is not working: no equipment, something hurts, too hard, or short on time. Manna changes the rest and keeps the sets you logged.','No connection or no AI credits left? Built-in swaps still work, and they are free.','The rest timer and the 3, 2, 1 before a workout are back to how they were, and the numbers always fit inside the ring.','On a phone held sideways, Faith keeps all five verse buttons in one row.','Pinch to zoom works when you want bigger text, and you can pick Bible verses with a keyboard.','Syncing between your devices uses much less data.','Small clean-ups: the drink glass shows clearly on dark themes, and the workout levels fit on one line.']},
 {v:299,name:'1.1.72',d:'Dec 26, 2026',t:'The old Manna, tidied up',s:['The bottom bar floats again: a glass pill, with the page you are on in color and by name. The top buttons and page tabs are glass too.','The classic font is back everywhere, and the Hoop Havoc font is gone.','Faith is a verse card over the wheat field again, with Manna in the corner. The Bible reads in its old book type, and topics have their pictures back.','Workouts are cards again, with the type, minutes and level at a glance.','A workout runs on a dark screen again: big numbers, a ring that fills as you log sets, and controls when you swipe right.','A better countdown. Rest empties a big ring, turns yellow then red, beeps for the last 3 seconds, and says Go. Take 15 seconds off, add 15, or hide it while you type.','Prefer it solid? Turn off Glass in Settings, Look.']},
 {v:297,name:'1.1.71',d:'Dec 26, 2026',t:'Manna, rebuilt',s:['Every screen is new, with the same features and everything you saved.','Home opens on the day\'s verse over a wheat field. The sun climbs as you eat, move and read.','Every theme has its own sky and field.','Eat starts with one box: type what you ate, or use your voice, a photo or a barcode.','Drink is a glass that fills as you add water.','The workout screen has bigger numbers and buttons, so it is easier to use mid-set.','Setup is 10 short screens, and the tour is 10 cards.','Removing or changing a food on an earlier day now updates that day.','Your data download now includes your Home checklist.']},
  {v:296,name:'1.1.70',d:'Dec 25, 2026',t:'A brighter, simpler Manna',s:['Day score is new: the sun climbs an arc, and Eat, Move, Read and Water each have a button right there.','Home is shorter. The floating water card is gone, and the cards you may still want are in Settings, Look.','Drink shows one big number and a bar in place of the bottle.','Fitness, Fuel, Stats, History and Settings each open with one bright card.','Pro cards are calmer, and error messages say what went wrong and what to do.']},
@@ -10576,7 +10582,7 @@ function renderDayScore(){
     +row('eat','apple',eat&&food.got>=food.max-.5,'Eat',hid?(eat?'Protein goal met':'Log what you eat'):n0(kc)+' of '+n0(T.kcal)+' kcal, '+n0(pt)+' of '+n0(T.protein)+' g protein',food.got/food.max*100,'<a class="btn sm" href="#eat" data-act="logfood">Log food</a>')
     +row('move','dumb',did||rest,'Move',did?'Workout finished':rest?'Rest day, so this one counts':mv?esc(mv.name)+', '+mv.mins+' min':'Pick any workout',null,did||rest?tick:mv?'<button type="button" class="btn sm" data-act="wstart" data-id="'+esc(mv.id)+'">Start</button>':'<a class="btn sm" href="#workouts">Choose</a>')
     +row('read','book',read,'Read',esc(v.ref),null,read?tick:'<a class="btn sm" href="#scripture">Open</a>')
-    +(wat?row('water','cup',wat.got>=wat.max-.01,'Water',wQ(waterN())+' of '+wQ(wGoalOz()),wat.got/wat.max*100,wat.got>=wat.max-.01?tick:'<button type="button" class="btn sm" data-act="wadd" data-d="'+wg+'" aria-label="Add '+(wml?'250 mL':'8 oz')+' of water">+ '+(wml?'250 mL':'8 oz')+'</button>'):'')
+    +(wat?row('water','cup',wat.got>=wat.max-.01,'Water',wNum(waterN())+' of '+wQ(wGoalOz()),wat.got/wat.max*100,wat.got>=wat.max-.01?tick:'<button type="button" class="btn sm" data-act="wadd" data-d="'+wg+'" aria-label="Add '+(wml?'250 mL':'8 oz')+' of water">+ '+(wml?'250 mL':'8 oz')+'</button>'):'')
     +'</ul>';
   if(el.dataset.h!==h){
     var af=document.activeElement,ix=af&&el.contains(af)?[].indexOf.call(el.querySelectorAll('.dr'),af.closest('.dr')):-1,was=el._ds;
@@ -12178,7 +12184,7 @@ function coFmt(t){var h=esc(String(t||'')).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>
   L.forEach(function(l){var m=l.match(/^\s*(?:[-•*]|\d+[.)])\s+(.*)$/);if(m){if(!ul){o+='<ul>';ul=true}o+='<li>'+m[1]+'</li>'}else{if(ul){o+='</ul>';ul=false}if(l.trim())o+='<p>'+l+'</p>'}});if(ul)o+='</ul>';return o}
 function coFacts(){var f={};try{var T=targets(),t=totals();f.name=(S.name&&S.name!=='Friend')?S.name:'';f.goals=goalSet();f.units=S.units==='lb'?'pounds and ounces':'kilograms and millilitres';
   f.age=S.age||null;f.sex=S.sex||null;f.heightCm=S.height||null;f.weightKg=S.weight||null;f.targets={kcal:T.kcal,protein_g:T.protein,carbs_g:T.carb,fat_g:T.fat};
-  f.today={date:new Date().toDateString(),local_time:new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}),eaten_kcal:Math.round(t.kcal||0),protein_g:Math.round(t.p||0),foods:(S.meals||[]).slice(-12).map(function(m){return m.name+(m.q&&m.q!==1?' x'+m.q:'')}),water:wQ(waterN())+' of '+wQ(wGoalOz())};
+  f.today={date:new Date().toDateString(),local_time:new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}),eaten_kcal:Math.round(t.kcal||0),protein_g:Math.round(t.p||0),foods:(S.meals||[]).slice(-12).map(function(m){return m.name+(m.q&&m.q!==1?' x'+m.q:'')}),water:wNum(waterN())+' of '+wQ(wGoalOz())};
   try{var pl=remPlan(),ti=todayIdx();f.today.scheduledWorkout=pl[ti]||'rest or nothing planned'}catch(e){}
   f.last7days=weekFacts();f.recentWorkouts=(S.hist||[]).filter(function(h){return !h.sample}).slice(-5).map(function(h){var o={name:h.name,date:new Date(h.ts).toDateString(),minutes:Math.round((h.ms||0)/60000),sets:h.sets||0};if(h.hr)o.avgHeartRate=h.hr;if(h.zones)o.heartRateZoneMinutes=h.zones;if(h.azm)o.activeZoneMinutes=h.azm;if(h.kcal)o.kcal=Math.round(h.kcal);if(h.km)o.km=h.km;return o});
   f.injury=S.area&&S.area!=='none'?(function(){try{var a=AREAS.filter(function(x){return x[0]===S.area})[0];return (a?a[1]:S.area)+', pain '+(S.pain||0)+'/10'}catch(e){return S.area}})():'none';
@@ -14294,7 +14300,7 @@ function v39yearHtml(pro){var D=v39days(),N=26,st=weekStart();st.setDate(st.getD
   var now=run,tot=act;
   var grid='<div class="v39yr" aria-hidden="true"><div class="v39mo">'+months+'</div><div class="v39grid">'+cells+'</div></div>'
     +'<div class="v39key" aria-hidden="true"><span>Less</span><i class="v39c l0"></i><i class="v39c l1"></i><i class="v39c l2"></i><i class="v39c l3"></i><span>More</span><small>Lightest is food logged, middle is a workout, darkest is both.</small></div>';
-  var head='<div class="row spread"><h3>Your year in Manna</h3>'+(pro?'':proBadge())+'</div>';
+  var head='<h3>Your year in Manna</h3>';
   if(!pro)return head+'<p class="muted">Every active day on one map, with a report for each month.</p><div class="row"><button type="button" class="prolock" data-act="proopen" data-why="insights">'+LOCK+'<span>Part of Manna Pro</span></button></div>';
   if(!tot)return head+grid+'<p class="small muted" style="margin:0">Log a meal or finish a workout and your first square fills in.</p>';
   return head+'<p class="vh-only">'+esc(plu(tot,'active day')+' in the last 6 months, '+plu(wk,'workout')+', current streak '+plu(now,'day')+'.')+'</p>'+grid
@@ -14476,7 +14482,7 @@ function x40bonusLocal(){try{var o=S.x40,b=o&&o.adB;return b&&b.d===todayStamp()
 function x40plan(){var o={w:null,done:{}},t=todayStamp();try{var P=remPlan();o.w=P&&P[todayIdx()]||null;var yi=(todayIdx()+6)%7;o.yw=P&&P[yi]||null}catch(e){}
   o.done.w=S.hist.some(function(h){return h&&!h.sample&&dk(h.ts)===t});o.done.f=S.meals&&S.meals.length>=2;o.done.v=!!x40st().days[t];
   var y=x40ymd(x40back(1));o.yDone=S.hist.some(function(h){return h&&!h.sample&&dk(h.ts)===y});o.yFood=!!((S.foodDays&&S.foodDays[y])||(S.dayLogs&&S.dayLogs[y]&&S.dayLogs[y].length));return o}
-function x40partnerHtml(){if(!isPro())return proLock('Coach, your accountability partner','Coach plans your day, checks in morning and evening, and follows up when you miss a workout or a day of logging. Part of Manna Pro.','partner');
+function x40partnerHtml(){if(!isPro())return proLock('Coach, your accountability partner','Coach plans your day, checks in morning and evening, and follows up when you miss a workout or a day of logging.','partner');
   var p=x40plan(),o=x40st(),items=[];
   items.push([p.done.w,p.w?esc(p.w):'Rest day, or a short walk','w']);items.push([p.done.f,'Log at least two meals','f']);items.push([p.done.v,'Read today\'s verse and check in','v']);
   var h='<div class="row spread"><h3 style="margin:0">Coach</h3><span class="badge pro">Pro</span></div><p class="small muted" style="margin:0">Your plan for today. Coach checks in on you and follows up.</p>'
@@ -15869,7 +15875,7 @@ html body:not(#_) #w-detail .wexn{white-space:nowrap}
 }</style>
 <script>/* 1.1 Workouts browsing */
 (function(){
-  var LV=[['all','All levels'],['1','Beginner'],['2','Intermediate'],['3','Advanced']],cur='all';
+  var LV=[['all','All'],['1','Beginner'],['2','Intermediate'],['3','Advanced']],cur='all';
   function lvOf(c){return c.getAttribute('data-l')||'0'}
   function plural(n){return n+(n===1?' workout':' workouts')}
   function grid(){
