@@ -2261,6 +2261,7 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scriptur
   #drawer .dw-av{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;object-fit:cover;background:var(--x50b);color:var(--x50bi);font:700 22px/1 var(--f-body)}
   .dw-l{position:relative;display:flex;flex-direction:column;gap:2px}
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #drawer .dw-l>:is(a,button){position:relative;display:flex;align-items:center;gap:14px;box-sizing:border-box;width:100%;min-height:48px;margin:0;padding:4px 14px;border:0;border-radius:16px;background:none;color:rgba(255,255,255,.88);font:500 1.0625rem/1.2 var(--f-body);text-align:left;text-decoration:none;cursor:pointer;touch-action:pan-y pinch-zoom}
+  #drawer .dw-l>*{scroll-margin:16px}
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #drawer .dw-l>.dw-2{margin-top:14px}
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #drawer .dw-l>[aria-current=page]{color:var(--x50b);font-weight:600}
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #drawer .dw-l>:is(a,button):focus-visible{outline:2px solid #fff;outline-offset:-2px}
@@ -2283,6 +2284,11 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scriptur
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.shell,#menub,#menub path,.dw-hl,.dw-me,.dw-l),html:not(.rm):not(.lite):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #drawer .dw-l>:is(a,button){transition:none}
   html.dw-on:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .shell{transform:translate3d(var(--dwx),0,0);border-radius:0}
 }
+
+/* the tour's "tap here" steps: a white ring around the button to tap */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #tour #tour-hl.gate{outline:2px solid #fff;outline-offset:2px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #tour #tour-hl.gate::after{display:block;border-color:#fff}
+html:is(.rm,.lite):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #tour #tour-hl.gate::after{animation:none}
 
 /* ==== from the signed-in, large text and long name checks ==== */
 /* a friend's invite to log a shared workout is a card like the others */
@@ -7935,7 +7941,7 @@ function tourPlace(nav){
   if(!(el&&el.getClientRects().length)){hl.classList.add('away');tourCard(null);return}
   try{swReveal(el)}catch(e){}try{vpReveal(el)}catch(e){}
   var ch=c.offsetHeight,pad=14,gap=14,topSafe=(innerHeight<700?50:58)+safeTop(),avail=innerHeight-ch-pad-gap-topSafe;
-  if(st.gate)tourSettle(el,function(){if(!TS.on)return;if(st.gate==='row')el.scrollIntoView({block:'nearest'});
+  if(st.gate)tourSettle(el,function(){if(!TS.on)return;if(st.gate==='row')el.scrollIntoView({block:'nearest'});else if(st.gate==='sub')window.scrollTo({top:0,behavior:'instant'});
     var r=el.getBoundingClientRect(),o=st.gate==='row'?0:4,below=r.bottom+ch+gap*2+pad<=innerHeight||r.top<ch+gap*2;
     hl.style.left=(r.left-o)+'px';hl.style.top=(r.top-o)+'px';hl.style.width=(r.width+o*2)+'px';hl.style.height=(r.height+o*2)+'px';hl.style.borderRadius=st.gate==='row'?'':'999px';hl.classList.remove('away');
     TS.pk={el:el,i:TS.i,y:r.top};c.style.top=(below?Math.min(innerHeight-ch-pad,r.bottom+gap*1.5):r.top-ch-gap*1.5)+'px';tourTail(r,below)});
@@ -14137,7 +14143,7 @@ function dwPin(){
   if(sh.scrollTop<DW.y-1){sh.style.paddingBottom=parseFloat(cs.paddingBottom)+DW.y-sh.scrollTop+'px';sh.scrollTop=DW.y}
   void sh.offsetWidth}
 function dwUnpin(){
-  clearTimeout(DW.t);if(DW.on||DW.drag||!dwRoot.classList.contains('dw'))return;var sh=$('.shell');
+  clearTimeout(DW.t);if(DW.on||!dwRoot.classList.contains('dw'))return;var sh=$('.shell');
   dwRoot.classList.remove('dw');$('#drawer').hidden=true;sh.scrollTop=0;sh.removeAttribute('style');document.body.style.minHeight='';
   window.scrollTo({top:DW.y,left:0,behavior:'instant'})}
 function dwMe(){var nm=S.name&&S.name!=='Friend'?S.name:'';$('#dw-me').innerHTML=myAv('dw-av')+'<b>'+esc(nm||'Welcome')+'</b>'}

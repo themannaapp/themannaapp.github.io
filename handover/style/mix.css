@@ -352,6 +352,7 @@ H #v-scripture.sc-day .sc-scene::before{width:124px;height:124px;right:12px}
   #drawer .dw-av{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;object-fit:cover;background:var(--x50b);color:var(--x50bi);font:700 22px/1 var(--f-body)}
   .dw-l{position:relative;display:flex;flex-direction:column;gap:2px}
   H #drawer .dw-l>:is(a,button){position:relative;display:flex;align-items:center;gap:14px;box-sizing:border-box;width:100%;min-height:48px;margin:0;padding:4px 14px;border:0;border-radius:16px;background:none;color:rgba(255,255,255,.88);font:500 1.0625rem/1.2 var(--f-body);text-align:left;text-decoration:none;cursor:pointer;touch-action:pan-y pinch-zoom}
+  #drawer .dw-l>*{scroll-margin:16px}
   H #drawer .dw-l>.dw-2{margin-top:14px}
   H #drawer .dw-l>[aria-current=page]{color:var(--x50b);font-weight:600}
   H #drawer .dw-l>:is(a,button):focus-visible{outline:2px solid #fff;outline-offset:-2px}
@@ -374,6 +375,11 @@ H #v-scripture.sc-day .sc-scene::before{width:124px;height:124px;right:12px}
   H :is(.shell,#menub,#menub path,.dw-hl,.dw-me,.dw-l),html:not(.rm):not(.lite)@8 #drawer .dw-l>:is(a,button){transition:none}
   html.dw-on@8 .shell{transform:translate3d(var(--dwx),0,0);border-radius:0}
 }
+
+/* the tour's "tap here" steps: a white ring around the button to tap */
+H #tour #tour-hl.gate{outline:2px solid #fff;outline-offset:2px}
+H #tour #tour-hl.gate::after{display:block;border-color:#fff}
+html:is(.rm,.lite)@8 #tour #tour-hl.gate::after{animation:none}
 
 /* ==== from the signed-in, large text and long name checks ==== */
 /* a friend's invite to log a shared workout is a card like the others */
