@@ -1946,6 +1946,205 @@ html:not(#_):not(#_):not(#_):not(#_) #v-today :is(#t-score,.bknudge):not([hidden
 @media (max-width:479px){html:not(#_) #v-stats .x40wgin{grid-template-columns:minmax(72px,1fr) minmax(146px,auto) auto}html:not(#_) #v-stats .x40wgin .btn{padding-inline:16px}}
 </style>
 <!-- end ui-sys -->
+<style id="ui-mix">/* 1.1.73, second pass: about 70% the 1.1.70 look on today's lined-up pages.
+   Back from 1.1.70: the verse card, the day score with its sun, colour cards, round tinted buttons, tiles instead of lines,
+   coloured rings and stickers. Kept from today: one page-name line, readable text sizes, the glass, quick movement.
+   --k is the dark text on every colour tile, --org Workout, --sun Food, --sky Water and the verse, --pnk the day. */
+html[data-vtheme=paper]:root:root{--bg:#FAF4E6;--surface:#FAF4E6;--tabbar:#FAF4E6;--pane:#FFFEFA;--fill:#F6EFDF;--fill2:#EADFC6;--hair:rgba(34,26,18,.1);--muted:#5D564A;--sky:#BFE0FA;--k:#1B1712;--shr:34,27,20}
+html{--tint:var(--x50s,var(--accent-soft));--card-r:24px}
+
+/* ---- headings: the old weight, on today's lines ---- */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(main,.modal) :is(h2,h3){font-weight:600;letter-spacing:-.018em;-webkit-text-stroke:.018em currentColor}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.pgname,main .vh h2){font-weight:700;font-size:1.875rem;letter-spacing:-.025em}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .card h3{font-size:1.3125rem}
+
+/* ---- buttons: black (or the theme) leads, the rest wear its soft shade ---- */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(.fitmode) :is(main,.modal,.sheet) .btn.primary{background:var(--accent);color:var(--accent-ink)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(.fitmode) main .btn:not(.primary,.is-del,.oauth){background:var(--tint);color:var(--ink)}
+@media (hover:hover){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(.fitmode) main .btn:not(.primary,.is-del,.oauth):hover{background:color-mix(in srgb,var(--tint) 86%,var(--ink))}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(.fitmode) :is(main,.modal,.sheet) .btn.primary:hover{background:color-mix(in srgb,var(--accent) 86%,var(--bg))}}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(.fitmode) main :is(.fi-sh,.fd-h,.wk2-hb,.sh,.row.spread)>:is(.seelink,a.small):not(.lw *){display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border:4px solid transparent;border-inline-width:0;border-radius:999px;background:var(--tint) padding-box;color:var(--ink);text-decoration:none;white-space:nowrap}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .chip:not([aria-pressed=true],[aria-checked=true],.on):not(.lw *){background:var(--fill);border-color:transparent}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .chip:is([aria-pressed=true],[aria-checked=true],.on):not(.lw *){background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .fd-add{border-radius:50%;background:var(--tint)}
+
+/* ---- the round buttons on top, and the dark glass bar ---- */
+@media (max-width:899px){
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .topl.topl,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:has(:is(#v-today,.sc-day):not([hidden])) .topl.topl{gap:8px;padding:0;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .topl.topl :is(.setfab,.ambbtn.ambtop){border-radius:50%;background:var(--tint);color:var(--ink)}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .tabs.tabs{background:linear-gradient(180deg,rgba(var(--shr),.66),rgba(var(--shr),.8));border-color:rgba(255,255,255,.17);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 16px 36px -12px rgba(0,0,0,.5)}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .tabs a:not([aria-current=page]){color:rgba(255,255,255,.86)}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .tabs a[aria-current=page]{background-color:var(--x50b);color:var(--x50bi)}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body #tabs.tabs .tab-liq{background:var(--x50b)}
+  html:is(.noglass,.lite,.hc):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .tabs.tabs{background:rgb(var(--shr))}
+  @media (prefers-reduced-transparency:reduce){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .tabs.tabs{background:rgb(var(--shr))}}
+}
+
+/* ---- colour cards: one a page ---- */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main :is(#e-quick,#e-water,#st-train,.fi-due,#gs-set){--ink:var(--k);--muted:color-mix(in srgb,var(--k) 82%,transparent);--fill:color-mix(in srgb,#fff 58%,transparent);--fill2:color-mix(in srgb,var(--k) 16%,transparent);--hair:color-mix(in srgb,var(--k) 14%,transparent);--accent:var(--k);--accent-ink:#fff;--go:var(--k);--go-ink:#fff;--bar:var(--k);--tint:color-mix(in srgb,#fff 62%,transparent);--sky-ink:var(--k);color:var(--k)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #e-quick:not([hidden]),html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #gs-set{background:var(--sun)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #e-water:not([hidden]){background:var(--sky)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #st-train:not([hidden]){background:color-mix(in srgb,var(--pnk) 78%,#FFF3E2)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-workouts .fi-due{background:var(--org)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main :is(#e-quick,#e-water) input{background:#fff;color:#15161A;border-color:transparent}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main :is(#e-quick,#e-water) input::placeholder{color:#5D564A}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main :is(#e-quick,#e-water,#st-train,.fi-due,#gs-set) :focus-visible{outline-color:var(--k)}
+
+/* ==== Home ==== */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today :is(.mhead,.mh-word,.mh-word .mh-pro,.mh-word .mh-pro *){color:var(--ink)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .mh-word{font-size:1.625rem}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .mh-word>span:not(.mpro){display:inline}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .hero{margin:0 0 12px;padding:18px 18px 96px;border-radius:var(--card-r);color:var(--k);--sky-ink:var(--k);background:var(--s-scene) 50% 100%/680px 91px no-repeat,var(--sky)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .hero::before{content:"";display:block;position:absolute;z-index:0;inset:16px 18px auto auto;width:46px;height:23px;background:#fff;clip-path:path('M9.2 21.47A7.16 7.16 0 0 1 9.2 7.16A10.22 10.22 0 0 1 27.6 5.11A8.18 8.18 0 0 1 37.82 12.27A4.6 4.6 0 0 1 36.8 21.47Z')}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .hero::after{right:16px;bottom:14px;width:96px;height:96px;background-image:var(--x50-loaf,var(--s-loaf))}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .hero .ds-sun{display:none}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .hero .tw-eye{display:block;margin:0 0 6px;font:600 var(--t14)/1.3 var(--f-body);letter-spacing:0;text-transform:none;color:var(--k)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .hero .verse{font:600 1.3125rem/1.3 var(--f-body);letter-spacing:-.012em;color:var(--k);text-wrap:pretty}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .hero .ref{margin-top:8px;color:var(--k)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .hero .tw-acts{gap:8px;margin-top:12px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .hero .tw-acts :is(a,button){min-height:44px;padding:0 16px;border:0;font-weight:600;-webkit-backdrop-filter:none;backdrop-filter:none}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .hero .tw-acts .rd{background:var(--x50d,#15161A);color:var(--x50l,#fff)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .hero .tw-acts .tw-share{background:#fff;color:var(--x50d,#15161A)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .hero .tw-acts *{color:inherit}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .updchip:not([hidden]){background:var(--accent);color:var(--accent-ink);border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+@media (min-width:900px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .hero{padding:32px 36px 130px;background-size:max(100%,1000px) 134px,auto}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .hero .verse{font-size:1.75rem}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .hero::after{right:40px;bottom:20px;width:130px;height:130px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .hero::before{right:48px;top:32px;transform:scale(1.5);transform-origin:100% 0}}
+
+/* the day score: a sun that climbs its arc, small enough that the list starts on the first screen */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today #t-score:not([hidden]){margin:0 0 12px;padding:0 0 6px;overflow:hidden;border:0;border-radius:var(--card-r);background:var(--pane);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;--fill2:color-mix(in srgb,var(--ink) 13%,var(--pane))}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score .da{position:relative;overflow:hidden;margin:0;padding:14px 0 0;background:color-mix(in srgb,var(--pnk) 42%,#FFF3E2);color:var(--k)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score .da-w{position:relative;width:min(268px,78%);margin:0 auto}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score .da svg{display:block;width:100%;height:auto;max-height:none;margin:0;overflow:visible}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score .da path{fill:none;stroke-width:10;stroke-linecap:round}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score .da .da-t{stroke:color-mix(in srgb,var(--k) 16%,transparent);stroke-width:5;stroke-dasharray:1 5.3}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score .da .da-p{stroke:var(--k);transition:stroke-dasharray .9s var(--ease)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score .da .da-p.z{opacity:0}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score .da-sun{position:absolute;z-index:1;width:62px;height:62px;margin:-31px 0 0 -31px;background:var(--s-sun) center/contain no-repeat;transition:left .9s var(--ease),top .9s var(--ease)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score .da-f{position:absolute;z-index:2;inset:auto 0 0;height:44px;background:var(--s-scene) 50% 100%/max(100%,480px) auto no-repeat}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score .da-n{position:absolute;left:0;right:0;bottom:44px;display:grid;justify-items:center;text-align:center;color:var(--k)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score .da-n b{font:700 3.5rem/.9 var(--f-body);letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--k)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score .da-n span{margin-top:4px;font:600 var(--t14)/1.2 var(--f-body);color:var(--k)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score .da-m{margin:0;padding:12px var(--gut) 0;font:600 var(--t16)/1.3 var(--f-body);color:var(--ink)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score .drs{padding:0 var(--gut)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score .dr{min-height:0;padding:10px 0;grid-template-columns:46px minmax(0,1fr) auto}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score .dr-s{width:50px;height:50px;margin:0 -4px 0 -2px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score .dr-b i{background:var(--x50b)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score .dr-ok{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--x50b);color:var(--x50bi)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score .dr-ok svg{width:22px;height:22px}
+@media (max-width:899px) and (max-height:700px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score .da-w{width:min(210px,64%)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score .da-n b{font-size:2.75rem}}
+@media (min-width:900px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today #t-score .drs{padding:0 var(--s6) 12px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today #t-score .da-m{padding:16px var(--s6) 0}}
+
+/* headings with a sticker */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today :is(#t-week .wk2-head,#t-x40p>.row:first-child,#t-plan>.row:first-child) h3{position:relative;display:flex;align-items:center;min-height:44px;padding-left:50px;white-space:nowrap}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today :is(#t-week .wk2-head,#t-x40p>.row:first-child,#t-plan>.row:first-child) h3::before{content:"";display:block;position:absolute;left:-6px;top:50%;width:50px;height:50px;margin:-25px 0 0;background:var(--hs,var(--s-board)) center/contain no-repeat;transform:rotate(-5deg)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week{--hs:var(--s-cal)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-x40p{--hs:var(--s-whis)}
+@media (max-width:374px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today #t-week .wk2-head h3{padding-left:0}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today #t-week .wk2-head h3::before{display:none}}
+
+/* this week: seven day tiles, then a coloured ring for each number */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week{--fit:var(--org);--food:var(--sun);--pro:var(--pnk);--step:var(--sky)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-head{flex-wrap:nowrap;gap:8px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-hb{gap:6px;flex:none}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-hb .wk2-share{width:44px;padding:0;border-inline-width:4px;border-width:2px;border-radius:50%}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-hb .wk2-shl{display:none}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-days{gap:5px;margin:4px 0 0}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-d{gap:3px;padding:9px 0 8px;border-radius:15px;background:var(--fill)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-d .wk2-dn{width:auto;height:auto;border-radius:0;background:none;color:inherit;box-shadow:none;font:600 1.125rem/1.15 var(--f-body)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-d.today{background:var(--accent);color:var(--accent-ink)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-d.today .wk2-dl{color:inherit}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-mk{display:flex;gap:3px;height:7px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week :is(.wk2-mk,.wk2-key) i{display:block;width:7px;height:7px;border:0;border-radius:50%;background:color-mix(in srgb,currentColor 17%,transparent);box-shadow:none}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week :is(.wk2-d.w .mw,.wk2-key .mw){background:var(--fit)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week :is(.wk2-d.f .mf,.wk2-key .mf){background:var(--food)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-key{display:flex;gap:16px;margin:10px 0 0;padding:0;color:var(--muted)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-key span{display:inline-flex;align-items:center;gap:6px;font:400 .8125rem/1.3 var(--f-body)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-s{display:flex;flex-direction:column;align-items:stretch;gap:3px;min-width:0;min-height:0;padding:12px 14px 14px;border:0;border-radius:18px;background:var(--fill)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-s:last-child:nth-child(odd){grid-column:1/-1}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-sh{gap:8px;min-height:40px;min-width:0}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-ring{position:relative;display:block;flex:none;width:34px;height:34px;color:var(--ink);--rc:var(--fit)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-ring.r-food{--rc:var(--food)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-ring.r-pro{--rc:var(--pro)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-ring.r-step{--rc:var(--step)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-ring>svg{display:block;width:34px;height:34px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-ring circle{fill:none;stroke-width:5;stroke:var(--rc);stroke-linecap:round}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-ring .tr{stroke:color-mix(in srgb,var(--ink) 13%,transparent)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-ri{position:absolute;inset:0;display:grid;place-items:center;color:var(--ink)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-ri svg{width:16px;height:16px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-l{flex:1;min-width:0;font:600 var(--t14)/1.2 var(--f-body)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-v{text-align:left;font:600 1.75rem/1.1 var(--f-body);letter-spacing:-.02em}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-v small{font:500 var(--t14)/1 var(--f-body);letter-spacing:0}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-sub{font:400 .875rem/1.35 var(--f-body)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-meta{display:flex;flex-wrap:wrap;gap:0 10px;justify-self:start;font-size:.875rem}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-pips{display:flex;gap:4px;margin-top:8px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-pips i{flex:1;height:7px;border-radius:99px;background:color-mix(in srgb,var(--ink) 13%,transparent);border:0;box-shadow:none;outline:0}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-pips i.on{background:var(--food)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-bar{display:block;height:8px;margin-top:8px;border-radius:99px;background:color-mix(in srgb,var(--ink) 13%,transparent);overflow:hidden}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-bar i{display:block;height:100%;border-radius:99px;background:var(--pro)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-gbtn{display:grid;place-items:center;flex:none;width:44px;height:44px;min-width:0;margin:-4px -10px -4px 0;padding:0;border:6px solid transparent;border-radius:50%;background:var(--tint) padding-box;color:var(--ink);text-decoration:none}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-gbtn svg{display:block;width:16px;height:16px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-gbtn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-goal{margin-top:8px;padding:14px;border:0;border-radius:18px;background:var(--fill)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-gstep button{border-radius:50%;background:var(--tint)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-tip{display:none}
+/* daily streak: the flame, the week in small flames, the way to the next badge */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-x40s .x40fl{width:64px;height:64px;margin:-4px 0 -4px -6px;background-image:var(--x50-flame,var(--s-flame))}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-x40s .x40fz{background:var(--tint)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-x40s .x40wk{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:0;padding:0;list-style:none}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-x40s .x40wk li{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--muted)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-x40s .x40wk li i{width:34px;height:34px;border-radius:0;background:var(--x50-flame,var(--s-flame)) center/contain no-repeat;font-size:0;filter:grayscale(1);opacity:.28}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-x40s .x40wk li:is(.on,.fz) i{filter:none;opacity:1}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-x40s .x40wk li.fz i{filter:hue-rotate(170deg)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-x40s .x40wk li span:not(.vh-only){font:500 .8125rem/1.2 var(--f-body)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-x40s .x40wk li.now span{color:var(--ink);font-weight:600}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-x40s .x40bar{height:10px;border-radius:99px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-x40s .x40bar i{border-radius:99px;background:var(--org)}
+.x40bdg.x40bdg.x40bdg{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}.x40bdg li{padding:6px 12px;border-radius:99px;background:var(--sun);color:var(--k);font:600 .8125rem/1.2 var(--f-body)}
+
+/* ==== Fitness ==== */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-workouts .fi-w{position:relative;display:block;margin:8px 0 0;padding:0;border:0;border-radius:18px;background:var(--fill)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-workouts .fi-w .fi-wb{min-height:92px;padding:13px 16px 14px;border-radius:18px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-workouts .fi-wb .wk-m.wk-m{gap:3px 10px;margin:0 0 6px;padding:0;min-height:26px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-workouts .fi-w .fi-wb>:is(b,span:not(.wk-m)){padding-right:88px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-workouts .fi-wb .wk-m .wk-l.wk-l{margin-left:auto;padding:4px 11px;border-radius:99px;background:color-mix(in srgb,var(--lc,#888) 30%,var(--pane));color:var(--ink);font:600 .8125rem/1.3 var(--f-body);--lc:#3DBA6F}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-workouts .fi-wb .wk-m .wk-l[data-l="2"]{--lc:#F0AE1C}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-workouts .fi-wb .wk-m .wk-l[data-l="3"]{--lc:#F0705C}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-workouts .fi-wb .wk-l i{display:none}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-workouts .fi-w .btn.sm.sm{position:absolute;right:14px;bottom:12px;min-width:74px;background:var(--tint);color:var(--ink)}
+@media (min-width:900px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-workouts .fi-l>.fi-w.fi-w{border:0}}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-workouts .fi-due .btn:not(.primary){background:var(--tint);color:var(--k)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-workouts .fi-due .fi-dl .linkbtn{color:var(--k)}
+/* the plan: a chip for the day, a tile for the workout */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-schedule .fi-days li{margin-top:6px;padding:8px 12px 8px 8px;border:0;border-radius:18px;background:var(--fill)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-schedule .fi-days .fi-dn{display:grid;place-content:center;justify-items:center;width:52px;min-height:52px;border-radius:14px;background:var(--pane);font:600 var(--t14)/1.2 var(--f-body);color:var(--ink)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-schedule .fi-days .now .fi-dn{background:var(--accent);color:var(--accent-ink)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-schedule .fi-days .fi-dn small{color:inherit;font:500 .75rem/1.2 var(--f-body)}
+/* past workouts and numbers sit in tiles too */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #h-list .fi-h{margin-top:8px;padding:0 14px;border:0;border-radius:18px;background:var(--fill)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-history .fi-cols i{background:color-mix(in srgb,var(--org) 88%,var(--pane))}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(#st-body,#st-train .fi-nums){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(#st-body,#st-train .fi-nums)>:not(.fi-r){grid-column:1/-1}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(#st-body,#st-train .fi-nums)>.fi-r{flex-direction:column-reverse;align-items:flex-start;justify-content:flex-end;gap:2px;min-height:0;padding:12px 14px;border:0;border-radius:18px;background:var(--fill)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(#st-body,#st-train .fi-nums)>.fi-r>b{max-width:none;text-align:left;font:600 1.375rem/1.2 var(--f-body);letter-spacing:-.01em}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(#st-body,#st-train .fi-nums)>.fi-r>span{font:500 var(--t14)/1.35 var(--f-body)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(#st-body,#st-train .fi-nums)>.fi-r:last-child:nth-child(odd){grid-column:auto}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #st-train .fi-big b{font-size:3.25rem;font-weight:700;letter-spacing:-.04em}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #st-train .fi-wp>div>i::before{background:color-mix(in srgb,var(--k) 26%,transparent)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #st-train .fi-wp .hit>i::before{background:var(--k)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #st-mix .fi-mix>div:nth-child(5n+1){--c:var(--org)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #st-mix .fi-mix>div:nth-child(5n+2){--c:var(--sun)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #st-mix .fi-mix>div:nth-child(5n+3){--c:var(--pnk)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #st-mix .fi-mix>div:nth-child(5n+4){--c:var(--sky)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #st-mix .fi-mix>div:nth-child(5n){--c:#8FD0A2}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #st-mix .fi-mix i{height:10px;border-radius:99px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #st-mix .fi-mix i i{background:var(--c)}
+.st-sc{position:relative;height:12px;margin:18px 0 0;border-radius:99px;background:linear-gradient(90deg,#8CC8F5 0 14%,#7CCB93 14% 40%,#FFC94A 40% 60%,#F08A70 60%)}.st-sc i{position:absolute;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--ink);border:4px solid var(--pane);box-sizing:border-box}
+.st-sl{position:relative;height:18px;font:400 .8125rem/18px var(--f-body);color:var(--muted)}.st-sl span{position:absolute;transform:translateX(-50%)}
+
+/* ==== Fuel ==== */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) section.view>#e-quick>h3{display:flex;align-items:center;min-height:104px;margin:0;padding:0 128px 0 0;overflow:visible;background:none;color:var(--k);font-size:1.75rem;line-height:1.08}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) section.view>#e-quick>h3::before{display:none}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) section.view>#e-quick>h3::after{right:-6px;bottom:-8px;width:122px;height:122px;background-image:var(--s-cook)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) section.view#v-eat>#e-quick:not([hidden]){padding-top:var(--s3)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #e-quick .fd-tools button{border-radius:18px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #e-water .fd-wat{flex-direction:row;align-items:center;justify-content:flex-start;gap:20px;margin-bottom:18px;text-align:left}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #e-water .fd-glass svg{height:clamp(150px,20vh,190px)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #e-water .fd-wn{flex:1;min-width:0}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #e-water .fd-big{justify-content:flex-start;color:var(--k);font-weight:600}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #e-water .fd-big b{font:700 3.75rem/.95 var(--f-body);letter-spacing:-.045em}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #e-water .fd-of{color:var(--k);font-weight:500}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #e-water .fd-bar{height:12px;margin:10px 0 8px;border-radius:99px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #e-water .fd-tools button{border-radius:99px;min-height:56px;gap:1px;background:#fff}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #e-water .fd-links .seelink{color:var(--k)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #e-water .btn:not(.primary){background:#fff}
+/* the day: a ring for calories, a colour for each macro */
+.fd-dh{display:grid;grid-template-columns:minmax(118px,42%) minmax(0,1fr);align-items:center;gap:14px}
+.fd-ring{position:relative;max-width:168px}.fd-ring svg{display:block;width:100%;height:auto;transform:rotate(-90deg)}.fd-ring circle{fill:none;stroke-width:12;stroke:color-mix(in srgb,var(--ink) 12%,transparent)}.fd-ring .fg{stroke:var(--org);stroke-linecap:round;transition:stroke-dasharray .4s var(--ease)}.fd-ring .fg.z{opacity:0}.fd-day.over .fd-ring .fg{stroke:var(--warn)}
+.fd-ring .fd-big{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:2px;text-align:center}.fd-ring .fd-big b{font:700 clamp(1.625rem,8vw,2.125rem)/1 var(--f-body);letter-spacing:-.03em}.fd-ring .fd-big span{font:500 var(--t14)/1.2 var(--f-body)}
+.fd-tls{display:grid;gap:6px}
+.fd-tl{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:0 8px;padding:8px 12px 10px;border-radius:15px;background:var(--c);color:var(--k)}.fd-tl.p{--c:var(--pnk)}.fd-tl.c{--c:var(--sun)}.fd-tl.f{--c:var(--sky)}
+.fd-tl span{font:600 var(--t14)/1.3 var(--f-body)}.fd-tl b{font:600 var(--t14)/1.3 var(--f-body);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fd-tl i{grid-column:1/-1;display:block;height:6px;margin-top:5px;border-radius:99px;background:color-mix(in srgb,var(--k) 17%,transparent);overflow:hidden}.fd-tl u{display:block;height:100%;border-radius:99px;background:var(--k);transition:width .3s var(--ease)}
+.fd-dh+.fd-of{margin-top:12px}.fd-day .fd-lns:empty{display:none}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .fd-day .fd-lns{margin-top:6px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .fd-day .fd-ln u{background:var(--x50b)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .fd-day .fd-stats{gap:8px;margin-top:14px;padding:0;border:0}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .fd-day .fd-stats>div{padding:10px 12px;border-radius:15px;background:var(--fill)}
+html.rm .fd-ring .fg{transition:none}
+/* foods are tiles */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main :is(#e-today,#e-qadd,#r-saved,#m-day) .fd-row{margin-top:6px;padding:0 10px 0 12px;border:0;border-radius:18px;background:var(--fill)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #m-day :is(.fd-list>li,.swdel){border:0}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #m-day .swdel{margin-top:6px;border-radius:18px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #m-day .swdel .sdc{margin:0;border-radius:18px;background:var(--pane)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #m-day .sdc .fd-row{margin-top:0}
+
+/* ==== Settings ==== */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-settings .yg:not(#gs-set) :is(.yr,.check,.ydt>summary,.yft):not(.hsl *),html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-settings :is(.yg>.f,#g-tp>.f){margin-top:6px;padding:8px 14px;border:0;border-radius:16px;background:var(--fill);box-shadow:none}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-settings :is(.yg>.f,#g-tp>.f):focus-within{box-shadow:0 0 0 2px var(--accent)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-settings :is(.ydt,.yb){border:0}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-settings .yb{padding:14px 0 6px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-settings .yb b{font-weight:600}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-settings .ydt[open]>:not(summary){margin-inline:14px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-settings .hsl>.yr{margin-top:6px;padding:4px 14px;border:0;border-radius:16px;background:var(--fill)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-settings #gs-set .yr{margin-top:6px;padding:8px 14px 8px 10px;border:0;border-radius:16px;background:#fff;color:#15161A;gap:12px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-settings #gs-set .yr small{color:#4E483E}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-settings #gs-set .yr::before{content:"";flex:none;width:40px;height:40px;background:var(--gi) center/contain no-repeat}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-settings #gs-set .yr[data-act=onbopen]{--gi:var(--s-board)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-settings #gs-set .yr[data-act=tourstart]{--gi:var(--s-loaf)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-settings #gs-set .yr[data-act=wnopen]{--gi:var(--s-sun)}
+@media (hover:hover){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-settings .yg :is(button,a).yr:hover{background:var(--fill2)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-settings #gs-set .yr:hover{background:#FFF7E3}}
+</style>
+<!-- end ui-mix -->
 <style id="tokens-style">@layer old{
 
 :root{
@@ -5963,6 +6162,7 @@ html.sp-pro[data-vtheme="paper"] body #splash,html.sp-pro[data-vtheme="ink"] bod
       <div class="swbar" aria-label="Settings pages"></div>
       <div class="swtrack">
       <div class="swpage" data-name="You" data-ic="you"><div class="ycol">
+        <div class="card yg" id="gs-set"><h3>Getting started</h3><button type="button" class="yr" data-act="onbopen"><span>Run setup again<small>Goals, body and what you use.</small></span></button><button type="button" class="yr" data-act="tourstart"><span>Take the tour<small>About a minute.</small></span></button><button type="button" class="yr" data-act="wnopen"><span>What's new<small>The latest changes.</small></span></button></div>
         <div class="card stack" id="acct-card" hidden></div>
         <div class="card yg">
           <h3>Profile</h3>
@@ -5979,7 +6179,7 @@ html.sp-pro[data-vtheme="paper"] body #splash,html.sp-pro[data-vtheme="ink"] bod
         </div>
         <div class="card yg proset" id="pro-set"></div>
         <div class="card yg" id="rem-card"></div>
-        <div class="card yg" id="gs-set"><h3>Help</h3><button type="button" class="yr" data-act="onbopen"><span>Run setup again</span></button><button type="button" class="yr" data-act="tourstart"><span>Take the tour<small>About a minute.</small></span></button><button type="button" class="yr" data-act="wnopen"><span>What's new</span></button></div>
+        
       </div></div>
       <div class="swpage" data-name="Look" data-ic="look"><div class="ycol">
         <div class="card yg">
@@ -9562,10 +9762,11 @@ function fdFacts(n,T){if(S.hideNums)return '';var f=function(v){return fmt(Math.
   return fdStats([[L('protein'),f(n.p)+' g',sh(n.p,T.protein)],['Carbs',f(n.c)+' g',sh(n.c,T.carb)],['Fat',f(n.f)+' g',sh(n.f,T.fat)],[L('fiber'),f(n.fib)+' g',sh(n.fib,T.fiber)],[L('sodium'),f(n.na)+' mg',mx(n.na,T.sodium)],['Sugar',n.sug==null?'Not listed':f(n.sug)+' g',n.sug==null?'':mx(n.sug,T.sugar)]])}
 /* The day: one big number, then a quiet line each for protein, carbs and fat */
 function fdDay(t,T,o){o=o||{};var h=S.hideNums,f=function(n){return fmt(Math.round(+n||0))},k=Math.round(+t.kcal||0),K=Math.round(+T.kcal||0),ov=K&&k>K*1.02,pc=function(a,b){return b?Math.min(100,Math.round(a/b*100)):0},
-  line=function(lab,have,goal,u,href){var v=h?'':(u==='water'?wNum(have)+' of '+wQ(goal):f(have)+' of '+f(goal)+' '+u),tg=href?'a':'div';return '<'+tg+' class="fd-ln"'+(href?' href="'+href+'"':'')+'><span>'+lab+'</span><i role="img" aria-label="'+pc(have,goal)+'% of the goal"><u style="width:'+pc(have,goal)+'%"></u></i><b>'+v+'</b></'+tg+'>'};
-  var big=h||!K?'':'<p class="fd-big"><b>'+(o.past||!K?f(k):ov?f(k-K):f(Math.max(0,K-k)))+'</b> <span>'+(o.past?'kcal eaten':ov?'kcal over':'kcal left')+'</span></p>';
-  return '<div class="fd-day'+(ov?' over':'')+'">'+big+'<div class="fd-bar" role="img" aria-label="'+(h?'Calories':'Calories: '+f(k)+' of '+f(K))+'"><i style="width:'+pc(k,K)+'%"></i></div>'+(h?'':'<p class="fd-of">'+(o.past?'Goal '+f(K):f(k)+' of '+f(K)+' eaten')+'</p>')
-    +'<div class="fd-lns">'+line(L('protein'),t.p,T.protein,'g')+line('Carbs',t.c,T.carb,'g')+line('Fat',t.f,T.fat,'g')+(o.water?line('Water',waterN(),wGoalOz(),'water','#drink'):'')+'</div>'
+  tile=function(c,lab,have,goal){return '<div class="fd-tl '+c+'"><span>'+lab+'</span>'+(h?'':'<b>'+f(have)+' of '+f(goal)+' g</b>')+'<i role="img" aria-label="'+pc(have,goal)+'% of the goal"><u style="width:'+pc(have,goal)+'%"></u></i></div>'},
+  line=function(lab,have,goal,href){return '<a class="fd-ln" href="'+href+'"><span>'+lab+'</span><i role="img" aria-label="'+pc(have,goal)+'% of the goal"><u style="width:'+pc(have,goal)+'%"></u></i><b>'+(h?'':wNum(have)+' of '+wQ(goal))+'</b></a>'};
+  return '<div class="fd-day'+(ov?' over':'')+'"><div class="fd-dh"><div class="fd-ring"><svg viewBox="0 0 120 120" role="img" aria-label="'+(h?'Calories':'Calories: '+f(k)+' of '+f(K))+'"><circle cx="60" cy="60" r="52"/><circle class="fg'+(pc(k,K)?'':' z')+'" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="'+pc(k,K)+' 200"/></svg><p class="fd-big">'+(h||!K?'<span>Calories</span>':'<b>'+(o.past?f(k):ov?f(k-K):f(Math.max(0,K-k)))+'</b> <span>'+(o.past?'kcal eaten':ov?'kcal over':'kcal left')+'</span>')+'</p></div>'
+    +'<div class="fd-tls">'+tile('p',L('protein'),t.p,T.protein)+tile('c','Carbs',t.c,T.carb)+tile('f','Fat',t.f,T.fat)+'</div></div>'+(h||!K?'':'<p class="fd-of">'+(o.past?'Goal '+f(K)+' kcal':f(k)+' of '+f(K)+' kcal eaten')+'</p>')
+    +'<div class="fd-lns">'+(o.water?line('Water',waterN(),wGoalOz(),'#drink'):'')+'</div>'
     +(h||!(T.fiber||T.sodium||T.sugar)?'':fdStats([[L('fiber'),f(t.fib)+' g','of '+f(T.fiber)+' g'],[L('sodium'),f(t.na)+' mg','max '+f(T.sodium)+' mg',t.na>T.sodium],['Sugar',t.sug==null?'Not listed':f(t.sug)+' g','max '+f(T.sugar)+' g',t.sug>T.sugar]]))+'</div>'}
 function gtSvg(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(GT_IC[k]||'')+'</svg>'}
 function gtBlock(r,cards,acts){var fr=Math.max(0,Math.min(1,r.fr||0)),R=42,C=2*Math.PI*R,dash=Math.max(.01,C*fr);
@@ -10700,9 +10901,10 @@ function renderDayScore(){
   var food=d.parts.filter(function(p){return p.k==='food'})[0],wat=d.parts.filter(function(p){return p.k==='water'})[0],eat=pt>=(T.protein||1)*.9;
   var row=function(k,ic,ok,t,sub,pc,act){return '<li class="dr'+(ok?' ok':'')+'"><i class="dr-s" style="background-image:var(--s-'+ic+')" aria-hidden="true"></i><div class="dr-t"><b>'+t+'</b><span>'+sub+'</span>'+(pc==null?'':'<i class="dr-b" aria-hidden="true"><i style="width:'+Math.max(0,Math.min(100,Math.round(pc)))+'%"></i></i>')+'</div>'+act+'</li>'},
     tick='<span class="dr-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500L10 17.500L19 7"/></svg><span class="vh-only">Done</span></span>';
-  var wml=wMl(),wg=wml?250/29.5735:8;
+  var wml=wMl(),wg=wml?250/29.5735:8,arc=function(n){var a=Math.PI*(1-(9+n*.82)/100);return [((160+128*Math.cos(a))/3.2).toFixed(1)+'%',((150-128*Math.sin(a))/1.54).toFixed(1)+'%']},sun=arc(d.score);
   vt.style.setProperty('--day',d.score);vt.dataset.sky=d.score<34?'dawn':d.score<80?'day':'noon';
-  h='<div class="dh"><h3>'+(done?'A full day':'Today')+'</h3><p role="img" aria-label="Day score '+d.score+' out of 100"><b>'+d.score+'</b> of 100</p></div>'
+  h='<div class="da" role="img" aria-label="Day score '+d.score+' out of 100"><div class="da-w"><svg viewBox="0 0 320 154" aria-hidden="true" focusable="false"><path class="da-t" d="M32 150A128 128 0 0 1 288 150"/><path class="da-p'+(d.score?'':' z')+'" d="M32 150A128 128 0 0 1 288 150" pathLength="100" stroke-dasharray="'+d.score+' 200"/></svg><i class="da-sun" style="left:'+sun[0]+';top:'+sun[1]+'"></i></div><i class="da-f"></i><div class="da-n"><b>'+d.score+'</b><span>Day score</span></div></div>'
+    +'<h3 class="da-m">'+(done?'A full day. Everything counted.':d.score===0?'The sun comes up as you go. Start anywhere.':d.score<50?'Good start. Pick the next easy one.':'Well past halfway. Finish what is left.')+'</h3>'
     +'<ul class="drs">'
     +row('eat','apple',eat&&food.got>=food.max-.5,'Eat',hid?(eat?'Protein goal met':'Log what you eat'):n0(kc)+' of '+n0(T.kcal)+' kcal, '+n0(pt)+' of '+n0(T.protein)+' g protein',food.got/food.max*100,'<a class="btn sm" href="#eat" data-act="logfood">Log food</a>')
     +row('move','dumb',did||rest,'Move',did?'Workout finished':rest?'Rest day, so this one counts':mv?esc(mv.name)+', '+mv.mins+' min':'Pick any workout',null,did||rest?tick:mv?'<button type="button" class="btn sm" data-act="wstart" data-id="'+esc(mv.id)+'">Start</button>':'<a class="btn sm" href="#workouts">Choose</a>')
@@ -10713,6 +10915,7 @@ function renderDayScore(){
     var af=document.activeElement,ix=af&&el.contains(af)?[].indexOf.call(el.querySelectorAll('.dr'),af.closest('.dr')):-1,was=el._ds;
     el.dataset.h=h;el.innerHTML=h;
     if(ix>=0){var fb=el.querySelectorAll('.dr')[ix];fb=fb&&fb.querySelector('.btn');if(fb)fb.focus({preventScroll:true})}
+    if(was!=null&&was!==d.score){var pp=el.querySelector('.da-p'),su=el.querySelector('.da-sun'),a0=arc(was);pp.setAttribute('stroke-dasharray',was+' 200');su.style.left=a0[0];su.style.top=a0[1];void el.offsetWidth;pp.setAttribute('stroke-dasharray',d.score+' 200');su.style.left=sun[0];su.style.top=sun[1]}
     el._ds=d.score;
   }
   /* peak-end: the sunrise plays the first time you reach 100 today; after that it stays up calmly */
@@ -10804,7 +11007,7 @@ function renderExtras(){
       /* The glass is the cup sticker, drawn big, with water up to today's share of the goal */
       var A=wMl()?[[250,'Glass'],[330,'Can'],[500,'Bottle'],[750,'Big bottle']]:[[8,'Glass'],[12,'Can'],[16,'Bottle'],[20,'Big bottle']],u=wU(),wd=function(v){return wMl()?Math.round(v/29.5735*100)/100:v},CU='M30 14H130L119 176Q118 186 108 186H52Q42 186 41 176Z';
       var wb=$('#e-water-body'),wh='<div class="fd-wat"><div class="fd-glass" role="img" aria-label="'+p+'% of your goal"><svg viewBox="0 0 160 200" aria-hidden="true"><defs><clipPath id="wcup"><path d="'+CU+'"/></clipPath></defs><path d="'+CU+'" transform="translate(0 3)" class="gs"/><path d="'+CU+'" class="ge"/><path d="'+CU+'" fill="#fff"/><g clip-path="url(#wcup)"><g class="wliq" style="transform:translateY('+(172-(WPREV==null?p:WPREV)*1.5).toFixed(1)+'px)"><path d="M-10 14Q15 6 40 14T90 14T140 14T190 14V230H-10Z" fill="#8CC8F5"/></g><path d="M50 40L57 150" class="gl"/></g><path d="'+CU+'" class="go"/></svg></div>'
-        +'<div class="fd-wn"><p class="fd-big"><b>'+wNum(wn)+'</b> <span>of '+wQ(G)+'</span></p><p class="fd-of">'+(wn>=G?'Goal met':wQ(G-wn)+' to go')+'</p></div></div>'
+        +'<div class="fd-wn"><p class="fd-big"><b>'+wNum(wn)+'</b> <span>of '+wQ(G)+'</span></p><div class="fd-bar" aria-hidden="true"><i style="width:'+p+'%"></i></div><p class="fd-of">'+(wn>=G?'Goal met':wQ(G-wn)+' to go')+'</p></div></div>'
         +'<button class="btn primary fd-wide" data-act="wadd" data-d="'+wd(A[0][0])+'">Add a glass, '+A[0][0]+' '+u+'</button>'
         +'<div class="fd-tools three">'+A.slice(1).map(function(x){return '<button type="button" data-act="wadd" data-d="'+wd(x[0])+'" aria-label="'+x[0]+' '+u+' '+x[1]+', add"><b>'+x[0]+' '+u+'</b> <span>'+x[1]+'</span></button>'}).join('')+'</div>'
         +(S.wedit?'<div class="fd-inline"><label for="wo-set">Total today ('+u+')</label><input type="number" id="wo-set" min="0" step="1" inputmode="decimal" value="'+wNum(wn).replace(/,/g,'')+'"><button type="button" class="btn" data-act="wtsave">Save</button></div>':'')
@@ -10873,7 +11076,8 @@ function stRender(){var c=$('#st-body');if(!c)return;var B=bodyStats(),hid=S.hid
     put('st-body',head('Your body',edit)+'<p class="muted">Estimates for '+[{male:'male',female:'female'}[S.sex],B.age+' years old',htFmt(B.cm),hid?'':fw(B.kg).replace('.0 ',' ')].filter(Boolean).join(', ')+'.</p>'
       +fRow('Burned at rest',N(B.bmr)+' kcal','Basal metabolic rate (BMR)')+fRow('Burned by moving',N(act)+' kcal',esc(B.act[1]))+fRow('Burned in a day',N(B.tdee)+' kcal')
       +fRow('Your daily target',N(B.tgt)+' kcal',Math.abs(adj)<25?'Keeps your weight steady':N(Math.abs(adj))+' kcal '+(adj<0?'less than you burn':'more than you burn'))
-      +fRow('BMI',hid?'•••':B.bmi.toFixed(1),hid?'':bmiBand(B.bmi)[0]+'. Reads high if you are muscular'))}
+      +fRow('BMI',hid?'•••':B.bmi.toFixed(1),hid?'':bmiBand(B.bmi)[0]+'. Reads high if you are muscular')
+      +(hid?'':'<div aria-hidden="true"><div class="st-sc"><i style="left:'+Math.max(2,Math.min(98,(B.bmi-15)/25*100)).toFixed(1)+'%"></i></div><div class="st-sl">'+[18.5,25,30].map(function(n){return '<span style="left:'+(n-15)*4+'%">'+n+'</span>'}).join('')+'</div></div>'))}
   var H=S.hist.filter(function(x){return x&&!x.sample&&x.ts}),now=Date.now(),w0=weekStart().getTime(),wk=H.filter(function(x){return x.ts>=w0}),mo=H.filter(function(x){return x.ts>now-30*864e5}),
     mins=function(L){return Math.round(L.reduce(function(a,x){return a+(x.ms||0)},0)/6e4)},kc=Math.round(mo.reduce(function(a,x){return a+(x.kcal||0)},0)),cats={};
   H.forEach(function(x){if(x.cat)cats[x.cat]=(cats[x.cat]||0)+1});var sd=streakDays(),pr=H.reduce(function(a,x){return a+((x.prs&&x.prs.length)||0)},0);
@@ -14531,7 +14735,7 @@ function x40streakHtml(){var o=x40st(),n=x40streak(),t=x40active(todayStamp()),n
     +'<div class="row"><button class="btn sm primary" data-act="x40checkin">Read today\'s verse and check in</button></div>';
   h+='<div class="x40bar" role="progressbar" aria-label="Progress to your next badge" aria-valuemin="0" aria-valuemax="'+nx+'" aria-valuenow="'+n+'"><i style="width:'+Math.min(100,Math.round(n/nx*100))+'%"></i></div>'
     +'<p class="small muted" style="margin:0">Next badge at '+nx+' days. Best streak: '+plu(x40best(),'day')+'. You get a streak freeze every 7 days, up to '+x40frzMax()+'.</p>';
-  if(o.badges.length)h+='<p class="small x40bdg"><b>Badges earned:</b> '+o.badges.slice().sort(function(a,b){return a-b}).join(', ')+' days</p>';
+  if(o.badges.length)h+='<ul class="x40bdg" aria-label="Badges earned">'+o.badges.slice().sort(function(a,b){return a-b}).map(function(m){return '<li>'+m+' days</li>'}).join('')+'</ul>';
   var fs=x40friendStreaks().filter(function(f){return f.n>0}).slice(0,3);
   if(fs.length)h+='<p class="small" style="margin:0"><b>With friends:</b> '+fs.map(function(f){return esc(f.nm)+', '+plu(f.n,'day')}).join('; ')+'</p>';
   return '<div class="row spread"><h3 style="margin:0">Daily streak</h3></div>'+h}
