@@ -2338,8 +2338,11 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .h
 /* Faith: three backgrounds in turn, as in 1.1.70, one on each verse, and the words' color goes with them */
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .sc-day .sc-scene{background:none}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .sc-day .sc-scene::before,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .sc-day .sc-scene::after{display:none}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scripture.sc-day .vslide{--sky-ink:var(--k);--ink:var(--k);--muted:var(--k);color:var(--k);border-radius:inherit;background:var(--s-scene) 50% 100%/max(100%,980px) auto no-repeat,var(--s-cloud) 88% 20px/76px no-repeat,var(--s-cloud) 9% 46px/46px no-repeat,var(--sky)}
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scripture.sc-day .vslide:nth-child(3n+2){background:var(--s-book) right 24px bottom 88px/92px no-repeat,var(--pnk)}
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scripture.sc-day .vslide:nth-child(3n){background:var(--s-sun) right 22px bottom 86px/96px no-repeat,var(--sun)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scripture.sc-day .vslide:nth-child(3n+2){background:var(--s-book) right 24px bottom 88px/92px no-repeat,color-mix(in srgb,var(--pnk) 64%,#FFF6EA)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scripture.sc-day .vslide:nth-child(3n){background:var(--s-sun) right 22px bottom 86px/88px no-repeat,color-mix(in srgb,var(--sun) 64%,#FFF6EA)}
+/* no room to spare: the color alone, so nothing sits behind the words */
+@media (max-width:899px) and (max-height:740px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scripture.sc-day .vslide{background:var(--s-scene) 50% 100%/max(100%,760px) auto no-repeat,var(--sky)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scripture.sc-day .vslide:nth-child(3n+2){background:color-mix(in srgb,var(--pnk) 64%,#FFF6EA)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scripture.sc-day .vslide:nth-child(3n){background:color-mix(in srgb,var(--sun) 64%,#FFF6EA)}}
+@media (max-width:899px) and (max-height:500px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scripture.sc-day .vslide:nth-child(3n+1){background:var(--sky)}}
 
 /* ==== from the signed-in, large text and long name checks ==== */
 /* a friend's invite to log a shared workout is a card like the others */
