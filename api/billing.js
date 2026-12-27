@@ -103,6 +103,8 @@ export default async function handler(req, res) {
       client_reference_id: user.id,
       line_items: [{ price: senv.prices[plan], quantity: 1 }],
       subscription_data: { metadata: { user_id: user.id } },
+      // the renewal terms again, right above Stripe's own pay button (California's automatic renewal law)
+      ...(managed_payments.enabled === 'true' ? {} : { custom_text: { submit: { message: 'This plan renews by itself every ' + plan + ' at the price shown, plus any tax, until you cancel. Cancel anytime in Manna: Settings, You, Manna Pro, Manage subscription.' } } }),
       metadata: { user_id: user.id },
       allow_promotion_codes: 'true',
       billing_address_collection: 'auto',
