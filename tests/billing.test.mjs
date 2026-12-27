@@ -101,6 +101,7 @@ await t('checkout: one customer, a subscription checkout, back to the right site
   assert.equal(cs.body.mode, 'subscription'); assert.equal(cs.body['line_items[0][price]'], 'price_year');
   assert.equal(cs.body.client_reference_id, 'user-a'); assert.equal(cs.body['subscription_data[metadata][user_id]'], 'user-a');
   assert.equal(cs.body.success_url, 'https://themannaapp.github.io/#pro-success'); assert.ok(cs.idem);
+  assert.match(cs.body['custom_text[submit][message]'], /renews by itself every year .* until you cancel/);
   assert.equal(db.subscriptions.get('user-a').customer_id, 'cus_1');
 });
 await t('a second checkout reuses the same Stripe customer', async () => {
