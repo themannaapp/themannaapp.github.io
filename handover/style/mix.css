@@ -375,16 +375,16 @@ H #v-today .hero .ref .tw-tr{padding:0;background:none;font-weight:500}
 H #v-today .hero .tw-acts{flex-wrap:wrap;gap:8px;margin-top:14px}
 H #v-today .hero .tw-acts .rd{flex:0 1 auto;min-width:0;padding:6px 20px;border-radius:24px;background:#1F1B16;color:#fff;font-size:min(1rem,24px);line-height:1.2;text-align:center}
 H #v-today .hero.hev .tw-acts .rd{background:#fff;color:#1B1712}
-/* Share: a round button that opens to the side. Its full width is always there, only the window over it grows, so nothing beside it moves */
-H #v-today .hero .tw-acts .tw-share{flex:none;gap:0;padding:0 18px 0 0;border-radius:22px;background:rgba(255,255,255,.72);color:var(--hk,#1B1712);clip-path:inset(0 calc(100% - 44px) 0 0 round 22px)}
-H #v-today .hero.hev .tw-acts .tw-share{background:color-mix(in srgb,var(--s1n,#3A4260) 80%,#fff)}
-H #v-today .hero .tw-share svg{display:block;flex:none;width:20px;height:20px;margin:0 9px 0 12px}
-H #v-today .hero .tw-share .sl{display:grid;font-size:min(.875rem,22px)}H #v-today .hero .tw-share .sl b{grid-area:1/1;font-weight:600;opacity:0}
+/* Share: a round button; its word sits in a pill that opens to the side. The room for the widest word is kept free, so nothing beside it moves */
+H #v-today .hero .tw-acts .tw-share{--sw:min(.875rem,22px);position:relative;flex:none;justify-content:center;width:44px;height:44px;padding:0;margin-right:calc(var(--sw)*3.3 + 14px);background:none;color:var(--hk,#1B1712);overflow:visible;font-size:var(--sw)}
+H #v-today .hero .tw-share svg{display:block;position:relative;z-index:1;width:20px;height:20px;margin:0}
+H #v-today .hero .tw-share .sl{position:absolute;left:0;top:0;display:grid;align-items:center;width:calc(100% + var(--sw)*3.3 + 14px);height:44px;padding-left:40px;border-radius:22px;background:#F6F4F0;text-align:left;pointer-events:none;clip-path:inset(0 calc(100% - 44px) 0 0 round 22px)}
+H #v-today .hero.hev .tw-share .sl{background:#5B6488}
+H #v-today .hero .tw-share .sl b{grid-area:1/1;font-weight:600;opacity:0}
 H #v-today .hero .tw-share:not([data-s]) b:nth-child(1),H #v-today .hero .tw-share[data-s="1"] b:nth-child(2),H #v-today .hero .tw-share[data-s="2"] b:nth-child(3){opacity:1}
-H #v-today .hero .tw-share:is(.on,:focus-visible){clip-path:inset(0 0 0 0 round 22px)}@media (hover:hover){H #v-today .hero .tw-share:hover{clip-path:inset(0 0 0 0 round 22px)}}
-H #v-today .hero .tw-share:focus-visible{outline-offset:-4px}
-@media (prefers-reduced-motion:no-preference){html:not(.rm):not(.lite):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .hero .tw-share{transition:clip-path .26s cubic-bezier(.3,.7,.2,1)}}
-@media (max-width:374px){H #v-today .hero .tw-acts{gap:6px}H #v-today .hero .tw-acts .rd{padding-inline:13px;font-size:min(.9375rem,24px)}H #v-today .hero .tw-share svg{margin-right:6px}H #v-today .hero .tw-acts .tw-share{padding-right:12px}H #v-today .hero .tw-share .sl{font-size:min(.8125rem,22px)}}
+H #v-today .hero .tw-share:is(.on,:focus-visible) .sl{clip-path:inset(0 0 0 0 round 22px)}@media (hover:hover){H #v-today .hero .tw-share:hover .sl{clip-path:inset(0 0 0 0 round 22px)}}
+@media (prefers-reduced-motion:no-preference){html:not(.rm):not(.lite) .tw-share .sl{transition:clip-path .26s cubic-bezier(.3,.7,.2,1)}}
+@media (max-width:374px){H #v-today .hero .tw-acts{gap:6px}H #v-today .hero .tw-acts .rd{padding-inline:13px;font-size:min(.9375rem,24px)}H #v-today .hero .tw-acts .tw-share{--sw:min(.8125rem,22px)}}
 @media (min-width:900px){.hsc-f{width:488px}H #v-today .hero{padding:32px 36px 170px}H #v-today .hero .verse{max-width:24em}}
 
 /* Faith: three backgrounds in turn, as in 1.1.70, one on each verse, and the words' color goes with them */
