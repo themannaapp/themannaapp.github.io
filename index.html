@@ -7288,6 +7288,7 @@ function howFetch(names){
 }
 function howQueue(name){var l=String(name).toLowerCase().trim();if(!l||HOWQ[l]||HOWPEND[l]||HOWFAIL[l])return;HOWQ[l]=String(name).trim();clearTimeout(howT);howT=setTimeout(howFlush,350)}
 function howFlush(){
+  if(ageNo()){HOWQ={};return}
   var ks=Object.keys(HOWQ).slice(0,12);if(!ks.length)return;var names=ks.map(function(k){return HOWQ[k]});ks.forEach(function(k){delete HOWQ[k];HOWPEND[k]=1});
   if(Object.keys(HOWQ).length)howT=setTimeout(howFlush,600);
   howFetch(names).then(function(map){if(!S.howC||typeof S.howC!=='object')S.howC={};var got=0;
@@ -8096,7 +8097,7 @@ var ONBACT={
     if(k==='name'){var un=($('#onb-un').value||'').trim().replace(/^@/,'').toLowerCase();if(un&&un.length<3){onbErr('onb-un','Almost there. Usernames need at least 3 characters.');return}S.uname=un}
     if(k==='name'){var nm=($('#onb-name').value||'').trim().slice(0,20);if(nm)S.name=nm;else if(!S.onboarded&&S.name==='Fimi')S.name='Friend';if($('#ob-acct')&&$('#ob-acct').innerHTML)S.acctAsked=true}
     if(k==='goal'&&!(S.goals||[]).filter(function(x){return GOALS.some(function(y){return y[0]===x})}).length){$('#onb-msg').textContent='Pick at least one goal so Manna knows what to aim for.';return}
-    if(k==='you'||k==='body'){onbReadBody();if(!onbValid(k))return;if(k==='you'&&!AGE.go&&ONB.in&&ONB.in.a<13&&!ageNo()){ageTyped(ONB.in.a,function(){AGE.go=1;try{ONBACT.next()}finally{AGE.go=0}});return}if(k==='body')S.bodySet=1}
+    if(k==='you'||k==='body'){onbReadBody();if(!onbValid(k))return;if(k==='you'&&!AGE.go&&ONB.in&&ONB.in.a<13&&!ageNo()){ageTyped(ONB.in.a,function(){S.age=ONB.in.a;AGE.go=1;try{ONBACT.next()}finally{AGE.go=0}});return}if(k==='body')S.bodySet=1}
     if(ONB.step>=onbSteps().length-1){onbClose(true);return}
     ONB.step++;ONB.back=false;onbRender()},
   back:function(){if(ONB.step>0){onbReadBody();ONB.step--;ONB.back=true;onbRender()}},
@@ -8115,7 +8116,7 @@ function onbReadBody(){
   if(w!=null)kg=isFinite(w)?Math.round((S.units==='lb'?w/2.20462:w)*1000)/1000:NaN;
   a=a==null?s.a:isFinite(a)?Math.round(a):NaN;
   ONB.in={a:a,kg:kg,h:h};
-  if(a>=3&&a<=120)S.age=a;if(kg>=35&&kg<=250)S.weight=kg;if(h>=120&&h<=230)S.height=h;
+  if(a<=120&&(a>=13||a>=3&&ageGet().no))S.age=a;/* a younger age waits for the check in ageTyped */if(kg>=35&&kg<=250)S.weight=kg;if(h>=120&&h<=230)S.height=h;
   if(tg!=null)S.gTarget=tg>0?Math.max(Math.round(18.5*Math.pow((S.height||170)/100,2)*10)/10,Math.round((S.units==='lb'?tg/2.20462:tg)*10)/10):null;
 }
 function onbInput(e){
@@ -8387,6 +8388,7 @@ var SERVER_AI={
 function aiErr(code){return code==='age'?'This isn\'t available on this device.':code==='aino'?'AI is off. You can turn it on in Settings, under Data.':code==='food_limit'?'You\'ve logged a lot of food by typing today. Search the food list instead, and typing comes back tomorrow.':code==='login'?'Sign in under Settings › You to use this.':code==='limit'?'You\'ve used today’s '+AI_DAY+' credits. They reset at midnight.':code==='nokey'?'This isn\'t switched on for Manna yet.':code==='rate_limited'?'Manna is busy right now. Try again in a minute.':code==='offline'?'You seem to be offline.':code==='too_big'?'That file is too large. Try a smaller one.':code==='no_audio'?'Coach can\'t listen to audio right now. Try a photo or a file.':code==='bad_file'?'Coach can\'t open that kind of file. Try a photo, audio, PDF or text file.':code==='timeout'?'That took too long. Try again.':'Manna couldn\'t do that right now. Try again.'}
 function getSample(){return getSample0().then(aiWrap)}
 function getSample0(){
+  if(ageNo())return Promise.resolve({json:function(){return Promise.reject({code:'age'})},limits:function(){return {images:true}}});
   try{if(typeof claude!=='undefined'&&claude.use)return Promise.resolve(claude.use('sample')).catch(function(){return location.protocol==='file:'?null:SERVER_AI})}catch(e){}
   return Promise.resolve(location.protocol==='file:'?null:SERVER_AI);
 }
@@ -11180,7 +11182,7 @@ function trWalk(root,c){if(!root)return;if(root.nodeType===3){if(!trSkip(root.pa
   if(root.closest&&root.closest('[hidden]'))return;
   var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT,{acceptNode:function(n){if(n.nodeType===1)return n.hidden||(n.matches&&n.matches(TR.skip))?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_SKIP;return NodeFilter.FILTER_ACCEPT}}),n;while((n=w.nextNode()))trNode(n,c);
   (root.querySelectorAll?[root].concat([].slice.call(root.querySelectorAll('[placeholder],[title],[aria-label]'))):[]).forEach(function(el){if(!el.getAttribute||el.closest('[hidden]')||(trSkip(el.parentElement||el)&&el.tagName!=='INPUT'&&el.tagName!=='TEXTAREA'))return;['placeholder','title','aria-label'].forEach(function(a){if(el.hasAttribute&&el.hasAttribute(a))trAttr(el,a,c)})})}
-function trFetch(){if(TR.busy||TR.lang==='en')return;var ks=Object.keys(TR.want).slice(0,80);if(!ks.length)return;TR.busy=true;var l=TR.lang;
+function trFetch(){if(TR.busy||TR.lang==='en'||TR.no||ageNo())return;/* the words on screen can hold names and notes, so translation asks like the rest of AI */if(!S.aiOk){TR.no=1;aiAsk().then(function(y){if(y){TR.no=0;trFetch()}});return}var ks=Object.keys(TR.want).slice(0,80);if(!ks.length)return;TR.busy=true;var l=TR.lang;
   ks.forEach(function(k){delete TR.want[k]});
   fetch(API+'/api/ai',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({kind:'ui',lang:l,strings:ks})}).then(function(r){return r.json()}).then(function(j){
     var c=trLoad(l),m=j&&j.ok&&j.data&&j.data.map||{};ks.forEach(function(k){c[k]=m[k]!=null?String(m[k]):k});trSave(l);TR.busy=false;if(TR.lang===l){trWalk(document.body,c);setTimeout(trFetch,250)}
@@ -12250,8 +12252,8 @@ var ACC={cfg:null,busy:false,msg:'',err:false,mode:'login',usage:null,sync:'',sy
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}}
 function authGet(){try{return JSON.parse(lsGet('manna.auth.v1')||'null')}catch(e){return null}}
-function authSet(a){lsSet('manna.auth.v1',a?JSON.stringify(a):null);if(a&&typeof ACC!=='undefined')ACC.pend='';if(!a){try{localStorage.removeItem('manna.fr.v1');localStorage.removeItem('manna.pro.v1')}catch(e){}PROC=null;if(typeof FR!=='undefined'){FR.handle=undefined;FR.data=null;FR.cached=false}}}
-function signedIn(){var a=authGet();return !!(ACC.cfg&&ACC.cfg.accounts&&a&&a.id)}
+function authSet(a){if(a&&ageNo())a=null;lsSet('manna.auth.v1',a?JSON.stringify(a):null);if(a&&typeof ACC!=='undefined')ACC.pend='';if(!a){try{localStorage.removeItem('manna.fr.v1');localStorage.removeItem('manna.pro.v1')}catch(e){}PROC=null;if(typeof FR!=='undefined'){FR.handle=undefined;FR.data=null;FR.cached=false}}}
+function signedIn(){if(ageNo())return false;var a=authGet();return !!(ACC.cfg&&ACC.cfg.accounts&&a&&a.id)}
 function sbHeaders(tok){var h={apikey:ACC.cfg.anonKey,'content-type':'application/json'};h.authorization='Bearer '+(tok||ACC.cfg.anonKey);if(!tok&&String(ACC.cfg.anonKey).indexOf('eyJ')!==0)delete h.authorization;return h}
 function sbJson(r){return r.text().then(function(t){var j=null;try{j=t?JSON.parse(t):null}catch(e){}if(!r.ok)throw {status:r.status,msg:(j&&(j.msg||j.error_description||j.message||j.error))||'',code:j&&(j.error_code||j.code)};return j})}
 /* How the account signs in (email, google, apple) and the name the provider gave */
@@ -12260,7 +12262,7 @@ function sessionFrom(j,prev){var w=j.user?whoOf(j.user):prev||{};return {at:j.ac
 var PROVN={email:'Email',google:'Google',apple:'Apple'};
 /* A valid access token, refreshed when it is about to expire. Null when signed out. */
 function authToken(){
-  var a=authGet();if(!a||!ACC.cfg||!ACC.cfg.accounts)return Promise.resolve(null);
+  var a=authGet();if(!a||!ACC.cfg||!ACC.cfg.accounts||ageNo())return Promise.resolve(null);
   if(a.exp-Date.now()>60000)return Promise.resolve(a.at);
   return fetch(ACC.cfg.url+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:sbHeaders(),body:JSON.stringify({refresh_token:a.rt})}).then(sbJson)
     .then(function(j){var s=sessionFrom(j,a);authSet(s);return s.at})
@@ -12388,7 +12390,7 @@ var syncTyped=0;document.addEventListener('input',function(){syncTyped=Date.now(
 function syncBusy(){return Date.now()-syncTyped<4000}
 var syncRun=null,syncT=null,syncAgain=false;
 function syncNow(){
-  if(!signedIn()||ACC.conflict||ageNo())return Promise.resolve();
+  if(ageCheck()||!signedIn()||ACC.conflict)return Promise.resolve();
   if(syncRun){syncAgain=true;return syncRun}
   var a=authGet(),m=syncMeta();if(m.uid!==a.id)return Promise.resolve();
   syncRun=cloudHead().then(function(head){
@@ -12465,6 +12467,7 @@ function accInit(){
     setTimeout(apCheck,1500);
     var p=null;try{p=JSON.parse(lsGet('manna.auth.pending')||'null')}catch(e){}lsSet('manna.auth.pending',null);
     if(p&&p.error){ACC.mode='login';accSay(p.error.indexOf('expired')>-1?'That link has expired. Ask for a new one.':'That link didn\'t work. Try again.',true);return}
+    if(ageCheck()){if(p&&p.access_token)ageSorry();refresh();return}
     if(p&&p.access_token){
       fetch(ACC.cfg.url+'/auth/v1/user',{headers:sbHeaders(p.access_token)}).then(sbJson).then(function(u){
         var w=whoOf(u);authSet({at:p.access_token,rt:p.refresh_token,exp:Date.now()+((+p.expires_in||3600)*1000),id:u.id,email:u.email||'',prov:w.prov,provs:w.provs,name:w.name});
@@ -12521,7 +12524,7 @@ function accRender(){
 }
 Object.assign(ACT,{
   acmode:function(b){ACC.mode=b.dataset.k;ACC.msg='';ACC.err=false},
-  aclogin:function(){var f=accFields();if(!f.email||!f.pass){ACC.msg='Enter your email and password.';ACC.err=true;return}
+  aclogin:function(){if(ageNo()){ageSorry();return}var f=accFields();if(!f.email||!f.pass){ACC.msg='Enter your email and password.';ACC.err=true;return}
     ACC.busy=true;ACC.msg='';
     fetch(ACC.cfg.url+'/auth/v1/token?grant_type=password',{method:'POST',headers:sbHeaders(),body:JSON.stringify({email:f.email,password:f.pass})}).then(sbJson)
       .then(function(j){authSet(sessionFrom(j));ACC.mode='login';accSay('');toast('You\'re signed in as '+f.email+'.',{title:'Signed in',icon:'✓',kind:'ok'});syncStart(true);usageLoad()})
@@ -12612,14 +12615,17 @@ ACT.obemail=function(){ACC.obmode='email';ACC.msg='';setTimeout(function(){var e
 var AGK='manna.age.v1',AGE={then:null},AIASK={p:null,done:null};
 function ageGet(){try{return JSON.parse(localStorage.getItem(AGK)||'null')||{}}catch(e){return {}}}
 function ageSet(o){try{localStorage.setItem(AGK,JSON.stringify(o))}catch(e){}}
-function ageNo(){var a=ageGet();return !!(a.no&&Date.now()<a.no)}
+function ageNo(){var a=ageGet();return !!(a.no&&Date.now()<a.no)||(+S.age>=3&&+S.age<13)}
+/* A young age that came from an older version or from an account: keep a note of it here, and sign this device out. The account itself is left alone. */
+function ageCheck(){if(!ageNo())return false;var d=new Date(),had=!!authGet();if(!ageGet().no)ageStop(new Date(d.getFullYear()+13-S.age,d.getMonth(),d.getDate()+1).getTime());if(authGet())ageOut();if(had)ageSorry();return true}
+function ageOut(){authSet(null);ACC.usage=null;ACC.bill=null;ACC.conflict=null;ACC.sync='';ACC.sig=''}
 function ageOk(){return !!ageGet().ok||(!!S.bodySet&&+S.age>=13)}
 /* the first day of the month after the birthday month, 13 years on: only the month is asked, so wait until it has surely passed */
 function ageTurns(y,m){return new Date(y+13,m,1).getTime()}
-function ageStop(until){ageSet({no:until});try{S.usageOff=true;USG.q=[]}catch(e){}try{if(S.push&&S.push.on&&typeof remOff==='function')remOff()}catch(e){}prefSave()}
+function ageStop(until){ageSet({no:until});if(authGet())ageOut();try{S.usageOff=true;USG.q=[]}catch(e){}try{if(S.push&&S.push.on&&typeof remOff==='function')remOff()}catch(e){}prefSave()}
 function agShut(){modalHide($('#agem'));if(!$$('.modal:not([hidden])').some(function(m){return m.id!=='agem'}))document.body.classList.remove('modal-open')}
 function agOpen(h){$('#agem-card').innerHTML=h;modalOpen($('#agem'));document.body.classList.add('modal-open');setTimeout(function(){var t=$('#ag-t');if(t)t.focus({preventScroll:true})},60)}
-function ageSorry(){agOpen('<h3 id="ag-t" tabindex="-1">Manna can\'t make an account for you</h3><p>You can keep using Manna on this device. AI, friends and reminders stay off, and what you log stays here.</p><p class="small muted">If that isn\'t right, a parent or guardian can email themorningfallcorp@gmail.com.</p><div class="mbtns"><button type="button" class="btn primary" data-act="agshut">OK</button></div>')}
+function ageSorry(){agOpen('<h3 id="ag-t" tabindex="-1">Accounts and AI are off here</h3><p>You can keep using Manna on this device. Friends and reminders stay off too, and what you log stays here.</p><p class="small muted">If that isn\'t right, a parent or guardian can email themorningfallcorp@gmail.com.</p><div class="mbtns"><button type="button" class="btn primary" data-act="agshut">OK</button></div>')}
 function ageGate(then){if(ageNo()){ageSorry();return}if(ageOk()){then();return}
   AGE.then=then;var y=new Date().getFullYear(),ys='',ms='',i;for(i=y;i>y-110;i--)ys+='<option>'+i+'</option>';
   ['January','February','March','April','May','June','July','August','September','October','November','December'].forEach(function(m,k){ms+='<option value="'+(k+1)+'">'+m+'</option>'});
@@ -12632,7 +12638,7 @@ function ageTyped(v,ok){if(!(v>=3&&v<13)||ageNo()){ok();return}
 /* ---- 1.1.74: ask once before anything is sent to AI, and say who gets it ---- */
 function aiAsk(){if(S.aiOk)return Promise.resolve(true);if(AIASK.p)return AIASK.p;
   AIASK.p=new Promise(function(ok){AIASK.done=function(v){AIASK.p=null;AIASK.done=null;ok(v)}});
-  agOpen('<h3 id="ag-t" tabindex="-1">Let Manna use AI?</h3><p>AI features send what you type, say or photograph to Google\'s Gemini, or to Anthropic\'s Claude as a backup, to get an answer.</p><p>That can include your age, sex, height, weight, goals, food and workouts when the answer needs them. Your email address isn\'t sent.</p><p class="small muted">You can turn this off in Settings, under Data. <a href="privacy.html#ai" target="_blank" rel="noopener">Privacy policy</a></p>'
+  agOpen('<h3 id="ag-t" tabindex="-1">Let Manna use AI?</h3><p>AI features send what you type, say or photograph, and the words on screen if you use another language, to Google\'s Gemini, or to Anthropic\'s Claude as a backup, to get an answer.</p><p>That can include your age, sex, height, weight, goals, food and workouts when the answer needs them. Your email address isn\'t sent.</p><p class="small muted">You can turn this off in Settings, under Data. <a href="privacy.html#ai" target="_blank" rel="noopener">Privacy policy</a></p>'
     +'<div class="mbtns"><button type="button" class="btn primary" data-act="aiyes">Allow AI</button><button type="button" class="btn" data-act="agshut">Not now</button></div>');
   return AIASK.p}
 function noRes(code){return {ok:false,status:403,json:function(){return Promise.resolve({ok:false,code:code})}}}
@@ -12733,7 +12739,7 @@ var INPUT={
   'p-scaled':function(t){S.scaleD=parseFloat(t.value)},
   'p-glass':function(t){S.glass=t.checked},
   'p-fprompt':function(t){ACT.fprompt(t)},
-  'p-aiok':function(t){if(t.checked&&ageNo()){t.checked=false;toast(aiErr('age'));return}S.aiOk=t.checked?1:0;toast(S.aiOk?'AI features are on.':'AI features are off.')},
+  'p-aiok':function(t){TR.no=0;if(t.checked&&ageNo()){t.checked=false;toast(aiErr('age'));return}S.aiOk=t.checked?1:0;toast(S.aiOk?'AI features are on.':'AI features are off.')},
   'p-usage':function(t){if(t.checked&&ageNo()){t.checked=false;return}S.usageOff=!t.checked;if(S.usageOff)USG.q=[];toast(S.usageOff?'Usage counts are off.':'Thanks! Usage counts are on.')},
   'p-h24':function(t){S.h24=t.checked;tickClock()},
   'p-hc':function(t){S.hc=t.checked},
@@ -13358,7 +13364,7 @@ document.addEventListener('change',function(e){var t=e.target,d=t&&t.dataset;if(
 var AIC={busy:false,res:[],url:'https://www.bbcgoodfood.com/recipes/easy-pancakes'};
 var AICN={coach:'Coach chat',workout:'Build a workout',food:'Log food by typing',read:'Bible help',goal:'Goal plans',photo:'Food photo',sched:'Schedule maker',readsched:'Reading plan',recap:'Weekly recap',mplan:'Meal plan',recipe:'Recipe from a link',bexplain:'Explain a verse',bdev:'Devotional',bplan:'Bible plan'};
 function aiLogAdd(k,ok,err,ms){if(!S.aiLog||typeof S.aiLog!=='object'||Array.isArray(S.aiLog))S.aiLog={};S.aiLog[k]={ok:ok?1:0,e:String(err||'').slice(0,140),ms:Math.round(ms),at:Date.now()}}
-function aicPost(body){return authToken().then(function(tok){var h={'content-type':'application/json'};if(tok)h.authorization='Bearer '+tok;return fetch(API+'/api/ai',{method:'POST',headers:h,body:JSON.stringify(body)})}).then(function(r){return r.json().catch(function(){return {ok:false,code:'failed'}})},function(){throw {code:'offline'}}).then(function(j){if(!j||!j.ok)throw {code:(j&&j.code)||'failed'};return j.data})}
+function aicPost(body){return authToken().then(function(tok){var h={'content-type':'application/json'};if(tok)h.authorization='Bearer '+tok;return aiSend(h,JSON.stringify(body))}).then(function(r){return r.json().catch(function(){return {ok:false,code:'failed'}})},function(){throw {code:'offline'}}).then(function(j){if(!j||!j.ok)throw {code:(j&&j.code)||'failed'};return j.data})}
 function aicImg(){return new Promise(function(res){var c=document.createElement('canvas');c.width=c.height=96;var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,96,96);x.fillStyle='#e02020';x.fillRect(20,20,56,56);c.toBlob(function(b){res(b)},'image/jpeg',.9)})}
 var AICT=[
   ['Typed food (free)',function(){return aicPost({kind:'food',text:'2 eggs and a banana',catalog:''}).then(function(d){var f=d&&d.foods||[];if(f.length<2)throw 'Expected 2 foods, got '+f.length;if(!f.every(function(x){return x.kcal>0}))throw 'A food came back with no calories';return f.map(function(x){return x.name+' '+Math.round(x.kcal)+' kcal'}).join(', ')})}],
@@ -13804,6 +13810,7 @@ function voiceLog(){
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition,btn=$('#l-voice'),inp=$('#l-text');
   if(!SR){if(inp)inp.focus();toast('Voice isn\'t supported in this browser. Tap the microphone on your keyboard to dictate instead.');return}
   if(VREC){try{VREC.stop()}catch(e){}return}
+  if(ageNo()){toast(aiErr('age'));return}
   var r=new SR();VREC=r;r.lang=({es:'es-US',fr:'fr-FR',pt:'pt-BR',de:'de-DE',it:'it-IT',nl:'nl-NL',tl:'fil-PH',sw:'sw-KE',yo:'yo-NG',ru:'ru-RU',hi:'hi-IN',zh:'zh-CN',ko:'ko-KR',ja:'ja-JP'})[S.lang]||'en-US';r.interimResults=true;r.maxAlternatives=1;var fin='';
   btn.textContent='● Listening… tap to stop';btn.classList.add('primary');
   r.onresult=function(ev){var t='';for(var i=0;i<ev.results.length;i++){t+=ev.results[i][0].transcript;if(ev.results[i].isFinal)fin=t}inp.value=t};

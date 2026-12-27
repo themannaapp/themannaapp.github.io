@@ -23,8 +23,14 @@ test('the age question does not hint at the answer', () => {
 });
 test('AI requests about a person only leave through aiSend', () => {
   const direct = [...page.matchAll(/fetch\(API\+'\/api\/ai',\{method:'POST'[^;]{0,160}/g)].map((m) => m[0]);
-  for (const d of direct) assert.ok(/body:body|kind:'how'|kind:'ui'|action:'adbonus'|JSON\.stringify\(body\)/.test(d), d);
+  for (const d of direct) assert.ok(/body:body|kind:'how'|kind:'ui'|action:'adbonus'/.test(d), d);
   assert.match(between('function aiSend(', '\n'), /ageNo\(\).*aiAsk\(\)/);
+});
+test('under 13s cannot reach accounts or AI by any road', () => {
+  assert.match(between('function ageNo(', '\n'), /S\.age<13/);
+  for (const f of ['function authSet(', 'function signedIn(', 'function authToken(', 'aclogin:function(', 'function getSample0(', 'function howFlush(', 'function trFetch(', 'function aiSend(', 'function remOn(', 'function rtLoc(', 'function voiceLog(', 'function usage('])
+    assert.match(between(f, '\n}').slice(0, 700), /ageNo\(\)/, f);
+  assert.match(between('function syncNow(', '\n}'), /ageCheck\(\)/);
 });
 test('renewal terms stand before the button that buys Pro', () => {
   const b = between('function proBuyHtml(', '\nfunction ');
