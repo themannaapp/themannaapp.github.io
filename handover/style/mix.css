@@ -358,3 +358,12 @@ H main #ai-lvl.seg{flex-wrap:wrap}H main .fi-mix>div>b{font-size:min(1rem,18px)}
 H #v-friends .tgbox{width:100%;grid-template-columns:minmax(0,1fr)}H #v-friends .tgbox .tgc.tgc{width:100%}H main .frc .fra>*{margin-inline:0}
 H main #ai-lvl.seg>button{flex:1 1 auto}H #t-week .wk2-d .wk2-dn.wk2-dn{font-size:min(1.125rem,19px);white-space:nowrap;width:auto}H #t-week .wk2-dl{font-size:min(.8125rem,17px)}H #t-week .wk2-l{min-width:0;font-size:min(.9375rem,15px)}H #t-week .wk2-sh{flex-wrap:nowrap}
 H main .x40t{grid-template-columns:repeat(auto-fit,minmax(min(100%,5.9rem),1fr))}H main .x40t dd{flex-wrap:wrap;height:auto}
+
+/* ==== Manna Pro: one calm look wherever something is part of it ==== */
+H .badge.pro.pro{display:inline-flex;align-items:center;gap:4px;flex:none;height:24px;padding:0 9px 0 7px;border:0;border-radius:12px;background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink);font:600 .8125rem/1 var(--f-body)}H .badge.pro .pxm{width:13px;height:13px;flex:none}H.ispro .badge.pro:not(.have){display:none}
+H .prox{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;justify-items:start}H .prox-h{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%}H .prox-h h3{margin:0;min-width:0}H .prox .prox-p{margin:0;max-width:34em;color:var(--muted);font:400 1rem/1.45 var(--f-body)}
+H .prox-s{position:relative;box-sizing:border-box;width:100%;max-height:170px;overflow:hidden;padding:36px 16px 14px;border-radius:16px;background:var(--in);color:var(--ink);pointer-events:none}H .prox-s>i{position:absolute;left:16px;top:12px;font:500 .8125rem/1 var(--f-body);color:var(--muted)}
+H .prox-s .rcp{padding:0;background:none}H .px-bars{display:flex;align-items:flex-end;gap:8px;height:84px}H .px-bars i{flex:1;border-radius:6px;background:var(--bar)}H .px-bars i:nth-child(odd){opacity:.55}
+H .px-rows p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;margin:0;padding:8px 0;font:400 .9375rem/1.35 var(--f-body)}H .px-rows p+p{border-top:1px solid var(--hair)}H .px-rows b{font-weight:600}
+H .prox .prox-b{min-height:48px;padding:0 20px;max-width:100%;white-space:normal;text-align:center}
+H .px-map{display:grid;grid-template-rows:repeat(7,14px);grid-auto-flow:column;grid-auto-columns:14px;gap:4px}H .px-map i{width:14px;height:14px;margin:0}
