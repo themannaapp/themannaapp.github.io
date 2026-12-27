@@ -150,7 +150,7 @@ def gym():
       'gE':('#D6B894','#45414F'),'gF':('#B8946F','#262838'),'_fl':('#A07F5E','#1B1E2B'),'lp':('#FFEDC9','#E0A283'),
       'wo':('#E6CBA5','#746162'),'wh':('#FAEBD0','#BD9682'),'wk':('#C4A27A','#4F4550'),'_wg':('#CBAB82','#584B54'),'ru':('#6A737D','#1D2231'),'rh':('#B4B8BA','#6E6674'),'re':('#48515C','#11151F'),
       'lf':('#7E977C','#2B3840'),'lh':('#C2CB9B','#8A7C74'),'ld':('#5C7763','#1C272F')},
-      '.hs04 .mv{animation:hsl 8s ease-in-out 4 alternate both}@keyframes hsl{from{opacity:.4}to{opacity:.75}}')
+      '.hs04 .mv{opacity:.6;animation:hsl 8s ease-in-out 4 alternate both}@keyframes hsl{from{opacity:.38}to{opacity:.66}}')
     v=lambda c,d,x='':'<path style="fill:var(--%s)" d="%s"%s/>'%(c,d,' '+x if x else '')
     s.d.append('<radialGradient id="h4s"><stop class="gA"/><stop offset="1" class="gB"/></radialGradient>')
     s.raw('<ellipse cx="96" cy="176" rx="190" ry="58" fill="url(#h4s)" opacity=".75"/>')

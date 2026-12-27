@@ -1,7 +1,7 @@
 /* The dove on the page. Each pose is a picture in a style variable (--dv-hi, --dv-lift and so on); opening a page plays its pose again. */
 (function(){
   var de=document.documentElement,n=0,ALL=['hi','lift','rep','eat','drink','read','rest','joy','cook','duo'],
-    AT={today:'hi',eat:'eat',drink:'drink',meals:'eat',foods:'cook',workouts:'lift',scripture:'read',friends:'duo',settings:'hi'};
+    AT={workouts:'lift',history:'lift',scripture:'read',friends:'duo'};
   function calm(){return /(^|\s)(rm|lite)(\s|$)/.test(de.className)}
   window.doveSet=function(k){de.style.setProperty('--dv-'+k,'url("data:image/svg+xml,'+encodeURIComponent(DOVE(k,calm()).replace('</svg>','<!--'+(++n)+'--></svg>'))+'")')};
   window.doveGo=function(view){if(AT[view]&&!calm())doveSet(AT[view])};
