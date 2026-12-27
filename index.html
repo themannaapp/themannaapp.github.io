@@ -4,11 +4,11 @@
 var API=/\.github\.io$/i.test(location.hostname)?'https://themannaapp.vercel.app':'';
 /* Style and font before first paint, so the page doesn't flash */try{var pp0=JSON.parse(localStorage.getItem('manna.prefs.v1')||'{}')||{},st0=false;if(st0)document.documentElement.classList.add('toon');document.documentElement.classList.add('fclassic')}catch(e){}try{var sa0=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);if(location.hash==='#welcome'||(!pp0.onboarded&&!sa0&&!localStorage.getItem('manna.landed')))document.documentElement.classList.add('landing')}catch(e){}
 /* Email sign-in links */try{var hh=location.hash||'';if(/(^#|&)(access_token|error_description)=/.test(hh)){var q={};hh.slice(1).split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0)q[decodeURIComponent(kv.slice(0,i))]=decodeURIComponent(kv.slice(i+1).replace(/\+/g,' '))});localStorage.setItem('manna.auth.pending',JSON.stringify({access_token:q.access_token,refresh_token:q.refresh_token,expires_in:q.expires_in,type:q.type,error:q.error_description}));history.replaceState(null,'',location.pathname+location.search+'#settings')}}catch(e){}/* Apply the last-used theme before first paint so the default red never flashes */var de=document.documentElement;var dk0=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'ink':'paper';de.setAttribute('data-vtheme',dk0);try{var mt=JSON.parse(localStorage.getItem('manna.theme.v1')||'null');if(mt&&/^[a-z]+$/.test(mt.id)){if(mt.id==='linen'||mt.id==='plain')mt.id=dk0;de.setAttribute('data-vtheme',mt.id);var fsx=(window.matchMedia?matchMedia('(max-width:899px)').matches:innerWidth<=899)?mt.fsP:mt.fsD;if(fsx||mt.fs)de.style.fontSize=(fsx||mt.fs)+'px';if(mt.hc)de.classList.add('hc');if(mt.rm)de.classList.add('rm');if(mt.ng)de.classList.add('noglass')}}catch(e){}/* 1.1.29: hide the plain opening until the theme's own one is ready, so it never flashes */try{if(localStorage.getItem('manna.pro.v1')==='1'&&localStorage.getItem('manna.auth.v1'))de.classList.add('sp-pro');else de.classList.add('sp-wait')}catch(e){}try{var nv=navigator,lvs=localStorage.getItem('manna.lite.v1')||'',gfx=localStorage.getItem('manna.gfx.v1')||'auto',slowHint=!!((nv.connection&&nv.connection.saveData)||(nv.deviceMemory&&nv.deviceMemory<=2)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=2)||(window.matchMedia&&matchMedia('(prefers-reduced-transparency: reduce)').matches)),midHint=!!((nv.deviceMemory&&nv.deviceMemory<=4)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=4)),lite=gfx==='low'||(gfx==='auto'&&(lvs==='1'||(lvs.indexOf('0')!==0&&slowHint)));if(lite)de.classList.add('lite');else if(gfx==='med'||(gfx==='auto'&&lvs.indexOf('0')!==0&&midHint))de.classList.add('gfx-med')}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Manna</title><meta name="description" content="Manna is a free food, calorie and workout tracker with personalized targets and a daily Bible verse."><link rel="canonical" href="https://themannaapp.vercel.app/">
-<link rel="manifest" href="manifest.webmanifest?v=300">
+<link rel="manifest" href="manifest.webmanifest?v=301">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Manna">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="favicon.ico?v=300" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=300"><link rel="icon" type="image/png" sizes="32x32" href="icons/manna-icon-32.png?v=300"><link rel="icon" type="image/png" sizes="192x192" href="icons/manna-icon-192.png?v=300"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=300"><link rel="mask-icon" href="safari-pinned-tab.svg?v=300" color="#52101A"><meta property="og:type" content="website"><meta property="og:title" content="Manna"><meta property="og:description" content="Track food and workouts with personalized targets and a daily Bible verse."><meta property="og:url" content="https://themannaapp.vercel.app/"><meta property="og:image" content="https://themannaapp.vercel.app/img/og-image.png?v=300"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Manna: faith, fitness and food"><meta name="twitter:card" content="summary_large_image"><style>@layer old{[hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="favicon.ico?v=301" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=301"><link rel="icon" type="image/png" sizes="32x32" href="icons/manna-icon-32.png?v=301"><link rel="icon" type="image/png" sizes="192x192" href="icons/manna-icon-192.png?v=301"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=301"><link rel="mask-icon" href="safari-pinned-tab.svg?v=301" color="#52101A"><meta property="og:type" content="website"><meta property="og:title" content="Manna"><meta property="og:description" content="Track food and workouts with personalized targets and a daily Bible verse."><meta property="og:url" content="https://themannaapp.vercel.app/"><meta property="og:image" content="https://themannaapp.vercel.app/img/og-image.png?v=301"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Manna: faith, fitness and food"><meta name="twitter:card" content="summary_large_image"><style>@layer old{[hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}
 }</style><style id="ui">/* Manna 2: the one design system. Everything older sits in @layer old, so plain rules here win.
    World: morning bread. Paper-white page, crust-brown ink, one wheat accent. The scene on Home is the bright thing.
    Serif is only ever Scripture. Lists and hairlines, not boxes in boxes. */
@@ -1531,7 +1531,7 @@ html:is([data-vtheme=ink],[data-vtheme=fitness],[data-vtheme=veil]):root{--glk:r
   html.tabs-compact:not(.rm) .tabs.tabs{transform:translateY(4px) scale(.95)}
   html.tabs-compact:not(.rm) .tabs a[aria-current=page]:not(#_) span{display:none}
   html.tabs-compact:not(.rm) .tabs a[aria-current=page]:not(#_){flex:1 1 0;padding:0}
-  main{padding-bottom:calc(var(--pill-gap) + var(--pill) + 32px)}
+  main{padding-bottom:calc(var(--pill-gap) + var(--pill) + 48px)}
   html{scroll-padding-bottom:calc(var(--pill-gap) + var(--pill) + 16px)}
   body:not(.modal-open,.fitmode) .toasts{bottom:calc(var(--pill-gap) + var(--pill) + 10px)}
   #thpv{bottom:calc(var(--pill-gap) + var(--pill) + 10px)}
@@ -7401,7 +7401,8 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
-{v:300,name:'1.1.73',d:'Dec 26, 2026',t:'The look you know, tidied up',s:['Home is back to the verse card and the day score with its sun, and what to do next sits right under them.','Color cards, tiles, stickers and tinted buttons are back on every page, now lined up the same way.','Food shows a calorie ring again, with a color each for protein, carbs and fat.','Tap Edit in a workout and say what is not working. Manna changes the rest and keeps the sets you logged.','The rest timer and the 3, 2, 1 are back to how they were.','Pages slide in from the side their tab is on.','Type “salmon 200 g” without a connection and the amount counts.','No connection or AI credits? Edit still has free built-in swaps.','Faith works well on a phone held sideways, and you can pick verses with a keyboard.','Pinch to zoom works when you want bigger text.','Syncing between your devices uses less data.']},
+{v:301,name:'1.1.74',d:'Dec 26, 2026',t:'The look you know, tidied up',s:['Home is back to the verse card and the day score with its sun, and what to do next sits right under them.','Color cards, tiles, stickers and tinted buttons are back on every page, now lined up the same way.','Food shows a calorie ring again, with a color each for protein, carbs and fat.','Tap Edit in a workout and say what is not working. Manna changes the rest and keeps the sets you logged.','The rest timer and the 3, 2, 1 are back to how they were.','Pages slide in from the side their tab is on.','Type “salmon 200 g” without a connection and the amount counts.','No connection or AI credits? Edit still has free built-in swaps.','Faith works well on a phone held sideways, and you can pick verses with a keyboard.','Pinch to zoom works when you want bigger text.','Syncing between your devices uses less data.']},
+{v:300,name:'1.1.73',d:'Dec 26, 2026',t:'Overnight UI refinements',s:['On a phone held sideways, the five Faith buttons now stay on one row, and even the longest verse fits inside its card.','The version line at the bottom of Settings now sits clear of the bottom bar when you scroll back up.','Short links such as Share, Edit and Diary are easier to tap, and messages move to the top of the screen while a pop-up is open so they never cover its buttons.','Small touches across the app: headings break more evenly, long pop-ups scroll more quietly, and buttons, tabs, links and text boxes give clearer feedback when you hover, focus or press them.']},
 {v:299,name:'1.1.72',d:'Dec 26, 2026',t:'The old Manna, tidied up',s:['The bottom bar floats again: a glass pill, with the page you are on in color and by name. The top buttons and page tabs are glass too.','The classic font is back everywhere, and the Hoop Havoc font is gone.','Faith is a verse card over the wheat field again, with Manna in the corner. The Bible reads in its old book type, and topics have their pictures back.','Workouts are cards again, with the type, minutes and level at a glance.','A workout runs on a dark screen again: big numbers, a ring that fills as you log sets, and controls when you swipe right.','A better countdown. Rest empties a big ring, turns yellow then red, beeps for the last 3 seconds, and says Go. Take 15 seconds off, add 15, or hide it while you type.','Prefer it solid? Turn off Glass in Settings, Look.']},
 {v:297,name:'1.1.71',d:'Dec 26, 2026',t:'Manna, rebuilt',s:['Every screen is new, with the same features and everything you saved.','Home opens on the day\'s verse over a wheat field. The sun climbs as you eat, move and read.','Every theme has its own sky and field.','Eat starts with one box: type what you ate, or use your voice, a photo or a barcode.','Drink is a glass that fills as you add water.','The workout screen has bigger numbers and buttons, so it is easier to use mid-set.','Setup is 10 short screens, and the tour is 10 cards.','Removing or changing a food on an earlier day now updates that day.','Your data download now includes your Home checklist.']},
  {v:296,name:'1.1.70',d:'Dec 25, 2026',t:'A brighter, simpler Manna',s:['Day score is new: the sun climbs an arc, and Eat, Move, Read and Water each have a button right there.','Home is shorter. The floating water card is gone, and the cards you may still want are in Settings, Look.','Drink shows one big number and a bar in place of the bottle.','Fitness, Fuel, Stats, History and Settings each open with one bright card.','Pro cards are calmer, and error messages say what went wrong and what to do.']},
@@ -7876,7 +7877,7 @@ function onbInput(e){
     if(t===o||(t.closest&&t.closest('#onb-body'))){e.preventDefault();ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='300',APPNAME='1.1.73';
+var heroLast='',APPV='301',APPNAME='1.1.74';
 /* APPV is the build number (used for update checks). APPNAME is the version people see. Builds 222 and older were the beta. */
 function vName(n){n=+n;if(String(n)===String(APPV))return APPNAME;for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].v===n&&CHANGES[i].name)return CHANGES[i].name;return n&&n<=222?'Beta '+n:String(n)}
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'||id==='veil'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
@@ -8680,7 +8681,7 @@ var A2BR={safari:'Safari',chrome:'Chrome',firefox:'Firefox',edge:'Edge'};
 /* small drawings of the screens people will see */
 var A2SHARE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10.5H6.5A1.5 1.5 0 0 0 5 12v7.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V12a1.5 1.5 0 0 0-1.5-1.5H16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
 var A2PLUS='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8.5v7M8.5 12h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
-var A2ICON='<span class="a2app"><img src="icons/manna-icon-180.png?v=300" alt=""></span>';
+var A2ICON='<span class="a2app"><img src="icons/manna-icon-180.png?v=301" alt=""></span>';
 function a2Steps(E){
   var br=E.br,bn=A2BR[br]||'Safari',top=E.ipad||br==='chrome'||br==='edge',S2=[];
   S2.push({t:'Get the Manna app',h:'<div class="a2home"><div class="a2grid">'+'<i></i><i></i><i></i>'+A2ICON+'<i></i><i></i><i></i><i></i></div></div>',
@@ -18966,6 +18967,43 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .v39lock
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .v39lock-i{background:var(--sun);color:var(--k)}
 
 }</style>
+<style id="ui-overnight">
+/* Overnight UI refinements: small, cheap polish that sits on top of the design system. */
+html{-webkit-tap-highlight-color:transparent}
+:is(a,button,summary,label.check,[role=button]){touch-action:manipulation}
+
+/* short word links keep a full 44px tap zone */
+.seelink:not(#_){display:inline-flex;align-items:center;justify-content:center;min-width:44px}
+
+/* messages move to the top while a pop-up is open, so they never cover its buttons */
+@media (max-width:899px){body:has(.modal:not([hidden])) .toasts{top:calc(env(safe-area-inset-top,0px) + 10px);bottom:auto}}
+
+/* long pop-ups: contained scroll, quiet thin scrollbar */
+:is(.modal>.card,.modal .mcard,.sheet){overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 26%,transparent) transparent}
+
+/* headings break evenly, body copy avoids orphans */
+main :is(h1,h2,h3),:is(.modal,.sheet) :is(h2,h3,h4),.vs-empty b{text-wrap:balance}
+:is(.modal,.sheet) p{text-wrap:pretty}
+
+/* disabled controls do not pretend to be pressable */
+:is(main,.modal,.sheet) :is(.btn,.chip):disabled{pointer-events:none;box-shadow:none}
+
+/* inputs: themed caret and a soft border fade */
+:is(main,.modal,.sheet,#land) :is(input,select,textarea){caret-color:var(--accent)}
+html:not(.rm) :is(main,.modal,.sheet,#land) :is(input,select,textarea){transition:border-color .15s ease,background-color .15s ease}
+
+/* keyboard focus on the bottom pill stays inside it */
+#tabs.tabs a:focus-visible{outline-offset:-3px}
+
+@media (hover:hover){
+  .seelink:hover{text-decoration-thickness:2px}
+  .modal .mx:not(#_):hover{background:color-mix(in srgb,var(--ink) 14%,var(--gl-on))}
+  html:not(#_):not(#_):not(#_):not(#_) :is(#subnav a:not([aria-current=page]),.sctabs :is(a,button):not([aria-selected=true])):hover{color:var(--ink)}
+  #tabs.tabs a:not(#_):not([aria-current=page]):hover{color:var(--ink)}
+  #v-scripture :is(.vs-btn,.vs-next):hover{opacity:.72}
+}
+html:not(.rm) .modal .mx:active{transform:scale(.94)}
+</style>
 <script id="v1170js">
 /* 1.1.70: the section name on phones, in the corner beside the round buttons */
 (function(){var G={workouts:'Fitness',schedule:'Fitness',history:'Fitness',stats:'Fitness',eat:'Fuel',drink:'Fuel',meals:'Fuel',foods:'Fuel',scripture:'Faith'};
