@@ -17624,7 +17624,7 @@ html[data-vtheme="veil"] body:not(#_) main a:not(.btn):not(.thbtn){color:#5FD6C4
 --ou:cubic-bezier(.22,1,.36,1);--io:cubic-bezier(.6,0,.2,1);--soft:cubic-bezier(.35,.1,.2,1);--up:cubic-bezier(.16,.8,.24,1);--ba:cubic-bezier(.3,1.5,.5,1);--fall:cubic-bezier(.45,0,.9,.65);--lift:cubic-bezier(.5,-.18,.2,1.12);--brush:cubic-bezier(.5,.05,.25,1);--arc:cubic-bezier(.25,.6,.3,1)}
 #prointro.out{transition:opacity .45s ease,transform .45s ease,visibility .45s;opacity:0;visibility:hidden;transform:scale(1.06);pointer-events:none}
 .pi-stage{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:1.1rem;text-align:center;transform:translateY(-3vh)}
-.pi-hero{position:relative;margin-bottom:1.25rem;width:clamp(84px,min(30vw,26vh),148px);aspect-ratio:1;display:grid;place-items:center}
+.pi-hero{position:relative;margin-bottom:1.55rem;width:clamp(84px,min(30vw,26vh),148px);aspect-ratio:1;display:grid;place-items:center}
 .pi-logo{position:relative;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 5px 7px rgba(0,0,0,.22))}
 .pi-word .mpro{font-size:clamp(2.1rem,9vw,2.9rem)}
 .pi-word .mpro-i{display:none}
@@ -17633,7 +17633,7 @@ html[data-vtheme="veil"] body:not(#_) main a:not(.btn):not(.thbtn){color:#5FD6C4
 .pi-g{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 .28em}
 .pi-g .pw{display:inline-block}
 .pi-ti{width:1.05em;height:1.05em;margin-right:.1em;color:var(--accent);flex:none}
-.pi-sub{display:block;margin-top:.45rem;color:var(--muted,currentColor);font:500 .92rem/1.35 var(--f-body,system-ui)}
+.pi-sub{display:block;margin-top:.45rem;color:color-mix(in srgb,var(--muted) 72%,var(--ink));font:500 .92rem/1.35 var(--f-body,system-ui)}
 #prointro .po{position:absolute;inset:0;z-index:-1;pointer-events:none}
 #prointro .po.fr{z-index:1}
 #prointro .po *{pointer-events:none}
@@ -17676,7 +17676,7 @@ html[data-vtheme="veil"] body:not(#_) main a:not(.btn):not(.thbtn){color:#5FD6C4
 .pv-seam{position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:#FFE7D2;opacity:0;transform-origin:50% 0}
 @media (min-width:700px){.pi-hero{margin-bottom:2.6rem}}
 @media (min-aspect-ratio:1/1){.pv-night{background-position:center 34%}.pi-counsel .po .wd{margin-top:-60%}}
-@media (orientation:landscape) and (max-height:500px){.pi-stage{display:grid;grid-template-columns:auto auto;gap:.5rem 176px;justify-items:start;text-align:left;transform:translateY(-12vh)}.pi-hero{width:21vh;margin:0;grid-row:1/3}.pi-word{align-self:end}.pi-g{justify-content:flex-start}.po .pa.wd{width:200vw;margin-left:-100vw}.pi-devotion .pa.wd,.pi-devotion .pa.cb{margin-top:-62%}}
+@media (orientation:landscape) and (max-height:500px){.pi-stage{display:grid;grid-template-columns:auto auto;gap:.5rem 176px;justify-items:start;text-align:left;transform:translateY(-12vh)}.pi-hero{width:21vh;margin:0;grid-row:1/3}.pi-word{align-self:end}.pi-g{justify-content:flex-start}.po .pa.wd{width:200vw;margin-left:-100vw}.pi-devotion .pa.wd,.pi-devotion .pa.cb{margin-top:-62%}.pi-sky .pi-stage{column-gap:212px}}
 @media (prefers-reduced-motion:no-preference){
 #prointro:not(.pi-calm) .k{animation:po var(--t) var(--e,var(--ou)) var(--d) both}
 #prointro:not(.pi-calm) .k.dr{animation-name:poDraw}
@@ -17686,7 +17686,7 @@ html[data-vtheme="veil"] body:not(#_) main a:not(.btn):not(.thbtn){color:#5FD6C4
 #prointro:not(.pi-calm) .k.gust{animation:po var(--t) var(--e,var(--ou)) var(--d) both,poGust 1.4s ease-in-out var(--d2) both}
 #prointro:not(.pi-calm) .k.turn{animation:po var(--t) var(--e,var(--ou)) var(--d) both,poTurn 3s linear both}
 #prointro:not(.pi-calm) .k.br{animation:po var(--t) var(--e,var(--ou)) var(--d) both,poBr .9s ease-in-out calc(var(--d) + var(--t)) infinite alternate}
-#prointro:not(.pi-calm) .k.tw{animation:po var(--t) var(--e,var(--ou)) var(--d) both,poTw .8s ease-in-out calc(var(--d) + var(--t)) infinite alternate}
+#prointro:not(.pi-calm) .k.tw{animation:po var(--t) var(--e,var(--ou)) var(--d) both,poTw calc(.35s + var(--d)*.5) ease-in-out calc(var(--d) + var(--t)) infinite alternate}
 #prointro:not(.pi-calm) .k.fl{animation:po var(--t) var(--e,var(--ou)) var(--d) both,poArc var(--t) ease-in-out var(--d) both;--h:-26px}
 #prointro:not(.pi-calm) .k.glim{animation:po var(--t) var(--e,var(--ou)) var(--d) both,poGlim .9s ease-in-out calc(var(--d) + var(--t)) infinite alternate}
 #prointro:not(.pi-calm) .k.lick{animation:po var(--t) var(--e,var(--ou)) var(--d) both,poLick .42s ease-in-out calc(var(--d) + .3s) infinite alternate}
@@ -17723,7 +17723,7 @@ html[data-vtheme="veil"] body:not(#_) main a:not(.btn):not(.thbtn){color:#5FD6C4
 @keyframes poGust{0%,100%{rotate:0deg}35%{rotate:7deg}65%{rotate:-2.5deg}85%{rotate:1deg}}
 @keyframes poTurn{to{rotate:7deg}}
 @keyframes poBr{to{scale:1.05}}
-@keyframes poTw{to{opacity:.45;scale:.82}}
+@keyframes poTw{to{opacity:.55;scale:.82}}
 @keyframes poGlim{to{scale:var(--g) 1}}
 @keyframes poLick{from{scale:1 1;rotate:-1.2deg}to{scale:.95 1.06;rotate:1.2deg}}
 @keyframes poLeap{0%,100%{scale:1}30%{scale:.94 1.17}62%{scale:1.03 .96}}
