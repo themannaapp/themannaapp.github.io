@@ -353,6 +353,7 @@ H #v-scripture.sc-day .sc-scene::before{width:124px;height:124px;right:12px}
   .dw-l{position:relative;display:flex;flex-direction:column;gap:2px}
   H #drawer .dw-l>:is(a,button){position:relative;display:flex;align-items:center;gap:14px;box-sizing:border-box;width:100%;min-height:48px;margin:0;padding:4px 14px;border:0;border-radius:16px;background:none;color:rgba(255,255,255,.88);font:500 1.0625rem/1.2 var(--f-body);text-align:left;text-decoration:none;cursor:pointer;touch-action:pan-y pinch-zoom}
   #drawer .dw-l>*{scroll-margin:16px}
+  H body.nofaith #drawer [data-tab=scripture],H body.nofood #drawer [data-tab=eat],H body.nofit #drawer [data-tab=workouts]{display:none}
   H #drawer .dw-l>.dw-2{margin-top:14px}
   H #drawer .dw-l>[aria-current=page]{color:var(--x50b);font-weight:600}
   H #drawer .dw-l>:is(a,button):focus-visible{outline:2px solid #fff;outline-offset:-2px}

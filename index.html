@@ -2262,6 +2262,7 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scriptur
   .dw-l{position:relative;display:flex;flex-direction:column;gap:2px}
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #drawer .dw-l>:is(a,button){position:relative;display:flex;align-items:center;gap:14px;box-sizing:border-box;width:100%;min-height:48px;margin:0;padding:4px 14px;border:0;border-radius:16px;background:none;color:rgba(255,255,255,.88);font:500 1.0625rem/1.2 var(--f-body);text-align:left;text-decoration:none;cursor:pointer;touch-action:pan-y pinch-zoom}
   #drawer .dw-l>*{scroll-margin:16px}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.nofaith #drawer [data-tab=scripture],html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.nofood #drawer [data-tab=eat],html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.nofit #drawer [data-tab=workouts]{display:none}
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #drawer .dw-l>.dw-2{margin-top:14px}
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #drawer .dw-l>[aria-current=page]{color:var(--x50b);font-weight:600}
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #drawer .dw-l>:is(a,button):focus-visible{outline:2px solid #fff;outline-offset:-2px}
@@ -4650,9 +4651,9 @@ input::placeholder,textarea::placeholder{color:color-mix(in srgb,var(--muted) 85
 }</style>
 <style id="emore-style">@layer old{#e-more .msec{border-top:1px solid var(--line);padding:.15rem 0}#e-more .msec:first-of-type{border-top:0}#e-more summary{display:flex;align-items:center;gap:.6rem;padding:.7rem .1rem;cursor:pointer;font-weight:600;list-style:none}#e-more summary::-webkit-details-marker{display:none}#e-more summary::after{content:"›";margin-left:auto;font-size:1.3rem;opacity:.5;transition:transform .2s}#e-more details[open]>summary::after{transform:rotate(90deg)}#e-more .msi{width:1.6rem;text-align:center}#e-more .msb{padding:0 0 .8rem}
 }</style>
-<style id="focus-style">@layer old{.nofit #drawer [data-tab=workouts],.nofit #nav [data-group=train],.nofit #v-today>[data-w=streak],.nofit #v-today>[data-w=plan],
-.nofood #drawer [data-tab=eat],.nofood #nav [data-group=fuel],.nofood #v-today>[data-w=macros],
-.nofaith #drawer [data-tab=scripture],.nofaith #nav [data-group=faith],.nofaith #v-today>[data-w=strip]{display:none}
+<style id="focus-style">@layer old{.nofit #nav [data-group=train],.nofit #v-today>[data-w=streak],.nofit #v-today>[data-w=plan],
+.nofood #nav [data-group=fuel],.nofood #v-today>[data-w=macros],
+.nofaith #nav [data-group=faith],.nofaith #v-today>[data-w=strip]{display:none}
 
 .fchip[aria-pressed=false]{opacity:.5;text-decoration:line-through}.fchip .fpst{margin-left:.35rem;font-size:.8em;padding:.05rem .45rem;border-radius:999px;background:color-mix(in srgb,currentColor 14%,transparent);text-decoration:none;display:inline-block}html body .fpset small{display:block}.fchip.fixed{cursor:default}.fchip .fxlock{opacity:.7;font-size:.85em}
 }</style>
@@ -7964,7 +7965,7 @@ function tourCard(r){var c=$('#tour-card');tourTail(null);c.style.top=Math.max(1
 (function(){var t=document.getElementById('tour');if(!t)return;
   t.addEventListener('click',function(e){var b=e.target.closest('[data-tour]');if(!b){e.preventDefault();e.stopPropagation();
       /* the ringed button: the overlay takes the tap and moves on, which opens the menu or the page */
-      var st=TS.L[TS.i],hl=$('#tour-hl'),r=hl.getBoundingClientRect();if(!TS.on||!st.gate||hl.classList.contains('away')||e.target.closest('#tour-card'))return;
+      var st=TS.L[TS.i],hl=$('#tour-hl'),el=st.gate&&$(st.sel);if(!TS.on||!el||e.target.closest('#tour-card'))return;var r=el.getBoundingClientRect();
       if(e.clientX>r.left-6&&e.clientX<r.right+6&&e.clientY>r.top-6&&e.clientY<r.bottom+6){TS.i++;tourShow();try{sfxTap()}catch(x){}}else{hl.classList.remove('nudge');void hl.offsetWidth;hl.classList.add('nudge')}return}var a=b.dataset.tour;
     if(a==='exit')tourEnd();else if(a==='back'){if(TS.i>0){TS.i--;tourShow()}}else if(TS.i>=TS.L.length-1)tourEnd(true);else{TS.i++;tourShow()}try{sfxTap()}catch(e){}});
   document.addEventListener('keydown',function(e){if(TS.on&&e.key==='Escape')tourEnd()});
