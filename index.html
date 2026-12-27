@@ -1818,7 +1818,9 @@ html:is(.noglass,.lite,.hc) .wr{-webkit-backdrop-filter:none;backdrop-filter:non
 .fd-glass svg>path[fill="#fff"]{fill:color-mix(in srgb,var(--ink) 6%,transparent)}.fd-glass .go.go{stroke:var(--ink);stroke-width:5}.fd-glass .gl{stroke-opacity:.7}
 .fi-mu{margin-inline:auto}
 /* the four levels sit on one line from 360px up */
-@media (min-width:360px) and (max-width:599px){#w-wiz .wlvf{gap:6px}#w-wiz .wlvf .chip{flex:1 0 auto;justify-content:center;padding-inline:8px;font-size:var(--t14)}}
+@media (min-width:360px) and (max-width:599px){html #w-wiz .wlvf:not(#_){gap:5px}html #w-wiz .wlvf .chip:not(#_):not(#_):not(#_){flex:1 1 auto;justify-content:center;min-width:44px;margin:0;padding-inline:3px;font-size:var(--t14)}}
+/* a schedule's name and the day both show in full; Add sits under them */
+@media (max-width:479px){.fi-asf{grid-template-columns:1fr 1fr}.fi-asf .btn{grid-column:1/-1}}
 </style>
 <!-- end ui-glass -->
 <style id="tokens-style">@layer old{
