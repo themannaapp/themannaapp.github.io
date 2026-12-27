@@ -232,3 +232,60 @@ H #v-friends .x41act{margin-top:10px;padding:14px 16px 8px;border:0;border-radiu
 H #v-friends .x41act .av{background:var(--sun);color:var(--k)}
 @media (max-width:899px){H #x40-ftabs:not([hidden]){margin-inline:0;padding:3px}H #x40-ftabs .sctab{padding:0 5px;font-size:.875rem;letter-spacing:-.01em}H #x40-ftabs .sctab[aria-selected=true]{padding:0 11px}}
 @media (max-width:374px){H #x40-ftabs .sctab{padding:0 3px;font-size:.75rem}H #x40-ftabs .sctab[aria-selected=true]{padding:0 8px}}
+
+/* ==== The dove takes the toast's place. handover/dove/run.js fills --dv-*; the toast drawings stay in the files ==== */
+html:root{--s-loaf:var(--dv-hi)!important;--x50-loaf:var(--dv-hi)!important;--s-lift:var(--dv-lift)!important;--x50-lift:var(--dv-lift)!important;--s-cook:var(--dv-cook)!important;--x50-cook:var(--dv-cook)!important}
+H #v-today .hero::after{right:8px;bottom:2px;width:112px;height:112px}
+H #v-today.ds-done .hero::after{background-image:var(--dv-joy)}
+H section.view>#e-quick>h3::after{background-image:var(--dv-eat)}
+H .fi-fin .fi-lift{background-image:var(--dv-joy)}
+H #v-scripture.sc-day .sc-scene::before{background-image:var(--dv-read)}
+H .fr-scene{background:var(--dv-duo) 50% calc(100% - 8px)/220px auto no-repeat,var(--s-scene) 50% 100%/630px 84px no-repeat,var(--sky)}
+H .fd-dove{flex:none;width:clamp(124px,37vw,168px);aspect-ratio:1;margin:-6px 0 -4px -10px;background:var(--dv-drink) center/contain no-repeat}
+.wr-dv{grid-area:1/1;display:block;width:92px;height:92px;margin:-6px 0 -8px;background:var(--dv-rest) center/contain no-repeat}
+.wr-dv.up{background-image:var(--dv-rep);opacity:0}.wr-c .wr-h{grid-row:2}
+html:not(.rm,.lite) .wr-dv.up{animation:dvOut .8s linear both}html:not(.rm,.lite) .wr-dv:not(.up){animation:dvIn .8s linear both}
+@keyframes dvOut{0%,86%{opacity:1}100%{opacity:0}}@keyframes dvIn{0%,86%{opacity:0}100%{opacity:1}}
+.dv-pop{position:absolute;z-index:3;left:50%;width:88px;height:88px;margin-left:-44px;background:var(--dv-rep) center/contain no-repeat;pointer-events:none;animation:dvPop .9s ease-out both}
+@keyframes dvPop{0%{opacity:0;transform:scale(.9)}10%,82%{opacity:1;transform:none}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.dv-pop{display:none}.wr-dv.up{display:none}html .wr-dv:not(.up){animation:none!important}}
+@media (max-height:500px) and (orientation:landscape){.wr-dv{display:none}.wr-c .wr-h{grid-row:auto}}
+
+/* ==== Workouts, the 1.1.70 way ==== */
+H main #w-streak.card{margin:14px 0 12px;padding:18px 18px 16px;border-radius:var(--card-r)}
+H #w-streak .stk-fl{width:128px;height:122px;margin:-8px 0 -4px -12px}H #w-streak .stk-fl.zz{background-image:var(--dv-rest)}
+H #w-streak .stk-top>div:last-child{min-width:0;flex:1}
+H #w-streak .stk-n{flex-wrap:wrap;gap:0 8px}H #w-streak .stk-n b{font:700 3.25rem/1 var(--f-body);letter-spacing:-.04em}H #w-streak .stk-n span{font:600 1rem/1.3 var(--f-body)}
+H #w-streak .stk-wk{margin-top:14px}H #w-streak .stk-d{font-size:.8125rem}H #w-streak .stk-d.today i{box-shadow:inset 0 0 0 2.5px var(--k)}
+H main #v-workouts #w-due{margin:0 0 12px;background:var(--sky)}
+H main #v-workouts #w-sug{--ink:inherit;--muted:inherit;--fill:inherit;--fill2:inherit;--hair:inherit;--accent:inherit;--accent-ink:inherit;--go:inherit;--go-ink:inherit;--bar:inherit;--tint:inherit;--sky-ink:inherit;margin:12px 0 0;padding:18px;border-radius:var(--card-r);background:var(--pane);color:inherit}
+H #v-workouts #w-sug::before,H #v-workouts #w-sug .fi-lift{display:none}
+H #v-workouts #w-sug h3{font-size:1.3125rem;max-width:none}H #v-workouts #w-sug .fi-dl .linkbtn{color:var(--ink)}H #v-workouts #w-sug .btn:not(.primary){color:var(--ink)}
+H #v-workouts .wrec{gap:0;margin-top:14px}H #v-workouts .wrec .wdone{display:flex;justify-content:space-between;gap:12px;padding:0 4px;font:500 var(--t14)/1.4 var(--f-body)}H #v-workouts .wdone b{font-weight:600;color:var(--ink)}H #v-workouts .wdone span{font-variant-numeric:tabular-nums}
+.fi-none{display:grid;justify-items:start;gap:12px}.fi-none>i{display:none}.fi-none .row{gap:8px}
+H main :is(#w-types,#w-sports){grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+H main :is(#w-types,#w-sports) .chip{min-width:0;min-height:88px;padding:10px 6px;gap:7px;border-radius:18px;font:600 var(--t14)/1.2 var(--f-body)}H main :is(#w-types,#w-sports) .chip svg{width:28px;height:28px;flex:none}
+@media (min-width:900px){H main :is(#w-types,#w-sports){grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}}
+/* one workout: name, facts, buttons, then the rest */
+H #w-detail .fi-dt{gap:6px}H #w-detail .fi-fa{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+H #w-detail .fi-fa .wk-l{display:inline-flex;align-items:center;padding:5px 12px;border-radius:99px;font:600 .8125rem/1.3 var(--f-body);font-style:normal;color:var(--ink);--lc:#3DBA6F;background:color-mix(in srgb,var(--lc) 30%,var(--pane))}
+H #w-detail .fi-fa .wk-l[data-l="2"]{--lc:#F0AE1C}H #w-detail .fi-fa .wk-l[data-l="3"]{--lc:#F0705C}
+H #w-detail .fi-eq .fx{display:flex;flex-wrap:wrap;gap:6px}H #w-detail .fi-eq .fx>span{white-space:normal;overflow-wrap:anywhere}
+H main #w-detail .fi-go .primary{max-width:none}
+.fi-sec{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:8px}H main .fi-sec .btn{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:48px;padding:0 8px;font-size:.9375rem;white-space:nowrap}.fi-sec svg{flex:none;width:20px;height:20px}
+@media (max-width:359px){.fi-sec{grid-template-columns:1fr 1fr}.fi-sec>:first-child{grid-column:1/-1}}
+H #w-detail .fi-mu .muchips{gap:6px;margin-top:12px}
+H main #w-streak.card{--muted:var(--k);--fill:color-mix(in srgb,var(--k) 14%,transparent);background:var(--org);color:var(--k)}
+H main #w-streak.card :is(p,b,span,.stk-d,.small,.muted){color:var(--k)}H main #w-streak.card .stk-d i{background:rgba(255,255,255,.42)}H main #w-streak.card .stk-d.on i{background:var(--k);color:var(--org)}
+H main #w-streak.card .linkbtn{display:inline-flex;align-items:center;min-height:44px;margin:8px 0 0;padding:0 16px;border-radius:99px;background:var(--k);color:#fff;font:600 var(--t14)/1.2 var(--f-body);text-decoration:none}
+H main #w-streak.card :focus-visible{outline-color:var(--k)}
+H main :is(#w-types,#w-sports){display:grid}H main :is(#w-types,#w-sports) .chip{width:auto;max-width:none}
+H #w-detail .muchips .mu{padding:5px 12px;border:0;border-radius:99px;background:color-mix(in srgb,var(--bar) 34%,var(--pane));color:var(--ink);font:600 .8125rem/1.3 var(--f-body);letter-spacing:0;text-transform:none}H #w-detail .muchips .mu:not(.m2){background:var(--fill)}
+.fi-sec{grid-template-columns:auto 1fr 1fr}H main .fi-sec .btn{padding:0 12px}
+H #w-detail .fi-dt .wk-m>span{display:inline-flex;align-items:center;gap:7px;font:500 var(--t14)/1.3 var(--f-body);color:var(--muted)}
+H section.view>#e-quick>h3::after{right:0;bottom:4px;width:104px;height:104px}
+/* prepare page: the old white card, numbers centred */
+H .fi-prep>ul{padding:4px 18px;border-radius:var(--card-r);background:var(--pane)}H .fi-prep .fi-pf input:not([type=checkbox]){text-align:center;font-weight:600;font-variant-numeric:tabular-nums}H .fi-prep .fi-pf label:not(.check){text-align:center}
+/* the verse has more air again */
+H #v-today .hero{padding:20px 20px 112px}H #v-today .hero .verse{font-size:1.375rem;line-height:1.34}
+@media (max-width:374px){H #v-today .hero .verse{font-size:1.25rem}}@media (min-width:900px){H #v-today .hero{padding:32px 36px 130px}H #v-today .hero .verse{font-size:1.75rem}H #v-today .hero::after{right:32px;bottom:10px;width:160px;height:160px}}
