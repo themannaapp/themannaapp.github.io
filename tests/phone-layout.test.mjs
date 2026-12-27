@@ -490,3 +490,34 @@ test('a pop-up takes keyboard focus, keeps Tab inside, and gives focus back when
   assert.deepEqual(errs, []);
   await ctx.close();
 });
+
+test('the Faith tab pill stays put on every tap, and the reader header never covers it', { skip }, async () => {
+  for (const calm of [false, true]) {
+    const { ctx, page, errs } = await openPhone(390, 844);
+    await page.evaluate((c) => {
+      localStorage.setItem('manna.gfx.v1', 'high');
+      const de = document.documentElement.classList;
+      de.remove('lite', 'gfx-med');
+      de.toggle('rm', c);
+    }, calm);
+    await go(page, 'scripture');
+    const top = () => page.evaluate(() => Math.round(document.querySelector('#v-scripture .sctabs').getBoundingClientRect().top + scrollY));
+    const start = await top();
+    const tabs = page.locator('#v-scripture .sctabs .sctab');
+    const n = await tabs.count();
+    assert.equal(n, 5);
+    for (let i = 0; i < n * 2; i++) {
+      await tabs.nth(i % n).tap();
+      await sleep(450);
+      assert.equal(await top(), start, `tap ${i + 1}${calm ? ', reduced motion' : ''}: the pill moved`);
+      const hit = await page.evaluate(() => [...document.querySelectorAll('#v-scripture .sctabs .sctab')].filter((b) => {
+        const r = b.getBoundingClientRect();
+        const e = document.elementFromPoint(r.left + r.width / 2, r.bottom - 4);
+        return !(e && b.contains(e));
+      }).map((b) => b.textContent));
+      assert.deepEqual(hit, [], `tap ${i + 1}${calm ? ', reduced motion' : ''}: something covers the pill`);
+    }
+    assert.deepEqual(errs, []);
+    await ctx.close();
+  }
+});

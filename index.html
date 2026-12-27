@@ -1041,7 +1041,7 @@ html:not(.rm) .v11-new .pn-item:nth-child(2){animation:uiIn .2s var(--ease)}
 #fr-body:not([data-x40t])>.card{border-top:0}#x40-ftabs[hidden]{display:none}#x40-ftabs~#fr-body>.card{border-top:1px solid var(--hair)}
 #x40-ftabs~#fr-body>.card{padding:var(--s6) 0}
 #fr-body[data-x40t] > [data-x40s]{display:none}
-#fr-body[data-x40t=feed]>[data-x40s=feed],#fr-body[data-x40t=you]>[data-x40s=you],#fr-body[data-x40t=clubs]>[data-x40s=clubs],#fr-body[data-x40t=chal]>[data-x40s=chal],#fr-body[data-x40t=chat]>[data-x40s=chat],#fr-body[data-x40t=people]>[data-x40s=people]{display:flex}
+#fr-body[data-x40t=feed]>[data-x40s=feed],#fr-body[data-x40t=clubs]>[data-x40s=clubs],#fr-body[data-x40t=chat]>[data-x40s=chat],#fr-body[data-x40t=people]>[data-x40s=people]{display:flex}
 #x40-ftabs~#fr-body>.f1{border-top:0}
 #v-friends #x40-ftabs{margin-inline:-6px}#v-friends #x40-ftabs .sctab{padding-inline:6px}#x40-ftabs .sctab:focus-visible{outline-offset:-3px;border-radius:8px}
 @media (max-width:899px){#v-friends #x40-ftabs{gap:0;justify-content:space-between}#x40-ftabs .sctab{font-size:var(--t14)}}
@@ -2294,12 +2294,17 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main :is(.w
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .fi-nums .fi-r b{overflow-wrap:normal;word-break:normal}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .vh h2{font-size:min(1.875rem,38px)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-stats .fi-wx span{font-size:min(.8125rem,15px)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .fi-cols span{font-size:min(.75rem,14px)}
 @media (min-width:375px) and (max-width:899px) and (min-height:760px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scripture .vslide .vs-q{font-size:min(1.75rem,30px)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scripture .vslide .vs-q.m{font-size:min(1.4375rem,25px)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scripture .vslide .vs-q.l{font-size:min(1.1875rem,21px)}}
-/* unread dots sit over their word, not on the edge of the bar */
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #x40-ftabs .sctab .x42n{top:5px;right:auto;left:50%;margin-left:-3px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #x40-ftabs .sctab[aria-selected=true] .x42n{background:var(--go-ink,#fff)}
+/* Friends: four roomy tabs, the count sits beside its word */
+@media (max-width:899px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #x40-ftabs#x40-ftabs .sctab.sctab{flex:1 1 auto;justify-content:center;gap:6px;padding:0 10px;font-size:min(.9375rem,17px);letter-spacing:0}}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #x40-ftabs .sctab .x42n{position:static;width:auto;min-width:18px;height:18px;padding:0 5px;border-radius:9px;display:grid;place-items:center;font:600 11px/1 var(--f-body);background:var(--go);color:var(--go-ink,#fff)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #x40-ftabs .sctab[aria-selected=true] .x42n{background:var(--bg);color:var(--ink)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .x41more>summary::after{content:"";width:8px;height:8px;margin:0 4px 0 auto;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .x41more[open]>summary::after{transform:rotate(225deg)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .x41more>summary{display:flex;align-items:center;min-height:44px;font-weight:600;cursor:pointer}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .x41more .x41wk:first-child{border-top:0}
+/* Faith: the tab pill stays put, and the reader's header sticks below the status bar without a double gap */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .sctabs{position:relative;top:auto}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scripture .yv-top{top:env(safe-area-inset-top,0px);padding-top:0;border-radius:var(--card-r) var(--card-r) 0 0}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-scripture .vslide .vs-q{text-indent:0;hanging-punctuation:none}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-stats .fi-nums{grid-template-columns:repeat(auto-fit,minmax(min(100%,7.3rem),1fr))}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .wk2-stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,7.2rem),1fr))}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #ai-lvl.seg{flex-wrap:wrap}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .fi-mix>div>b{font-size:min(1rem,18px)}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-friends .tgbox{width:100%;grid-template-columns:minmax(0,1fr)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-friends .tgbox .tgc.tgc{width:100%}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .frc .fra>*{margin-inline:0}
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #ai-lvl.seg>button{flex:1 1 auto}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-dn{font-size:min(1.125rem,19px);width:auto}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-dl{font-size:min(.8125rem,17px)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-l{min-width:0;font-size:min(.9375rem,17px)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-sh{flex-wrap:nowrap}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #ai-lvl.seg>button{flex:1 1 auto}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-d .wk2-dn.wk2-dn{font-size:min(1.125rem,19px);white-space:nowrap;width:auto}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-dl{font-size:min(.8125rem,17px)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-l{min-width:0;font-size:min(.9375rem,15px)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-sh{flex-wrap:nowrap}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .x40t{grid-template-columns:repeat(auto-fit,minmax(min(100%,5.9rem),1fr))}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .x40t dd{flex-wrap:wrap;height:auto}
 </style>
 <!-- end ui-mix -->
@@ -2609,7 +2614,7 @@ html:not(.toon) body :is(main,.modal,.sheet) :is(input,select,textarea):focus{bo
   html body:not(#_) .topl .ambbtn.ambtop.off{color:var(--muted)}
   html body:not(#_) .topl .ambbtn.ambtop[aria-pressed=true]{background:color-mix(in srgb,var(--surface) 88%,transparent)}
   html:not(.toon) body:not(#_) #v-today .mhead{min-height:40px;padding-top:10px;align-items:center}
-  html body:not(#_) :is(.subnav,.sctabs){top:calc(env(safe-area-inset-top,0px) + 62px)}
+  html body:not(#_) .subnav{top:calc(env(safe-area-inset-top,0px) + 62px)}
 }
 @media (max-width:360px){html body:not(#_) .topl{gap:6px}html body:not(#_) .topl :is(.setfab,.ambbtn.ambtop){width:36px;height:36px;min-width:36px;min-height:36px}}
 html.toon body:not(#_) .topl :is(.setfab,.ambbtn.ambtop){border:2px solid var(--edge);background:var(--surface)}
@@ -5174,7 +5179,7 @@ html body :is(.subnav,.sctabs){margin-left:0;margin-right:0;width:100%;max-width
   html:not(.toon) body #v-today .mhead{justify-content:flex-start;margin-top:0;padding:calc(env(safe-area-inset-top,0px)*0 + 4px) .1rem .6rem;min-height:38px;position:relative;z-index:61;pointer-events:none}
   html body main{padding-top:40px}
   html body #v-today{margin-top:-40px}
-  html body :is(.subnav,.sctabs){position:sticky;top:calc(env(safe-area-inset-top,0px) + 48px);z-index:30;margin-top:0;width:100%}
+  html body .subnav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 48px);z-index:30;margin-top:0;width:100%}
   
   html body #v-workouts .wgrid{grid-template-columns:1fr}
 }
@@ -15126,16 +15131,17 @@ function x40chalHtml(){var x=x40st(),ms=x40monthStats(),mk=todayStamp().slice(0,
     if(rows.length>1)h+='<h3>Minutes this week</h3><ol class="x7lb">'+rows.slice(0,10).map(function(r,i){return '<li class="'+(r.me?'me':'')+'"><span>'+(i+1)+'. '+esc(r.nm)+(r.pro?x40tick():'')+'</span><b>'+r.v.toLocaleString('en-US')+' min</b></li>'}).join('')+'</ol>'}
   return h}
 
-/* ---------- 6. The Friends page in tabs, like Strava: Feed, Clubs, Challenges, Messages, People ---------- */
-var X40FT=[['feed','Feed'],['clubs','Groups'],['chal','Challenges'],['chat','Messages'],['people','People']];
+/* ---------- 6. The Friends page in tabs: Feed (You on top), Groups (Challenges inside), Messages, People ---------- */
+var X40FT=[['feed','Feed'],['clubs','Groups'],['chat','Messages'],['people','People']];
 function x40ftabsPaint(){var body=$('#fr-body');if(!body)return;var v=$('#v-friends'),bar=$('#x40-ftabs'),ready=!!(frOn()&&FR&&FR.handle&&!S.frEditName);
   if(!ready){if(bar)bar.hidden=true;body.removeAttribute('data-x40t');return}
   if(!bar){bar=document.createElement('div');bar.id='x40-ftabs';bar.className='sctabs x40ft';bar.setAttribute('role','tablist');bar.setAttribute('aria-label','Friends');body.parentNode.insertBefore(bar,body)}
+  if(S.x40ft==='you')S.x40ft='feed';else if(S.x40ft==='chal')S.x40ft='clubs';
   var t=S.x40ft&&X40FT.some(function(x){return x[0]===S.x40ft})?S.x40ft:'feed',hb=X40FT.map(function(x){return '<button type="button" role="tab" class="sctab" data-act="x40ftab" data-k="'+x[0]+'" aria-selected="'+(x[0]===t)+'">'+x[1]+'</button>'}).join('');
   bar.hidden=false;if(bar.dataset.h!==hb){bar.dataset.h=hb;bar.innerHTML=hb}
   var cc=$('#x40chal');if(!cc){cc=document.createElement('div');cc.id='x40chal';cc.className='card stack';body.appendChild(cc)}else if(cc.parentNode!==body)body.appendChild(cc);var nh=x40chalHtml();if(cc.dataset.h!==nh){cc.dataset.h=nh;cc.innerHTML=nh}
   Array.prototype.forEach.call(body.children,function(c){var h3=c.querySelector('h3'),tx=h3?h3.textContent:'',s='people';
-    if(c.id==='x40feed'||c.classList.contains('x7feed'))s='feed';else if(c.id==='x40chal')s='chal';else if(c.id==='fr-groups'||/Group|Club/.test(tx))s='clubs';else if(/Message|Shared with you|Cheers for you|Chat/.test(tx)||c.classList.contains('dmlist'))s='chat';
+    if(c.id==='x40feed'||c.classList.contains('x7feed'))s='feed';else if(c.id==='x40chal')s='clubs';else if(c.id==='fr-groups'||/Group|Club/.test(tx))s='clubs';else if(/Message|Shared with you|Cheers for you|Chat/.test(tx)||c.classList.contains('dmlist'))s='chat';
     c.setAttribute('data-x40s',s)});
   body.setAttribute('data-x40t',t);var f1=body.querySelector('[data-x40s="'+t+'"]');Array.prototype.forEach.call(body.children,function(c){c.classList.toggle('f1',c===f1)});
   /* friend cards: streak together and the Pro tick */
@@ -15460,7 +15466,7 @@ function x41repaint(force){try{if(!X41.open)return;var m=$('#x7m'),c=$('#x7m-car
 function x41youHtml(){var me=FR.handle,d=FR.data||{friends:[]},nm=me.display||(S.name&&S.name!=='Friend'?S.name:'')||me.username,o=x40st();
   var m30=S.hist.filter(function(h){return h&&!h.sample&&h.ts>Date.now()-30*864e5}).length;
   var h='<div class="x41pro">'+frAv(me.username,nm,myPicGet(),true)+'<div style="min-width:0"><h3 style="margin:0">'+esc(nm)+(isPro()?x40tick():'')+'</h3><p class="small muted" style="margin:.1rem 0 0">@'+esc(me.username)+'</p></div></div>'
-    +'<div class="x41st x41cnt">'+x41stat('Friends',(d.friends||[]).length)+x41stat('Activities',m30+'<small> in 30 days</small>')+x41stat('Streak',plu(x40streak(),'day'))+'</div>'+x41weekHtml(true);
+    +'<div class="x41st x41cnt">'+x41stat('Friends',(d.friends||[]).length)+x41stat('Activities',m30+'<small> in 30 days</small>')+x41stat('Streak',plu(x40streak(),'day'))+'</div><details class="x41more"'+(S.x41mo?' open':'')+'><summary>Your weeks and trophies</summary><div class="stack">'+x41weekHtml(true);
   var ws=weekStart().getTime(),wk=[];for(var i=7;i>=0;i--){var a=x43wk(ws,i),b=x43wk(ws,i-1);wk.push(S.hist.filter(function(x){return x&&!x.sample&&x.ts>=a&&x.ts<b}).reduce(function(s,x){return s+x41min(x)},0))}
   var mx=Math.max.apply(null,wk.concat([60]));
   h+='<section class="x41wk"><div class="row spread"><h4>Last 8 weeks</h4><span class="small muted">'+(wk[7]?x41dur(wk[7]):'0m')+' this week</span></div><ol class="x41bars x41b8">'+wk.map(function(m,i){var dd=new Date(x43wk(ws,7-i));return '<li class="'+(m?'':'z')+(i===7?' now':'')+'" aria-label="'+(i===7?'This week':'Week of '+esc(dd.toLocaleDateString('en-US',{month:'long',day:'numeric'})))+': '+(m?x42long(m):'nothing logged')+'" title="'+esc(dd.toLocaleDateString('en-US',{month:'short',day:'numeric'}))+': '+(m?x41dur(m):'nothing logged')+'"><i style="--h:'+(m?Math.max(8,Math.round(m/mx*100)):6)+'%"></i><span>'+(i===7?'Now':dd.toLocaleDateString('en-US',{month:'numeric',day:'numeric'}))+'</span></li>'}).join('')+'</ol></section>';
@@ -15469,13 +15475,12 @@ function x41youHtml(){var me=FR.handle,d=FR.data||{friends:[]},nm=me.display||(S
   Object.keys(o.chal||{}).forEach(function(mk){(o.chal[mk]||[]).forEach(function(c){var x=X40CH.filter(function(y){return y[0]===c})[0];if(x){var md=new Date(mk+'-15T12:00');tro.push(['🏁',md.toLocaleDateString('en-US',md.getFullYear()===new Date().getFullYear()?{month:'short'}:{month:'short',year:'numeric'}),x[1]])}})});
   if(prs)tro.unshift(['🏆',plu(prs,'record'),'Personal records you\'ve set']);
   h+='<section class="x41wk"><h4>Trophies</h4>'+(tro.length?'<ul class="x41tro">'+tro.slice(0,12).map(function(t){return '<li><span>'+esc(t[2]||t[1])+'</span>'+(t[2]?'<span class="muted">'+esc(t[1])+'</span>':'')+'</li>'}).join('')+'</ul>'+(tro.length>12?'<p class="small muted" style="margin:.3rem 0 0">And '+plu(tro.length-12,'more trophy','more trophies')+'</p>':''):'<p class="muted">Streaks, finished challenges and personal records show up here.</p>')+'</section>';
-  var LA=x41items(d,'me'),L=LA.slice(0,5);h+='<section class="x41wk"><div class="row spread"><h4>Recent activities</h4>'+(LA.length>5?'<button class="seelink" data-act="x41seeall">See all</button>':'')+'</div>'+(L.length?L.map(x41card).join(''):'<p class="small muted" style="margin:0">Your workouts show up here.</p>')+'</section>';
+  h+='</div></details>';
   return h}
-(function(){if(!Array.isArray(X40FT))return;if(!X40FT.some(function(x){return x[0]==='you'}))X40FT.splice(1,0,['you','You'])})();
 (function(){var fp=x40ftabsPaint;x40ftabsPaint=function(){var body=$('#fr-body');
-  try{if(body&&frOn()&&FR&&FR.handle&&!S.frEditName){var c=$('#x41you');if(!c){c=document.createElement('div');c.id='x41you';c.className='card stack x41you';body.appendChild(c)}else if(c.parentNode!==body)body.appendChild(c);
+  try{if(body&&frOn()&&FR&&FR.handle&&!S.frEditName){var c=$('#x41you');if(!c){c=document.createElement('div');c.id='x41you';c.className='card stack x41you'}if(body.firstElementChild!==c)body.insertBefore(c,body.firstChild);
     var nh=x41youHtml();if(c.dataset.h!==nh){c.dataset.h=nh;c.innerHTML=nh}}}catch(e){}
-  var r=fp.apply(this,arguments);var c2=$('#x41you');if(c2)c2.setAttribute('data-x40s','you');return r}})();
+  var r=fp.apply(this,arguments);var c2=$('#x41you');if(c2)c2.setAttribute('data-x40s','feed');return r}})();
 
 /* Sport layout: on by default, works with every theme. Classic brings back the rounder look. */
 function x41look(){try{document.documentElement.classList.toggle('x41sp',S.x41look!=='classic')}catch(e){}}
@@ -15503,6 +15508,7 @@ ACT.x41save=function(b){var id=b.dataset.id,ts=+b.dataset.ts||0,x=S.hist.filter(
 document.addEventListener('keydown',function(e){var t=e.target;if(e.key!=='Enter'||!t||e.isComposing)return;
   if(t.id==='x41-ttl'){e.preventDefault();var c=$('#x41-cap');if(c)c.focus()}else if(t.id==='x41-cap'&&(e.metaKey||e.ctrlKey)){e.preventDefault();var b=$('.x41ed [data-act="x41save"]');if(b)b.click()}});
 document.addEventListener('input',function(e){var t=e.target;if(t&&t.id==='x41-cap'){var n=$('#x41-capn');if(n)n.textContent=t.value.length+' of 160'}});
+document.addEventListener('toggle',function(e){if(e.target.classList&&e.target.classList.contains('x41more'))S.x41mo=e.target.open},true);
 ACT.x41look=function(b){S.x41look=b.dataset.k==='classic'?'classic':'sport';prefSave();x41look()};
 ACT.x41seeall=function(){S.x40ft='feed';S.x41ff='me';prefSave();setTimeout(function(){var f=$('#x40feed');if(f&&f.scrollIntoView)f.scrollIntoView({block:'start'})},60)};
 (function(){['x40kudo','x40cmtsend'].forEach(function(a){var f=ACT[a];if(typeof f!=='function')return;ACT[a]=function(){var r=f.apply(this,arguments);setTimeout(function(){x41repaint(true)},0);return r}})})();
@@ -16408,7 +16414,7 @@ html:not(.toon) body:not(#_) #v-today .hero .verse.q.long{font-size:clamp(1.18re
 html:not(.toon) body:not(#_) #v-today .hero .verse.q.xlong{font-size:clamp(1.08rem,4.5vw,1.22rem);line-height:1.38}
 
 html body:not(#_) #v-today .hero .verse.q{text-indent:-.36em}
-@supports (hanging-punctuation:first){html body:not(#_) #v-today .hero .verse.q{text-indent:0;hanging-punctuation:first allow-end}}
+@supports (hanging-punctuation:first){html body:not(#_) #v-today .hero .verse.q{text-indent:0;hanging-punctuation:none}}
 html body:not(#_) #v-today .hero .verse.ref-only{font-variant-numeric:lining-nums}
 
 html:not(.toon) body:not(#_) #v-today .hero .ref{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem .55rem;margin:.75rem 0 0;font:600 .95rem/1.2 var(--f-ui);opacity:1;color:color-mix(in srgb,var(--ink) 82%,transparent)}
@@ -18304,7 +18310,6 @@ html:not(.toon) body:not(#_) .probuy:not([disabled])::after{content:"";position:
 
 #fr-body[data-x40t="feed"] > [data-x40s]:not([data-x40s="feed"]){display:none}
 #fr-body[data-x40t="clubs"] > [data-x40s]:not([data-x40s="clubs"]){display:none}
-#fr-body[data-x40t="chal"] > [data-x40s]:not([data-x40s="chal"]){display:none}
 #fr-body[data-x40t="chat"] > [data-x40s]:not([data-x40s="chat"]){display:none}
 #fr-body[data-x40t="people"] > [data-x40s]:not([data-x40s="people"]){display:none}
 
@@ -18377,7 +18382,6 @@ html:not(.toon) body:not(#_) .probuy:not([disabled])::after{content:"";position:
 
 }</style>
 <style id="v1140b">@layer old{
-#fr-body[data-x40t="you"] > [data-x40s]:not([data-x40s="you"]){display:none}
 
 
 
