@@ -223,11 +223,7 @@ H #v-friends .x41act .av{background:var(--sun);color:var(--k)}
 
 /* ==== The dove takes the toast's place. handover/dove/run.js fills --dv-*; the toast drawings stay in the files ==== */
 html:root{--s-loaf:var(--dv-hi)!important;--x50-loaf:var(--dv-hi)!important;--s-lift:var(--dv-lift)!important;--x50-lift:var(--dv-lift)!important;--s-cook:var(--dv-cook)!important;--x50-cook:var(--dv-cook)!important}
-H #v-today .hero::after{right:8px;bottom:2px;width:112px;height:112px}
-H #v-today.ds-done .hero::after{background-image:var(--dv-joy)}
-H section.view>#e-quick>h3::after{background-image:var(--dv-eat)}
 H .fi-fin .fi-lift{background-image:var(--dv-joy)}
-H #v-scripture.sc-day .sc-scene::before{background-image:var(--dv-read)}
 H .fr-scene{background:var(--dv-duo) 50% calc(100% - 8px)/220px auto no-repeat,var(--s-scene) 50% 100%/630px 84px no-repeat,var(--sky)}
 H .fd-dove{flex:none;width:clamp(124px,37vw,168px);aspect-ratio:1;margin:-6px 0 -4px -10px;background:var(--dv-drink) center/contain no-repeat}
 .wr-dv{grid-area:1/1;display:block;width:92px;height:92px;margin:-6px 0 -8px;background:var(--dv-rest) center/contain no-repeat}
@@ -271,12 +267,11 @@ H main :is(#w-types,#w-sports){display:grid}H main :is(#w-types,#w-sports) .chip
 H #w-detail .muchips .mu{padding:5px 12px;border:0;border-radius:99px;background:color-mix(in srgb,var(--bar) 34%,var(--pane));color:var(--ink);font:600 .8125rem/1.3 var(--f-body);letter-spacing:0;text-transform:none}H #w-detail .muchips .mu:not(.m2){background:var(--fill)}
 .fi-sec{grid-template-columns:auto 1fr 1fr}H main .fi-sec .btn{padding:0 12px}
 H #w-detail .fi-dt .wk-m>span{display:inline-flex;align-items:center;gap:7px;font:500 var(--t14)/1.3 var(--f-body);color:var(--muted)}
-H section.view>#e-quick>h3::after{right:0;bottom:4px;width:104px;height:104px}
 /* prepare page: the old white card, numbers centred */
 H .fi-prep>ul{padding:4px 18px;border-radius:var(--card-r);background:var(--pane)}H .fi-prep .fi-pf input:not([type=checkbox]){text-align:center;font-weight:600;font-variant-numeric:tabular-nums}H .fi-prep .fi-pf label:not(.check){text-align:center}
 /* the verse has more air again */
 H #v-today .hero{padding:20px 20px 112px}H #v-today .hero .verse{font-size:1.375rem;line-height:1.34}
-@media (max-width:374px){H #v-today .hero .verse{font-size:1.25rem}}@media (min-width:900px){H #v-today .hero{padding:32px 36px 130px}H #v-today .hero .verse{font-size:1.75rem}H #v-today .hero::after{right:32px;bottom:10px;width:160px;height:160px}}
+@media (max-width:374px){H #v-today .hero .verse{font-size:1.25rem}}@media (min-width:900px){H #v-today .hero{padding:32px 36px 130px}H #v-today .hero .verse{font-size:1.75rem}}
 
 /* ==== bars in the small stats, pop-ups included ==== */
 .fd-pc{display:block;height:6px;margin:6px 0 4px;border-radius:99px;background:var(--fill2);overflow:hidden}.fd-pc i{display:block;height:100%;border-radius:99px;background:var(--x50b,var(--bar))}.fd-stats .over .fd-pc i{background:var(--crit)}
@@ -314,7 +309,6 @@ H :is(#subnav a,.sctab){animation:none}H :is(#subnav a,.sctab,.swdot){transition
 @media (max-width:899px) and (prefers-reduced-motion:no-preference){html:not(.rm):not(.lite) .mtoast.mtoast{transform:translate3d(0,12px,0) scale(.97)}html:not(.rm):not(.lite) .mtoast.mtoast.in{transform:none}html:not(.rm):not(.lite) .mtoast.mtoast.out{transform:translate3d(0,8px,0) scale(.98);transition:transform .2s var(--ease),opacity .18s ease-out}}
 @media (prefers-reduced-motion:no-preference){html:not(.rm):not(#_):not(#_):not(#_) :is(.fd-tools button,#w-types .chip,#w-sports .chip,.fi-sec .btn){transition:transform .16s var(--ease)}html:not(.rm):not(#_):not(#_):not(#_) :is(.fd-tools button,#w-types .chip,#w-sports .chip,.fi-sec .btn):active{transform:scale(.97)}}
 html:not(.rm):not(#_):not(#_) :is(main,.modal,#subnav) :is(.fd-main,.rd,.tw-share,.seelink,.linkbtn,.sctab,.swdot):active,html:not(.rm):not(#_):not(#_) #subnav a:active{opacity:.6}
-H #v-scripture.sc-day .sc-scene::before{width:124px;height:124px;right:12px}
 @media (max-width:899px) and (min-height:701px){H #t-score .da-w{width:min(356px,97%)}H #t-score .da-n{bottom:44px}H #t-score .da-n b{font-size:4rem}H #t-score .da-sun{scale:1.35}}
 
 /* ==== the drawer (phones): a dark menu under the page, which slides aside for it. The script is "The drawer" in index.html ==== */
@@ -381,6 +375,79 @@ H #v-scripture.sc-day .sc-scene::before{width:124px;height:124px;right:12px}
 H #tour #tour-hl.gate{outline:2px solid #fff;outline-offset:2px}
 H #tour #tour-hl.gate::after{display:block;border-color:#fff}
 html:is(.rm,.lite)@8 #tour #tour-hl.gate::after{animation:none}
+
+/* ==== Calmer look, the Home scenes and Faith's three backgrounds ==== */
+/* every theme's color blocks, one step quieter: same hue, less strength, a little lighter. Words on them stay 7 to 1 or better */
+html:root[data-vtheme=devotion]:not(#_){--org:#E8ABA7;--sun:#EDCFA8;--sky:#F5E0DE;--pnk:#E1BDCD}
+html:root[data-vtheme=dawn]:not(#_){--org:#ECB192;--sun:#F3DB9E;--sky:#FBE5CA;--pnk:#EEC4BA}
+html:root[data-vtheme=still]:not(#_){--org:#90CAC8;--sun:#C9E8CB;--sky:#D4EEF3;--pnk:#AFCFE8}
+html:root[data-vtheme=garden]:not(#_){--org:#AED195;--sun:#ECDA9D;--sky:#E2F0D0;--pnk:#ECC5B8}
+html:root[data-vtheme=counsel]:not(#_){--org:#ADB9EF;--sun:#D6C7F1;--sky:#E1E5FA;--pnk:#B1DBE3}
+html:root[data-vtheme=harvest]:not(#_){--org:#E9AC8E;--sun:#F3D5A2;--sky:#F9E7D3;--pnk:#E4B9B7}
+html:root[data-vtheme=grace]:not(#_){--org:#EAAEC2;--sun:#F4D5C2;--sky:#FAE6EC;--pnk:#D6BFE7}
+html:root[data-vtheme=vigil]:not(#_){--org:#BDB0EB;--sun:#EDCFE6;--sky:#E6E0FA;--pnk:#B5C7EF}
+html:root[data-vtheme=stone]:not(#_){--org:#B5C2CD;--sun:#E0D5C2;--sky:#E4EAEE;--pnk:#DDBEBA}
+html:root[data-vtheme=olive]:not(#_){--org:#C8CC91;--sun:#ECE1A7;--sky:#F1F1D5;--pnk:#E3C8A8}
+html:root[data-vtheme=sky]:not(#_){--org:#9CC2EB;--sun:#F4DEBA;--sky:#D7E9FA;--pnk:#F4C9BB}
+html:root[data-vtheme=ember]:not(#_){--org:#ECA388;--sun:#F2CB97;--sky:#F8DFCA;--pnk:#E7B5B0}
+html:root[data-vtheme=fitness]:not(#_){--org:#8FDB99;--sun:#D4EEA5;--sky:#D3F5DD;--pnk:#A4DBF3}
+html:root[data-vtheme=paper]:not(#_){--org:#F29B7C;--sun:#F2D28D;--sky:#C6E0F5;--pnk:#F3B6CC;--x50b:#F2D28D}
+html:root[data-vtheme=ink]:not(#_){--org:#EBAE8C;--sun:#F2D28D;--sky:#F0E8D7;--pnk:#E0BDB7;--x50b:#F2D28D}
+html:root[data-vtheme=veil]:not(#_){--org:#E99E96;--sun:#9AD6CB;--sky:#DCE2EA;--pnk:#BBC6D8}
+/* plain line icons where the dove used to stand */
+html{--li-bowl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 11.5h17a8.5 8.5 0 0 1-6 8.1V21h-5v-1.400a8.5 8.5 0 0 1-6-8.100zM9 3.500q-1.500 2 0 4M13 3.500q-1.500 2 0 4'/%3E%3C/svg%3E");--li-bar:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12h1.500M20.500 12H22M8 12h8M5.500 7.500v9M8 5.500v13M16 5.500v13M18.500 7.500v9'/%3E%3C/svg%3E");--li-map:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 4 3.500 6.500v13L9 17l6 3 5.500-2.500v-13L15 7zM9 4v13M15 7v13'/%3E%3C/svg%3E")}
+H section.view>:is(#e-quick,#r-build)>h3{min-height:52px;padding-right:64px}H section.view>:is(#e-quick,#r-build)>h3::before{display:none}
+H section.view>:is(#e-quick,#r-build)>h3::after{right:0;bottom:auto;top:0;width:48px;height:48px;background:currentColor;-webkit-mask:var(--li-bowl) center/contain no-repeat;mask:var(--li-bowl) center/contain no-repeat}
+H #e-quick::after,H .fd-dove,H .fi-due::before,H .fi-due>.fi-lift,H .fi-due .fi-lift{display:none}
+H #w-streak .stk-fl:is(*,.zz){width:76px;height:76px;min-width:76px;margin:0 6px 0 0;border-radius:50%;background:color-mix(in srgb,#fff 38%,transparent);position:relative}
+H #w-streak .stk-fl::after{content:"";position:absolute;inset:17px;background:var(--k);-webkit-mask:var(--li-bar) center/contain no-repeat;mask:var(--li-bar) center/contain no-repeat}
+H #v-settings #gs-set .yr[data-act=tourstart]::before{width:30px;height:30px;margin:5px;background:currentColor;-webkit-mask:var(--li-map) center/contain no-repeat;mask:var(--li-map) center/contain no-repeat}
+#land,#onb,#wel,.mscene{--s-loaf:none!important;--s-lift:var(--s-dumb)!important}
+/* the hills stay on Home and in Faith only */
+H #t-score .da-f{display:none}
+H .fr-scene{background:var(--dv-duo) 50% calc(100% - 8px)/220px auto no-repeat,var(--sky)}
+H #v-session .fi-fin>.fi-lift{background:var(--dv-joy) center 14px/158px no-repeat,var(--sky)}
+
+/* Home: a place behind the verse. The sky is painted at once, the drawing comes in on top, the dove stands in it */
+H #v-today .hero{padding:20px 20px calc(min(100%,430px)*.315 + 14px);background:none;color:var(--hk,#1B1712);--sky-ink:var(--hk,#1B1712);isolation:isolate}
+H #v-today .hero::before,H #v-today .hero::after,H #v-today .hero-text::after,H #v-today .hero :is(.ds-dawn,.ds-sun,.heart){display:none}
+.hsc{position:absolute;z-index:0;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;--st:var(--sky);background:linear-gradient(color-mix(in srgb,var(--s1,#C4DDEE) 85%,var(--st)) 30%,color-mix(in srgb,var(--s2,#C4DDEE) 85%,var(--st)) 86%)}
+.hsc.ev{--st:color-mix(in srgb,var(--sky) 34%,#10141F)}
+.hsc-f{position:absolute;right:0;bottom:0;width:min(100%,430px);aspect-ratio:390/260;opacity:0}.hsc-f.in{opacity:1}
+.hsc-f>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.hsc-f>img{position:absolute;display:block;height:auto}.hsc.ev img{filter:brightness(.9)}
+@media (prefers-reduced-motion:no-preference){html:not(.rm,.lite) .hsc-f{transition:opacity .35s ease-out}}
+@media (prefers-reduced-motion:reduce){.hsc .mv{animation:none!important}}html:is(.rm,.lite) .hsc .mv{animation:none!important}
+H #v-today .hero :is(.tw-eye,.verse,.ref,.ref *){color:var(--hk,#1B1712)}
+html:not(.is-pro)@8 #v-today .mh-word{font-size:min(1.625rem,34px)}
+/* Pro: a small word beside the name, no badge */
+H #v-today .mh-word .mh-pro{font-size:min(1.625rem,34px);gap:7px;align-items:baseline}H #v-today .mh-word .mh-pro .mpro-i{align-self:center;filter:none;width:24px;height:24px}H #v-today .mh-word .mpro-p{margin:0;padding:0;background:none;border:0;box-shadow:none;font:600 .9375rem/1 var(--f-body);font-size:min(.9375rem,20px);opacity:.78}H #v-today .mh-word .mpro-p::before,H #v-today .mh-word .mpro-p::after{display:none}
+H #v-today .hero .tw-eye{margin:0 0 8px;font-weight:500}
+H #v-today .hero .verse{font-weight:500;hanging-punctuation:none;text-indent:0}
+H #v-today .hero .ref{margin-top:10px;font-weight:600}
+H #v-today .hero .ref .tw-tr{padding:0;background:none;font-weight:500}
+H #v-today .hero .tw-acts{flex-wrap:wrap;gap:8px;margin-top:14px}
+H #v-today .hero .tw-acts .rd{flex:0 1 auto;min-width:0;padding:6px 20px;border-radius:24px;background:#1F1B16;color:#fff;font-size:min(1rem,24px);line-height:1.2;text-align:center}
+H #v-today .hero.hev .tw-acts .rd{background:#fff;color:#1B1712}
+/* Share: a round button; its word sits in a pill that opens to the side. The room for the widest word is kept free, so nothing beside it moves */
+H #v-today .hero .tw-acts .tw-share{--sw:min(.875rem,22px);position:relative;flex:none;justify-content:center;width:44px;height:44px;padding:0;margin-right:calc(var(--sw)*3.3 + 14px);background:none;color:var(--hk,#1B1712);overflow:visible;font-size:var(--sw)}
+H #v-today .hero .tw-share svg{display:block;position:relative;z-index:1;width:20px;height:20px;margin:0}
+H #v-today .hero .tw-share .sl{position:absolute;left:0;top:0;display:grid;align-items:center;width:calc(100% + var(--sw)*3.3 + 14px);height:44px;padding-left:40px;border-radius:22px;background:#F6F4F0;text-align:left;pointer-events:none;clip-path:inset(0 calc(100% - 44px) 0 0 round 22px)}
+H #v-today .hero.hev .tw-share .sl{background:#5B6488}
+H #v-today .hero .tw-share .sl b{grid-area:1/1;font-weight:600;opacity:0}
+H #v-today .hero .tw-share:not([data-s]) b:nth-child(1),H #v-today .hero .tw-share[data-s="1"] b:nth-child(2),H #v-today .hero .tw-share[data-s="2"] b:nth-child(3){opacity:1}
+H #v-today .hero .tw-share:is(.on,:focus-visible) .sl{clip-path:inset(0 0 0 0 round 22px)}@media (hover:hover){H #v-today .hero .tw-share:hover .sl{clip-path:inset(0 0 0 0 round 22px)}}
+@media (prefers-reduced-motion:no-preference){html:not(.rm):not(.lite) .tw-share .sl{transition:clip-path .26s cubic-bezier(.3,.7,.2,1)}}
+@media (max-width:374px){H #v-today .hero .tw-acts{gap:6px}H #v-today .hero .tw-acts .rd{padding-inline:13px;font-size:min(.9375rem,24px)}H #v-today .hero .tw-acts .tw-share{--sw:min(.8125rem,22px)}}
+@media (min-width:900px){.hsc-f{width:488px}H #v-today .hero{padding:32px 36px 170px}H #v-today .hero .verse{max-width:24em}}
+
+/* Faith: three backgrounds in turn, as in 1.1.70, one on each verse, and the words' color goes with them */
+H .sc-day .sc-scene{background:none}H .sc-day .sc-scene::before,H .sc-day .sc-scene::after{display:none}
+H #v-scripture.sc-day .vslide{--sky-ink:var(--k);--ink:var(--k);--muted:var(--k);color:var(--k);border-radius:inherit;background:var(--s-scene) 50% 100%/max(100%,980px) auto no-repeat,var(--s-cloud) 88% 20px/76px no-repeat,var(--s-cloud) 9% 46px/46px no-repeat,var(--sky)}
+H #v-scripture.sc-day .vslide:nth-child(3n+2){background:var(--s-book) right 24px bottom 88px/92px no-repeat,color-mix(in srgb,var(--pnk) 64%,#FFF6EA)}
+H #v-scripture.sc-day .vslide:nth-child(3n){background:var(--s-sun) right 22px bottom 86px/88px no-repeat,color-mix(in srgb,var(--sun) 64%,#FFF6EA)}
+/* no room to spare: the color alone, so nothing sits behind the words */
+@media (max-width:899px) and (max-height:740px){H #v-scripture.sc-day .vslide{background:var(--s-scene) 50% 100%/max(100%,760px) auto no-repeat,var(--sky)}H #v-scripture.sc-day .vslide:nth-child(3n+2){background:color-mix(in srgb,var(--pnk) 64%,#FFF6EA)}H #v-scripture.sc-day .vslide:nth-child(3n){background:color-mix(in srgb,var(--sun) 64%,#FFF6EA)}}
+@media (max-width:899px) and (max-height:500px){H #v-scripture.sc-day .vslide:nth-child(3n+1){background:var(--sky)}}
 
 /* ==== from the signed-in, large text and long name checks ==== */
 /* a friend's invite to log a shared workout is a card like the others */
