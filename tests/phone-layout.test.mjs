@@ -697,6 +697,8 @@ test('the drawer follows the Faith switch, stays away in a live workout, and shu
   await page.keyboard.press('Escape');
   await sleep(700);
   await ev("ACT.wstart({dataset:{id:'g1'}})");
+  await sleep(1200);
+  await page.evaluate(() => document.querySelector('#v-session [data-act=pstart]').click());
   await page.waitForFunction(() => document.body.classList.contains('fitmode'), null, { timeout: 20000 }); // after the count-in
   assert.equal(await page.locator('#menub').isVisible(), false, 'no menu button in a live workout');
   assert.deepEqual(errs, []);
