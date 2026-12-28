@@ -4,11 +4,11 @@
 var API=/\.github\.io$/i.test(location.hostname)?'https://themannaapp.vercel.app':'';
 /* Style and font before first paint, so the page doesn't flash */try{var pp0=JSON.parse(localStorage.getItem('manna.prefs.v1')||'{}')||{},st0=false;if(st0)document.documentElement.classList.add('toon');document.documentElement.classList.add('fclassic')}catch(e){}try{var sa0=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);if(location.hash==='#welcome'||(!pp0.onboarded&&!sa0&&!localStorage.getItem('manna.landed')))document.documentElement.classList.add('landing')}catch(e){}
 /* Email sign-in links */try{var hh=location.hash||'';if(/(^#|&)(access_token|error_description)=/.test(hh)){var q={};hh.slice(1).split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0)q[decodeURIComponent(kv.slice(0,i))]=decodeURIComponent(kv.slice(i+1).replace(/\+/g,' '))});localStorage.setItem('manna.auth.pending',JSON.stringify({access_token:q.access_token,refresh_token:q.refresh_token,expires_in:q.expires_in,type:q.type,error:q.error_description}));history.replaceState(null,'',location.pathname+location.search+'#settings')}}catch(e){}/* Apply the last-used theme before first paint so the default red never flashes */var de=document.documentElement;var dk0=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'ink':'paper';de.setAttribute('data-vtheme',dk0);try{var mt=JSON.parse(localStorage.getItem('manna.theme.v1')||'null');if(mt&&/^[a-z]+$/.test(mt.id)){if(mt.id==='linen'||mt.id==='plain')mt.id=dk0;de.setAttribute('data-vtheme',mt.id);var fsx=(window.matchMedia?matchMedia('(max-width:899px)').matches:innerWidth<=899)?mt.fsP:mt.fsD;if(fsx||mt.fs)de.style.fontSize=(fsx||mt.fs)+'px';if(mt.hc)de.classList.add('hc');if(mt.rm)de.classList.add('rm');if(mt.ng)de.classList.add('noglass')}}catch(e){}/* 1.1.29: hide the plain opening until the theme's own one is ready, so it never flashes */try{if(localStorage.getItem('manna.pro.v1')==='1'&&localStorage.getItem('manna.auth.v1'))de.classList.add('sp-pro');else de.classList.add('sp-wait')}catch(e){}try{var nv=navigator,lvs=localStorage.getItem('manna.lite.v1')||'',gfx=localStorage.getItem('manna.gfx.v1')||'auto',slowHint=!!((nv.connection&&nv.connection.saveData)||(nv.deviceMemory&&nv.deviceMemory<=2)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=2)||(window.matchMedia&&matchMedia('(prefers-reduced-transparency: reduce)').matches)),midHint=!!((nv.deviceMemory&&nv.deviceMemory<=4)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=4)),lite=gfx==='low'||(gfx==='auto'&&(lvs==='1'||(lvs.indexOf('0')!==0&&slowHint)));if(lite)de.classList.add('lite');else if(gfx==='med'||(gfx==='auto'&&lvs.indexOf('0')!==0&&midHint))de.classList.add('gfx-med')}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Manna</title><meta name="description" content="Manna is a free food, calorie and workout tracker with personalized targets and a daily Bible verse."><link rel="canonical" href="https://themannaapp.vercel.app/">
-<link rel="manifest" href="manifest.webmanifest?v=302">
+<link rel="manifest" href="manifest.webmanifest?v=303">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Manna">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="favicon.ico?v=302" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=302"><link rel="icon" type="image/png" sizes="32x32" href="icons/manna-icon-32.png?v=302"><link rel="icon" type="image/png" sizes="192x192" href="icons/manna-icon-192.png?v=302"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=302"><link rel="mask-icon" href="safari-pinned-tab.svg?v=302" color="#52101A"><meta property="og:type" content="website"><meta property="og:title" content="Manna"><meta property="og:description" content="Track food and workouts with personalized targets and a daily Bible verse."><meta property="og:url" content="https://themannaapp.vercel.app/"><meta property="og:image" content="https://themannaapp.vercel.app/img/og-image.png?v=302"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Manna: faith, fitness and food"><meta name="twitter:card" content="summary_large_image"><style>@layer old{[hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="favicon.ico?v=303" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=303"><link rel="icon" type="image/png" sizes="32x32" href="icons/manna-icon-32.png?v=303"><link rel="icon" type="image/png" sizes="192x192" href="icons/manna-icon-192.png?v=303"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=303"><link rel="mask-icon" href="safari-pinned-tab.svg?v=303" color="#52101A"><meta property="og:type" content="website"><meta property="og:title" content="Manna"><meta property="og:description" content="Track food and workouts with personalized targets and a daily Bible verse."><meta property="og:url" content="https://themannaapp.vercel.app/"><meta property="og:image" content="https://themannaapp.vercel.app/img/og-image.png?v=303"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Manna: faith, fitness and food"><meta name="twitter:card" content="summary_large_image"><style>@layer old{[hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}
 }</style><style id="ui">/* Manna 2: the one design system. Everything older sits in @layer old, so plain rules here win.
    World: morning bread. Paper-white page, crust-brown ink, one wheat accent. The scene on Home is the bright thing.
    Serif is only ever Scripture. Lists and hairlines, not boxes in boxes. */
@@ -6176,7 +6176,7 @@ html body:not(#_) #e-quick #l-voice.btn{background:color-mix(in srgb,var(--accen
 
 }</style>
 <button type="button" id="menub" aria-label="Open menu" aria-controls="drawer" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 7h14"/><path d="M5 12h14"/><path d="M5 17h14"/></svg><i aria-hidden="true" hidden></i></button>
-<nav id="drawer" aria-label="Main" hidden><div class="dw-in"><p class="dw-me" id="dw-me"></p><div class="dw-l" id="dw-l"></div></div></nav>
+<nav id="drawer" aria-label="Main" hidden><div class="dw-in"><p class="dw-me" id="dw-me"></p><div class="dw-l" id="dw-l"></div><p class="dw-foot" id="dw-foot" aria-hidden="true"></p></div></nav>
 <div class="shell">
   <p class="pgname" id="pgname" aria-hidden="true"></p>
   <aside class="side">
@@ -7795,6 +7795,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+{v:303,name:'1.1.76',d:'Dec 28, 2026',t:'Themed drawer, cleaner titles & This week',s:['Every theme now gives the side menu its own sky, glow and horizon matching the Home verse of the day — including a light morning sky for Paper.','The menu feels sharper on iPhone 13 Pro Max with a frosted trigger, wider edge swipe, subtle press feedback, a rounded card rim and a quiet theme footer.','Page titles line up cleanly beside the menu button on every screen, with no stray gap during live workouts, setup or the keyboard.','This week has a clearer 7-day strip, highlighted completed days, aligned Goal and Share buttons, tabular numbers, a calm tip strip and a polished Recap pop-up.']},
 {v:302,name:'1.1.75',d:'Dec 28, 2026',t:'Meet the dove, menu drawer & new scenes',s:['A new slide-out menu drawer on phones keeps every page, Coach, Messages, Music and Settings one tap away from the top left.','The guided tour walks you through the menu by ringing the button to tap, with Skip on every step.','New Home scenes (wheat field, lake, gym) and Faith backgrounds sit behind a calmer color palette and cleaner Pro cards.','Pro themes now open with smoother, theme-matched intro animations that respect reduced motion.','A dove keeps you company across Workouts, Food, Faith, Friends and rest screens.','Workouts return to the classic order with the prepare screen first, classic rest countdown, and Edit workout adjustments.','Friends trims down to four roomy tabs, and the Faith tab pill stays put above the Bible reader.','Under-13s are kept out of accounts and AI on every path, and adults are asked before anything goes to AI.','Pinch to zoom works again, plus the 1.1.74 border-radius, focus outline, wrapping and safe-area fixes.']},
 {v:301,name:'1.1.74',d:'Dec 28, 2026',t:'Mega UI fixes',s:['Border-radius consistency: standardized .btn.sm and .chip to use var(--r-m) token instead of hardcoded 12px across the app','Focus-visible outlines: ensured consistent keyboard focus states on buttons, chips, and interactive elements across all sections','Overflow wrapping: added overflow-wrap: break-word to Eat section headings and workout verse cards to prevent text cutoff on small screens/landscape','Safe-area padding: fixed .fi-da horizontal padding on phones held sideways (max-width: 899px) to prevent overflow','Border-radius token use: aligned chip and button radii to the var(--r-m) design system scale throughout','Clear focus-visible tracking: verified :focus-visible applies to all primary interactive elements in modals, sheets, and toasts']},
 {v:300,name:'1.1.73',d:'Dec 26, 2026',t:'Overnight UI refinements',s:['On a phone held sideways, the five Faith buttons now stay on one row, and even the longest verse fits inside its card.','The version line at the bottom of Settings now sits clear of the bottom bar when you scroll back up.','Short links such as Share, Edit and Diary are easier to tap, and messages move to the top of the screen while a pop-up is open so they never cover its buttons.','Small touches across the app: headings break more evenly, long pop-ups scroll more quietly, and buttons, tabs, links and text boxes give clearer feedback when you hover, focus or press them.']},
@@ -8287,7 +8288,7 @@ function onbInput(e){
     if(t===o||(t.closest&&t.closest('#onb-body'))){e.preventDefault();ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='302',APPNAME='1.1.75';
+var heroLast='',APPV='303',APPNAME='1.1.76';
 /* APPV is the build number (used for update checks). APPNAME is the version people see. Builds 222 and older were the beta. */
 function vName(n){n=+n;if(String(n)===String(APPV))return APPNAME;for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].v===n&&CHANGES[i].name)return CHANGES[i].name;return n&&n<=222?'Beta '+n:String(n)}
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'||id==='veil'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
@@ -9089,7 +9090,7 @@ var A2BR={safari:'Safari',chrome:'Chrome',firefox:'Firefox',edge:'Edge'};
 /* small drawings of the screens people will see */
 var A2SHARE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10.5H6.5A1.5 1.5 0 0 0 5 12v7.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V12a1.5 1.5 0 0 0-1.5-1.5H16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
 var A2PLUS='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8.5v7M8.5 12h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
-var A2ICON='<span class="a2app"><img src="icons/manna-icon-180.png?v=302" alt=""></span>';
+var A2ICON='<span class="a2app"><img src="icons/manna-icon-180.png?v=303" alt=""></span>';
 function a2Steps(E){
   var br=E.br,bn=A2BR[br]||'Safari',top=E.ipad||br==='chrome'||br==='edge',S2=[];
   S2.push({t:'Get the Manna app',h:'<div class="a2home"><div class="a2grid">'+'<i></i><i></i><i></i>'+A2ICON+'<i></i><i></i><i></i><i></i></div></div>',
@@ -14304,7 +14305,7 @@ function dwUnpin(){
   clearTimeout(DW.t);if(DW.on||!dwRoot.classList.contains('dw'))return;var sh=$('.shell');
   dwRoot.classList.remove('dw');$('#drawer').hidden=true;sh.scrollTop=0;sh.removeAttribute('style');document.body.style.minHeight='';
   window.scrollTo({top:DW.y,left:0,behavior:'instant'})}
-function dwMe(){var nm=S.name&&S.name!=='Friend'?S.name:'';$('#dw-me').innerHTML=myAv('dw-av')+'<b>'+esc(nm||'Welcome')+'</b>'}
+function dwMe(){var nm=S.name&&S.name!=='Friend'?S.name:'';$('#dw-me').innerHTML=myAv('dw-av')+'<b>'+esc(nm||'Welcome')+'</b>';var f=$('#dw-foot');if(f){var tn='';try{tn=currentTheme().name||''}catch(e){}f.textContent=(tn?tn+' · ':'')+'Manna '+APPNAME}}
 function dwOpen(){if(DW.on||!dwCan())return;dwMe();dwPin();DW.on=true;updateTabs();dwRoot.classList.add('dw-on');$('.shell').inert=true;dwName();
   if(!DW.drag)dwIn()}
 function dwIn(){var r=$('#dw-l [aria-current]')||$('#dw-l a');r.focus({preventScroll:true});var l=$('.dw-in');l.scrollTop=Math.max(0,r.offsetTop+r.offsetHeight+l.firstChild.offsetHeight-l.clientHeight+24)}
@@ -14337,7 +14338,7 @@ if(PHONEQ)PHONEQ.addEventListener('change',function(){if(!PHONEQ.matches){dwClos
 function dwAt(p){var sh=$('.shell');sh.style.transition='none';sh.style.borderRadius=32*p+'px';sh.style.transform='perspective(1200px) translate3d('+p*dwW()+'px,0,0) scale('+(1-.15*p)+') rotateY('+-9*p+'deg)'}
 document.addEventListener('touchstart',function(e){var t=e.touches[0],d=DW.drag;
   if(e.touches.length>1){if(d)dwDrop(d.on&&d.p>.5);return}
-  if(TS.on||(window.visualViewport&&visualViewport.scale>1.01)||!(DW.on||(t.clientX<=24&&dwCan()&&!e.target.closest('input[type=range]'))))return;
+  if(TS.on||(window.visualViewport&&visualViewport.scale>1.01)||!(DW.on||(t.clientX<=34&&dwCan()&&!e.target.closest('input[type=range]'))))return;
   DW.drag={x:t.clientX,y:t.clientY,from:DW.on?1:0,p:DW.on?1:0,v:0,lx:t.clientX,lt:e.timeStamp,on:false}},{passive:true,capture:true});
 document.addEventListener('touchmove',function(e){var d=DW.drag;if(!d||e.touches.length>1)return;var t=e.touches[0],dx=t.clientX-d.x,dy=t.clientY-d.y;
   if(!d.on){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){DW.drag=null;return}if(Math.abs(dx)<10||(d.from?dx>0:dx<0))return;
@@ -19447,6 +19448,124 @@ html:not(.rm) :is(main,.modal,.sheet,#land) :is(input,select,textarea){transitio
   #v-scripture :is(.vs-btn,.vs-next):hover{opacity:.72}
 }
 html:not(.rm) .modal .mx:active{transform:scale(.94)}
+</style>
+<style id="ui-v1176">
+/* ==== 1.1.76: iPhone 13 Pro Max drawer polish, 16-theme Home-verse skies, unified titles, and refined This week ==== */
+@media (max-width:899px){
+  /* --- Side drawer: Home-verse-of-the-day sky backdrop for all 16 themes --- */
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #drawer{
+    --dw-ink:#fff;--dw-mut:rgba(255,255,255,.72);--dw-pill:rgba(255,255,255,.11);--dw-act-bg:rgba(255,255,255,.18);
+    --dw-act-ic:var(--x50b,var(--accent));--dw-rim:rgba(255,255,255,.18);--dw-scene-op:.2;
+    --dw-top:color-mix(in srgb,var(--t-bgb,rgb(var(--shr))) 72%,var(--bg));
+    --dw-mid:color-mix(in srgb,var(--sky) 16%,color-mix(in srgb,var(--bg) 82%,rgb(var(--shr))));
+    --dw-bot:color-mix(in srgb,var(--org) 22%,color-mix(in srgb,var(--sky) 24%,rgb(var(--shr))));
+    background:
+      radial-gradient(125% 55% at 14% 0%,var(--t-g1,rgba(255,255,255,.14)) 0%,transparent 62%),
+      radial-gradient(95% 48% at 6% 58%,var(--t-g2,rgba(255,255,255,.08)) 0%,transparent 68%),
+      linear-gradient(180deg,var(--dw-top) 0%,var(--dw-mid) 58%,var(--dw-bot) 100%);
+    color:var(--dw-ink);
+  }
+  /* Per-theme skies echoing each theme's Home verse of the day */
+  html[data-vtheme=paper]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #drawer{
+    --dw-ink:#1B1712;--dw-mut:rgba(27,23,18,.68);--dw-pill:rgba(27,23,18,.07);--dw-act-bg:rgba(255,255,255,.76);
+    --dw-act-ic:#1B1712;--dw-rim:rgba(27,23,18,.1);--dw-scene-op:.42;
+    background:
+      radial-gradient(110% 45% at 18% 4%,rgba(255,255,255,.68) 0%,transparent 60%),
+      linear-gradient(180deg,color-mix(in srgb,#C4DDEE 85%,var(--sky)) 0%,color-mix(in srgb,#EAE6DC 80%,var(--sky)) 54%,color-mix(in srgb,#FBE6C4 88%,var(--sky)) 100%);
+  }
+  html[data-vtheme=devotion]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #drawer{--dw-top:#380810;--dw-mid:#5A141F;--dw-bot:#6F3424}
+  html[data-vtheme=dawn]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #drawer{--dw-top:#311E09;--dw-mid:#553512;--dw-bot:#7A4B1E}
+  html[data-vtheme=still]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #drawer{--dw-top:#08262B;--dw-mid:#0F3F47;--dw-bot:#1D5C61}
+  html[data-vtheme=garden]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #drawer{--dw-top:#1B2813;--dw-mid:#314522;--dw-bot:#4A5C2C}
+  html[data-vtheme=counsel]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #drawer{--dw-top:#101531;--dw-mid:#212B5B;--dw-bot:#3B3F72}
+  html[data-vtheme=harvest]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #drawer{--dw-top:#341508;--dw-mid:#5B2A12;--dw-bot:#7D411A}
+  html[data-vtheme=grace]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #drawer{--dw-top:#2E1222;--dw-mid:#4E213A;--dw-bot:#6B3850}
+  html[data-vtheme=vigil]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #drawer{--dw-top:#191233;--dw-mid:#2E2154;--dw-bot:#4A356E}
+  html[data-vtheme=stone]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #drawer{--dw-top:#1A1F24;--dw-mid:#2E353D;--dw-bot:#495158}
+  html[data-vtheme=olive]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #drawer{--dw-top:#22230F;--dw-mid:#3C3E1D;--dw-bot:#5A5828}
+  html[data-vtheme=sky]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #drawer{--dw-top:#0C1F3B;--dw-mid:#183C66;--dw-bot:#35597E}
+  html[data-vtheme=ember]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #drawer{--dw-top:#1C0D08;--dw-mid:#381A10;--dw-bot:#612C17}
+  html[data-vtheme=fitness]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #drawer{--dw-top:#020A05;--dw-mid:#071F11;--dw-bot:#0D3321}
+  html[data-vtheme=ink]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #drawer{--dw-top:#0A0A0D;--dw-mid:#18171C;--dw-bot:#2F2821}
+  html[data-vtheme=veil]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #drawer{--dw-top:#0B1018;--dw-mid:#141E2C;--dw-bot:#31242B}
+
+  #drawer::after{content:"";position:absolute;left:0;right:0;bottom:0;height:min(36vh,280px);pointer-events:none;background:var(--s-scene) 0% 100%/max(160%,620px) auto no-repeat;opacity:var(--dw-scene-op,.22);filter:brightness(.7) saturate(.82);-webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.55) 42%,#000 100%);mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.55) 42%,#000 100%)}
+  html[data-vtheme=paper]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #drawer::after{filter:none;opacity:.45}
+  #drawer .dw-in{position:absolute;z-index:1;display:flex;flex-direction:column;left:0;top:calc(env(safe-area-inset-top,0px) + 60px);bottom:0;padding:10px 14px calc(env(safe-area-inset-bottom,0px) + 18px) calc(14px + env(safe-area-inset-left,0px))}
+  #drawer .dw-me{color:var(--dw-ink);margin:0 0 20px;padding:0 12px 0 4px}
+  #drawer .dw-av{box-shadow:0 6px 18px -6px rgba(0,0,0,.35),0 0 0 2px var(--dw-rim)}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #drawer .dw-l>:is(a,button){color:var(--dw-ink);opacity:.9;border-radius:16px;min-height:48px;padding:4px 14px}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #drawer .dw-l>[aria-current=page]{color:var(--dw-ink);opacity:1;font-weight:600}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #drawer .dw-l>[aria-current=page] svg{color:var(--dw-act-ic)}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #drawer .dw-l>:is(a,button):focus-visible{outline:2px solid var(--dw-ink);outline-offset:-2px}
+  html:not(.rm):not(.lite):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #drawer .dw-l>:is(a,button):active{transform:scale(.97);background:var(--dw-pill)}
+  #drawer .dw-hl{background:var(--dw-act-bg);box-shadow:inset 0 0 0 1px var(--dw-rim)}
+  #drawer .dw-l small{color:var(--dw-mut)}
+  #drawer .dw-l>.dw-2{margin-top:16px;position:relative}
+  #drawer .dw-l>.dw-2::before{content:"";position:absolute;left:14px;right:14px;top:-8px;height:1px;background:var(--dw-rim);pointer-events:none}
+  .dw-foot{margin:auto 0 0;padding:18px 14px 2px;color:var(--dw-mut);font:500 .8125rem/1.3 var(--f-body);letter-spacing:.01em}
+  html[data-vtheme=paper]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #drawer .dw-n{background:#1B1712;color:#FAF4E6}
+  html[data-vtheme=paper].dw-on:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #menub{background:rgba(27,23,18,.1);color:#1B1712}
+
+  /* Polished iPhone 13 Pro Max card rim & corner radius when drawer opens */
+  html.dw-on:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .shell{box-shadow:-22px 0 56px -12px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.16)}
+  @media (min-height:780px){html.dw-on:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .shell{border-radius:38px}}
+  /* Frosted menu trigger reads cleanly over scrolling content and Home sky */
+  html:not(.dw-on):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #menub{background:color-mix(in srgb,var(--pane) 78%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 2px 10px -4px rgba(0,0,0,.2),inset 0 0 0 1px color-mix(in srgb,var(--ink) 8%,transparent)}
+  html.dw-on:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #menub{-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+  html:not(.rm) #menub:active{transform:scale(.92)}
+
+  /* --- Unified page titles beside #menub (left: 68px, height: 44px, top: safe-top + 8px) --- */
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .pgname:not(:empty){left:calc(68px + env(safe-area-inset-left,0px));right:calc(16px + env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 8px);height:44px;margin:0;font:700 1.875rem/44px var(--f-display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .mhead{height:44px;min-height:44px;margin:0;padding:0 0 0 52px;display:flex;align-items:center}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main :is(#v-friends,#v-settings,#v-themes)>.vh:not([hidden]){margin:0 0 12px;padding:0;height:auto;min-height:44px;display:flex;align-items:center}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-scripture>.vh:not([hidden]){margin:0 0 12px;padding:0;height:auto;display:block}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-scripture>.vh h2{height:44px;min-height:44px;margin:0 0 8px;padding:0 0 0 52px;box-sizing:border-box;display:flex;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main :is(#v-friends,#v-settings,#v-themes,#v-session)>.vh h2{height:44px;min-height:44px;margin:0;padding:0 0 0 52px;line-height:1;display:flex;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-settings>.vh:not([hidden]){margin-bottom:4px}
+  /* Fitness & Fuel tab bars sit cleanly 8px under the title */
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main:has(>:is(#v-workouts,#v-schedule,#v-history,#v-stats,#v-eat,#v-drink,#v-meals,#v-foods):not([hidden]))>#subnav{margin-top:52px}
+  /* Remove the 52px offset whenever #menub is hidden */
+  html:is(.kb,.landing):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .view>.vh h2,
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.fitmode main .view>.vh h2,
+  html.x43ls:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:has(#v-session:not([hidden])) #v-session>.vh h2{padding-left:0}
+}
+@media (max-width:899px) and (max-height:430px) and (orientation:landscape){
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-scripture>.vh:not([hidden]){display:flex;flex-direction:row;align-items:center;gap:14px;padding-right:0}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-scripture>.vh h2{margin:0;padding:0 0 0 52px;flex:none}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #drawer::after{height:120px}
+}
+
+/* --- Refined "This week" card & "Your week" recap pop-up --- */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-hb .wk2-share{width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--tint);color:var(--ink);display:inline-flex;align-items:center;justify-content:center}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-d{gap:5px;padding:10px 0 9px;border-radius:16px;background:var(--fill);transition:background-color .2s ease}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-d.w.f:not(.today){background:color-mix(in srgb,var(--org) 18%,var(--fill))}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-d.today{background:var(--accent);color:var(--accent-ink);box-shadow:0 6px 16px -8px color-mix(in srgb,var(--accent) 55%,transparent)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-mk{display:flex;gap:4px;height:8px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week :is(.wk2-mk,.wk2-key) i{width:8px;height:8px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-key{display:flex;gap:14px;margin:2px 0 2px;padding:0 2px;color:var(--muted)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-v{font-variant-numeric:tabular-nums}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-sh{justify-content:flex-start;gap:8px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-gbtn{margin:0 0 0 auto;border:0;width:36px;height:36px;min-width:36px;position:relative;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-gbtn::before{content:"";position:absolute;inset:-4px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-pips i{height:7px;border-radius:99px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-bar{height:7px;border-radius:99px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-bar i{transition:width .4s cubic-bezier(.22,1,.36,1)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-spark{height:28px;gap:4px;margin-top:8px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-spark i{border-radius:4px 4px 2px 2px;background:var(--wk2-step,#2f80ed)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-spark i.td{background:color-mix(in srgb,var(--wk2-step,#2f80ed) 62%,transparent)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-tip{display:flex;align-items:center;gap:10px;margin:2px 0 0;padding:10px 14px;border-radius:14px;background:var(--fill);color:var(--muted)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-tipic{display:grid;place-items:center;flex:none;width:18px;height:18px;color:var(--ink);opacity:.65}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-tipic svg{width:16px;height:16px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-tip p{margin:0;font:400 .875rem/1.4 var(--f-body);color:var(--ink);opacity:.86}
+#wkr-card{gap:12px}
+#wkr-card .fi-big{font-variant-numeric:tabular-nums;margin:4px 0 0}
+#wkr-card .fi-st{gap:8px;padding:12px 14px;border-radius:18px;background:var(--fill)}
+#wkr-card .fi-st i{border-radius:6px 6px 2px 2px;background:var(--org,var(--accent))}
+#wkr-card .wkr-v{margin:4px 0 0;padding:14px 16px;border:0;border-left:3px solid var(--accent);border-radius:14px;background:var(--fill);font:500 1rem/1.5 var(--f-display,Georgia,serif);color:var(--ink)}
+#wkr-card .wkr-v cite{display:block;margin-top:6px;font:600 .8125rem/1.2 var(--f-body);font-style:normal;color:var(--muted)}
+@media (max-width:899px){#wkr-card{padding-bottom:calc(var(--s6) + env(safe-area-inset-bottom,0px))}}
+@media (prefers-reduced-motion:reduce){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-bar i,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-d{transition:none}}
 </style>
 <script id="v1170js">
 /* 1.1.70: the section name on phones, beside the menu button */
