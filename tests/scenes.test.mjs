@@ -7,7 +7,7 @@ const html = fs.readFileSync(new URL('index.html', root), 'utf8');
 const cut = (a, b) => { const i = html.indexOf(a); assert.ok(i > -1, 'missing: ' + a); return html.slice(i, html.indexOf(b, i)) };
 const HSC = new Function(cut('var HSC=[', '\nvar HSCV') + ';return HSC')();
 const step = new Function(cut('function hscStep(', '\nfunction hscUrl') + ';return hscStep')();
-const POSES = new Function(fs.readFileSync(new URL('handover/dove/dove.js', root), 'utf8') + ';return DOVE')();
+const POSES = new Function(cut('var DOVE=(function(){', '\n/* The dove on the page.') + ';return DOVE')();
 
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 const mix = (a, b, t) => a.map((v, i) => v * t + b[i] * (1 - t));
