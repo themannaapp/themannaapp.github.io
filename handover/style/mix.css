@@ -20,18 +20,6 @@ H main .chip:not([aria-pressed=true],[aria-checked=true],.on):not(.lw *){backgro
 H main .chip:is([aria-pressed=true],[aria-checked=true],.on):not(.lw *){background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 H main .fd-add{border-radius:50%;background:var(--tint)}
 
-/* ---- the round buttons on top, and the dark glass bar ---- */
-@media (max-width:899px){
-  H .topl.topl,H body:has(:is(#v-today,.sc-day):not([hidden])) .topl.topl{gap:8px;padding:0;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-  H body .topl.topl :is(.setfab,.ambbtn.ambtop){border-radius:50%;background:var(--tint);color:var(--ink)}
-  H .tabs.tabs{background:linear-gradient(180deg,rgba(var(--shr),.86),rgba(var(--shr),.94));border-color:rgba(255,255,255,.17);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 16px 36px -12px rgba(0,0,0,.5)}
-  H .tabs a:not([aria-current=page]){color:rgba(255,255,255,.86)}
-  H .tabs a[aria-current=page]{background-color:var(--x50b);color:var(--x50bi)}
-  H body #tabs.tabs .tab-liq{background:var(--x50b)}
-  html:is(.noglass,.lite,.hc)@8 .tabs.tabs{background:rgb(var(--shr))}
-  @media (prefers-reduced-transparency:reduce){H .tabs.tabs{background:rgb(var(--shr))}}
-}
-
 /* ---- colour cards: one a page ---- */
 H main :is(#e-quick,#e-water,#st-train,.fi-due,#gs-set){--ink:var(--k);--muted:color-mix(in srgb,var(--k) 82%,transparent);--fill:color-mix(in srgb,#fff 58%,transparent);--fill2:color-mix(in srgb,var(--k) 16%,transparent);--hair:color-mix(in srgb,var(--k) 14%,transparent);--accent:var(--k);--accent-ink:#fff;--go:var(--k);--go-ink:#fff;--bar:var(--k);--tint:color-mix(in srgb,#fff 62%,transparent);--sky-ink:var(--k);color:var(--k)}
 H main #e-quick:not([hidden]),H main #gs-set{background:var(--sun)}
@@ -328,6 +316,71 @@ H :is(#subnav a,.sctab){animation:none}H :is(#subnav a,.sctab,.swdot){transition
 html:not(.rm):not(#_):not(#_) :is(main,.modal,#subnav) :is(.fd-main,.rd,.tw-share,.seelink,.linkbtn,.sctab,.swdot):active,html:not(.rm):not(#_):not(#_) #subnav a:active{opacity:.6}
 H #v-scripture.sc-day .sc-scene::before{width:124px;height:124px;right:12px}
 @media (max-width:899px) and (min-height:701px){H #t-score .da-w{width:min(356px,97%)}H #t-score .da-n{bottom:44px}H #t-score .da-n b{font-size:4rem}H #t-score .da-sun{scale:1.35}}
+
+/* ==== the drawer (phones): a dark menu under the page, which slides aside for it. The script is "The drawer" in index.html ==== */
+#menub,#drawer[hidden]{display:none}
+@media (max-width:899px){
+  html{--dwx:max(70vw,min(14rem,84vw))}
+  @media (min-width:560px){html{--dwx:min(70vw,24rem)}}
+  /* the button: top left on every page, away with the page tabs while you read down */
+  H #menub{position:fixed;z-index:59;left:calc(12px + env(safe-area-inset-left,0px));top:calc(env(safe-area-inset-top,0px) + 8px);display:grid;place-items:center;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:50%;background:var(--tint);color:var(--ink);cursor:pointer;transition:transform .2s var(--ease),opacity .15s,background-color .25s,color .25s}
+  H #menub svg{display:block;width:24px;height:24px;overflow:visible}
+  #menub path{transform-box:view-box;transform-origin:50% 50%;transition:transform .35s cubic-bezier(.32,.72,0,1)}
+  #menub i{position:absolute;top:1px;right:1px;width:12px;height:12px;border-radius:50%;background:#D92D20;box-shadow:0 0 0 2px var(--bg)}
+  #menub i[hidden]{display:none}
+  html.sub-hide:not(.dw)@8 #menub:not(:focus-visible){transform:translateY(-72px);opacity:0;pointer-events:none}
+  html.dw-on@8 #menub{background:rgba(255,255,255,.12);color:#fff}html.dw-on #menub i{display:none}
+  html.dw-on #menub path:nth-child(1){transform:translateY(5px) rotate(45deg)}html.dw-on #menub path:nth-child(2){transform:scaleX(0)}html.dw-on #menub path:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+  html.kb@8 #menub,html.landing@8 #menub,H body.fitmode #menub,html.x43ls@8 body:has(#v-session:not([hidden])) #menub{display:none}
+  /* page names start beside it */
+  H .pgname:not(:empty){left:calc(68px + env(safe-area-inset-left,0px))}
+  H #v-today .mhead{padding-left:52px}
+  H main .view>.vh h2{padding-left:52px}
+  /* the page tabs come back under it, not behind it */
+  html:not(#_)@8 #subnav:not([hidden]){top:calc(env(safe-area-inset-top,0px) + 60px)}
+
+  /* the page, pinned where it was scrolled to and moved aside */
+  html.dw,html.dw body{overflow:hidden}
+  html.dw@8 .shell{position:fixed;inset:0;z-index:58;align-content:start;overflow:hidden;background:var(--bg);transform-origin:0 50%;transform:perspective(1200px) translate3d(0,0,0) scale(1) rotateY(0deg);transition:transform .35s cubic-bezier(.32,.72,0,1),border-radius .35s cubic-bezier(.32,.72,0,1),box-shadow .35s}
+  html.dw-on@8 .shell{transform:perspective(1200px) translate3d(var(--dwx),0,0) scale(.85) rotateY(-9deg);border-radius:32px;box-shadow:-18px 0 48px -8px rgba(0,0,0,.55)}
+  html.dw :is(#toast,#bbar,#totop,#thpv){visibility:hidden}
+
+  #drawer{position:fixed;inset:0;z-index:57;background:rgb(var(--shr));color:#fff;touch-action:pinch-zoom;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+  .dw-in{position:absolute;left:0;top:calc(env(safe-area-inset-top,0px) + 60px);bottom:0;box-sizing:border-box;width:var(--dwx);padding:8px 12px calc(env(safe-area-inset-bottom,0px) + 16px) calc(12px + env(safe-area-inset-left,0px));overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;scrollbar-width:none}
+  #drawer .dw-me{display:flex;align-items:center;gap:12px;margin:0 0 18px;padding:0 12px 0 4px;color:#fff}
+  #drawer .dw-me b{min-width:0;overflow-wrap:anywhere;font:600 1.25rem/1.2 var(--f-body)}
+  #drawer .dw-av{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;object-fit:cover;background:var(--x50b);color:var(--x50bi);font:700 22px/1 var(--f-body)}
+  .dw-l{position:relative;display:flex;flex-direction:column;gap:2px}
+  H #drawer .dw-l>:is(a,button){position:relative;display:flex;align-items:center;gap:14px;box-sizing:border-box;width:100%;min-height:48px;margin:0;padding:4px 14px;border:0;border-radius:16px;background:none;color:rgba(255,255,255,.88);font:500 1.0625rem/1.2 var(--f-body);text-align:left;text-decoration:none;cursor:pointer;touch-action:pan-y pinch-zoom}
+  #drawer .dw-l>*{scroll-margin:16px}
+  H body.nofaith #drawer [data-tab=scripture],H body.nofood #drawer [data-tab=eat],H body.nofit #drawer [data-tab=workouts]{display:none}
+  H #drawer .dw-l>.dw-2{margin-top:14px}
+  H #drawer .dw-l>[aria-current=page]{color:var(--x50b);font-weight:600}
+  H #drawer .dw-l>:is(a,button):focus-visible{outline:2px solid #fff;outline-offset:-2px}
+  .dw-l svg{flex:none;display:block;width:24px;height:24px}
+  .dw-l small{margin-left:auto;color:rgba(255,255,255,.7);font:400 .9375rem/1 var(--f-body)}
+  .dw-n{margin-left:auto;min-width:24px;box-sizing:border-box;padding:4px 7px;border-radius:12px;background:var(--x50b);color:var(--x50bi);font:600 .8125rem/16px var(--f-body);text-align:center}
+  .dw-hl{position:absolute;top:0;left:0;right:0;height:48px;border-radius:16px;background:rgba(255,255,255,.1);transition:transform .24s cubic-bezier(.2,.8,.2,1)}
+  .dw-hl[hidden]{display:none}
+  /* the rows follow one after another */
+  html:not(.rm):not(.lite) .dw-me,html:not(.rm):not(.lite) .dw-l{opacity:0;transition:opacity .16s}
+  html.dw-on:not(.rm):not(.lite) :is(.dw-me,.dw-l){opacity:1}
+  html:not(.rm):not(.lite)@8 #drawer .dw-l>:is(a,button){transform:translateX(-18px);opacity:0;transition:transform .16s,opacity .16s}
+  html.dw-on:not(.rm):not(.lite)@8 #drawer .dw-l>:is(a,button){transform:none;opacity:1;transition:transform .28s cubic-bezier(.2,.8,.2,1) calc(40ms + var(--i)*22ms),opacity .2s calc(40ms + var(--i)*22ms)}
+  /* calm: nothing turns, shrinks or slides, the menu is simply there */
+  html:is(.rm,.lite)@8 :is(.shell,#menub,#menub path,.dw-hl){transition:none}
+  html:is(.rm,.lite).dw-on@8 .shell{transform:translate3d(var(--dwx),0,0);border-radius:0}
+}
+@media (max-width:899px) and (max-height:500px){.dw-in{top:env(safe-area-inset-top,0px)}#drawer .dw-me{min-height:44px;margin-bottom:8px;padding-left:56px}#drawer .dw-av{width:44px;height:44px}}
+@media (max-width:899px) and (prefers-reduced-motion:reduce){
+  H :is(.shell,#menub,#menub path,.dw-hl,.dw-me,.dw-l),html:not(.rm):not(.lite)@8 #drawer .dw-l>:is(a,button){transition:none}
+  html.dw-on@8 .shell{transform:translate3d(var(--dwx),0,0);border-radius:0}
+}
+
+/* the tour's "tap here" steps: a white ring around the button to tap */
+H #tour #tour-hl.gate{outline:2px solid #fff;outline-offset:2px}
+H #tour #tour-hl.gate::after{display:block;border-color:#fff}
+html:is(.rm,.lite)@8 #tour #tour-hl.gate::after{animation:none}
 
 /* ==== from the signed-in, large text and long name checks ==== */
 /* a friend's invite to log a shared workout is a card like the others */
