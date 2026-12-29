@@ -612,7 +612,7 @@ test('a tap while the drawer is still moving turns it round from where it is', {
   await ctx.close();
 });
 
-test('the drawer opens by finger only from the left edge, shuts by swiping left, and never stops a touch', { skip }, async () => {
+test('the drawer opens with a short swipe right from inside the page, leaves scrolling and sideways rows alone, shuts by swiping left, and never stops a touch', { skip }, async () => {
   const { ctx, page, errs } = await openPhone(390, 844, { gfx: 'high' });
   await go(page, 'today');
   await page.evaluate(() => {
@@ -621,18 +621,26 @@ test('the drawer opens by finger only from the left edge, shuts by swiping left,
   });
   const cdp = await ctx.newCDPSession(page);
   const send = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map(([x, y], id) => ({ x, y, id })) });
-  const swipe = async (x1, x2, y = 500) => {
+  const swipe = async (x1, x2, y = 500, y2 = y) => {
     await send('touchStart', [[x1, y]]);
-    for (let i = 1; i <= 8; i++) { await send('touchMove', [[x1 + (x2 - x1) * i / 8, y]]); await sleep(16); }
+    for (let i = 1; i <= 8; i++) { await send('touchMove', [[x1 + (x2 - x1) * i / 8, y + (y2 - y) * i / 8]]); await sleep(16); }
     await send('touchEnd', []);
     await sleep(900);
   };
-  await swipe(60, 330);
-  assert.equal((await shell(page)).open, false, 'a swipe from inside the page must not open the drawer');
-  await go(page, 'today');
+  await swipe(180, 210, 500, 300);
+  assert.equal((await shell(page)).open, false, 'scrolling up at a slant must not open the drawer');
   await swipe(10, 300);
   let st = await shell(page);
-  assert.ok(st.open && st.expanded === 'true' && st.left > 260, `a swipe from the edge opens it: ${JSON.stringify(st)}`);
+  assert.ok(st.open && st.left > 260, `a swipe from the edge opens it: ${JSON.stringify(st)}`);
+  await swipe(340, 60);
+  await go(page, 'eat');
+  const row = await page.evaluate(() => { const r = document.querySelector('#subnav').getBoundingClientRect(); return r.top + r.height / 2; });
+  await swipe(120, 260, row);
+  assert.equal((await shell(page)).open, false, 'a row of tabs keeps its own swipe');
+  await go(page, 'today');
+  await swipe(200, 270);
+  st = await shell(page);
+  assert.ok(st.open && st.expanded === 'true' && st.left > 260, `a short swipe from the middle opens it: ${JSON.stringify(st)}`);
   await swipe(340, 60);
   st = await shell(page);
   assertShut(st, 'after the swipe left');
