@@ -14318,6 +14318,7 @@ function dwPin(){
   void sh.offsetWidth}
 function dwUnpin(){
   clearTimeout(DW.t);if(DW.on||!dwRoot.classList.contains('dw'))return;var sh=$('.shell');
+  sh.style.transition='none'; /* the speed of a swipe must not outlive it */
   dwRoot.classList.remove('dw');$('#drawer').hidden=true;sh.scrollTop=0;sh.removeAttribute('style');document.body.style.minHeight='';
   window.scrollTo({top:DW.y,left:0,behavior:'instant'})}
 function dwMe(){var nm=S.name&&S.name!=='Friend'?S.name:'';$('#dw-me').innerHTML=myAv('dw-av')+'<b>'+esc(nm||'Welcome')+'</b>';var f=$('#dw-foot');if(f){var tn='';try{tn=currentTheme().name||''}catch(e){}f.textContent=(tn?tn+' · ':'')+'Manna '+APPNAME}}
