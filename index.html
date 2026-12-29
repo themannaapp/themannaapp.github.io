@@ -19667,6 +19667,8 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
 /* pixel backgrounds, a first try: the field behind the verses on Faith (the wheat scene on Home is img/scenes/01.svg) */
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scripture.sc-day .vslide:nth-child(3n+1){--s-pxc:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAHAgMAAABxUFWWAAAACVBMVEUAAAD///////9zeKVjAAAAA3RSTlMAmf939xoAAAAAOklEQVR42mNg4FrFwMDAyLCK4YFYAgsXA4PCPwZmVQcGBkZtxlUMDAwM3xhFHRgYGF4zvfnN8Ob3AQDWeAvoVfdHmQAAAABJRU5ErkJggg==");image-rendering:pixelated;background:var(--s-pxf) 50% 100%/504px 276px repeat-x,var(--s-pxc) 88% 22px/66px 21px no-repeat,var(--s-pxc) 9% 50px/44px 14px no-repeat,var(--sky)}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scripture.sc-day .vslide:nth-child(3n+1)>*{image-rendering:auto}
+/* pixels all one size: 156 across the drawing, so 2 and a third points each on a phone and 3 on wider screens */
+.hsc[data-s=wheat] .hsc-f{width:364px}@media (min-width:480px){.hsc[data-s=wheat] .hsc-f{width:468px}}
 @media (max-width:899px) and (max-height:740px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scripture.sc-day .vslide:nth-child(3n+1){background:var(--s-pxf) 50% 100%/336px 184px repeat-x,var(--sky)}}
 @media (min-width:900px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scripture.sc-day .vslide:nth-child(3n+1){background-size:672px 368px,88px 28px,66px 21px,auto}}
 </style>
