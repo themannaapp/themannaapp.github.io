@@ -14363,7 +14363,7 @@ document.addEventListener('touchmove',function(e){var d=DW.drag;if(!d||e.touches
 /* let go: the page goes on at the speed of the finger, and only a quick flick open runs a little past its place and settles */
 function dwDrop(open){var d=DW.drag,sh=$('.shell');DW.drag=null;if(!d||!d.on)return;void sh.offsetWidth;var v=Math.abs(d.v),ms=v>.3?Math.max(180,Math.min(350,2.3*(open?1-d.p:d.p)*dwW()/v)):0;
   if(!open)dwClose();else sh.style.transition=sh.style.transform=sh.style.borderRadius='';
-  if(ms&&dwRoot.classList.contains('dw')&&!dwStill()){sh.style.transitionDuration=ms+'ms';if(open&&!swCalm())sh.style.transitionTimingFunction='cubic-bezier(.3,.75,.3,1.05)'}if(open)dwIn()}
+  if(ms&&dwRoot.classList.contains('dw')&&!dwStill()){sh.style.transitionDuration=ms+'ms';if(open&&!swCalm())sh.style.transitionTimingFunction='cubic-bezier(.3,.75,.3,1.15)'}if(open)dwIn()}
 document.addEventListener('touchend',function(e){var d=DW.drag;if(d&&e.timeStamp-d.lt>100)d.v=0;if(d)dwDrop(Math.abs(d.v)>.3?d.v>0:d.p>.5)},{passive:true,capture:true});
 document.addEventListener('touchcancel',function(){var d=DW.drag;if(d)dwDrop(d.p>.5)},{passive:true,capture:true});
 function tabCurView(){var vs=document.querySelectorAll('.view');for(var i=0;i<vs.length;i++)if(!vs[i].hidden)return vs[i];return null}
