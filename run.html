@@ -1,0 +1,100 @@
+<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Manna checks</title>
+<style>body{margin:0;background:#888;font:12px/1.4 sans-serif}iframe{border:0;display:block;background:#fff}pre{white-space:pre-wrap;background:#fff;margin:0;padding:6px}vercel-live-feedback{display:none}</style>
+<div id="f" style="min-height:940px"></div><pre id="o" role="log">starting</pre>
+<script type="module">
+/* Preview only, never merged: runs the phone tests of a commit inside this page, with a small stand-in for the browser driver. ?S=commit&T=phone-layout|motion|under13|extra&n=1,2 */
+const q=new URLSearchParams(location.search),S=q.get('S')||'',T=q.get('T')||'phone-layout',only=(q.get('n')||'').split(',').filter(Boolean).map(Number),lines=[];
+if(!/^[0-9a-f]{40}$/.test(S)||!/^[\w-]+$/.test(T))throw new Error('S');
+const out=s=>{lines.push(s);document.getElementById('o').textContent=lines.join('\n')};
+const raw=p=>fetch('https://raw.githubusercontent.com/themannaapp/themannaapp.github.io/'+S+'/'+p).then(r=>{if(!r.ok)throw new Error(p+' '+r.status);return r.text()});
+const BASE=q.get('B')&&/^[0-9a-f]{40}$/.test(q.get('B'))?await fetch('https://raw.githubusercontent.com/themannaapp/themannaapp.github.io/'+q.get('B')+'/index.html').then(r=>r.text()):'';
+const HTML=await raw('index.html'),VER=await raw('version.json');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const js=x=>JSON.stringify(x===undefined?null:x);
+class AE extends Error{}
+const canon=x=>x&&typeof x==='object'?(Array.isArray(x)?x.map(canon):Object.fromEntries(Object.keys(x).sort().map(k=>[k,canon(x[k])]))):x;
+const fail=(m,d)=>{throw new AE((m||'')+(d?' ['+d+']':''))};
+const assert={ok:(v,m)=>{if(!v)fail(m||'not ok')},equal:(a,b,m)=>{if(!Object.is(a,b))fail(m,js(a)+' instead of '+js(b))},notEqual:(a,b,m)=>{if(Object.is(a,b))fail(m,js(a))},deepEqual:(a,b,m)=>{if(js(canon(a))!==js(canon(b)))fail(m,js(a).slice(0,900)+' instead of '+js(b).slice(0,300))},match:(a,r,m)=>{if(!r.test(a))fail(m,a)}};
+const vis=e=>{const s=e.ownerDocument.defaultView.getComputedStyle(e);return e.getClientRects().length>0&&s.visibility!=='hidden'&&e.getBoundingClientRect().width>0};
+const nameOf=e=>{if(e.getAttribute('aria-label'))return e.getAttribute('aria-label').trim();const c=e.cloneNode(true);c.querySelectorAll('[aria-hidden=true],[hidden],svg').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const roleOf=e=>e.getAttribute('role')||({A:'link',BUTTON:'button'})[e.tagName]||'';
+class Loc{constructor(p,get){this.p=p;this.get=get}
+ async one(){for(let i=0;i<50;i++){const a=this.get();if(a.length)return a[0];await sleep(100)}throw new AE('nothing found')}
+ async count(){return this.get().length}async isVisible(){const e=this.get()[0];return !!e&&vis(e)}
+ async getAttribute(a){return (await this.one()).getAttribute(a)}async evaluate(f){return f(await this.one())}
+ async boundingBox(){const r=(await this.one()).getBoundingClientRect();return{x:r.left,y:r.top,width:r.width,height:r.height}}
+ async focus(){(await this.one()).focus()}async scrollIntoViewIfNeeded(){const e=await this.one(),r=e.getBoundingClientRect(),h=this.p.w.innerHeight;if(r.top<0||r.bottom>h)e.scrollIntoView({block:'center',behavior:'instant'});await sleep(120)}
+ async tap(){await this.scrollIntoViewIfNeeded();const e=await this.one(),r=e.getBoundingClientRect();await this.p.touchscreen.tap(r.left+r.width/2,r.top+r.height/2,e)}async click(){return this.tap()}
+ first(){return new Loc(this.p,()=>this.get().slice(0,1))}nth(i){return new Loc(this.p,()=>this.get().slice(i,i+1))}
+ getByRole(role,o){return new Loc(this.p,()=>this.get().flatMap(r=>[...r.querySelectorAll('*')]).filter(e=>roleOf(e)===role&&vis(e)&&(()=>{const n=nameOf(e);return o.name instanceof RegExp?o.name.test(n):o.exact?n===o.name:n.toLowerCase().includes(String(o.name).toLowerCase())})()))}}
+class Page{constructor(c){this.c=c;this.on_=[];this.routes=[];const P=this;let dn=null;
+ this.keyboard={async press(k){const d=P.w.document,a=d.activeElement||d.body,ev=new P.w.KeyboardEvent('keydown',{key:k,code:k,bubbles:true,cancelable:true});if(a.dispatchEvent(ev)&&k==='Tab'){const L=[...d.querySelectorAll('a[href],button,input,select,textarea,summary,[tabindex]')].filter(e=>!e.disabled&&e.tabIndex>=0&&vis(e)&&!e.closest('[inert]')&&!(e.closest('details:not([open])')&&!e.matches('summary')));L[(L.indexOf(a)+1)%L.length]?.focus()}(d.activeElement||d.body).dispatchEvent(new P.w.KeyboardEvent('keyup',{key:k,bubbles:true}))}};
+ this.touchscreen={async tap(x,y,want){const d=P.w.document,e=d.elementFromPoint(x,y);if(!e)throw new AE('tap at '+Math.round(x)+','+Math.round(y)+' hits nothing');if(want&&!want.contains(e)&&!e.contains(want))throw new AE('tap is covered by '+e.tagName+'.'+(e.className.baseVal??e.className)+' #'+e.id);const o={bubbles:true,cancelable:true,clientX:x,clientY:y,pointerId:9,pointerType:'touch',isPrimary:true};e.dispatchEvent(new P.w.PointerEvent('pointerdown',o));e.dispatchEvent(new P.w.PointerEvent('pointerup',o));const f=e.closest('a[href],button,input,select,textarea,summary,[tabindex]');if(f)f.focus({preventScroll:true});else d.activeElement?.blur?.();e.dispatchEvent(new P.w.MouseEvent('click',{bubbles:true,cancelable:true,composed:true,clientX:x,clientY:y,detail:1,view:P.w}))}};
+ const M=(t,x,y)=>{const d=P.w.document,e=d.elementFromPoint(x,y)||d.body;e.dispatchEvent(new P.w.PointerEvent(t,{bubbles:true,cancelable:true,clientX:x,clientY:y,pointerId:1,pointerType:'mouse',isPrimary:true,button:t==='pointermove'?-1:0,buttons:dn?1:0}))};let at=[0,0];
+ this.mouse={async move(x,y,o){const n=o?.steps||1,[a,b]=at;for(let i=1;i<=n;i++){M('pointermove',a+(x-a)*i/n,b+(y-b)*i/n);await sleep(16)}at=[x,y]},async down(){dn=true;M('pointerdown',...at)},async up(){M('pointerup',...at);dn=false}}}
+ on(n,f){if(n==='pageerror')this.on_.push(f)}async route(m,h){this.routes.push([m,h])}
+ async goto(u){let html=this.c.o.html||HTML;const P=this,me=new URL(u);
+  for(const[m,h]of this.routes)if(m(new URL('/',me))){await h({fetch:async()=>({text:async()=>html}),fulfill:async o=>{html=o.body},request:()=>({method:()=>'GET',url:()=>me.href})})}
+  if(this.c.o.reducedMotion==='reduce')html=html.replace(/prefers-reduced-motion:\s*reduce/g,'min-width:1px').replace(/prefers-reduced-motion:\s*no-preference/g,'max-width:0px');
+  if(this.c.o.hasTouch||this.c.o.viewport.width<900)html=html.replace(/pointer:\s*coarse|hover:\s*none/g,'min-width:1px').replace(/pointer:\s*fine|hover:\s*hover/g,'max-width:0px');
+  html+='<style>vercel-live-feedback{display:none}::-webkit-scrollbar{display:none}html,html *{scrollbar-width:none!important}</style>';
+  const f=this.f=document.createElement('iframe');f.width=this.c.o.viewport.width;f.height=this.c.o.viewport.height;f.src='/robots.txt';const F=document.getElementById('f');F.textContent='';F.append(f);await new Promise(r=>f.onload=r);
+  const w=this.w=f.contentWindow;w.history.replaceState(null,'',me.pathname+me.hash);
+  if(this.c.o.hasTouch){w.ontouchstart=null;Object.defineProperty(w.navigator,'maxTouchPoints',{value:5,configurable:true})}
+  const net=this.routes,wf=w.fetch.bind(w);w.fetch=async(i,o)=>{const url=new URL(String(i?.url||i),me.origin),r=net.find(([m])=>m(url));if(!r)return wf(i,o);let res;await r[1]({request:()=>({method:()=>(o?.method||i?.method||'GET').toUpperCase(),url:()=>url.href}),fulfill:async x=>{res=new w.Response(x.body,{status:x.status||200,headers:{'Content-Type':x.contentType||'text/plain'}})}});return res};
+  if(net.length>0&&this.c.o.serviceWorkers==='block'){const no=(m,u)=>{const url=new URL(u,me.origin);net.find(([m2])=>m2(url))?.[1]({request:()=>({method:()=>m,url:()=>url.href}),fulfill:async()=>{}})};w.navigator.sendBeacon=u=>{no('POST',u);return true};w.XMLHttpRequest=function(){this.open=(m,u)=>no(m,u);this.send=this.setRequestHeader=this.abort=this.addEventListener=()=>{}};w.WebSocket=function(u){no('WS',u.replace(/^ws/,'http'));this.close=this.send=this.addEventListener=()=>{}}}
+  for(const[fn,a]of this.c.init)w.eval('('+fn+')')(a===undefined?undefined:JSON.parse(js(a)));
+  w.document.open();w.history.replaceState(null,'',me.pathname+me.hash);
+  w.addEventListener('error',e=>{if(e.message)P.on_.forEach(g=>g(new Error(e.message+' @'+e.lineno)))});w.addEventListener('unhandledrejection',e=>P.on_.forEach(g=>g(new Error('promise '+(e.reason?.message||e.reason)))));
+  w.document.write(html);w.document.close();await new Promise(r=>{if(w.document.readyState==='complete')r();else w.addEventListener('load',()=>r());setTimeout(r,15000)});for(let i=0;i<120;i++){const s=w.document.getElementById('splash');if(!s||s.hidden||!vis(s))break;await sleep(100)}}
+ async evaluate(fn,a){const r=await this.w.eval('('+fn+')')(a===undefined?undefined:JSON.parse(js(a)));return r===undefined?undefined:JSON.parse(js(r))}
+ async waitForFunction(fn,a,o={}){const t=Date.now()+(o.timeout||30000),f=this.w.eval('('+fn+')');while(Date.now()<t){if(f(a))return;await sleep(o.polling||60)}throw new AE('waited too long for '+String(fn).slice(0,90))}
+ locator(s){const v=/:visible/.test(s),c=s.replace(/:visible/g,'');return new Loc(this,()=>[...this.w.document.querySelectorAll(c)].filter(e=>!v||vis(e)))}
+ getByRole(r,o){return new Loc(this,()=>[this.w.document.body]).getByRole(r,o)}}
+class Ctx{constructor(o){this.o=o;this.init=[];localStorage.clear();sessionStorage.clear()}async addInitScript(f,a){this.init.push([f,a])}async newPage(){return this.p=new Page(this)}async close(){document.getElementById('f').textContent='';localStorage.clear()}
+ async newCDPSession(p){let tg=null;return{send:async(_,{type,touchPoints})=>{const w=p.w,d=w.document;if(type==='touchStart'&&!tg)tg=d.elementFromPoint(touchPoints[0].x,touchPoints[0].y);const L=touchPoints.map(t=>new w.Touch({identifier:t.id,target:tg,clientX:t.x,clientY:t.y,pageX:t.x+w.scrollX,pageY:t.y+w.scrollY}));tg.dispatchEvent(new w.TouchEvent(type.toLowerCase(),{bubbles:true,cancelable:true,composed:true,touches:L,targetTouches:L,changedTouches:L.length?L:this.l}));this.l=L;if(type==='touchEnd')tg=null}}}}
+const browser={newContext:async o=>new Ctx(o),contexts:()=>[],close:async()=>{}};
+const tests=[],test=(n,o,f)=>tests.push([n,f||o]);
+const none=()=>{};let befores=[];
+const EXTRA=`
+const env={browser};const site={url:location.origin};
+const prefs=(v)=>{const d=new Date(),p=n=>String(n).padStart(2,'0');localStorage.setItem('manna.prefs.v1',JSON.stringify({onboarded:true,toured:true,name:'Sam',age:31,weight:68,height:168,units:'lb',goal:'lose',themeMode:'paper',seenV:v.v,meals:[],useSched:true}));localStorage.setItem('manna.landed','1');localStorage.setItem('manna.a2hs.v1','{"never":true}');localStorage.setItem('manna.gfx.v1',v.g)};
+async function op(w,h,g,o){const ctx=await browser.newContext(Object.assign({viewport:{width:w,height:h},hasTouch:true},o));await ctx.addInitScript(prefs,{v:String(JSON.parse(VER).v),g});const page=await ctx.newPage(),errs=[];page.on('pageerror',e=>errs.push(e.message));await page.goto(site.url+'/#today');await sleep(2200);for(let k=0;k<5;k++){if(!await page.evaluate(()=>{for(const m of document.querySelectorAll('.modal:not([hidden])')){const b=m.querySelector('[data-act=wnclose],[data-act=apclose],[data-act=uplater],[data-act=fmclose],.x');if(b){b.click();return true}}return false}))break;await sleep(500)}return{ctx,page,errs}}
+const go=async(p,v)=>{await p.evaluate(x=>{location.hash='#'+x},v);await sleep(900);await p.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await sleep(200)};
+test('sizes and places',async()=>{for(const[w,h]of[[360,740],[390,844],[430,932]]){const{ctx,page,errs}=await op(w,h,'high');
+ for(const v of['today','workouts','schedule','history','stats','eat','drink','meals','foods','friends','scripture','settings','themes']){await go(page,v);
+  out('  '+w+' '+v+' '+await page.evaluate(()=>{const V=document.querySelector('.view:not([hidden])'),see=e=>e&&e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden'&&getComputedStyle(e).opacity!=='0',B=e=>{const r=e.getBoundingClientRect();return[r.left,r.top,r.width,r.height].map(Math.round).join(',')};
+   const t=[document.querySelector('.pgname'),V.querySelector('.vh h2')].filter(e=>see(e)&&e.textContent.trim()&&e.getBoundingClientRect().width>4)[0],tb=[...document.querySelectorAll('#subnav,.sctabs,#x40-ftabs,#s-sw .swdots')].filter(see)[0],c=[...V.querySelectorAll('.card,.fi-da,#w-lvf,#w-sug')].filter(see)[0];
+   const g=document.createRange();if(t)g.selectNodeContents(t);const small=[...V.querySelectorAll('a[href],button')].filter(e=>see(e)&&!e.closest('p')&&e.getBoundingClientRect().height<36).map(e=>(e.dataset.act||e.className||e.textContent).toString().slice(0,18)+' '+B(e));
+   const sw={};[...V.querySelectorAll('svg')].filter(see).forEach(s=>{const x=getComputedStyle(s);if(s.getAttribute('viewBox')==='0 0 24 24'&&x.fill==='none'&&x.stroke!=='none')sw[x.strokeWidth]=(sw[x.strokeWidth]||0)+1});
+   const hs={};[...V.querySelectorAll('.card h3,section.view>*>h3')].filter(see).forEach(x=>{const f=getComputedStyle(x).fontSize;hs[f]=(hs[f]||0)+1});
+   return'title '+(t?t.textContent.trim()+' '+B(g)+' '+getComputedStyle(t).fontSize:'-')+' | tabs '+(tb?B(tb):'-')+' | card '+(c?B(c):'-')+' | wide '+(document.documentElement.scrollWidth-innerWidth)+' | h3 '+JSON.stringify(hs)+' | lines '+JSON.stringify(sw)+(small.length?' | small '+small.slice(0,6).join('; '):'')}))}
+ out('  errors '+JSON.stringify(errs));await ctx.close()}});
+test('motion',async()=>{for(const g of['high','low']){const{ctx,page,errs}=await op(390,844,g);
+ const film=(fn)=>page.evaluate(new Function('return new Promise(function(ok){var sh=document.querySelector(".shell"),t0=performance.now(),L=[];var f=function(){var V=document.querySelector(".view:not([hidden])"),c=getComputedStyle(V),t=Math.round(performance.now()-t0);var A=[].concat.apply([],[].filter.call(V.children,function(e){return e.getAnimations}).map(function(e){return e.getAnimations().filter(function(a){return !(a instanceof CSSTransition)})})).concat(V.getAnimations(),document.querySelector(".pgname").getAnimations(),document.querySelector("#subnav").getAnimations());L.push(t+"ms "+V.id+" page "+Math.round(sh.getBoundingClientRect().left)+(sh.style.transform||document.documentElement.classList.contains("dw")?" ["+getComputedStyle(sh).transform.slice(0,40)+"]":"")+" view "+c.opacity.slice(0,4)+" "+(c.transform==="none"?"-":c.transform.replace(/matrix\\\\(|\\\\)/g,"").split(",").slice(4).join(","))+" anims "+A.slice(0,5).map(function(a){return a.animationName||"js"}).join("+"));if(t<620)requestAnimationFrame(f);else ok(L.filter(function(x,i){return i%4===0||i<3}))};('+fn+')();requestAnimationFrame(f)})'));
+ const step=async(n,fn)=>{out('  '+g+' '+n+'\\n     '+(await film(fn)).join('\\n     '));await sleep(500)};
+ await step('open menu',()=>document.getElementById('menub').click());
+ await step('menu to Fuel',()=>document.querySelector('#drawer [data-tab=eat]').click());
+ await step('Fuel tab to Drink',()=>document.querySelector('#subnav a:nth-child(2)').click());
+ await step('and back',()=>document.querySelector('#subnav a:nth-child(1)').click());
+ await go(page,'scripture');
+ await step('Faith tab',()=>document.querySelectorAll('.sctab')[2].click());
+ out('  errors '+JSON.stringify(errs));await ctx.close()}});
+test('same look as the other version',async()=>{let bad=0;for(const[w,h,t]of[[390,844,'paper'],[360,740,'paper'],[390,844,'ink'],[390,844,'fitness'],[1100,900,'paper']]){const got=[];
+ for(const html of[BASE_,'']){const ctx=await browser.newContext({viewport:{width:w,height:h},hasTouch:w<900,html});await ctx.addInitScript(prefs,{v:html?(html.match(/APPV='(\\d+)'/)||[])[1]:String(JSON.parse(VER).v),g:'high'});await ctx.addInitScript(t=>{Math.random=()=>.4;const p=JSON.parse(localStorage.getItem('manna.prefs.v1')),n=Date.now();p.themeMode=t;p.hist=[1,3,5].map(i=>({id:'h'+i,wid:i%4==1?'g1':'g3',name:i%4==1?'Push Day':'Leg Day',cat:'gym',ts:n-i*864e5,sets:18,vol:9000,unit:'lb',top:{},ms:2700000,kcal:240,prs:[],log:[{n:'Bench press',k:'reps',s:[{w:40,r:12,t:0}]}]}));p.savedW=['g1','g2','g3'];localStorage.setItem('manna.prefs.v1',JSON.stringify(p));localStorage.setItem('manna.theme.v1',JSON.stringify({id:t,fs:16,fsP:16,fsD:16}))},t);
+  const page=await ctx.newPage(),errs=[];page.on('pageerror',e=>errs.push(e.message));await page.goto(site.url+'/#today');await sleep(2200);for(let k=0;k<5;k++){if(!await page.evaluate(()=>{for(const m of document.querySelectorAll('.modal:not([hidden])')){const b=m.querySelector('[data-act=wnclose],[data-act=apclose],[data-act=uplater],[data-act=fmclose],.x');if(b){b.click();return true}}return false}))break;await sleep(500)}
+  const all={};for(const v of['today','workouts','schedule','history','stats','eat','drink','meals','foods','friends','scripture','settings','themes']){await go(page,v);await sleep(500);
+   all[v]=await page.evaluate(()=>[...document.querySelectorAll('.shell *')].filter(e=>!e.closest('.hsc,svg *,.toasts')&&e.getClientRects().length).map(e=>{const r=e.getBoundingClientRect(),c=getComputedStyle(e);return[e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(typeof e.className==='string'&&e.className?'.'+e.className.replace(/\\b(pgin|vin)\\b/g,'').trim().split(/\\s+/).slice(0,2).join('.'):''),[r.left,r.top,r.width,r.height].map(Math.round).join(','),[c.fontSize,c.fontWeight,c.fontFamily.slice(0,20),c.color,c.backgroundColor,c.backgroundImage.length,c.boxShadow,c.borderRadius,c.padding,c.strokeWidth].join('|'),e.tagName==='svg'?e.innerHTML.length:0].join('  ')}))}
+  if(w<900){await go(page,'today');await page.evaluate(()=>document.getElementById('menub').click());await sleep(900);all.menu=await page.evaluate(()=>[...document.querySelectorAll('#drawer *,.shell')].filter(e=>e.getClientRects().length&&e.id!=='dw-foot').map(e=>{const r=e.getBoundingClientRect(),c=getComputedStyle(e);return[e.tagName+'.'+(e.className.baseVal||e.className||e.id),[r.left,r.top,r.width,r.height].map(Math.round).join(','),c.color,c.fontSize,c.transform.slice(0,30)].join('  ')}))}
+  if(errs.length)out('  errors '+errs.join('; '));got.push(all);await ctx.close()}
+ for(const v in got[0]){const a=got[0][v],b=got[1][v],d=[];for(let i=0;i<Math.max(a.length,b.length);i++)if(a[i]!==b[i])d.push((a[i]||'-')+'  =>  '+(b[i]||'-'));bad+=d.length;out('  '+w+' '+t+' '+v+': '+a.length+' parts, '+d.length+' differ'+(d.length?'\\n      '+d.slice(0,2).join('\\n      '):''))}}
+ assert.equal(bad,0,'parts that differ')});
+`;
+const src=(T==='extra'?EXTRA:(await raw('tests/'+T+'.test.mjs')).replace(/^import .*$/gm,'').replace(/import\.meta\.url/g,'""').replace(/setTimeout\(r, ms\)/,'setTimeout(r, ms*'+(+q.get('x')||1)+')'));
+const AF=Object.getPrototypeOf(async()=>{}).constructor;
+await new AF('assert','test','before','after','afterEach','fs','path','fileURLToPath','openBrowser','startSite','browser_','BASE_','out','VER','process',T==='extra'?'const browser=browser_,sleep=ms=>new Promise(r=>setTimeout(r,ms));'+src:src)(assert,test,f=>befores.push(f),none,none,{readFileSync:()=>VER},{resolve:()=>'',dirname:()=>'',join:()=>''},()=>'',async()=>({browser}),async()=>({url:location.origin,close:none}),browser,BASE,out,VER,{env:{}});
+for(const b of befores)await b();
+lines.length=0;let ok=0,n=0;
+for(let i=0;i<tests.length;i++){if(only.length&&!only.includes(i+1))continue;n++;out('… '+(i+1)+' '+tests[i][0]);const at=lines.length-1;try{await tests[i][1]();ok++;lines[at]='ok '+(i+1)+' '+tests[i][0]}catch(e){lines[at]='FAIL '+(i+1)+' '+tests[i][0]+'\n   '+(e instanceof AE?e.message:e.name+': '+e.message+' '+String(e.stack).split('\n').slice(1,3).join(' ')).slice(0,1500)}out('')}
+out('FINISHED '+ok+' of '+n);
+</script>
