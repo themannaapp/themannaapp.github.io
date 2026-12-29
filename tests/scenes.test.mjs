@@ -19,7 +19,8 @@ test('every scene has a small drawing of its own', () => {
   for (const c of HSC) {
     const t = fs.readFileSync(new URL(`img/scenes/${c.f}.svg`, root), 'utf8');
     assert.ok(t.startsWith('<svg') && t.includes('viewBox="0 0 390 260"'), c.id + ' is not a 390 by 260 drawing');
-    assert.ok(t.length > 5000 && t.length < 13000, `${c.id} is ${t.length} bytes`);
+    /* a pixel drawing has more, but far more alike, characters: about 4 KB on the way to the phone, like the others */
+    assert.ok(t.length > 5000 && t.length < (t.includes('crispEdges') ? 30000 : 13000), `${c.id} is ${t.length} bytes`);
     assert.ok(!/<script|<image|<foreignObject|\son\w+=|href="(?!#)|url\((?!#)/i.test(t), c.id + ' may only draw');
     assert.ok((t.match(/class="mv"/g) || []).length <= 1, c.id + ' moves more than one thing');
     assert.ok(POSES(c.p, 1, 1).includes('<svg'), c.id + ' has no such dove');
