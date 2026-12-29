@@ -7801,7 +7801,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
-{v:306,name:'1.1.79',d:'Dec 28, 2026',t:'Titles that stay, and an easier menu',s:['On phones, page titles sit at the top right and stay there while you scroll.','The menu opens with a short swipe right from almost anywhere on the page, not only the left edge. A swipe left still goes to the next page.','Moving between pages is one smooth motion. From the menu, the page slides back with the new one already on it, and tabs bring their page in from the side you tapped.','Buttons and tabs answer the moment you touch them.','Swipes keep the speed of your finger, for the menu, the pages and the pop-ups you pull down.','Small menus grow out of the button that opened them, and fold back into it.','Small repairs: the goal pencil and the Share button on Home, the Start bar when you set up a workout, and the space above Plan your week.','Some phones had lost their movement for good after one slow start. That is fixed.']},
+{v:306,name:'1.1.79',d:'Dec 28, 2026',t:'Titles that stay, and an easier menu',s:['On phones, page titles sit at the top right and stay there while you scroll.','The menu opens with a short swipe right from almost anywhere on the page, not only the left edge. A swipe left still goes to the next page.','Moving between pages is one smooth motion. From the menu, the page slides back with the new one already on it, and tabs bring their page in from the side you tapped.','Buttons and tabs answer the moment you touch them.','Swipes keep the speed of your finger, for the menu, the pages and the pop-ups you pull down.','Small menus grow out of the button that opened them, and fold back into it.','On Home, the Manna name sits at the top right too, in line with every other title.','The Manna Pro screen says what Pro does for you, answers common questions, and keeps the price, the renewal terms and the button in view.','Small repairs: the goal pencil and the Share button on Home, the Start bar when you set up a workout, and the space above Plan your week.','Some phones had lost their movement for good after one slow start. That is fixed.']},
 {v:305,name:'1.1.78',d:'Dec 28, 2026',t:'Refined motion, focus and offline polish',s:['Button presses and card hover lifts now stay still when your device is set to reduce motion, so the app feels calm on every setting.','The home icon loads without blocking the first paint, keeping the opening screen snappy.','Focus rings stay clear and consistent on phones and computers, including the new reduced-motion rules.']},
 {v:304,name:'1.1.77',d:'Dec 28, 2026',t:'Log weight before every workout',s:['You can now enter your weight right alongside sets and reps on every rep-based exercise before starting a workout — including custom and bodyweight workouts.','Timed and distance exercises fill two clean columns without a blank slot.','The workout prepare title lines up cleanly beside the menu button on phones.']},
 {v:303,name:'1.1.76',d:'Dec 28, 2026',t:'Themed drawer, cleaner titles & This week',s:['Every theme now gives the side menu its own sky, glow and horizon matching the Home verse of the day — including a light morning sky for Paper.','The menu feels sharper on iPhone 13 Pro Max with a frosted trigger, wider edge swipe, subtle press feedback, a rounded card rim and a quiet theme footer.','Page titles line up cleanly beside the menu button on every screen, with no stray gap during live workouts, setup or the keyboard.','This week has a clearer 7-day strip, highlighted completed days, aligned Goal and Share buttons, tabular numbers, a calm tip strip and a polished Recap pop-up.']},
@@ -15322,19 +15322,26 @@ function v39trialHtml(){try{if(typeof x7trialOk!=='function'||!x7trialOk())retur
 /* 1. The Pro screen: what it is, the price, then everything in it. The buy button itself is unchanged (proBuyHtml). */
 function proHiHtml(L){return '<ul class="prohi">'+L.map(function(h){return '<li><b>'+esc(h[1])+'</b><span>'+esc(h[2])+'</span></li>'}).join('')+'</ul>'}
 proRender=function(){var c=$('#prom-card');if(!c)return;var k=proPlan(),yr=k==='y',lf=k==='l',p=isPro(),B=(typeof ACC!=='undefined'&&ACC.bill)||{},P=v39perk(),
-    mo=(PRO_PRICE.y/12).toFixed(2),save=Math.round((1-PRO_PRICE.y/(PRO_PRICE.m*12))*100),why=PROUI.why&&PROWHY[PROUI.why];
+    mo=(PRO_PRICE.y/12).toFixed(2),save=Math.round((1-PRO_PRICE.y/(PRO_PRICE.m*12))*100),why=PROUI.why&&PROWHY[PROUI.why],buy=proBuyHtml(yr,lf),cut=buy.indexOf('<p class="small muted prolinks">');
   var opt=function(key,name,sub,price,per){var on=k===key;return '<button type="button" class="proopt" role="radio" aria-checked="'+on+'" data-act="proplan" data-k="'+key+'"><span><b>'+name+'</b><small>'+sub+'</small></span><span class="proamt"><b>$'+price+'</b><small>'+per+'</small></span></button>'};
   var trialEnds=P.proUntil&&!B.pro&&new Date(P.proUntil).getTime()>Date.now()?'<p class="note small">Your free week ends on '+esc(v39date(P.proUntil))+'. Pick a plan to keep everything.</p>':'';
-  c.innerHTML='<div class="mscene"><button type="button" class="mx" data-act="proclose" aria-label="Close">'+MX+'</button><h3 id="prom-t">Manna Pro</h3><p>'+(why?esc(why)+' is part of Manna Pro.':p?'Thank you for supporting Manna.':'Everything in Manna, with no limits.')+'</p></div>'
+  c.innerHTML='<div class="mscene"><button type="button" class="mx" data-act="proclose" aria-label="Close">'+MX+'</button>'+(p?'<h3 id="prom-t">Manna Pro</h3>':'<p class="prom-k">Manna Pro</p><h3 id="prom-t">Know what to do every day</h3>')+'<p>'+(why?esc(why)+' is part of Manna Pro.':p?'Thank you for supporting Manna.':'Coach plans your day and checks in. Meal plans and workout schedules are made for you.')+'</p></div>'
    +trialEnds
    +(p&&B.lifetime?'':'<div class="proopts" role="radiogroup" aria-label="Choose a plan">'
      +opt('y','Yearly','$'+mo+' a month, '+save+'% less than monthly',PRO_PRICE.y,'a year')
      +opt('m','Monthly','Cancel anytime',PRO_PRICE.m,'a month')
      +(lifeOn()?opt('l','Lifetime','Pay once, Pro for good',PRO_PRICE.l,'once'):'')
    +'</div>')
-   +proBuyHtml(yr,lf)+(p?'':v39trialHtml())
+   +(p?buy:v39trialHtml())
    +'<h4>What you get</h4>'+proHiHtml(PRO_HI)
-   +'<details class="procmp ydt"><summary>Compare Free and Pro</summary>'+proTable()+'</details>'};
+   +'<details class="procmp ydt"><summary>Compare Free and Pro</summary>'+proTable()+'</details>'
+   +(p?'':proAskHtml()+buy.slice(cut)+'<div class="probar">'+buy.slice(0,cut)+'</div>');if(!p)proBarFit()};
+/* 1.1.79: the answers are the Terms' own words, taken from the Terms, so the two can never say different things */
+function proAskHtml(){var T=function(n){return (TERMS.filter(function(x){return x[0]===n})[0]||['',''])[1]},q=function(a,b){return '<details class="procmp proask ydt"><summary>'+a+'</summary><p>'+esc(b)+'</p></details>'};
+  return '<h4>Questions</h4>'+q('How do I cancel?',T('Renewal and cancelling'))+q('Can I get a refund?',T('Refunds')+' Our email: themorningfallcorp@gmail.com.')+(lifeOn()?q('How does Lifetime work?',T('Lifetime Pro')):'')+q('Who handles my card?','Payments are handled by Stripe. Manna never sees or stores your card number.')}
+/* the price, the renewal terms and the button stay on screen together. With very large words on a small phone they would cover the page, so there they sit under the plans instead */
+function proBarFit(){var c=$('#prom-card'),b=c&&c.querySelector('.probar'),o=c&&c.querySelector('.proopts');if(!b||!o||!c.clientHeight)return;var f=b.offsetHeight>c.clientHeight*.46;b.classList.toggle('flow',f);if(f)o.insertAdjacentElement('afterend',b)}
+(function(){var o=proOpen;proOpen=function(){o.apply(this,arguments);proBarFit()};var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){var m=$('#prom');if(m&&!m.hidden)proRender()},200)})})();
 
 /* 3. Welcome to Pro: when Pro switches on right after a purchase or a free week starts, show what's now theirs */
 function v39welcome(){if(typeof x7open!=='function')return;var L=PRO_HI.slice(0,4);
@@ -19664,11 +19671,34 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .fi-pb{bottom:0;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
 /* Plan your week starts where every other card starts */
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #sh-make .fi-sh{margin:0;padding:0;min-height:36px}
+
+/* ---- Home: the loaf and the name at the top right, like the titles ---- */
+@media (max-width:899px){
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(.fitmode) .pgname.tl-home:not(:empty){display:none;align-items:center;gap:0;max-width:calc(100% - 76px);font:italic 600 min(1.625rem,34px)/44px var(--f-verse);letter-spacing:0}
+  html:not(.landing):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(.fitmode):has(#v-today:not([hidden])) .pgname.tl-home:not(:empty){display:flex}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .pgname.tl-home svg{flex:none;width:24px;height:24px;margin-right:7px}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .pgname.tl-home i{font-style:inherit}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .pgname.tl-home b{display:none;margin-left:7px;font:600 min(.9375rem,20px)/1 var(--f-body);font-style:normal;letter-spacing:0;opacity:.78}
+  html.is-pro:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .pgname.tl-home b{display:block}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .mhead .mh-word{opacity:0}
+}
+
+/* ---- Manna Pro ---- */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #prom .mscene .prom-k{margin:0 48px 4px 0;font:600 var(--t14)/1.3 var(--f-body)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #prom .proask p{margin:0 0 var(--s4);font-size:var(--t14);line-height:1.5;color:var(--ink)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #prom .prolinks{margin:var(--s3) 0}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #prom .probar{position:sticky;z-index:4;bottom:0;margin:0 calc(var(--gut)*-1) calc(-24px - env(safe-area-inset-bottom,0px));padding:12px var(--gut) calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);box-shadow:0 -1px 0 var(--hair),0 -10px 20px -14px rgba(0,0,0,.22)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #prom .probar .prorenew{margin:0 0 10px;font-size:var(--t14);line-height:1.4}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #prom .probar .probuy{margin:0 0 8px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #prom .probar p.small{margin:0;text-align:center}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #prom .probar.flow{position:static;margin:0 0 var(--s4);padding:0;box-shadow:none}
 </style>
 <script id="v1170js">
 /* 1.1.70: the section name on phones, beside the menu button */
 (function(){var G={workouts:'Fitness',schedule:'Fitness',history:'Fitness',stats:'Fitness',eat:'Fuel',drink:'Fuel',meals:'Fuel',foods:'Fuel',scripture:'Faith',friends:'Friends',settings:'Settings',themes:'Themes'},R=document.documentElement;;
-function set(){var e=document.getElementById('pgname');var t=G[location.hash.slice(1).split(/[/?]/)[0]]||'',n=document.getElementById('subnav');if(e)e.textContent=t;if(n)n.dataset.t=t;on();requestAnimationFrame(on)}
+function set(){var e=document.getElementById('pgname');var h=location.hash.slice(1).split(/[/?]/)[0],t=G[h]||'',n=document.getElementById('subnav'),m=document.querySelector('#v-today .mh-logo');if(e){e.textContent=t;e.classList.toggle('tl-home',!t&&!!m);
+  /* Home has the loaf and the name there; the ones in the page stay for screen readers */
+  if(!t&&m){var a=document.createElement('i'),b=document.createElement('b');a.textContent='Manna';b.textContent='Pro';e.append(m.cloneNode(true),a,b)}}if(n)n.dataset.t=t;on();requestAnimationFrame(on)}
 /* 1.1.79: it stays at the top right while the page moves under it, on glass once something is under it */
 function on(){var s=document.querySelector('.shell');R.classList.toggle('tl-s',(R.classList.contains('dw')&&s?s.scrollTop:scrollY)>6);
   /* the Bible's own header stops under the title, and only then covers what passes above it */
