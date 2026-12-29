@@ -7801,7 +7801,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
-{v:306,name:'1.1.79',d:'Dec 28, 2026',t:'Smoother menus',s:['Moving between pages is one smooth motion. From the menu, the page slides back with the new one already on it, and tabs bring their page in from the side you tapped.','Some phones had lost their movement for good after one slow start. That is fixed.']},
+{v:306,name:'1.1.79',d:'Dec 28, 2026',t:'Smoother menus and swipes',s:['Moving between pages is one smooth motion. From the menu, the page slides back with the new one already on it, and tabs bring their page in from the side you tapped.','Buttons and tabs answer the moment you touch them.','Swipes keep the speed of your finger, for the menu, the pages and the pop-ups you pull down.','Small menus grow out of the button that opened them, and fold back into it.','Some phones had lost their movement for good after one slow start. That is fixed.']},
 {v:305,name:'1.1.78',d:'Dec 28, 2026',t:'Refined motion, focus and offline polish',s:['Button presses and card hover lifts now stay still when your device is set to reduce motion, so the app feels calm on every setting.','The home icon loads without blocking the first paint, keeping the opening screen snappy.','Focus rings stay clear and consistent on phones and computers, including the new reduced-motion rules.']},
 {v:304,name:'1.1.77',d:'Dec 28, 2026',t:'Log weight before every workout',s:['You can now enter your weight right alongside sets and reps on every rep-based exercise before starting a workout — including custom and bodyweight workouts.','Timed and distance exercises fill two clean columns without a blank slot.','The workout prepare title lines up cleanly beside the menu button on phones.']},
 {v:303,name:'1.1.76',d:'Dec 28, 2026',t:'Themed drawer, cleaner titles & This week',s:['Every theme now gives the side menu its own sky, glow and horizon matching the Home verse of the day — including a light morning sky for Paper.','The menu feels sharper on iPhone 13 Pro Max with a frosted trigger, wider edge swipe, subtle press feedback, a rounded card rim and a quiet theme footer.','Page titles line up cleanly beside the menu button on every screen, with no stray gap during live workouts, setup or the keyboard.','This week has a clearer 7-day strip, highlighted completed days, aligned Goal and Share buttons, tabular numbers, a calm tip strip and a polished Recap pop-up.']},
@@ -13690,10 +13690,10 @@ function swTopIn(st){
 }
 function swGo(st,i,instant,quiet){
   i=Math.max(0,Math.min(st.pages.length-1,i));if(i!==st.last&&!quiet&&!st.snd){st.snd=true;try{sfxSwish(i>st.last?1:-1)}catch(e){}}st.i=i;var w=swW(st);
-  if(!w){swBar(st);SWMEM[st.root.id]=i;return}
-  if(instant||swCalm()){st.tr.scrollLeft=i*w;swSettle(st,!quiet);return}
+  if(!w){st.v=0;swBar(st);SWMEM[st.root.id]=i;return}
+  if(instant||swCalm()){st.v=0;st.tr.scrollLeft=i*w;swSettle(st,!quiet);return}
   /* Animate it ourselves: smooth scrolling with snap points is unreliable across browsers */
-  var tr=st.tr,x0=tr.scrollLeft,x1=i*w,t0=0,dur=Math.min(560,300+Math.abs(x1-x0)/w*90);
+  var tr=st.tr,x0=tr.scrollLeft,x1=i*w,t0=0,dur=Math.min(560,300+Math.abs(x1-x0)/w*90),v=Math.abs(st.v||0);st.v=0;if(v>.35)dur=Math.max(200,Math.min(dur,3*Math.abs(x1-x0)/v));
   if(Math.abs(x1-x0)<2){swSettle(st,!quiet);return}
   swBar(st);
   cancelAnimationFrame(st.anim);tr.style.scrollSnapType='none';st.animating=true;tr.classList.add('anim');
@@ -13839,7 +13839,7 @@ function swInit(root){
     var w=swW(st),dx=e.clientX-d.x,t=d.base;
     if(e.timeStamp-d.lt>120)d.v=0;
     if(dx<-w*.2||d.v<-.35)t=d.base+1;else if(dx>w*.2||d.v>.35)t=d.base-1;
-    st.noclick=Date.now();swGo(st,t);
+    st.noclick=Date.now();st.v=d.v;swGo(st,t);
   };
   tr.addEventListener('pointerup',swEnd);tr.addEventListener('pointercancel',swEnd);
   /* Version 164: iPhones can cancel pointer swipes inside scrolling pop-ups (like the food pop-up), so phones with touch use touch events instead,
@@ -13854,7 +13854,7 @@ function swInit(root){
       e.preventDefault();var n=st.pages.length,m=Math.max(-w,Math.min(w,dx));if((d.base===0&&m>0)||(d.base===n-1&&m<0))m=0;tr.scrollLeft=d.base*w-m;
       var dt=e.timeStamp-d.lt;if(dt>0)d.v=(t0.clientX-d.lx)/dt;d.lx=t0.clientX;d.lt=e.timeStamp},{passive:false});
     var tEnd=function(e){var d=TS;TS=null;if(!d||d.dead||!d.on){if(st.drag===d)st.drag=null;return}st.drag=null;var w=swW(st),t1=e.changedTouches&&e.changedTouches[0],dx=(t1?t1.clientX:d.lx)-d.x,t=d.base;
-      if(e.timeStamp-d.lt>120)d.v=0;if(dx<-w*.2||d.v<-.35)t=d.base+1;else if(dx>w*.2||d.v>.35)t=d.base-1;st.noclick=Date.now();swGo(st,t)};
+      if(e.timeStamp-d.lt>120)d.v=0;if(dx<-w*.2||d.v<-.35)t=d.base+1;else if(dx>w*.2||d.v>.35)t=d.base-1;st.noclick=Date.now();st.v=d.v;swGo(st,t)};
     tr.addEventListener('touchend',tEnd);tr.addEventListener('touchcancel',tEnd)}
   tr.addEventListener('click',function(e){if(st.noclick&&Date.now()-st.noclick<350){e.preventDefault();e.stopPropagation()}},true);
   /* Trackpads: one sideways swipe moves one page */
@@ -14350,7 +14350,7 @@ document.addEventListener('keydown',function(e){
 if(PHONEQ)PHONEQ.addEventListener('change',function(){if(!PHONEQ.matches){dwClose();dwUnpin()}});
 /* A finger: from the left edge it pulls the menu open, and while the menu is open a swipe left shuts it. Nothing here ever
    stops a touch, and a second finger lets go of the page, so pinch to zoom keeps working. */
-function dwAt(p){var sh=$('.shell');sh.style.transition='none';sh.style.borderRadius=32*p+'px';sh.style.transform='perspective(1200px) translate3d('+p*dwW()+'px,0,0) scale('+(1-.15*p)+') rotateY('+-9*p+'deg)'}
+function dwAt(p){var sh=$('.shell');sh.style.transition='none';if(swCalm()){sh.style.transform='translate3d('+p*dwW()+'px,0,0)';return}sh.style.borderRadius=32*p+'px';sh.style.transform='perspective(1200px) translate3d('+p*dwW()+'px,0,0) scale('+(1-.15*p)+') rotateY('+-9*p+'deg)'}
 document.addEventListener('touchstart',function(e){var t=e.touches[0],d=DW.drag;
   if(e.touches.length>1){if(d)dwDrop(d.on&&d.p>.5);return}
   if(TS.on||(window.visualViewport&&visualViewport.scale>1.01)||!(DW.on||(t.clientX<=34&&dwCan()&&!e.target.closest('input[type=range]'))))return;
@@ -14359,9 +14359,12 @@ document.addEventListener('touchmove',function(e){var d=DW.drag;if(!d||e.touches
   if(!d.on){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){DW.drag=null;return}if(Math.abs(dx)<10||(d.from?dx>0:dx<0))return;
     if(d.from)d.from=Math.min(1,$('.shell').getBoundingClientRect().left/dwW());else dwOpen();if(!DW.on){DW.drag=null;return}d.on=true;d.x=t.clientX;dx=0}
   d.v=(t.clientX-d.lx)/Math.max(1,e.timeStamp-d.lt);d.lx=t.clientX;d.lt=e.timeStamp;
-  d.p=Math.max(0,Math.min(1,d.from+dx/dwW()));if(!swCalm())dwAt(d.p)},{passive:true,capture:true});
-function dwDrop(open){var d=DW.drag,sh=$('.shell');DW.drag=null;if(!d||!d.on)return;void sh.offsetWidth;if(!open){dwClose();return}sh.style.transition=sh.style.transform=sh.style.borderRadius='';dwIn()}
-document.addEventListener('touchend',function(){var d=DW.drag;if(d)dwDrop(Math.abs(d.v)>.3?d.v>0:d.p>.5)},{passive:true,capture:true});
+  d.p=Math.max(0,Math.min(1,d.from+dx/dwW()));if(!dwStill())dwAt(d.p)},{passive:true,capture:true});
+/* let go: the page goes on at the speed of the finger, and only a quick flick open runs a little past its place and settles */
+function dwDrop(open){var d=DW.drag,sh=$('.shell');DW.drag=null;if(!d||!d.on)return;void sh.offsetWidth;var v=Math.abs(d.v),ms=v>.3?Math.max(180,Math.min(350,2.3*(open?1-d.p:d.p)*dwW()/v)):0;
+  if(!open)dwClose();else sh.style.transition=sh.style.transform=sh.style.borderRadius='';
+  if(ms&&dwRoot.classList.contains('dw')&&!dwStill()){sh.style.transitionDuration=ms+'ms';if(open&&!swCalm())sh.style.transitionTimingFunction='cubic-bezier(.3,.75,.3,1.05)'}if(open)dwIn()}
+document.addEventListener('touchend',function(e){var d=DW.drag;if(d&&e.timeStamp-d.lt>100)d.v=0;if(d)dwDrop(Math.abs(d.v)>.3?d.v>0:d.p>.5)},{passive:true,capture:true});
 document.addEventListener('touchcancel',function(){var d=DW.drag;if(d)dwDrop(d.p>.5)},{passive:true,capture:true});
 function tabCurView(){var vs=document.querySelectorAll('.view');for(var i=0;i<vs.length;i++)if(!vs[i].hidden)return vs[i];return null}
 function tabSpringBack(el){if(!el)return;el.style.transition='transform .3s cubic-bezier(.3,1.5,.55,1)';el.style.transform='';setTimeout(function(){if(el.style)el.style.transition=''},340)}
@@ -16222,7 +16225,7 @@ document.addEventListener('touchmove',function(e){if(!D)return;var dy=e.touches[
   /* 1:1 with the finger, backdrop too; the last bit of speed decides, so a push back up keeps it open */
   var ty=e.touches[0].clientY,n=Date.now();if(D.t1)D.v=(ty-D.y1)/Math.max(8,n-D.t1);D.y1=ty;D.t1=n;D.dy=Math.max(0,dy-10);D.b=D.m.querySelector(':scope>.mback');if(D.b){D.b.style.transition='none';D.b.style.opacity=String(Math.max(0,1-D.dy/D.c.offsetHeight))}D.c.style.transform='translateY('+D.dy+'px)';D.c.style.opacity=String(Math.max(.6,1-D.dy/900));if(e.cancelable)e.preventDefault()},{passive:false});
 function end(e){if(!D)return;var d=D;D=null;if(!d.on)return;var v=Date.now()-d.t1>60?0:d.v||0,b=d.b,clr=function(){d.c.style.transform=d.c.style.opacity=d.c.style.transition='';if(b)b.style.opacity=b.style.transition=''};if(b)b.style.transition='opacity .28s ease';d.c.style.transition='transform .28s cubic-bezier(.2,.8,.2,1),opacity .28s ease';
-  if(e.type!=='touchcancel'&&v>-.2&&(d.dy>110||(v>.5&&d.dy>20))){d.c.style.transform='translateY(100%)';d.c.style.opacity='0';if(b)b.style.opacity='0';setTimeout(function(){closeIt(d.m);setTimeout(clr,400)},180)}
+  if(e.type!=='touchcancel'&&v>-.2&&(d.dy>110||(v>.5&&d.dy>20))){var ms=v>.5?Math.max(150,Math.min(280,4*(d.c.offsetHeight-d.dy)/v)):280;d.c.style.transitionDuration=ms+'ms';if(b)b.style.transitionDuration=ms+'ms';d.c.style.transform='translateY(100%)';d.c.style.opacity='0';if(b)b.style.opacity='0';setTimeout(function(){closeIt(d.m);setTimeout(clr,400)},Math.min(180,ms))}
   else{d.c.style.transform='';d.c.style.opacity='';if(b)b.style.opacity='1';setTimeout(clr,300)}}
 document.addEventListener('touchend',end);document.addEventListener('touchcancel',end)})();</script>
 <script>/* Version 199: the highlight glides between options in Faith tabs, History's range switch and Settings pickers */
@@ -17887,7 +17890,8 @@ html body:not(#_) .smgrid>.qcard .fn,html body:not(#_) .qcard .fn{display:flex;f
   setInterval(function(){if(!document.hidden)fit()},2500);
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){soon(0)});else soon(0);
   /* Friends: close an open ••• menu when you tap somewhere else, or pick from it */
-  document.addEventListener('click',function(e){var all=document.querySelectorAll('details.frmore[open]');for(var i=0;i<all.length;i++){var d=all[i];if(!d.contains(e.target)||(e.target.closest&&e.target.closest('.frmenu button')))d.removeAttribute('open')}},true);
+  document.addEventListener('click',function(e){var all=document.querySelectorAll('details.frmore[open]');for(var i=0;i<all.length;i++){var d=all[i],sm=d.contains(e.target)&&e.target.closest&&e.target.closest('summary');if(sm&&fold(d)){e.preventDefault();continue}if(!d.contains(e.target)||(e.target.closest&&e.target.closest('.frmenu button'))){if(!fold(d))d.removeAttribute('open')}}},true);
+  function fold(d){var m=d.querySelector('.frmenu'),c=true;try{c=swCalm()}catch(x){}if(c||!m||!m.animate)return false;if(d._f)return true;d._f=m.animate([{transform:'none',opacity:1},{transform:'scale(.92)',opacity:0}],{duration:120,easing:'ease-in',fill:'forwards'});d._f.onfinish=d._f.oncancel=function(){d.removeAttribute('open');if(d._f)d._f.onfinish=d._f.oncancel=null;try{d._f.cancel()}catch(x){}d._f=null};return true}
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){var d=document.querySelector('details.frmore[open]');if(d){d.removeAttribute('open');var sm=d.querySelector('summary');if(sm)sm.focus()}}});
 })();
 </script>
@@ -19603,6 +19607,16 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk
 @media (max-width:899px) and (prefers-reduced-motion:no-preference){
   html.lite:not(.rm):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.shell,.dw-hl){transition:transform .28s cubic-bezier(.32,.72,0,1)}
 }
+/* ---- touch: it answers within a tenth of a second, and lets go a little slower. Long rows still dim instead of shrinking ---- */
+@media (prefers-reduced-motion:no-preference){
+  html:not(.rm):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(main,.modal,#onb,.toasts,#bbar) :is(.btn,.chip,.prolock,.vs-btn,.fd-tools button):not(:disabled):active,html:not(.rm):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #menub:active{transition-duration:.1s}
+  html:not(.rm):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(#subnav a,.sctab,.swdot){transition:color .15s,opacity .15s,transform .18s var(--ease)}
+  html:not(.rm):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(#subnav a,.sctab,.swdot):active{transform:scale(.97);transition-duration:.1s}
+}
+/* ---- a small menu grows out of the button that opened it ---- */
+@keyframes mnGrow{from{opacity:0;transform:scale(.92)}}
+.frmenu{transform-origin:16px 0}.frmenu[role=menu]{transform-origin:calc(100% - 16px) 0}
+@media (prefers-reduced-motion:no-preference){html:not(.rm):not(.lite) .frmenu.frmenu{animation:mnGrow .16s cubic-bezier(.2,.8,.2,1)}}
 </style>
 <script id="v1170js">
 /* 1.1.70: the section name on phones, beside the menu button */
