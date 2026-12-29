@@ -19633,6 +19633,9 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(.fitmode):has(#v-scripture:not([hidden])) .pgname:not(:empty){display:block}
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main :is(#v-friends,#v-settings,#v-themes,#v-scripture)>.vh h2{opacity:0}
   html.tl-s:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .pgname:not(:empty){background:color-mix(in srgb,var(--pane) 84%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 2px 10px -4px rgba(0,0,0,.2),inset 0 0 0 1px color-mix(in srgb,var(--ink) 8%,transparent)}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scripture .yv-top{top:calc(env(safe-area-inset-top,0px) + 60px)}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scripture .yv-top.stuck{border-radius:0}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scripture .yv-top.stuck::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:calc(env(safe-area-inset-top,0px) + 61px);background:inherit;pointer-events:none}
   html.kb.tl-s:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .pgname:not(:empty){visibility:hidden}
   html.dw:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .pgname:not(:empty){top:calc(env(safe-area-inset-top,0px) + 8px + var(--dwy,0px))}
 }
@@ -19647,7 +19650,9 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk
 (function(){var G={workouts:'Fitness',schedule:'Fitness',history:'Fitness',stats:'Fitness',eat:'Fuel',drink:'Fuel',meals:'Fuel',foods:'Fuel',scripture:'Faith',friends:'Friends',settings:'Settings',themes:'Themes'},R=document.documentElement;;
 function set(){var e=document.getElementById('pgname');var t=G[location.hash.slice(1).split(/[/?]/)[0]]||'',n=document.getElementById('subnav');if(e)e.textContent=t;if(n)n.dataset.t=t;on();requestAnimationFrame(on)}
 /* 1.1.79: it stays at the top right while the page moves under it, on glass once something is under it */
-function on(){var s=document.querySelector('.shell');R.classList.toggle('tl-s',(R.classList.contains('dw')&&s?s.scrollTop:scrollY)>6)}
+function on(){var s=document.querySelector('.shell');R.classList.toggle('tl-s',(R.classList.contains('dw')&&s?s.scrollTop:scrollY)>6);
+  /* the Bible's own header stops under the title, and only then covers what passes above it */
+  var y=document.querySelector('#sc-reader .yv-top');if(y&&y.offsetWidth&&!R.classList.contains('dw'))y.classList.toggle('stuck',y.getBoundingClientRect().top-parseFloat(getComputedStyle(y).top)<1)}
 addEventListener('scroll',on,{passive:true});addEventListener('hashchange',set);set()})();
 </script>
 <script id="v1168js">
