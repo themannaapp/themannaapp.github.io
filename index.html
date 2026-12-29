@@ -14353,7 +14353,7 @@ if(PHONEQ)PHONEQ.addEventListener('change',function(){if(!PHONEQ.matches){dwClos
    stops a touch, and a second finger lets go of the page, so pinch to zoom keeps working. */
 function dwAt(p){var sh=$('.shell');sh.style.transition='none';if(swCalm()){sh.style.transform='translate3d('+p*dwW()+'px,0,0)';return}sh.style.borderRadius=32*p+'px';sh.style.transform='perspective(1200px) translate3d('+p*dwW()+'px,0,0) scale('+(1-.15*p)+') rotateY('+-9*p+'deg)'}
 function dwFrom(el){
-  if(!el||!el.closest||!el.closest('.shell')||el.closest('#subnav,.modal,[role=dialog],.sheet,input,textarea,select,[contenteditable],[role=slider],.hpscroll,.chips,.co-list,.sctabs,.hptabs,.swdots,.swipe,.swrow,[data-swipe],.mv-grip'))return false;
+  if(!el||!el.closest||!el.closest('.shell')||el.closest('#subnav,.modal,[role=dialog],.sheet,input,textarea,select,[contenteditable],[role=slider],.hpscroll,.chips,.co-list,.sctabs,.hptabs,.swipe,.swrow,[data-swipe],.mv-grip'))return false;
   for(var n=el;n&&!n.classList.contains('shell');n=n.parentElement){
     if(n.classList.contains('swtrack')){if(n.scrollLeft>2)return false;continue}
     if(n.scrollWidth>n.clientWidth+12&&n.clientWidth&&/auto|scroll/.test(getComputedStyle(n).overflowX))return false}
@@ -14400,6 +14400,7 @@ document.addEventListener('touchmove',function(e){
   if(!tabSwipe)return;if(e.touches.length!==1||DW.on){tabSwipe=null;return}
   var t=e.touches[0],dx=t.clientX-tabSwipe.x,dy=t.clientY-tabSwipe.y;
   if(!tabSwipe.on){
+    if(dx>16){tabSwipe=null;return} /* a swipe right is the menu's, never the page before */
     if(Math.abs(dx)>16&&Math.abs(dx)>Math.abs(dy)*1.4)tabSwipe.on=true;
     else if(Math.abs(dy)>16){tabSwipe=null;return}
   }
