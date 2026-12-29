@@ -14361,20 +14361,26 @@ function dwFrom(el){
 document.addEventListener('touchstart',function(e){var t=e.touches[0],d=DW.drag;
   if(e.touches.length>1){if(d)dwDrop(d.on&&d.p>.5);return}
   if(TS.on||(window.visualViewport&&visualViewport.scale>1.01)||!(DW.on||(dwCan()&&dwFrom(e.target))))return;
-  DW.drag={x:t.clientX,y:t.clientY,from:DW.on?1:0,p:DW.on?1:0,v:0,lx:t.clientX,lt:e.timeStamp,t0:e.timeStamp,on:false,op:!DW.on}},{passive:true,capture:true});
-document.addEventListener('touchmove',function(e){var d=DW.drag;if(!d||e.touches.length>1)return;var t=e.touches[0],dx=t.clientX-d.x,dy=t.clientY-d.y;
+  DW.drag={x:t.clientX,y:t.clientY,from:DW.on?1:0,p:DW.on?1:0,v:0,lx:t.clientX,lt:e.timeStamp,t0:e.timeStamp,on:false,op:!DW.on};dwKeep(e.target)},{passive:true,capture:true});
+function dwMove(e){var d=DW.drag;if(!d||e.touches.length>1)return;var t=e.touches[0],dx=t.clientX-d.x,dy=t.clientY-d.y;
   if(!d.on){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){DW.drag=null;return}if(Math.abs(dx)<10||(d.from?dx>0:dx<0))return;
     /* opening: clearly sideways, and not a press held first */
     if(d.op){if(e.timeStamp-d.t0>700){DW.drag=null;return}if(dx<12||dx<Math.abs(dy)*1.4)return}
     if(d.from)d.from=Math.min(1,$('.shell').getBoundingClientRect().left/dwW());else dwOpen();if(!DW.on){DW.drag=null;return}d.on=true;d.x=t.clientX;dx=0}
   d.v=(t.clientX-d.lx)/Math.max(1,e.timeStamp-d.lt);d.lx=t.clientX;d.lt=e.timeStamp;
-  d.p=Math.max(0,Math.min(1,d.from+dx/dwW()));if(!dwStill())dwAt(d.p)},{passive:true,capture:true});
+  d.p=Math.max(0,Math.min(1,d.from+dx/dwW()));if(!dwStill())dwAt(d.p)}
 /* let go: the page goes on at the speed of the finger, and only a quick flick open runs a little past its place and settles */
 function dwDrop(open){var d=DW.drag,sh=$('.shell');DW.drag=null;if(!d||!d.on)return;void sh.offsetWidth;var v=Math.abs(d.v),ms=v>.3?Math.max(180,Math.min(350,2.3*(open?1-d.p:d.p)*dwW()/v)):0;
   if(!open)dwClose();else sh.style.transition=sh.style.transform=sh.style.borderRadius='';
   if(ms&&dwRoot.classList.contains('dw')&&!dwStill()){sh.style.transitionDuration=ms+'ms';if(open&&!swCalm())sh.style.transitionTimingFunction='cubic-bezier(.3,.75,.3,1.15)'}if(open)dwIn()}
-document.addEventListener('touchend',function(e){var d=DW.drag;if(d&&e.timeStamp-d.lt>100)d.v=0;if(d)dwDrop(d.op?d.v>.1||(d.v>-.1&&d.p>.2):Math.abs(d.v)>.3?d.v>0:d.p>.5)},{passive:true,capture:true});
-document.addEventListener('touchcancel',function(){var d=DW.drag;if(d)dwDrop(d.p>(d.op?.2:.5))},{passive:true,capture:true});
+function dwEnd(e){var d=DW.drag;if(d&&e.timeStamp-d.lt>100)d.v=0;if(d)dwDrop(d.op?d.v>.1||(d.v>-.1&&d.p>.2):Math.abs(d.v)>.3?d.v>0:d.p>.5)}
+function dwLost(){var d=DW.drag;if(d)dwDrop(d.p>(d.op?.2:.5))}
+var DWT=[['touchmove',dwMove],['touchend',dwEnd],['touchcancel',dwLost]];
+DWT.forEach(function(x){document.addEventListener(x[0],x[1],{passive:true,capture:true})});
+/* A page can redraw under the finger. The browser then sends the rest of that touch only to the part that is gone, so listen there too */
+function dwKeep(el){if(!el||!el.addEventListener)return;var L=DWT.map(function(x){return [x[0],function(e){if(!el.isConnected)x[1](e);if(x[0]!=='touchmove')off()}]});
+  function off(){L.forEach(function(x){el.removeEventListener(x[0],x[1])})}
+  L.forEach(function(x){el.addEventListener(x[0],x[1],{passive:true})})}
 function tabCurView(){var vs=document.querySelectorAll('.view');for(var i=0;i<vs.length;i++)if(!vs[i].hidden)return vs[i];return null}
 function tabSpringBack(el){if(!el)return;el.style.transition='transform .3s cubic-bezier(.3,1.5,.55,1)';el.style.transform='';setTimeout(function(){if(el.style)el.style.transition=''},340)}
 /* swipe left to the next main page (a swipe right opens the menu), with a rubber band at the last page */
