@@ -80,7 +80,7 @@ test('motion',async()=>{for(const g of['high','low']){const{ctx,page,errs}=await
  await step('Faith tab',()=>document.querySelectorAll('.sctab')[2].click());
  out('  errors '+JSON.stringify(errs));await ctx.close()}});
 `;
-const src=(T==='extra'?EXTRA:(await raw('tests/'+T+'.test.mjs')).replace(/^import .*$/gm,'').replace(/import\.meta\.url/g,'""'));
+const src=(T==='extra'?EXTRA:(await raw('tests/'+T+'.test.mjs')).replace(/^import .*$/gm,'').replace(/import\.meta\.url/g,'""').replace(/setTimeout\(r, ms\)/,'setTimeout(r, ms*'+(+q.get('x')||1)+')'));
 const AF=Object.getPrototypeOf(async()=>{}).constructor;
 await new AF('assert','test','before','after','afterEach','fs','path','fileURLToPath','openBrowser','startSite','browser_','out','VER','process',T==='extra'?'const browser=browser_,sleep=ms=>new Promise(r=>setTimeout(r,ms));'+src:src)(assert,test,f=>befores.push(f),none,none,{readFileSync:()=>VER},{resolve:()=>'',dirname:()=>'',join:()=>''},()=>'',async()=>({browser}),async()=>({url:location.origin,close:none}),browser,out,VER,{env:{}});
 for(const b of befores)await b();
