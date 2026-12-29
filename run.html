@@ -1,6 +1,6 @@
 <!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Manna checks</title>
 <style>body{margin:0;background:#888;font:12px/1.4 sans-serif}iframe{border:0;display:block;background:#fff}pre{white-space:pre-wrap;background:#fff;margin:0;padding:6px}vercel-live-feedback{display:none}</style>
-<pre id="o" role="log">starting</pre><div id="f"></div>
+<div id="f" style="min-height:940px"></div><pre id="o" role="log">starting</pre>
 <script type="module">
 /* Preview only, never merged: runs the phone tests of a commit inside this page, with a small stand-in for the browser driver. ?S=commit&T=phone-layout|motion|under13|extra&n=1,2 */
 const q=new URLSearchParams(location.search),S=q.get('S')||'',T=q.get('T')||'phone-layout',only=(q.get('n')||'').split(',').filter(Boolean).map(Number),lines=[];
@@ -35,15 +35,17 @@ class Page{constructor(c){this.c=c;this.on_=[];this.routes=[];const P=this;let d
  async goto(u){let html=HTML;const P=this,me=new URL(u);
   for(const[m,h]of this.routes)if(m(new URL('/',me))){await h({fetch:async()=>({text:async()=>html}),fulfill:async o=>{html=o.body},request:()=>({method:()=>'GET',url:()=>me.href})})}
   if(this.c.o.reducedMotion==='reduce')html=html.replace(/prefers-reduced-motion:\s*reduce/g,'min-width:1px').replace(/prefers-reduced-motion:\s*no-preference/g,'max-width:0px');
+  if(this.c.o.hasTouch||this.c.o.viewport.width<900)html=html.replace(/pointer:\s*coarse|hover:\s*none/g,'min-width:1px').replace(/pointer:\s*fine|hover:\s*hover/g,'max-width:0px');
   html+='<style>vercel-live-feedback{display:none}::-webkit-scrollbar{display:none}html,html *{scrollbar-width:none!important}</style>';
   const f=this.f=document.createElement('iframe');f.width=this.c.o.viewport.width;f.height=this.c.o.viewport.height;f.src='/robots.txt';const F=document.getElementById('f');F.textContent='';F.append(f);await new Promise(r=>f.onload=r);
   const w=this.w=f.contentWindow;w.history.replaceState(null,'',me.pathname+me.hash);
+  if(this.c.o.hasTouch){w.ontouchstart=null;Object.defineProperty(w.navigator,'maxTouchPoints',{value:5,configurable:true})}
   const net=this.routes,wf=w.fetch.bind(w);w.fetch=async(i,o)=>{const url=new URL(String(i?.url||i),me.origin),r=net.find(([m])=>m(url));if(!r)return wf(i,o);let res;await r[1]({request:()=>({method:()=>(o?.method||i?.method||'GET').toUpperCase(),url:()=>url.href}),fulfill:async x=>{res=new w.Response(x.body,{status:x.status||200,headers:{'Content-Type':x.contentType||'text/plain'}})}});return res};
   if(net.length>0&&this.c.o.serviceWorkers==='block'){const no=(m,u)=>{const url=new URL(u,me.origin);net.find(([m2])=>m2(url))?.[1]({request:()=>({method:()=>m,url:()=>url.href}),fulfill:async()=>{}})};w.navigator.sendBeacon=u=>{no('POST',u);return true};w.XMLHttpRequest=function(){this.open=(m,u)=>no(m,u);this.send=this.setRequestHeader=this.abort=this.addEventListener=()=>{}};w.WebSocket=function(u){no('WS',u.replace(/^ws/,'http'));this.close=this.send=this.addEventListener=()=>{}}}
   for(const[fn,a]of this.c.init)w.eval('('+fn+')')(a===undefined?undefined:JSON.parse(js(a)));
   w.document.open();
   w.addEventListener('error',e=>{if(e.message)P.on_.forEach(g=>g(new Error(e.message+' @'+e.lineno)))});w.addEventListener('unhandledrejection',e=>P.on_.forEach(g=>g(new Error('promise '+(e.reason?.message||e.reason)))));
-  w.document.write(html);w.document.close();await new Promise(r=>{if(w.document.readyState==='complete')r();else w.addEventListener('load',()=>r());setTimeout(r,15000)})}
+  w.document.write(html);w.document.close();await new Promise(r=>{if(w.document.readyState==='complete')r();else w.addEventListener('load',()=>r());setTimeout(r,15000)});for(let i=0;i<120;i++){const s=w.document.getElementById('splash');if(!s||s.hidden||!vis(s))break;await sleep(100)}}
  async evaluate(fn,a){const r=await this.w.eval('('+fn+')')(a===undefined?undefined:JSON.parse(js(a)));return r===undefined?undefined:JSON.parse(js(r))}
  async waitForFunction(fn,a,o={}){const t=Date.now()+(o.timeout||30000),f=this.w.eval('('+fn+')');while(Date.now()<t){if(f(a))return;await sleep(o.polling||60)}throw new AE('waited too long for '+String(fn).slice(0,90))}
  locator(s){const v=/:visible/.test(s),c=s.replace(/:visible/g,'');return new Loc(this,()=>[...this.w.document.querySelectorAll(c)].filter(e=>!v||vis(e)))}
@@ -56,7 +58,7 @@ const none=()=>{};let befores=[];
 const EXTRA=`
 const env={browser};const site={url:location.origin};
 const prefs=(v)=>{const d=new Date(),p=n=>String(n).padStart(2,'0');localStorage.setItem('manna.prefs.v1',JSON.stringify({onboarded:true,toured:true,name:'Sam',age:31,weight:68,height:168,units:'lb',goal:'lose',themeMode:'paper',seenV:v.v,meals:[],useSched:true}));localStorage.setItem('manna.landed','1');localStorage.setItem('manna.a2hs.v1','{"never":true}');localStorage.setItem('manna.gfx.v1',v.g)};
-async function op(w,h,g,o){const ctx=await browser.newContext(Object.assign({viewport:{width:w,height:h}},o));await ctx.addInitScript(prefs,{v:String(JSON.parse(VER).v),g});const page=await ctx.newPage(),errs=[];page.on('pageerror',e=>errs.push(e.message));await page.goto(site.url+'/#today');await sleep(2200);for(let k=0;k<5;k++){if(!await page.evaluate(()=>{for(const m of document.querySelectorAll('.modal:not([hidden])')){const b=m.querySelector('[data-act=wnclose],[data-act=apclose],[data-act=uplater],[data-act=fmclose],.x');if(b){b.click();return true}}return false}))break;await sleep(500)}return{ctx,page,errs}}
+async function op(w,h,g,o){const ctx=await browser.newContext(Object.assign({viewport:{width:w,height:h},hasTouch:true},o));await ctx.addInitScript(prefs,{v:String(JSON.parse(VER).v),g});const page=await ctx.newPage(),errs=[];page.on('pageerror',e=>errs.push(e.message));await page.goto(site.url+'/#today');await sleep(2200);for(let k=0;k<5;k++){if(!await page.evaluate(()=>{for(const m of document.querySelectorAll('.modal:not([hidden])')){const b=m.querySelector('[data-act=wnclose],[data-act=apclose],[data-act=uplater],[data-act=fmclose],.x');if(b){b.click();return true}}return false}))break;await sleep(500)}return{ctx,page,errs}}
 const go=async(p,v)=>{await p.evaluate(x=>{location.hash='#'+x},v);await sleep(900);await p.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await sleep(200)};
 test('sizes and places',async()=>{for(const[w,h]of[[360,740],[390,844],[430,932]]){const{ctx,page,errs}=await op(w,h,'high');
  for(const v of['today','workouts','schedule','history','stats','eat','drink','meals','foods','friends','scripture','settings','themes']){await go(page,v);
