@@ -12962,7 +12962,7 @@ function lineChart(pts,fmtY,col){if(pts.length<2)return '<p class="small muted">
   var area=d+' L'+X(pts[pts.length-1].x).toFixed(1)+' '+(H-P)+' L'+X(pts[0].x).toFixed(1)+' '+(H-P)+' Z';
   var f=function(t){return new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric'})};
   return '<div class="lc"><svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="Chart from '+fmtY(pts[0].y)+' to '+fmtY(pts[pts.length-1].y)+'"><path d="'+area+'" fill="'+c+'" opacity=".12"/><path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>'
-    +pts.map(function(p,i){return i===pts.length-1?'<circle cx="'+X(p.x).toFixed(1)+'" cy="'+Y(p.y).toFixed(1)+'" r="4" fill="'+c+'"/>':''}).join('')+'</svg>'
+    +pts.map(function(p,i){return i===pts.length-1?'<path class="lc-d" d="M'+X(p.x).toFixed(1)+' '+Y(p.y).toFixed(1)+'h.01" fill="none" stroke="'+c+'" stroke-width="9" stroke-linecap="round" vector-effect="non-scaling-stroke"/>':''}).join('')+'</svg>'
     +'<div class="lc-x"><span>'+f(x0)+'</span><span>'+f(x1)+'</span></div></div>'}
 function sampleLine(){var t=Date.now(),p=[];for(var i=0;i<8;i++)p.push({x:t-(7-i)*7*864e5,y:60+i*3+(i%3)*2});return lineChart(p,function(v){return v})}
 var LBKG=2.20462;
@@ -15411,7 +15411,7 @@ function v39yearHtml(pro){var D=v39days(),N=26,st=weekStart();st.setDate(st.getD
   var grid='<div class="v39yr" aria-hidden="true"><div class="v39mo">'+months+'</div><div class="v39grid">'+cells+'</div></div>'
     +'<div class="v39key" aria-hidden="true"><span>Less</span><i class="v39c l0"></i><i class="v39c l1"></i><i class="v39c l2"></i><i class="v39c l3"></i><span>More</span><small>Lightest is food logged, middle is a workout, darkest is both.</small></div>';
   var head='<h3>Your year in Manna</h3>';
-  if(!pro){var sq='';for(var q=0;q<98;q++)sq+='<i class="v39c l'+[0,1,2,1,3,0,2][(q*5+(q>>2))%7]+'"></i>';return proLock('Your year in Manna','Every active day on one map, with a report for each month.','insights','<div class="px-map">'+sq+'</div>','your year')}
+  if(!pro){var sq='';for(var q=0;q<154;q++)sq+='<i class="v39c l'+[0,1,2,1,3,0,2][(q*5+(q>>2))%7]+'"></i>';return proLock('Your year in Manna','Every active day on one map, with a report for each month.','insights','<div class="px-map">'+sq+'</div>','your year')}
   if(!tot)return head+grid+'<p class="small muted" style="margin:0">Log a meal or finish a workout and your first square fills in.</p>';
   return head+'<p class="vh-only">'+esc(plu(tot,'active day')+' in the last 6 months, '+plu(wk,'workout')+', current streak '+plu(now,'day')+'.')+'</p>'+grid
     +'<div>'+fRow('Active days',String(tot),'Last 6 months')+fRow('Longest run',plu(best,'day'))+fRow('Workouts',String(wk))+fRow('Workout time',durTxt(min/60000))+'</div>'
@@ -19901,6 +19901,35 @@ html:not(#_):not(#_):not(#_)[data-vtheme="veil"]:not(.toon)::before{background:l
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_).dw .pgname:not(:empty)::before{top:var(--dwy,0px)}
   html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 68px)}
 }
+/* ---- the first card starts at the same height on every page with tabs (Settings and Friends sat 4 to 12 lower), and the workout streak too ---- */
+@media (max-width:899px){
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-friends #x40-ftabs:not([hidden]){margin-top:-4px}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-settings #s-sw .swdots:not([hidden]){margin-top:-4px;margin-bottom:12px}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #w-streak.card{margin-top:0}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-workouts #w-sug{margin:0 0 12px}
+}
+/* ---- empty space at the end of a card ---- */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main :is(#w-sres:empty,#w-nav:not(:has(button:not(:disabled)))){display:none}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-settings .card>p.small.muted:last-child{margin-bottom:0}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-themes #th-now .yr{padding-bottom:0}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-themes #th-grid>.thg:first-child{margin-top:0}
+/* ---- the line under a heading sits equally close on every card ---- */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-stats #st-x40g.card.stack>h3+p.muted,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-stats #st-x7t.card.stack>h3+p.muted{margin-top:-12px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-stats #st-x7p.card.stack>h3+p.muted{margin-top:-14px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #sc-mem.card.stack>h3+p.muted{margin-top:-16px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #sh-make #smk-top>.fi-sh+p{margin-top:-8px}
+/* ---- the small bars under Fiber, Sodium and Sugar end where the words begin and end ---- */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(main,.modal) .fd-stats>div{padding-right:11px}
+@media (max-width:379px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(main,.modal) .fd-stats>div{padding-right:9px}}
+/* ---- Recipes: the bowl stands clear of the corner, and the band is as tall as its title needs ---- */
+@media (max-width:899px){
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) section.view>#r-build>h3{min-height:0;padding-block:18px;padding-right:80px}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) section.view>#r-build>h3::after{right:16px;top:50%;transform:translateY(-50%)}
+}
+/* ---- sample charts in the Pro cards: the year map fills its box, and the last point is round ---- */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .px-map{grid-template-rows:repeat(7,auto);grid-auto-columns:minmax(0,1fr)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .px-map i{width:auto;height:auto;aspect-ratio:1}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .lc path.lc-d{stroke:var(--ink)}
 </style>
 <script id="v1170js">
 /* 1.1.70: the section name on phones, beside the menu button */
