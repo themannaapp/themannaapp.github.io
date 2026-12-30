@@ -13,7 +13,7 @@ var S=q.get('S'),F=q.get('F')||'index.html';if(!/^[\w.\/-]+$/.test(S+F))return;
 history.replaceState(null,'','/look?'+q+'#'+(q.get('V')||'today'));
 var d=new Date(),day=function(n){var x=new Date();x.setDate(x.getDate()-n);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')},now=Date.now(),st=window.localStorage;
 var SET=window.setTimeout.bind(window),errs=[];
-window.fetch('https://raw.githubusercontent.com/themannaapp/themannaapp.github.io/'+S+'/'+F).then(function(r){return r.text()}).then(function(t){
+window.fetch('https://raw.githubusercontent.com/themannaapp/themannaapp.github.io/'+S+'/'+F).then(function(r){return r.text()}).then(function(t){if(q.get('P'))t=t.replace('HOLDMS=650','HOLDMS=1e9');
   var VER=q.get('U')||(t.match(/APPV='(\d+)'/)||[0,'999'])[1];st.clear();
   var m=function(name,kcal,p,c,f,t){return {id:'x'+name.length+t,k:'k'+name.length+t,name:name,q:1,n:{kcal:kcal,p:p,c:c,f:f,fib:8,fe:4,b12:2,vd:3,na:600,k:800},al:[],t:t,via:'typed'}};
   var hist=[],foodDays={},wlog=[];for(var i=1;i<30;i++){if(i%2)hist.push({id:'h'+i,wid:i%4==1?'g1':'g3',name:i%4==1?'Push Day':'Leg Day',cat:'gym',ts:now-i*864e5,sets:18+i%5,vol:9000+i*40,unit:'lb',top:{},ms:2700000,kcal:240,prs:[],log:[{n:'Bench press',k:'reps',s:[{w:40,r:12,t:0},{w:40,r:12,t:0}]}]});if(i%3)foodDays[day(i)]={k:1900+i*7,p:110,c:200,f:60};if(i%7==0)wlog.push({d:day(i),kg:70-i/30})}
@@ -29,8 +29,12 @@ window.fetch('https://raw.githubusercontent.com/themannaapp/themannaapp.github.i
   document.open();document.write(t);document.close();
   window.addEventListener('error',function(e){errs.push(e.message+' @'+e.lineno)});
   var C=(q.get('C')||'').split(';').filter(Boolean),k=0;
-  SET(function nx(){if(k<C.length){var e=document.querySelector(C[k++]);if(e)e.click();else errs.push('no '+C[k-1]);if(q.get('P')&&k===C.length)document.getAnimations().forEach(function(x){x.pause();x.currentTime=+q.get('P')});SET(nx,700)}else{var y=+(q.get('Y')||0);if(q.get('E')==='1')y=99999;if(y){window.scrollTo({top:y,behavior:'instant'});if(q.get('up')==='1')for(var u=1;u<9;u++)(function(u){SET(function(){window.scrollTo({top:y-u*8,behavior:'instant'})},60+u*40)})(u)}if(q.get('X')){var z=[].slice.call(document.querySelectorAll('.modal:not([hidden]) .mcard')).pop();if(z)z.scrollTop=+q.get('X')}
-    SET(function(){if(+q.get('A'))parent.postMessage(audit(errs),location.origin)},900)}},+(q.get('D')||2200));
+  SET(function nx(){if(k<C.length){var sl=C[k++],hold=sl[0]==='!',e=[].filter.call(document.querySelectorAll(hold?sl.slice(1):sl),function(x){return x.offsetWidth})[0]||document.querySelector(hold?sl.slice(1):sl),fz=q.get('P')&&k===C.length;
+    if(fz){if(e)e.scrollIntoView({block:'center',behavior:'instant'});window.setTimeout=function(f,ms){return ms>=300?0:SET(f,ms)}}
+    var tap=function(){if(!e)errs.push('no '+sl);else if(hold){var r=e.getBoundingClientRect(),o={bubbles:true,clientX:r.left+r.width/2,clientY:r.top+r.height/2,isPrimary:true,button:0,width:20,height:20,pointerType:'touch'};e.dispatchEvent(new PointerEvent('pointerdown',o));if(!fz)SET(function(){document.dispatchEvent(new PointerEvent('pointerup',o))},+(q.get('L')||900))}else e.click();
+    if(fz)SET(function(){document.getAnimations().forEach(function(x){if(x.effect&&x.effect.getTiming().iterations===Infinity)return;x.pause();x.currentTime=+q.get('P')})},110)};
+    if(fz)SET(tap,500);else tap();SET(nx,fz?1500:hold?1400:700)}else{var y=+(q.get('Y')||0);if(q.get('E')==='1')y=99999;if(y){window.scrollTo({top:y,behavior:'instant'});if(q.get('up')==='1')for(var u=1;u<9;u++)(function(u){SET(function(){window.scrollTo({top:y-u*8,behavior:'instant'})},60+u*40)})(u)}if(q.get('X')){var z=[].slice.call(document.querySelectorAll('.modal:not([hidden]) .mcard')).pop();if(z)z.scrollTop=+q.get('X')}
+    SET(function(){if(errs.length)document.title='ERR '+errs.join(' | ');if(+q.get('A'))parent.postMessage(audit(errs),location.origin)},900)}},+(q.get('D')||2200));
 });
   function lum(c){return c.slice(0,3).map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}).reduce(function(a,v,i){return a+v*[.2126,.7152,.0722][i]},0)}
   function audit(errs){var cv=document.createElement('canvas').getContext('2d',{willReadFrequently:true});var rgb=function(c){cv.clearRect(0,0,1,1);cv.fillStyle='#000';cv.fillStyle=c;cv.fillRect(0,0,1,1);var d=cv.getImageData(0,0,1,1).data;return [d[0],d[1],d[2],d[3]/255]};
