@@ -13569,10 +13569,11 @@ function tickBtn(){var s=SVD;SVD=null;if(!s||Date.now()-s.t>6000)return;setTimeo
   var b=document.body.contains(s.b)?s.b:byKey(s.k);if(!b||!b.offsetWidth||b.classList.contains('tk'))return;
   var c=getComputedStyle(b),st=c.position==='static';b.style.setProperty('--tk',c.color);if(st)b.style.position='relative';b.classList.add('tk');
   setTimeout(function(){b.classList.remove('tk');b.style.removeProperty('--tk');if(st)b.style.position=''},1000)},30)}
-function burst(b){if(swCalm())return;var k=key(b),q=(b.querySelector('svg,.em')||b).getBoundingClientRect();if(!q.width)return;
+function burst(b){if(swCalm())return;var k=key(b);setTimeout(function(){ /* once the card has redrawn, from where the button is now */
+  var n=document.body.contains(b)?b:byKey(k);if(!n)return;var q=(n.querySelector('svg,.em')||n).getBoundingClientRect();if(!q.width)return;
   var d=document.createElement('div');d.className='bst';d.setAttribute('aria-hidden','true');d.style.left=q.left+q.width/2+'px';d.style.top=q.top+q.height/2+'px';
-  for(var i=0,h='';i<8;i++)h+='<i style="--a:'+i*45+'deg"></i>';d.innerHTML=h;document.body.appendChild(d);setTimeout(function(){d.remove()},700);
-  setTimeout(function(){var n=document.body.contains(b)?b:byKey(k);if(n){n.classList.add('bpop');setTimeout(function(){n.classList.remove('bpop')},420)}},40)}
+  for(var i=0,h='';i<8;i++)h+='<i style="--a:'+i*45+'deg"></i>';d.innerHTML=h;document.body.appendChild(d);n.classList.add('bpop');
+  setTimeout(function(){d.remove();n.classList.remove('bpop')},700)},45)}
 function hdKind(b){return !b?0:HOLD1.indexOf(b.dataset.act)>-1?1:HOLD2.indexOf(b.dataset.act)>-1?2:0}
 function hdOff(h){clearTimeout(h.tm);h.b.classList.remove('hd-on');setTimeout(function(){if(!HD||HD===h||HD.b!==h.b)h.b.classList.remove('hd')},200)}
 function hdGo(h){h.done=true;hdOff(h);var b=document.body.contains(h.b)?h.b:byKey(h.k);if(!b)return;buzz(12);b.click();if(h.n===2){b=document.body.contains(b)?b:byKey(h.k);if(b)b.click()}}
@@ -19767,11 +19768,11 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .tk::after{content:"";display:block;position:absolute;inset:0;width:22px;height:22px;margin:auto;padding:0;border:0;opacity:1;transform:none;background:var(--tk);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.500 12.500l4.300 4.300 8.700-9.300'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.500 12.500l4.300 4.300 8.700-9.300'/%3E%3C/svg%3E") center/contain no-repeat}
 @keyframes tkDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes tkWipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
-@keyframes bstGo{from{opacity:1;transform:rotate(var(--a)) translateY(-10px)}to{opacity:0;transform:rotate(var(--a)) translateY(-28px) scale(.35)}}
+@keyframes bstGo{from{opacity:1;transform:rotate(var(--a)) translateY(-12px)}65%{opacity:1}to{opacity:0;transform:rotate(var(--a)) translateY(-30px) scale(.4)}}
 @keyframes bstPop{0%{transform:none}40%{transform:scale(1.22)}100%{transform:none}}
 .bst{position:fixed;z-index:99999;width:0;height:0;pointer-events:none}
-.bst i{position:absolute;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--sun,#F5B72E);opacity:0;animation:bstGo .52s cubic-bezier(.15,.8,.35,1) both}
-.bst i:nth-child(even){background:var(--ink)}
+.bst i{position:absolute;width:6px;height:6px;margin:-3px;border-radius:50%;background:#F5A300;opacity:0;animation:bstGo .52s cubic-bezier(.15,.8,.35,1) both}
+.bst i:nth-child(even){background:#F0795B}
 @media (prefers-reduced-motion:no-preference){
 html:not(.rm):not(.lite) .mtoast.in .mt-tk path{animation:tkDraw .34s cubic-bezier(.3,.7,.3,1) .12s both}
 html:not(.rm):not(.lite) .tk::after{animation:tkWipe .28s cubic-bezier(.3,.7,.3,1) both}
