@@ -19823,6 +19823,13 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-settings :is(button,a).yr:not(.hd):active,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(main,.modal) :is(button,a).yr:not(.hd):active{opacity:.6;transition:opacity .1s}
 /* tabs and the buttons under a verse: smaller, without the dimming on top */
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(#subnav a,.sctab,.swdot,.vs-btn):active{opacity:1}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(main,.modal) :is(summary:not(.btn),.yic):active{opacity:.6;transition:opacity .1s}
+/* a switch: the knob stretches toward where it is going */
+@media (prefers-reduced-motion:no-preference){
+  html:not(.rm):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.ysw,#v-settings input[type=checkbox])::before{transition:transform .18s cubic-bezier(.2,.8,.2,1),width .1s ease-out}
+  html:not(.rm):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.ysw,#v-settings input[type=checkbox]):active::before{width:26px;border-radius:11px}
+  html:not(.rm):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.ysw:checked,.ysw[aria-checked=true],#v-settings input[type=checkbox]:checked):active::before{transform:translateX(16px)}
+}
 /* a hold on a delete already shows itself by filling up */
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .fd-acts>button.hd:active,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.seelink,.linkbtn).hd:active{opacity:1}
 
