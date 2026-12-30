@@ -74,7 +74,7 @@ window.fetch('https://raw.githubusercontent.com/themannaapp/themannaapp.github.i
       say('=====');Object.keys(R).sort(function(a,b){return R[b].length-R[a].length}).forEach(function(k){say('## '+k+'  ('+R[k].length+')\n   '+R[k].join('\n   '))});
       if(errs.length)say('ERR '+errs.slice(0,20).join(' | '));say('END '+q.get('V'))})().catch(function(x){say('BROKE '+q.get('V')+' '+(x&&x.stack||x))})}
   function undoTest(errs){var D=document,say=function(x){parent.postMessage(x,location.origin)},wait=function(ms){return new Promise(function(r){SET(r,ms)})},vis=function(e){return e.offsetWidth&&e.checkVisibility()},P=function(k){return JSON.stringify(k==='cl'?JSON.parse(localStorage.getItem('manna.cl.v1')||'null'):JSON.parse(localStorage.getItem('manna.prefs.v1'))[k])},
-    hit=function(sel){if(sel==='?')return [].some.call(D.querySelectorAll('[data-act=sreset]'),vis)||hit('[data-act=schedit]');var e=[].filter.call(D.querySelectorAll(sel),vis)[0];if(!e)return false;e.click();return true};
+    hit=function(sel){if(sel==='?')return [].some.call(D.querySelectorAll('[data-act=sreset]'),vis)||hit('[data-act=schedit]');var la=sel.slice(-1)==='$',L=[].filter.call(D.querySelectorAll(la?sel.slice(0,-1):sel),vis),e=la?L[L.length-1]:L[0];if(!e)return false;e.click();return true};
     var T=[
      ['schedule cleared','schedule',['?'],['[data-act=sreset]'],'plans'],
      ['second workout off a day','schedule',['?'],['[data-act=dayxdel]'],'plansX'],
@@ -84,8 +84,8 @@ window.fetch('https://raw.githubusercontent.com/themannaapp/themannaapp.github.i
      ['saved verse','scripture',['#sct-saved'],['#v-scripture .seelink[data-act=vsave]'],'vsaved'],
      ['saved workout','workouts',['[data-act=wsel]'],['[data-act=wsave]'],'savedW'],
      ['logged food','meals',[],['[data-act=mealinfo]','[data-act=fpdel]'],'meals'],
-     ['favorite food','eat',['.fd-add[data-act=addfood]','[data-act=mealinfo]','[data-act=fpfav]'],['[data-act=fpfav]'],'favs'],
-     ['coach note','today',['#menub','#drawer [data-act=coachopen]','[data-act=coside]'],['[data-act=comemdel]'],'coMem'],
+     ['favorite food','eat',['.fd-add[data-act=addfood]$','[data-act=mealinfo]$','[data-act=fpfav]'],['[data-act=fpfav]'],'favs'],
+     ['coach note','today',['#menub','#drawer [data-act=coachopen]','[data-act=coside]','#co-memb>summary'],['[data-act=comemdel]'],'coMem'],
      ['prayer','scripture',['#sct-notes'],['[data-act=x7pdel]'],'prl']];
     (async function(){for(var i=0;i<T.length;i++){var t=T[i],m;for(var g=0;g<3&&(m=[].filter.call(D.querySelectorAll('.modal:not([hidden]) .mx,.modal:not([hidden]) .co-x'),vis)[0]);g++){m.click();await wait(500)}
       location.hash='today';await wait(300);location.hash=t[1];await wait(700);var miss='';for(var j=0;j<t[2].length;j++){if(!hit(t[2][j]))miss+=' no '+t[2][j];await wait(500)}
