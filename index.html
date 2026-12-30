@@ -7429,7 +7429,7 @@ function howFlush(){
    .catch(function(){ks.forEach(function(k){delete HOWPEND[k];HOWFAIL[k]=1});refresh()});
 }
 function howFill(names){if(!HOWREADY){howLoad();return}(names||[]).forEach(function(n){var h=howOf(n);if(!h||h.src==='like')howQueue(n)})}
-function howBody(name,aiHow){if(!HOWREADY&&!aiHow){howLoad();return '<p class="muted">Loading the steps…</p>'}
+function howBody(name,aiHow){if(!HOWREADY&&!aiHow){howLoad();return skel('Loading the steps…',3)}
   var h=howOf(name,aiHow),l=String(name).toLowerCase().trim();
   if(!h||h.src==='like')howQueue(name);
   var pend=HOWPEND[l]||HOWQ[l];
@@ -7801,7 +7801,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
-{v:306,name:'1.1.79',d:'Dec 28, 2026',t:'Titles that stay, and an easier menu',s:['Page titles sit at the top right on phones and stay there while you scroll. The Manna name on Home does too.','A short swipe right almost anywhere opens the menu. A swipe left still goes to the next page.','Tap a workout or a food and its card grows into the page. Going back folds it into the same card.','Moving between pages is one smooth motion, and swipes keep the speed of your finger.','Foods are back on their round plates, and the small pictures are back in Fuel, Friends, Faith, Coach and Settings.','Buttons and menus answer the moment you touch them. A save shows a tick, a like gives a small burst, and a delete is a press and hold.','The Manna Pro screen says what Pro does for you, answers common questions, and keeps the price, the renewal terms and the button in view.','Small repairs on Home, in the workout setup and on Plan your week.','Some phones had lost their movement for good after one slow start. That is fixed.']},
+{v:306,name:'1.1.79',d:'Dec 28, 2026',t:'Titles that stay, and an easier menu',s:['Page titles sit at the top right on phones and stay there while you scroll. The Manna name on Home does too.','A short swipe right almost anywhere opens the menu. A swipe left still goes to the next page.','Tap a workout or a food and its card grows into the page. Going back folds it into the same card.','Moving between pages is one smooth motion, and swipes keep the speed of your finger.','Foods are back on their round plates, and the small pictures are back in Fuel, Friends, Faith, Coach and Settings.','Buttons and menus answer the moment you touch them. A save shows a tick, a like gives a small burst, and a delete is a press and hold.','The Manna Pro screen says what Pro does for you, answers common questions, and keeps the price, the renewal terms and the button in view.','Small repairs on Home, in the workout setup and on Plan your week.','Some phones had lost their movement for good after one slow start. That is fixed.','Every page answers a touch the same way now: buttons, rows, tabs and switches match, and almost anything you remove can be undone.']},
 {v:305,name:'1.1.78',d:'Dec 28, 2026',t:'Refined motion, focus and offline polish',s:['Button presses and card hover lifts now stay still when your device is set to reduce motion, so the app feels calm on every setting.','The home icon loads without blocking the first paint, keeping the opening screen snappy.','Focus rings stay clear and consistent on phones and computers, including the new reduced-motion rules.']},
 {v:304,name:'1.1.77',d:'Dec 28, 2026',t:'Log weight before every workout',s:['You can now enter your weight right alongside sets and reps on every rep-based exercise before starting a workout — including custom and bodyweight workouts.','Timed and distance exercises fill two clean columns without a blank slot.','The workout prepare title lines up cleanly beside the menu button on phones.']},
 {v:303,name:'1.1.76',d:'Dec 28, 2026',t:'Themed drawer, cleaner titles & This week',s:['Every theme now gives the side menu its own sky, glow and horizon matching the Home verse of the day — including a light morning sky for Paper.','The menu feels sharper on iPhone 13 Pro Max with a frosted trigger, wider edge swipe, subtle press feedback, a rounded card rim and a quiet theme footer.','Page titles line up cleanly beside the menu button on every screen, with no stray gap during live workouts, setup or the keyboard.','This week has a clearer 7-day strip, highlighted completed days, aligned Goal and Share buttons, tabular numbers, a calm tip strip and a polished Recap pop-up.']},
@@ -9289,7 +9289,7 @@ function grDevoHtml(g,gx,c){var pl=grPlan(gx),me=grMe(),h='<div class="grdevo st
   return h+'</div>'}
 function grPrayHtml(g,gx,c){var ps=(gx.posts||[]).filter(function(p){return p.kind==='prayer'}).sort(function(a,b){return (a.answered-b.answered)||(Date.parse(b.at)-Date.parse(a.at))});
   return '<div class="grpray stack" style="gap:.6rem">'+grCompose('grx-pr-'+g.id,'Share a prayer request','What can the group pray for?','grprayreq',g)
-    +(ps.length?'<ul class="list grposts">'+ps.map(function(p){return grPostHtml(g,p,c)}).join('')+'</ul>':'<p class="small muted" style="margin:0">No prayer requests in the last 3 weeks.</p>')+'</div>'}
+    +(ps.length?'<ul class="list grposts">'+ps.map(function(p){return grPostHtml(g,p,c)}).join('')+'</ul>':'<p class="nil">No prayer requests in the last 3 weeks.</p>')+'</div>'}
 function grXAct(p,ok){GR.busy=true;refresh();return p.then(function(r){GR.busy=false;if(r&&r.ok===false){toast(GRXERR[r.error]||GRERR[r.error]||GRERR.retry);return grLoadX().then(function(){refresh();return r})}if(ok)toast(ok,{kind:'ok'});return grLoadX().then(function(){refresh();return r})}).catch(function(e){GR.busy=false;toast(e&&e.status===404?'Group devotions aren\'t switched on yet.':frErr(e));refresh()})}
 /* Reading today's group chapter in the Bible marks it read in each group too */
 function grAutoRead(ref){var d=GRX.d,me=grMe();if(!d||!d.groups||!me)return;d.groups.forEach(function(gx){var pl=grPlan(gx);if(pl&&pl.ref===ref&&grReadBy(gx,ref).indexOf(me)<0){gx.reads=(gx.reads||[]).concat([{username:me,ref:ref,day:pl.today}]);rpc('group_read',{p_group:gx.id,p_ref:ref,p_read:true}).catch(function(){})}})}
@@ -9322,8 +9322,8 @@ function renderFriends(){
     d.friends.forEach(function(f){var nm=f.name||f.display||f.username,ch=f.cheered||[],cf=S.frConfirm&&S.frConfirm.u===f.username?S.frConfirm.a:'';
       var x='<div class="card frc"><div class="fh">'+frAv(f.username,nm,(FR.pics||{})[f.username])+'<div class="nm frt"><b>'+esc(nm)+'</b><span class="small muted">@'+esc(f.username)+(f.streak>1?', <i class="em t" aria-hidden="true">🔥</i>'+f.streak+'-day streak':'')+(f.updated?', updated '+frAgo(f.updated):'')+'</span></div></div>',shares=[f.workouts?'workouts':'',f.meals?'food':'',f.weight&&f.weight.ch!=null?'weight':''].filter(Boolean);
       if(shares.length)x+='<details class="frd"><summary>See '+(shares.length>1?shares.slice(0,-1).join(', ')+' and '+shares[shares.length-1]:shares[0])+'</summary>';
-      if(f.workouts){x+='<div class="frsec"><h4>This week</h4>'+(f.workouts.length?'<ul class="fl">'+f.workouts.slice(0,6).map(function(w){return '<li><span><i class="em" aria-hidden="true">💪</i>'+esc(w.n)+(w.min?', '+w.min+' min':'')+'</span><span class="small muted">'+esc(new Date(w.ts).toLocaleDateString('en-US',{weekday:'short'}))+'</span></li>'}).join('')+'</ul>':'<p class="muted">No workouts yet this week.</p>')+'</div>'}
-      if(f.meals){var today=f.meals.d===todayStamp(),yd=(function(){var d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})(),mdl=(function(v){var p=String(v||'').split('-');if(p.length<3)return '';return new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})})(f.meals.d);x+='<div class="frsec"><h4>'+(today?'Eaten today':f.meals.d===yd?'Yesterday'+(mdl?', '+esc(mdl):''):'Last logged'+(mdl?', '+esc(mdl):''))+'</h4>'+(f.meals.items&&f.meals.items.length?'<ul class="fl">'+f.meals.items.slice(0,10).map(function(m){return '<li><span><i class="em" aria-hidden="true">'+esc(m.em||emojiFor(m.n)||'🍽️')+'</i>'+esc(m.n)+'</span><span class="small muted">'+(S.hideNums?'':kc(m.kcal)+' kcal')+'</span></li>'}).join('')+'</ul>'+(S.hideNums?'':'<span class="small"><b>'+kc(f.meals.kcal)+' kcal</b> in total</span>'):'<span class="small muted">Nothing logged yet.</span>')+(today&&f.meals.water?'<p class="small muted"><i class="em" aria-hidden="true">💧</i>'+wQ(f.meals.water)+' of water</p>':'')+'</div>'}
+      if(f.workouts){x+='<div class="frsec"><h4>This week</h4>'+(f.workouts.length?'<ul class="fl">'+f.workouts.slice(0,6).map(function(w){return '<li><span><i class="em" aria-hidden="true">💪</i>'+esc(w.n)+(w.min?', '+w.min+' min':'')+'</span><span class="small muted">'+esc(new Date(w.ts).toLocaleDateString('en-US',{weekday:'short'}))+'</span></li>'}).join('')+'</ul>':'<p class="nil">No workouts yet this week.</p>')+'</div>'}
+      if(f.meals){var today=f.meals.d===todayStamp(),yd=(function(){var d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})(),mdl=(function(v){var p=String(v||'').split('-');if(p.length<3)return '';return new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})})(f.meals.d);x+='<div class="frsec"><h4>'+(today?'Eaten today':f.meals.d===yd?'Yesterday'+(mdl?', '+esc(mdl):''):'Last logged'+(mdl?', '+esc(mdl):''))+'</h4>'+(f.meals.items&&f.meals.items.length?'<ul class="fl">'+f.meals.items.slice(0,10).map(function(m){return '<li><span><i class="em" aria-hidden="true">'+esc(m.em||emojiFor(m.n)||'🍽️')+'</i>'+esc(m.n)+'</span><span class="small muted">'+(S.hideNums?'':kc(m.kcal)+' kcal')+'</span></li>'}).join('')+'</ul>'+(S.hideNums?'':'<span class="small"><b>'+kc(f.meals.kcal)+' kcal</b> in total</span>'):'<span class="nil">Nothing logged yet.</span>')+(today&&f.meals.water?'<p class="small muted"><i class="em" aria-hidden="true">💧</i>'+wQ(f.meals.water)+' of water</p>':'')+'</div>'}
       if(f.weight&&f.weight.ch!=null){var lb=S.units==='lb',cv=lb?Math.round(f.weight.ch*2.20462*10)/10:f.weight.ch;x+='<div class="frsec"><h4>Weight</h4><span class="small">'+(cv>0?'+':cv<0?'−':'')+Math.abs(cv)+(lb?' lb':' kg')+' over '+plu(Math.max(1,+f.weight.days||1),'day')+'</span></div>'}
       x+=shares.length?'</details>':'<p class="small muted frno">Not sharing anything right now.</p>';
       x+='<div class="fra">'+cheerHtml('frcheer',f.username,nm,ch)
@@ -9331,7 +9331,7 @@ function renderFriends(){
       h+=x});
     var al=S.fshare||{};
     h+='<div class="card stack"><h3>What your friends can see</h3>'
-      +[['workouts','Workouts','Your workouts this week and your streak.'],['meals','Food and water I log','The foods, calories and water you log today.'],['weight','Weight change','Only how much it changed in the last 30 days, never your weight.']].map(function(x){return '<label class="check" for="fs-'+x[0]+'"><input type="checkbox" id="fs-'+x[0]+'" data-fs="'+x[0]+'"'+(al[x[0]]?' checked':'')+'><span>'+x[1]+'<small>'+x[2]+'</small></span></label>'}).join('')+'</div>';
+      +[['workouts','Workouts','Your workouts this week and your streak.'],['meals','Food and water I log','The foods, calories and water you log today.'],['weight','Weight change','Only how much it changed in the last 30 days, never your weight.']].map(function(x){return '<label class="check" for="fs-'+x[0]+'"><input type="checkbox" class="ysw" id="fs-'+x[0]+'" data-fs="'+x[0]+'"'+(al[x[0]]?' checked':'')+'><span>'+x[1]+'<small>'+x[2]+'</small></span></label>'}).join('')+'</div>';
     if(d.blocked&&d.blocked.length)h+='<div class="card stack"><h3>Blocked</h3><ul class="frl">'+d.blocked.map(function(b){return '<li><div class="frt">@'+esc(b.username)+'</div><button class="btn sm"data-act="frdo" data-u="'+esc(b.username)+'" data-a="unblock">Unblock</button></li>'}).join('')+'</ul></div>';
     h+='<div class="card"><button class="seelink" data-act="frrefresh">'+(FR.busy?'Refreshing…':'Refresh')+'</button></div>';
   }
@@ -9551,7 +9551,7 @@ function renderFoods(){
   var cat=$('#em-browse'),list=cat&&cat.open?foodList($('#b-q').value,S.fcat):[];
   if(cat&&!cat.open){$('#f-res').innerHTML='';$('#f-meta').textContent=''}else{
   $('#f-meta').textContent=list.length?list.length+' food'+(list.length===1?'':'s'):'';
-  $('#f-res').innerHTML=list.length?list.slice(0,S.fshow).map(fdFood).join('')+(list.length>S.fshow?'<button class="btn fd-wide" data-act="fmore">Show 60 more</button>':''):'<p class="fd-none">'+(S.fcat==='fav'&&!$('#b-q').value.trim()?'No favorites yet. Open a food and add it to favorites.':'No foods match. Try a simpler word.')+'</p>'+(S.fcat!=='all'?'<button class="btn" data-act="fcat" data-k="all">Show all foods</button>':'');}
+  $('#f-res').innerHTML=list.length?list.slice(0,S.fshow).map(fdFood).join('')+(list.length>S.fshow?'<button class="btn fd-wide" data-act="fmore">Show 60 more</button>':''):'<p class="nil">'+(S.fcat==='fav'&&!$('#b-q').value.trim()?'No favorites yet. Open a food and add it to favorites.':'No foods match. Try a simpler word.')+'</p>'+(S.fcat!=='all'?'<button class="btn" data-act="fcat" data-k="all">Show all foods</button>':'');}
   var qq=($('#f-q').value||'').trim(),el=foodList(qq,'all');
   var multi=qq&&/,|&|\+|\band\b|\bwith\b/i.test(qq);
   var fe=function(t){return '<button class="btn fd-wide" data-act="festimate">'+t+'</button>'};
@@ -9685,11 +9685,11 @@ function renderLog(){
   var qa=grp('Same again',_rb)+grp('Your meals',fdFold(rec.map(fdFood),5))+grp('Favorites',fdFold(foods(fv),5))+(only?'':'<h4>Logged often</h4>').slice(0,recent.length?99:0)+foods(recent.slice(0,6)).join('');
   /* Version 165: only redraw Quick add when it changed, so the icons do not pop in again on every tap */
   var lfq=$('#l-freq'),lfh=qa||'<p class="fd-none">Foods you log show up here, ready to add again.</p>'+['banana','egg','oats','chicken'].map(find).filter(Boolean).map(fdFood).join('');if(lfq.dataset.h!==lfh){var fo=lfq.querySelector('.fd-fold[open]');lfq.dataset.h=lfh;lfq.innerHTML=lfh;if(fo&&lfq.querySelector('.fd-fold'))lfq.querySelector('.fd-fold').open=true}
-  var ms=$('#m-saved');if(ms)ms.innerHTML='<h3 style="margin:0">Your meals</h3>'+(rec.length?'<div class="chips">'+rec.map(function(r){return '<button class="chip" data-act="addfood" data-id="'+r.id+'">+ '+esc(r.name)+' <span class="muted">· '+kc(Math.round(r.kcal))+'</span></button>'}).join('')+'</div>':'<p class="small muted" style="margin:0">No meals saved yet.</p>');
+  var ms=$('#m-saved');if(ms)ms.innerHTML='<h3 style="margin:0">Your meals</h3>'+(rec.length?'<div class="chips">'+rec.map(function(r){return '<button class="chip" data-act="addfood" data-id="'+r.id+'">+ '+esc(r.name)+' <span class="muted">· '+kc(Math.round(r.kcal))+'</span></button>'}).join('')+'</div>':'<p class="nil">No meals saved yet.</p>');
   $('#l-saved').innerHTML='';/* Version 164: no Manage saved meals list. Open a saved meal to share or remove it. */
   S.msel=S.msel.filter(function(id){return S.meals.some(function(m){return String(m.id)===id})});
   if($('#l-today')){
-  $('#l-today').innerHTML=S.meals.length?S.meals.map(function(m){var on=S.msel.indexOf(String(m.id))>-1;return '<li class="sdli">'+sdWrap('<div class="ltrow"><label class="row" style="gap:.5rem;flex-wrap:nowrap"><input type="checkbox" data-msel="'+m.id+'"'+(on?' checked':'')+' aria-label="Include '+esc(m.name)+' in a saved meal"><span>'+esc(m.name)+(m.q!==1?' ×'+m.q:'')+' <span class="badge">'+esc(m.via)+'</span>'+partsLine(m)+'</span></label><div class="small muted mono" style="margin-left:1.6rem">'+fmtT(m.t)+' · '+kc(m.n.kcal)+' kcal</div></div>','delmeal',String(m.k||m.id),m.name)+'</li>'}).join(''):'<li><span class="muted">Nothing logged yet.</span></li>';
+  $('#l-today').innerHTML=S.meals.length?S.meals.map(function(m){var on=S.msel.indexOf(String(m.id))>-1;return '<li class="sdli">'+sdWrap('<div class="ltrow"><label class="row" style="gap:.5rem;flex-wrap:nowrap"><input type="checkbox" data-msel="'+m.id+'"'+(on?' checked':'')+' aria-label="Include '+esc(m.name)+' in a saved meal"><span>'+esc(m.name)+(m.q!==1?' ×'+m.q:'')+' <span class="badge">'+esc(m.via)+'</span>'+partsLine(m)+'</span></label><div class="small muted mono" style="margin-left:1.6rem">'+fmtT(m.t)+' · '+kc(m.n.kcal)+' kcal</div></div>','delmeal',String(m.k||m.id),m.name)+'</li>'}).join(''):'<li><span class="nil">Nothing logged yet.</span></li>';
   $('#l-save').hidden=!S.meals.length;
   $('#l-savebtn').disabled=!S.msel.length;
   $('#l-selct').textContent=S.msel.length?S.msel.length+' selected. Name it and save.':'Check the items that make up one meal, then save them to reuse.';
@@ -10804,7 +10804,7 @@ function renderHistory(){
   if(moreN)out+='<button type="button" class="btn hmore" data-act="hmore">Show '+moreN.toLocaleString('en-US')+' older</button>';
   if(older)out+='<div class="prox"><div class="prox-h"><h3>'+older+' older session'+(older===1?'':'s')+'</h3>'+proBadge()+'</div><p class="prox-p">Free shows the last '+FREE_HIST_DAYS+' days. Nothing is deleted.</p><button type="button" class="btn primary prox-b" data-act="proopen">See every session with Pro</button></div>';
   try{hperBind()}catch(e){}
-  var hl=$('#h-list'),hh=out||'<p class="muted">Nothing here yet.</p>';if(hl.dataset.h!==hh||!hl.innerHTML){hl.dataset.h=hh;hl.innerHTML=hh}
+  var hl=$('#h-list'),hh=out||'<p class="nil">Nothing here yet.</p>';if(hl.dataset.h!==hh||!hl.innerHTML){hl.dataset.h=hh;hl.innerHTML=hh}
 }
 
 function statTiles(ms,kcal,n,vol,unit,live){
@@ -11647,6 +11647,9 @@ var TOASTK=[[/^(enter|type|give|add at least|write|tick|a (?:session|workout) is
 /* Proper typography for messages: curly quotes, real dashes and ellipses */
 function smartText(t){return String(t).replace(/\.\.\./g,'…').replace(/ -- | - /g,', ').replace(/(^|[\s(\[{\u2014])"/g,'$1\u201C').replace(/"/g,'\u201D').replace(/(^|[\s(\[{\u2014])'/g,'$1\u2018').replace(/'/g,'\u2019')}
 /* Undo puts a food back in its own place in the list, on the day it came from */
+/* whatever is removed can be put back from its notice */
+function goneT(msg,back){toast(msg,{kind:'del',action:{label:'Undo',fn:function(){if(back()===false)return;refresh();prefSave()}}})}
+function putAt(L,i,x){if(L.indexOf(x)<0)L.splice(i<0?L.length:Math.min(i,L.length),0,x)}
 function mealGone(m,at){var day=S.mealsD;toast('Removed '+m.name+'.',{action:{label:'Undo',fn:function(){if(S.mealsD!==day||S.meals.indexOf(m)>-1)return;S.meals.splice(at<0?S.meals.length:Math.min(at,S.meals.length),0,m);refresh();prefSave();if(window.mvFoodBack)mvFoodBack(m.k||m.id);toast('Put back '+m.name+'.',{kind:'ok'})}}})}
 function toast(msg,o){
   o=o||{};msg=String(msg||'');var box=$('#toast');if(!box)return;
@@ -11787,7 +11790,7 @@ var ACT={
   glkeep:function(){var ch=GL&&(GL.b.goals!==GL.a.goals||GL.b.pace!==GL.a.pace||GL.b.per!==GL.a.per);glClose();toast('Your goals are saved.',{title:'Goals',icon:'🎯',kind:'ok'});if(ch&&isPro()&&aiSchedId()){S.schAdj={pid:aiSchedId(),at:Date.now()};S.schRes=null;setTimeout(function(){var e=$('#g-sch');if(e)e.scrollIntoView({block:'center',behavior:'smooth'})},400)}},
   ramake:function(){raMake()},
   raserv:function(b){if(!RA)return;RA.serv=clamp(RA.serv+(+b.dataset.d),1,30)},
-  radel:function(b){if(!RA)return;RA.items.splice(+b.dataset.i,1);if(!RA.items.length)RA=null},
+  radel:function(b){if(!RA)return;var R=RA,i=+b.dataset.i,x=R.items.splice(i,1)[0];if(!R.items.length)RA=null;if(x)goneT('Removed '+(x.name||x.n||'the ingredient')+'.',function(){if(RA&&RA!==R)return false;RA=R;putAt(R.items,i,x)})},
   rasave:function(){raSave()},
   raclr:function(){RA=null},
   gschgo:function(){if(!proNeed('sched'))return;gSchMake()},
@@ -11802,8 +11805,8 @@ var ACT={
   shaclr:function(){SHA=null;toast('Suggestion canceled.',{title:'schedule',icon:'📅'})},
   shaedit:function(){if(SHA)SHA.edit=true},
   shaeditdone:function(){if(!SHA)return;shaPull();SHA.np=true;SHA.edit=false},
-  shaxdel:function(b){if(!SHA)return;shaPull();SHA.np=true;var L=SHA.days[+b.dataset.i],d=L&&L[+b.dataset.j];if(!d)return;d.items.splice(+b.dataset.k,1);if(!d.items.length){L.splice(+b.dataset.j,1);if(!L.length)SHA.days[+b.dataset.i]=null}},
-  shawdel:function(b){if(!SHA)return;shaPull();SHA.np=true;var L=SHA.days[+b.dataset.i];if(!L)return;L.splice(+b.dataset.j,1);if(!L.length)SHA.days[+b.dataset.i]=null},
+  shaxdel:function(b){if(!SHA)return;shaPull();SHA.np=true;var A=SHA,old=JSON.stringify(A.days),L=SHA.days[+b.dataset.i],d=L&&L[+b.dataset.j];if(!d)return;var x=d.items.splice(+b.dataset.k,1)[0];if(!d.items.length){L.splice(+b.dataset.j,1);if(!L.length)SHA.days[+b.dataset.i]=null}goneT('Removed '+(x&&x.name||'the exercise')+'.',function(){if(SHA!==A)return false;A.days=JSON.parse(old)})},
+  shawdel:function(b){if(!SHA)return;shaPull();SHA.np=true;var A=SHA,old=JSON.stringify(A.days),L=SHA.days[+b.dataset.i];if(!L)return;var x=L.splice(+b.dataset.j,1)[0];if(!L.length)SHA.days[+b.dataset.i]=null;goneT('Removed '+(x&&x.name||'the workout')+'.',function(){if(SHA!==A)return false;A.days=JSON.parse(old)})},
   shapd:function(b){var k=b.dataset.k;if((k==='2'||k==='3')&&!isPro()){proOpen('multi');return}S.shaPerDay=k},
   shasave:function(){if(!SHA)return;var L=schedList(),rp=smRep();if(!rp&&L.length>=schedMax()){toast('You already have '+schedMax()+' schedule'+(schedMax()===1?'':'s')+'. Pick one to replace.');return}
     shaPull();var nm=(SHA.name||'').trim().slice(0,40)||'My made-for-you schedule',id=rp||schedAdd();if(!id){toast('Couldn\'t add a schedule.');return}
@@ -11888,7 +11891,7 @@ var ACT={
   rsz:function(b){S.rsz=Math.max(.8,Math.min(1.6,Math.round((S.rsz+(+b.dataset.d)*.1)*10)/10))},
   rfont:function(b){S.rfont=b.dataset.k==='sans'?'sans':'serif'},
   rpopen:function(b){rpOpen(b.dataset.k)},
-  smpdel:function(b){var f=find(S.fsel);if(!f||!f.parts)return;var i=+b.dataset.i,x=f.parts[i];if(f.parts.length<=1){toast('A meal needs at least one food. Remove the whole meal instead.');return}f.parts.splice(i,1);smTotal(f);if(x)toast('Removed '+x.name+' from '+f.name+'.')},
+  smpdel:function(b){var f=find(S.fsel);if(!f||!f.parts)return;var i=+b.dataset.i,x=f.parts[i];if(f.parts.length<=1){toast('A meal needs at least one food. Remove the whole meal instead.');return}f.parts.splice(i,1);smTotal(f);if(x)goneT('Removed '+x.name+' from '+f.name+'.',function(){putAt(f.parts,i,x);smTotal(f)})},
   smpadd:function(b){var f=find(S.fsel),x=find(b.dataset.id);if(!f||!x)return;var n={};KEYS.forEach(function(k){n[k]=+(+x[k]||0).toFixed(2)});n.sug=sugOf(x);f.parts=(f.parts||[]).concat([{name:x.name,em:femo(x),serv:x.serv||'1 serving',n:n,al:x.al||[]}]).slice(0,20);smTotal(f);SME.q='';toast('Added '+x.name+' to '+f.name+'.')},
   mptpl:function(){mptOpen()},
   mptclose:function(){modalHide($('#mpt'))},
@@ -11930,7 +11933,7 @@ var ACT={
   addfood:function(b){var f=find(b.dataset.id);if(!f)return;var ml=mkMeal(f,1,'tap');if(Array.isArray(f.parts)&&f.parts.some(function(x){return x&&x.n}))ml.parts=f.parts;S.meals.push(ml);setTimeout(function(){fpOpen([ml],'logged')},80);var hit=f.al.filter(function(a){return S.allergy[a]});toast(hit.length?'Added '+f.name+'. It contains '+hit.join(', ')+'.':'Added '+f.name+'.')},
   estdel:function(b){S.est=S.est.filter(function(o){return o.id!==b.dataset.id});estSave();if(S.fsel===b.dataset.id)S.fsel=null},
   focus:function(b){if(focusTog(b.dataset.k)){focusPaint(b.dataset.k);focusSay(b.dataset.k)}},
-  dayxdel:function(b){var di=+b.dataset.d,k=+b.dataset.k,L=(S.plansX&&S.plansX[S.planId]&&S.plansX[S.planId][di]||[]).slice();var X=dayX(S.planId,di),id=X[k];L=L.filter(function(x){return x!==id});dayXSet(S.planId,di,L);syncSched();var w=wById(id);toast('Removed '+(w?w.name:'workout')+' from '+DAYN[di]+'.')},
+  dayxdel:function(b){var di=+b.dataset.d,k=+b.dataset.k,L=(S.plansX&&S.plansX[S.planId]&&S.plansX[S.planId][di]||[]).slice();var X=dayX(S.planId,di),id=X[k];L=L.filter(function(x){return x!==id});var pid=S.planId,old=(S.plansX&&S.plansX[pid]&&S.plansX[pid][di]||[]).slice();dayXSet(pid,di,L);syncSched();var w=wById(id);goneT('Removed '+(w?w.name:'workout')+' from '+DAYN[di]+'.',function(){dayXSet(pid,di,old);syncSched()})},
   restday:function(){if(!S.restD||typeof S.restD!=='object')S.restD={};var k=new Date().toDateString();
     if(S.restD[k]){delete S.restD[k];toast('Rest day removed.');return}
     if(restOwnWeek()>=2){toast('You can mark 2 rest days a week. Your schedule\'s rest days don\'t count toward that.');return}
@@ -11956,7 +11959,7 @@ var ACT={
   rensave:function(){renSave()},
   rencancel:function(){REN=null;setTimeout(function(){try{if(!$('#fp').hidden)fpRender()}catch(e){}},0)},
   mday:function(b){var d=b.dataset.d||'';S.mday=d===todayStamp()?'':d},
-  daydel:function(b){var d=S.mday,L=S.dayLogs&&S.dayLogs[d];if(!L)return;var id=b.dataset.id,gone=L.filter(function(m){return String(m.k||m.id)===id})[0];S.dayLogs[d]=L.filter(function(m){return String(m.k||m.id)!==id});foodDaySaveFor(d,S.dayLogs[d]);if(gone)toast('Removed '+gone.name+' from '+dayName(d)+'.')},
+  daydel:function(b){var d=S.mday,L=S.dayLogs&&S.dayLogs[d];if(!L)return;var id=b.dataset.id,gone=L.filter(function(m){return String(m.k||m.id)===id})[0];S.dayLogs[d]=L.filter(function(m){return String(m.k||m.id)!==id});foodDaySaveFor(d,S.dayLogs[d]);if(gone)goneT('Removed '+gone.name+' from '+dayName(d)+'.',function(){if(!S.dayLogs[d])S.dayLogs[d]=[];putAt(S.dayLogs[d],L.indexOf(gone),gone);foodDaySaveFor(d,S.dayLogs[d])})},
   daycopy:function(b){var m=fpFind(b.dataset.id);if(!m)return;var c=JSON.parse(JSON.stringify(m));c.id=uid++;c.k=Date.now().toString(36)+Math.random().toString(36).slice(2,7);c.t=nowTime();S.meals.push(c);toast('Added '+m.name+' to today.')},
   undolog:function(b){var ks=b.dataset.k.split(','),hit=function(m){return ks.indexOf(String(m.k||m.id))>-1},gone=S.meals.filter(hit);$('#l-res').innerHTML='';if(!gone.length)return;
     S.meals=S.meals.filter(function(m){return !hit(m)});if(b.closest('.modal'))ACT.fpclose();
@@ -11997,10 +12000,10 @@ var ACT={
     $$('#svm-list [data-svm]').forEach(function(c){c.checked=SVM.sel.indexOf(c.dataset.svm)>-1});svmSum()},
   svmclose:function(){modalHide($('#svm'))},
   svmsave:function(){var sel=svmItems().slice().sort(svmByT).filter(function(m){return SVM.sel.indexOf(svk(m))>-1});if(!sel.length){toast('Check at least one food.');return}if(saveMealFrom(sel,$('#svm-name').value))modalHide($('#svm'))},
-  recclear:function(){if(!S.recClr){S.recClr=1;setTimeout(function(){if(S.recClr){S.recClr=0;refresh()}},4000);return}S.recClr=0;var n=S.recipes.length;S.recipes=[];S.fsel=null;sfxSad&&sfxSad();toast('Removed '+n+' saved meal'+(n===1?'':'s')+'.')},
-  delrecipe:function(b){S.recipes=S.recipes.filter(function(r){return r.id!==b.dataset.id});if(S.fsel===b.dataset.id)S.fsel=null;toast('Removed from Your meals.')},
+  recclear:function(){if(!S.recClr){S.recClr=1;setTimeout(function(){if(S.recClr){S.recClr=0;refresh()}},4000);return}S.recClr=0;var L=S.recipes,n=L.length;S.recipes=[];S.fsel=null;sfxSad&&sfxSad();goneT('Removed '+n+' saved meal'+(n===1?'':'s')+'.',function(){S.recipes=L.concat(S.recipes)})},
+  delrecipe:function(b){var id=b.dataset.id,i=S.recipes.map(function(r){return r.id}).indexOf(id),x=S.recipes[i];S.recipes=S.recipes.filter(function(r){return r.id!==id});if(S.fsel===id)S.fsel=null;if(x)goneT('Removed '+x.name+' from Your meals.',function(){putAt(S.recipes,i,x)})},
   recipeadd:function(){var q=parseFloat($('#r-qty').value);if(!(q>0)||!isFinite(q)){toast('Enter how many servings of this ingredient.');return}if(q>20){toast('Enter 20 servings or less.',{kind:'warn'});return}S.recipe.push({id:$('#r-ing').value,q:q})},
-  recipedel:function(b){S.recipe.splice(parseInt(b.dataset.id,10),1)},
+  recipedel:function(b){var R=S.recipe,i=parseInt(b.dataset.id,10),x=R.splice(i,1)[0],f=x&&find(x.id);if(x)goneT('Removed '+(f?f.name:'the food')+'.',function(){if(S.recipe!==R)return false;putAt(R,i,x)})},
   recipesave:function(){
     var sv=Math.max(1,parseInt($('#r-serv').value,10)||1),name=($('#r-name').value||'').trim()||'My recipe',t={},al=[];
     KEYS.forEach(function(k){t[k]=0});
@@ -12029,7 +12032,7 @@ var ACT={
   thprevget:function(){var k=S.thPrev;thPrevEnd();if(!proNeed('theme'))return;S.themeMode=k},
   cladd:function(){var e=$('#cl-in'),t=e?e.value.trim().slice(0,60):'';if(!t){if(e)e.focus();toast('Type a checklist item first.',{kind:'warn'});return}if(S.cl.items.length>=30){toast('That\'s the maximum of 30 custom items.');return}S.cl.items.push({id:'c'+Date.now().toString(36)+(uid++),t:t});e.value='';clSave();toast('Added to your checklist.')},
   cltog:function(b){var id=b.dataset.id;if(S.cl.done[id]===todayStamp())delete S.cl.done[id];else S.cl.done[id]=todayStamp();clSave()},
-  cldel:function(b){S.cl.items=S.cl.items.filter(function(c){return c.id!==b.dataset.id});delete S.cl.done[b.dataset.id];clSave()},
+  cldel:function(b){var id=b.dataset.id,i=S.cl.items.map(function(c){return c.id}).indexOf(id),x=S.cl.items[i],d=S.cl.done[id];S.cl.items=S.cl.items.filter(function(c){return c.id!==id});delete S.cl.done[id];clSave();if(x)goneT('Removed from your checklist.',function(){putAt(S.cl.items,i,x);if(d)S.cl.done[id]=d;clSave()})},
   pedit:function(){S.pedit=!S.pedit},
   ptog:function(b){var k=b.dataset.k,i=S.pshow.indexOf(k);if(i>-1)S.pshow.splice(i,1);else S.pshow.push(k)},
   preset:function(){S.pshow=['kcal','workout','protein']},
@@ -12039,7 +12042,7 @@ var ACT={
   vfclear:function(){VFS.topic=null;var q=$('#vf-q');if(q)q.value='';var o=$('#vf-out');if(o)o.dataset.k=''},
   vfnext:function(b){var n=b.closest('.vslide').nextElementSibling,f=$('#sc-feed');if(n)f.scrollTo({top:n.offsetTop-f.offsetTop,behavior:swCalm()?'auto':'smooth'})},
   sctab:function(b){var k=b.dataset.k;if(['feed','saved','bible','find','notes'].indexOf(k)<0)return;S.sctab=k;VF.key='';window.scrollTo(0,0)},
-  vsave:function(b){var on=vfToggle(b.dataset.ref);toast(on?'Saved to your verses.':'Removed from saved verses.')},
+  vsave:function(b){var r=b.dataset.ref,on=vfToggle(r);if(on)toast('Saved to your verses.');else goneT('Removed from saved verses.',function(){vfToggle(r)})},
   vshare:function(b){var ref=b.dataset.ref,w=webLookup(ref),k=!w&&KJV[refKey(ref)],t=w||k||'',msg=t?qt(t)+' ('+ref+', '+(k?'KJV':'BSB')+')':ref;
     if(navigator.share){navigator.share({text:msg}).then(function(){if(b.id==='t-share')shSay(b,2,'Verse shared.')},function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(msg).then(function(){shSay(b,1,'Verse copied.')},function(){toast('Couldn\'t copy the verse.')})}else toast('Sharing isn\'t supported in this browser.')},
   bbgo:function(b){
@@ -12071,7 +12074,7 @@ var ACT={
   },
   wsave:function(b){var id=b.dataset.id,i=S.savedW.indexOf(id);if(i>-1){S.savedW.splice(i,1);
       /* 1.1.6: a saved workout you remove comes off your schedules too, so it doesn't stay planned */
-      var U=wUnsched(id),w=wById(id);toast(U.hit.length?'Removed from saved workouts and your schedule'+(U.hit.length>1?'s':'')+'.':'Removed from saved workouts.',U.hit.length?{action:{label:'Undo',fn:function(){if(S.savedW.indexOf(id)<0)S.savedW.splice(Math.min(i,S.savedW.length),0,id);U.undo();refresh();toast('Restored '+(w?w.name:'the workout')+'.')}}}:undefined)}
+      var U=wUnsched(id),w=wById(id);toast(U.hit.length?'Removed from saved workouts and your schedule'+(U.hit.length>1?'s':'')+'.':'Removed from saved workouts.',{action:{label:'Undo',fn:function(){if(S.savedW.indexOf(id)<0)S.savedW.splice(Math.min(i,S.savedW.length),0,id);U.undo();refresh();toast('Restored '+(w?w.name:'the workout')+'.')}}})}
     else{S.savedW.unshift(id);toast('Saved. Find it under Saved workouts.')}},
   wunsched:function(b){var id=b.dataset.id,pid=b.dataset.k,w=wById(id),nm=schedName(pid),U=wUnsched(id,pid);if(!U.hit.length)return;
     toast('Removed '+(w?w.name:'the workout')+' from '+nm+'.',{action:{label:'Undo',fn:function(){U.undo();refresh();toast('Put it back on '+nm+'.')}}})},
@@ -12150,14 +12153,14 @@ var ACT={
       set++});
     if(rp)planMadeNow(S.planId);S.plans[S.planId]=plan;var snm=$('#si-name')?$('#si-name').value.trim():(o.name||'');if(snm)S.planNames[S.planId]=snm.slice(0,30);syncSched();S.siRes=null;$('#si-text').value='';
     smDone();toast('Imported '+set+' day'+(set===1?'':'s')+' into '+schedName()+(made?', with '+made+' new workout'+(made===1?'':'s'):'')+'.')},
-  sreset:function(){S.plans[S.planId]=[null,null,null,null,null,null,null];if(S.plansX)delete S.plansX[S.planId];syncSched();toast('Schedule cleared.')},
+  sreset:function(){var id=S.planId,p=S.plans[id],x=S.plansX&&S.plansX[id];S.plans[id]=[null,null,null,null,null,null,null];if(S.plansX)delete S.plansX[id];syncSched();goneT('Schedule cleared.',function(){S.plans[id]=p;if(x)S.plansX[id]=x;syncSched()})},
   sadd:function(){var L=schedList();if(L.length>=schedMax()){toast(isPro()?'You have the most schedules: 3.':'Free accounts get 1 schedule. Pro gets up to 3.');return}smOpen('new');SCH_EDIT=false;setTimeout(function(){var m=$('#sh-make');if(m)m.scrollIntoView({block:'start',behavior:'smooth'})},60)},
   smake:function(b){smOpen(b.dataset.to||'new');SCH_EDIT=false;setTimeout(function(){var m=$('#sh-make');if(m)m.scrollIntoView({block:'start',behavior:'smooth'})},60)},
   smclose:function(){smDone();SHA=null;S.siRes=null},
   smway:function(b){SMK.m=b.dataset.k},
   smhand:function(){var t=smTo();if(t==='new'){if(!schedAdd()){toast('You already have '+schedMax()+' schedule'+(schedMax()===1?'':'s')+'. Pick one to replace.');return}}else S.planId=t;smDone();SCH_EDIT=true},
   sdel:function(){var id=S.planId;if(S.sdelAsk!==id){S.sdelAsk=id;setTimeout(function(){if(S.sdelAsk===id){S.sdelAsk=null;refresh()}},4000);return}
-    S.sdelAsk=null;var nm=schedName(id);S.plans[id]=[null,null,null,null,null,null,null];S.planNames[id]='';S.schedList=schedList().filter(function(x){return x!==id});S.planId=S.schedList[0]||'S1';syncSched();toast('Deleted '+nm+'.')},
+    S.sdelAsk=null;var nm=schedName(id),p=S.plans[id],pn=S.planNames[id],at=schedList().indexOf(id);S.plans[id]=[null,null,null,null,null,null,null];S.planNames[id]='';S.schedList=schedList().filter(function(x){return x!==id});S.planId=S.schedList[0]||'S1';syncSched();goneT('Deleted '+nm+'.',function(){S.plans[id]=p;S.planNames[id]=pn;putAt(S.schedList,at,id);S.planId=id;syncSched()})},
   hfilter:function(b){S.hf=b.dataset.k},
   landstart:function(){landClose(true)},
   /* Version 197: Log in from the welcome page or Settings */
@@ -12286,7 +12289,8 @@ var ACT={
   tgset:function(b){var w=sessW();if(!w)return;var i=+b.dataset.i,cur=sessTg(w,i);S.sess.tg=S.sess.tg||{};var have=(S.sets[w.id+'|'+i]||[]).length;S.sess.tg[i]={s:Math.max(1,have,Math.min(20,cur.s+parseInt(b.dataset.d,10))),r:cur.r}},
   setdel:function(b){
     var w=sessW();if(!w)return;var k=w.id+'|'+b.dataset.i;
-    (S.sets[k]||[]).splice(parseInt(b.dataset.j,10),1);if(S.sets[k]&&!S.sets[k].length)delete S.sets[k];
+    var j=parseInt(b.dataset.j,10),x=(S.sets[k]||[]).splice(j,1)[0];if(S.sets[k]&&!S.sets[k].length)delete S.sets[k];
+    if(x)goneT('Set removed.',function(){var n=sessW();if(!n||n.id!==w.id)return false;putAt(S.sets[k]||(S.sets[k]=[]),j,x)});
   },
   unit:function(){
     var to=S.units==='lb'?'kg':'lb',f=to==='kg'?0.45359237:1/0.45359237;
@@ -12311,7 +12315,7 @@ var ACT={
   aigen:function(){var t=($('#ai-text').value||'').trim();if(!t){var e=$('#ai-text');if(e){e.focus();e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake')}toast('Describe the workout you want first, or tap an example.',{kind:'warn'});return}mkWorkout(t)},
   aiex:function(b){var t=AI_EX[parseInt(b.dataset.id,10)];$('#ai-text').value=t;mkWorkout(t)},
   copyprompt:function(){copyText($('#ai-prompt').textContent,$('#ai-prompt'))},
-  fpfav:function(b){var id=b.dataset.id;if(!Array.isArray(S.favs))S.favs=[];var i=S.favs.indexOf(id);if(i>-1){S.favs.splice(i,1);toast('Removed from favorites.')}else{S.favs.unshift(id);S.favs=S.favs.slice(0,24);toast('Added to favorites. Find it in Quick add.',{kind:'ok',icon:'⭐'})}fpRender()},
+  fpfav:function(b){var id=b.dataset.id;if(!Array.isArray(S.favs))S.favs=[];var i=S.favs.indexOf(id);if(i>-1){S.favs.splice(i,1);goneT('Removed from favorites.',function(){putAt(S.favs,i,id);fpRender()})}else{S.favs.unshift(id);S.favs=S.favs.slice(0,24);toast('Added to favorites. Find it in Quick add.',{kind:'ok',icon:'⭐'})}fpRender()},
   fpsavemeal:function(){var ms=FP.list.map(fpFind).filter(Boolean);if(!ms.length||FP.saved)return;var nm=ms.length===1?ms[0].name:'';if(saveMealFrom(ms,nm)){FP.saved=true;fpRender()}},
   coachopen:function(){coachOpen()},
   cofull:function(){coFullToggle()},
@@ -12325,7 +12329,7 @@ var ACT={
   coattach:function(){var f=$('#co-file');if(f)f.click()},
   coattrm:function(b){S.coAtt=(S.coAtt||[]).filter(function(a){return a.id!==b.dataset.id});coAttRender()},
   coachchip:function(b){coachSend(b.dataset.q)},
-  comemdel:function(b){var i=+b.dataset.i;coMem().splice(i,1);coMemRender();prefSave()},
+  comemdel:function(b){var i=+b.dataset.i,x=coMem().splice(i,1)[0];coMemRender();prefSave();if(x)goneT('Coach forgot that.',function(){putAt(coMem(),i,x);coMemRender()})},
   comemclear:function(b){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to clear all';setTimeout(function(){b.dataset.sure='';b.textContent='Clear memory'},3000);return}S.coMem=[];coMemRender();prefSave();toast('Coach forgot everything it saved.')},
   styleset:function(b){S.style=b.dataset.k==='cartoon'?'cartoon':'calm';toast(S.style==='cartoon'?'Cartoon style is on.':'Calm style is on.')},
   bodyok:function(){S.bodySet=1;toast('Your numbers now use those details.',{title:'Saved',kind:'ok'})},
@@ -12348,7 +12352,7 @@ var ACT={
   baistudy:function(){if(false||!S.bai)return;var q=S.bai.q||S.bai.ref||S.bai.title;S.bai.studyNo=true;baiMake('plan',q)},
   baistudyno:function(){if(S.bai)S.bai.studyNo=true},
   rlgo:function(){if(!proNeed('rlink'))return;recipeLink()},
-  aidel:function(){S.ai=null;S.aiMsg='';toast('Workout deleted.')},
+  aidel:function(){var x=S.ai;S.ai=null;S.aiMsg='';if(x)goneT('Workout deleted.',function(){if(S.ai)return false;S.ai=x})},
   aisave:function(){var o=S.ai;if(!o)return;if(!proRoutineOk())return;if(!S.howC||typeof S.howC!=='object')S.howC={};o.items.forEach(function(i){var l=i.name.toLowerCase();if(i.how&&!HOWL[l])S.howC[l]=i.how});S.howC=Object.assign({},S.howC);var id='c'+(uid++);S.customW.push({id:id,name:o.name,mins:o.mins,level:LVLNAME[o.lvl]||'Custom',cat:'custom',eq:['bodyweight'],focus:o.focus,pl:o.pl,ex:o.items.map(function(i){return [i.name,i.rx]})});S.selW=id;toast('Saved to your workouts.')},
   ntparse:function(){S.ntMsg='';S.notes=parseNotes($('#nt-text').value||'');ntAuto()},
   ntai:function(){var txt=$('#nt-text').value||'';if(!txt.trim())return;S.ntBusy=true;S.ntMsg='';mkOpen('read','Your workout',function(){return {done:!S.ntBusy,err:S.ntMsg}});
@@ -12358,7 +12362,7 @@ var ACT={
     toast(on?'Bodyweight on for every exercise.':'Bodyweight off for every exercise.');return false},
   ntsample:function(){$('#nt-text').value=NOTE_SAMPLE;S.notes=parseNotes(NOTE_SAMPLE)},
   ntdel:function(){if(!S.ntDelArm){S.ntDelArm=true;clearTimeout(ACT.ntdel.t);ACT.ntdel.t=setTimeout(function(){S.ntDelArm=false;refresh()},3000);return}
-    clearTimeout(ACT.ntdel.t);S.ntDelArm=false;S.notes=null;S.ntMsg='';var t=$('#nt-text');if(t)t.value='';toast('Imported routine deleted.')},
+    clearTimeout(ACT.ntdel.t);S.ntDelArm=false;var x=S.notes;S.notes=null;S.ntMsg='';var t=$('#nt-text');if(t)t.value='';goneT('Imported routine deleted.',function(){if(S.notes)return false;S.notes=x})},
   ntsave:function(){var o=S.notes;if(!o||!o.items.length)return;if(!proRoutineOk())return;var ti=$('#nt-title');if(ti&&ti.value.trim())o.title=ti.value.trim().slice(0,60);var id='c'+(uid++);S.customW.push({id:id,name:tidyName(o.title,'Imported routine'),mins:o.mins||Math.max(10,o.items.length*6),level:'Imported',cat:'custom',eq:['bodyweight'],focus:'Imported',pl:'strength',ex:o.items.map(function(i){return [i.name,i.rx]})});S.selW=id;toast('Saved “'+o.title+'” to your saved workouts.')},
   hidenums:function(){S.hideNums=true;$('#sg-hide').checked=true;toast('Calorie numbers are now hidden.')},
   maint:function(){S.goals=['maintain'];S.macroOv={p:null,c:null,f:null};S.goal='maintain';S.goalKcal=null;S.coachMsg='Switched to a maintenance week. Targets are at maintenance and the plateau check is paused.';toast('Goal set to maintenance.')},
@@ -12940,7 +12944,7 @@ function svmRender(){var L=$('#svm-list');if(!L)return;var ms=svmItems().slice()
   SVMG.forEach(function(g){var gm=ms.filter(function(m){return mealGroup(m.t)===g});if(!gm.length)return;
     h+='<li class="fd-g"><b>'+SVMGN[g]+'</b>'+(gm.length>1?'<button type="button" class="seelink" data-act="svmgrp" data-g="'+g+'">Pick all</button>':'')+'</li>';
     h+=gm.map(function(m){var id=svk(m),on=SVM.sel.indexOf(id)>-1;return '<li class="fd-row"><label class="fd-main"><input type="checkbox" data-svm="'+esc(id)+'"'+(on?' checked':'')+'>'+fdPic(mealEmoji(m))+'<span class="fd-t"><b>'+esc(m.name)+'</b><span>'+esc(fmtT(m.t))+(m.q&&m.q!==1?', '+(Math.round(m.q*100)/100)+' servings':'')+'</span></span><span class="fd-k">'+kc(Math.round(m.n.kcal))+'<small> kcal</small></span></label></li>'}).join('')});
-  L.innerHTML=h||'<li><span class="muted">Nothing logged on this day.</span></li>';svmSum()}
+  L.innerHTML=h||'<li><span class="nil">Nothing logged on this day.</span></li>';svmSum()}
 function svmSum(){var k=0,n=0,ms=svmItems();ms.forEach(function(m){if(SVM.sel.indexOf(svk(m))>-1){k+=+m.n.kcal||0;n++}});var su=$('#svm-sum');if(su)su.textContent=n?n+' food'+(n===1?'':'s')+', '+kc(Math.round(k))+' kcal':'Pick at least one food';var g=$('#svm-go');if(g)g.disabled=!n;
   $$('#svm-list [data-act="svmgrp"]').forEach(function(b){var gm=ms.filter(function(m){return mealGroup(m.t)===b.dataset.g}),all=gm.length&&gm.every(function(m){return SVM.sel.indexOf(svk(m))>-1});b.textContent=all?'Clear':'Pick all';b.setAttribute('aria-label',(all?'Uncheck all of ':'Check all of ')+(SVMGN[b.dataset.g]||'this meal').toLowerCase())})}
 /* ================= Pro extras (Version 156) ================= */
@@ -13559,12 +13563,12 @@ function keepPlace(fn,sel){var y=window.scrollY,a=sel&&document.querySelector(se
 function key(el){var d=el.dataset;return d.act+'|'+(d.id||d.k||'')+'|'+(d.i||'')+'|'+(d.d||'')+'|'+(d.j||'')+'|'+(d.u||'')}
 /* 1.1.79, three small touches. A save shows a tick, a like gives a small burst, and a delete is a press and hold.
    Without a finger or a mouse (keyboard, screen reader) a delete asks for a second press instead. */
-var TKSVG='<svg class="mt-tk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M5.5 12.5l4.3 4.3 8.7-9.3"/></svg>',SVD=null,HD=null,HDA=null,HOLDMS=650,
+var TKSVG='<svg class="mt-tk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M5.5 12.5l4.3 4.3 8.7-9.3"/></svg>',SVD=null,LST=null,HD=null,HDA=null,HOLDMS=650,
  HOLD1='hdel hdelsel pndel x7mdel x7pdel fpdel delrecipe aidel acdel2 grpdel x40memrm comemdel sreset frpicdel'.split(' '),
  HOLD2='coachdel comemclear ntdel sdel wdelask x7phdel dmdel reset recclear'.split(' ');
 function byKey(k){return $$('[data-act]').filter(function(x){return key(x)===k&&x.offsetWidth})[0]}
 function isSavedMsg(kind,ttl,msg){var t=(ttl?ttl+'. ':'')+msg;return kind!=='warn'&&kind!=='del'&&/\b(saved|added|logged|updated)\b/i.test(t)&&!/^(removed|only|nothing)|not saved|couldn|didn.t|waiting|already|try again/i.test(t)}
-function tickBtn(){var s=SVD;SVD=null;if(!s||Date.now()-s.t>6000)return;setTimeout(function(){
+function tickBtn(){var s=SVD;SVD=null;if(!s||Date.now()-s.t>6000)s=LST;if(!s||s===LST&&Date.now()-s.t>500)return;setTimeout(function(){
   var b=document.body.contains(s.b)?s.b:byKey(s.k);if(!b||!b.offsetWidth||b.classList.contains('tk'))return;
   var c=getComputedStyle(b),st=c.position==='static';b.style.setProperty('--tk',c.color);if(st)b.style.position='relative';b.classList.add('tk');
   setTimeout(function(){b.classList.remove('tk');b.style.removeProperty('--tk');if(st)b.style.position=''},1000)},30)}
@@ -13591,9 +13595,9 @@ window.addEventListener('click',function(e){var b=e.target.closest&&e.target.clo
     if(n){var k=key(b),two=n===2||b.dataset.act==='acdel2'||b.dataset.act==='grpdel';HD=null;
       if(!e.detail||!h||h.k!==k||h.v||h.up-h.t<12){if(!two&&!(HDA&&HDA.k===k&&Date.now()-HDA.t<6000)){HDA={k:k,t:Date.now()};stop();toast('Press again to delete.',{key:'hold'});return}HDA=null}
       else{stop();if(!h.dead)toast('Hold the button to delete.',{key:'hold'});return}}}
-  if(!b)return;var a=b.dataset.act;
+  if(!b)return;var a=b.dataset.act;LST=b.matches('.btn,.seelink,.fd-tools button,.fd-acts>button')?{b:b,k:key(b),t:Date.now()}:null;
   if(/save|fpfav/.test(a))SVD={b:b,k:key(b),t:Date.now()};
-  if((a==='x40kudo'||a==='kudos'||a==='frcheer'||a==='fpfav'||a==='ffav')&&b.getAttribute('aria-pressed')!=='true'&&!b.disabled)burst(b)},true);
+  if((a==='x40kudo'||a==='kudos'||a==='frcheer'||a==='fpfav'||a==='ffav'||a==='x7ppray'||a==='grpray')&&b.getAttribute('aria-pressed')!=='true'&&!b.disabled)burst(b)},true);
 document.addEventListener('click',function(e){
   var b=e.target.closest('[data-act]');if(!b||!ACT[b.dataset.act])return;
   var fk=key(b);
@@ -14122,7 +14126,7 @@ function modPaint(){var e=$('#mod-card');if(!e)return;
   if(!MOD.checked&&curId==='settings'&&ghAcct()){MOD.checked=true;modCall({action:'check'}).then(function(j){MOD.admin=!!(j&&j.admin);if(MOD.admin)modLoad()}).catch(function(){})}
   e.hidden=!MOD.admin;if(!MOD.admin)return;
   var L=MOD.list,h='<div class="row spread"><h3>Reports</h3><button class="btn sm" data-act="modload"'+(MOD.busy?' disabled':'')+'>Refresh</button></div><p class="small muted" style="margin:0">Only you can see this. People reported in Friends show here, newest first.</p>';
-  if(L===null)h+='<p class="small">Loading…</p>';else if(L.error)h+='<p class="small">'+(L.error==='sql'?'Run the moderation SQL in Supabase to turn this on.':'Couldn\'t load reports.')+'</p>';else if(!L.length)h+='<p class="small">No reports. All clear.</p>';
+  if(L===null)h+=skel('Loading…',3);else if(L.error)h+='<p class="small">'+(L.error==='sql'?'Run the moderation SQL in Supabase to turn this on.':'Couldn\'t load reports.')+'</p>';else if(!L.length)h+='<p class="small">No reports. All clear.</p>';
   else h+='<ul class="list">'+L.map(function(r){var c=MOD.conf===r.reported;return '<li style="flex-wrap:wrap;gap:.5rem'+(r.handled?';opacity:.6':'')+'"><div style="flex:1;min-width:12rem"><b>@'+esc(r.reported||'removed')+'</b> <span class="small muted">'+esc(MODWHY[r.reason]||r.reason)+(r.total>1?' · reported '+r.total+' times':'')+'</span><div class="small muted">By @'+esc(r.reporter||'someone')+' · '+new Date(r.at).toLocaleDateString('en-US',{month:'short',day:'numeric'})+(r.handled?' · handled':'')+'</div></div><span class="row" style="gap:.35rem">'+(r.handled?'<button class="btn sm" data-act="modhandled" data-id="'+r.id+'" data-v="0">Reopen</button>':'<button class="btn sm" data-act="modhandled" data-id="'+r.id+'" data-v="1">Mark handled</button>')+(r.reported?(c?'<button class="btn sm" data-act="modremove" data-u="'+esc(r.reported)+'">Yes, remove</button><button class="btn sm" data-act="modno">No</button>':'<button class="btn sm" data-act="modask" data-u="'+esc(r.reported)+'">Remove from Friends</button>'):'')+'</span></li>'}).join('')+'</ul>';
   if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h}}
 function modLoad(){MOD.busy=true;modCall({action:'list'}).then(function(j){MOD.busy=false;MOD.list=j&&j.ok?j.reports:{error:j&&j.error||'x'};refresh()}).catch(function(){MOD.busy=false;MOD.list={error:'x'};refresh()})}
@@ -14828,7 +14832,7 @@ function wwRender(){var c=$('#wwm-card');if(!c||!WW)return;var x=wwHist(WW.hid);
     +'<p class="small muted ww-sub">'+esc(x.name)+' · '+esc(hDayLbl(x.ts))+'</p>'
     +'<div class="ww-sec"><p class="eyebrow">Friends on Manna</p>';
   if(!on)h+='<p class="small muted">Sign in and add friends to tag people on Manna. You can still add anyone by name below.</p>';
-  else if(!fl.length)h+='<p class="small muted">'+(FR.busy?'Loading your friends…':'No friends yet. Add them on the Friends page, or add anyone by name below.')+'</p>';
+  else if(!fl.length)h+=FR.busy?skel('Loading your friends…',2,1):'<p class="nil">No friends yet. Add them on the Friends page, or add anyone by name below.</p>';
   else h+='<div class="chips ww-fl">'+fl.map(function(f){var nm=wwFriendName(f),pr=!!WW.sel[f.username]||WW.sel[f.username]==='';return '<button type="button" class="chip ww-f" data-act="wwtog" data-u="'+esc(f.username)+'" aria-pressed="'+(Object.prototype.hasOwnProperty.call(WW.sel,f.username)?'true':'false')+'"><span class="ww-av" aria-hidden="true">'+esc((nm||f.username).charAt(0).toUpperCase())+'</span>'+esc(nm||'@'+f.username)+(nm?' <small>@'+esc(f.username)+'</small>':'')+'</button>'}).join('')+'</div>';
   h+='</div><div class="ww-sec"><p class="eyebrow">Someone not on Manna</p><div class="row ww-add"><label class="vh-only" for="ww-in">Their name</label><input type="text" id="ww-in" maxlength="40" autocomplete="off" placeholder="Their name" enterkeyhint="done"><button class="btn sm" type="button" data-act="wwname">Add</button></div>'
     +(WW.others.length?'<div class="chips ww-ol">'+WW.others.map(function(n,i){return '<button type="button" class="chip ww-o" data-act="wwrm" data-i="'+i+'" aria-label="Remove '+esc(n)+'">'+esc(n)+' <span aria-hidden="true">×</span></button>'}).join('')+'</div>':'')+'</div>'
@@ -15019,7 +15023,7 @@ function x7phLoad(){return x7tx('readonly',function(st){return st.getAll()}).the
 function x7shrink(file){return new Promise(function(ok,no){var im=new Image(),u=URL.createObjectURL(file);im.onload=function(){var m=1280,s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(function(b){b?ok(b):no(new Error('blob'))},'image/jpeg',.82)};im.onerror=function(){URL.revokeObjectURL(u);no(new Error('img'))};im.src=u})}
 function x7photoHtml(){var h='<div class="row spread"><h3>Progress photos</h3></div>';
   if(X7.photos===false)return h+'<p class="small muted" style="margin:0">This browser can\'t keep photos. Try Safari or Chrome.</p>';
-  if(X7.photos===null)return h+'<p class="small muted" style="margin:0">Loading…</p>';
+  if(X7.photos===null)return h+skel('Loading your photos…',2);
   var P=X7.photos;h+='<p class="muted">Photos stay on this device. They are never uploaded, synced or shared, and are not in your data export.</p>';
   if(P.length>8)h+='<p class="small muted" style="margin:0">Your latest 8 of '+P.length+' photos. Compare side by side to see any of them.</p>';if(P.length)h+='<div class="x7ph">'+P.slice(-8).reverse().map(function(p){return '<button type="button" class="x7th" data-act="x7phview" data-id="'+esc(p.id)+'" aria-label="Photo from '+esc(x7date(p.d))+'"><img src="'+X7.urls[p.id]+'" alt=""><span>'+esc(x7date(p.d))+'</span></button>'}).join('')+'</div>';
   return h+'<div class="row"><label class="btn sm'+(X7.phBusy?' x7busy" aria-disabled="true':'')+'" for="x7-phin" tabindex="0" role="button">'+(X7.phBusy?'Saving…':'Add a photo')+'</label><input type="file" id="x7-phin" accept="image/*" hidden>'+(P.length>1?'<button class="btn sm" data-act="x7cmp">Compare side by side</button>':'')+'</div>'}
@@ -15277,7 +15281,7 @@ function x7prlHtml(){var L=Array.isArray(S.prl)?S.prl:[],open=L.filter(function(
   var h='<h3>Prayer list</h3>'
     +'<div class="f-add"><label class="vh-only" for="x7p-in">Add a prayer request</label><input type="text" id="x7p-in" maxlength="140" autocomplete="off" placeholder="Who or what to pray for" enterkeyhint="done"><button class="btn primary" data-act="x7padd">Add</button></div>';
   if(!L.length)return h+'<p class="muted">Add a name or a need, and mark it when God answers.</p>';
-  h+=open.length?'<ul class="x7prl">'+open.map(function(p){var n=(p.pr||[]).length,today=(p.pr||[]).indexOf(td)>-1;return '<li><div><span>'+esc(p.t)+'</span><p class="small muted">Added '+esc(x7when(p.d))+(n?', prayed on '+plu(n,'day'):'')+'</p></div><button type="button" class="btn sm" data-act="x7ppray" data-id="'+esc(p.id)+'" aria-pressed="'+today+'">'+(today?'Prayed today':'I prayed')+'</button><div class="x7pa"><button type="button" class="seelink" data-act="x7pans" data-id="'+esc(p.id)+'">Mark answered</button><button type="button" class="seelink" data-act="x7pdel" data-id="'+esc(p.id)+'" aria-label="Delete prayer: '+esc(p.t)+'">Delete</button></div></li>'}).join('')+'</ul>':'<p class="muted">Every prayer here has been answered.</p>';
+  h+=open.length?'<ul class="x7prl">'+open.map(function(p){var n=(p.pr||[]).length,today=(p.pr||[]).indexOf(td)>-1;return '<li><div><span>'+esc(p.t)+'</span><p class="small muted">Added '+esc(x7when(p.d))+(n?', prayed on '+plu(n,'day'):'')+'</p></div><button type="button" class="btn sm" data-act="x7ppray" data-id="'+esc(p.id)+'" aria-pressed="'+today+'">'+(today?'Prayed today':'I prayed')+'</button><div class="x7pa"><button type="button" class="seelink" data-act="x7pans" data-id="'+esc(p.id)+'">Mark answered</button><button type="button" class="seelink" data-act="x7pdel" data-id="'+esc(p.id)+'" aria-label="Delete prayer: '+esc(p.t)+'">Delete</button></div></li>'}).join('')+'</ul>':'<p class="nil">Every prayer here has been answered.</p>';
   if(done.length)h+='<details class="x7hist"'+(open.length?'':' open')+'><summary>'+plu(done.length,'answered prayer')+'</summary><ul>'+done.map(function(p){return '<li><span><i class="em" aria-hidden="true">🙌</i>'+esc(p.t)+'</span><span class="small muted">'+esc(x7date(p.ans))+'</span><button type="button" class="seelink" data-act="x7pans" data-id="'+esc(p.id)+'">Undo</button></li>'}).join('')+'</ul></details>';
   return h}
 function x7faithPaint(){if(S.sctab!=='notes')return;[['sc-prl',x7prlHtml],['sc-fast',x7fastHtml]].forEach(function(x){var e=$('#'+x[0]);if(!e||typingIn(e))return;var h=x[1]();if(e.dataset.h!==h){var a=document.activeElement,id=a&&e.contains(a)&&a.id,v=id&&a.value;e.dataset.h=h;e.innerHTML=h;if(id){var n=document.getElementById(id);if(n){if(v)n.value=v;n.focus()}}}})}
@@ -15869,7 +15873,7 @@ function x41page(k){var it=x41items(FR&&FR.data,'any').filter(function(x){return
   var w4=who.slice(0,4),wl=w4.map(esc),more=n>w4.length?plu(n-w4.length,'other'):'';if(more)wl.push(more);var wj=wl.length>1?wl.slice(0,-1).join(', ')+' and '+wl[wl.length-1]:wl[0];
   h+='<div class="x41ft"><span class="x41kl">'+(n?(who.length?wj+' gave kudos':plu(n,'kudos','kudos')+' given'):(it.me?'No kudos yet':'Be the first to give kudos'))+'</span>'
     +(it.me?'':'<button type="button" class="x41ib'+(s.mine?' on':'')+'" data-act="x40kudo" data-k="'+esc(k)+'" aria-pressed="'+!!s.mine+'" aria-label="'+(s.mine?'Take back your kudos':'Give kudos')+(n?', '+plu(n,'kudos','kudos'):'')+'">'+X41SVG.kudo+(n?'<span>'+n+'</span>':'')+'</button>')+'</div>';
-  h+='<h4 class="x41sub">Comments</h4>'+(cs.length>30?'<p class="small muted" style="margin:0">Showing the latest 30 of '+cs.length+' comments.</p>':'')+(cs.length?x41cmts(cs,30):'<p class="small muted" style="margin:0">No comments yet.</p>')
+  h+='<h4 class="x41sub">Comments</h4>'+(cs.length>30?'<p class="small muted" style="margin:0">Showing the latest 30 of '+cs.length+' comments.</p>':'')+(cs.length?x41cmts(cs,30):'<p class="nil">No comments yet.</p>')
     +'<div class="row x40cin"><label class="vh-only" for="x40c-'+esc(k)+'">Add a comment</label><input type="text" id="x40c-'+esc(k)+'" maxlength="200" placeholder="Say something kind" enterkeyhint="send" autocomplete="off"><button class="btn sm primary" data-act="x40cmtsend" data-k="'+esc(k)+'">Post</button></div>';
   return h}
 function x41repaint(force){try{if(!X41.open)return;var m=$('#x7m'),c=$('#x7m-card');if(!m||m.hidden||!c||!c.querySelector('[data-x41k]')){X41.open=null;return}
@@ -19804,6 +19808,33 @@ html:not(.rm):not(.lite) .bpop .em{display:inline-block;animation:bstPop .38s cu
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .gpk-o[aria-checked=true]::before{right:22.5px}
 /* theme tiles all the same width, long names included */
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-themes #th-grid :is(.thp,button)>span:last-child{margin-inline:-9px}
+/* ---- one answer to a touch, on every page ----
+   a button or tile with a shape of its own gets a little smaller; a round button a touch more; a row, a link or a bare picture dims.
+   All of it within a tenth of a second, and a little slower on the way back */
+@media (prefers-reduced-motion:no-preference){
+  html:not(.rm):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.renbtn,.vftopics button,.frpic,.bpg button,.tile,.gs-tile):not(:disabled):active{transform:scale(.97);transition-duration:.1s}
+  html:not(.rm):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.fd-step button,#t-week .wk2-gstep button,.howi,.done[data-act],.next[data-act],.mx,.co-plus):not(:disabled):active,html:not(.rm):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #menub:active,html:not(.rm):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body #t-week .wk2-gbtn:not(:disabled):active{transform:scale(.94);transition-duration:.1s}
+  html:not(.rm):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.seg>button,.fd-add,.dot,.thc):not(:disabled):active{transition-duration:.1s}
+}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.fd-acts>button,.fd-ln,.ftc-b,.x41ff,.x41tt,.x42b,.x41ib,.frd>summary,.frmore>summary,.x41more>summary,.x40how>summary,.x7hist>summary,.msec>summary,.yv-ref,.yv-nb,[data-act=bclr],.bv[data-act],label.check,main p>a,.modal p>a,.vs-saved button,.prox-p a):not(:disabled):active{opacity:.6}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.fi-wb,.fi-hs,.fd-main):active{opacity:.6;transition-duration:.1s}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.fd-acts>button,.fd-ln,.ftc-b,.x41ff,.x41tt,.x42b,.x41ib,.frd>summary,.frmore>summary,.x41more>summary,.x40how>summary,.x7hist>summary,.msec>summary,.yv-ref,.yv-nb,.seelink,.linkbtn,.fd-main,.co-ib,.yv-ic,.rd,.tw-share):active{transition-duration:.1s}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-settings :is(button,a).yr:not(.hd):active,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(main,.modal) :is(button,a).yr:not(.hd):active{opacity:.6;transition:opacity .1s}
+/* tabs and the buttons under a verse: smaller, without the dimming on top */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(#subnav a,.sctab,.swdot,.vs-btn):active{opacity:1}
+/* a hold on a delete already shows itself by filling up */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .fd-acts>button.hd:active,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.seelink,.linkbtn).hd:active{opacity:1}
+
+/* ---- on or off is the same switch everywhere ---- */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-friends label.check:has(>input.ysw){align-items:center;gap:14px;min-height:52px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-friends label.check>input.ysw{order:3;margin:0 0 0 auto}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-friends label.check>span{flex:1;min-width:0}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) input.ysw:checked{background:var(--ink)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) input.ysw:checked::before{background:var(--go);transform:translateX(20px)}
+/* ---- a button that can't be used yet is equally pale everywhere ---- */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(main,.modal) :is(.btn,.chip,.seg>button,.wk2-gstep button,.fd-step button,.ysw,input[type=checkbox]):disabled{opacity:.45}
+/* ---- an empty list says so in one voice ---- */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .nil{margin:0;padding:4px 0;font:400 var(--t16)/1.45 var(--f-body);color:var(--muted);text-align:left}
 </style>
 <script id="v1170js">
 /* 1.1.70: the section name on phones, beside the menu button */
