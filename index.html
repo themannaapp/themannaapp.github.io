@@ -15477,7 +15477,7 @@ function x40onActive(){var o=x40st(),t=todayStamp();if(o.cel===t||!x40active(t))
   if(n>0&&n%7===0&&o.frz<x40frzMax()){o.frz++;}
   var ms=X40MS.filter(function(m){return n>=m&&o.badges.indexOf(m)<0});
   if(ms.length){ms.forEach(function(m){o.badges.push(m)});var m=ms[ms.length-1];
-    setTimeout(function(){toast(m+'-day streak badge earned.'+(m%7===0?' You get a streak freeze too.':''),{kind:'ok',icon:'🏅',big:true,badge:true})},900)}
+    setTimeout(function(){toast(m+'-day streak badge earned.'+(m%7===0?' You get a streak freeze too.':''),{kind:'ok',big:true,badge:true})},900)}
   else if(n>1)setTimeout(function(){toast('Day '+n+' of your streak. Keep it going tomorrow.',{title:'Streak',icon:'🔥',kind:'ok'})},900);
   prefSave()}
 function x40checkin(){var o=x40st();o.days[todayStamp()]=1;x40onActive();prefSave()}
@@ -19781,11 +19781,12 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .hd{background-image:linear-gradient(color-mix(in srgb,var(--crit) 30%,transparent) 0 0);background-repeat:no-repeat;background-size:0 100%;transition:background-size .18s ease-out}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .hd.hd-on{background-size:100% 100%;transition:background-size .65s linear}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.linkbtn,.seelink).hd{border-radius:8px}
-/* the rows under a food: the fill gets round ends and a little room before the words, which stay where they are; the tick sits where the words began */
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .fd-acts>button.hd{width:calc(100% + 24px);margin-inline:-12px;padding-inline:12px;border-radius:12px}
+/* the rows under a food: the fill gets round ends, and the words make a little room for it; the tick sits where the words began */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .fd-acts>button.hd{border-radius:12px;padding-inline:12px;transition:background-size .18s ease-out,padding .18s ease-out}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .fd-acts>button.hd.hd-on{transition:background-size .65s linear,padding .18s ease-out}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .fd-acts>button.tk::after{margin:auto auto auto 0}
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):is(.rm,.lite) .hd.hd-on{transition:none}
-@media (prefers-reduced-motion:reduce){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .hd,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .hd.hd-on{transition:none}}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):is(.rm,.lite) .hd.hd-on,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):is(.rm,.lite) .fd-acts>button.hd.hd-on{transition:none}
+@media (prefers-reduced-motion:reduce){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .hd,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .hd.hd-on,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .fd-acts>button.hd.hd-on{transition:none}}
 
 /* ---- the soul of 1.1.70: food pictures on their round plate, and a small picture beside the things that had one ---- */
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .fd-pic{width:44px;height:44px;font-size:25px;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--sun,#F5B72E) 34%,transparent),color-mix(in srgb,var(--sun,#F5B72E) 14%,transparent) 72%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sun,#F5B72E) 26%,transparent)}
