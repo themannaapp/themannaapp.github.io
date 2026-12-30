@@ -19904,7 +19904,7 @@ html:not(#_):not(#_):not(#_)[data-vtheme="veil"]:not(.toon)::before{background:l
 /* ---- the first card starts at the same height on every page with tabs (Settings and Friends sat 4 to 12 lower), and the workout streak too ---- */
 @media (max-width:899px){
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-friends #x40-ftabs:not([hidden]){margin-top:-4px}
-  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-settings #s-sw .swdots:not([hidden]){margin-top:0;margin-bottom:-12px}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-settings #s-sw .swdots:not([hidden]){margin-top:-12px}
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #w-streak.card{margin-top:0}
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-workouts #w-sug{margin:0 0 12px}
 }
@@ -19933,6 +19933,26 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
 /* ---- a bigger place to press on Rename ---- */
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .modal .renbtn{position:relative}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .modal .renbtn::before{content:"";position:absolute;inset:-6px 0}
+/* ---- words that wrapped on their own, and buttons that were too tight for theirs ---- */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .x41more>summary{gap:10px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .fi-gl span:last-child{color:transparent}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #m-trend .ftt em{white-space:nowrap}
+@media (max-width:430px){
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(main,.modal) .fd-stats.n3 dd span{font-size:min(.75rem,14px);letter-spacing:-.01em;white-space:nowrap}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #m-trend .ftt em{font-size:min(.8125rem,15px);letter-spacing:-.01em}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #m-trend .ftmet{gap:6px}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #m-trend .ftmet .chip{flex:1 1 auto;justify-content:center;padding-inline:9px}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .fi-sec{grid-template-columns:auto auto auto;gap:6px}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .fi-sec .btn{padding:0 10px;gap:6px;font-size:min(.875rem,16px)}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .fi-sec svg{width:18px;height:18px}
+}
+@media (max-width:399px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-stats .x40wgin .btn{justify-self:stretch}}
+@media (max-width:899px){
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #sh-week>.fi-pr{margin-top:-10px}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #sh-week>.fi-days{margin-top:-2px}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #r-saved>h3{margin-bottom:12px}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(.fitmode) main #v-session>.vh{margin-top:-8px}
+}
 </style>
 <script id="v1170js">
 /* 1.1.70: the section name on phones, beside the menu button */
