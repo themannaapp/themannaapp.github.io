@@ -19762,7 +19762,7 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
 /* ---- three small touches: a tick on a save, a burst on a like, press and hold on a delete ---- */
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mtoast .mt-tk{display:block;flex:none;width:22px;height:22px;margin:0 -2px 0 -4px}
 .mt-tk path{stroke-dasharray:1;stroke-dashoffset:0}
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .tk{color:transparent!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .tk{color:transparent!important;opacity:1!important}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .tk>*{opacity:0!important}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .tk::after{content:"";display:block;position:absolute;inset:0;width:22px;height:22px;margin:auto;padding:0;border:0;opacity:1;transform:none;background:var(--tk);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.500 12.500l4.300 4.300 8.700-9.300'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.500 12.500l4.300 4.300 8.700-9.300'/%3E%3C/svg%3E") center/contain no-repeat}
 @keyframes tkDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
@@ -19781,6 +19781,9 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .hd{background-image:linear-gradient(color-mix(in srgb,var(--crit) 30%,transparent) 0 0);background-repeat:no-repeat;background-size:0 100%;transition:background-size .18s ease-out}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .hd.hd-on{background-size:100% 100%;transition:background-size .65s linear}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.linkbtn,.seelink).hd{border-radius:8px}
+/* the rows under a food: the fill gets round ends and a little room before the words, which stay where they are; the tick sits where the words began */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .fd-acts>button.hd{width:calc(100% + 24px);margin-inline:-12px;padding-inline:12px;border-radius:12px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .fd-acts>button.tk::after{margin:auto auto auto 0}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):is(.rm,.lite) .hd.hd-on{transition:none}
 @media (prefers-reduced-motion:reduce){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .hd,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .hd.hd-on{transition:none}}
 
