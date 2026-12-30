@@ -7051,8 +7051,7 @@ function renderHeroVerse(){
 /* ---------- workout library ---------- */
 var MUS={chest:'Chest',back:'Back',shoulders:'Shoulders',biceps:'Biceps',triceps:'Triceps',core:'Core',glutes:'Glutes',quads:'Quads',hamstrings:'Hamstrings',calves:'Calves'};
 var MKEYS=Object.keys(MUS);
-var CATEMO={all:'✨',gym:'🏋️',home:'🏠',body:'🤸',cali:'💪',run:'🏃',ball:'🏀',cardio:'🏅',mobility:'🧘',custom:'⭐',soccer:'⚽',fball:'🏈',base:'⚾',tennis:'🎾',golf:'⛳',swim:'🏊',volley:'🏐',hockey:'🏒',cycle:'🚴',treadmill:'👟',wrestle:'🤼',bjj:'🥋'};
-function catChip(k,lab){return (CATEMO[k]?CATEMO[k]+' ':'')+String(lab||'')}
+function catChip(k,lab){return String(lab||'')}
 var CATS={gym:'Gym',home:'Home equipment',body:'Bodyweight',cali:'Calisthenics',run:'Running',ball:'Basketball',cardio:'Cardio and sport',mobility:'Mobility',custom:'Custom',soccer:'Soccer',fball:'Football',base:'Baseball',tennis:'Tennis',golf:'Golf',swim:'Swimming',volley:'Volleyball',hockey:'Hockey',cycle:'Cycling',treadmill:'Treadmill',wrestle:'Wrestling',bjj:'Jiu Jitsu'};
 var SPORTS=['soccer','ball','fball','base','tennis','golf','swim','volley','hockey','cycle','wrestle','bjj'];
 var EQ={bodyweight:'Bodyweight',bar:'Pull-up bar',bands:'Bands',dumbbells:'Dumbbells',kettlebell:'Kettlebell',bench:'Bench',barbell:'Barbell and rack',machines:'Gym machines',rope:'Jump rope',hoop:'Basketball and hoop',bike:'Bike',treadmill:'Treadmill',pool:'Pool'};
@@ -7802,7 +7801,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
-{v:306,name:'1.1.79',d:'Dec 28, 2026',t:'Titles that stay, and an easier menu',s:['Page titles sit at the top right on phones and stay there while you scroll. The Manna name on Home does too.','A short swipe right almost anywhere opens the menu. A swipe left still goes to the next page.','Tap a workout or a food and its card grows into the page. Going back folds it into the same card.','Moving between pages is one smooth motion, and swipes keep the speed of your finger.','Foods are back on their round plates, and the small pictures are back in Fuel, Fitness, Friends, Faith and Settings.','Buttons and menus answer the moment you touch them. A save shows a tick, a like gives a small burst, and a delete is a press and hold.','The Manna Pro screen says what Pro does for you, answers common questions, and keeps the price, the renewal terms and the button in view.','Small repairs on Home, in the workout setup and on Plan your week.','Some phones had lost their movement for good after one slow start. That is fixed.','Every theme has a pixel background of its own.']},
+{v:306,name:'1.1.79',d:'Dec 28, 2026',t:'Titles that stay, and an easier menu',s:['Page titles sit at the top right on phones and stay there while you scroll. The Manna name on Home does too.','A short swipe right almost anywhere opens the menu. A swipe left still goes to the next page.','Tap a workout or a food and its card grows into the page. Going back folds it into the same card.','Moving between pages is one smooth motion, and swipes keep the speed of your finger.','Foods are back on their round plates, and the small pictures are back in Fuel, Friends, Faith, Coach and Settings.','Buttons and menus answer the moment you touch them. A save shows a tick, a like gives a small burst, and a delete is a press and hold.','The Manna Pro screen says what Pro does for you, answers common questions, and keeps the price, the renewal terms and the button in view.','Small repairs on Home, in the workout setup and on Plan your week.','Some phones had lost their movement for good after one slow start. That is fixed.','Every theme has a pixel background of its own.']},
 {v:305,name:'1.1.78',d:'Dec 28, 2026',t:'Refined motion, focus and offline polish',s:['Button presses and card hover lifts now stay still when your device is set to reduce motion, so the app feels calm on every setting.','The home icon loads without blocking the first paint, keeping the opening screen snappy.','Focus rings stay clear and consistent on phones and computers, including the new reduced-motion rules.']},
 {v:304,name:'1.1.77',d:'Dec 28, 2026',t:'Log weight before every workout',s:['You can now enter your weight right alongside sets and reps on every rep-based exercise before starting a workout — including custom and bodyweight workouts.','Timed and distance exercises fill two clean columns without a blank slot.','The workout prepare title lines up cleanly beside the menu button on phones.']},
 {v:303,name:'1.1.76',d:'Dec 28, 2026',t:'Themed drawer, cleaner titles & This week',s:['Every theme now gives the side menu its own sky, glow and horizon matching the Home verse of the day — including a light morning sky for Paper.','The menu feels sharper on iPhone 13 Pro Max with a frosted trigger, wider edge swipe, subtle press feedback, a rounded card rim and a quiet theme footer.','Page titles line up cleanly beside the menu button on every screen, with no stray gap during live workouts, setup or the keyboard.','This week has a clearer 7-day strip, highlighted completed days, aligned Goal and Share buttons, tabular numbers, a calm tip strip and a polished Recap pop-up.']},
@@ -13569,10 +13568,11 @@ function tickBtn(){var s=SVD;SVD=null;if(!s||Date.now()-s.t>6000)return;setTimeo
   var b=document.body.contains(s.b)?s.b:byKey(s.k);if(!b||!b.offsetWidth||b.classList.contains('tk'))return;
   var c=getComputedStyle(b),st=c.position==='static';b.style.setProperty('--tk',c.color);if(st)b.style.position='relative';b.classList.add('tk');
   setTimeout(function(){b.classList.remove('tk');b.style.removeProperty('--tk');if(st)b.style.position=''},1000)},30)}
-function burst(b){if(swCalm())return;var k=key(b),q=(b.querySelector('svg,.em')||b).getBoundingClientRect();if(!q.width)return;
+function burst(b){if(swCalm())return;var k=key(b);setTimeout(function(){ /* once the card has redrawn, from where the button is now */
+  var n=document.body.contains(b)?b:byKey(k);if(!n)return;var q=(n.querySelector('svg,.em')||n).getBoundingClientRect();if(!q.width)return;
   var d=document.createElement('div');d.className='bst';d.setAttribute('aria-hidden','true');d.style.left=q.left+q.width/2+'px';d.style.top=q.top+q.height/2+'px';
-  for(var i=0,h='';i<8;i++)h+='<i style="--a:'+i*45+'deg"></i>';d.innerHTML=h;document.body.appendChild(d);setTimeout(function(){d.remove()},700);
-  setTimeout(function(){var n=document.body.contains(b)?b:byKey(k);if(n){n.classList.add('bpop');setTimeout(function(){n.classList.remove('bpop')},420)}},40)}
+  for(var i=0,h='';i<8;i++)h+='<i style="--a:'+i*45+'deg"></i>';d.innerHTML=h;document.body.appendChild(d);n.classList.add('bpop');
+  setTimeout(function(){d.remove();n.classList.remove('bpop')},700)},45)}
 function hdKind(b){return !b?0:HOLD1.indexOf(b.dataset.act)>-1?1:HOLD2.indexOf(b.dataset.act)>-1?2:0}
 function hdOff(h){clearTimeout(h.tm);h.b.classList.remove('hd-on');setTimeout(function(){if(!HD||HD===h||HD.b!==h.b)h.b.classList.remove('hd')},200)}
 function hdGo(h){h.done=true;hdOff(h);var b=document.body.contains(h.b)?h.b:byKey(h.k);if(!b)return;buzz(12);b.click();if(h.n===2){b=document.body.contains(b)?b:byKey(h.k);if(b)b.click()}}
@@ -15477,7 +15477,7 @@ function x40onActive(){var o=x40st(),t=todayStamp();if(o.cel===t||!x40active(t))
   if(n>0&&n%7===0&&o.frz<x40frzMax()){o.frz++;}
   var ms=X40MS.filter(function(m){return n>=m&&o.badges.indexOf(m)<0});
   if(ms.length){ms.forEach(function(m){o.badges.push(m)});var m=ms[ms.length-1];
-    setTimeout(function(){toast(m+'-day streak badge earned.'+(m%7===0?' You get a streak freeze too.':''),{kind:'ok',icon:'🏅',big:true,badge:true})},900)}
+    setTimeout(function(){toast(m+'-day streak badge earned.'+(m%7===0?' You get a streak freeze too.':''),{kind:'ok',big:true,badge:true})},900)}
   else if(n>1)setTimeout(function(){toast('Day '+n+' of your streak. Keep it going tomorrow.',{title:'Streak',icon:'🔥',kind:'ok'})},900);
   prefSave()}
 function x40checkin(){var o=x40st();o.days[todayStamp()]=1;x40onActive();prefSave()}
@@ -19762,16 +19762,16 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
 /* ---- three small touches: a tick on a save, a burst on a like, press and hold on a delete ---- */
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mtoast .mt-tk{display:block;flex:none;width:22px;height:22px;margin:0 -2px 0 -4px}
 .mt-tk path{stroke-dasharray:1;stroke-dashoffset:0}
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .tk{color:transparent!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .tk{color:transparent!important;opacity:1!important}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .tk>*{opacity:0!important}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .tk::after{content:"";display:block;position:absolute;inset:0;width:22px;height:22px;margin:auto;padding:0;border:0;opacity:1;transform:none;background:var(--tk);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.500 12.500l4.300 4.300 8.700-9.300'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.500 12.500l4.300 4.300 8.700-9.300'/%3E%3C/svg%3E") center/contain no-repeat}
 @keyframes tkDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes tkWipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
-@keyframes bstGo{from{opacity:1;transform:rotate(var(--a)) translateY(-10px)}to{opacity:0;transform:rotate(var(--a)) translateY(-28px) scale(.35)}}
+@keyframes bstGo{from{opacity:1;transform:rotate(var(--a)) translateY(-12px)}65%{opacity:1}to{opacity:0;transform:rotate(var(--a)) translateY(-30px) scale(.4)}}
 @keyframes bstPop{0%{transform:none}40%{transform:scale(1.22)}100%{transform:none}}
 .bst{position:fixed;z-index:99999;width:0;height:0;pointer-events:none}
-.bst i{position:absolute;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--sun,#F5B72E);opacity:0;animation:bstGo .52s cubic-bezier(.15,.8,.35,1) both}
-.bst i:nth-child(even){background:var(--ink)}
+.bst i{position:absolute;width:6px;height:6px;margin:-3px;border-radius:50%;background:#F5A300;opacity:0;animation:bstGo .52s cubic-bezier(.15,.8,.35,1) both}
+.bst i:nth-child(even){background:#F0795B}
 @media (prefers-reduced-motion:no-preference){
 html:not(.rm):not(.lite) .mtoast.in .mt-tk path{animation:tkDraw .34s cubic-bezier(.3,.7,.3,1) .12s both}
 html:not(.rm):not(.lite) .tk::after{animation:tkWipe .28s cubic-bezier(.3,.7,.3,1) both}
@@ -19781,14 +19781,19 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .hd{background-image:linear-gradient(color-mix(in srgb,var(--crit) 30%,transparent) 0 0);background-repeat:no-repeat;background-size:0 100%;transition:background-size .18s ease-out}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .hd.hd-on{background-size:100% 100%;transition:background-size .65s linear}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.linkbtn,.seelink).hd{border-radius:8px}
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):is(.rm,.lite) .hd.hd-on{transition:none}
-@media (prefers-reduced-motion:reduce){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .hd,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .hd.hd-on{transition:none}}
+/* the rows under a food: the fill gets round ends, and the words make a little room for it; the tick sits where the words began */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .fd-acts>button.hd{border-radius:12px;padding-inline:12px;transition:background-size .18s ease-out,padding .18s ease-out}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .fd-acts>button.hd.hd-on{transition:background-size .65s linear,padding .18s ease-out}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .fd-acts>button.tk::after{margin:auto auto auto 0}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):is(.rm,.lite) .hd.hd-on,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):is(.rm,.lite) .fd-acts>button.hd.hd-on{transition:none}
+@media (prefers-reduced-motion:reduce){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .hd,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .hd.hd-on,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .fd-acts>button.hd.hd-on{transition:none}}
 
 /* ---- the soul of 1.1.70: food pictures on their round plate, and a small picture beside the things that had one ---- */
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .fd-pic{width:44px;height:44px;font-size:25px;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--sun,#F5B72E) 34%,transparent),color-mix(in srgb,var(--sun,#F5B72E) 14%,transparent) 72%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sun,#F5B72E) 26%,transparent)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .fd-pic{width:40px;height:40px;margin-right:-4px;font-size:24px;border-radius:50%;--pl:var(--accent);background:radial-gradient(circle at 35% 28%,color-mix(in srgb,var(--pl) 20%,transparent),color-mix(in srgb,var(--pl) 38%,transparent));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pl) 34%,transparent),0 2px 5px rgba(0,0,0,.07)}
+html[data-vtheme=paper]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .fd-pic{--pl:#F5B72E}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .fd-pic:empty{background:none;box-shadow:none}
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .fd-pic.big{width:72px;height:72px;font-size:42px}
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .msec .msi{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-size:22px;line-height:1;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .fd-pic.big{width:72px;height:72px;margin-right:0;font-size:42px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .msec .msi{flex:none;display:grid;place-items:center;width:40px;height:40px;margin-right:-2px;border-radius:50%;font-size:20px;line-height:1;background:color-mix(in srgb,var(--ink) 6%,transparent)}
 .em{font-style:normal;font-weight:400;margin-right:.4em}
 .em.t{margin-right:.15em}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mtoast .mt-em{display:block;flex:none;font-size:22px;line-height:1;margin:0 -2px 0 -4px}
