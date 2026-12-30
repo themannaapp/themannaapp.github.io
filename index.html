@@ -4,11 +4,11 @@
 var API=/\.github\.io$/i.test(location.hostname)?'https://themannaapp.vercel.app':'';
 /* Style and font before first paint, so the page doesn't flash */try{var pp0=JSON.parse(localStorage.getItem('manna.prefs.v1')||'{}')||{},st0=false;if(st0)document.documentElement.classList.add('toon');document.documentElement.classList.add('fclassic')}catch(e){}try{var sa0=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);if(location.hash==='#welcome'||(!pp0.onboarded&&!sa0&&!localStorage.getItem('manna.landed')))document.documentElement.classList.add('landing')}catch(e){}
 /* Email sign-in links */try{var hh=location.hash||'';if(/(^#|&)(access_token|error_description)=/.test(hh)){var q={};hh.slice(1).split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0)q[decodeURIComponent(kv.slice(0,i))]=decodeURIComponent(kv.slice(i+1).replace(/\+/g,' '))});localStorage.setItem('manna.auth.pending',JSON.stringify({access_token:q.access_token,refresh_token:q.refresh_token,expires_in:q.expires_in,type:q.type,error:q.error_description}));history.replaceState(null,'',location.pathname+location.search+'#settings')}}catch(e){}/* Apply the last-used theme before first paint so the default red never flashes */var de=document.documentElement;var dk0=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'ink':'paper';de.setAttribute('data-vtheme',dk0);try{var mt=JSON.parse(localStorage.getItem('manna.theme.v1')||'null');if(mt&&/^[a-z]+$/.test(mt.id)){if(mt.id==='linen'||mt.id==='plain')mt.id=dk0;de.setAttribute('data-vtheme',mt.id);var fsx=(window.matchMedia?matchMedia('(max-width:899px)').matches:innerWidth<=899)?mt.fsP:mt.fsD;if(fsx||mt.fs)de.style.fontSize=(fsx||mt.fs)+'px';if(mt.hc)de.classList.add('hc');if(mt.rm)de.classList.add('rm');if(mt.ng)de.classList.add('noglass')}}catch(e){}/* 1.1.29: hide the plain opening until the theme's own one is ready, so it never flashes */try{if(localStorage.getItem('manna.pro.v1')==='1'&&localStorage.getItem('manna.auth.v1'))de.classList.add('sp-pro');else de.classList.add('sp-wait')}catch(e){}try{if(!localStorage.getItem('manna.lite.v2')){localStorage.removeItem('manna.lite.v1');localStorage.setItem('manna.lite.v2','1')}var nv=navigator,lvs=localStorage.getItem('manna.lite.v1')||'',gfx=localStorage.getItem('manna.gfx.v1')||'auto',slowHint=!!((nv.connection&&nv.connection.saveData)||(nv.deviceMemory&&nv.deviceMemory<=2)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=2)||(window.matchMedia&&matchMedia('(prefers-reduced-transparency: reduce)').matches)),midHint=!!((nv.deviceMemory&&nv.deviceMemory<=4)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=4)),lite=gfx==='low'||(gfx==='auto'&&(lvs==='1'||(lvs.indexOf('0')!==0&&slowHint)));if(lite)de.classList.add('lite');else if(gfx==='med'||(gfx==='auto'&&lvs.indexOf('0')!==0&&midHint))de.classList.add('gfx-med')}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Manna</title><meta name="description" content="Manna is a free food, calorie and workout tracker with personalized targets and a daily Bible verse."><link rel="canonical" href="https://themannaapp.vercel.app/">
-<link rel="manifest" href="manifest.webmanifest?v=306">
+<link rel="manifest" href="manifest.webmanifest?v=307">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Manna">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="favicon.ico?v=306" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=306"><link rel="icon" type="image/png" sizes="32x32" href="icons/manna-icon-32.png?v=306"><link rel="icon" type="image/png" sizes="192x192" href="icons/manna-icon-192.png?v=306"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=306"><link rel="mask-icon" href="safari-pinned-tab.svg?v=306" color="#52101A"><meta property="og:type" content="website"><meta property="og:title" content="Manna"><meta property="og:description" content="Track food and workouts with personalized targets and a daily Bible verse."><meta property="og:url" content="https://themannaapp.vercel.app/"><meta property="og:image" content="https://themannaapp.vercel.app/img/og-image.png?v=306"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Manna: faith, fitness and food"><meta name="twitter:card" content="summary_large_image"><style>@layer old{[hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="favicon.ico?v=307" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=307"><link rel="icon" type="image/png" sizes="32x32" href="icons/manna-icon-32.png?v=307"><link rel="icon" type="image/png" sizes="192x192" href="icons/manna-icon-192.png?v=307"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=307"><link rel="mask-icon" href="safari-pinned-tab.svg?v=307" color="#52101A"><meta property="og:type" content="website"><meta property="og:title" content="Manna"><meta property="og:description" content="Track food and workouts with personalized targets and a daily Bible verse."><meta property="og:url" content="https://themannaapp.vercel.app/"><meta property="og:image" content="https://themannaapp.vercel.app/img/og-image.png?v=307"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Manna: faith, fitness and food"><meta name="twitter:card" content="summary_large_image"><style>@layer old{[hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}
 }</style><style id="ui">/* Manna 2: the one design system. Everything older sits in @layer old, so plain rules here win.
    World: morning bread. Paper-white page, crust-brown ink, one wheat accent. The scene on Home is the bright thing.
    Serif is only ever Scripture. Lists and hairlines, not boxes in boxes. */
@@ -7801,6 +7801,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+{v:307,name:'1.1.80',d:'Dec 30, 2026',t:'Fixes on every page',s:['Page titles stay at the top right, on a strip of their own, so they never sit on top of a button while you scroll.','The workout screen is black to the edges again, so the timer is easy to read in every theme.','Every page starts at the same height, and the spacing inside cards is even.','Words that broke onto a second line now fit, like the sodium limit and the labels in Food trends.','The History chart shows its whole scale, and Make it my own, Saved and Share have room to breathe.']},
 {v:306,name:'1.1.79',d:'Dec 30, 2026',t:'Titles that stay, and an easier menu',s:['Page titles sit at the top right on phones and stay there while you scroll. The Manna name on Home does too.','A short swipe right almost anywhere opens the menu. A swipe left still goes to the next page.','Tap a workout or a food and its card grows into the page. Going back folds it into the same card.','Moving between pages is one smooth motion, and swipes keep the speed of your finger.','Foods are back on their round plates, and the small pictures are back in Fuel, Friends, Faith, Coach and Settings.','Buttons and menus answer the moment you touch them. A save shows a tick, a like gives a small burst, and a delete is a press and hold.','The Manna Pro screen says what Pro does for you, answers common questions, and keeps the price, the renewal terms and the button in view.','Small repairs on Home, in the workout setup and on Plan your week.','Some phones had lost their movement for good after one slow start. That is fixed.','Every page answers a touch the same way now: buttons, rows, tabs and switches match, and almost anything you remove can be undone.','Every theme has a pixel background of its own.']},
 {v:305,name:'1.1.78',d:'Dec 28, 2026',t:'Refined motion, focus and offline polish',s:['Button presses and card hover lifts now stay still when your device is set to reduce motion, so the app feels calm on every setting.','The home icon loads without blocking the first paint, keeping the opening screen snappy.','Focus rings stay clear and consistent on phones and computers, including the new reduced-motion rules.']},
 {v:304,name:'1.1.77',d:'Dec 28, 2026',t:'Log weight before every workout',s:['You can now enter your weight right alongside sets and reps on every rep-based exercise before starting a workout — including custom and bodyweight workouts.','Timed and distance exercises fill two clean columns without a blank slot.','The workout prepare title lines up cleanly beside the menu button on phones.']},
@@ -8297,7 +8298,7 @@ function onbInput(e){
     if(t===o||(t.closest&&t.closest('#onb-body'))){e.preventDefault();ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='306',APPNAME='1.1.79';
+var heroLast='',APPV='307',APPNAME='1.1.80';
 /* APPV is the build number (used for update checks). APPNAME is the version people see. Builds 222 and older were the beta. */
 function vName(n){n=+n;if(String(n)===String(APPV))return APPNAME;for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].v===n&&CHANGES[i].name)return CHANGES[i].name;return n&&n<=222?'Beta '+n:String(n)}
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'||id==='veil'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
@@ -9008,7 +9009,7 @@ function goalPaint(){
   var e=$('#g-eta');if(e){var x=gEta();e.textContent=x?x.txt:'Add a target weight to see when you could reach it.'}
   $$('#g-pace [data-k]').forEach(function(b){b.setAttribute('aria-checked',String((S.gPace||'steady')===b.dataset.k))});
   var t=$('#g-tgt');if(t&&document.activeElement!==t)t.value=S.gTarget>0?(S.units==='lb'?Math.round(S.gTarget*2.20462):Math.round(S.gTarget*10)/10):'';var tl=$('#g-tgtl');if(tl)tl.textContent='Target weight ('+S.units+')';
-  var pl=$('#g-plan');if(pl){var w=wPlan();pl.innerHTML='<b>'+plu(w.per,'workout')+' a week</b> · '+esc(w.focus)+' · '+esc(w.reps)+' reps'+(S.gNote?'<br><span class="muted">'+esc(S.gNote)+'</span>':'')}
+  var pl=$('#g-plan');if(pl){var w=wPlan();pl.innerHTML=fx([plu(w.per,'workout')+' a week',esc(w.reps)+' reps',esc(w.focus)],1)+(S.gNote?'<br><span class="muted">'+esc(S.gNote)+'</span>':'')}
 }
 /* AI: make goals from someone's own words, or refine the current ones */
 function gAI(mode,text,after){
@@ -9048,7 +9049,7 @@ function shaRender(){
     +'<div class="row"><button class="btn primary" data-act="shamake">Make my schedule</button><span class="small muted aicost">1 credit</span></div>';
     if(S.shaMsg)h+='<p class="note warn small">'+esc(S.shaMsg)+'</p>';
     if(SHA){var ed=!!SHA.edit;h+='<div class="stack shaout">'+(ed?'<label class="f" for="sha-name">Schedule name<input type="text" id="sha-name" maxlength="40" value="'+esc(SHA.name)+'" enterkeyhint="done" autocomplete="off"></label>':'<div class="row spread"><b class="sha-nm">'+esc(SHA.name)+'</b><span class="small muted">'+SHA.days.filter(Boolean).length+' training days</span></div>')
-      +'<ul class="list shal">'+SHA.days.map(function(L,i){return '<li><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:.35rem"><span class="small muted">'+DAYN[i]+(L&&L.length>1?' · '+L.length+' workouts':'')+'</span>'+(L?L.map(function(d,j){return ed?'<div class="sha-w"><input type="text" class="shad" id="sha-d'+i+'-'+j+'" maxlength="50" value="'+esc(d.name)+'" aria-label="'+DAYN[i]+' workout name" enterkeyhint="done" autocomplete="off"><ul class="sha-ex">'+d.items.map(function(x,k){return '<li><input type="text" id="sha-x'+i+'-'+j+'-'+k+'" maxlength="50" value="'+esc(x.name)+'" aria-label="Exercise" enterkeyhint="done" autocomplete="off"><input type="text" class="sha-rx" id="sha-r'+i+'-'+j+'-'+k+'" maxlength="20" value="'+esc(x.rx)+'" aria-label="Sets and reps" enterkeyhint="done" autocomplete="off"><button class="btn sm" data-act="shaxdel" data-i="'+i+'" data-j="'+j+'" data-k="'+k+'" aria-label="Remove '+esc(x.name)+'">✕</button></li>'}).join('')+'</ul><button class="btn sm" data-act="shawdel" data-i="'+i+'" data-j="'+j+'">Remove this workout</button></div>'
+      +'<ul class="list shal">'+SHA.days.map(function(L,i){return '<li><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:.35rem"><span class="small muted">'+DAYN[i]+(L&&L.length>1?', '+L.length+' workouts':'')+'</span>'+(L?L.map(function(d,j){return ed?'<div class="sha-w"><input type="text" class="shad" id="sha-d'+i+'-'+j+'" maxlength="50" value="'+esc(d.name)+'" aria-label="'+DAYN[i]+' workout name" enterkeyhint="done" autocomplete="off"><ul class="sha-ex">'+d.items.map(function(x,k){return '<li><input type="text" id="sha-x'+i+'-'+j+'-'+k+'" maxlength="50" value="'+esc(x.name)+'" aria-label="Exercise" enterkeyhint="done" autocomplete="off"><input type="text" class="sha-rx" id="sha-r'+i+'-'+j+'-'+k+'" maxlength="20" value="'+esc(x.rx)+'" aria-label="Sets and reps" enterkeyhint="done" autocomplete="off"><button class="btn sm" data-act="shaxdel" data-i="'+i+'" data-j="'+j+'" data-k="'+k+'" aria-label="Remove '+esc(x.name)+'">✕</button></li>'}).join('')+'</ul><button class="btn sm" data-act="shawdel" data-i="'+i+'" data-j="'+j+'">Remove this workout</button></div>'
         :'<div class="sha-w"><b>'+esc(d.name)+'</b><span class="small muted">'+plu(d.items.length,'exercise')+' · '+d.mins+' min · '+esc(d.items.slice(0,3).map(function(x){return x.name}).join(', '))+(d.items.length>3?'…':'')+'</span></div>'}).join(''):'<div class="sha-w sha-rest"><b>Rest</b><span class="small muted">Recovery day. Stretch, walk or take it easy.</span></div>')+'</div></li>'}).join('')+'</ul>'
       +'<div class="row">'+(ed?'<button class="btn primary" data-act="shaeditdone">Done editing</button>':'<button class="btn primary" data-act="shasave">'+esc(smSaveLabel())+'</button><button class="btn" data-act="shaedit">Edit</button>')+'<button class="btn" data-act="shaclr">Cancel</button></div></div>'}}
   var ae=document.activeElement,aid=ae&&ae.id,vals={};$$('#sh-ai input,#sh-ai textarea').forEach(function(i){if(i.id&&!/^sha-[dxrn]/.test(i.id))vals[i.id]=i.value});
@@ -9100,7 +9101,7 @@ var A2BR={safari:'Safari',chrome:'Chrome',firefox:'Firefox',edge:'Edge'};
 /* small drawings of the screens people will see */
 var A2SHARE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10.5H6.5A1.5 1.5 0 0 0 5 12v7.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V12a1.5 1.5 0 0 0-1.5-1.5H16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
 var A2PLUS='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8.5v7M8.5 12h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
-var A2ICON='<span class="a2app"><img src="icons/manna-icon-180.png?v=306" alt="" loading="lazy" decoding="async"></span>';
+var A2ICON='<span class="a2app"><img src="icons/manna-icon-180.png?v=307" alt="" loading="lazy" decoding="async"></span>';
 function a2Steps(E){
   var br=E.br,bn=A2BR[br]||'Safari',top=E.ipad||br==='chrome'||br==='edge',S2=[];
   S2.push({t:'Get the Manna app',h:'<div class="a2home"><div class="a2grid">'+'<i></i><i></i><i></i>'+A2ICON+'<i></i><i></i><i></i><i></i></div></div>',
@@ -12961,7 +12962,7 @@ function lineChart(pts,fmtY,col){if(pts.length<2)return '<p class="small muted">
   var area=d+' L'+X(pts[pts.length-1].x).toFixed(1)+' '+(H-P)+' L'+X(pts[0].x).toFixed(1)+' '+(H-P)+' Z';
   var f=function(t){return new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric'})};
   return '<div class="lc"><svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="Chart from '+fmtY(pts[0].y)+' to '+fmtY(pts[pts.length-1].y)+'"><path d="'+area+'" fill="'+c+'" opacity=".12"/><path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>'
-    +pts.map(function(p,i){return i===pts.length-1?'<circle cx="'+X(p.x).toFixed(1)+'" cy="'+Y(p.y).toFixed(1)+'" r="4" fill="'+c+'"/>':''}).join('')+'</svg>'
+    +pts.map(function(p,i){return i===pts.length-1?'<path class="lc-d" d="M'+X(p.x).toFixed(1)+' '+Y(p.y).toFixed(1)+'h.01" fill="none" stroke="'+c+'" stroke-width="9" stroke-linecap="round" vector-effect="non-scaling-stroke"/>':''}).join('')+'</svg>'
     +'<div class="lc-x"><span>'+f(x0)+'</span><span>'+f(x1)+'</span></div></div>'}
 function sampleLine(){var t=Date.now(),p=[];for(var i=0;i<8;i++)p.push({x:t-(7-i)*7*864e5,y:60+i*3+(i%3)*2});return lineChart(p,function(v){return v})}
 var LBKG=2.20462;
@@ -14063,7 +14064,7 @@ function weekRender(){var e=$('#t-week');if(!e)return;var now=Date.now(),D=864e5
   if(fit&&WKG_OPEN)ged='<div class="wk2-goal" role="group" aria-label="Weekly workout goal"><span class="wk2-gl">Workouts a week<small>'+(own?'Your own goal':plan?'From your schedule ('+plu(plan,'day')+')':'The usual goal')+'</small></span><div class="wk2-gstep"><button type="button" data-act="wkgset" data-d="-1" aria-label="One fewer"'+(goal<=1?' disabled':'')+'>−</button><b aria-live="polite">'+goal+'</b><button type="button" data-act="wkgset" data-d="1" aria-label="One more"'+(goal>=7?' disabled':'')+'>+</button></div>'+(own?'<button type="button" class="seelink" data-act="wkgauto">'+(plan?'Match my schedule ('+plan+')':'Use the usual 3')+'</button>':'')+'</div>';
   var fdays=DAYS.filter(function(x){return x.f}).length;
   if(food)t+=tile('wk2-food',ring(fdays/7,'r-food',IC.food),'Food',fdays+'<small> / 7 days</small>',fdays>=7?'Logged every day':fdays?(7-fdays)+(7-fdays===1?' day':' days')+' to fill in':'Log a meal to start','','<span class="wk2-pips" aria-hidden="true">'+DAYS.map(function(x){return '<i class="'+(x.f?'on':'')+(x.t?' td':'')+'"></i>'}).join('')+'</span>');
-  if(food&&!S.hideNums&&wf.foodDaysLogged&&T.protein){var pfr=wf.avgProtein/T.protein;t+=tile('wk2-pro',ring(pfr,'r-pro',IC.pro),'Protein',wf.avgProtein+'<small> g a day</small>',pfr>=1?'<span class="wk2-ok" aria-hidden="true">✓</span> Goal of '+T.protein+' g reached':'Goal '+T.protein+' g · '+Math.round(pfr*100)+'%','','<span class="wk2-bar" aria-hidden="true"><i style="width:'+Math.min(100,Math.round(pfr*100))+'%"></i></span>')}
+  if(food&&!S.hideNums&&wf.foodDaysLogged&&T.protein){var pfr=wf.avgProtein/T.protein;t+=tile('wk2-pro',ring(pfr,'r-pro',IC.pro),'Protein',wf.avgProtein+'<small> g a day</small>',pfr>=1?'<span class="wk2-ok" aria-hidden="true">✓</span> Goal of '+T.protein+' g reached':Math.round(pfr*100)+'% of your '+T.protein+' g goal','','<span class="wk2-bar" aria-hidden="true"><i style="width:'+Math.min(100,Math.round(pfr*100))+'%"></i></span>')}
   var st=S.gh&&S.gh.steps;if(st){var sv=DAYS.map(function(x){return st[x.k]}),vals=sv.filter(function(v){return v!=null});if(vals.length){var smx=Math.max.apply(null,vals.concat([1]));
     t+=tile('wk2-step','<span class="wk2-ring r-step" aria-hidden="true"><svg viewBox="0 0 44 44"><circle class="tr" cx="22" cy="22" r="18"/></svg><span class="wk2-ri">'+IC.step+'</span></span>','Steps',Math.round(vals.reduce(function(a,b){return a+b},0)/vals.length).toLocaleString('en-US'),(vals.length>1?'Daily average'+(sv[6]!=null?' · '+sv[6].toLocaleString('en-US')+' today':''):sv[6]!=null?'Today so far':'1 day of steps'),'','<span class="wk2-spark" aria-hidden="true">'+sv.map(function(v,j){return '<i style="height:'+(v==null?12:Math.max(12,Math.round(v/smx*100)))+'%" class="'+(v==null?'no':'')+(j===6?' td':'')+'"></i>'}).join('')+'</span><span class="wk2-spl" aria-hidden="true">'+DAYS.map(function(x){return '<i'+(x.t?' class="td"':'')+'>'+x.d.toLocaleDateString('en-US',{weekday:'narrow'})+'</i>'}).join('')+'</span>')}}
   WK_LAST={DAYS:DAYS,n:wk.length,mins:mins,goal:goal,fdays:fdays,prs:prs,prot:(wf.foodDaysLogged?wf.avgProtein:0),fit:fit,food:food};
@@ -15410,7 +15411,7 @@ function v39yearHtml(pro){var D=v39days(),N=26,st=weekStart();st.setDate(st.getD
   var grid='<div class="v39yr" aria-hidden="true"><div class="v39mo">'+months+'</div><div class="v39grid">'+cells+'</div></div>'
     +'<div class="v39key" aria-hidden="true"><span>Less</span><i class="v39c l0"></i><i class="v39c l1"></i><i class="v39c l2"></i><i class="v39c l3"></i><span>More</span><small>Lightest is food logged, middle is a workout, darkest is both.</small></div>';
   var head='<h3>Your year in Manna</h3>';
-  if(!pro){var sq='';for(var q=0;q<98;q++)sq+='<i class="v39c l'+[0,1,2,1,3,0,2][(q*5+(q>>2))%7]+'"></i>';return proLock('Your year in Manna','Every active day on one map, with a report for each month.','insights','<div class="px-map">'+sq+'</div>','your year')}
+  if(!pro){var sq='';for(var q=0;q<154;q++)sq+='<i class="v39c l'+[0,1,2,1,3,0,2][(q*5+(q>>2))%7]+'"></i>';return proLock('Your year in Manna','Every active day on one map, with a report for each month.','insights','<div class="px-map">'+sq+'</div>','your year')}
   if(!tot)return head+grid+'<p class="small muted" style="margin:0">Log a meal or finish a workout and your first square fills in.</p>';
   return head+'<p class="vh-only">'+esc(plu(tot,'active day')+' in the last 6 months, '+plu(wk,'workout')+', current streak '+plu(now,'day')+'.')+'</p>'+grid
     +'<div>'+fRow('Active days',String(tot),'Last 6 months')+fRow('Longest run',plu(best,'day'))+fRow('Workouts',String(wk))+fRow('Workout time',durTxt(min/60000))+'</div>'
@@ -19889,6 +19890,79 @@ html:not(#_):not(#_):not(#_)[data-vtheme="veil"]:not(.toon)::before{background:l
 .thp-px[data-k=ink]{background:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAYBAMAAABglkJ9AAAAD1BMVEUQFR8bJDYiMEw6R2bp7vadJpKIAAAABXRSTlP//////9a04d4AAADCSURBVHjarY87bgMxDEQftQJiu9F4T2DsCXz/SyRtisCqU3i5la3CYgovnA8CpMlMxccBMbSJn0r8gQ6f6LCiCpCE0lSFGBFC2ARTr99vCdb16l9SWSTQY345kpcwJbe4u7NELgAHBznQayG7xUga47SE3YY33JKKHJhVVGo5JpVh1143rtpaaxd/f5p3LZceCi8WJ4JeKZaXW3fgDBiaeVY+z+hR1eVi2G7axe8grnZlS4aYAfYAAa4vv9kewPhPfQC1LU7Xwvp/1gAAAABJRU5ErkJggg==") 50% 100%/max(100%,72px) auto no-repeat;image-rendering:pixelated}
 .thp-px[data-k=veil]{background:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAYBAMAAABglkJ9AAAAGFBMVEUUHCgmNEo6TGhKJDRcMUKjIhzcNy3/46B92CPjAAAACHRSTlP///////////OBUtQAAADPSURBVHjajdCxTQNREATQ98+HLSGhv1ABNVADBbgEIuqiBEqwRAMOicAV2P9EgDjwfQLfGYsEJtjVzs6uRpPuSx7WJsyuc2qm4eVIHyl/UesQg00IF5OqKGMtIxXCxiDEdHhYHnvLJmDeB+xp2dVUk7v+qaaaypWWDPOPRR5NtJRUU+0XfUk11USrBHjob/Bq37a2tprQ68DqthHZUkaOHIdfb3t06LY4+9R8la1HwcE6q1k3INlx/r58NhjGcE5UZpd+VM+nEZ6q/h/0L3wDNrFEpVRW04kAAAAASUVORK5CYII=") 50% 100%/max(100%,72px) auto no-repeat;image-rendering:pixelated}
 .thp-px>i{display:none!important}
+</style>
+<style id="ui-v1180">
+/* 1.1.80: small fixes, page by page. Same icons, sizes, titles and colors. */
+/* ---- phones: once the page moves, the title sits on a strip of the page's own color, edge to edge. What scrolls by goes behind the strip whole, so nothing you press is half hidden behind the title ---- */
+@media (max-width:899px){
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_).tl-s .pgname:not(:empty){background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;overflow:visible}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .pgname:not(:empty)::before{content:"";position:fixed;z-index:-1;left:0;right:0;top:0;height:calc(env(safe-area-inset-top,0px) + 60px);background:linear-gradient(var(--bg) calc(100% - 10px),transparent);opacity:0;transition:opacity .15s;pointer-events:none}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_).tl-s .pgname:not(:empty)::before{opacity:1;pointer-events:auto}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_).dw .pgname:not(:empty)::before{top:var(--dwy,0px)}
+  html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 68px)}
+}
+/* ---- the first card starts at the same height on every page with tabs (Settings and Friends sat 4 to 12 lower), and the workout streak too ---- */
+@media (max-width:899px){
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-friends #x40-ftabs:not([hidden]){margin-top:-4px}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-settings #s-sw .swdots:not([hidden]){margin-top:-12px}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #w-streak.card{margin-top:0}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-workouts #w-sug{margin:0 0 12px}
+}
+/* ---- empty space at the end of a card ---- */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main :is(#w-sres:empty,#w-nav:not(:has(button:not(:disabled,[hidden],[style*='none'])))){display:none}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-settings .card>p.small.muted:last-child{margin-bottom:0}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-themes #th-now .yr{padding-bottom:0}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-themes #th-grid>.thg:first-child{margin-top:0}
+/* ---- the line under a heading sits equally close on every card ---- */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-stats #st-x40g.card.stack>h3+p.muted,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-stats #st-x7t.card.stack>h3+p.muted{margin-top:-12px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-stats #st-x7p.card.stack>h3+p.muted{margin-top:-14px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #sc-mem.card.stack>h3+p.muted{margin-top:-16px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #sh-make #smk-top>.fi-sh+p{margin-top:-8px}
+/* ---- the small bars under Fiber, Sodium and Sugar end where the words begin and end ---- */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(main,.modal) .fd-stats>div{padding-right:11px}
+@media (max-width:379px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(main,.modal) .fd-stats>div{padding-right:9px}}
+/* ---- Recipes: the bowl stands clear of the corner, and the band is as tall as its title needs ---- */
+@media (max-width:899px){
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) section.view>#r-build>h3{min-height:0;padding-block:18px;padding-right:80px}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) section.view>#r-build>h3::after{right:16px;top:50%;transform:translateY(-50%)}
+}
+/* ---- sample charts in the Pro cards: the year map fills its box, and the last point is round ---- */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .px-map{grid-template-rows:repeat(7,auto);grid-auto-columns:minmax(0,1fr)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .px-map i{width:auto;height:auto;aspect-ratio:1}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .lc path.lc-d{stroke:var(--ink)}
+/* ---- a bigger place to press on Rename ---- */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .modal .renbtn{position:relative}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .modal .renbtn::before{content:"";position:absolute;inset:-6px 0}
+/* ---- words that wrapped on their own, and buttons that were too tight for theirs ---- */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .x41more>summary{gap:10px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .fi-gl span:last-child{color:transparent}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #m-trend .ftt em{white-space:nowrap}
+@media (max-width:430px){
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(main,.modal) .fd-stats.n3 dd span{font-size:min(.75rem,14px);letter-spacing:-.01em;white-space:nowrap}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #m-trend .ftt em{font-size:min(.8125rem,15px);letter-spacing:-.01em}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #m-trend .ftmet{gap:6px}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #m-trend .ftmet .chip{flex:1 1 auto;justify-content:center;padding-inline:9px}
+}
+@media (min-width:380px) and (max-width:430px){
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .fi-sec{grid-template-columns:auto auto auto;gap:6px}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .fi-sec .btn{padding:0 10px;gap:6px;font-size:min(.875rem,16px)}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .fi-sec svg{width:18px;height:18px}
+}
+@media (max-width:379px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .fi-sec{grid-template-columns:1fr 1fr}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .fi-sec>:first-child{grid-column:1/-1}}
+@media (max-width:399px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-stats .x40wgin .btn{justify-self:stretch}}
+@media (max-width:899px){
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #sh-week>.fi-pr{margin-top:-10px}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #sh-week>.fi-days{margin-top:-2px}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #r-saved>h3{margin-bottom:12px}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(.fitmode) main #v-session .fi-prep>h2{position:relative;top:-8px}
+  /* the workout setup has no locked title, so the menu button gets the same strip once the page moves */
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_).tl-s body:not(.fitmode) .fi-prep::before{content:"";position:fixed;z-index:41;left:0;right:0;top:0;height:calc(env(safe-area-inset-top,0px) + 60px);background:linear-gradient(var(--bg) calc(100% - 10px),transparent)}
+}
+/* ---- the workout screen is black to the edges again, in every theme: 1.1.79's theme backgrounds had let the page color through, and the yellow timer could not be read in Paper ---- */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.fitmode{background:#000}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):has(body.fitmode){background-color:#000}
+/* ---- Your week: a tile left alone on its row takes the whole row ---- */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #wkr-card .fd-stats>div:last-child:nth-child(odd){grid-column:1/-1}
 </style>
 <script id="v1170js">
 /* 1.1.70: the section name on phones, beside the menu button */
