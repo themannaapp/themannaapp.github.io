@@ -6488,22 +6488,22 @@ html.sp-pro #splash.out .sp-in,html.sp-pro #splash.out .sp-art{visibility:hidden
       <div class="card" id="t-targets"></div>
       <div class="card" id="e-qadd"><h3>Quick add</h3><div id="l-freq"></div><div id="l-saved"></div></div>
       <div class="card" id="e-more"><h3>More ways to log</h3>
-        <details class="msec" id="em-find"><summary><span class="mst"><b>Search the food list</b><span>Thousands of foods and restaurant meals</span></span></summary><div class="msb">
+        <details class="msec" id="em-find"><summary><span class="msi" aria-hidden="true">🔎</span><span class="mst"><b>Search the food list</b><span>Thousands of foods and restaurant meals</span></span></summary><div class="msb">
         <input type="text" id="f-q" placeholder="Salmon, or Big Mac" aria-label="Search the food list" enterkeyhint="search" autocomplete="off" spellcheck="false">
         <input type="file" id="f-cam" accept="image/*" capture="environment" hidden><input type="file" id="f-up" accept="image/*" hidden>
         <div id="f-ask-out" aria-live="polite"></div>
         <div id="e-res"></div>
         </div></details>
-        <details class="msec" id="em-desc"><summary><span class="mst"><b>Describe it with an amount</b><span>When you know the weight or the cups</span></span></summary><div class="msb">
+        <details class="msec" id="em-desc"><summary><span class="msi" aria-hidden="true">✍️</span><span class="mst"><b>Describe it with an amount</b><span>When you know the weight or the cups</span></span></summary><div class="msb">
         <textarea id="e-ai" aria-label="Describe what you ate" rows="3" placeholder="Leftover beef stew with potatoes"></textarea>
         <label class="f" for="e-amt"><span>Amount, if you know it</span><input type="number" id="e-amt" min="0" step="any" inputmode="decimal" placeholder="Optional"></label><div class="fd-seg" id="e-unit" role="group" aria-label="Amount units"></div>
         <button class="btn" data-act="eestimate">Estimate and add</button>
         </div></details>
-        <details class="msec" id="em-cal"><summary><span class="mst"><b>Add calories only</b><span>When the number is all you have</span></span></summary><div class="msb">
+        <details class="msec" id="em-cal"><summary><span class="msi" aria-hidden="true">🔢</span><span class="mst"><b>Add calories only</b><span>When the number is all you have</span></span></summary><div class="msb">
         <div class="fd-inline"><label for="t-cal">Calories</label><input type="number" id="t-cal" min="1" max="5000" step="10" inputmode="numeric" placeholder="450"><button type="button" class="btn" data-act="caladd">Add</button></div>
         <div class="fd-seg" role="group" aria-label="Quick amounts"><button type="button" class="chip" data-act="calpick" data-k="100">100</button><button type="button" class="chip" data-act="calpick" data-k="250">250</button><button type="button" class="chip" data-act="calpick" data-k="500">500</button><button type="button" class="chip" data-act="calpick" data-k="750">750</button></div>
         </div></details>
-        <details class="msec" id="em-browse"><summary><span class="mst"><b>Browse all foods</b><span>By favorites, protein, calories or rating</span></span></summary><div class="msb">
+        <details class="msec" id="em-browse"><summary><span class="msi" aria-hidden="true">🗂️</span><span class="mst"><b>Browse all foods</b><span>By favorites, protein, calories or rating</span></span></summary><div class="msb">
         <input type="text" id="b-q" placeholder="Filter by name" aria-label="Filter the food list" enterkeyhint="search" autocomplete="off" spellcheck="false">
         <div class="chips" id="f-cats"></div>
         <p class="fd-note" id="f-meta" aria-live="polite"></p>
@@ -7051,7 +7051,8 @@ function renderHeroVerse(){
 /* ---------- workout library ---------- */
 var MUS={chest:'Chest',back:'Back',shoulders:'Shoulders',biceps:'Biceps',triceps:'Triceps',core:'Core',glutes:'Glutes',quads:'Quads',hamstrings:'Hamstrings',calves:'Calves'};
 var MKEYS=Object.keys(MUS);
-function catChip(k,lab){return String(lab||'')}
+var CATEMO={all:'✨',gym:'🏋️',home:'🏠',body:'🤸',cali:'💪',run:'🏃',ball:'🏀',cardio:'🏅',mobility:'🧘',custom:'⭐',soccer:'⚽',fball:'🏈',base:'⚾',tennis:'🎾',golf:'⛳',swim:'🏊',volley:'🏐',hockey:'🏒',cycle:'🚴',treadmill:'👟',wrestle:'🤼',bjj:'🥋'};
+function catChip(k,lab){return (CATEMO[k]?CATEMO[k]+' ':'')+String(lab||'')}
 var CATS={gym:'Gym',home:'Home equipment',body:'Bodyweight',cali:'Calisthenics',run:'Running',ball:'Basketball',cardio:'Cardio and sport',mobility:'Mobility',custom:'Custom',soccer:'Soccer',fball:'Football',base:'Baseball',tennis:'Tennis',golf:'Golf',swim:'Swimming',volley:'Volleyball',hockey:'Hockey',cycle:'Cycling',treadmill:'Treadmill',wrestle:'Wrestling',bjj:'Jiu Jitsu'};
 var SPORTS=['soccer','ball','fball','base','tennis','golf','swim','volley','hockey','cycle','wrestle','bjj'];
 var EQ={bodyweight:'Bodyweight',bar:'Pull-up bar',bands:'Bands',dumbbells:'Dumbbells',kettlebell:'Kettlebell',bench:'Bench',barbell:'Barbell and rack',machines:'Gym machines',rope:'Jump rope',hoop:'Basketball and hoop',bike:'Bike',treadmill:'Treadmill',pool:'Pool'};
@@ -7801,7 +7802,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
-{v:306,name:'1.1.79',d:'Dec 28, 2026',t:'Titles that stay, and an easier menu',s:['Page titles sit at the top right on phones and stay there while you scroll. The Manna name on Home does too.','A short swipe right almost anywhere opens the menu. A swipe left still goes to the next page.','Tap a workout or a food and its card grows into the page. Going back folds it into the same card.','Moving between pages is one smooth motion, and swipes keep the speed of your finger.','Buttons and menus answer the moment you touch them. A save shows a tick, a like gives a small burst, and a delete is a press and hold.','The Manna Pro screen says what Pro does for you, answers common questions, and keeps the price, the renewal terms and the button in view.','Small repairs: the goal pencil and the Share button on Home, the Start bar when you set up a workout, and the space above Plan your week.','Some phones had lost their movement for good after one slow start. That is fixed.']},
+{v:306,name:'1.1.79',d:'Dec 28, 2026',t:'Titles that stay, and an easier menu',s:['Page titles sit at the top right on phones and stay there while you scroll. The Manna name on Home does too.','A short swipe right almost anywhere opens the menu. A swipe left still goes to the next page.','Tap a workout or a food and its card grows into the page. Going back folds it into the same card.','Moving between pages is one smooth motion, and swipes keep the speed of your finger.','Foods are back on their round plates, and the small pictures are back in Fuel, Fitness, Friends, Faith and Settings.','Buttons and menus answer the moment you touch them. A save shows a tick, a like gives a small burst, and a delete is a press and hold.','The Manna Pro screen says what Pro does for you, answers common questions, and keeps the price, the renewal terms and the button in view.','Small repairs on Home, in the workout setup and on Plan your week.','Some phones had lost their movement for good after one slow start. That is fixed.']},
 {v:305,name:'1.1.78',d:'Dec 28, 2026',t:'Refined motion, focus and offline polish',s:['Button presses and card hover lifts now stay still when your device is set to reduce motion, so the app feels calm on every setting.','The home icon loads without blocking the first paint, keeping the opening screen snappy.','Focus rings stay clear and consistent on phones and computers, including the new reduced-motion rules.']},
 {v:304,name:'1.1.77',d:'Dec 28, 2026',t:'Log weight before every workout',s:['You can now enter your weight right alongside sets and reps on every rep-based exercise before starting a workout — including custom and bodyweight workouts.','Timed and distance exercises fill two clean columns without a blank slot.','The workout prepare title lines up cleanly beside the menu button on phones.']},
 {v:303,name:'1.1.76',d:'Dec 28, 2026',t:'Themed drawer, cleaner titles & This week',s:['Every theme now gives the side menu its own sky, glow and horizon matching the Home verse of the day — including a light morning sky for Paper.','The menu feels sharper on iPhone 13 Pro Max with a frosted trigger, wider edge swipe, subtle press feedback, a rounded card rim and a quiet theme footer.','Page titles line up cleanly beside the menu button on every screen, with no stray gap during live workouts, setup or the keyboard.','This week has a clearer 7-day strip, highlighted completed days, aligned Goal and Share buttons, tabular numbers, a calm tip strip and a polished Recap pop-up.']},
@@ -8229,9 +8230,9 @@ function onbErr(id,m){$$('#onb [aria-invalid]').forEach(function(e){e.removeAttr
   e.setAttribute('aria-invalid','true');var s=document.createElement('span');s.className='onb-err';s.id=id+'-err';s.textContent=m;(e.closest('.onb-pair')||e.closest('label')||e).insertAdjacentElement('afterend',s);$('#onb-msg').textContent='';
   e.setAttribute('aria-describedby',((e.getAttribute('aria-describedby')||'')+' '+s.id).trim());try{e.focus({preventScroll:true});s.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(_){}}
 /* Version 159: what someone uses Manna for. Hides the tabs they did not pick. */
-var FOCUS=[['faith','','Faith'],['food','','Food'],['fit','','Fitness']],FOCUSG={faith:'faith',food:'fuel',fit:'train'};
+var FOCUS=[['faith','✝️','Faith'],['food','🍎','Food'],['fit','💪','Fitness']],FOCUSG={faith:'faith',food:'fuel',fit:'train'};
 function focusOn(k){if(k==='faith')return true;var f=S.focus;return !f||typeof f!=='object'||f[k]!==false}
-function focusChips(attr){return FOCUS.filter(function(x){return x[0]!=='faith'}).map(function(x){var fx=x[0]==='faith';return '<button type="button" class="chip fchip'+(fx?' fixed':'')+'" '+attr+'="focus" data-k="'+x[0]+'" aria-pressed="'+focusOn(x[0])+'"'+(fx?' aria-disabled="true" title="Faith is always part of Manna"':'')+'>'+x[2]+(fx?' <span class="fxlock" aria-hidden="true">· always on</span>':'<span class="fpst fon133" aria-hidden="true">'+(focusOn(x[0])?'On':'Off')+'</span>')+'</button>'}).join('')}
+function focusChips(attr){return FOCUS.filter(function(x){return x[0]!=='faith'}).map(function(x){var fx=x[0]==='faith';return '<button type="button" class="chip fchip'+(fx?' fixed':'')+'" '+attr+'="focus" data-k="'+x[0]+'" aria-pressed="'+focusOn(x[0])+'"'+(fx?' aria-disabled="true" title="Faith is always part of Manna"':'')+'>'+(x[1]?'<i class="em" aria-hidden="true">'+x[1]+'</i>':'')+x[2]+(fx?' <span class="fxlock" aria-hidden="true">· always on</span>':'<span class="fpst fon133" aria-hidden="true">'+(focusOn(x[0])?'On':'Off')+'</span>')+'</button>'}).join('')}
 /* 1.1.33: keep every Food and Fitness switch on the page in step, with a word on what changed */
 function focusPaint(k){$$('.fchip[data-k="'+k+'"],.onb-c[data-onb=focus][data-k="'+k+'"]').forEach(function(x){var on=focusOn(k);x.setAttribute('aria-pressed',String(on));var t=x.querySelector('.fon133');if(t)t.textContent=on?'On':'Off'})}
 function focusSay(k){var n=k==='food'?'Food':'Fitness';toast(focusOn(k)?n+' is on.':n+' is off. Manna won\'t show '+(k==='food'?'food tracking':'workouts')+'. Tap it again to turn it back on.')}
@@ -8985,11 +8986,12 @@ function gSchApply(){var A=S.schAdj,R=S.schRes;if(!A||!R)return;var pid=A.pid,cu
     else{var wid='c'+(uid++);S.customW.push({id:wid,name:d.name,mins:d.mins,level:'Custom',cat:'custom',eq:['bodyweight'],focus:'Built by AI',pl:'strength',ex:d.items.map(function(x){return [x.name,x.rx]})});cur[i]=wid}});
   S.plans[pid]=cur;syncSched();var nm=schedName(pid);S.schAdj=null;S.schRes=null;toast('“'+nm+'” now fits your new goal.',{title:'Schedule updated',kind:'ok'})}
 /* Settings › Body › Goals: step 1 picks the goal, step 2 shows the options that fit it */
+var GPE={cut:'📉',bulk:'💪',maintain:'⚖️',recomp:'✨',lean:'🌱',endurance:'🏃',health:'🍎'};
 var GPICK=[['cut','Cut weight','Lose fat and keep your muscle'],['bulk','Bulk','Gain size and strength'],['maintain','Maintain weight','Stay at the weight you are'],['recomp','Body recomposition','Lose fat and build muscle together'],['lean','Gain lean muscle','Slow, clean muscle gain'],['endurance','Endurance','Go longer and get fitter'],['health','General health','Feel better day to day']],GMORE=[];
 function gPickPaint(){var pk=$('#g-pick'),op=$('#g-opts');if(!pk||!op)return;var g=goalSet(),chosen=(S.goals||[]).length>0,step=S.gStep||(chosen?'opts':'pick'),cur=g[0],h;
   pk.hidden=step!=='pick';op.hidden=step==='pick';var hh=$('#g-h');if(hh)hh.textContent=step==='pick'?'What is your goal?':'Goals';
   if(step==='pick'){var sel=Array.isArray(S.gSel)?S.gSel:(chosen?g.slice(0,3):[]);
-    h='<p class="small muted yn">Pick up to 3.</p><div role="group" aria-label="Your goals">'+GPICK.map(function(x){var on=sel.indexOf(x[0])>-1;return '<button type="button" class="yr gpk-o" role="checkbox" aria-checked="'+on+'" data-act="gpick" data-k="'+x[0]+'"><span>'+x[1]+'<small>'+x[2]+'</small></span></button>'}).join('')+'</div>'
+    h='<p class="small muted yn">Pick up to 3.</p><div role="group" aria-label="Your goals">'+GPICK.map(function(x){var on=sel.indexOf(x[0])>-1;return '<button type="button" class="yr gpk-o" role="checkbox" aria-checked="'+on+'" data-act="gpick" data-k="'+x[0]+'"><span>'+(GPE[x[0]]?'<i class="em" aria-hidden="true">'+GPE[x[0]]+'</i>':'')+x[1]+'<small>'+x[2]+'</small></span></button>'}).join('')+'</div>'
       +'<div class="yb"><div class="row"><button class="btn primary" data-act="gpickgo"'+(sel.length?'':' disabled')+'>Continue</button>'+(chosen?'<button class="btn" data-act="gstep" data-k="opts">Cancel</button>':'')+'</div></div>';
     if(pk.dataset.h!==h){pk.dataset.h=h;pk.innerHTML=h}return}
   var nm=g.map(gLabel).join(' + '),T=targets(),showT=g.some(function(k){return k!=='maintain'&&k!=='health'}),showP=g.some(function(k){return ['cut','bulk','lean','recomp'].indexOf(k)>-1});
@@ -9263,17 +9265,17 @@ function grGoalHtml(g,gx,m,wk,gl){if(!gx)return '';var h='';
   if(m.me)h+='<button class="seelink" data-act="grgedit" data-g="'+g.id+'">'+(gl?'Change my goal':'Set a weekly goal')+'</button>';
   return h}
 function grNudgeBtn(g,gx,m,wk,gl){if(!gx)return '';var sent=(gx.nudged||[]).indexOf(m.username)>-1,behind=gl?(wk==null||wk<gl.workouts):!wk;if(!behind&&!sent)return '';
-  return '<button class="btn sm" data-act="grnudge" data-g="'+g.id+'" data-u="'+esc(m.username)+'"'+(sent?' disabled':'')+' title="A friendly reminder to get moving">'+(sent?'Nudged':'Nudge')+'</button>'}
+  return '<button class="btn sm" data-act="grnudge" data-g="'+g.id+'" data-u="'+esc(m.username)+'"'+(sent?' disabled':'')+' title="A friendly reminder to get moving">'+(sent?'Nudged':'<i class="em" aria-hidden="true">👋</i>Nudge')+'</button>'}
 function grWho(list,members){var me=grMe(),ns=list.map(function(u){if(u===me)return 'You';var m=(members||[]).filter(function(x){return x.username===u})[0];return m&&m.display||'@'+u});return ns.join(', ')}
 function grAgo(at){var s=(Date.now()-Date.parse(at))/1e3;if(!(s>=0))return '';if(s<3600)return Math.max(1,Math.floor(s/60))+' min ago';if(s<86400)return Math.floor(s/3600)+' h ago';var d=Math.floor(s/86400);if(d>=7){try{return new Date(Date.parse(at)).toLocaleDateString('en-US',{month:'short',day:'numeric'})}catch(e){}}return d===1?'yesterday':d+' days ago'}
 function grPostHtml(g,p,c){var who=p.mine?'You':(p.display||'@'+p.username),cf=c&&c.a==='pdel'&&String(c.p)===String(p.id),canDel=p.mine||g.mine;
   return '<li class="grpost'+(p.answered?' ans':'')+'"><div style="flex:1;min-width:0"><div class="small"><b>'+esc(who)+'</b> <span class="muted">'+(p.kind==='reflect'&&p.ref?'on '+esc(rplLbl(p.ref))+', ':'')+grAgo(p.at)+'</span>'+(p.answered?'<span class="muted">, answered</span>':'')+'</div><p class="grbody">'+esc(p.body)+'</p>'
-    +'<div class="row" style="gap:.35rem;flex-wrap:wrap">'+(p.kind==='prayer'?'<button class="btn sm" data-act="grpray" data-p="'+p.id+'" aria-pressed="'+!!p.prayed+'">'+(p.prayed?'Praying':'I\'ll pray')+(+p.prays?' <b>'+p.prays+'</b>':'')+'</button>'+(p.mine?'<button class="seelink" data-act="granswer" data-p="'+p.id+'" data-on="'+(p.answered?'0':'1')+'">'+(p.answered?'Not answered yet':'Mark answered')+'</button>':''):'')
+    +'<div class="row" style="gap:.35rem;flex-wrap:wrap">'+(p.kind==='prayer'?'<button class="btn sm" data-act="grpray" data-p="'+p.id+'" aria-pressed="'+!!p.prayed+'">'+'<i class="em" aria-hidden="true">🙏</i>'+(p.prayed?'Praying':'I\'ll pray')+(+p.prays?' <b>'+p.prays+'</b>':'')+'</button>'+(p.mine?'<button class="seelink" data-act="granswer" data-p="'+p.id+'" data-on="'+(p.answered?'0':'1')+'">'+(p.answered?'Not answered yet':'Mark answered')+'</button>':''):'')
     +(canDel?(cf?'<button class="btn sm" data-act="grpdel" data-p="'+p.id+'">Yes, delete</button><button class="btn sm" data-act="grno">No</button>':'<button class="seelink" data-act="grask" data-a="pdel" data-g="'+g.id+'" data-p="'+p.id+'">Delete</button>'):'')+'</div></div></li>'}
 function grCompose(id,label,ph,act,g,ref){return '<div class="stack grcomp"><label for="'+id+'"><b>'+label+'</b></label><textarea id="'+id+'" maxlength="400" rows="2" placeholder="'+esc(ph)+'">'+esc(GRX.draft[id]||'')+'</textarea><div class="row"><button class="btn sm" data-act="'+act+'" data-g="'+g.id+'"'+(ref?' data-ref="'+esc(ref)+'"':'')+(GR.busy?' disabled':'')+'>Share with the group</button></div></div>'}
 function grDevoHtml(g,gx,c){var pl=grPlan(gx),me=grMe(),h='<div class="grdevo stack" style="gap:.6rem">',pick=GRX.pick===g.id;
   if(pl&&!pick){var P=pl.P,n=P.ch.length;
-    h+='<div class="rpl"><div class="row spread"><b>'+esc(P.name)+'</b>'+(g.mine?'<button class="seelink" data-act="grpick" data-g="'+g.id+'">Change</button>':'')+'</div><div class="rpl-bar" role="progressbar" aria-valuemin="0" aria-valuemax="'+n+'" aria-valuenow="'+Math.min(pl.i+1,n)+'" aria-label="Group plan progress"><i style="width:'+Math.round(Math.min(pl.i+1,n)/n*100)+'%"></i></div>';
+    h+='<div class="rpl"><div class="row spread"><b><i class="em" aria-hidden="true">📖</i>'+esc(P.name)+'</b>'+(g.mine?'<button class="seelink" data-act="grpick" data-g="'+g.id+'">Change</button>':'')+'</div><div class="rpl-bar" role="progressbar" aria-valuemin="0" aria-valuemax="'+n+'" aria-valuenow="'+Math.min(pl.i+1,n)+'" aria-label="Group plan progress"><i style="width:'+Math.round(Math.min(pl.i+1,n)/n*100)+'%"></i></div>';
     if(pl.done)h+='<p class="small" style="margin:0">You finished this plan together.'+(g.mine?' Pick another to keep going.':'')+'</p>';
     else{var by=grReadBy(gx,pl.ref),mine=by.indexOf(me)>-1,tot=(g.members||[]).length;
       h+='<p class="small muted" style="margin:0">Day '+(pl.i+1)+' of '+n+'</p><div class="row" style="gap:.4rem;flex-wrap:wrap"><button class="btn sm primary" data-act="bbgo" data-ref="'+esc(pl.ref+':1')+'">Read '+esc(rplLbl(pl.ref))+'</button><button class="btn sm" data-act="grread" data-g="'+g.id+'" data-ref="'+esc(pl.ref)+'" aria-pressed="'+mine+'">'+(mine?'Read':'Mark as read')+'</button></div><p class="small muted" style="margin:0">'+(by.length?by.length+' of '+tot+' read it: '+esc(grWho(by,g.members)):'Nobody has read it yet.')+'</p>';
@@ -9319,10 +9321,10 @@ function renderFriends(){
     h+=inboxHtml();
     var allCh=(d.cheers||[]).concat((GR.data&&GR.data.cheers)||[]).sort(function(a,b){return String(b.at).localeCompare(String(a.at))});if(allCh.length)h+='<div class="card stack"><h3>Cheers for you</h3><ul class="frl">'+allCh.slice(0,8).map(function(c){var k=CHEER[c.kind]||['','Cheered you'];return '<li>'+frAv(c.username,c.username,(FR.pics||{})[c.username])+'<div class="frt"><b>@'+esc(c.username)+'</b><span class="small muted">'+esc(k[1])+', '+frAgo(c.at)+'</span></div></li>'}).join('')+'</ul></div>';
     d.friends.forEach(function(f){var nm=f.name||f.display||f.username,ch=f.cheered||[],cf=S.frConfirm&&S.frConfirm.u===f.username?S.frConfirm.a:'';
-      var x='<div class="card frc"><div class="fh">'+frAv(f.username,nm,(FR.pics||{})[f.username])+'<div class="nm frt"><b>'+esc(nm)+'</b><span class="small muted">@'+esc(f.username)+(f.streak>1?', '+f.streak+'-day streak':'')+(f.updated?', updated '+frAgo(f.updated):'')+'</span></div></div>',shares=[f.workouts?'workouts':'',f.meals?'food':'',f.weight&&f.weight.ch!=null?'weight':''].filter(Boolean);
+      var x='<div class="card frc"><div class="fh">'+frAv(f.username,nm,(FR.pics||{})[f.username])+'<div class="nm frt"><b>'+esc(nm)+'</b><span class="small muted">@'+esc(f.username)+(f.streak>1?', <i class="em t" aria-hidden="true">🔥</i>'+f.streak+'-day streak':'')+(f.updated?', updated '+frAgo(f.updated):'')+'</span></div></div>',shares=[f.workouts?'workouts':'',f.meals?'food':'',f.weight&&f.weight.ch!=null?'weight':''].filter(Boolean);
       if(shares.length)x+='<details class="frd"><summary>See '+(shares.length>1?shares.slice(0,-1).join(', ')+' and '+shares[shares.length-1]:shares[0])+'</summary>';
-      if(f.workouts){x+='<div class="frsec"><h4>This week</h4>'+(f.workouts.length?'<ul class="fl">'+f.workouts.slice(0,6).map(function(w){return '<li><span>'+esc(w.n)+(w.min?', '+w.min+' min':'')+'</span><span class="small muted">'+esc(new Date(w.ts).toLocaleDateString('en-US',{weekday:'short'}))+'</span></li>'}).join('')+'</ul>':'<p class="muted">No workouts yet this week.</p>')+'</div>'}
-      if(f.meals){var today=f.meals.d===todayStamp(),yd=(function(){var d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})(),mdl=(function(v){var p=String(v||'').split('-');if(p.length<3)return '';return new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})})(f.meals.d);x+='<div class="frsec"><h4>'+(today?'Eaten today':f.meals.d===yd?'Yesterday'+(mdl?', '+esc(mdl):''):'Last logged'+(mdl?', '+esc(mdl):''))+'</h4>'+(f.meals.items&&f.meals.items.length?'<ul class="fl">'+f.meals.items.slice(0,10).map(function(m){return '<li><span>'+esc(m.n)+'</span><span class="small muted">'+(S.hideNums?'':kc(m.kcal)+' kcal')+'</span></li>'}).join('')+'</ul>'+(S.hideNums?'':'<span class="small"><b>'+kc(f.meals.kcal)+' kcal</b> in total</span>'):'<span class="small muted">Nothing logged yet.</span>')+(today&&f.meals.water?'<p class="small muted">'+wQ(f.meals.water)+' of water</p>':'')+'</div>'}
+      if(f.workouts){x+='<div class="frsec"><h4>This week</h4>'+(f.workouts.length?'<ul class="fl">'+f.workouts.slice(0,6).map(function(w){return '<li><span><i class="em" aria-hidden="true">💪</i>'+esc(w.n)+(w.min?', '+w.min+' min':'')+'</span><span class="small muted">'+esc(new Date(w.ts).toLocaleDateString('en-US',{weekday:'short'}))+'</span></li>'}).join('')+'</ul>':'<p class="muted">No workouts yet this week.</p>')+'</div>'}
+      if(f.meals){var today=f.meals.d===todayStamp(),yd=(function(){var d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})(),mdl=(function(v){var p=String(v||'').split('-');if(p.length<3)return '';return new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})})(f.meals.d);x+='<div class="frsec"><h4>'+(today?'Eaten today':f.meals.d===yd?'Yesterday'+(mdl?', '+esc(mdl):''):'Last logged'+(mdl?', '+esc(mdl):''))+'</h4>'+(f.meals.items&&f.meals.items.length?'<ul class="fl">'+f.meals.items.slice(0,10).map(function(m){return '<li><span><i class="em" aria-hidden="true">'+esc(m.em||emojiFor(m.n)||'🍽️')+'</i>'+esc(m.n)+'</span><span class="small muted">'+(S.hideNums?'':kc(m.kcal)+' kcal')+'</span></li>'}).join('')+'</ul>'+(S.hideNums?'':'<span class="small"><b>'+kc(f.meals.kcal)+' kcal</b> in total</span>'):'<span class="small muted">Nothing logged yet.</span>')+(today&&f.meals.water?'<p class="small muted"><i class="em" aria-hidden="true">💧</i>'+wQ(f.meals.water)+' of water</p>':'')+'</div>'}
       if(f.weight&&f.weight.ch!=null){var lb=S.units==='lb',cv=lb?Math.round(f.weight.ch*2.20462*10)/10:f.weight.ch;x+='<div class="frsec"><h4>Weight</h4><span class="small">'+(cv>0?'+':cv<0?'−':'')+Math.abs(cv)+(lb?' lb':' kg')+' over '+plu(Math.max(1,+f.weight.days||1),'day')+'</span></div>'}
       x+=shares.length?'</details>':'<p class="small muted frno">Not sharing anything right now.</p>';
       x+='<div class="fra">'+cheerHtml('frcheer',f.username,nm,ch)
@@ -9415,7 +9417,7 @@ function fpRender(){
         +'<div class="fd-inline"><label for="fpk-'+id+'">Calories</label><input type="number" inputmode="decimal" min="0" max="10000" id="fpk-'+id+'" value="'+Math.round(m.n.kcal)+'"><button class="btn" data-act="fpkcal" data-id="'+id+'">Set</button></div>'
         +'<div class="fd-inline wide"><input type="text" id="fpx-'+id+'" aria-label="What should Manna fix?" maxlength="200" placeholder="Big bowl, no cheese"'+(busy?' disabled':'')+' enterkeyhint="done" autocomplete="off"><button class="btn" data-act="fpfix" data-id="'+id+'"'+(busy?' disabled':'')+'>'+(busy?'Fixing…':'Fix')+'</button></div>'
         +'</div>'})():'')
-      +'<div class="fd-acts">'+(m.fid&&find(m.fid)?(function(on){return '<button data-act="fpfav" data-id="'+esc(m.fid)+'" aria-pressed="'+on+'">'+(on?'Remove from favorites':'Add to favorites')+'</button>'})((Array.isArray(S.favs)?S.favs:[]).indexOf(m.fid)>-1):'')+'<button data-act="fpsavemeal"'+(FP.saved?' disabled':'')+'>'+(FP.saved?'Saved to Your meals':'Save as a meal')+'</button>'+fpMkBtn(m)+'<button data-act="fpshare" data-id="'+esc(m.k||m.id)+'">Share</button><button class="del" data-act="fpdel" data-id="'+esc(m.k||m.id)+'">Remove from '+(S.meals.indexOf(m)>-1?'today':'this day')+'</button></div></div></div>')});
+      +'<div class="fd-acts">'+(m.fid&&find(m.fid)?(function(on){return '<button data-act="fpfav" data-id="'+esc(m.fid)+'" aria-pressed="'+on+'">'+(on?'<i class="em" aria-hidden="true">★</i>Remove from favorites':'<i class="em" aria-hidden="true">☆</i>Add to favorites')+'</button>'})((Array.isArray(S.favs)?S.favs:[]).indexOf(m.fid)>-1):'')+'<button data-act="fpsavemeal"'+(FP.saved?' disabled':'')+'>'+(FP.saved?'Saved to Your meals':'Save as a meal')+'</button>'+fpMkBtn(m)+'<button data-act="fpshare" data-id="'+esc(m.k||m.id)+'">Share</button><button class="del" data-act="fpdel" data-id="'+esc(m.k||m.id)+'">Remove from '+(S.meals.indexOf(m)>-1?'today':'this day')+'</button></div></div></div>')});
   var withParts=[];pages.forEach(function(pg,i){withParts.push(pg);var m=ms[i],P0=m&&(m.parts||((find(m.fid)||{}).parts)),P=(P0||[]).filter(function(x){return x&&typeof x==='object'&&x.n&&x.name});if(!P.length)return;var q=+m.q||1;
     P.forEach(function(x){var pi=(P0||[]).indexOf(x),pq=x.pq!=null?+x.pq:1,n={};KEYS.forEach(function(k){n[k]=(+x.n[k]||0)*q*pq});n.sug=x.n.sug!=null?+x.n.sug*q*pq:null;withParts.push('<div class="swpage" data-name="'+esc(x.name.split(',')[0].slice(0,18))+'" data-ic="food" data-em="'+esc(x.em||emojiFor(x.name))+'"><div class="fpg fpfood fppart">'
       +'<div class="fd-top">'+fdPic(x.em||emojiFor(x.name),true)+'<div><h4>'+esc(x.name)+'</h4><p>'+(x.serv?esc(x.serv)+', ':'')+'part of '+esc(m.name.slice(0,40))+(q!==1?' × '+(Math.round(q*100)/100):'')+'</p></div></div>'
@@ -9598,7 +9600,7 @@ function renderFoodModal(){
   if(f.x){var X=f.x,U=function(v,u){return v==null?'Not listed':g(v)+u};h+=fact('Sugars',U(X.sug,' g'))+fact('Saturated fat',U(X.sat,' g'))+fact('Trans fat',U(X.tr,' g'))+fact('Cholesterol',U(X.chol,' mg'))+fact('Calcium',X.ca==null?'Not listed':Math.round(X.ca*q)+'% of daily value')}
   h+=fact('Iron',V('fe',g(f.fe)+' mg'))+fact('Vitamin B12',V('b12',g(f.b12)+' mcg'))+fact('Vitamin D',V('vd',g(f.vd)+' mcg'))+fact('Potassium',V('k',fmt(Math.round(f.k*q))+' mg'))+'</dl></section>';
   h+='<section><h4>'+sc.n+' out of 10 for your goal</h4><ul class="fd-why">'+sc.why.map(function(w){return '<li><span class="vh-only">'+(w[0]==='+'?'Good: ':w[0]==='-'?'Not so good: ':'Note: ')+'</span><span aria-hidden="true">'+(w[0]==='+'?'+':w[0]==='-'?'−':'')+'</span>'+esc(w[1])+'</li>'}).join('')+'</ul>'+(rg?'<p class="fd-note">'+rg+'</p>':'')+'</section>';
-  h+='<div class="fd-acts">'+(S.xp.favs?'<button data-act="ffav" aria-pressed="'+((S.ffavs||{})[f.id]?'true':'false')+'">'+((S.ffavs||{})[f.id]?'Remove from favorites':'Add to favorites')+'</button>':'')+(f.src==='recipe'?'<button data-act="rshare" data-id="'+f.id+'">Share this meal</button><button class="del" data-act="delrecipe" data-id="'+f.id+'">Remove from Your meals</button>':'<button data-act="fshare">Share this food</button>')+'</div>';
+  h+='<div class="fd-acts">'+(S.xp.favs?'<button data-act="ffav" aria-pressed="'+((S.ffavs||{})[f.id]?'true':'false')+'">'+((S.ffavs||{})[f.id]?'<i class="em" aria-hidden="true">★</i>Remove from favorites':'<i class="em" aria-hidden="true">☆</i>Add to favorites')+'</button>':'')+(f.src==='recipe'?'<button data-act="rshare" data-id="'+f.id+'">Share this meal</button><button class="del" data-act="delrecipe" data-id="'+f.id+'">Remove from Your meals</button>':'<button data-act="fshare">Share this food</button>')+'</div>';
   h+='<p class="fd-note">'+(f.src==='chain'?'Numbers come from fastfoodnutrition.org, which cites each chain\'s published nutrition. Allergens aren\'t included, so check with the restaurant. ':f.src==='estimate'?'Estimated from your '+(f.how||'description')+', so treat it as a rough guess. Allergens aren\'t checked. ':'')+'An estimate, not medical advice.</p>';
   $('#fm-card').innerHTML=h;
   if(m.hidden||m.classList.contains('closing'))modalOpen(m);document.body.classList.add('modal-open');
@@ -9971,7 +9973,7 @@ function rplanHtml(){var st=rplState(),cr=S.chRead||{},h='',here=S.rb+' '+S.rc;
   return h}
 /* after the Mark as read button: point to the next reading in the plan */
 function rplAfter(ck,isR){var st=rplState();if(!st)return '';var inP=st.P.ch.indexOf(ck)>-1;
-  if(!st.next)return inP&&isR?'<p class="rp11-after">You finished '+esc(st.P.name)+'.</p>':'';
+  if(!st.next)return inP&&isR?'<p class="rp11-after"><i class="em" aria-hidden="true">🎉</i>You finished '+esc(st.P.name)+'.</p>':'';
   if(st.next===ck)return '';
   if(inP&&isR)return '<button class="btn primary rp11-after" data-act="bbgo" data-ref="'+esc(st.next+':1')+'">'+(st.behind===0?'Read ahead: ':'Next in your plan: ')+esc(rplLbl(st.next))+'</button>';
   return ''}
@@ -10246,7 +10248,7 @@ function lastLog(wid,i){var w=exW(wid),nm=w&&w.ex[i]?String(w.ex[i][0]).toLowerC
 function prCheer(w,i,set){try{var e=w&&w.ex[i];if(!e||!set)return false;var nm=String(e[0]).toLowerCase(),kind=exKind(e[0],e[1]),u=S.units,sc=prScore(set,kind),prev=-1,seen=false;if(!(sc>0))return false;
     S.hist.forEach(function(h){(h.log||[]).forEach(function(o){if(String(o.n).toLowerCase()!==nm)return;seen=true;(o.s||[]).forEach(function(x){var s2=prScore(x,o.k);if((h.unit||u)!==u&&x.w)s2=-1;if(s2>prev)prev=s2})})});
     if(!seen||sc<=prev)return false;var a=S.sess;if(a){a.prc=a.prc||{};if(a.prc[nm]!=null&&sc<=a.prc[nm])return false;a.prc[nm]=sc}
-    toast(e[0]+': '+setLabel(set,kind,u)+'.',{title:'New personal best',kind:'ok'});
+    toast(e[0]+': '+setLabel(set,kind,u)+'.',{title:'New personal best',icon:'🏆',kind:'ok'});
     try{navigator.vibrate&&navigator.vibrate([20,40,30])}catch(_){}return true}catch(err){return false}}
 /* 1.1.6: a picture of your week to save or share */
 /* The field and the toast, loaded as pictures so the card can use them. The card is still made if they do not load. */
@@ -10691,7 +10693,7 @@ function dpkList(){var q=DPK.q.toLowerCase().trim();savedSync();
   var L=allWorkouts().filter(function(w){return (DPK.cat==='all'||(DPK.cat==='saved'?isSaved(w.id):w.cat===DPK.cat))&&(!q||(w.name+' '+(CATS[w.cat]||'')).toLowerCase().indexOf(q)>-1)});
   return L.sort(function(a,b){return (isSaved(b.id)?1:0)-(isSaved(a.id)?1:0)})}
 function dpkRender(){var c=$('#dpk-card');if(!c)return;var cur=DPK.x?null:S.plans[S.planId][DPK.di],L=dpkList();
-  var cats=[['all','All']].concat(S.savedW&&S.savedW.length?[['saved','Saved']]:[]).concat(Object.keys(CATS).filter(function(k){return allWorkouts().some(function(w){return w.cat===k})}).map(function(k){return [k,CATS[k]]}));
+  var cats=[['all','All']].concat(S.savedW&&S.savedW.length?[['saved','★ Saved']]:[]).concat(Object.keys(CATS).filter(function(k){return allWorkouts().some(function(w){return w.cat===k})}).map(function(k){return [k,CATS[k]]}));
   var row=function(id,n,sub,on,cat){return '<button type="button" class="fi-wb fi-pick" data-act="dpkset" data-id="'+id+'" aria-pressed="'+on+'"><b>'+esc(n)+'</b><span'+(cat?' data-cat="'+cat+'"':'')+'>'+sub+'</span></button>'};
   var grid=L.slice(0,120).map(function(w){var n=lvlN(w.level);return row(w.id,w.name,'<i class="cdot"></i>'+w.mins+' min'+(isSaved(w.id)?'<em>Saved</em>':'')+(n?'<em class="wk-l" data-l="'+n+'">'+esc(w.level)+'</em>':''),w.id===cur,w.cat)}).join('');
   var body=$('#dpk-grid');
@@ -11661,7 +11663,8 @@ function toast(msg,o){
   var dur=Math.max(4600,Math.min(9000,3400+nice.split(/\s+/).length*220));el._dur=dur;
   el.setAttribute('role',(o.kind||k[0])==='warn'?'alert':'status');
   var sv=isSavedMsg(o.kind||k[0],ttl,msg);if(sv)tickBtn();
-  el.innerHTML=(sv?TKSVG:'')+'<span class="mt-tx">'+(ttl?'<b>'+esc(ttl)+'</b>':'')+'<span class="mt-m">'+esc(main)+'</span>'+(sub?'<span class="mt-s">'+esc(sub)+'</span>':'')+'</span>'+(o.action?'<button type="button" class="mt-act">'+esc(o.action.label||'Undo')+'</button>':'')+'<i class="mt-bar" aria-hidden="true" style="animation-duration:'+dur+'ms"></i>';
+  var pic=!sv&&o.icon&&/[\u2600-\u26FF\u{1F300}-\u{1FAFF}]/u.test(o.icon)?'<span class="mt-em" aria-hidden="true">'+esc(o.icon)+'</span>':'';
+  el.innerHTML=(sv?TKSVG:pic)+'<span class="mt-tx">'+(ttl?'<b>'+esc(ttl)+'</b>':'')+'<span class="mt-m">'+esc(main)+'</span>'+(sub?'<span class="mt-s">'+esc(sub)+'</span>':'')+'</span>'+(o.action?'<button type="button" class="mt-act">'+esc(o.action.label||'Undo')+'</button>':'')+'<i class="mt-bar" aria-hidden="true" style="animation-duration:'+dur+'ms"></i>';
   if(o.action){var ab=el.querySelector('.mt-act');ab.addEventListener('click',function(ev){ev.stopPropagation();try{o.action.fn()}catch(x){}toastOut(el)})}
   box.hidden=false;box.appendChild(el);
   while(box.children.length>2)box.removeChild(box.firstElementChild);
@@ -12684,7 +12687,7 @@ Object.assign(ACT,{
     if(!ageOk()||ageNo()){ageGate(function(){ACT.acsignup0(f)});return}ACT.acsignup0(f)},
   acsignup0:function(f){ACC.busy=true;ACC.msg='';ACC.pend='';refresh();
     /* Version 234: accounts are made with Supabase's own sign-up, which emails a link to confirm the address. If confirmation is off, it signs in at once. */
-    var done=function(j){authSet(sessionFrom(j));ACC.mode='login';S.acctAsked=true;accSay('Account created. You\'re signed in.');toast('Welcome to Manna. Your data now saves to your account.',{title:'Account created',kind:'ok'});syncStart(true);usageLoad()};
+    var done=function(j){authSet(sessionFrom(j));ACC.mode='login';S.acctAsked=true;accSay('Account created. You\'re signed in.');toast('Welcome to Manna. Your data now saves to your account.',{title:'Account created',icon:'🎉',kind:'ok'});syncStart(true);usageLoad()};
     fetch(ACC.cfg.url+'/auth/v1/signup?redirect_to='+encodeURIComponent(location.origin+location.pathname),{method:'POST',headers:sbHeaders(),body:JSON.stringify({email:f.email,password:f.pass})}).then(sbJson)
       .then(function(k){if(k&&k.access_token)return done(k);var u=k&&(k.user||k);
         /* Supabase answers a sign-up for an email that already has an account with a user that has no sign-in methods */
@@ -13110,7 +13113,7 @@ function coAttRender(){var A=$('#co-atts');if(!A)return;var L=S.coAtt||[];A.inne
   var sb=$('#co-send'),i=$('#co-in');if(sb)sb.disabled=!!S.coachBusy;if(i)i.placeholder=L.length?'Ask about '+(L.length>1?'these':'this')+'…':'Ask your coach…'}
 function coachRender(){var L=$('#co-list');if(!L)return;var cM=document.getElementById('coach');if(cM)cM.classList.toggle('co-busy',!!S.coachBusy);var c=coCur(),M=c.msgs,h='',nm=(S.name&&S.name!=='Friend')?S.name:'';
   var empty=!M.length;
-  if(empty)h+='<div class="co-hello"><h4>'+(nm?esc(nm)+', what':'What')+' do you need a hand with?</h4><p class="muted">Ask about training, food, faith or anything else. You can add a photo, a file or a voice note, and Coach remembers what matters between chats.</p><div class="co-sugg">'+CO_CHIPS.map(function(q){return '<button type="button" class="co-sg" data-act="coachchip" data-q="'+esc(q)+'">'+esc(q)+'</button>'}).join('')+'</div></div>';
+  if(empty)h+='<div class="co-hello"><h4>'+(nm?esc(nm)+', what':'What')+' do you need a hand with?</h4><p class="muted">Ask about training, food, faith or anything else. You can add a photo, a file or a voice note, and Coach remembers what matters between chats.</p><div class="co-sugg">'+CO_CHIPS.map(function(q,i){return '<button type="button" class="co-sg" data-act="coachchip" data-q="'+esc(q)+'"><i class="em" aria-hidden="true">'+['🏋️','🍽️','🗓️','📖','🏃'][i%5]+'</i>'+esc(q)+'</button>'}).join('')+'</div></div>';
   M.forEach(function(m){var at=m.att&&m.att.length?'<div class="co-mat">'+m.att.map(function(a){return coAttHtml(a,false)}).join('')+'</div>':'';
     if(m.r==='me')h+='<div class="co-me">'+at+(m.t?'<div class="cb cb-me"><p>'+esc(m.t).replace(/\n/g,'<br>')+'</p></div>':'')+'</div>';
     else h+='<div class="cb cb-ai'+(m.err?' cb-err':'')+'">'+coFmt(m.t)+'</div>'+rtHtml(m)});
@@ -13345,7 +13348,7 @@ function renderTrend(){var el=$('#m-trend');if(!el)return;var h,T=targets();
       h+='<div class="ft-tiles"><div class="ftt"><small>Average a day</small><b>'+(M==='k'?kc(avg):avg+' <i>'+mm.u+'</i>')+'</b>'+(chg!=null&&chg!==0?'<em class="ftchg '+(mm.good(chg)?'up':'dn')+'">'+(chg>0?'▲ ':'▼ ')+(M==='k'?kc(Math.abs(chg)):Math.abs(chg)+' '+mm.u)+' vs before</em>':'<em class="muted">'+(M==='k'?'goal '+kc(tgt):mm.tS+' '+tgt+' '+mm.u)+'</em>')+'</div>'
         +'<div class="ftt"><small>'+esc(mm.okL.replace(/^days /,'Days ').replace(/^./,function(x){return x.toUpperCase()}))+'</small><b>'+hit+'<i> / '+n+'</i></b><span class="ftt-bar"><span style="width:'+(n?Math.round(hit/n*100):0)+'%"></span></span></div>'
         +(best?'<div class="ftt"><small>'+(M==='s'?'Lowest day':M==='k'?'Closest to goal':'Best day')+'</small><b>'+(M==='k'?kc(best.v):best.v+' <i>'+mm.u+'</i>')+'</b><em class="muted">'+esc(new Date(best.k+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}))+'</em></div>':'')+'</div>'
-        +(ins?'<p class="ftins">'+esc(ins)+'</p>':'')}
+        +(ins?'<p class="ftins"><i class="em" aria-hidden="true">💡</i>'+esc(ins)+'</p>':'')}
     /* Version 165: a cleaner chart: grid lines with values, the goal and your average marked, bars that grow in,
        and tapping a bar shows that day underneath with a button to open it. */
     var nice=function(v){var e=Math.pow(10,Math.floor(Math.log10(Math.max(1,v)))),f=v/e;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*e};
@@ -13391,7 +13394,7 @@ function estLog(m,via){var o=F('e'+(uid++),m.name,'Meal plan',m.serv,m.kcal,m.p,
 function renderMealPlan(){var el=$('#m-plan');if(!el)return;var h;
   if(!isPro())h=proLock('Meal plan','A full day of meals that fits your goals, with a grocery list.','mplan');
   else{var P=S.mplan;h='<div class="row spread"><h3 style="margin:0">Meal plan</h3>'+proBadge()+'</div><label class="vh-only" for="mp-pref">Preferences</label><input type="text" id="mp-pref" maxlength="200" placeholder="Optional, like high protein" value="'+esc(P&&P.pref||'')+'" enterkeyhint="done" autocomplete="off"><div class="row"><button class="btn" data-act="mpgo"'+(MPL.busy?' disabled':'')+'>'+(MPL.busy?'Planning…':P?'Plan a new day':'Plan my day')+'</button></div>'+(MPL.msg?'<p class="note warn small">'+esc(MPL.msg)+'</p>':'');
-    if(P&&!S.mpOpen)h+='<div class="row"><button class="btn sm" data-act="mpshow">Show my meal plan</button></div>';
+    if(P&&!S.mpOpen)h+='<div class="row"><button class="btn sm" data-act="mpshow"><i class="em" aria-hidden="true">🍽️</i>Show my meal plan</button></div>';
     if(P&&S.mpOpen){var tk=P.meals.reduce(function(a,m){return a+m.kcal},0),tp=P.meals.reduce(function(a,m){return a+m.p},0);
       h+=fdStats([['Calories',kc(tk)],['Protein',tp+' g']])+(P.note?'<p class="small muted" style="margin:0">'+esc(P.note)+'</p>':'')+mpRows(P);
       if(P.grocery.length)h+='<details class="mpg"><summary><b>Grocery list</b> <span class="small muted">('+plu(P.grocery.length,'item')+')</span></summary><ul class="list">'+P.grocery.map(function(g,i){var on=P.got.indexOf(i)>-1;return '<li><label class="row" style="gap:.6rem;flex-wrap:nowrap;width:100%"><input type="checkbox" data-mpg="'+i+'"'+(on?' checked':'')+'><span style="flex:1'+(on?';text-decoration:line-through;opacity:.6':'')+'">'+esc(g.item)+'</span><span class="small muted">'+esc(g.qty)+'</span></label></li>'}).join('')+'</ul><button class="btn sm" data-act="mpcopy">Copy list</button></details>'}}
@@ -13433,7 +13436,7 @@ function renderBai(){var el=$('#sc-bai');if(!el)return;var h;
     if(B){h+='<div class="baiout"><b class="baih">'+esc(B.title)+'</b>';
       if(B.kind==='explain')h+=(B.summary?'<p>'+esc(B.summary)+'</p>':'')+(B.points.length?'<ul>'+B.points.map(function(p){return '<li>'+esc(p)+'</li>'}).join('')+'</ul>':'')+(B.apply?'<p><b>Today.</b> '+esc(B.apply)+'</p>':'');
       else if(B.kind==='dev')h+=(B.refs.length?'<div class="chips">'+B.refs.map(refBtn).join('')+'</div>':'')+B.body.split(/\n\n+/).map(function(p){return '<p>'+esc(p)+'</p>'}).join('')+(B.prayer?'<p><b>Prayer.</b> '+esc(B.prayer)+'</p>':'');
-      else h+=S.bpOpen?bpView(B)+'<div class="row"><button class="btn sm" data-act="bpshow">Hide study</button></div>':'<div class="row"><button class="btn sm" data-act="bpshow">Show my plan</button></div>';
+      else h+=S.bpOpen?bpView(B)+'<div class="row"><button class="btn sm" data-act="bpshow">Hide study</button></div>':'<div class="row"><button class="btn sm" data-act="bpshow"><i class="em" aria-hidden="true">📖</i>Show my plan</button></div>';
       h+='<p class="small muted" style="margin:0">Always read the passage itself too.</p>';
       if(B.kind!=='plan'&&!B.studyNo&&!BAI.busy)h+='<div class="baistudy"><b>Want to go deeper?</b><span class="small">Make a Bible plan on '+esc(B.q?'“'+B.q.slice(0,60)+'”':B.ref||'this')+'.</span><div class="row"><button class="btn sm" data-act="baistudy">Make a Bible study</button><button class="btn sm" data-act="baistudyno">No thanks</button></div></div>';
       h+='</div>'}}
@@ -13465,6 +13468,7 @@ function remIOSBrowser(){return /iP(hone|ad|od)/.test(navigator.userAgent)&&!(na
 /* v210: one request at a time, and remember the answer (even "no key") for 10 minutes instead of asking on every refresh */
 function remKey(){if(REM.key)return Promise.resolve(REM.key);if(REM.kp&&Date.now()-REM.kt<600000)return REM.kp;REM.kt=Date.now();REM.kp=fetch(API+'/api/push').then(function(r){return r.json()}).then(function(j){REM.ready=!!(j&&j.ready);REM.key=j&&j.key||null;return REM.key},function(){REM.ready=false;return null});return REM.kp}
 function remB64(k){var p='='.repeat((4-k.length%4)%4),b=atob((k+p).replace(/-/g,'+').replace(/_/g,'/')),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+var REME={verse:'📖',workout:'💪',breakfast:'🍳',lunch:'🥗',water:'💧',dinner:'🍝',log:'🌙'};
 var REMK=[['verse','Morning verse',''],['workout','Workout','Quiet on rest days.'],['breakfast','Breakfast',''],['lunch','Lunch',''],['water','Water',''],['dinner','Dinner',''],['log','Evening check-in','Log anything you missed.']];
 function remS(){var d={workout:{on:true,t:'17:00'},water:{on:false,t:'15:00'},verse:{on:true,t:'07:00'},breakfast:{on:false,t:'08:00'},lunch:{on:false,t:'12:30'},dinner:{on:false,t:'18:30'},log:{on:true,t:'20:00'}};if(!S.rem||typeof S.rem!=='object')S.rem={};REMK.forEach(function(k){var x=S.rem[k[0]];if(!x||typeof x!=='object'||!/^\d\d:\d\d$/.test(x.t||''))S.rem[k[0]]=d[k[0]]});return S.rem}
 function remPlan(){try{var P=(S.plans&&S.plans[S.planId])||[];return [0,1,2,3,4,5,6].map(function(i){var w=P[i]&&wById(P[i]);return w?String(w.name).slice(0,40):null})}catch(e){return null}}
@@ -13497,8 +13501,8 @@ function renderRem(){var el=$('#rem-card');if(!el)return;remPrep();var P=S.push|
   else if(!remSupported())h+='<p class="small muted yn">This browser can\'t show reminders. Try Chrome, Edge, Firefox or Safari.</p>';
   else{h+='<div class="yr"><span id="rem-on-l">Reminders on this device'+(REM.busy?'<small>One moment</small>':'')+'</span><button type="button" class="ysw" role="switch" aria-labelledby="rem-on-l" aria-checked="'+!!P.on+'" data-act="'+(P.on?'remoff':'remon')+'"'+(REM.busy||(!P.on&&!remAny())?' disabled':'')+'></button></div>'
     +(REM.msg?'<p class="note small" role="status">'+esc(REM.msg)+'</p>':'')
-    +REMK.map(function(k){var x=R[k[0]];return '<div class="yr remrow'+(x.on?'':' off')+'"><label for="rem-'+k[0]+'">'+k[1]+(k[2]?'<small>'+k[2]+'</small>':'')+'</label><input type="time" class="remt" data-remt="'+k[0]+'" value="'+x.t+'" aria-label="'+esc(k[1])+' time"'+(x.on?'':' disabled')+'><input type="checkbox" class="yck" id="rem-'+k[0]+'" data-rem="'+k[0]+'"'+(x.on?' checked':'')+'></div>'}).join('')
-    +'<div class="yr"><label for="rem-fr">Friends<small>Requests, new friends and cheers.</small></label><input type="checkbox" class="yck" id="rem-fr" data-remfr="1"'+(S.remFr!==false?' checked':'')+'></div>'
+    +REMK.map(function(k){var x=R[k[0]];return '<div class="yr remrow'+(x.on?'':' off')+'"><label for="rem-'+k[0]+'"><i class="em" aria-hidden="true">'+REME[k[0]]+'</i>'+k[1]+(k[2]?'<small>'+k[2]+'</small>':'')+'</label><input type="time" class="remt" data-remt="'+k[0]+'" value="'+x.t+'" aria-label="'+esc(k[1])+' time"'+(x.on?'':' disabled')+'><input type="checkbox" class="yck" id="rem-'+k[0]+'" data-rem="'+k[0]+'"'+(x.on?' checked':'')+'></div>'}).join('')
+    +'<div class="yr"><label for="rem-fr"><i class="em" aria-hidden="true">🤝</i>Friends<small>Requests, new friends and cheers.</small></label><input type="checkbox" class="yck" id="rem-fr" data-remfr="1"'+(S.remFr!==false?' checked':'')+'></div>'
     +(P.on?'<button type="button" class="yr" data-act="remtest"'+(REM.busy?' disabled':'')+'><span>Send a test</span></button>':'')}
   var ae=document.activeElement;if(ae&&ae.classList&&ae.classList.contains('remt')&&el.contains(ae))return;
   if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}}
@@ -13565,7 +13569,7 @@ function tickBtn(){var s=SVD;SVD=null;if(!s||Date.now()-s.t>6000)return;setTimeo
   var b=document.body.contains(s.b)?s.b:byKey(s.k);if(!b||!b.offsetWidth||b.classList.contains('tk'))return;
   var c=getComputedStyle(b),st=c.position==='static';b.style.setProperty('--tk',c.color);if(st)b.style.position='relative';b.classList.add('tk');
   setTimeout(function(){b.classList.remove('tk');b.style.removeProperty('--tk');if(st)b.style.position=''},1000)},30)}
-function burst(b){if(swCalm())return;var k=key(b),q=(b.querySelector('svg')||b).getBoundingClientRect();if(!q.width)return;
+function burst(b){if(swCalm())return;var k=key(b),q=(b.querySelector('svg,.em')||b).getBoundingClientRect();if(!q.width)return;
   var d=document.createElement('div');d.className='bst';d.setAttribute('aria-hidden','true');d.style.left=q.left+q.width/2+'px';d.style.top=q.top+q.height/2+'px';
   for(var i=0,h='';i<8;i++)h+='<i style="--a:'+i*45+'deg"></i>';d.innerHTML=h;document.body.appendChild(d);setTimeout(function(){d.remove()},700);
   setTimeout(function(){var n=document.body.contains(b)?b:byKey(k);if(n){n.classList.add('bpop');setTimeout(function(){n.classList.remove('bpop')},420)}},40)}
@@ -15248,7 +15252,7 @@ function x7Feed(d){try{var L=[];(d&&d.friends||[]).forEach(function(f){(f.workou
 function x7Chal(g){try{var ws=weekStart().getTime(),wi=Math.floor((ws/864e5+4)/7),K=[['workouts','Most workouts','workouts'],['minutes','Most minutes moving','min'],['days','Most active days','days']][wi%3];
   var rows=(g.members||[]).filter(function(m){return Array.isArray(m.workouts)}).map(function(m){var W=m.workouts.filter(function(w){return w&&w.ts>=ws}),v=K[0]==='workouts'?W.length:K[0]==='minutes'?W.reduce(function(a,w){return a+(+w.min||0)},0):Object.keys(W.reduce(function(o,w){o[dk(w.ts)]=1;return o},{})).length;return {nm:m.me?'You':(m.display||m.username),v:v,me:m.me}}).sort(function(a,b){return b.v-a.v});
   if(rows.length<2)return '';
-  return '<div class="x7chal"><h4>'+K[1]+' this week</h4>'+'<ol class="x7lb">'+rows.slice(0,6).map(function(r,j){for(var q=0;q<j;q++)if(rows[q].v===r.v){j=q;break}return '<li class="'+(r.me?'me':'')+'"><span>'+(j+1)+'. '+esc(r.nm)+'</span><b>'+(K[0]==='minutes'?r.v+' min':plu(r.v,K[0]==='days'?'day':'workout'))+'</b></li>'}).join('')+'</ol></div>'}catch(e){return ''}}
+  return '<div class="x7chal"><h4>'+K[1]+' this week</h4>'+'<ol class="x7lb">'+rows.slice(0,6).map(function(r,j){for(var q=0;q<j;q++)if(rows[q].v===r.v){j=q;break}return '<li class="'+(r.me?'me':'')+'"><span>'+(j<3&&r.v>0?'<i class="em" aria-hidden="true">'+['🥇','🥈','🥉'][j]+'</i><span class="vh-only">'+(j+1)+'. </span>':(j+1)+'. ')+esc(r.nm)+'</span><b>'+(K[0]==='minutes'?r.v+' min':plu(r.v,K[0]==='days'?'day':'workout'))+'</b></li>'}).join('')+'</ol></div>'}catch(e){return ''}}
 
 /* 12-13. Faith: a prayer list with answered prayers, and a fasting tracker */
 var X7FT=[['media','Media fast','No social media, TV or games. Spend that time in prayer.',0],['meal','Skip a meal','Pray in the time you would eat.',0],['sun','Sunrise to sunset','Water only during the day, then a light meal.',12],['daniel','Daniel fast','Vegetables, fruit, grains and water. Daniel 1:12.',0],['water','Water-only fast','24 hours, water only.',24]];
@@ -15274,7 +15278,7 @@ function x7prlHtml(){var L=Array.isArray(S.prl)?S.prl:[],open=L.filter(function(
     +'<div class="f-add"><label class="vh-only" for="x7p-in">Add a prayer request</label><input type="text" id="x7p-in" maxlength="140" autocomplete="off" placeholder="Who or what to pray for" enterkeyhint="done"><button class="btn primary" data-act="x7padd">Add</button></div>';
   if(!L.length)return h+'<p class="muted">Add a name or a need, and mark it when God answers.</p>';
   h+=open.length?'<ul class="x7prl">'+open.map(function(p){var n=(p.pr||[]).length,today=(p.pr||[]).indexOf(td)>-1;return '<li><div><span>'+esc(p.t)+'</span><p class="small muted">Added '+esc(x7when(p.d))+(n?', prayed on '+plu(n,'day'):'')+'</p></div><button type="button" class="btn sm" data-act="x7ppray" data-id="'+esc(p.id)+'" aria-pressed="'+today+'">'+(today?'Prayed today':'I prayed')+'</button><div class="x7pa"><button type="button" class="seelink" data-act="x7pans" data-id="'+esc(p.id)+'">Mark answered</button><button type="button" class="seelink" data-act="x7pdel" data-id="'+esc(p.id)+'" aria-label="Delete prayer: '+esc(p.t)+'">Delete</button></div></li>'}).join('')+'</ul>':'<p class="muted">Every prayer here has been answered.</p>';
-  if(done.length)h+='<details class="x7hist"'+(open.length?'':' open')+'><summary>'+plu(done.length,'answered prayer')+'</summary><ul>'+done.map(function(p){return '<li><span>'+esc(p.t)+'</span><span class="small muted">'+esc(x7date(p.ans))+'</span><button type="button" class="seelink" data-act="x7pans" data-id="'+esc(p.id)+'">Undo</button></li>'}).join('')+'</ul></details>';
+  if(done.length)h+='<details class="x7hist"'+(open.length?'':' open')+'><summary>'+plu(done.length,'answered prayer')+'</summary><ul>'+done.map(function(p){return '<li><span><i class="em" aria-hidden="true">🙌</i>'+esc(p.t)+'</span><span class="small muted">'+esc(x7date(p.ans))+'</span><button type="button" class="seelink" data-act="x7pans" data-id="'+esc(p.id)+'">Undo</button></li>'}).join('')+'</ul></details>';
   return h}
 function x7faithPaint(){if(S.sctab!=='notes')return;[['sc-prl',x7prlHtml],['sc-fast',x7fastHtml]].forEach(function(x){var e=$('#'+x[0]);if(!e||typingIn(e))return;var h=x[1]();if(e.dataset.h!==h){var a=document.activeElement,id=a&&e.contains(a)&&a.id,v=id&&a.value;e.dataset.h=h;e.innerHTML=h;if(id){var n=document.getElementById(id);if(n){if(v)n.value=v;n.focus()}}}})}
 (function(){if(typeof renderScripture!=='function')return;var rs=renderScripture;renderScripture=function(){rs.apply(this,arguments);try{x7faithPaint()}catch(e){}}})();
@@ -15288,7 +15292,7 @@ function x7refClaim(tok){var r='';try{r=localStorage.getItem('manna.ref.v1')||''
   if(FR&&FR.handle&&FR.handle.username===r)return;
   fetch(API+'/api/perks',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+tok},body:JSON.stringify({action:'referral',code:r})}).then(function(x){return x.json()}).then(function(j){
     if(j&&(j.ok||['done','old','self','nobody'].indexOf(j.code)>-1)){try{localStorage.setItem('manna.refdone.v1','1');localStorage.removeItem('manna.ref.v1')}catch(e){}}
-    if(j&&j.ok){X7.perk=Object.assign({},X7.perk,j);toast('You and @'+r+' each get a free week of Manna Pro. Welcome!',{title:'Invite reward',kind:'ok'});usageLoad(true)}}).catch(function(){})}
+    if(j&&j.ok){X7.perk=Object.assign({},X7.perk,j);toast('You and @'+r+' each get a free week of Manna Pro. Welcome!',{title:'Invite reward',icon:'🎁',kind:'ok'});usageLoad(true)}}).catch(function(){})}
 function x7trialOk(){return !isPro()&&!(X7.perk&&(X7.perk.trialUsed||X7.perk.proUntil))}
 function x7trialHtml(){if(!x7trialOk())return '';return '<div class="x7trial"><button class="btn primary probuy" data-act="x7trial"'+(X7.trialBusy?' disabled aria-busy="true"':'')+'>'+(X7.trialBusy?'Starting your trial…':'Try Pro free for 7 days')+'</button><p class="small muted" style="margin:0;text-align:center">No card needed. Pro switches off by itself after 7 days unless you choose a plan.</p></div>'}
 (function(){var pr=proRender;proRender=function(){pr.apply(this,arguments);try{var c=$('#prom-card'),o=c&&c.querySelector('.proopts');if(o&&!c.querySelector('.x7trial')){var h=x7trialHtml();if(h)o.insertAdjacentHTML('beforebegin',h)}}catch(e){}}})();
@@ -15298,7 +15302,7 @@ setTimeout(function(){try{x7perkLoad()}catch(e){}},2600);
 
 /* 19. A warm hello after a few days away */
 setTimeout(function(){try{var td=todayStamp(),k='manna.lastopen.v1',last=localStorage.getItem(k);localStorage.setItem(k,td);if(!last||!S.onboarded)return;var gap=Math.round((Date.parse(td)-Date.parse(last))/864e5);
-  if(gap>=5)toast('It\'s been '+gap+' days. No catching up needed: one meal, one workout or one verse is a great restart.',{title:'Welcome back'})}catch(e){}},2200);
+  if(gap>=5)toast('It\'s been '+gap+' days. No catching up needed: one meal, one workout or one verse is a great restart.',{title:'Welcome back',icon:'👋'})}catch(e){}},2200);
 
 /* 8. Vercel Web Analytics on the live site only, cookie-free, and off when usage counts are switched off in Settings */
 setTimeout(function(){try{if(S.usageOff||ageNo()||!/\.vercel\.app$/i.test(location.hostname)||document.getElementById('x7va'))return;window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};var sc=document.createElement('script');sc.id='x7va';sc.defer=true;sc.src='/_vercel/insights/script.js';document.head.appendChild(sc)}catch(e){}},3000);
@@ -15473,7 +15477,7 @@ function x40onActive(){var o=x40st(),t=todayStamp();if(o.cel===t||!x40active(t))
   if(n>0&&n%7===0&&o.frz<x40frzMax()){o.frz++;}
   var ms=X40MS.filter(function(m){return n>=m&&o.badges.indexOf(m)<0});
   if(ms.length){ms.forEach(function(m){o.badges.push(m)});var m=ms[ms.length-1];
-    setTimeout(function(){toast(m+'-day streak badge earned.'+(m%7===0?' You get a streak freeze too.':''),{kind:'ok',big:true,badge:true})},900)}
+    setTimeout(function(){toast(m+'-day streak badge earned.'+(m%7===0?' You get a streak freeze too.':''),{kind:'ok',icon:'🏅',big:true,badge:true})},900)}
   else if(n>1)setTimeout(function(){toast('Day '+n+' of your streak. Keep it going tomorrow.',{title:'Streak',icon:'🔥',kind:'ok'})},900);
   prefSave()}
 function x40checkin(){var o=x40st();o.days[todayStamp()]=1;x40onActive();prefSave()}
@@ -15651,7 +15655,7 @@ function x40memAdd(ref){ref=String(ref||'').trim();if(!ref)return;var o=x40st();
   if(!WEBB){try{webLoad()}catch(e){}var tries=0;(function wait(){if(WEBB||webLoad.bad||tries++>50){if(WEBB)x40memAdd(ref);else toast('The Bible is still loading. Try again in a moment.',{kind:'warn'});refresh();return}setTimeout(wait,120)})();return}
   var m0=ref.match(/^(.+?)\s+(\d.*)$/);if(m0&&WNAMES[m0[1].toLowerCase()])ref=WNAMES[m0[1].toLowerCase()]+' '+m0[2];
   if(!webLookup(ref)){toast('Couldn\'t find '+ref+'. Try a reference like John 3:16.',{kind:'warn'});return}
-  o.mem.push({ref:ref,lvl:0,next:todayStamp(),at:Date.now()});prefSave();toast(ref+' added to your memory verses.',{title:'Memorize',kind:'ok'})}
+  o.mem.push({ref:ref,lvl:0,next:todayStamp(),at:Date.now()});prefSave();toast(ref+' added to your memory verses.',{title:'Memorize',icon:'🧠',kind:'ok'})}
 function x40memHtml(){var o=x40st(),due=x40memDue(),h='<div class="dh"><h3>Memorize</h3>'+(due.length&&o.mem.length>1?'<button class="seelink" data-act="x40memgo">Practice '+plu(due.length,'verse')+' due</button>':'')+'</div>'
   +(o.mem.length?'':'<p class="muted">Learn a verse by heart. Each one comes back for practice before you forget it.</p>')
   +'<div class="f-add"><label class="vh-only" for="x40m-ref">Verse to memorize</label><input type="text" id="x40m-ref" maxlength="40" placeholder="Philippians 4:13" enterkeyhint="done" autocomplete="off"><button class="btn" data-act="x40memadd">Add</button></div>';
@@ -15671,7 +15675,7 @@ function x40memCheck(){var o=x40st(),m=o.mem[X40.memI],e=$('#x40m-type'),r=$('#x
   var a=norm(qt(webLookup(m.ref)||'')),b=norm(e.value),hit=0,set={};b.forEach(function(w){set[w]=(set[w]||0)+1});a.forEach(function(w){if(set[w]){hit++;set[w]--}});var p=a.length?Math.round(hit/a.length*100):0;
   r.innerHTML='<p class="x40v '+(p>=90?'ok':p>=60?'mid':'bad')+'">'+p+'% of the words.</p><p class="x40mq">'+esc(qt(webLookup(m.ref)||''))+'</p>'}
 function x40memRate(k){var o=x40st(),m=o.mem[X40.memI];if(!m)return;m.lvl=Math.max(0,Math.min(X40IV.length-1,(m.lvl||0)+(k===0?-1:k===2?2:1)));var d=new Date();d.setDate(d.getDate()+(k===0?1:X40IV[m.lvl]));m.next=x40ymd(d);m.seen=Date.now();
-  x40st().days[todayStamp()]=1;prefSave();var due=x40memDue().filter(function(x){return x!==m});if(due.length){X40.memI=o.mem.indexOf(due[0]);X40.memStep=0;x7open(x40memStage())}else{x7shut();toast('Practice done. See you at the next review.',{title:'Memorize',kind:'ok'});x40onActive()}}
+  x40st().days[todayStamp()]=1;prefSave();var due=x40memDue().filter(function(x){return x!==m});if(due.length){X40.memI=o.mem.indexOf(due[0]);X40.memStep=0;x7open(x40memStage())}else{x7shut();toast('Practice done. See you at the next review.',{title:'Memorize',icon:'🧠',kind:'ok'});x40onActive()}}
 
 /* ---------- 13. Explain a verse (Bible help, Pro) ---------- */
 function x40vexp(ref){if(!proNeed('bible'))return;var t=webLookup(ref)||'';x7open('<div class="dh"><h3 id="x7m-t">'+esc(ref)+'</h3><button class="mx" data-act="x7close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><p class="x40mq">'+esc(qt(t))+'</p><p class="muted" id="x40ve-out" role="status">Writing a short explanation…</p>');
@@ -15823,7 +15827,7 @@ function x41card(it){var k=x40key(it),s=X40.soc[k]||{},n=+s.kudos||0,mine=!!s.mi
     +'<h4 class="x41h"><button type="button" class="x41tt" data-act="x41open" data-k="'+esc(k)+'">'+esc(x41title(w))+'</button></h4>'+(w.c?'<p class="x41cap">'+esc(w.c)+'</p>':'');
   var st=x41stats(w);if(st.length)h+='<div class="x41st">'+st.join('')+'</div>';
   if(w.ex&&w.ex.length){h+=x41exHtml(w.ex.slice(0,3),w.u);var xm=Math.max(+w.exn||0,w.ex.length)-3;if(xm>0)h+='<p class="small muted x41exm" style="margin:.15rem 0 0">+'+plu(xm,'more exercise','more exercises')+'</p>'}
-  if(w.pr)h+='<p class="x41pr">'+plu(w.pr,'personal record')+'</p>';
+  if(w.pr)h+='<p class="x41pr"><i class="em" aria-hidden="true">🏆</i>'+plu(w.pr,'personal record')+'</p>';
   h+='<footer class="x41ft">';
   if(X40.socOff){var k0=Object.keys(CHEER)[0];h+='<span class="x41kl">'+(it.me?'Your friends see this in their feed':'')+'</span>'+(it.me?'':'<button type="button" class="x41ib" data-act="frcheer" data-u="'+esc(it.u)+'" data-k="'+k0+'"><span aria-hidden="true">'+CHEER[k0][0]+'</span> Cheer</button>')}
   else h+='<span class="x41kl">'+x41kudosLine(s,it)+'</span><span class="x41btns"><button type="button" class="x41ib'+(mine?' on':'')+'" data-act="x40kudo" data-k="'+esc(k)+'" aria-pressed="'+mine+'" aria-label="'+(it.me?plu(n,'kudos','kudos'):mine?'Take back your kudos':'Give kudos')+'"'+(it.me?' disabled':'')+'>'+X41SVG.kudo+(n?'<span>'+n+'</span>':'')+'</button>'
@@ -15859,7 +15863,7 @@ function x41page(k){var it=x41items(FR&&FR.data,'any').filter(function(x){return
   else h+='<h3 id="x7m-t" class="x41pt">'+esc(x41title(w))+'</h3>'+(w.c?'<p class="x41cap">'+esc(w.c)+'</p>':'')+(it.me?'<div class="row"><button class="btn sm" data-act="x41edit" data-k="1">'+(w.t||w.c?'Edit title and note':'Add a title and note')+'</button></div>':'');
   var st=x41stats(w,true);if(st.length)h+='<div class="x41st x41grid">'+st.join('')+'</div>';
   if(w.ex&&w.ex.length){h+='<h4 class="x41sub">Exercises</h4>'+x41exHtml(w.ex,w.u,true);if(+w.exn>w.ex.length)h+='<p class="small muted" style="margin:.15rem 0 0">And '+plu(w.exn-w.ex.length,'more exercise','more exercises')+'</p>'}
-  if(w.pr)h+='<p class="x41pr">'+plu(w.pr,'personal record')+' in this workout</p>';
+  if(w.pr)h+='<p class="x41pr"><i class="em" aria-hidden="true">🏆</i>'+plu(w.pr,'personal record')+' in this workout</p>';
   if(X40.socOff)return h+'<p class="small muted" style="margin:0">Kudos and comments aren\'t switched on yet.</p>';
   var n=+s.kudos||0,who=s.mine?['You'].concat(by.filter(function(x){return x!=='You'})):by;
   var w4=who.slice(0,4),wl=w4.map(esc),more=n>w4.length?plu(n-w4.length,'other'):'';if(more)wl.push(more);var wj=wl.length>1?wl.slice(0,-1).join(', ')+' and '+wl[wl.length-1]:wl[0];
@@ -19779,6 +19783,18 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.linkbtn,.seelink).hd{border-radius:8px}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):is(.rm,.lite) .hd.hd-on{transition:none}
 @media (prefers-reduced-motion:reduce){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .hd,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .hd.hd-on{transition:none}}
+
+/* ---- the soul of 1.1.70: food pictures on their round plate, and a small picture beside the things that had one ---- */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .fd-pic{width:44px;height:44px;font-size:25px;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--sun,#F5B72E) 34%,transparent),color-mix(in srgb,var(--sun,#F5B72E) 14%,transparent) 72%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sun,#F5B72E) 26%,transparent)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .fd-pic:empty{background:none;box-shadow:none}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .fd-pic.big{width:72px;height:72px;font-size:42px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .msec .msi{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-size:22px;line-height:1;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.em{font-style:normal;font-weight:400;margin-right:.4em}
+.em.t{margin-right:.15em}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mtoast .mt-em{display:block;flex:none;font-size:22px;line-height:1;margin:0 -2px 0 -4px}
+@media (prefers-reduced-motion:no-preference){
+html:not(.rm):not(.lite) .bpop .em{display:inline-block;animation:bstPop .38s cubic-bezier(.2,.8,.2,1)}
+}
 </style>
 <script id="v1170js">
 /* 1.1.70: the section name on phones, beside the menu button */
