@@ -57,8 +57,8 @@ window.fetch('https://raw.githubusercontent.com/themannaapp/themannaapp.github.i
     (async function(){
       for(var vi=0;vi<views.length;vi++){location.hash=views[vi];await wait(700);
         var vw=function(){return D.querySelector('main .view:not([hidden])')||D.body};
-        var tabs=[].filter.call(D.querySelectorAll('#subnav a,main .swdot,main .sctab'),vis).map(sig0);function sig0(e){return e.id?'#'+e.id:e.className.split(' ')[0]+'|'+e.textContent.trim()}
-        var find=function(t){if(t[0]==='#')return D.querySelector(t);var p=t.split('|');return [].filter.call(D.querySelectorAll('.'+p[0]),function(e){return vis(e)&&e.textContent.trim()===p[1]})[0]};
+        var tabs=[].filter.call(D.querySelectorAll('#subnav a,main .swdot,main .sctab'),vis).map(sig0);function sig0(e){return e.id?'#'+e.id:(e.className.split(' ')[0]||'NAV')+'|'+e.textContent.trim()}
+        var find=function(t){if(t[0]==='#')return D.querySelector(t);var p=t.split('|');return [].filter.call(D.querySelectorAll(p[0]==='NAV'?'#subnav a':'.'+p[0]),function(e){return vis(e)&&e.textContent.trim()===p[1]})[0]};
         var seenT={};var queue=[null].concat(tabs);
         for(var ti=0;ti<queue.length&&ti<30;ti++){var t=queue[ti];if(t){if(seenT[t])continue;seenT[t]=1;var te=t[0]==='#'?D.querySelector(t):find(t);if(!te)continue;if(te.tagName==='A'){location.hash=te.getAttribute('href').slice(1)}else te.click();await wait(500)}
           [].filter.call(D.querySelectorAll('#subnav a,main .swdot,main .sctab'),vis).map(sig0).forEach(function(x){if(queue.indexOf(x)<0)queue.push(x)});
