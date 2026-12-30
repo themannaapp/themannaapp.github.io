@@ -19904,7 +19904,7 @@ html:not(#_):not(#_):not(#_)[data-vtheme="veil"]:not(.toon)::before{background:l
 /* ---- the first card starts at the same height on every page with tabs (Settings and Friends sat 4 to 12 lower), and the workout streak too ---- */
 @media (max-width:899px){
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-friends #x40-ftabs:not([hidden]){margin-top:-4px}
-  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-settings #s-sw .swdots:not([hidden]){margin-top:-4px;margin-bottom:12px}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-settings #s-sw .swdots:not([hidden]){margin-top:0;margin-bottom:-12px}
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #w-streak.card{margin-top:0}
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-workouts #w-sug{margin:0 0 12px}
 }
@@ -19930,6 +19930,9 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .px-map{grid-template-rows:repeat(7,auto);grid-auto-columns:minmax(0,1fr)}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .px-map i{width:auto;height:auto;aspect-ratio:1}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .lc path.lc-d{stroke:var(--ink)}
+/* ---- a bigger place to press on Rename ---- */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .modal .renbtn{position:relative}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .modal .renbtn::before{content:"";position:absolute;inset:-6px 0}
 </style>
 <script id="v1170js">
 /* 1.1.70: the section name on phones, beside the menu button */
