@@ -6560,7 +6560,7 @@ html.sp-pro #splash.out .sp-in,html.sp-pro #splash.out .sp-art{visibility:hidden
           <label class="f" for="p-name">Name<input type="text" id="p-name" maxlength="20" autocomplete="off" enterkeyhint="done"></label>
           <label class="f" for="p-units">Weight units<select id="p-units"><option value="kg">Kilograms</option><option value="lb">Pounds</option></select></label>
           <label class="f" for="p-lang">Language<select id="p-lang"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="tl">Tagalog</option><option value="sw">Kiswahili</option><option value="yo">Yorùbá</option><option value="ru">Русский</option><option value="hi">हिन्दी</option><option value="zh">中文</option><option value="ko">한국어</option><option value="ja">日本語</option></select></label>
-          <div class="yb"><b>Use Manna for</b><div class="chips" id="p-focus"></div><p class="small muted">Nothing gets deleted.</p></div>
+          <div class="yb"><b>Use Manna for</b><div class="chips" id="p-focus"></div><p class="small muted">Turning one off deletes nothing.</p></div>
           <div class="yb"><b>Allergies</b><div class="chips" id="m-allergy"></div><p class="small muted" id="m-note"></p></div>
         </div>
         <div class="card yg" id="fv-card">
@@ -7991,7 +7991,7 @@ function gfxApply(v){
 }
 function gfxPaint(){var g=$('#p-gfx');if(!g)return;var v=gfxGet();
   [].forEach.call(g.children,function(b){b.setAttribute('aria-checked',b.dataset.k===v?'true':'false')});
-  var n=$('#p-gfxn');if(n)n.textContent=(v==='auto'?'Auto picked '+{low:'Low',med:'Medium',high:'High'}[gfxNow()]+' for this device. ':'')+GFXD[gfxNow()]+'Only this device.'}
+  var n=$('#p-gfxn');if(n)n.textContent=(v==='auto'?'Auto picked '+{low:'Low',med:'Medium',high:'High'}[gfxNow()]+' for this device. ':'')+GFXD[gfxNow()]+' Only this device.'}
 function wnRender(){
   var c=CHANGES[0],bop=!!$('#wn-card .wnbeta[open]');chgLoad();
   $('#wn-card').innerHTML=mHead('wn-t','What’s new','wnclose')+'<p class="wnh"><b>'+esc(c.t)+'</b><span class="small muted">Version '+esc(c.name||vName(c.v))+'</span></p>'+(c.lead?'<p>'+esc(c.lead)+'</p>':'')+(function(){var li=function(x){return '<li>'+esc(x)+'</li>'},n=c.s.length>9?6:c.s.length;return '<ul class="wnl">'+c.s.slice(0,n).map(li).join('')+'</ul>'+(c.s.length>n?'<details class="ydt"><summary>'+(c.s.length-n)+' more changes</summary><ul class="wnl">'+c.s.slice(n).map(li).join('')+'</ul></details>':'')})()
@@ -10414,7 +10414,7 @@ function renderWorkouts(){
   var h='<div class="fi-dt" data-cat="'+esc(w.cat)+'"><p class="wk-m"><span><i class="cdot"></i>'+esc(CATS[w.cat]||w.cat)+'</span></p><h2>'+esc(w.name)+'</h2><p class="fi-fa">'+fx([w.mins+' min',plu(w.ex.length,'exercise')],1)+(L3?'<em class="wk-l" data-l="'+L3+'">'+esc(w.level)+'</em>':'')+'</p>'+(eqs.length?'<p class="fi-eq"><span class="vh-only">Equipment: </span>'+fx(eqs.map(function(x){return esc(muCap(x))}),1)+'</p>':'')+(fo?'<p>'+esc(w.focus)+'</p>':'')+'</div>';
   var mine='<div class="fi-sec"><button type="button" class="btn" data-act="wedit" data-id="'+w.id+'">'+FI_I.pen+'<span>'+(w.cat==='custom'?'Edit':'Make it my own')+'</span></button><button type="button" class="btn" data-act="wsave" data-id="'+w.id+'" aria-pressed="'+isSaved(w.id)+'">'+(isSaved(w.id)?BOOKMARK_ON+'<span>Saved</span>':BOOKMARK+'<span>Save</span>')+'</button><button type="button" class="btn" data-act="wshare" data-id="'+w.id+'">'+FI_I.share+'<span>Share</span></button></div>';
   if(a&&aw&&a.wid===w.id)h+='<div class="fi-go"><a class="btn primary" href="#session">Resume workout</a></div>';
-  else if(a&&aw)h+='<p class="muted">'+esc(aw.name)+'is still running. Finish it first.</p><div class="fi-go"><a class="btn primary" href="#session">Go to it</a></div>';
+  else if(a&&aw)h+='<p class="muted">'+esc(aw.name)+' is still running. Finish it first.</p><div class="fi-go"><a class="btn primary" href="#session">Go to it</a></div>';
   else h+='<div class="fi-go"><button class="btn primary" data-act="wstart" data-id="'+w.id+'">Start workout</button></div>';
   h+=mine;
   if(S.area!=='none')h+='<p class="small muted">Checked against your '+AREAS.filter(function(x){return x[0]===S.area})[0][1].toLowerCase()+' (stage '+st+': '+STAGES[st][0]+').</p>';
