@@ -6669,7 +6669,7 @@ html.sp-pro #splash.out .sp-in,html.sp-pro #splash.out .sp-art{visibility:hidden
           <h3>Privacy</h3>
           <p class="small muted yn">Saved on this device, and in your account if you sign in. AI only sends something after you allow it.</p>
           <label class="check" for="p-aiok"><input type="checkbox" id="p-aiok"><span>Allow AI features<small>Sends what you type, say or snap to Google's Gemini, or Anthropic's Claude as a backup</small></span></label>
-          <label class="check" for="p-usage"><input type="checkbox" id="p-usage"><span>Send anonymous usage counts<small>Page counts only, nothing about you</small></span></label>
+          <label class="check" for="p-usage"><input type="checkbox" id="p-usage"><span>Send anonymous usage counts<small>Anonymous page counts, nothing about you</small></span></label>
           <button type="button" class="yr" data-act="landopen" data-k="ld-privacy"><span>Privacy summary</span></button>
           <a class="yr" href="privacy.html" target="_blank" rel="noopener"><span>Privacy policy</span></a>
           <details class="ydt"><summary>See my data as text</summary><div class="yb"><pre class="json" id="p-json" tabindex="0" aria-label="Your data as JSON"></pre><div class="row"><button class="btn sm" data-act="copy">Copy my data</button></div></div></details>
@@ -8370,7 +8370,7 @@ function renderSleep(){
   var avg=function(a){return a.reduce(function(x,y){return x+y},0)/a.length};
   var pct=Math.round((avg(short)/avg(long)-1)*100);
   var bars='<div class="sbars">'+SLEEPW.map(function(h,i){var d=new Date();d.setDate(d.getDate()-(6-i));return '<div><span>'+h.toFixed(1)+'</span><i class="'+(h<6.5?'short':'')+'" style="height:'+(h/10*100)+'%"></i><span>'+d.toLocaleDateString('en-US',{weekday:'short'})+'</span></div>'}).join('')+'</div>';
-  $('#s-week').innerHTML='<h3>Last 7 nights</h3>'+bars+'<p class="note warn" style="margin-top:.8rem">On the '+plu(short.length,'night')+' under 6.5 hours (amber), the next day\'s intake ran about '+pct+' percent higher. Normal when you\'re tired, so no flag.</p>';
+  $('#s-week').innerHTML='<h3>Last 7 nights</h3>'+bars+'<p class="note warn" style="margin-top:.8rem">On the '+plu(short.length,'night')+' under 6.5 hours (amber), the next day\'s intake ran about '+pct+' percent higher. Common when you\'re tired, so no flag.</p>';
 }
 function renderMedical(){
   chipGroup('m-allergy',ALLERGENS.map(function(c){return {k:c[0],label:c[1],on:S.allergy[c[0]]}}),'allergy');
@@ -8389,7 +8389,7 @@ function renderSafe(){
   if(wc.sig.length){
     h='<div class="note warn stack"><b>A gentle check-in</b><ul class="list">'+wc.sig.map(function(x){return '<li><div>'+esc(x)+'</div></li>'}).join('')+'</ul><p>This is not a diagnosis. If food or exercise feels stressful, talking to someone can help. The <a href="https://www.allianceforeatingdisorders.com" target="_blank" rel="noopener">National Alliance for Eating Disorders</a> runs a helpline and finds specialist care.</p><div class="row"><button class="btn sm" data-act="hidenums">Hide calorie numbers</button><button class="btn sm" data-act="maint">Pause my weight goal</button></div></div>';
   } else {
-    h='<div class="note ok">All good this week.</div>';
+    h='<div class="note ok">No concerning pattern this week.</div>';
   }
   $('#sg-out').innerHTML=h;
   var gm=S.goalMsg;$('#sg-msg').innerHTML=gm?'<div class="note '+gm[0]+'">'+esc(gm[1])+'</div>':'<p class="small muted">Goals can\'t go below the minimum. A clinician can set a different floor.</p>';
@@ -9237,7 +9237,7 @@ function groupsHtml(){var h='<div class="card stack" id="fr-groups"><h3>Groups</
     else if(tab==='devo')h+=grDevoHtml(g,gx,c);
     else if(tab==='pray')h+=grPrayHtml(g,gx,c);
     h+='<div class="fra">'+(c&&c.a==='leave'?'<span>Leave '+esc(g.name)+'?</span><button class="btn sm is-del" data-act="grleave" data-g="'+g.id+'" aria-label="Yes, leave '+esc(g.name)+'">Yes, leave</button><button class="btn sm" data-act="grno">No</button>':(g.mine?'<button class="seelink" data-act="grcode" data-g="'+g.id+'">New invite code</button>':'')+'<button class="seelink" data-act="grask" data-a="leave" data-g="'+g.id+'">Leave group</button>')+'</div></section>'});
-  h+='<p class="muted">'+(gs.length?'':'Up to 12 people. ')+'They see workouts and streak if you share. Never meals or weight.</p>'
+  h+='<p class="muted">'+(gs.length?'':'Up to 12 people. ')+'They see workouts and streak if you share. Meals and weight stay private.</p>'
     +'<label for="gr-name"><b>Start a group</b></label><div class="f-add"><input type="text" id="gr-name" maxlength="40" placeholder="Morning crew" autocomplete="off" enterkeyhint="go"><button class="btn'+(gs.length?'':' primary')+'" data-act="grnew"'+(GR.busy?' disabled':'')+'>Start</button></div>'
     +'<label for="gr-join"><b>Join with a code</b></label><div class="f-add"><input type="text" id="gr-join" maxlength="6" placeholder="6 letters" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go"><button class="btn" data-act="grjoin"'+(GR.busy?' disabled':'')+'>Join</button></div>';
   if(GR.msg)h+='<div class="note '+(GR.ok?'ok':'warn')+'">'+esc(GR.msg)+'</div>';
@@ -12839,7 +12839,7 @@ function ageTyped(v,ok){if(!(v>=3&&v<13)||ageNo()){ok();return}
 /* ---- 1.1.74: ask once before anything is sent to AI, and say who gets it ---- */
 function aiAsk(){if(S.aiOk)return Promise.resolve(true);if(AIASK.p)return AIASK.p;
   AIASK.p=new Promise(function(ok){AIASK.done=function(v){AIASK.p=null;AIASK.done=null;ok(v)}});
-  agOpen('<h3 id="ag-t" tabindex="-1">Let Manna use AI?</h3><p>To get an answer, AI features send this to Google\'s Gemini, or to Anthropic\'s Claude as a backup:</p><ul class="aglist"><li>What you type, say or photograph</li><li>The words on screen, if you use another language</li><li>Your age, sex, height, weight, goals, food and workouts, when the answer needs them</li></ul><p><b>Never your email address.</b></p><p class="small muted">Turn it off any time in Settings › Data. <a href="privacy.html#ai" target="_blank" rel="noopener">Privacy policy</a></p>'
+  agOpen('<h3 id="ag-t" tabindex="-1">Let Manna use AI?</h3><p>To get an answer, AI features send this to Google\'s Gemini, or to Anthropic\'s Claude as a backup:</p><ul class="aglist"><li>What you type, say or photograph</li><li>The words on screen, if you use another language</li><li>Your age, sex, height, weight, goals, food and workouts, when the answer needs them</li></ul><p><b>Your email address isn\'t sent.</b></p><p class="small muted">Turn it off any time in Settings › Data. <a href="privacy.html#ai" target="_blank" rel="noopener">Privacy policy</a></p>'
     +'<div class="mbtns"><button type="button" class="btn primary" data-act="aiyes">Allow AI</button><button type="button" class="btn" data-act="agshut">Not now</button></div>');
   return AIASK.p}
 function noRes(code){return {ok:false,status:403,json:function(){return Promise.resolve({ok:false,code:code})}}}
@@ -15069,7 +15069,7 @@ function x7shrink(file){return new Promise(function(ok,no){var im=new Image(),u=
 function x7photoHtml(){var h='<div class="row spread"><h3>Progress photos</h3></div>';
   if(X7.photos===false)return h+'<p class="small muted" style="margin:0">No photos in this browser. Try Safari or Chrome.</p>';
   if(X7.photos===null)return h+skel('Loading your photos…',2);
-  var P=X7.photos;h+='<p class="muted">Only on this device. Never uploaded, synced, shared or exported.</p>';
+  var P=X7.photos;h+='<p class="muted">Photos stay on this device. Never uploaded, synced or shared, and not in your data export.</p>';
   if(P.length>8)h+='<p class="small muted" style="margin:0">Your latest 8 of '+P.length+' photos. Compare to see the rest.</p>';if(P.length)h+='<div class="x7ph">'+P.slice(-8).reverse().map(function(p){return '<button type="button" class="x7th" data-act="x7phview" data-id="'+esc(p.id)+'" aria-label="Photo from '+esc(x7date(p.d))+'"><img src="'+X7.urls[p.id]+'" alt=""><span>'+esc(x7date(p.d))+'</span></button>'}).join('')+'</div>';
   return h+'<div class="row"><label class="btn sm'+(X7.phBusy?' x7busy" aria-disabled="true':'')+'" for="x7-phin" tabindex="0" role="button">'+(X7.phBusy?'Saving…':'Add a photo')+'</label><input type="file" id="x7-phin" accept="image/*" hidden>'+(P.length>1?'<button class="btn sm" data-act="x7cmp">Compare side by side</button>':'')+'</div>'}
 function x7cmpHtml(){var P=X7.photos||[];if(P.length<2)return '';var c=X7.cmp||(X7.cmp=[P[0].id,P[P.length-1].id]);
