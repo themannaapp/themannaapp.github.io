@@ -10987,18 +10987,18 @@ function turnPut(){
     if(m.box){if(Math.abs(m.box.scrollTop-t)>1)m.box.scrollTop=Math.max(0,t)}else if(Math.abs(window.scrollY-t)>1)window.scrollTo({top:Math.max(0,t),behavior:'instant'})}catch(e){}});
   /* the box you are typing in stays on screen */
   var ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.nodeName)&&!/^(checkbox|radio|range)$/.test(ae.type)){try{var q=ae.getBoundingClientRect(),vh=window.visualViewport?visualViewport.height:innerHeight;if(q.height&&(q.bottom>vh-8||q.top<8))ae.scrollIntoView({block:'center',behavior:'instant'})}catch(e){}}}
-(function(){var own=0,t=0,user=1;
-  function loop(){TURN.raf=0;if(own||Date.now()>TURN.until){TURN.until=0;return}turnPut();TURN.raf=requestAnimationFrame(loop)}
+(function(){var own=0,t=0,user=1,last=0;
+  function loop(){TURN.raf=0;if(own||Date.now()>TURN.until){TURN.until=0;last=Date.now();return}turnPut();TURN.raf=requestAnimationFrame(loop)}
   function turn(){var n=turnW(),d=Math.abs(n-TURN.w);TURN.w=n;if(d<=40)return;own=0;TURN.until=Date.now()+1100;if(!TURN.raf)TURN.raf=requestAnimationFrame(loop)}
   window.addEventListener('resize',turn,{passive:true,capture:true});
   window.addEventListener('orientationchange',function(){turn();setTimeout(turn,60);setTimeout(turn,300)},{passive:true});
   /* A touch or a key takes over straight away */
   ['touchstart','pointerdown','wheel','keydown'].forEach(function(n){document.addEventListener(n,function(){if(TURN.until){own=1;TURN.until=0}},{passive:true,capture:true})});
   /* What is on screen is noted when you stop scrolling or tap something. After a turn the note stays as it was
-     until you move again, so turning back lands on the same line. */
+     until the page moves again, so turning back lands on the same line. */
   function soon(ms){clearTimeout(t);t=setTimeout(function(){if(user&&!turning()){turnNote();user=0}},ms)}
   ['touchmove','wheel','keydown','click','pointerdown'].forEach(function(n){document.addEventListener(n,function(){user=1;soon(420)},{passive:true,capture:true})});
-  document.addEventListener('scroll',function(e){if(turning())return;var h=e.target;if(h&&h.id==='fxh'&&h.clientWidth)TURN.pane=h.scrollLeft>(h.scrollWidth-h.clientWidth)/2?1:0;soon(180)},{passive:true,capture:true});
+  document.addEventListener('scroll',function(e){if(turning())return;var h=e.target;if(h&&h.id==='fxh'&&h.clientWidth)TURN.pane=h.scrollLeft>(h.scrollWidth-h.clientWidth)/2?1:0;if(Date.now()-last>500)user=1;soon(180)},{passive:true,capture:true});
   window.addEventListener('hashchange',function(){user=1;TURN.a=[];soon(700)});soon(1500)})();
 /* Make the workout screen fit the phone exactly, so you never scroll the page to line it up */
 function fxFit(){if(window.visualViewport&&visualViewport.scale>1.01)return;var f=$('#wfeed'),de=document.documentElement;if(!f||!document.body.classList.contains('fitmode')){de.style.removeProperty('--wfh');return}
