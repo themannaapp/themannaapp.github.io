@@ -3,7 +3,7 @@
 <script>
 var API=/\.github\.io$/i.test(location.hostname)?'https://themannaapp.vercel.app':'';
 /* Style and font before first paint, so the page doesn't flash */try{var pp0=JSON.parse(localStorage.getItem('manna.prefs.v1')||'{}')||{},st0=false;if(st0)document.documentElement.classList.add('toon');document.documentElement.classList.add('fclassic')}catch(e){}try{var sa0=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);if(location.hash==='#welcome'||(!pp0.onboarded&&!sa0&&!localStorage.getItem('manna.landed')))document.documentElement.classList.add('landing')}catch(e){}
-/* Email sign-in links */try{var hh=location.hash||'';if(/(^#|&)(access_token|error_description)=/.test(hh)){var q={};hh.slice(1).split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0)q[decodeURIComponent(kv.slice(0,i))]=decodeURIComponent(kv.slice(i+1).replace(/\+/g,' '))});localStorage.setItem('manna.auth.pending',JSON.stringify({access_token:q.access_token,refresh_token:q.refresh_token,expires_in:q.expires_in,type:q.type,error:q.error_description}));history.replaceState(null,'',location.pathname+location.search+'#settings')}}catch(e){}/* Apply the last-used theme before first paint so the default red never flashes */var de=document.documentElement;var dk0=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'ink':'paper';de.setAttribute('data-vtheme',dk0);try{var mt=JSON.parse(localStorage.getItem('manna.theme.v1')||'null');if(mt&&/^[a-z]+$/.test(mt.id)){if(mt.id==='linen'||mt.id==='plain')mt.id=dk0;de.setAttribute('data-vtheme',mt.id);var fsx=(window.matchMedia?matchMedia('(max-width:899px)').matches:innerWidth<=899)?mt.fsP:mt.fsD;if(fsx||mt.fs)de.style.fontSize=(fsx||mt.fs)+'px';if(mt.hc)de.classList.add('hc');if(mt.rm)de.classList.add('rm');if(mt.ng)de.classList.add('noglass')}}catch(e){}/* 1.1.29: hide the plain opening until the theme's own one is ready, so it never flashes */try{if(localStorage.getItem('manna.pro.v1')==='1'&&localStorage.getItem('manna.auth.v1'))de.classList.add('sp-pro');else de.classList.add('sp-wait')}catch(e){}try{if(!localStorage.getItem('manna.lite.v2')){localStorage.removeItem('manna.lite.v1');localStorage.setItem('manna.lite.v2','1')}var nv=navigator,lvs=localStorage.getItem('manna.lite.v1')||'',gfx=localStorage.getItem('manna.gfx.v1')||'auto',slowHint=!!((nv.connection&&nv.connection.saveData)||(nv.deviceMemory&&nv.deviceMemory<=2)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=2)||(window.matchMedia&&matchMedia('(prefers-reduced-transparency: reduce)').matches)),midHint=!!((nv.deviceMemory&&nv.deviceMemory<=4)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=4)),lite=gfx==='low'||(gfx==='auto'&&(lvs==='1'||(lvs.indexOf('0')!==0&&slowHint)));if(lite)de.classList.add('lite');else if(gfx==='med'||(gfx==='auto'&&lvs.indexOf('0')!==0&&midHint))de.classList.add('gfx-med')}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Manna</title><meta name="description" content="Manna is a free food, calorie and workout tracker with personalized targets and a daily Bible verse."><link rel="canonical" href="https://themannaapp.vercel.app/">
+/* Email sign-in links */try{var hh=location.hash||'';if(/(^#|&)(access_token|error_description)=/.test(hh)){var q={};hh.slice(1).split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0)q[decodeURIComponent(kv.slice(0,i))]=decodeURIComponent(kv.slice(i+1).replace(/\+/g,' '))});localStorage.setItem('manna.auth.pending',JSON.stringify({access_token:q.access_token,refresh_token:q.refresh_token,expires_in:q.expires_in,type:q.type,error:q.error_description}));history.replaceState(null,'',location.pathname+location.search+'#settings')}}catch(e){}/* Apply the last-used theme before first paint so the default red never flashes */var de=document.documentElement;var dk0=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'ink':'paper';de.setAttribute('data-vtheme',dk0);try{var mt=JSON.parse(localStorage.getItem('manna.theme.v1')||'null');if(mt&&/^[a-z]+$/.test(mt.id)){if(mt.id==='linen'||mt.id==='plain')mt.id=dk0;de.setAttribute('data-vtheme',mt.id);var fsx=(window.matchMedia?matchMedia('(max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px)').matches:innerWidth<=899)?mt.fsP:mt.fsD;if(fsx||mt.fs)de.style.fontSize=(fsx||mt.fs)+'px';if(mt.hc)de.classList.add('hc');if(mt.rm)de.classList.add('rm');if(mt.ng)de.classList.add('noglass')}}catch(e){}/* 1.1.29: hide the plain opening until the theme's own one is ready, so it never flashes */try{if(localStorage.getItem('manna.pro.v1')==='1'&&localStorage.getItem('manna.auth.v1'))de.classList.add('sp-pro');else de.classList.add('sp-wait')}catch(e){}try{if(!localStorage.getItem('manna.lite.v2')){localStorage.removeItem('manna.lite.v1');localStorage.setItem('manna.lite.v2','1')}var nv=navigator,lvs=localStorage.getItem('manna.lite.v1')||'',gfx=localStorage.getItem('manna.gfx.v1')||'auto',slowHint=!!((nv.connection&&nv.connection.saveData)||(nv.deviceMemory&&nv.deviceMemory<=2)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=2)||(window.matchMedia&&matchMedia('(prefers-reduced-transparency: reduce)').matches)),midHint=!!((nv.deviceMemory&&nv.deviceMemory<=4)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=4)),lite=gfx==='low'||(gfx==='auto'&&(lvs==='1'||(lvs.indexOf('0')!==0&&slowHint)));if(lite)de.classList.add('lite');else if(gfx==='med'||(gfx==='auto'&&lvs.indexOf('0')!==0&&midHint))de.classList.add('gfx-med')}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Manna</title><meta name="description" content="Manna is a free food, calorie and workout tracker with personalized targets and a daily Bible verse."><link rel="canonical" href="https://themannaapp.vercel.app/">
 <link rel="manifest" href="manifest.webmanifest?v=308">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -74,13 +74,13 @@ main .seg,.modal .seg{display:flex;gap:4px;padding:4px;background:var(--fill);bo
 :is(main,.modal) .seg :is([aria-checked=true],[aria-pressed=true],[aria-selected=true],.on){background:var(--bg);color:var(--ink)}
 
 /* ---- app frame ---- */
-@media (max-width:899px){
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){
   .shell{padding:0;gap:0}
   main{max-width:none;margin:0;padding:calc(env(safe-area-inset-top,0px) + 8px) var(--gut) calc(env(safe-area-inset-bottom,0px) + 96px)}
 }
 .modal .mcard{background:var(--bg);border:0;border-radius:var(--r-l);padding:var(--s6) var(--gut)}
 .modal .mback{background:rgba(20,14,8,.5)}
-@media (max-width:899px){.modal .mcard{border-radius:var(--r-l) var(--r-l) 0 0;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 24px)}}
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){.modal .mcard{border-radius:var(--r-l) var(--r-l) 0 0;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 24px)}}
 .mtoast{background:var(--ink);color:var(--bg);border:0;border-radius:var(--r-m)}.mtoast *{color:inherit}.mtoast .mt-bar{display:none}.mtoast .mt-act{min-height:44px;padding:0 var(--s4);border-radius:var(--r-m);background:var(--go);color:var(--go-ink);font:600 var(--t14)/1 var(--f-body)}.mtoast .mt-ic{display:none}
 
 /* ---- Home ---- */
@@ -151,10 +151,10 @@ main .seg,.modal .seg{display:flex;gap:4px;padding:4px;background:var(--fill);bo
 .prolock{display:flex;align-items:center;gap:var(--s3);width:100%;min-height:56px;padding:var(--s3) var(--s4);border:0;border-radius:var(--r-m);background:var(--fill);color:var(--ink);text-align:left}
 /* pages that are not Home */
 main .vh{margin:0 0 var(--s2)}
-@media (max-width:899px){.view:not(#v-today)>.card:first-of-type{border-top:0}}
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){.view:not(#v-today)>.card:first-of-type{border-top:0}}
 
 /* ---- desktop ---- */
-@media (min-width:900px){
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){
   main{padding:0 0 64px}
   #nav a{border-radius:12px;min-height:44px;font:500 var(--t16)/1 var(--f-body)}#nav a[aria-current=page]{background:var(--go);color:var(--go-ink);font-weight:600}
   .clockbar{position:static;background:none;border:0;padding:0;margin:0 0 var(--s4);color:var(--muted)}
@@ -192,7 +192,7 @@ html[data-vtheme=fitness]:root{--sky0:#10301C;--sky1:#0F4A26;--sky-ink:#fff}html
 html{scroll-padding-bottom:96px}
 html:not([data-vtheme=paper],[data-vtheme=ink],[data-vtheme=veil],[data-vtheme=fitness]) .hero .btn.primary{--go:var(--sky-ink);--go-ink:var(--sky1);background:var(--go);color:var(--go-ink)}
 .tgc .tgc-w{background:none;padding:0;border:0}
-@media (min-width:900px){#v-friends .fr-scene{margin-inline:0;border-radius:var(--r-l)}}
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){#v-friends .fr-scene{margin-inline:0;border-radius:var(--r-l)}}
 /* ---- after the review ---- */
 /* one entrance per pop-up: the sheet moves, its rows do not */
 .modal .mcard>*,.modal .mcard::after,#wn .wnl li{animation:none}
@@ -218,19 +218,19 @@ html.is-pro #v-today .mh-word{font-size:0}#v-today .mh-word .mh-pro,#v-today .mh
 @media (max-width:360px){#t-week .wk2-dn{width:32px;height:32px}}
 .modal .mx{flex:none;display:grid;place-items:center;width:44px;height:44px;margin:-8px -10px -8px auto;padding:0;border:0;border-radius:12px;background:none;color:var(--ink);cursor:pointer}.modal .mx svg{width:22px;height:22px}
 /* messages sit at the bottom, clear of titles and tabs; at the top when the bottom is busy */
-@media (max-width:899px){body:not(.modal-open,.fitmode) .toasts{top:auto;bottom:var(--foot)}html.kb body .toasts{top:calc(env(safe-area-inset-top,0px) + 10px);bottom:auto}}
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){body:not(.modal-open,.fitmode) .toasts{top:auto;bottom:var(--foot)}html.kb body .toasts{top:calc(env(safe-area-inset-top,0px) + 10px);bottom:auto}}
 .mt-badge{display:flex;align-items:center;gap:var(--s3)}.mt-badge::before{content:"";flex:none;width:36px;height:36px;background:var(--s-flame) center/contain no-repeat}
 :is(main,.modal,.sheet) textarea:not(#_){padding-top:var(--s3);padding-bottom:var(--s3);line-height:1.4}
 :is(main,.modal,.sheet) select:not(#_){appearance:none;padding-right:40px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(-45deg,transparent 50%,currentColor 50%);background-size:6px 6px;background-position:right 21px center,right 15px center;background-repeat:no-repeat}
 .brand :is(b,.logo){font-style:normal;transform:none}
 .x40pl li>span:first-child{display:inline-block;width:1.2em}
-@media (min-width:900px){
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){
   .appfoot{display:none}
   #subnav.subnav[data-t]:not([data-t=""],[data-t=Faith]){flex-wrap:wrap;row-gap:var(--s2)}
   #subnav.subnav[data-t]:not([data-t=""],[data-t=Faith])::before{content:attr(data-t);flex:0 0 100%;font:600 var(--t28)/1.15 var(--f-display);color:var(--ink)}
   :is(#v-workouts,#v-schedule,#v-history,#v-stats)>.vh:not(#_){position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 }
-@media (max-width:899px){:is(#v-settings,#v-themes)>.vh:not(#_){margin-top:-8px}:is(#v-settings,#v-themes)>.vh h2{line-height:44px}}
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){:is(#v-settings,#v-themes)>.vh:not(#_){margin-top:-8px}:is(#v-settings,#v-themes)>.vh h2{line-height:44px}}
 html.is-pro #v-today .mh-word .mh-pro{font-style:normal}#v-today .mh-word .mh-pro *{font-style:normal;transform:none}#v-today .mh-pro svg path{fill:currentColor}
 #t-streak :is(button,a):not(#_){background:var(--fill);color:var(--ink);border:0;border-radius:var(--r-m)}
 </style>
@@ -238,8 +238,8 @@ html.is-pro #v-today .mh-word .mh-pro{font-style:normal}#v-today .mh-word .mh-pr
 /* Fuel: Eat, Drink, Diary, Recipes, foods and every food pop-up.
    The one bright thing: the Log button on Eat, the glass on Drink. Everything else is a list. */
 body:has(:is(#v-eat,#v-drink,#v-meals,#v-foods):not([hidden])) #subnav{position:relative;top:0}
-@media (min-width:900px){#subnav.subnav{justify-content:flex-start;gap:var(--s6)}}
-@media (max-width:899px){
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){#subnav.subnav{justify-content:flex-start;gap:var(--s6)}}
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){
   body:has(:is(#v-eat,#v-drink,#v-meals,#v-foods):not([hidden])){
     & #subnav{margin-top:48px}
     & #pgname{font:600 var(--t28)/44px var(--f-display);top:calc(env(safe-area-inset-top,0px) + 8px)}
@@ -417,7 +417,7 @@ main :is(#e-qadd,#r-saved)>h3:not(#_){margin-bottom:var(--s1)}main :is(#t-target
 .bccard .bcframe{position:absolute;inset:28% 14%;border:3px solid var(--go);border-radius:12px;box-shadow:none;background:none}.bccard .bcframe i{display:none}
 
 /* ---- desktop: log on the left, the day's numbers on the right ---- */
-@media (min-width:900px){
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){
   #v-eat:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:56px;align-items:start}#v-eat>#e-quick{grid-area:1/1}#v-eat>#e-today{grid-area:2/1}#v-eat>#e-qadd{grid-area:3/1}#v-eat>#t-targets{grid-area:1/2}#v-eat>#e-more{grid-area:2/2/4/3}
   #v-eat>.card{padding:var(--s6) 0}#v-eat>#t-targets{border-top:0}
   #v-meals:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px;align-items:start}
@@ -432,7 +432,7 @@ section.view:is(#v-eat,#v-foods)>:is(#e-quick,#r-build){padding-top:0}
 section.view>:is(#e-quick,#r-build)>h3{position:relative;display:block;max-width:none;font-size:var(--t28);line-height:1.15;box-sizing:border-box;min-height:132px;margin:0 calc(var(--gut)*-1) var(--s5);padding:var(--s5) 136px 56px var(--gut);overflow:hidden;background:var(--sky0);color:var(--sky-ink);text-wrap:balance;overflow-wrap:break-word}
 section.view>:is(#e-quick,#r-build)>h3::before{content:"";display:block;position:absolute;inset:auto 0 0;width:auto;height:64px;margin:0;background:var(--s-scene) 50% 100%/max(100%,480px) auto no-repeat}
 section.view>:is(#e-quick,#r-build)>h3::after{content:"";display:block;position:absolute;right:var(--gut);bottom:8px;width:100px;height:100px;margin:0;background:var(--s-cook) center/contain no-repeat}
-@media (min-width:900px){#subnav.subnav{max-width:none;width:auto}section.view>:is(#e-quick,#r-build)>h3{margin:var(--s6) 0 var(--s5);padding-left:var(--s6);border-radius:var(--r-l)}}
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){#subnav.subnav{max-width:none;width:auto}section.view>:is(#e-quick,#r-build)>h3{margin:var(--s6) 0 var(--s5);padding-left:var(--s6);border-radius:var(--r-l)}}
 </style>
 <!-- end ui-fuel -->
 
@@ -440,7 +440,7 @@ section.view>:is(#e-quick,#r-build)>h3::after{content:"";display:block;position:
 /* Fitness: Workouts, Schedule, History, Stats, the live workout.
    One bright panel at the top of Workouts, then plain rows. fi- names are only used here. */
 main:has(>:is(#v-workouts,#v-schedule,#v-history,#v-stats):not([hidden]))>#subnav{top:0}
-@media (max-width:899px){
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){
   main:has(>:is(#v-workouts,#v-schedule,#v-history,#v-stats):not([hidden]))>#subnav{margin-top:48px}
   body:has(:is(#v-workouts,#v-schedule,#v-history,#v-stats):not([hidden])) .pgname:not(#_){font:600 var(--t28)/44px var(--f-display);top:calc(env(safe-area-inset-top,0px) + 8px)}
 }
@@ -483,7 +483,7 @@ main:has(>:is(#v-workouts,#v-schedule,#v-history,#v-stats):not([hidden]))>#subna
 #v-workouts .fi-due h3{margin:var(--s1) 0 0;font:600 clamp(var(--t22),7vw,2rem)/1.1 var(--f-display);color:inherit;text-wrap:balance;max-width:18ch;overflow-wrap:anywhere}
 .fi-due .fi-df{margin-top:var(--s2);font-size:var(--t16);line-height:1.45;max-width:34ch}
 .fi-da{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2);margin-top:var(--s6);padding-right:136px}
-@media (max-width:899px){.fi-da{padding-right:0}}
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){.fi-da{padding-right:0}}
 main .fi-da .btn{min-width:148px;min-height:56px;font-size:var(--t18)}
 main .fi-da .btn:not(.primary){background:var(--bg)}
 .fi-dl{display:flex;flex-wrap:wrap;gap:0 var(--s5)}
@@ -568,7 +568,7 @@ main .fi-go .btn{min-height:56px;min-width:104px}main .fi-go .primary{flex:1;max
 main #w-edit [aria-invalid=true]{border-color:var(--crit)}
 .fi-pb{position:sticky;z-index:5;bottom:0;display:flex;gap:var(--s2);padding:var(--s3) 0;background:var(--bg);border-top:1px solid var(--hair)}
 .fi-pb .btn{flex:1}main .fi-pb .primary{flex:2}
-@media (max-width:899px){.fi-pb{bottom:calc(env(safe-area-inset-bottom,0px) + 60px)}}
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){.fi-pb{bottom:calc(env(safe-area-inset-bottom,0px) + 60px)}}
 
 /* Schedule */
 #v-schedule #sh-plans{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s5) 0 0;padding:0}#v-schedule #sh-plans:is([hidden],:empty){display:none}
@@ -708,7 +708,7 @@ main .fi-rest .btn:not(.primary){background:var(--bg);color:var(--ink)}
 }
 /* before and after */
 .fi-prep{max-width:640px;padding-top:var(--s2);display:grid;gap:var(--s4)}.fi-prep>.btn{justify-self:start}
-@media (max-width:899px){.fi-prep h2{padding-right:140px}}
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){.fi-prep h2{padding-right:140px}}
 .fi-prep ul{list-style:none;margin:0;padding:0}.fi-prep li{padding:var(--s4) 0;border-top:1px solid var(--hair)}.fi-prep li:first-child{border-top:0}
 .fi-pn b{font:600 var(--t18)/1.3 var(--f-body)}.fi-pn>span{display:block;color:var(--muted);font-size:var(--t14)}
 .fi-pf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2);margin-top:var(--s3)}
@@ -730,7 +730,7 @@ main .fi-rest .btn:not(.primary){background:var(--bg);color:var(--ink)}
 #dpk .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(var(--gut)*-1)}#dpk .chip{flex:none}
 #cmp .cmpt{border-collapse:collapse;width:100%;font-size:var(--t14);font-variant-numeric:tabular-nums}#cmp .cmpt :is(th,td){padding:var(--s3) var(--s3) var(--s3) 0;border:0;border-top:1px solid var(--hair);text-align:left;background:none;color:var(--ink)}#cmp .cmpt thead th{border-top:0;color:var(--muted);font-weight:500}#cmp .cmpt td{white-space:nowrap}#cmp .cmpt .up{font-weight:600}#cmp .cmpt .up::after{content:" \2191"}#cmp .cmpt .cmpsec th{padding-top:var(--s5);font-weight:600;color:var(--ink)}
 
-@media (min-width:900px){
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){
   .fi-due{padding:var(--s8)}.fi-due .fi-lift{right:40px;bottom:24px;width:180px;height:180px}#v-workouts .fi-due h3{font-size:2.5rem}
   .fi-da{flex-direction:row;align-items:center;gap:var(--s5);padding-right:220px}
   #v-workouts .swdots{max-width:440px}
@@ -764,7 +764,7 @@ body:has(.fi-pb) #totop{display:none}
 #v-stats table tr{background:none}#v-stats table :is(th,td){padding:var(--s3) 0 var(--s3) var(--s3);border:0;border-top:1px solid var(--hair);background:none;font-size:var(--t14);color:var(--ink)}#v-stats table :is(th,td):first-child{padding-left:0}#v-stats table thead th{border-top:0;color:var(--muted);font-weight:500}
 #v-workouts .swtrack{position:relative}
 .fi-stk p,.fi-stk b{color:var(--ink)}
-@media (min-width:900px){:is(#v-workouts,#v-schedule,#v-history,#v-stats) .vh{padding-top:var(--s5)}#v-stats>.card:not(#st-train){column-span:none;width:auto;max-width:none}#v-workouts [data-name=Saved]>.card>h3:first-child{line-height:44px;margin:0}}
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){:is(#v-workouts,#v-schedule,#v-history,#v-stats) .vh{padding-top:var(--s5)}#v-stats>.card:not(#st-train){column-span:none;width:auto;max-width:none}#v-workouts [data-name=Saved]>.card>h3:first-child{line-height:44px;margin:0}}
 .fi-st{flex:none}
 #v-stats .v39tab{border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}#v-stats .v39tr{background:none;padding:var(--s3) 0;border:0;border-top:1px solid var(--hair);font-size:var(--t14)}#v-stats .v39th{border-top:0;color:var(--muted)}
 #w-ai .seg button{padding:0 4px;min-width:0}#w-ai .aimseg,#w-ai .seg{width:100%;box-sizing:border-box;flex-wrap:nowrap}
@@ -777,7 +777,7 @@ main #h-list .hedit textarea{min-height:88px;height:auto;padding:var(--s3) var(-
 .fi-fnote textarea{height:auto;min-height:104px;box-sizing:border-box}
 .fi-ch.thin .fi-cols>div:first-child span{left:0}
 #h-list .hedit>.row .btn{padding:0 var(--s2);white-space:nowrap}
-@media (min-width:900px){#v-stats>.vh{column-span:all}}
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){#v-stats>.vh{column-span:all}}
 :is(#v-workouts,#v-schedule,#v-history,#v-session) textarea{min-height:104px;padding:var(--s3) var(--s4)}
 :is(#v-workouts,#v-history,#v-stats) .card>p+.row{margin-top:var(--s4)}
 #v-history .hempty{text-align:left;border-top:0;align-items:flex-start}#v-history .hempty .row{justify-content:flex-start}
@@ -809,7 +809,7 @@ html:not([data-vtheme=paper],[data-vtheme=ink],[data-vtheme=veil],[data-vtheme=f
 /* live workout: extras are quiet links, figures fill a tall phone */
 #v-session .x7tools .chips{gap:0 var(--s5)}
 #v-session .x7tools .chips .chip{border:0;border-radius:0;background:none;color:var(--ink);padding:0;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-@media (min-height:740px) and (min-width:375px) and (max-width:899px){
+@media (min-height:740px) and (min-width:375px) and (max-width:899px),(min-height:740px) and (min-width:375px) and (min-width:900px) and (max-width:999px) and (max-height:500px){
   .fi-in>div{grid-template-columns:60px minmax(0,1fr) 60px}.fi-in button{height:76px;line-height:76px}
   main .fi-in input:not([type=checkbox],[type=radio],[type=range],[type=file]){min-height:76px;height:76px;font-size:3rem}
 }
@@ -840,7 +840,7 @@ html:not([data-vtheme=paper],[data-vtheme=ink]) main .fi-rest .btn:not(.primary)
 :is(.fi-pf .check,.fi-hsel) input:checked{background:var(--ink);border-color:var(--ink)}
 :is(.fi-pf .check,.fi-hsel) input:checked::before{content:"";width:12px;height:6px;margin-top:-3px;border:solid var(--bg);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
 @media (max-width:374px){.fi-due .fi-lift{width:84px;height:84px;right:10px}}
-@media (min-width:900px){.fi-due{padding-bottom:104px}.fi-due::before{height:110px;background-size:max(100%,840px) auto}.fi-due .fi-lift{right:48px;bottom:14px;width:172px;height:172px}.fi-da{gap:var(--s5)}}
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){.fi-due{padding-bottom:104px}.fi-due::before{height:110px;background-size:max(100%,840px) auto}.fi-due .fi-lift{right:48px;bottom:14px;width:172px;height:172px}.fi-da{gap:var(--s5)}}
 #v-workouts .swpage>#w-recent[hidden]+#w-saved{border-top:0}
 #v-schedule #sh-ai>.row.spread{justify-content:flex-start}
 :is(#v-workouts,#v-schedule,#v-history,#v-stats)>.dverse p{margin:0;max-width:40rem}
@@ -900,7 +900,7 @@ html:not(.rm) :is(.vs-btn,.vs-next,.yv-ic,.co-ib):active{opacity:.6}
 .vs-burst{position:absolute;width:72px;height:72px;margin:-36px 0 0 -36px;pointer-events:none}
 html:not(.rm) .vs-burst{animation:uiFade .15s ease-out}
 .vs-empty{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2);padding:var(--s8) 0}.vs-empty b{font:600 var(--t22)/1.2 var(--f-display)}.vs-empty span{color:var(--muted)}.vs-empty .btn{margin-top:var(--s3)}
-@media (max-width:899px){
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){
   .sc-day#v-scripture{margin:calc(-8px - env(safe-area-inset-top,0px)) calc(var(--gut)*-1) 0;padding-top:calc(8px + env(safe-area-inset-top,0px));background:var(--sc);transition:background-color .2s}
   #v-scripture.sc-day>.vh{padding:0 var(--gut);color:var(--sky-ink)}
   .sc-day>.vh h2,.sc-day .sctab,.sc-day .sctab[aria-selected=true]{color:var(--sky-ink)}
@@ -910,8 +910,8 @@ html:not(.rm) .vs-burst{animation:uiFade .15s ease-out}
 }
 body:has(.sc-day:not([hidden])) #appfoot{display:none}
 @media (max-width:359px){#v-scripture .sctabs{gap:0;justify-content:space-between}}
-@media (max-width:899px) and (max-height:700px){.sc-day{--wheat:52px}.sc-day .sc-scene::before{width:52px;height:52px}.sc-day .sc-scene{background:var(--sc)}.sc-day .sc-scene::after{background-size:max(100%,420px) auto}.vs-next{display:none}.vslide{padding-top:var(--s4)}.vs-rail{margin-top:var(--s3)}#v-scripture .vs-q{font-size:1.5rem}#v-scripture .vs-q.m{font-size:1.25rem}#v-scripture .vs-q.l{font-size:var(--t16)}#v-scripture .vs-foot{margin-top:var(--s2)}}
-@media (min-width:900px){
+@media (max-width:899px) and (max-height:700px),(min-width:900px) and (max-width:999px) and (max-height:500px) and (max-height:700px){.sc-day{--wheat:52px}.sc-day .sc-scene::before{width:52px;height:52px}.sc-day .sc-scene{background:var(--sc)}.sc-day .sc-scene::after{background-size:max(100%,420px) auto}.vs-next{display:none}.vslide{padding-top:var(--s4)}.vs-rail{margin-top:var(--s3)}#v-scripture .vs-q{font-size:1.5rem}#v-scripture .vs-q.m{font-size:1.25rem}#v-scripture .vs-q.l{font-size:var(--t16)}#v-scripture .vs-foot{margin-top:var(--s2)}}
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){
   .sc-day{--wheat:150px}
   :is(#v-scripture,#v-friends) .sctabs{justify-content:flex-start;gap:var(--s8)}
   #v-friends #x40-ftabs{gap:20px}
@@ -964,7 +964,7 @@ html:not(.rm) .yv-set{animation:uiFade .15s ease-out}
 .yv-nav{display:flex;justify-content:space-between;gap:var(--s4);margin-bottom:var(--s2)}
 .yv-nb{display:inline-flex;align-items:center;gap:4px;min-height:48px;padding:0;border:0;background:none;color:var(--ink);font:600 var(--t16)/1.2 var(--f-body);cursor:pointer}.yv-nb svg{width:20px;height:20px;flex:none}
 .yv-nb:first-child svg{margin-left:-6px}.yv-nb:last-child svg{margin-right:-6px}
-@media (min-width:900px){
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){
   #sc-bible:not([hidden]){display:grid;grid-template-columns:minmax(0,37rem) minmax(0,1fr);column-gap:64px;align-items:start;grid-auto-rows:max-content}
   #sc-reader{grid-row:1/span 8}
   #sc-bible>.card{grid-column:2}#sc-bible>#sc-plan{border-top:0}
@@ -992,7 +992,7 @@ html:not(.rm) .yv-set{animation:uiFade .15s ease-out}
 .hlsw .dot{display:grid;place-items:center;width:48px;height:44px;padding:0;border:0;background:none}.hlsw .dot::before{content:"";width:28px;height:28px;border-radius:50%;background:var(--c)}.hlsw .dot.on::before{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
 .bbar-a{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:var(--s2)}
 body:has(#bbar:not([hidden])) main{padding-bottom:300px}
-@media (min-width:900px){#bbar{left:auto;right:32px;bottom:24px;width:360px;padding:var(--s3) var(--s5) var(--s5);border:1px solid var(--hair);border-radius:var(--r-l)}}
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){#bbar{left:auto;right:32px;bottom:24px;width:360px;padding:var(--s3) var(--s5) var(--s5);border:1px solid var(--hair);border-radius:var(--r-l)}}
 #bp-card h4{margin:var(--s6) 0 var(--s1);color:var(--muted)}
 .bpg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));column-gap:var(--s5)}
 .bpg button{min-height:48px;padding:0;border:0;border-top:1px solid var(--hair);background:none;color:var(--ink);font:500 var(--t16)/1.2 var(--f-body);text-align:left;cursor:pointer}
@@ -1036,7 +1036,7 @@ html:not(.rm) .v11-new .pn-item:nth-child(2){animation:uiIn .2s var(--ease)}
 #fr-body[data-x40t=feed]>[data-x40s=feed],#fr-body[data-x40t=clubs]>[data-x40s=clubs],#fr-body[data-x40t=chat]>[data-x40s=chat],#fr-body[data-x40t=people]>[data-x40s=people]{display:flex}
 #x40-ftabs~#fr-body>.f1{border-top:0}
 #v-friends #x40-ftabs{margin-inline:-6px}#v-friends #x40-ftabs .sctab{padding-inline:6px}#x40-ftabs .sctab:focus-visible{outline-offset:-3px;border-radius:8px}
-@media (max-width:899px){#v-friends #x40-ftabs{gap:0;justify-content:space-between}#x40-ftabs .sctab{font-size:var(--t14)}}
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){#v-friends #x40-ftabs{gap:0;justify-content:space-between}#x40-ftabs .sctab{font-size:var(--t14)}}
 @media (max-width:359px){#v-friends #x40-ftabs{justify-content:flex-start}}
 .x42n{position:absolute;top:8px;right:-2px;width:7px;height:7px;border-radius:50%;background:var(--ink);font-size:0}.sctab:last-child .x42n{right:0}
 #v-friends .av,#x7m .av{flex:none;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:var(--fill2);color:var(--ink);font:600 var(--t16)/1 var(--f-body);object-fit:cover}
@@ -1131,13 +1131,13 @@ html:not(.rm) .frmenu{animation:uiFade .15s ease-out}
 .co-cl{flex:1}.co-ci{display:flex;align-items:center;border-top:1px solid var(--hair)}.co-ci:first-child{border-top:0}.co-cb{flex:1;min-width:0;min-height:60px;padding:var(--s2) 0;border:0;background:none;color:var(--ink);text-align:left;font:400 var(--t16)/1.3 var(--f-body);cursor:pointer}.co-ct{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.co-ci.on .co-ct{font-weight:700}.co-cb small{color:var(--muted)}
 .co-cm{flex:none;display:grid;place-items:center;min-width:44px;height:44px;padding:0;border:0;background:none;color:var(--muted);cursor:pointer}.co-cm svg{width:18px;height:18px}.co-cm.sure{color:var(--crit)}.co-cm b{font:600 var(--t14)/1 var(--f-body)}
 .co-memb{border-top:1px solid var(--hair);margin-top:var(--s3)}.co-memb summary{display:flex;justify-content:space-between;align-items:center;min-height:52px;cursor:pointer;list-style:none;font-weight:600;font-size:var(--t14)}.co-memb summary::-webkit-details-marker{display:none}.co-meml{list-style:none;margin:0 0 var(--s3);padding:0;font-size:var(--t14)}.co-meml li{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);min-height:44px}.co-memnone{color:var(--muted)}
-@media (max-width:899px){
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){
   .co-side{position:absolute;inset:0 auto 0 0;z-index:3;width:min(86%,340px);visibility:hidden;transform:translateX(-100%);border-radius:var(--r-l) 0 0 0}
   html:not(.rm) .co-side{transition:transform .22s var(--ease),visibility .22s}
   .co-scrim{position:absolute;inset:0;z-index:2;background:rgba(20,14,8,.5);opacity:0;pointer-events:none}html:not(.rm) .co-scrim{transition:opacity .2s}
   .side-on .co-side{transform:none;visibility:visible}.side-on .co-scrim{opacity:1;pointer-events:auto}
 }
-@media (min-width:900px){
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){
   #coach .cocard{grid-template-columns:280px minmax(0,1fr);width:min(1000px,calc(100vw - 64px));max-width:none;height:min(86vh,760px)}
   .co-side{border-right:1px solid var(--hair)}.co-scrim,.co-sx,.co-menu,.co-main .co-ib[data-act=coachnew]{display:none}
   .co-main{padding:var(--s3) var(--s8) var(--s4)}.co-list>*{width:100%;max-width:40rem;margin-inline:auto}.co-list>.co-me{max-width:40rem}.cb-me{max-width:84%}.co-form{border-radius:22px}
@@ -1267,7 +1267,7 @@ html:not(.rm) .thc:active .thp{transform:scale(.97)}
 .thpv-t{flex:1;min-width:0;display:grid;gap:0}.thpv-t b{font:600 var(--t16)/1.3 var(--f-body);color:inherit}.thpv-t span{font:400 var(--t14)/1.3 var(--f-body);color:inherit;opacity:.8}
 #thpv .btn{appearance:none;flex:none;min-height:44px;padding:0 var(--s3);border:0;border-radius:12px;background:none;color:var(--bg);font:600 var(--t14)/1 var(--f-body);cursor:pointer}
 #thpv .btn.primary{background:var(--go);color:var(--go-ink)}
-@media (min-width:900px){#thpv{bottom:24px}}
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){#thpv{bottom:24px}}
 /* ---- notices ---- */
 .mtoast.mtoast.mtoast.mtoast{display:flex;align-items:center;gap:var(--s3);min-height:48px;max-width:min(520px,calc(100vw - 24px));padding:var(--s3) var(--s4);border:0;border-radius:var(--r-m);background:var(--ink);color:var(--bg);box-shadow:none;box-sizing:border-box}
 .mtoast .mt-tx{display:block;font:400 var(--t14)/1.45 var(--f-body);color:inherit}.mtoast .mt-tx b{display:block;font-weight:600}
@@ -1275,7 +1275,7 @@ html:not(.rm) .thc:active .thp{transform:scale(.97)}
 .mtoast.mtoast.mtoast .mt-act.mt-act{appearance:none;flex:none;min-height:44px;margin:-6px -8px -6px auto;padding:0 var(--s2);border:0;border-radius:10px;background:none;color:inherit;font:600 var(--t14)/1 var(--f-body);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 /* ---- pop-ups ---- */
 :is(#wn,#terms,#ap,#agem,#up,#gl,#mk,#x7m,#prom,#a2) .mcard{display:block;box-sizing:border-box;width:100%;max-width:480px;max-height:min(88dvh,760px);overflow:auto;overscroll-behavior:contain;padding:var(--s6) var(--gut) calc(env(safe-area-inset-bottom,0px) + 24px);text-align:left}
-@media (max-width:899px){:is(#wn,#terms,#ap,#agem,#up,#gl,#mk,#x7m,#prom,#a2) .mcard{max-width:none}}
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){:is(#wn,#terms,#ap,#agem,#up,#gl,#mk,#x7m,#prom,#a2) .mcard{max-width:none}}
 :is(#wn,#terms,#ap,#agem,#up,#gl,#mk,#x7m,#prom,#a2) .mcard p{margin:0 0 var(--s4);line-height:1.5;text-wrap:pretty}
 :is(#wn,#terms,#ap,#agem,#up,#gl,#mk,#x7m) .mcard h3{margin:0 0 var(--s2)}
 #agem{z-index:9600}#ag-t:focus{outline:none}#prom .prorenew.prorenew{text-align:left;margin:0 0 var(--s3)}#agem .agrow{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}#agem #ag-e:empty{display:none}
@@ -1383,7 +1383,7 @@ html.rm .onb-sun{transition:none}@media (prefers-reduced-motion:reduce){.onb-sun
 .onb-panel{animation:none}
 @keyframes obIn{from{opacity:0;transform:translateX(16px)}}@keyframes obBk{from{opacity:0;transform:translateX(-16px)}}
 @media (max-height:600px){#onb{grid-template-rows:44px auto minmax(min-content,1fr) auto}}
-@media (min-width:900px){
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){
   #onb{grid-template:auto minmax(min-content,1fr) auto/minmax(300px,38%) minmax(0,1fr);grid-template-areas:"sky top" "sky body" "sky foot"}
   .onb-rail{position:sticky;top:0;height:100vh}.onb-rail::before{height:180px;background-size:max(100%,900px) auto}
   .onb-rail::after{content:"";position:absolute;z-index:2;right:12%;bottom:24px;width:132px;height:132px;background:var(--s-loaf) center/contain no-repeat}
@@ -1459,9 +1459,9 @@ html.rm .onb-sun{transition:none}@media (prefers-reduced-motion:reduce){.onb-sun
 /* an update is ready: a line in the sky above the verse, not a strip that pushes the scene down */
 #v-today .updchip:not([hidden]){position:absolute;z-index:3;top:calc(env(safe-area-inset-top,0px) + 52px);left:var(--gut);display:flex;align-items:center;min-height:44px;margin:0;padding:0;border:0;background:none;box-shadow:none;color:var(--sky-ink);font:600 var(--t14)/1 var(--f-body);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;animation:none}
 #v-today .updchip :is(svg,.updot){display:none}#v-today .updchip:not([hidden])~.hero{padding-top:calc(108px + env(safe-area-inset-top,0px))}
-@media (min-width:900px){#v-today .updchip:not([hidden]){position:static;grid-column:1/-1;order:-2;color:var(--ink)}#v-today .updchip:not([hidden])~.hero{padding-top:40px}}
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){#v-today .updchip:not([hidden]){position:static;grid-column:1/-1;order:-2;color:var(--ink)}#v-today .updchip:not([hidden])~.hero{padding-top:40px}}
 /* small fixes to pop-ups */
-.modal .mcard#mk-card{margin:0;border-radius:var(--r-l) var(--r-l) 0 0}@media (min-width:900px){.modal .mcard#mk-card{margin:auto;border-radius:var(--r-l)}}
+.modal .mcard#mk-card{margin:0;border-radius:var(--r-l) var(--r-l) 0 0}@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){.modal .mcard#mk-card{margin:auto;border-radius:var(--r-l)}}
 #v-themes #th-grid>h3:not(#_){margin:var(--s8) 0 var(--s1)}#v-themes #th-x41{display:grid;gap:var(--s3)}#v-themes #th-x41 p{margin:0}
 #a2 .a2head{display:flex;justify-content:space-between;align-items:center;min-height:0;margin:0}#a2 .a2head .eyebrow{display:block;margin:0;color:var(--muted);font:400 var(--t14)/1.3 var(--f-body);letter-spacing:0;text-transform:none}
 #a2 .a2step{padding:0}#a2 .a2n{display:none}#a2 .a2step h3{margin:var(--s5) 0 var(--s2)}
@@ -1470,8 +1470,8 @@ html.rm .onb-sun{transition:none}@media (prefers-reduced-motion:reduce){.onb-sun
 #a2 .a2tip{padding:0;background:none;border:0;color:var(--muted);font-size:var(--t14)}
 #a2 .a2nav{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:var(--s2);margin:var(--s4) 0 0}#a2 .a2foot{display:flex;justify-content:space-between;margin:var(--s2) 0 0}#a2 .a2foot .linkbtn{min-height:44px;padding:0;border:0;background:none;font-size:var(--t14)}
 #onb .onb-panel>*{grid-column:auto;grid-row:auto}
-#mk.modal{align-items:flex-end;padding:0}@media (min-width:900px){#mk.modal{align-items:center;padding:var(--s4)}}
-@media (max-width:899px){.modal .mcard#mk-card{padding-bottom:calc(env(safe-area-inset-bottom,0px) + var(--s8))}}
+#mk.modal{align-items:flex-end;padding:0}@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){#mk.modal{align-items:center;padding:var(--s4)}}
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){.modal .mcard#mk-card{padding-bottom:calc(env(safe-area-inset-bottom,0px) + var(--s8))}}
 #a2 #a2-card{padding:var(--s5) var(--gut) calc(env(safe-area-inset-bottom,0px) + var(--s4))}#a2 #a2-pager{margin:0}
 #a2 .a2ill{box-sizing:border-box;width:100%;max-width:none}#a2 .a2ill svg{color:var(--ink)}#a2 .a2ill :is(.a2ib,.a2bar,.a2bar *){color:var(--ink)}
 #prom .procmp .prorow{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 72px;gap:var(--s2)}
@@ -1510,7 +1510,7 @@ html:is([data-vtheme=ink],[data-vtheme=fitness],[data-vtheme=veil]):root{--glk:r
   -webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8)}
 
 /* ---- the foot of the page ---- */
-@media (max-width:899px){
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){
   main{padding-bottom:calc(var(--foot) + 20px)}
   html{scroll-padding-bottom:calc(var(--foot) + 4px)}
   body:not(.modal-open,.fitmode) .toasts{bottom:var(--foot)}
@@ -1522,7 +1522,7 @@ html:not(#_):not(#_) :is(#subnav a,.sctab,#s-sw .swdot){flex:1 0 auto;display:fl
 html:not(#_):not(#_) :is(#subnav a[aria-current=page],.sctab[aria-selected=true],#s-sw .swdot.on){background:var(--gl-on);color:var(--ink);border:0}
 html:not(#_):not(#_) #s-sw .swdot :is(span,b){font:inherit}
 html:not(#_):not(#_) :is(#subnav a,.sctab,#s-sw .swdot):focus-visible{outline-offset:-3px}
-@media (max-width:899px){
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){
   /* the page switcher floats too: it leaves as you read down and slides back in over the page when you scroll up */
   html:not(#_):not(#_):not(#_) #subnav:not([hidden]){position:sticky;z-index:34;top:calc(env(safe-area-inset-top,0px) + 8px);margin:52px 0 var(--s3);background:var(--gl);box-shadow:inset 0 1px 0 var(--gl-top),var(--gl-sh);-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8)}
   html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
@@ -1536,10 +1536,10 @@ html:not(#_):not(#_) :is(#subnav a,.sctab,#s-sw .swdot):focus-visible{outline-of
   .sc-day.sc-day .sc-scene::after{background:var(--s-scene) 50% 0/max(100%,calc(var(--hill)*7.5)) auto no-repeat,linear-gradient(var(--s-ground),var(--s-ground)) 0 100%/100% calc(100% - var(--hill) + 1px) no-repeat}
   #sc-feed:not(.vs-list) .vslide{padding-bottom:calc(var(--wheat) + 4px)}
 }
-@media (max-width:899px) and (max-height:700px){.sc-day.sc-day{--hill:52px}}
+@media (max-width:899px) and (max-height:700px),(min-width:900px) and (max-width:999px) and (max-height:500px) and (max-height:700px){.sc-day.sc-day{--hill:52px}}
 @media (max-width:379px){html:not(#_):not(#_):not(#_) #x40-ftabs .sctab{padding:0 4px;font-size:13px}}
 @media (max-width:359px){html:not(#_):not(#_):not(#_) #x40-ftabs .sctab{padding:0 3px;font-size:12px}#v-scripture#v-scripture .vs-btn{flex:1 1 auto;min-width:44px;white-space:nowrap}html:not(#_):not(#_) :is(#subnav a,.sctab,#s-sw .swdot){padding:0 8px;font-size:var(--t14)}}
-@media (min-width:900px){
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){
   html:not(#_):not(#_) :is(#subnav,.sctabs,#s-sw .swdots):not([hidden]){width:max-content;max-width:100%}
   html:not(#_):not(#_) :is(#subnav a,.sctab,#s-sw .swdot){padding:0 20px}
   html:not(#_):not(#_):not(#_) #subnav[data-t]:not([data-t=""],[data-t=Faith],[hidden]){position:relative;overflow:visible;flex-wrap:nowrap;margin:52px 0 var(--s6)}
@@ -1554,10 +1554,10 @@ html:not(#_):not(#_) :is(#subnav a,.sctab,#s-sw .swdot):focus-visible{outline-of
 #v-today .tw-share svg{display:block;width:18px;height:18px}
 #v-scripture .vs-rail{padding:4px 6px;border:1px solid var(--glk-rim);border-radius:26px;background:var(--glk)}
 #v-scripture .vs-btn{flex:1 1 0;min-width:0}#v-scripture .vs-btn:first-child{margin-left:0}
-@media (min-width:900px){#v-scripture .vs-rail{align-self:flex-start;gap:var(--s2);padding:4px 10px}#v-scripture .vs-btn{min-width:84px}}
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){#v-scripture .vs-rail{align-self:flex-start;gap:var(--s2);padding:4px 10px}#v-scripture .vs-btn{min-width:84px}}
 
 /* Home: the first section rises over the field as a pane of glass */
-@media (max-width:899px){
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){
   #v-today .hero{padding-bottom:210px}#v-today .hero::before{height:156px;background:var(--s-scene) 50% 0/max(100%,840px) auto no-repeat,linear-gradient(var(--s-ground),var(--s-ground)) 0 100%/100% 45px no-repeat}#v-today .hero::after{bottom:60px}#v-today .hero .ds-sun{bottom:calc(74px + var(--day,0)*.92px)}
   #v-today:has(#t-bk:empty) #t-score,#v-today .bknudge:not(#_){position:relative;z-index:3;margin:-44px -10px 0;padding:var(--s5) var(--s4) var(--s3);border:1px solid var(--gl-rim);border-radius:28px;background:var(--gl);box-shadow:inset 0 1px 0 var(--gl-top),var(--gl-sh);-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8)}
   #v-today :is(#t-score,.bknudge){--fill:var(--gl-on);--fill2:color-mix(in srgb,var(--ink) 20%,transparent)}
@@ -1579,7 +1579,7 @@ main .seg,.modal .seg,#v-workouts .swdots{border-radius:999px}:is(main,.modal) .
 /* ---- pop-ups: glass sheets that float clear of the edges ---- */
 .modal .mback{background:rgba(20,14,8,.4)}
 .modal .mcard.mcard{background:var(--gl-sheet);box-shadow:inset 0 0 0 1px var(--gl-rim),inset 0 1px 0 var(--gl-top),0 24px 60px -16px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(30px) saturate(1.8);backdrop-filter:blur(30px) saturate(1.8)}
-@media (max-width:899px){
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){
   html:not(#_):not(#_):not(#_) .modal:not(.co-full)>.mcard{width:calc(100% - 16px);max-width:560px;margin:0 8px max(8px,calc(env(safe-area-inset-bottom,0px) - 12px));border-radius:32px}
 }
 #coach.co-full .cocard.mcard{background:var(--bg);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
@@ -1587,8 +1587,8 @@ main .seg,.modal .seg,#v-workouts .swdots{border-radius:999px}:is(main,.modal) .
 .frmenu{border-radius:22px;background:var(--gl-sheet)}.frmenu button{border-radius:16px}
 #thpv .btn{color:var(--ink)}#thpv .btn.primary{color:var(--go-ink)}
 #tour #tour-card.tour-card,#tour #tour-card{border-radius:28px}
-@media (max-width:899px){#bbar{left:8px;right:8px;bottom:var(--foot);padding:var(--s2) var(--s4) var(--s4);border:1px solid var(--gl-rim);border-radius:28px}#thpv{border-radius:28px}}
-@media (max-width:899px) and (display-mode:standalone){html:not(.kb) #bbar{top:calc(var(--barref,100lvh) + var(--vvt,0px) - var(--foot));bottom:auto;translate:0 -100%}}
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){#bbar{left:8px;right:8px;bottom:var(--foot);padding:var(--s2) var(--s4) var(--s4);border:1px solid var(--gl-rim);border-radius:28px}#thpv{border-radius:28px}}
+@media (max-width:899px) and (display-mode:standalone),(min-width:900px) and (max-width:999px) and (max-height:500px) and (display-mode:standalone){html:not(.kb) #bbar{top:calc(var(--barref,100lvh) + var(--vvt,0px) - var(--foot));bottom:auto;translate:0 -100%}}
 
 /* ---- glass off: the Glass switch in Settings, High contrast, Low graphics, or the phone's own Reduce Transparency ---- */
 body:has(#v-today:is([data-sky=day],[data-sky=noon])){--skyb:var(--sky1)}
@@ -1617,7 +1617,7 @@ main :is(h1,h2),.modal h2{letter-spacing:-.02em}
 #v-scripture .vfvt{font-size:1.3125rem;line-height:1.45;font-weight:500}
 
 /* ---- cards again: soft, plain, one level deep ---- */
-@media (max-width:899px){:root{--gut:16px}}
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){:root{--gut:16px}}
 html:not(#_):not(#_) main :is(.view:not(#v-today,#v-session,#v-themes)>.card,.swpage>.card,.vsec>.card,.ycol>.card,#sc-bible>.card,#sc-notes>.card,#sc-find,#sc-reader,.hpane,#fr-body>.card,#v-today>.card:not(#t-score),#v-today>.stack>.card,#hs-body>.card):not([hidden],:empty){
   margin:0 0 12px;padding:var(--s5) var(--gut);border:0;border-radius:24px;background:var(--pane);box-sizing:border-box;overflow:clip}
 html:not(#_):not(#_):not(#_) #v-today>.card{border:0}
@@ -1625,7 +1625,7 @@ html:not(#_):not(#_):not(#_) section.view:is(#v-eat,#v-foods)>:is(#e-quick,#r-bu
 #x40-ftabs+#fr-body,#x40-ftabs~#fr-body,#v-history #hs-body>.hperiods+.card.card:not(#_){margin-top:12px}
 html:not(#_):not(#_) main .card .card:not(#_){margin:0;padding:0;background:none;border-radius:0}
 #v-today #t-score{margin-bottom:12px}
-@media (min-width:900px){html:not(#_):not(#_) main :is(.view:not(#v-today,#v-session,#v-themes)>.card,.swpage>.card,.ycol>.card,#v-today>.card):not([hidden],:empty){padding:var(--s6)}
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){html:not(#_):not(#_) main :is(.view:not(#v-today,#v-session,#v-themes)>.card,.swpage>.card,.ycol>.card,#v-today>.card):not([hidden],:empty){padding:var(--s6)}
   #v-today,#v-eat:not([hidden]),#v-history:not([hidden]),#v-meals:not([hidden]),#v-foods:not([hidden]),#v-stats,#v-workouts .fi-l,#v-workouts .swpage[data-name=Saved],html #s-sw .ycol{column-gap:16px}#v-today #t-score{padding:var(--s6);border-radius:24px;background:var(--pane)}}
 :is(#h-list,.fd-list) .sdc:not(#_),.fi-goal span:not(#_){background:var(--pane)}
 /* the chosen page wears ink, as it used to */
@@ -1645,7 +1645,7 @@ html:not(#_):not(#_):not(#_) :is(#subnav a[aria-current=page],.sctab[aria-select
 #v-scripture.sc-day .vs-btn{flex:1 1 0;min-width:0;min-height:60px;margin:0;gap:4px;border-radius:18px;background:rgba(255,255,255,.94);color:#221A12;font-size:.8125rem;white-space:nowrap}
 #v-scripture.sc-day .vs-btn svg{width:21px;height:21px}
 .vs-next{display:none}
-@media (max-width:899px){
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){
   html:not(#_):not(#_) .sc-day#v-scripture{margin:0;padding-top:0;background:none}
   html:not(#_):not(#_) #v-scripture.sc-day>.vh{padding:0;color:var(--ink)}
   html:not(#_):not(#_) .sc-day>.vh h2{color:var(--ink)}
@@ -1653,22 +1653,22 @@ html:not(#_):not(#_):not(#_) :is(#subnav a[aria-current=page],.sctab[aria-select
   html:not(#_):not(#_):not(#_) .sc-day .sctab{color:var(--muted)}html:not(#_):not(#_):not(#_) .sc-day .sctab[aria-selected=true]{background:var(--accent);color:var(--accent-ink)}
   html:not(#_):not(#_) .sc-day .sc-scene{margin-top:12px}
 }
-@media (max-width:899px) and (min-height:501px){html:not(#_) main:has(.sc-day:not([hidden])){padding-bottom:0;overflow:hidden}}
-@media (max-width:899px) and (max-height:700px){#v-scripture.sc-day .vslide{padding:16px 20px 96px;justify-content:center}#v-scripture.sc-day .sc-scene::before{width:64px;height:64px;bottom:84px;right:16px;display:none}
+@media (max-width:899px) and (min-height:501px),(min-width:900px) and (max-width:999px) and (max-height:500px) and (min-height:501px){html:not(#_) main:has(.sc-day:not([hidden])){padding-bottom:0;overflow:hidden}}
+@media (max-width:899px) and (max-height:700px),(min-width:900px) and (max-width:999px) and (max-height:500px) and (max-height:700px){#v-scripture.sc-day .vslide{padding:16px 20px 96px;justify-content:center}#v-scripture.sc-day .sc-scene::before{width:64px;height:64px;bottom:84px;right:16px;display:none}
   #v-scripture .vs-q{font-size:1.4375rem}#v-scripture .vs-q.m{font-size:1.1875rem}#v-scripture .vs-q.l{font-size:1rem}.sc-day.sc-day .sc-scene{background:var(--sc)}}
 @media (max-width:359px){#v-scripture.sc-day .vs-rail{left:8px;right:8px;gap:4px}#v-scripture.sc-day .vs-btn{font-size:.75rem}}
-@media (min-width:900px){#v-scripture.sc-day .vslide{padding:48px 64px 210px}#v-scripture .vs-q{font-size:2.5rem;max-width:18em}#v-scripture .vs-q.m{font-size:1.875rem}#v-scripture .vs-q.l{font-size:1.4375rem}
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){#v-scripture.sc-day .vslide{padding:48px 64px 210px}#v-scripture .vs-q{font-size:2.5rem;max-width:18em}#v-scripture .vs-q.m{font-size:1.875rem}#v-scripture .vs-q.l{font-size:1.4375rem}
   #v-scripture.sc-day .vs-rail{right:auto;left:64px;bottom:28px;gap:8px}#v-scripture.sc-day .vs-btn{flex:0 0 96px}#v-scripture.sc-day .sc-scene::before{width:150px;height:150px;right:9%;bottom:92px}
   .vs-next{display:inline-flex;position:absolute;right:32px;bottom:36px;margin:0;color:#221A12}}
 /* a phone held sideways: the words on top, the five buttons in one row under them; the page scrolls the card clear of the bar */
-@media (max-width:899px) and (max-height:500px){
+@media (max-width:899px) and (max-height:500px),(min-width:900px) and (max-width:999px) and (max-height:500px) and (max-height:500px){
   .sc-day.sc-day{--wheat:0px}.sc-day.sc-day .sc-scene::after{display:none}.sc-day.sc-day .sc-scene{border-radius:24px}
   html:not(#_):not(#_) main:has(.sc-day:not([hidden])){padding-bottom:calc(var(--foot) + 4px)}
   #v-scripture.sc-day .vslide{padding:12px 24px 80px}
   #v-scripture .vs-q{font-size:1.375rem;line-height:1.3}#v-scripture .vs-q.m{font-size:1.125rem;line-height:1.35}#v-scripture .vs-q.l{font-size:.9375rem;line-height:1.35}#v-scripture .vs-q:not(#_){max-width:none}#v-scripture .vs-foot{margin-top:var(--s2)}#v-scripture .vs-foot span:last-child{display:none}
   #v-scripture.sc-day .vs-rail{left:12px;right:12px;bottom:12px}#v-scripture.sc-day .vs-btn{min-height:56px}
 }
-@media (min-width:900px) and (max-height:620px){#v-scripture.sc-day .vslide{padding:16px 64px 104px}#v-scripture .vs-q{font-size:1.625rem}#v-scripture .vs-q.m{font-size:1.25rem}#v-scripture .vs-q.l{font-size:1.0625rem}.sc-day.sc-day .sc-scene{background:var(--sc)}#v-scripture.sc-day .sc-scene::before{display:none}}
+@media (min-width:1000px) and (max-height:620px),(min-width:900px) and (max-width:999px) and (min-height:501px) and (max-height:620px){#v-scripture.sc-day .vslide{padding:16px 64px 104px}#v-scripture .vs-q{font-size:1.625rem}#v-scripture .vs-q.m{font-size:1.25rem}#v-scripture .vs-q.l{font-size:1.0625rem}.sc-day.sc-day .sc-scene{background:var(--sc)}#v-scripture.sc-day .sc-scene::before{display:none}}
 /* the reader opens like a book */
 #v-scripture .yv-txt p{font-size:calc(1.375rem*var(--rsz,1));line-height:1.58;font-weight:500}
 #v-scripture .yv-txt.sans p{font-size:calc(1.125rem*var(--rsz,1));font-weight:400}
@@ -1815,7 +1815,7 @@ html:not(#_):not(#_):not(#_) main .x40fz{border-radius:999px;font:600 var(--t14)
 html:not(#_):not(#_):not(#_) :is(main,.modal) :is(h2,h3){letter-spacing:-.005em}
 html:not(#_):not(#_):not(#_) main .card>.fi-sh:first-child:not(:has(a,button)){min-height:0}
 /* one card: same width, same corners, title at the same height */
-@media (max-width:899px){
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){
   html:not(#_):not(#_):not(#_):not(#_) #v-today .hero{padding-bottom:172px}
   html:not(#_):not(#_):not(#_):not(#_) #v-today .hero .ds-sun{width:64px;height:64px;bottom:calc(68px + var(--day,0)*.32px)}
   html:not(#_):not(#_):not(#_):not(#_) #v-today #t-score:not([hidden]){margin-inline:0;padding:var(--s5) var(--gut) var(--s3);border-radius:24px}
@@ -1829,12 +1829,12 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-history .hpane{padding:v
 html:not(#_):not(#_):not(#_) #v-history .hperiods{padding-bottom:var(--s2)}
 
 /* page names line up with each other */
-@media (max-width:899px){
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){
   html:not(#_):not(#_):not(#_) main :is(#v-scripture,#v-friends,#v-settings,#v-themes)>.vh:not([hidden]){margin:0 0 8px;padding:8px 0 0 4px;height:44px;min-height:0;box-sizing:content-box;display:flex;align-items:center;justify-content:flex-start;gap:0}
   html:not(#_):not(#_):not(#_) main :is(#v-scripture,#v-friends,#v-settings,#v-themes)>.vh h2{margin:0 auto 0 0;padding:0;line-height:1;width:auto;flex:0 1 auto;text-align:left}
   html:not(#_):not(#_):not(#_):not(#_) :is(#v-settings #s-sw .swdots,#v-scripture .sctabs):not([hidden]){margin-top:0}
 }
-@media (max-width:899px){
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){
   html:not(#_):not(#_):not(#_):not(#_) main #v-scripture>.vh:not([hidden]){display:block;height:auto;padding:0;margin:0 0 12px}
   html:not(#_):not(#_):not(#_):not(#_) main #v-scripture>.vh h2{display:flex;align-items:center;height:44px;padding:0 0 8px 4px;box-sizing:content-box;margin:0}
   html:not(#_):not(#_):not(#_):not(#_) main #v-scripture>.vh .sctabs{margin:0;width:100%;min-height:52px;box-sizing:border-box}
@@ -1846,9 +1846,9 @@ html:not(#_):not(#_):not(#_) #v-history .hperiods{padding-bottom:var(--s2)}
   html:not(#_):not(#_):not(#_):not(#_) main #v-settings .swtrack{margin-top:2px}
   html:not(#_):not(#_):not(#_):not(#_) main :is(#v-workouts,#v-schedule,#v-history,#v-stats)>.vh{margin:0;padding:0;min-height:0}
 }
-@media (max-width:899px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-friends>.vh:not([hidden]){padding:2px 0 6px 4px}}
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-friends>.vh:not([hidden]){padding:2px 0 6px 4px}}
 /* a phone held sideways: title and tabs share a line, and the five verse buttons share a row */
-@media (max-width:899px) and (max-height:430px) and (orientation:landscape){
+@media (max-width:899px) and (max-height:460px) and (orientation:landscape),(min-width:900px) and (max-width:999px) and (max-height:500px) and (max-height:460px) and (orientation:landscape){
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-scripture>.vh:not([hidden]){display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;margin:0 0 8px;padding-right:146px}
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-scripture>.vh h2{padding:0 0 0 4px;flex:none}
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-scripture>.vh .sctabs{flex:1;width:auto;min-width:0;min-height:44px}
@@ -1905,7 +1905,7 @@ html:not(#_) #v-workouts .fi-w{margin:0;padding:0;border:0;border-radius:0;backg
 html:not(#_) #v-workouts .fi-w .fi-wb{padding:14px 0;border-radius:0}
 html:not(#_):not(#_) #v-workouts .fi-w .btn.sm{min-width:72px;background:var(--fill);color:var(--ink)}
 html:not(#_) #v-workouts .fi-w+.fi-w{border-top:1px solid var(--hair)}
-@media (min-width:900px){html:not(#_) #v-workouts .fi-l>.fi-w.fi-w{border-top:0;border-bottom:1px solid var(--hair)}}
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){html:not(#_) #v-workouts .fi-l>.fi-w.fi-w{border-top:0;border-bottom:1px solid var(--hair)}}
 /* back is an arrow and a name, not an underlined link */
 html:not(#_):not(#_):not(#_):not(#_) main .fi-back{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:0;text-decoration:none}
 .fi-back::before{content:'';width:8px;height:8px;margin-left:3px;border:solid currentColor;border-width:0 0 2px 2px;border-radius:1px;transform:rotate(45deg)}
@@ -1964,7 +1964,7 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .h
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .hero .tw-acts .tw-share{background:#fff;color:var(--x50d,#15161A)}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .hero .tw-acts *{color:inherit}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .updchip:not([hidden]){background:var(--accent);color:var(--accent-ink);border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
-@media (min-width:900px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .hero{padding:32px 36px 130px;background-size:max(100%,1000px) 134px,auto}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .hero .verse{font-size:1.75rem}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .hero::after{right:40px;bottom:20px;width:130px;height:130px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .hero::before{right:48px;top:32px;transform:scale(1.5);transform-origin:100% 0}}
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .hero{padding:32px 36px 130px;background-size:max(100%,1000px) 134px,auto}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .hero .verse{font-size:1.75rem}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .hero::after{right:40px;bottom:20px;width:130px;height:130px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .hero::before{right:48px;top:32px;transform:scale(1.5);transform-origin:100% 0}}
 
 /* the day score: a sun that climbs its arc, small enough that the list starts on the first screen */
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today #t-score:not([hidden]){margin:0 0 12px;padding:0 0 6px;overflow:hidden;border:0;border-radius:var(--card-r);background:var(--pane);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;--fill2:color-mix(in srgb,var(--ink) 13%,var(--pane))}
@@ -1987,8 +1987,8 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score .d
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score .dr-b i{background:var(--x50b)}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score .dr-ok{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--x50b);color:var(--x50bi)}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score .dr-ok svg{width:22px;height:22px}
-@media (max-width:899px) and (max-height:700px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score .da-w{width:min(250px,72%)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score .da-n b{font-size:2.375rem}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score .da-sun{width:44px;height:44px;margin:-22px 0 0 -22px}}
-@media (min-width:900px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today #t-score .drs{padding:0 var(--s6) 12px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today #t-score .da-m{padding:16px var(--s6) 0}}
+@media (max-width:899px) and (max-height:700px),(min-width:900px) and (max-width:999px) and (max-height:500px) and (max-height:700px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score .da-w{width:min(250px,72%)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score .da-n b{font-size:2.375rem}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score .da-sun{width:44px;height:44px;margin:-22px 0 0 -22px}}
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today #t-score .drs{padding:0 var(--s6) 12px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today #t-score .da-m{padding:16px var(--s6) 0}}
 
 /* headings with a sticker */
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today :is(#t-week .wk2-head,#t-x40p>.row:first-child,#t-plan>.row:first-child) h3{position:relative;display:flex;align-items:center;min-height:44px;padding-left:50px;white-space:nowrap}
@@ -2071,7 +2071,7 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-workouts
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-workouts .fi-wb .wk-m .wk-l[data-l="2"]{--lc:#F0AE1C}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-workouts .fi-wb .wk-m .wk-l[data-l="3"]{--lc:#F0705C}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-workouts .fi-wb .wk-l i{display:none}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-workouts .fi-w .btn.sm.sm{position:absolute;right:14px;bottom:9px;min-width:74px;border:3px solid transparent;border-inline-width:0;background:var(--tint) padding-box;color:var(--ink)}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-workouts .swdot.on,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .seg>:is([aria-checked=true],[aria-pressed=true],[aria-selected=true],.on):not(.lw *){background:var(--accent);color:var(--accent-ink)}
-@media (min-width:900px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-workouts .fi-l>.fi-w.fi-w{border:0}}
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-workouts .fi-l>.fi-w.fi-w{border:0}}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-workouts .fi-due .btn:not(.primary){background:var(--tint);color:var(--k)}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-workouts .fi-due .fi-dl .linkbtn{color:var(--k)}
 /* the plan: a chip for the day, a tile for the workout */
@@ -2134,7 +2134,7 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-settings
 /* ==== Friends: each post is its own tile ==== */
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-friends .x41act{margin-top:10px;padding:14px 16px 8px;border:0;border-radius:20px;background:var(--fill)}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-friends .x41act .av{background:var(--sun);color:var(--k)}
-@media (max-width:899px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #x40-ftabs:not([hidden]){margin-inline:0;padding:3px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #x40-ftabs .sctab{padding:0 5px;font-size:.875rem;letter-spacing:-.01em}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #x40-ftabs .sctab[aria-selected=true]{padding:0 11px}}
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #x40-ftabs:not([hidden]){margin-inline:0;padding:3px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #x40-ftabs .sctab{padding:0 5px;font-size:.875rem;letter-spacing:-.01em}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #x40-ftabs .sctab[aria-selected=true]{padding:0 11px}}
 @media (max-width:374px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #x40-ftabs .sctab{padding:0 3px;font-size:.75rem}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #x40-ftabs .sctab[aria-selected=true]{padding:0 8px}}
 
 /* ==== The dove takes the toast's place. handover/dove/run.js fills --dv-*; the toast drawings stay in the files ==== */
@@ -2165,7 +2165,7 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-workouts
 .fi-none{display:grid;justify-items:start;gap:12px}.fi-none>i{display:none}.fi-none .row{gap:8px}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main :is(#w-types,#w-sports){grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main :is(#w-types,#w-sports) .chip{min-width:0;min-height:88px;padding:10px 6px;gap:7px;border-radius:18px;font:600 var(--t14)/1.2 var(--f-body)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main :is(#w-types,#w-sports) .chip svg{width:28px;height:28px;flex:none}
-@media (min-width:900px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main :is(#w-types,#w-sports){grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}}
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main :is(#w-types,#w-sports){grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}}
 /* one workout: name, facts, buttons, then the rest */
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #w-detail .fi-dt{gap:6px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #w-detail .fi-fa{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #w-detail .fi-fa .wk-l{display:inline-flex;align-items:center;padding:5px 12px;border-radius:99px;font:600 .8125rem/1.3 var(--f-body);font-style:normal;color:var(--ink);--lc:#3DBA6F;background:color-mix(in srgb,var(--lc) 30%,var(--pane))}
@@ -2187,7 +2187,7 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #w-detail .
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .fi-prep>ul{padding:4px 18px;border-radius:var(--card-r);background:var(--pane)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .fi-prep .fi-pf input:not([type=checkbox]){text-align:center;font-weight:600;font-variant-numeric:tabular-nums}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .fi-prep .fi-pf label:not(.check){text-align:center}
 /* the verse has more air again */
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .hero{padding:20px 20px 112px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .hero .verse{font-size:1.375rem;line-height:1.34}
-@media (max-width:374px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .hero .verse{font-size:1.25rem}}@media (min-width:900px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .hero{padding:32px 36px 130px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .hero .verse{font-size:1.75rem}}
+@media (max-width:374px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .hero .verse{font-size:1.25rem}}@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .hero{padding:32px 36px 130px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .hero .verse{font-size:1.75rem}}
 
 /* ==== bars in the small stats, pop-ups included ==== */
 .fd-pc{display:block;height:6px;margin:6px 0 4px;border-radius:99px;background:var(--fill2);overflow:hidden}.fd-pc i{display:block;height:100%;border-radius:99px;background:var(--x50b,var(--bar))}.fd-stats .over .fd-pc i{background:var(--crit)}
@@ -2199,13 +2199,13 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score .d
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #prom .mx{color:#15161A;background:rgba(255,255,255,.55)}
 @media (max-width:374px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #w-streak .stk-fl{width:104px;height:100px;min-width:104px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #w-streak.card .linkbtn{white-space:nowrap;padding:0 14px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #e-quick .fd-tools{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #e-quick .fd-tools button{min-width:0;padding-inline:2px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #e-quick .fd-tools button span{font-size:.75rem}}
 /* the backup reminder sits below the verse card, never on the dove's feet */
-@media (max-width:899px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today #t-bk:not(:empty){margin-top:0}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today #t-bk>.card{margin-top:0}}
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today #t-bk:not(:empty){margin-top:0}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today #t-bk>.card{margin-top:0}}
 
 /* ==== from the ten-plugin review, each checked again on 1.1.74 ==== */
 html:not(#_) body.fitmode .modal .mcard.mcard{background:var(--pane)}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .wqbox input#w-q{padding-inline:46px 20px}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-session .fi-fin>.fi-lift{width:auto;height:184px;margin:calc(var(--s5)*-1) calc(var(--gut)*-1) var(--s5);border-radius:24px 24px 0 0;background:var(--dv-joy) center 14px/158px no-repeat,var(--s-scene) center bottom/auto 72px repeat-x,var(--sky)}
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-session .fi-fin>.fi-fnote{border-top:0;margin-top:0}@media (max-width:899px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-session .fi-fin{margin-top:60px}}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-session .fi-fin>.fi-fnote{border-top:0;margin-top:0}@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-session .fi-fin{margin-top:60px}}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-stats .x40wgin{grid-template-columns:96px minmax(0,1fr) auto}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-stats .x40wgin input{padding-inline:14px 10px}
 @media (max-width:414px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-stats .x40wgin{grid-template-columns:1fr 1.6fr}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-stats .x40wgin .btn{grid-column:1/-1;justify-self:start}}
 #onb #onb-un#onb-un{flex:1;width:auto;min-width:0;text-align:right}
@@ -2222,14 +2222,14 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(main,.m
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(main,.modal,#onb) :is(input,select,textarea):focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 /* movement: one thing at a time, from where it was */
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(#subnav a,.sctab){animation:none}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(#subnav a,.sctab,.swdot){transition:color .15s}
-@media (max-width:899px) and (prefers-reduced-motion:no-preference){html:not(.rm):not(.lite) .mtoast.mtoast{transform:translate3d(0,12px,0) scale(.97)}html:not(.rm):not(.lite) .mtoast.mtoast.in{transform:none}html:not(.rm):not(.lite) .mtoast.mtoast.out{transform:translate3d(0,8px,0) scale(.98);transition:transform .2s var(--ease),opacity .18s ease-out}}
+@media (max-width:899px) and (prefers-reduced-motion:no-preference),(min-width:900px) and (max-width:999px) and (max-height:500px) and (prefers-reduced-motion:no-preference){html:not(.rm):not(.lite) .mtoast.mtoast{transform:translate3d(0,12px,0) scale(.97)}html:not(.rm):not(.lite) .mtoast.mtoast.in{transform:none}html:not(.rm):not(.lite) .mtoast.mtoast.out{transform:translate3d(0,8px,0) scale(.98);transition:transform .2s var(--ease),opacity .18s ease-out}}
 @media (prefers-reduced-motion:no-preference){html:not(.rm):not(#_):not(#_):not(#_) :is(.fd-tools button,#w-types .chip,#w-sports .chip,.fi-sec .btn){transition:transform .16s var(--ease)}html:not(.rm):not(#_):not(#_):not(#_) :is(.fd-tools button,#w-types .chip,#w-sports .chip,.fi-sec .btn):active{transform:scale(.97)}}
 html:not(.rm):not(#_):not(#_) :is(main,.modal,#subnav) :is(.fd-main,.rd,.tw-share,.seelink,.linkbtn,.sctab,.swdot):active,html:not(.rm):not(#_):not(#_) #subnav a:active{opacity:.6}
-@media (max-width:899px) and (min-height:701px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score .da-w{width:min(356px,97%)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score .da-n{bottom:44px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score .da-n b{font-size:4rem}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score .da-sun{scale:1.35}}
+@media (max-width:899px) and (min-height:701px),(min-width:900px) and (max-width:999px) and (max-height:500px) and (min-height:701px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score .da-w{width:min(356px,97%)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score .da-n{bottom:44px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score .da-n b{font-size:4rem}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score .da-sun{scale:1.35}}
 
 /* ==== the drawer (phones): a dark menu under the page, which slides aside for it. The script is "The drawer" in index.html ==== */
 #menub,#drawer[hidden]{display:none}
-@media (max-width:899px){
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){
   html{--dwx:max(70vw,min(14rem,84vw))}
   @media (min-width:560px){html{--dwx:min(70vw,24rem)}}
   /* the button: top left on every page, away with the page tabs while you read down */
@@ -2281,8 +2281,8 @@ html:not(.rm):not(#_):not(#_) :is(main,.modal,#subnav) :is(.fd-main,.rd,.tw-shar
   html:is(.rm,.lite):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.shell,#menub,#menub path,.dw-hl){transition:none}
   html:is(.rm,.lite).dw-on:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .shell{transform:translate3d(var(--dwx),0,0);border-radius:0}
 }
-@media (max-width:899px) and (max-height:500px){.dw-in{top:env(safe-area-inset-top,0px)}#drawer .dw-me{min-height:44px;margin-bottom:8px;padding-left:56px}#drawer .dw-av{width:44px;height:44px}}
-@media (max-width:899px) and (prefers-reduced-motion:reduce){
+@media (max-width:899px) and (max-height:500px),(min-width:900px) and (max-width:999px) and (max-height:500px) and (max-height:500px){.dw-in{top:env(safe-area-inset-top,0px)}#drawer .dw-me{min-height:44px;margin-bottom:8px;padding-left:56px}#drawer .dw-av{width:44px;height:44px}}
+@media (max-width:899px) and (prefers-reduced-motion:reduce),(min-width:900px) and (max-width:999px) and (max-height:500px) and (prefers-reduced-motion:reduce){
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.shell,#menub,#menub path,.dw-hl,.dw-me,.dw-l),html:not(.rm):not(.lite):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #drawer .dw-l>:is(a,button){transition:none}
   html.dw-on:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .shell{transform:translate3d(var(--dwx),0,0);border-radius:0}
 }
@@ -2354,7 +2354,7 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .h
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .hero .tw-share:is(.on,:focus-visible) .sl{clip-path:inset(0 0 0 0 round 22px)}@media (hover:hover){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .hero .tw-share:hover .sl{clip-path:inset(0 0 0 0 round 22px)}}
 @media (prefers-reduced-motion:no-preference){html:not(.rm):not(.lite) .tw-share .sl{transition:clip-path .26s cubic-bezier(.3,.7,.2,1)}}
 @media (max-width:374px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .hero .tw-acts{gap:6px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .hero .tw-acts .rd{padding-inline:13px;font-size:min(.9375rem,24px)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .hero .tw-acts .tw-share{--sw:min(.8125rem,22px)}}
-@media (min-width:900px){.hsc-f{width:488px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .hero{padding:32px 36px 170px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .hero .verse{max-width:24em}}
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){.hsc-f{width:488px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .hero{padding:32px 36px 170px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .hero .verse{max-width:24em}}
 
 /* Faith: three backgrounds in turn, as in 1.1.70, one on each verse, and the words' color goes with them */
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .sc-day .sc-scene{background:none}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .sc-day .sc-scene::before,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .sc-day .sc-scene::after{display:none}
@@ -2362,8 +2362,8 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scriptur
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scripture.sc-day .vslide:nth-child(3n+2){background:var(--s-book) right 24px bottom 88px/92px no-repeat,color-mix(in srgb,var(--pnk) 64%,#FFF6EA)}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scripture.sc-day .vslide:nth-child(3n){background:var(--s-sun) right 22px bottom 86px/88px no-repeat,color-mix(in srgb,var(--sun) 64%,#FFF6EA)}
 /* no room to spare: the color alone, so nothing sits behind the words */
-@media (max-width:899px) and (max-height:740px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scripture.sc-day .vslide{background:var(--s-scene) 50% 100%/max(100%,760px) auto no-repeat,var(--sky)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scripture.sc-day .vslide:nth-child(3n+2){background:color-mix(in srgb,var(--pnk) 64%,#FFF6EA)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scripture.sc-day .vslide:nth-child(3n){background:color-mix(in srgb,var(--sun) 64%,#FFF6EA)}}
-@media (max-width:899px) and (max-height:500px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scripture.sc-day .vslide:nth-child(3n+1){background:var(--sky)}}
+@media (max-width:899px) and (max-height:740px),(min-width:900px) and (max-width:999px) and (max-height:500px) and (max-height:740px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scripture.sc-day .vslide{background:var(--s-scene) 50% 100%/max(100%,760px) auto no-repeat,var(--sky)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scripture.sc-day .vslide:nth-child(3n+2){background:color-mix(in srgb,var(--pnk) 64%,#FFF6EA)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scripture.sc-day .vslide:nth-child(3n){background:color-mix(in srgb,var(--sun) 64%,#FFF6EA)}}
+@media (max-width:899px) and (max-height:500px),(min-width:900px) and (max-width:999px) and (max-height:500px) and (max-height:500px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scripture.sc-day .vslide:nth-child(3n+1){background:var(--sky)}}
 
 /* ==== from the signed-in, large text and long name checks ==== */
 /* a friend's invite to log a shared workout is a card like the others */
@@ -2381,9 +2381,9 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .swdots .sw
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main :is(.wdone,.fi-mix) :is(span,b):last-child{white-space:nowrap}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .fi-mix>div>b{min-width:max-content}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .fi-nums .fi-r b{overflow-wrap:normal;word-break:normal}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .vh h2{font-size:min(1.875rem,38px)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-stats .fi-wx span{font-size:min(.8125rem,15px)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .fi-cols span{font-size:min(.75rem,14px)}
-@media (min-width:375px) and (max-width:899px) and (min-height:760px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scripture .vslide .vs-q{font-size:min(1.75rem,30px)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scripture .vslide .vs-q.m{font-size:min(1.4375rem,25px)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scripture .vslide .vs-q.l{font-size:min(1.1875rem,21px)}}
+@media (min-width:375px) and (max-width:899px) and (min-height:760px),(min-width:375px) and (min-width:900px) and (max-width:999px) and (max-height:500px) and (min-height:760px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scripture .vslide .vs-q{font-size:min(1.75rem,30px)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scripture .vslide .vs-q.m{font-size:min(1.4375rem,25px)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-scripture .vslide .vs-q.l{font-size:min(1.1875rem,21px)}}
 /* Friends: four roomy tabs, the count sits beside its word */
-@media (max-width:899px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #x40-ftabs#x40-ftabs .sctab.sctab{flex:1 1 auto;justify-content:center;gap:6px;padding:0 10px;font-size:min(.9375rem,17px);letter-spacing:0}}
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #x40-ftabs#x40-ftabs .sctab.sctab{flex:1 1 auto;justify-content:center;gap:6px;padding:0 10px;font-size:min(.9375rem,17px);letter-spacing:0}}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #x40-ftabs .sctab .x42n{position:static;width:auto;min-width:18px;height:18px;padding:0 5px;border-radius:9px;display:grid;place-items:center;font:600 11px/1 var(--f-body);background:var(--go);color:var(--go-ink,#fff)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #x40-ftabs .sctab[aria-selected=true] .x42n{background:var(--bg);color:var(--ink)}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .x41more>summary::after{content:"";width:8px;height:8px;margin:0 4px 0 auto;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .x41more[open]>summary::after{transform:rotate(225deg)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .x41more>summary{display:flex;align-items:center;min-height:44px;font-weight:600;cursor:pointer}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .x41more .x41wk:first-child{border-top:0}
 /* Faith: the tab pill stays put, and the reader's header sticks below the status bar without a double gap */
@@ -2563,7 +2563,7 @@ html:not(.toon) body main :is(.tr-tiles em,.wk-t>b small,.stt-li small,.ghs-tile
 
 html:not(.toon) body :is(main,.modal,.sheet) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select){min-height:var(--h-field);border-radius:var(--r-in);font-size:var(--t-md)}
 html:not(.toon) body :is(main,.modal,.sheet) textarea{border-radius:var(--r-in);font-size:var(--t-md)}
-@media (max-width:899px){html body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea):not(#_){font-size:max(16px,1rem)}}
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){html body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea):not(#_){font-size:max(16px,1rem)}}
 
 html:not(.toon) body main .card{border-radius:var(--r-card)}
 html:not(.toon) body .modal>.card,html:not(.toon) body .modal .mcard,html:not(.toon) body .sheet{border-radius:var(--r-card)}
@@ -2637,7 +2637,7 @@ html:not(.toon) body .modal .mback{background:rgba(0,0,0,.42)}
 :root{--ev-hair:color-mix(in srgb,var(--ink) 9%,transparent);--ev-tile:color-mix(in srgb,var(--ink) 4.5%,var(--surface));--ev-raise:color-mix(in srgb,var(--surface) 86%,#fff 14%)}
 
 html:not(.toon) body main .card{border:1px solid var(--ev-hair);border-radius:var(--r-card);padding:1.15rem 1.15rem;background-image:none}
-@media (min-width:900px){html:not(.toon) body main .card{padding:1.35rem 1.4rem}}
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){html:not(.toon) body main .card{padding:1.35rem 1.4rem}}
 
 html:not(.toon) body main .card :is(.wk-t,.tr-tiles>div,.ghs-tiles>div,.st-tile,.st-cell,.stt-tiles>div,.ft-stat,.tr-hero,.stt-hero,.st-hero){background:var(--ev-tile);border:0;border-radius:var(--r-tile);}
 html:not(.toon) body main .card :is(.wk-ic,.tr-ti){border-radius:50%;background:color-mix(in srgb,var(--ink) 7%,transparent)}
@@ -2692,7 +2692,7 @@ html:not(.toon) body :is(main,.modal,.sheet) :is(input,select,textarea):focus{bo
 }</style>
 <style id="swdesk-style">@layer old{
 
-@media (min-width:900px){
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){
   html body .swbar{justify-content:flex-start;gap:0}
   html body .swbar .swnav{display:none}
   html body .swbar .swdots{display:inline-flex;flex-wrap:nowrap;gap:2px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent)}
@@ -2721,7 +2721,7 @@ html:not(.toon) body :is(main,.modal,.sheet) :is(input,select,textarea):focus{bo
 <style id="coach2-style"></style>
 <style id="topl2-style">@layer old{
 
-@media (max-width:899px){
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){
   html body:not(#_) .topl{top:calc(env(safe-area-inset-top,0px) + 14px);right:max(16px,calc(env(safe-area-inset-right,0px) + 10px));left:auto;gap:8px;align-items:center}
   html body:not(#_) .topl::before{height:calc(env(safe-area-inset-top,0px) + 62px)}
   html body:not(#_) .topl :is(.setfab,.ambbtn.ambtop){width:40px;height:40px;min-width:40px;min-height:40px;padding:0;margin:0;border-radius:50%;display:grid;place-items:center;box-sizing:border-box;
@@ -2783,7 +2783,7 @@ html body:not(#_) #t-week div.wk-grid .wk-t>b{white-space:nowrap;overflow:hidden
 
 #land .ld-links button.lk.ld-login{display:inline-flex}
 
-@media (min-width:900px){}
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){}
 
 
 }</style>
@@ -2963,10 +2963,10 @@ html body:not(#_) :is(.wkr-open,#t-energy .seelink,.card .row.spread .seelink,.c
 @media (hover:hover){html body:not(#_) :is(.wkr-open,#t-energy .seelink,.card .row.spread .seelink,.card .sh>a.small,.card .row.spread>a.small):hover{background:color-mix(in srgb,var(--accent) 20%,var(--surface))}}
 @media (pointer:coarse){html body:not(#_) :is(.wkr-open,.card .row.spread .seelink){min-height:38px}}
 
-@media (min-width:900px){html body:not(#_) #t-energy{display:flex;flex-direction:column}html body:not(#_) #t-energy>.prog{margin-block:auto}
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){html body:not(#_) #t-energy{display:flex;flex-direction:column}html body:not(#_) #t-energy>.prog{margin-block:auto}
   html body:not(#_) #t-streak{justify-content:center}}
 
-@media (max-width:899px){html body:not(#_) .modal>.mcard{position:relative}html body:not(#_) .modal>.mcard::before{content:"";position:absolute;top:7px;left:50%;width:38px;height:5px;margin-left:-19px;border-radius:99px;background:color-mix(in srgb,var(--ink) 16%,transparent);z-index:3;pointer-events:none}}
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){html body:not(#_) .modal>.mcard{position:relative}html body:not(#_) .modal>.mcard::before{content:"";position:absolute;top:7px;left:50%;width:38px;height:5px;margin-left:-19px;border-radius:99px;background:color-mix(in srgb,var(--ink) 16%,transparent);z-index:3;pointer-events:none}}
 
 
 
@@ -2976,7 +2976,7 @@ html body:not(#_) :is(.wkr-open,#t-energy .seelink,.card .row.spread .seelink,.c
 html body:not(#_) .mtoast .mt-act{appearance:none;flex:none;align-self:center;margin-left:.4rem;min-height:34px;padding:0 .85rem;border-radius:999px;border:0;background:color-mix(in srgb,var(--accent) 14%,var(--surface));color:var(--accent);font:700 .82rem var(--f-ui,var(--f-body));cursor:pointer}
 @media (hover:hover){html body:not(#_) .mtoast .mt-act:hover{background:color-mix(in srgb,var(--accent) 22%,var(--surface))}}
 .pol-off{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);z-index:9000;transform:translate(-50%,160%);opacity:0;white-space:nowrap;display:flex;align-items:center;gap:.5rem;max-width:calc(100vw - 32px);padding:.5rem .9rem;border-radius:999px;background:var(--ink);color:var(--surface);font:600 .8rem/1.3 var(--f-ui,var(--f-body));transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.pol-off.in{transform:translate(-50%,0);opacity:1}@media (min-width:900px){.pol-off{bottom:24px}}.pol-off span{width:8px;height:8px;border-radius:50%;background:var(--warn,#F2A93B);flex:none}
+.pol-off.in{transform:translate(-50%,0);opacity:1}@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){.pol-off{bottom:24px}}.pol-off span{width:8px;height:8px;border-radius:50%;background:var(--warn,#F2A93B);flex:none}
 
 .pol-skel{display:flex;flex-direction:column;gap:.55rem;margin-top:.4rem}
 .pol-skel i{display:block;height:.8rem;border-radius:8px;background-size:200% 100%}
@@ -2990,7 +2990,7 @@ html:not(.rm) .pol-skel i{animation:polShim 1.4s linear infinite}
 
 html body:not(#_) #v-session .setform input[type=number]{font-variant-numeric:tabular-nums}
 
-@media (max-width:899px){html body:not(#_) #v-session .card>.row.spread:last-child:has(.btn.primary){position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 86px);z-index:5;margin:0 -.6rem -.4rem;padding:.6rem;border-radius:20px;background:color-mix(in srgb,var(--surface) 86%,transparent);}}
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){html body:not(#_) #v-session .card>.row.spread:last-child:has(.btn.primary){position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 86px);z-index:5;margin:0 -.6rem -.4rem;padding:.6rem;border-radius:20px;background:color-mix(in srgb,var(--surface) 86%,transparent);}}
 .pol-rv{opacity:0;transform:translateY(14px)}
 .pol-rv.pol-in2{opacity:1;transform:none;transition:opacity .55s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
 
@@ -3007,7 +3007,7 @@ html body:not(#_) #v-session .setform input[type=number]{font-variant-numeric:ta
   html body:not(#_) .fgrid>.fcard>.badge{grid-column:2/4;justify-self:start;margin-top:.2rem}
 }
 
-@media (max-width:899px){html body:not(#_) #v-scripture>.sctabs:first-child,html body:not(#_) #v-scripture .sctabs{margin-top:.7rem}}
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){html body:not(#_) #v-scripture>.sctabs:first-child,html body:not(#_) #v-scripture .sctabs{margin-top:.7rem}}
 .pol-conf{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9500}
 
 [tabindex="-1"]:focus:not(:focus-visible),h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus,h3[tabindex="-1"]:focus{outline:none}
@@ -3034,7 +3034,7 @@ textarea{resize:vertical;max-width:100%}
 html body:not(#_) .hrow .hdur .hhr{display:block;margin-top:.1rem;font:500 .74rem var(--f-ui,var(--f-body));color:var(--muted);text-align:right}
 html body:not(#_) .hrow .hdur .hhr span{color:#E5484D}
 
-@media (max-width:899px){html body:not(#_) #v-today>.mhead{order:-2}html body:not(#_) #v-today>.updchip{order:-1;margin-top:.15rem}}
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){html body:not(#_) #v-today>.mhead{order:-2}html body:not(#_) #v-today>.updchip{order:-1;margin-top:.15rem}}
 .ptr{position:fixed;left:50%;top:env(safe-area-inset-top,0px);z-index:9400;width:40px;height:40px;margin-top:0;border-radius:50%;display:none;place-items:center;transform:translate(-50%,-56px);opacity:0;background:var(--surface);color:var(--muted);pointer-events:none}
 .ptr.show{display:grid}.ptr.go{color:var(--accent)}
 .ptr.spin svg{animation:ptrSpin .7s linear infinite}@keyframes ptrSpin{to{transform:rotate(360deg)}}
@@ -3208,7 +3208,7 @@ input[type=checkbox]{accent-color:var(--accent);width:1.1rem;height:1.1rem;margi
 pre.json{margin:0;max-height:220px;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.7rem;font:400 .78rem/1.5 var(--f-mono)}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:.6rem 1rem;border-radius:8px;z-index:40;max-width:min(92vw,420px);font-weight:500}
 .tw{overflow-x:auto}
-@media (max-width:899px){
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){
   .shell{grid-template-columns:minmax(0,1fr);gap:12px;padding-block:12px 40px}
   .side{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);margin-inline:-16px;padding:8px 16px 4px;gap:6px}
   .brand{flex-direction:row;align-items:baseline;gap:.6rem;padding:0}
@@ -3330,7 +3330,7 @@ input[type=text],input[type=number],select,textarea{background:var(--field);bord
 
 .tabs{display:none}
 .morerows{display:flex;flex-direction:column}.morerow{display:flex;justify-content:space-between;align-items:center;padding:.85rem .2rem;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:1.05rem;min-height:44px}.morerow:first-child{border-top:0}
-@media (max-width:899px){
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){
   .shell{padding-block:12px calc(96px + env(safe-area-inset-bottom,0px))}
   .side{display:none}
   body.sheet .side{display:flex;position:fixed;inset:env(safe-area-inset-top,0px) 0 calc(76px + env(safe-area-inset-bottom,0px)) 0;margin:0;padding:1rem max(16px,env(safe-area-inset-right,0px)) 1rem max(16px,env(safe-area-inset-left,0px));overflow:auto;background:var(--bg);z-index:25}
@@ -3502,7 +3502,7 @@ i.mp{background:#ff5d5d}i.mc{background:#3fbf6a}i.mf{background:#4a9dff}
 .wdots{display:flex;gap:6px;flex:1;justify-content:center}.wdots i{width:14px;height:22px;border-radius:7px 7px 9px 9px;border:1.5px solid var(--accent);opacity:.55}.wdots i.on{background:var(--accent);opacity:1}
 .mbar{display:flex;flex-direction:column;gap:.3rem}.mtrack{height:10px;border-radius:99px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden}.mtrack i{display:block;height:100%;border-radius:99px;background:var(--accent)}
 .totop{position:fixed;right:16px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:34;width:44px;height:44px;border-radius:50%;font-size:1.2rem;padding:0}
-@media (min-width:900px){.totop{bottom:24px}}
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){.totop{bottom:24px}}
 
 }</style>
 <style id="lg-style">@layer old{
@@ -3539,7 +3539,7 @@ input[type=text],input[type=number],select,textarea{
 .morerow{border:0;border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent);background:none;border-radius:0}
 .mback{background:rgba(0,0,0,.35);}
 .mcard{border-radius:30px;background-color:color-mix(in srgb,var(--bg) 62%,transparent)}
-@media (max-width:899px){
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){
   .tabs{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));border-radius:32px;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);
     background-color:color-mix(in srgb,var(--bg) 45%,transparent);padding:.5rem .5rem calc(.5rem)}
   .tabs [aria-current=page]{background:color-mix(in srgb,var(--ink) 16%,transparent);border-radius:22px;}
@@ -3942,7 +3942,7 @@ html.lite .a2step.cur .hi::after,html.lite .a2step.cur .a2tap,html.lite .a2step.
 #ai-lvl [data-k=easy][aria-checked=true],[data-act=mklvl][data-k=easy][aria-pressed=true]{background:#30d158;color:#000}#ai-lvl [data-k=mid][aria-checked=true],[data-act=mklvl][data-k=mid][aria-pressed=true]{background:#ff9f0a;color:#000}#ai-lvl [data-k=hard][aria-checked=true],[data-act=mklvl][data-k=hard][aria-pressed=true]{background:#ff453a;color:#fff}
 
 .topl{display:none}
-@media (max-width:899px){.tabs #more{display:none}.clockbar #amb-btn{display:none}
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){.tabs #more{display:none}.clockbar #amb-btn{display:none}
   .topl{display:flex;align-items:center;gap:.45rem;position:fixed;z-index:30;top:calc(env(safe-area-inset-top,0px) + 3px);left:12px}.topl .ambbtn{margin:0}
   body.fitmode .topl{display:none}
   .setfab{display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);transition:transform .25s cubic-bezier(.3,1.4,.5,1),background .3s,color .3s}
@@ -4361,7 +4361,7 @@ html.lite .modal.closing,html.rm .modal.closing{opacity:0;transition:opacity .12
 .dverse cite{display:block;margin-top:.3rem;color:var(--accent);font-weight:600;font-size:.82rem}
 @media (prefers-reduced-motion:no-preference){.dverse.in .savedempty{animation:dv-in .6s cubic-bezier(.2,.8,.2,1)}@keyframes dv-in{from{opacity:0;transform:translateY(6px)}}}
 
-@media (min-width:900px){.swtrack{margin-inline:-46px}.swpage{padding-inline:46px}}
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){.swtrack{margin-inline:-46px}.swpage{padding-inline:46px}}
 .swbar{position:relative;z-index:1}
 
 
@@ -4490,7 +4490,7 @@ html body .clockbar .clk{display:inline-flex;align-items:center;gap:.45rem;heigh
 html body .clockbar .clk,html body .clockbar .clk *{color:var(--accent);font-size:.78rem;font-weight:600;}
 html body .clockbar .clk-date{opacity:.8}
 html.lite body .clockbar .clk{}
-@media (max-width:899px){html body .clockbar,html body .clockbar.under{background:none;border:0;overflow:visible;min-height:34px}html body .clockbar .clk{position:fixed;z-index:30;top:calc(env(safe-area-inset-top,0px) + 3px);right:12px}html body .clockbar::before{content:'';position:fixed;left:0;right:0;top:0;height:calc(env(safe-area-inset-top,0px) + 50px);z-index:29;pointer-events:none;opacity:0;transition:opacity .25s}html body .clockbar.under::before{opacity:1}body.fitmode .clockbar::before{display:none}}
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){html body .clockbar,html body .clockbar.under{background:none;border:0;overflow:visible;min-height:34px}html body .clockbar .clk{position:fixed;z-index:30;top:calc(env(safe-area-inset-top,0px) + 3px);right:12px}html body .clockbar::before{content:'';position:fixed;left:0;right:0;top:0;height:calc(env(safe-area-inset-top,0px) + 50px);z-index:29;pointer-events:none;opacity:0;transition:opacity .25s}html body .clockbar.under::before{opacity:1}body.fitmode .clockbar::before{display:none}}
 
 }</style>
 <style id="swdel-style">@layer old{
@@ -4829,13 +4829,13 @@ html:not(.toon) .rf-row{justify-content:space-between;align-items:center}
 html:not(.toon) .rf-a{margin:.2rem 0 .1rem;padding:.6rem .85rem;border-left:3px solid var(--accent);background:var(--field);border-radius:0 10px 10px 0;line-height:1.45}
 .woff{display:none}
 html:not(.toon) #v-today .card h3,html:not(.toon) #v-today .stack>h3{}
-@media (min-width:900px){html:not(.toon) #v-today .actions{gap:16px}}
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){html:not(.toon) #v-today .actions{gap:16px}}
 html:not(.toon) #v-today>#t-reorder:empty,html:not(.toon) #v-today>#t-bk:empty{display:none}
 html:not(.toon) #v-today .yd-h{margin-top:.1rem}
 #v-today [data-w="tf"].noflag{display:none}
 html:not(.toon) #v-today .yd-s{}
 html:not(.toon) .rail .brand b{color:var(--accent)}
-@media (min-width:900px){html:not(.toon) #v-today .mh-word{display:none}html:not(.toon) #v-today .mh-sub{margin:0;font-size:1.05rem}}
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){html:not(.toon) #v-today .mh-word{display:none}html:not(.toon) #v-today .mh-sub{margin:0;font-size:1.05rem}}
 
 #t-score .ds-wrap{display:flex;align-items:center;gap:1rem}
 #t-score .ds-ring{position:relative;flex:none;width:96px;height:96px}
@@ -4891,7 +4891,7 @@ html.rm #t-score.ds-enter .ds-parts li,html.rm #t-score.ds-pop .ds-ring,html.rm 
 <style id="v224-groups"></style>
 <style id="desk-style">@layer old{
 
-@media (min-width:900px){
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){
   .shell{max-width:1320px;grid-template-columns:256px minmax(0,1fr);gap:28px;padding-block:18px 18px}
   .side{top:18px;height:auto;max-height:calc(100vh - 36px);max-height:calc(100svh - 36px);padding:18px 14px;border-radius:22px;background:var(--surface);border:1px solid var(--line);gap:10px;overflow:auto}
   .side .brand{padding:.2rem .5rem .6rem}
@@ -5042,7 +5042,7 @@ button[data-sure="1"]{background:#E5484D;color:#fff;border-color:#E5484D}
 
 #land .ld-hero{grid-template-columns:1fr 1.05fr}
 #land .ld-feat:has(.ld-duo){grid-template-columns:1fr 1.15fr}
-@media (max-width:899px){
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){
   #land .ld-hero,#land .ld-feat:has(.ld-duo){grid-template-columns:1fr}
   
 }
@@ -5238,7 +5238,7 @@ html body .smgrid:empty,html body .eyebrow:empty{display:none}
 }</style>
 <style id="fix2-style">@layer old{
 
-@media (max-width:899px){
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){
   .topl::before{content:"";position:fixed;left:0;right:0;top:0;height:calc(env(safe-area-inset-top,0px) + 50px);z-index:-1;pointer-events:none}
 }
 
@@ -5286,10 +5286,10 @@ html body .subnav a,html body .sctabs .sctab{flex:1 1 0;min-width:0;text-align:c
 html body .subnav a[aria-current=page],html body .sctabs .sctab[aria-selected=true]{opacity:1;background:var(--accent);color:var(--accent-ink);font-weight:600;}
 
 html body :is(.subnav,.sctabs){margin-left:0;margin-right:0;width:100%;max-width:none;box-sizing:border-box;padding:3px;justify-content:space-between}
-@media (min-width:900px){html body :is(.subnav,.sctabs){max-width:560px}}
-@media (max-width:899px){html body :is(.subnav,.sctabs){margin-top:.65rem}}
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){html body :is(.subnav,.sctabs){max-width:560px}}
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){html body :is(.subnav,.sctabs){margin-top:.65rem}}
 
-@media (max-width:899px){
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){
   html body .topl{left:auto;right:12px;flex-direction:row;gap:.45rem;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:60}
   html body .topl::before{left:-100vw;right:-20px}
   html body .clockbar{display:none}
@@ -5301,7 +5301,7 @@ html body :is(.subnav,.sctabs){margin-left:0;margin-right:0;width:100%;max-width
   html body #v-workouts .wgrid{grid-template-columns:1fr}
 }
 
-@media (max-width:899px){html body .topl{top:calc(env(safe-area-inset-top,0px) + 6px)}}
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){html body .topl{top:calc(env(safe-area-inset-top,0px) + 6px)}}
 
 
 
@@ -5316,7 +5316,7 @@ html body .subnav a,html body .sctabs .sctab{flex:1 1 0}
 html:not(.toon) .mh-word{font:italic 600 1.6rem/1 var(--f-display);color:var(--ink)}
 html:not(.toon) .mh-word span{color:var(--accent);}
 html:not(.toon) .mh-logo{width:1.35rem;height:1.35rem;margin-right:.4rem;color:var(--accent);transform:translateY(-1px)}
-@media (max-width:899px){
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){
   html:not(.toon) #v-today .mhead{justify-content:flex-end;margin-top:calc(-1 * (env(safe-area-inset-top,0px) * 0 + 46px));min-height:38px;padding:0 .2rem .5rem;position:relative;z-index:31;pointer-events:none}
 }
 
@@ -5331,7 +5331,7 @@ html:not(.toon) .mh-logo{width:1.35rem;height:1.35rem;margin-right:.4rem;color:v
 
 
 
-@media (max-width:899px){html body main>section>.subnav:first-child,html body main>section .sctabs{margin-top:.5rem}}
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){html body main>section>.subnav:first-child,html body main>section .sctabs{margin-top:.5rem}}
 
 html:not(.toon) .card h3,html:not(.toon) .card .sh h3,html:not(.toon) .card>.row h3{font-weight:600;font-size:1.2rem;line-height:1.25}
 
@@ -5380,7 +5380,7 @@ html body #gr-code::placeholder{}
 
 
 html{scroll-padding-top:64px}
-@media (min-width:900px){
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){
   
   .side{height:calc(100vh - 36px);height:calc(100svh - 36px);scrollbar-width:none}
   .side::-webkit-scrollbar{display:none}
@@ -5533,9 +5533,9 @@ html:not(.toon) :is(.avatar){}
 .side-coach{display:flex;align-items:center;gap:.55rem;margin:.2rem .6rem .5rem;padding:.55rem .8rem;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 .92rem var(--f-ui);cursor:pointer}
 .side-coach svg{width:18px;height:18px;color:var(--accent)}
 .side-coach:hover{border-color:var(--accent)}
-@media (max-width:899px){.side-coach{display:none}}
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){.side-coach{display:none}}
 
-@media (max-width:899px){
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){
   html[data-vtheme] .tabs{left:max(14px,env(safe-area-inset-left,0px));right:max(14px,env(safe-area-inset-right,0px));bottom:max(10px,calc(env(safe-area-inset-bottom,0px) - 14px));border-radius:999px;border:1px solid var(--line);padding:5px 6px;background:color-mix(in srgb,var(--tabbar,var(--surface)) 88%,transparent)}
   html[data-vtheme] .tabs a{padding:.42rem .2rem;border-radius:999px;min-height:0}
   html:not(.toon)[data-vtheme] .tabs a{min-height:46px;justify-content:center}
@@ -5717,7 +5717,7 @@ html.lite .ftc.grow .ftc-b i{animation:none}@media (prefers-reduced-motion:reduc
   @keyframes mrise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
 }
 
-@media (max-width:899px){body:not(:has(#v-settings:not([hidden]))) #appfoot{display:none}}
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){body:not(:has(#v-settings:not([hidden]))) #appfoot{display:none}}
 .femo,.memo{line-height:1;overflow:hidden}
 .emix{display:grid;grid-template-columns:repeat(2,auto);place-content:center;place-items:center;gap:0 .02em}
 .emix i{line-height:1;font-size:.56em}
@@ -5869,7 +5869,7 @@ html.toon[data-vtheme] input[type=text],html.toon[data-vtheme] input[type=number
 html.toon[data-vtheme] input:focus-visible,html.toon[data-vtheme] select:focus-visible,html.toon[data-vtheme] textarea:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
 html.toon[data-vtheme] input[type=checkbox]{width:1.25rem;height:1.25rem}
 
-@media (max-width:899px){
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){
   html.toon[data-vtheme] .tabs{background-color:var(--surface);background-image:none;border:3px solid var(--edge);border-radius:28px}
   html.toon[data-vtheme] .tabs [aria-current=page]{background:var(--accent);color:var(--accent-ink);border-radius:20px;}
   html[data-vtheme] .tabs a,html[data-vtheme] .tabs button{font-family:var(--f-ui);font-weight:var(--f-uiw);font-size:.74rem;}
@@ -5973,11 +5973,11 @@ html:not(.toon)[data-vtheme] .seg button[aria-checked=true],html:not(.toon)[data
 html:not(.toon)[data-vtheme] .badge{border:0;font-weight:600}
 html:not(.toon)[data-vtheme] :is(input[type=text],input[type=number],input[type=email],input[type=password],input[type=search],input[type=url],input[type=date],input[type=time],select,textarea){background-color:var(--field);border:1px solid var(--line);border-radius:12px;}
 html:not(.toon)[data-vtheme] :is(input,select,textarea):focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-@media (max-width:899px){
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){
   html:not(.toon)[data-vtheme] .tabs{background:var(--tabbar);background-image:none;border:1px solid var(--line);border-radius:24px}
   html:not(.toon)[data-vtheme] .tabs [aria-current=page]{background:var(--accent-soft);color:var(--accent);border-radius:16px;}
 
-@media (max-width:899px){html:not(.toon)[data-vtheme] .tabs{border-radius:999px}html:not(.toon)[data-vtheme] .tabs a>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}html:not(.toon)[data-vtheme] .tabs a{min-height:54px;color:var(--ink)}html:not(.toon)[data-vtheme] .tabs a svg{width:26px;height:26px}html:not(.toon)[data-vtheme] .tabs [aria-current=page] svg{stroke-width:2.1}}
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){html:not(.toon)[data-vtheme] .tabs{border-radius:999px}html:not(.toon)[data-vtheme] .tabs a>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}html:not(.toon)[data-vtheme] .tabs a{min-height:54px;color:var(--ink)}html:not(.toon)[data-vtheme] .tabs a svg{width:26px;height:26px}html:not(.toon)[data-vtheme] .tabs [aria-current=page] svg{stroke-width:2.1}}
 }
 html:not(.toon)[data-vtheme] .nav a[aria-current=page]{background:var(--accent-soft);color:var(--accent);border:0;border-radius:12px}
 html:not(.toon)[data-vtheme] :is(.setfab,.ambbtn){border:1px solid var(--line);background:var(--surface);color:var(--accent)}
@@ -6106,7 +6106,7 @@ html body:not(#_) #v-today .hero,
 html body:not(#_) #v-today .actions .action{background:var(--surface);background-image:none;border:1px solid color-mix(in srgb,var(--ink) 9%,transparent);}
 html body:not(#_) #v-today .actions .action:hover{border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
 
-@media (max-width:899px){
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){
   html body:not(#_) .swbar{justify-content:flex-start;gap:0;background:transparent;border:0;padding:0}
   html body:not(#_) .swbar .swnav{display:none}
   html body:not(#_) .swbar .swdots{display:flex;flex:1 1 auto;min-width:0;max-width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:2px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent)}
@@ -6139,7 +6139,7 @@ html:not(.rm) body:not(#_) :is(main,.modal) .btn:active:not(:disabled){}
 html body:not(#_) :is(.subnav,.sctabs,.swbar .swdots){}
 html body:not(#_) .subnav a[aria-current=page],html body:not(#_) .swbar .swdot.on{}
 
-@media (max-width:899px){html body:not(#_) .tabs{}}
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){html body:not(#_) .tabs{}}
 
 html body:not(#_) .topl :is(.setfab,.ambbtn.ambtop){}
 
@@ -6157,7 +6157,7 @@ html body:not(#_) .dpkcard .wcard,html body:not(#_) .dpk-row{}
 .proterms .linkbtn,.ld-foot button{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 
 }</style><style id="refine2-style">@layer old{
-@media (max-width:899px){
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){
   
   html body:not(#_) :is(.subnav,.sctabs):not([hidden])~.view>.vh :is(h2,.eyebrow){position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0;padding:0}
   html body:not(#_) :is(.subnav,.sctabs):not([hidden])~.view>.vh:not(:has(:is(p,.lede,.row,button,select))){display:none}
@@ -9859,7 +9859,7 @@ function vfSize(){
   var f=$('#sc-feed');if(!f||f.hidden||!f.offsetParent)return;
   var top=f.getBoundingClientRect().top+window.scrollY,bot=footRoom();
   /* 1.1.68: on the smallest phone held upright (320 x 568), 350px is enough room for the verse card, so the buttons sit on the first screen without scrolling. Sideways, where the title and tabs share one line, 220 to 232px holds the longest verse and its buttons, and the page scrolls the rest. */
-  var minH=(window.innerWidth<=340&&window.innerHeight>window.innerWidth)?350:(window.innerHeight<=500&&window.innerWidth<900?(window.innerWidth<700?232:220):380);
+  var minH=(window.innerWidth<=340&&window.innerHeight>window.innerWidth)?350:(window.innerHeight<=500&&window.innerWidth<1000?(window.innerWidth<700?232:220):380);
   var h=Math.max(minH,Math.round(window.innerHeight-top-bot));
   f.style.setProperty('--fh',h+'px');
 }
@@ -11336,7 +11336,7 @@ function copyText(txt,el){
 }
 
 /* Display size: phones and bigger screens each have their own setting */
-var PHONEQ=window.matchMedia?matchMedia('(max-width:899px)'):null;
+var PHONEQ=window.matchMedia?matchMedia('(max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px)'):null;
 function isPhone(){return PHONEQ?PHONEQ.matches:innerWidth<=899}
 function scaleD(){return S.scaleD>0?S.scaleD:S.scale}
 function curScale(){return isPhone()?S.scale:scaleD()}
@@ -16382,7 +16382,7 @@ new MutationObserver(function(){if(!busy){busy=true;run()}}).observe(document.qu
 function closeIt(m){var b=m&&m.querySelector(':scope>.mback[data-act]');if(b){b.click();return true}return false}
 document.addEventListener('keydown',function(e){if(e.key!=='Escape'||e.defaultPrevented)return;var m=top();if(!m||m.id==='wn'||m.id==='ap')return;if(closeIt(m))e.preventDefault()});
 var D=null;
-document.addEventListener('touchstart',function(e){if(e.touches.length!==1||document.documentElement.classList.contains('rm'))return;var m=top();if(!m||matchMedia('(min-width:900px)').matches)return;var c=m.querySelector(':scope>.mcard');if(!c||!c.contains(e.target))return;
+document.addEventListener('touchstart',function(e){if(e.touches.length!==1||document.documentElement.classList.contains('rm'))return;var m=top();if(!m||matchMedia('(min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px)').matches)return;var c=m.querySelector(':scope>.mcard');if(!c||!c.contains(e.target))return;
   if(e.target.closest('input,textarea,select,[contenteditable],.co-list,.co-cl,.co-atts,input[type=range]'))return;
   var sc=e.target.closest('.mcard,[class*=scroll],ul,ol');var y=e.touches[0].clientY,r=c.getBoundingClientRect();if(y-r.top>96&&c.scrollTop>0)return;
   D={m:m,c:c,y0:y,dy:0,t0:Date.now(),on:false,st:c.scrollTop}},{passive:true});
@@ -16512,7 +16512,7 @@ html body:not(#_) .procard .probuy{margin-top:.1rem}
 .brand .pro-logo,.mh-word .mh-pro{display:none}
 html.is-pro .brand>b{display:none}
 html.is-pro .brand .pro-logo{display:inline-flex;font-size:1.75rem}
-@media (max-width:899px){html.is-pro .brand .pro-logo{font-size:1.45rem}}
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){html.is-pro .brand .pro-logo{font-size:1.45rem}}
 html.is-pro .mh-word{font-size:0}
 html.is-pro .mh-word>:not(.mh-pro){display:none}
 html.is-pro .mh-word .mh-pro{display:inline-flex;font-size:1.45rem}
@@ -16596,12 +16596,12 @@ html body:not(#_) .pgb .pb-t i[style*="width:0"]{min-width:0}
 html body:not(#_) aside.side .nav a{border-radius:12px}
 @media (min-width:700px){html body:not(#_) #t-week div.wk-grid .wk-dots{max-width:none}}
 html:not(.toon) body main :is(.tw-eye){font:600 var(--t-xs)/1.3 var(--f-body,system-ui);color:var(--muted)}
-@media (min-width:900px){html:not(.toon) body:not(#_) .mh-greet{font-weight:800;font-size:clamp(2.2rem,2.6vw,2.7rem);}}
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){html:not(.toon) body:not(#_) .mh-greet{font-weight:800;font-size:clamp(2.2rem,2.6vw,2.7rem);}}
 
 
 html:not(.toon) body:not(#_) main :is(#w-types,#w-sports) .chip{border-radius:16px}
 html:not(.toon) body:not(#_) main :is(#w-types,#w-sports) .chip svg.emi{width:1.75em;height:1.75em}
-@media (max-width:899px){html body:not(#_) .swbar .swdot.on{background:color-mix(in srgb,#fff 14%,var(--surface))}}
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){html body:not(#_) .swbar .swdot.on{background:color-mix(in srgb,#fff 14%,var(--surface))}}
 html body:not(#_) .lvl{}
 html body:not(#_) #w-edit label.f:not(.small){font-size:.86rem;color:var(--muted)}
 html body:not(#_) #sh-plans:empty{display:none}
@@ -16626,7 +16626,7 @@ html body:not(#_) #v-session .setform input[type=number]{text-align:center}
 html body:not(#_) .fxbig{border-radius:18px;font-weight:700}
 html body.fitmode .wslide.fxs+.wslide.fxs{border-top:0}
 @media (min-width:700px){html body.fitmode .fxtop{max-width:560px;margin-left:auto;margin-right:auto;width:100%}}
-@media (max-width:899px){html body:not(#_) #v-session .card>.row.spread:last-child:has(.btn.primary){background:var(--surface)}}
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){html body:not(#_) #v-session .card>.row.spread:last-child:has(.btn.primary){background:var(--surface)}}
 
 
 @media (min-width:1000px){html body:not(#_) #v-eat>#t-targets{align-self:start;height:auto;min-height:0}}
@@ -16656,7 +16656,7 @@ html body:not(#_) :is(.a2x,.procard .proclose){width:36px;height:36px;min-width:
 @media (min-width:700px){html body:not(#_) .modal>.mcard::before{content:none}}
 html body:not(#_) #mk>.mcard::before{content:none}
 @media (max-width:699px){html:not(.toon) body:not(#_) .modal:not(#mk)>.mcard{border-bottom-left-radius:0;border-bottom-right-radius:0}}
-@media (min-width:900px){html body:not(#_) .toasts{left:auto;right:20px;transform:none;align-items:flex-end;width:min(360px,calc(100vw - 40px))}}
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){html body:not(#_) .toasts{left:auto;right:20px;transform:none;align-items:flex-end;width:min(360px,calc(100vw - 40px))}}
 html.lite body .mtoast .mt-bar,html.rm body .mtoast .mt-bar{opacity:0}
 @media (prefers-reduced-motion:reduce){html body .mtoast .mt-bar{opacity:0}}
 html body:not(#_) .a2card{padding:1.1rem 1.2rem calc(1.2rem + env(safe-area-inset-bottom,0px))}
@@ -16687,7 +16687,7 @@ html body:not(#_) #land .ld-end p{color:var(--muted)}
 
 }</style>
 <style id="v222-home">@layer old{
-@media (min-width:900px){
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){
   
   html body:not(#_) #v-today .actions .action{justify-content:flex-start}
   html body:not(#_) #v-today .actions .action>svg{width:30px;height:30px;margin-bottom:.35rem}
@@ -16704,7 +16704,7 @@ html body:not(#_) #land .ld-end p{color:var(--muted)}
   html body:not(#_) #t-plan .tplrep .fcard .fn{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 }
 
-@media (min-width:900px) and (max-height:700px){html body:not(#_) .clockbar{position:relative;top:auto}}
+@media (min-width:1000px) and (max-height:700px),(min-width:900px) and (max-width:999px) and (min-height:501px) and (max-height:700px){html body:not(#_) .clockbar{position:relative;top:auto}}
 
 html body:not(#_) #fp-sw .swbar .swdots{justify-content:flex-start;overflow-x:auto;scrollbar-width:none;scroll-padding-inline:8px}
 html body:not(#_) #fp-sw .swbar .swdots::-webkit-scrollbar{display:none}
@@ -16717,7 +16717,7 @@ html body:not(#_) #fp-sw .swdot:not(.on){opacity:.78}
 }</style>
 <style id="v221-ui">@layer old{
 
-@media (orientation:landscape) and (min-width:900px){
+@media (orientation:landscape) and (min-width:1000px),(orientation:landscape) and (min-width:900px) and (max-width:999px) and (min-height:501px){
   html body.fitmode:not(#_) .shell{grid-template-columns:minmax(0,1fr);max-width:1100px}
   html body.fitmode:not(#_) .side{display:none}
 }
@@ -16731,14 +16731,14 @@ html body:not(#_) #fp-sw .swdot:not(.on){opacity:.78}
   html body.fitmode:not(#_) .wslide .setform{margin-top:.4rem}
 }
 
-@media (max-width:899px){
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){
   html body:not(#_) .tabs{left:50%;right:auto;width:min(480px,calc(100% - 28px));transform:translateX(-50%)}
   
   html body:not(#_) :is(.subnav,.sctabs){max-width:560px}
   
   html body:not(#_) #v-scripture .sctabs{margin-top:10px}
 }
-@media (orientation:landscape) and (max-width:899px){
+@media (orientation:landscape) and (max-width:899px),(orientation:landscape) and (min-width:900px) and (max-width:999px) and (max-height:500px){
   html body:not(#_) .tabs a,html body:not(#_) .tabs button{min-height:40px}
   
   html body:not(#_) #v-session .card>.row.spread:last-child:has(.btn.primary){bottom:calc(env(safe-area-inset-bottom,0px) + 66px)}
@@ -16752,14 +16752,14 @@ body:has(#v-session:not([hidden]) [data-act=pstart]) #totop{display:none!importa
 
 html body:not(#_) .sctabs .sctab{min-height:0;padding-block:8px}
 
-@media (min-width:900px){html body:not(#_) .sctabs{margin-top:0}}
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){html body:not(#_) .sctabs{margin-top:0}}
 
 html body:not(#_) #hs-body .hempty .sempty-ic{display:grid;place-items:center}
 html body:not(#_) #hs-body .hempty .sempty-ic svg{width:40px;height:40px;color:var(--accent)}
 
 html body:not(#_) #m-list>li.dempty{list-style:none;border-bottom:0}
 
-@media (min-width:900px){html body:not(#_) #v-meals>.card{align-self:start}}
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){html body:not(#_) #v-meals>.card{align-self:start}}
 
 html body:not(#_) #m-sum .btn.sm{min-height:40px;min-width:40px}
 
@@ -16860,7 +16860,7 @@ html body:not(#_) #land .ld-faq details p{margin:-4px 0 18px;max-width:36em;font
 html body:not(#_) #land .ld-priv{padding:clamp(22px,3vw,34px)}
 html body:not(#_) #land .ld-priv p{line-height:1.62;max-width:36em}
 html body:not(#_) #land .ld-priv h3{font-size:1.02rem}
-@media (min-width:900px){
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){
   html body:not(#_) #land .ld-priv,html body:not(#_) #land .ld-faq{max-width:none}
   html body:not(#_) #land .ld-priv{columns:2;column-gap:48px}
   html body:not(#_) #land .ld-priv h3{break-after:avoid;break-inside:avoid}
@@ -16887,7 +16887,7 @@ html body:not(#_) #onb .onb-pos{font:500 .78rem/1.2 var(--f-ui);color:var(--mute
 
 
 
-@media (hover:hover) and (pointer:fine) and (min-width:900px){}
+@media (hover:hover) and (pointer:fine) and (min-width:1000px),(hover:hover) and (pointer:fine) and (min-width:900px) and (max-width:999px) and (min-height:501px){}
 
 
 
@@ -17033,7 +17033,7 @@ html:not(.toon) body:not(#_) #v-today .hero .tw-share:hover{background:color-mix
 
 @media (max-width:360px){html:not(.toon) body:not(#_) #v-today .hero .verse.q.xlong{font-size:1.04rem;line-height:1.4}}
 
-@media (min-width:900px){html:not(.toon) body:not(#_) #v-today .hero .verse.q{font-size:1.62rem;max-width:28em}html:not(.toon) body:not(#_) #v-today .hero .verse.q.long{font-size:1.42rem}html:not(.toon) body:not(#_) #v-today .hero .verse.q.xlong{font-size:1.24rem}}
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){html:not(.toon) body:not(#_) #v-today .hero .verse.q{font-size:1.62rem;max-width:28em}html:not(.toon) body:not(#_) #v-today .hero .verse.q.long{font-size:1.42rem}html:not(.toon) body:not(#_) #v-today .hero .verse.q.xlong{font-size:1.24rem}}
 
 }</style>
 <style id="v11-a08"></style>
@@ -17122,7 +17122,7 @@ html.lite body:not(#_) :is(#t-refl) *{animation:none}
 </script>
 <style id="v11-a13">@layer old{
 
-@media (min-width:900px){html body:not(#_) #w-sw .swdots .swdot{flex:1 0 auto}html body:not(#_) #w-sw .swdot>span b{max-width:none;overflow:visible}}
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){html body:not(#_) #w-sw .swdots .swdot{flex:1 0 auto}html body:not(#_) #w-sw .swdot>span b{max-width:none;overflow:visible}}
 
 html body:not(#_) #v-workouts .wcard{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"cat meta" "name name" "mu mu";align-items:center;column-gap:.6rem;row-gap:.3rem;padding:.8rem .95rem .85rem}
 html body:not(#_) #v-workouts .wcard>.wcat{grid-area:cat;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -17147,7 +17147,7 @@ html body:not(#_) #v-workouts .wcwrap>.wcard{padding-right:3rem}
 .wonsch li>svg{color:var(--accent)}
 html body:not(#_) #v-workouts .wcwrap[hidden]{display:none!important}
 
-@media (min-width:900px){html body:not(#_) #v-workouts .wgrid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}}
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){html body:not(#_) #v-workouts .wgrid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}}
 
 html body:not(#_) .wlvf{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:.1rem 0 .2rem}
 html body:not(#_) .wlvf .chip{min-height:36px}
@@ -17166,7 +17166,7 @@ html body:not(#_) #w-saved .wfirst p{margin:0}
 
 html body:not(#_) #v-workouts:has(#w-cur:not([hidden])) #w-streak{display:none}
 html body:not(#_) #w-detail .wexn{white-space:nowrap}
-@media (max-width:899px){html body:not(#_) #w-detail>.wdet{order:2}html body:not(#_) #w-detail>.wadd{order:3}}
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){html body:not(#_) #w-detail>.wdet{order:2}html body:not(#_) #w-detail>.wadd{order:3}}
 
 }</style>
 <script>/* 1.1 Workouts browsing */
@@ -17347,8 +17347,8 @@ html body:not(#_) #w-edit .erbtn .btn.sm[disabled]{opacity:.35;pointer-events:no
 html body:not(#_) #w-edit input[type=number]{font-variant-numeric:tabular-nums}
 html body:not(#_) #w-edit .webar{position:sticky;bottom:12px;z-index:5;margin:.6rem -.6rem 0;padding:.6rem;border-radius:18px;background:color-mix(in srgb,var(--card,var(--bg)) 88%,transparent);}
 html body:not(#_) #w-edit .webar .btn{flex:1 1 0;min-height:46px}
-@media (min-width:900px){html body:not(#_) #w-edit .webar .btn{flex:0 0 auto;min-width:9rem}}
-@media (max-width:899px){
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){html body:not(#_) #w-edit .webar .btn{flex:0 0 auto;min-width:9rem}}
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){
   html body:not(#_) #w-edit .webar{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
   html body:not(#_) #w-edit .erow.erow2{padding:.7rem 0 .5rem;row-gap:.45rem}
   html body:not(#_) #w-edit .erow2 .erbtn{margin-top:-.1rem}
@@ -17626,7 +17626,7 @@ html body:not(#_) .topl :is(.setfab,.ambbtn.ambtop):active{transform:translateZ(
 html body:not(#_) .topl :is(.setfab,.ambbtn.ambtop) svg{width:20px;height:20px;pointer-events:none}
 @media (max-width:360px){html body:not(#_) .topl :is(.setfab,.ambbtn.ambtop){width:40px;height:40px;min-width:40px;min-height:40px}}
 
-@media (max-width:899px){
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){
   html body:not(#_) .tabs{position:fixed;top:auto;-webkit-transform:translate3d(-50%,0,0);transform:translate3d(-50%,0,0);will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}
   html body:not(#_) #totop{position:fixed;left:auto;top:auto;right:max(14px,calc(env(safe-area-inset-right,0px) + 12px));bottom:calc(max(10px,env(safe-area-inset-bottom,0px) - 14px) + 6px);width:42px;height:42px;min-width:42px;min-height:42px;margin:0;-webkit-transform:translateZ(0);transform:translateZ(0);touch-action:manipulation}
   html:not(.toon) body:not(#_) #totop{background:color-mix(in srgb,var(--surface,#fff) 96%,var(--ink));color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);}
@@ -18026,7 +18026,7 @@ html body:not(#_) .smgrid>.qcard .fn,html body:not(#_) .qcard .fn{display:flex;f
        iPhone can leave the bottom edge of the page short after the keyboard closes (sometimes without telling the page),
        and anything pinned to the bottom then floats up. The top edge never moves, so nothing can float. */
     var fh=S?((HM[w]||0)||lv||sc):0;if(S&&sc&&fh>sc)fh=sc;
-    if(S&&(window.matchMedia?matchMedia('(max-width:899px)').matches:w<=899)&&fh>300){R.classList.add('sabar');R.style.setProperty('--barref',Math.round(fh)+'px');
+    if(S&&(window.matchMedia?matchMedia('(max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px)').matches:w<=899)&&fh>300){R.classList.add('sabar');R.style.setProperty('--barref',Math.round(fh)+'px');
       R.style.setProperty('--vvt',(!focus&&!zoom&&vt>1&&vt<fh*.6)?Math.round(vt)+'px':'0px');
       R.classList.remove('vgap');R.style.removeProperty('--vgap');
       if(kbOpen)R.classList.add('kb');else if(!focus)R.classList.remove('kb');return}
@@ -18402,7 +18402,7 @@ html body:not(#_) .procard .mpro-p{font-size:.5em}
 .stk-rest{padding:.45rem .25rem;margin-top:.1rem;min-height:32px}
 
 
-@media (display-mode: standalone) and (max-width:899px){
+@media (display-mode: standalone) and (max-width:899px),(display-mode: standalone) and (min-width:900px) and (max-width:999px) and (max-height:500px){
 html:not(#x) body:not(#_):not(#__) #tabs.tabs{top:calc(var(--barref,100lvh) + var(--vvt,0px) - max(10px,calc(env(safe-area-inset-bottom,0px) - 14px)));bottom:auto;translate:0 -100%}
 html:not(#x) body:not(#_):not(#__) #totop{top:calc(var(--barref,100lvh) + var(--vvt,0px) - max(10px,calc(env(safe-area-inset-bottom,0px) - 14px)) - 6px);bottom:auto;translate:0 -100%}
 
@@ -18606,7 +18606,7 @@ html:not(.toon) body:not(#_) .probuy:not([disabled])::after{content:"";position:
 
 
 
-@media (max-width:899px){
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){
   html body:not(#_) .vpg:has(.vbar .vdot) .vtrack{padding-right:0}
   html body:not(#_) .vpg>.vbar{right:4px;gap:2px;pointer-events:auto;opacity:.75}
   html body:not(#_) .vpg>.vbar .vdot{padding:3px 4px;min-width:0;min-height:0}
@@ -19074,7 +19074,7 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) :is(a,button,input,texta
 
 
 
-@media (max-width:899px){
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .tabs{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));width:auto;max-width:460px;margin:0 auto;transform:none;display:flex;align-items:center;gap:2px;border-radius:99px;border:0;background:#15161A;padding:6px;height:auto}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .tabs a{flex:1 1 0;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:46px;border-radius:99px;background:none;border:0;color:#C3C8CF}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .tabs a>span{display:none}
@@ -19177,7 +19177,7 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-today .hero::after{wi
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .tabs a svg{opacity:1}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .gt-card>:first-child:has(svg){background:#fff}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .gt-card>:first-child svg{color:var(--k)}
-@media (max-width:899px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #land .ld-hero{background-position:right 20px bottom 26px,center bottom,right 16px bottom 170px,0 0;background-size:112px,max(100%,1000px) auto,64px,auto}}
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #land .ld-hero{background-position:right 20px bottom 26px,center bottom,right 16px bottom 170px,0 0;background-size:112px,max(100%,1000px) auto,64px,auto}}
 
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #onb .onb-rail{background-position:center bottom 62px,0 0}
 @media (max-width:480px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-week .wk2-l{font-size:.8rem;overflow:visible;text-overflow:clip}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-week .wk2-gbtn{font-size:.8rem}}
@@ -19194,7 +19194,7 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-macros:empty{display:
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .mtoast{background:#15161A;color:#fff;}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .mtoast :is(b,.mt-m,.mt-s){color:#fff;opacity:1}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .mtoast .mt-act{background:#FFC531;color:#15161A;min-height:44px}
-@media (max-width:899px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) :is(#v-workouts,#v-schedule,#v-history,#v-stats,#v-eat,#v-drink,#v-meals,#v-foods)>.vh{margin:0 0 -8px}}
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) :is(#v-workouts,#v-schedule,#v-history,#v-stats,#v-eat,#v-drink,#v-meals,#v-foods)>.vh{margin:0 0 -8px}}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .linkbtn{min-height:44px}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main .wk2-gic{min-height:44px}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-schedule b,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-history span,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-stats span{font-size:max(12px,1em)}
@@ -19202,8 +19202,8 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-schedule b,html:not(#
 }</style>
 <style id="v1145">@layer old{
 
-@media (max-width:899px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .tabs{min-height:58px;box-sizing:border-box}}
-@media (display-mode:standalone) and (max-width:899px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #tabs.tabs{bottom:auto;height:auto}}
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .tabs{min-height:58px;box-sizing:border-box}}
+@media (display-mode:standalone) and (max-width:899px),(display-mode:standalone) and (min-width:900px) and (max-width:999px) and (max-height:500px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #tabs.tabs{bottom:auto;height:auto}}
 html.sabar:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #tabs.tabs{bottom:auto;height:auto}
 
 
@@ -19388,7 +19388,7 @@ html:not(.toon)[data-vtheme="ink"]{--k:#15161A;--org:#F58E4E;--sun:#FFC531;--sky
 html:not(.toon)[data-vtheme="veil"]{--k:#0E141D;--org:#F1736A;--sun:#5ED3C1;--sky:#DAE1EB;--pnk:#A7B9D6;--shr:10,14,21}
 
 
-@media (max-width:899px){
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .tabs{border:1px solid rgba(255,255,255,.15);transition:transform .28s cubic-bezier(.2,.8,.2,1),padding .24s cubic-bezier(.2,.8,.2,1),opacity .2s;transform-origin:50% 100%}
 html.lite:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .tabs,html.noglass:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) .tabs{}
 }
@@ -19422,7 +19422,7 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #land .ld-hero::
 
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #land .ld-hero{background:var(--s-loaf) right clamp(16px,6vw,70px) bottom 26px/128px no-repeat,var(--s-scene) center bottom/max(100%,1000px) auto no-repeat,var(--sky)}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #land .ld-hero::before{right:4%;top:6%;transform:scale(1.65)}
-@media (max-width:899px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #land .ld-hero{background-position:right 20px bottom 26px,center bottom,0 0;background-size:112px,max(100%,1000px) auto,auto}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #land .ld-hero::before{right:16px;top:auto;bottom:170px;transform:none}}
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #land .ld-hero{background-position:right 20px bottom 26px,center bottom,0 0;background-size:112px,max(100%,1000px) auto,auto}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #land .ld-hero::before{right:16px;top:auto;bottom:170px;transform:none}}
 
 
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #v-today .hero{padding-left:1.15rem;padding-right:1.15rem}
@@ -19458,7 +19458,7 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) :is(.hero,.actio
 html:not(.toon) body:not(#_):not(#_) :is(.hstats span,.sstats small,.pstats small,.wk2-stats small,.ghs-steps em,.ghs-m,.ftt small){font-size:.72rem;font-weight:500}
 :where(html:not(.toon)) :where(.stt-gl span,.stt-avg span,.stt-x,.hrc-x,.hrc-y,.tr-col>span){font-weight:500}
 
-@media (max-width:899px){html:not(.toon) body:not(#_) .topl::before{}}
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){html:not(.toon) body:not(#_) .topl::before{}}
 html:not(.toon) body:not(#_) .clockbar::before{}
 html:not(.toon) body:not(#_) .onb-foot{}
 html:not(.toon) body:not(#_) .x7th span{}
@@ -19491,7 +19491,7 @@ html[data-vtheme]:not([data-vtheme="paper"]):not(#_):not(#_):not(#_):not(#_):not
 }</style>
 <style id="v1168">@layer old{
 
-@media (max-width:899px){html.kb:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body #tabs.tabs{display:none}html.kb:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .tab-peek{display:none}}
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){html.kb:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body #tabs.tabs{display:none}html.kb:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .tab-peek{display:none}}
 
 html.tabs-compact:not(.toon):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(#_) #tabs.tabs{transform:translateY(6px) scale(.9)}
 html.tabs-compact:not(.toon):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(#_) #tabs.tabs a,html.tabs-compact:not(.toon):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(#_) #tabs.tabs button{min-height:50px}
@@ -19546,7 +19546,7 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .dr-ok{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--x50b);color:var(--x50bi)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #t-score .dr-ok svg{width:22px;height:22px}
 
 .pgname{display:none}
-@media (max-width:899px){html:not(.toon) .pgname:not(:empty){display:block;position:absolute;left:20px;top:calc(env(safe-area-inset-top,0px) + 12px);margin:0;font:700 1.9rem/44px var(--f-body);color:var(--ink);z-index:41}}
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){html:not(.toon) .pgname:not(:empty){display:block;position:absolute;left:20px;top:calc(env(safe-area-inset-top,0px) + 12px);margin:0;font:700 1.9rem/44px var(--f-body);color:var(--ink);z-index:41}}
 
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) main #w-streak.card{background:var(--org);color:var(--k);overflow:hidden}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.toon) #w-streak :is(b,span,p,.small,.muted){color:var(--k)}
@@ -19608,7 +19608,7 @@ html{-webkit-tap-highlight-color:transparent}
 .seelink:not(#_){display:inline-flex;align-items:center;justify-content:center;min-width:44px}
 
 /* messages move to the top while a pop-up is open, so they never cover its buttons */
-@media (max-width:899px){body:has(.modal:not([hidden])) .toasts{top:calc(env(safe-area-inset-top,0px) + 10px);bottom:auto}}
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){body:has(.modal:not([hidden])) .toasts{top:calc(env(safe-area-inset-top,0px) + 10px);bottom:auto}}
 
 /* long pop-ups: contained scroll, quiet thin scrollbar */
 :is(.modal>.card,.modal .mcard,.sheet){overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 26%,transparent) transparent}
@@ -19636,7 +19636,7 @@ html:not(.rm) .modal .mx:active{transform:scale(.94)}
 </style>
 <style id="ui-v1176">
 /* ==== 1.1.76: iPhone 13 Pro Max drawer polish, 16-theme Home-verse skies, unified titles, and refined This week ==== */
-@media (max-width:899px){
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){
   /* --- Side drawer: Home-verse-of-the-day sky backdrop for all 16 themes --- */
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #drawer{
     --dw-ink:#fff;--dw-mut:rgba(255,255,255,.72);--dw-pill:rgba(255,255,255,.11);--dw-act-bg:rgba(255,255,255,.18);
@@ -19718,7 +19718,7 @@ html:not(.rm) .modal .mx:active{transform:scale(.94)}
 }
 /* Keep Sets | Reps | Weight crisp; timed/distance exercises fill 2 equal columns */
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .fi-prep .fi-pf:not(:has(input[id^=pw-])){grid-template-columns:repeat(2,minmax(0,1fr))}
-@media (max-width:899px) and (max-height:430px) and (orientation:landscape){
+@media (max-width:899px) and (max-height:460px) and (orientation:landscape),(min-width:900px) and (max-width:999px) and (max-height:500px) and (max-height:460px) and (orientation:landscape){
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-scripture>.vh:not([hidden]){display:flex;flex-direction:row;align-items:center;gap:14px;padding-right:0}
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-scripture>.vh h2{margin:0;padding:0 0 0 52px;flex:none}
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #drawer::after{height:120px}
@@ -19752,7 +19752,7 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk
 #wkr-card .fi-st i{border-radius:6px 6px 2px 2px;background:var(--org,var(--accent))}
 #wkr-card .wkr-v{margin:4px 0 0;padding:14px 16px;border:0;border-left:3px solid var(--accent);border-radius:14px;background:var(--fill);font:500 1rem/1.5 var(--f-display,Georgia,serif);color:var(--ink)}
 #wkr-card .wkr-v cite{display:block;margin-top:6px;font:600 .8125rem/1.2 var(--f-body);font-style:normal;color:var(--muted)}
-@media (max-width:899px){#wkr-card{padding-bottom:calc(var(--s6) + env(safe-area-inset-bottom,0px))}}
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){#wkr-card{padding-bottom:calc(var(--s6) + env(safe-area-inset-bottom,0px))}}
 @media (prefers-reduced-motion:reduce){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-bar i,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk2-d{transition:none}}
 </style>
 <style id="ui-v1179">
@@ -19767,7 +19767,7 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk
   html.lite:not(.rm):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .view.vin:not([hidden]){animation:pgFade .18s ease-out}
 }
 /* the menu on a slower phone: the page still slides aside, without the tilt */
-@media (max-width:899px) and (prefers-reduced-motion:no-preference){
+@media (max-width:899px) and (prefers-reduced-motion:no-preference),(min-width:900px) and (max-width:999px) and (max-height:500px) and (prefers-reduced-motion:no-preference){
   html.lite:not(.rm):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.shell,.dw-hl){transition:transform .28s cubic-bezier(.32,.72,0,1)}
 }
 /* ---- touch: it answers within a tenth of a second, and lets go a little slower. Long rows still dim instead of shrinking ---- */
@@ -19782,7 +19782,7 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk
 @media (prefers-reduced-motion:no-preference){html:not(.rm):not(.lite) .frmenu.frmenu{animation:mnGrow .16s cubic-bezier(.2,.8,.2,1)}}
 
 /* ---- phones: the page title is locked at the top right. The words in the page keep their place and stay for screen readers ---- */
-@media (max-width:899px){
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .pgname:not(:empty){position:fixed;left:auto;right:calc(10px + env(safe-area-inset-right,0px));z-index:41;box-sizing:border-box;max-width:calc(100% - 84px);padding:0 12px;border-radius:22px;font-size:min(1.875rem,38px);text-align:right;pointer-events:none;transition:background-color .2s,box-shadow .2s}
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(.fitmode):has(#v-scripture:not([hidden])) .pgname:not(:empty){display:block}
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main :is(#v-friends,#v-settings,#v-themes,#v-scripture)>.vh h2{opacity:0}
@@ -19793,8 +19793,8 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-week .wk
   html.kb.tl-s:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .pgname:not(:empty){visibility:hidden}
   html.dw:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .pgname:not(:empty){top:calc(env(safe-area-inset-top,0px) + 8px + var(--dwy,0px))}
 }
-@media (max-width:899px) and (prefers-reduced-transparency:reduce){html.tl-s:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .pgname:not(:empty){background:var(--pane);-webkit-backdrop-filter:none;backdrop-filter:none}}
-@media (max-width:899px) and (max-height:430px) and (orientation:landscape){
+@media (max-width:899px) and (prefers-reduced-transparency:reduce),(min-width:900px) and (max-width:999px) and (max-height:500px) and (prefers-reduced-transparency:reduce){html.tl-s:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .pgname:not(:empty){background:var(--pane);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (max-width:899px) and (max-height:460px) and (orientation:landscape),(min-width:900px) and (max-width:999px) and (max-height:500px) and (max-height:460px) and (orientation:landscape){
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-scripture>.vh h2{width:52px;padding:0;overflow:hidden}
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-scripture>.vh .sctabs{margin-right:92px}
 }
@@ -19805,14 +19805,14 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .hero .tw-share:is(.on,:focus-visible) .sl b{visibility:visible}
 @media (hover:hover){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .hero .tw-share:hover .sl b{visibility:visible}}
 /* the goal pencil keeps clear of the word beside it */
-@media (max-width:899px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #t-week .wk2-gic{align-self:center;width:30px;height:30px;min-width:30px;min-height:30px;margin-block:7px;margin-right:-8px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #t-week .wk2-gic::before{inset:-7px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #t-week .wk2-gic svg{width:14px;height:14px}}
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #t-week .wk2-gic{align-self:center;width:30px;height:30px;min-width:30px;min-height:30px;margin-block:7px;margin-right:-8px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #t-week .wk2-gic::before{inset:-7px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #t-week .wk2-gic svg{width:14px;height:14px}}
 /* Cancel and Start sit on the bottom edge: the bar they used to clear is gone */
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .fi-pb{bottom:0;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
 /* Plan your week starts where every other card starts */
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #sh-make .fi-sh{margin:0;padding:0;min-height:36px}
 
 /* ---- Home: the loaf and the name at the top right, like the titles ---- */
-@media (max-width:899px){
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(.fitmode) .pgname.tl-home:not(:empty){display:none;align-items:center;gap:0;max-width:calc(100% - 76px);font:italic 600 min(1.625rem,34px)/44px var(--f-verse);letter-spacing:0}
   html:not(.landing):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(.fitmode):has(#v-today:not([hidden])) .pgname.tl-home:not(:empty){display:flex}
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .pgname.tl-home svg{flex:none;width:24px;height:24px;margin-right:7px}
@@ -19833,7 +19833,7 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #prom .probar p.small{margin:0;text-align:center;line-height:1.35}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #prom .probar.flow{position:static;margin:0 0 var(--s4);padding:0;box-shadow:none;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 /* short phones: a lower picture, so the plans are seen above the button */
-@media (max-width:899px) and (max-height:740px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #prom .mscene:has(.prom-k){padding-top:18px;padding-bottom:46px;margin-bottom:var(--s2)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #prom .mscene:has(.prom-k)::before{height:38px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #prom .mscene:has(.prom-k) h3{font-size:1.5rem;margin-bottom:4px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #prom .probar{padding-top:10px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #prom .probar :is(.prorenew,p.small){font-size:.8125rem;line-height:1.32}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #prom .probar .prorenew{margin-bottom:8px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #prom .probar .probuy{margin-bottom:6px}}
+@media (max-width:899px) and (max-height:740px),(min-width:900px) and (max-width:999px) and (max-height:500px) and (max-height:740px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #prom .mscene:has(.prom-k){padding-top:18px;padding-bottom:46px;margin-bottom:var(--s2)}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #prom .mscene:has(.prom-k)::before{height:38px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #prom .mscene:has(.prom-k) h3{font-size:1.5rem;margin-bottom:4px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #prom .probar{padding-top:10px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #prom .probar :is(.prorenew,p.small){font-size:.8125rem;line-height:1.32}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #prom .probar .prorenew{margin-bottom:8px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #prom .probar .probuy{margin-bottom:6px}}
 
 /* ---- a food's pop-up grows out of its card and goes back into it: the usual slide stays off for those two ---- */
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .modal.mv-grow:not(.closing)>.mcard,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .modal.mv-grow:not(.closing)>.mcard>*,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .modal.mv-shrink.closing>.mcard{animation:none!important}
@@ -19925,7 +19925,7 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
 /* ---- big headlines, 28px and up: letters a little closer, the same on every page. Page titles were already a touch closer and stay as they are; small text is left alone ---- */
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(main :is(h1,h2):not(.vh h2),#e-quick>h3,#coach .co-hello h4,.modal .mscene h3,.onb-panel h2,#wel h2,#land h2,.frw-hd h2){letter-spacing:-.015em}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .modal .fd-t h4,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .modal h4:not(.co-hello h4){letter-spacing:-.006em}
-@media (min-width:900px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-workouts .fi-due h3{letter-spacing:-.015em}}
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-workouts .fi-due h3{letter-spacing:-.015em}}
 /* ---- pixel backgrounds for the themes: art along the top edge and the foot of the page, behind everything, never moving. Every color in it keeps small words at 4.5 to 1 or better ---- */
 html[data-vtheme=devotion]{--px-t:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAAAsAgMAAACf01sdAAAACVBMVEUAAABdGiJkISjl7MSaAAAAA3RSTlMA//9EUNYhAAABbUlEQVR42s2RsWqDUBSG/3O9VLfoXiSEPkAGoVJCOOh9iuCYR+iYIYOP1THP0PFyhxCyNYVOJbnpoLFqURrToUf9z/V4+fxQQqvkTPLmyJvjS3NO7Y3BYUSHUfB+fmvOnfbG2S5e2PvXx4U16CsCgQTRj1e1iXK+nS9PD1rtWPcSg8shgn7iTK9sZjObnbJeSYIgQYVp84lo3rrKpjaFw65yVZ/i2IcPv2x+D3E59SJEvI0Q8UfUDRQEgiAQgUDUTbxL4SibspvCUeeUexV9+Cg1/U7icornKSL2Iuwj9En+sjwFKC4SOUNxtyK+z6Zk418/f2ovDvdxaFZCH5804tBcrVUnehwamWiPQ5OLS7uJKBONElVb3vIZFQOKIRWqK1e3OEph4cFWHbLsg4lqoiGT0MgkNFATjVwUg6FEKWwR1aIQFXYokcemiDUMiqhGg4hSWNSsWjGEuMbY1KLmd63kn5dTVyx0asv/IfkFxluCE/Gbi+UAAAAASUVORK5CYII=");--px-f:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAAA+BAMAAABejQ0tAAAAFVBMVEUAAABFDRZdGiJkIShtKi9zNSx1MTX+qk9VAAAAB3RSTlMA////////pX+m+wAAAdtJREFUeNrtlk9ymzAUhz8JNl2F4n1NyAXa4QJMFzlHDtpFjuATeLhAIk1WmU6RujB/JCQweLzIJH4sPBLi9z7e+0kYbnGLW3yKKK583Wr4IWv44RE/ZQ2fro34tHRTbJd85O/zguB2wIe612ub8G66kXAHytpukFS0eirYbFBLCpQ7tgqRTDDXEyYZVgezlqTyKNcSPmB7uHQiqTzKNYQ7cF+1XqQUZ2p2esArUs2/54hbOsqAcOem1pEsdfDSPSUvgJCmu+6J4ERCFphm3tTpr36kzu/6xn1v/kQwIfn23sVZvVLYd0BkWP0b+NHrF25l5GpXS+zQwdS1TymziwRBT5xTB4k2CRYWCwWILPUdrrlIsNFoSpExsfgpEcT2Udn9Rm1xek4DmONp6gjQ3HmIo6DMBueInNeIoEba0O4+4Ngqd52FssvvhAKj0UORvqsh0VQwD22tIAfjrdVZdCP5j6bl7CaxIEt34uCsbA+Vk0iOJ0K6uOOsd3cv4JgFZPlb7qxLt3xQAmYoQe1nbbMi9spxomOMi7ZeqG7DHonqyv9sJF9OcGuXd96o1ZcLJj/HA2acrKA9LHU5yeYEzVLRHNKBsJo/CZfD+KTi8RzBxvam5lrtNV/W2P8BNPK1ZEEhsJkAAAAASUVORK5CYII=")}
 html[data-vtheme=dawn]{--px-t:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAAAsAgMAAACf01sdAAAADFBMVEUAAABWORleQBxoSCEa0AgDAAAABHRSTlMA////sy1AiAAAAJNJREFUeNpjYBgFQxEcOECcOmZjAyJN5MGqnZlY3WeIdBCDwWALSgNiXXTmDKqXeXAGOpRmglDq6rgU/kWPVdr4ELdL4W4k5FIG+rh0yIIGFqKUcSi9YmrALqWAwpuX/ZqZ4QE2E9hajR0Qoc/E+ICBRQCbefP+bxD9h+D+Z2BgYMSaAIIZGBgYV+FOFMgmQIhhCgDenhg3byc61wAAAABJRU5ErkJggg==");--px-f:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAAA+BAMAAABejQ0tAAAAD1BMVEUAAABWORleQBxoSCFqSSGbn5VpAAAABXRSTlMA/////xzQJlIAAAIESURBVHja7ZfLbqswEIZ/22yP4rCvhMi6EmrO+7/BadMHSMUTJLwATBc2BoEvA1jqWXS8scEZf/7nIgL82q/9B6Yzj59DbHIjNsx9kgsHJiYbrmFiSpYq69khRDXCKcbmguFS9SYb7OSQKQBQjSW8Io3J0fAPNPRNQ/cZ8vC6Yk5EWmiOfrEHW63ZWDEpwiVRhkBvrGXBS+0KAO4sh4KC4+3dzsZQDx9mrV4/w7+KEV7uE5/uHKN6aSOE0Zu+3kwummOf6M36324N1UsLXNymJ/rWce/Q0Cl4tpupG1UMj+KU7g9i0kcmk0KAD8hCTPZDNY8bA1GIZLDkrEioe091bK+GJahzi+ELsnKr0w4NS9A6W99s5vSfJOiKoJZrDUs8V8cS4DBPUNUdwda81FBoihSVbJ7DbUu3kXqmXWD3gx/lCJ2n+gNHT4Ql4nTRuz2WhGeAjvRz4ZhFbftIBhMagDhn8FTaCuiyOJTVeD+hMbTiMnTTtyeSWbH+YKVF4dUuWibIZ2Bo+XSrzLBBWYRs6HbQ2W7j2UiQ9ZrSdRzzqg6kto/QQyn1lKdi7Bf+fhh4TpA1vhzbHCZeASHCedluqqEi9nJPNRZHSsOXDZsd1vPSlzUwKs3R0AdGXqUfmwllFexJZLkNqfg7dJMmh+JjcqIgWWdqh2SvTFm8zf5JZbbsDr8B4v8DUkKUG94AAAAASUVORK5CYII=")}
@@ -19945,7 +19945,7 @@ html[data-vtheme=ink]{--px-t:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAA
 html[data-vtheme=veil]{--px-t:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAAAsAgMAAACf01sdAAAADFBMVEUAAAAhKzo0IClIIykJ7pwUAAAABHRSTlMA////sy1AiAAAAS9JREFUeNrVlL1twzAUhI+UXcVAOEpGUJXaI7jJYJlAWiAwR9AI3kAiIBiGKFkpokj8OVJp80ryw5Hv3g+urR3mapiroUMUr9XPXWufEn8MB1TxrWFgzXQsAY8MPBPw4iMCAHCPwbOJ9UqoI0nGjyKVNclZaCfvpOKYUjSHiJ3dtGWcqRc6BF9w4l/4ZIoFs9IH6zs6KlheLFEcM1Yu4EfCJKHxHiqqvJXSLTS1cin3pviWstJVXJ7lVppAUdOmAS1htztcJtk0a1/sj6vQG6jyqFnBbSiplXXi6YSV19bO8NaFAFD6onz3FEl7TGSl0B6k+B/HpCKfv1wJs/tRT+FbBzY6T/mFx76VN5QSPRr/9PS7ytbo0UBGHLOyRyNxC8pArJzwgGxCjlk5occ/iG8lMFa9HQWYCgAAAABJRU5ErkJggg==");--px-f:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAAA+BAMAAABejQ0tAAAAFVBMVEUAAAARGCIbJTIhKzonMkMuOkxRSz0qV/EHAAAAB3RSTlMA////////pX+m+wAAAoRJREFUeNrtmM+OmzAQxr8MPECiaK9oxBOgot5zyBtUed+q91XzBNmR7yvS9lqcHmzA4+CsWaXt9g9IOGMbz4/PM8YE+EuOXXZPurfr/wP+qgHL8q0T7vID8fcQlkD5tgl3C7L5/oSMF8/S6chZ5yrD6R4A8P1jFmEwYHNM9CkaAHi8q4b8Gg2R1AX1J0amhsHRpJwW7w8PhzY7bHLd8mLENOHhsHn4sFTDti3aJuFUsN/J0jisAViZJ3zHwOlxqYY3dLKAVTVt27aJvlmEDVhUYNcATolM4SDC7TTGGujPgQE8R+lgX0g9TUgcWNe5rAnbMDMThMp6iZAQmDmE14vDSNgcvTUCr3xKPScI12eg2FzWXy6zhOtzTFh2rpQaABQhBEAjQLFRbZ5J4Juhbl3VrrR5hNvocWYIsYiQps4xYTtH6OYT6L8mCCl6nICQZgjpyQeRNQzQiSytjaWVIyRL1rk3PCJtgc881l0RDi8Exdt/mydUnUdzqBUoDQUAnrqu67ru7NtERIJW3Tcxy5rQW7Z4NSEpr4PlSzFifI1RhCa4/kRCo4QgpZIrjRgxQYX5AzSs3ZHW0P885RJugoVqVkMXdt39NPQeu2xCSxCOCIdcNuwq3Z6OhP0FAMlmJOJRmGmNNiqXS9+hVu9Fy8NlKiuMDxCsmgxU9bDmAieUUYfxHRFAeEJLlub2ibKNPkGujm52t1lhijthS4nNKAEWEBQ3dit+lo0xRrdYoAGMK62baUVY9BAeyikTIkICONxKV/FXFwGM/hahmmXEmpstAUc/Q5qw93f0isHyBecYBCnCjK+AWMNYczMzKU1qLxVqWFVVRFkAAlSu9JOy2v9z/4r8ANWXdtzXV1kgAAAAAElFTkSuQmCC")}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-vtheme] body{background:none}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-vtheme] body:not(.fitmode) .shell::before{content:"";position:fixed;z-index:-1;left:0;right:0;top:0;height:100vh;height:100lvh;pointer-events:none;image-rendering:pixelated;background:var(--px-t) 50% env(safe-area-inset-top,0px)/480px 132px repeat-x,var(--px-f) 50% 100%/480px 186px repeat-x}
-@media (min-width:900px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-vtheme] body:not(.fitmode) .shell::before{background-size:640px 176px,640px 248px}}
+@media (min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-vtheme] body:not(.fitmode) .shell::before{background-size:640px 176px,640px 248px}}
 html:not(#_):not(#_):not(#_)[data-vtheme="veil"]:not(.toon)::before{background:linear-gradient(180deg,#141C28,#0E141D)}
 .thp-px[data-k=devotion]{background:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAYBAMAAABglkJ9AAAAGFBMVEV6JDCoSkjCal7ZjHjwuKL42cj/wi7/8+YAO0SRAAAACHRSTlP///////////OBUtQAAAC2SURBVHjaldGxUQNBDIXhTztLbOEKDijECXRAIXRDEyR04EawKYAxeyFj5pbgwDYQWS/QzK8XPElx628V56M1lJRySEeVplmW1DRvn01TpOWPuVYpi6ahHXtNlhgaSMRdjxjYRI/92sUqel3MQRJP7JPaokeaxh57eF5F3EM2uMELdYTxkH+kLqLP2oLdVdRvww4+Hh9s1Z0yTK+nu1emze/jVH3OfXlAcX1AkeA9Tqb/0Xnv+AKplTvUHE7RkQAAAABJRU5ErkJggg==") 50% 100%/max(100%,72px) auto no-repeat;image-rendering:pixelated}
 .thp-px[data-k=dawn]{background:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAYBAMAAABglkJ9AAAAFVBMVEW4ajTQhErgjlT3uYr73bT/wi7/35r+1l8+AAAAB3RSTlP/////////N0nsywAAALVJREFUeNqdkEEKwkAMRV/a2YqpSzeC3YgbCz2C1/YKQvEC9gK1050I07hIa8WlCUw+f16SYaTmNzL+tZSGBvVMmhSpE5BPQANU+Xbzum316XlYHVXl84iqmYScvZZAagEIg4mJ5QC567CeoaicWoAQHbJIXzjms0p6QDS1QBgAMD9kAMJaTMy3pku2E5OJAq7AeGdDUCAjXuebB7In0zF+/0TAug6gWKzeZkQUgF6Whtni33gDKIJALcgBkdIAAAAASUVORK5CYII=") 50% 100%/max(100%,72px) auto no-repeat;image-rendering:pixelated}
@@ -19968,7 +19968,7 @@ html:not(#_):not(#_):not(#_)[data-vtheme="veil"]:not(.toon)::before{background:l
 <style id="ui-v1180">
 /* 1.1.80: small fixes, page by page. Same icons, sizes, titles and colors. */
 /* ---- phones: once the page moves, the title sits on a strip of the page's own color, edge to edge. What scrolls by goes behind the strip whole, so nothing you press is half hidden behind the title ---- */
-@media (max-width:899px){
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_).tl-s .pgname:not(:empty){background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;overflow:visible}
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .pgname:not(:empty)::before{content:"";position:fixed;z-index:-1;left:0;right:0;top:0;height:calc(env(safe-area-inset-top,0px) + 60px);background:linear-gradient(var(--bg) calc(100% - 10px),transparent);opacity:0;transition:opacity .15s;pointer-events:none}
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_).tl-s .pgname:not(:empty)::before{opacity:1;pointer-events:auto}
@@ -19976,7 +19976,7 @@ html:not(#_):not(#_):not(#_)[data-vtheme="veil"]:not(.toon)::before{background:l
   html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 68px)}
 }
 /* ---- the first card starts at the same height on every page with tabs (Settings and Friends sat 4 to 12 lower), and the workout streak too ---- */
-@media (max-width:899px){
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-friends #x40-ftabs:not([hidden]){margin-top:-4px}
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-settings #s-sw .swdots:not([hidden]){margin-top:-12px}
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #w-streak.card{margin-top:0}
@@ -19996,7 +19996,7 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(main,.modal) .fd-stats>div{padding-right:11px}
 @media (max-width:379px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(main,.modal) .fd-stats>div{padding-right:9px}}
 /* ---- Recipes: the bowl stands clear of the corner, and the band is as tall as its title needs ---- */
-@media (max-width:899px){
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) section.view>#r-build>h3{min-height:0;padding-block:18px;padding-right:80px}
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) section.view>#r-build>h3::after{right:16px;top:50%;transform:translateY(-50%)}
 }
@@ -20024,7 +20024,7 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
 }
 @media (max-width:379px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .fi-sec{grid-template-columns:1fr 1fr}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .fi-sec>:first-child{grid-column:1/-1}}
 @media (max-width:399px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-stats .x40wgin .btn{justify-self:stretch}}
-@media (max-width:899px){
+@media (max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px){
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #sh-week>.fi-pr{margin-top:-10px}
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #sh-week>.fi-days{margin-top:-2px}
   html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #r-saved>h3{margin-bottom:12px}
@@ -20053,6 +20053,19 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #bcm #bc-hand .row{align-items:center;gap:16px}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-rnw p{margin:0}
 @media (min-width:560px){.nf4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* sideways: use the width */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .fi-prep,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .fi-fin{margin-inline:auto}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #w-sbox .wqbox{max-width:none}
+@media (min-width:640px) and (max-width:999px) and (max-height:500px) and (orientation:landscape){
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(.kb):not(.landing) body:not(.fitmode) .fi-prep>h2{padding:0;top:0}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .fi-prep{max-width:none}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .fi-prep>ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .fi-prep>ul>li:nth-child(2){border-top:0}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #t-score.card{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);grid-template-rows:auto 1fr;padding:0}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score .da{grid-area:1/1/3/2;display:grid;align-content:center;justify-items:center;margin:0}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score>.da-m{grid-area:1/2;padding-top:14px}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-score>.drs{grid-area:2/2;padding-bottom:8px}
+}
 </style>
 <script id="v1170js">
 /* 1.1.70: the section name on phones, beside the menu button */
