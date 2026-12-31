@@ -105,7 +105,7 @@ test('files named in the manifest, the offline list and the pages exist', () => 
   assert.deepEqual(missing, [], 'missing files:\n' + missing.join('\n'));
 });
 
-test('the phone layout has one breakpoint (899px and below, desktop 900px and up)', () => {
+test('the phone layout has one breakpoint (899px and below, or a big phone held sideways; desktop everywhere else)', () => {
   // Smaller cutoffs for one component (640, 760, 820 and so on) are fine.
   // What must not come back is a second phone/desktop cutoff in the 860 to 898 band.
   for (const m of index.matchAll(/(max|min)-width:\s*(\d+(?:\.\d+)?)px/g)) {
@@ -113,7 +113,21 @@ test('the phone layout has one breakpoint (899px and below, desktop 900px and up
     assert.ok(!(px >= 860 && px <= 898), `stray phone breakpoint (${m[0]}); use max-width:899px or min-width:900px`);
   }
   assert.ok(/@media \(max-width:899px\)/.test(index), 'the phone media query (max-width:899px) is missing');
-  assert.ok(/@media \(min-width:900px\)/.test(index), 'the desktop media query (min-width:900px) is missing');
+  // 1.1.81: a phone 900 to 999px wide and 500px or less tall is a big phone on its side. It keeps the phone layout, so
+  // every bare phone or desktop query carries that case, and exactly one of the two layouts applies at any size.
+  const PHONE = '(max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px)';
+  const DESK = '(min-width:1000px),(min-width:900px) and (max-width:999px) and (min-height:501px)';
+  assert.ok(index.includes(`@media ${PHONE}{`), 'the phone media query is missing its sideways case');
+  assert.ok(index.includes(`@media ${DESK}{`), 'the desktop media query is missing its sideways case');
+  assert.ok(!/@media \((?:max-width:899px|min-width:900px)\)\s*\{/.test(index), 'a phone or desktop query leaves out big phones held sideways');
+  assert.ok(!/matchMedia\('\((?:max-width:899px|min-width:900px)\)'\)/.test(index), 'JavaScript leaves out big phones held sideways');
+  const fits = (query, w, h) => query.split(',').some((part) => [...part.matchAll(/\((min|max)-(width|height):(\d+)px\)/g)]
+    .every(([, end, side, px]) => (end === 'min' ? (side === 'width' ? w : h) >= +px : (side === 'width' ? w : h) <= +px)));
+  for (const [w, h, phone] of [[390, 844, true], [844, 390, true], [899, 900, true], [932, 430, true], [956, 440, true], [430, 932, true],
+    [999, 500, true], [900, 501, false], [999, 501, false], [1000, 400, false], [1235, 571, false], [1440, 900, false]]) {
+    assert.equal(fits(PHONE, w, h), phone, `${w}x${h}`);
+    assert.equal(fits(DESK, w, h), !phone, `${w}x${h}`);
+  }
   // No JavaScript may use the old cutoff to choose the phone layout.
   assert.ok(!/innerWidth\s*<=?\s*86[01]\b/.test(index), 'JavaScript still checks an 860/861px cutoff');
   assert.ok(!/\.innerWidth\s*<=?\s*86[01]\b/.test(index), 'JavaScript still checks an 860/861px cutoff');
