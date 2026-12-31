@@ -10976,7 +10976,7 @@ function turnMark(box){var e=box||$('.view:not([hidden])')||document.body,r,top=
 function turnNote(){if(turning())return;try{TURN.a=turnBoxes().map(turnMark).filter(Boolean)}catch(e){TURN.a=[]}}
 function turnPut(){
   try{var h=$('#fxh');if(h&&h.clientWidth){var hx=TURN.pane?h.scrollWidth-h.clientWidth:0;if(Math.abs(h.scrollLeft-hx)>1)h.scrollLeft=hx}
-    var f=$('#wfeed');if(f&&f.clientHeight){var wi=WFI!=null?WFI:(f._k||0);f._h=f.clientHeight;var sl=f.querySelector('.fi-sl[data-i="'+wi+'"]');if(sl&&Math.abs(f.scrollTop-sl.offsetTop)>1)f.scrollTop=sl.offsetTop}
+    var f=$('#wfeed');if(f&&f.clientHeight){var wi=WFI!=null?WFI:(f._k||0);var sl=f.querySelector('.fi-sl[data-i="'+wi+'"]');if(sl&&Math.abs(f.scrollTop-sl.offsetTop)>1)f.scrollTop=sl.offsetTop}
     var v=$('#sc-feed');if(v&&!v.hidden&&VF.mode==='feed'&&VF.at!=null&&v.children[VF.at]){var vy=v.children[VF.at].offsetTop-v.children[0].offsetTop;if(Math.abs(v.scrollTop-vy)>1)v.scrollTop=vy}
     var p=$('#hpscroll');if(p&&p.clientWidth&&Math.abs(p.scrollLeft-HPER_I*p.clientWidth)>1){p.scrollLeft=HPER_I*p.clientWidth;hperFit()}
     Object.keys(SWP).forEach(function(k){var st=SWP[k],w=swW(st);if(w&&Math.abs(st.tr.scrollLeft-st.i*w)>1)st.tr.scrollLeft=st.i*w})}catch(e){}
@@ -11071,8 +11071,8 @@ function dlFile(name,text,type){var C=window.claude;
 function dlCopy(name,text){var no=function(){toast('Couldn\'t save the file here. Open Manna in your browser to download it.',{kind:'warn'})};if(!(navigator.clipboard&&navigator.clipboard.writeText)){no();return}navigator.clipboard.writeText(text).then(function(){toast('Downloads are blocked here, so Manna copied your data instead. Paste it into a note or file and save it as '+name+'.',{title:'Copied',icon:'📋'})},no)}
 function dlPlain(name,text,type){try{var b=new Blob([text],{type:type+';charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove()},1500)}catch(e){toast('Couldn\'t download that here.')}}
 function wfIdx(){var f=$('#wfeed');return f&&f.clientHeight?Math.round(f.scrollTop/f.clientHeight):0}
-function wfBind(){var f=$('#wfeed');if(!f||f._b)return;f._b=1;f._h=f.clientHeight;var tk=0;
-  f.addEventListener('scroll',function(){if(tk)return;tk=requestAnimationFrame(function(){tk=0;if(turning())return;if(f._h!==f.clientHeight){f._h=f.clientHeight;if(WFI!=null){wfGo(WFI);return}}var k=wfIdx();if(k===f._k)return;f._k=k;WFI=k;$$('#wrail button').forEach(function(d,j){var on=j===k;d.classList.toggle('on',on);if(on)d.setAttribute('aria-current','step');else d.removeAttribute('aria-current')});})},{passive:true});
+function wfBind(){var f=$('#wfeed');if(!f||f._b)return;f._b=1;var tk=0;
+  f.addEventListener('scroll',function(){if(tk)return;tk=requestAnimationFrame(function(){tk=0;if(turning())return;var k=wfIdx();if(k===f._k)return;f._k=k;WFI=k;$$('#wrail button').forEach(function(d,j){var on=j===k;d.classList.toggle('on',on);if(on)d.setAttribute('aria-current','step');else d.removeAttribute('aria-current')});})},{passive:true});
   var k0=wfIdx();$$('#wrail button').forEach(function(d,j){d.classList.toggle('on',j===k0)});
 }
 /* The rest countdown between sets, as it was before 1.1.71: a small card with a ring that empties once a second */
