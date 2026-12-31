@@ -4,11 +4,11 @@
 var API=/\.github\.io$/i.test(location.hostname)?'https://themannaapp.vercel.app':'';
 /* Style and font before first paint, so the page doesn't flash */try{var pp0=JSON.parse(localStorage.getItem('manna.prefs.v1')||'{}')||{},st0=false;if(st0)document.documentElement.classList.add('toon');document.documentElement.classList.add('fclassic')}catch(e){}try{var sa0=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);if(location.hash==='#welcome'||(!pp0.onboarded&&!sa0&&!localStorage.getItem('manna.landed')))document.documentElement.classList.add('landing')}catch(e){}
 /* Email sign-in links */try{var hh=location.hash||'';if(/(^#|&)(access_token|error_description)=/.test(hh)){var q={};hh.slice(1).split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0)q[decodeURIComponent(kv.slice(0,i))]=decodeURIComponent(kv.slice(i+1).replace(/\+/g,' '))});localStorage.setItem('manna.auth.pending',JSON.stringify({access_token:q.access_token,refresh_token:q.refresh_token,expires_in:q.expires_in,type:q.type,error:q.error_description}));history.replaceState(null,'',location.pathname+location.search+'#settings')}}catch(e){}/* Apply the last-used theme before first paint so the default red never flashes */var de=document.documentElement;var dk0=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'ink':'paper';de.setAttribute('data-vtheme',dk0);try{var mt=JSON.parse(localStorage.getItem('manna.theme.v1')||'null');if(mt&&/^[a-z]+$/.test(mt.id)){if(mt.id==='linen'||mt.id==='plain')mt.id=dk0;de.setAttribute('data-vtheme',mt.id);var fsx=(window.matchMedia?matchMedia('(max-width:899px)').matches:innerWidth<=899)?mt.fsP:mt.fsD;if(fsx||mt.fs)de.style.fontSize=(fsx||mt.fs)+'px';if(mt.hc)de.classList.add('hc');if(mt.rm)de.classList.add('rm');if(mt.ng)de.classList.add('noglass')}}catch(e){}/* 1.1.29: hide the plain opening until the theme's own one is ready, so it never flashes */try{if(localStorage.getItem('manna.pro.v1')==='1'&&localStorage.getItem('manna.auth.v1'))de.classList.add('sp-pro');else de.classList.add('sp-wait')}catch(e){}try{if(!localStorage.getItem('manna.lite.v2')){localStorage.removeItem('manna.lite.v1');localStorage.setItem('manna.lite.v2','1')}var nv=navigator,lvs=localStorage.getItem('manna.lite.v1')||'',gfx=localStorage.getItem('manna.gfx.v1')||'auto',slowHint=!!((nv.connection&&nv.connection.saveData)||(nv.deviceMemory&&nv.deviceMemory<=2)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=2)||(window.matchMedia&&matchMedia('(prefers-reduced-transparency: reduce)').matches)),midHint=!!((nv.deviceMemory&&nv.deviceMemory<=4)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=4)),lite=gfx==='low'||(gfx==='auto'&&(lvs==='1'||(lvs.indexOf('0')!==0&&slowHint)));if(lite)de.classList.add('lite');else if(gfx==='med'||(gfx==='auto'&&lvs.indexOf('0')!==0&&midHint))de.classList.add('gfx-med')}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Manna</title><meta name="description" content="Manna is a free food, calorie and workout tracker with personalized targets and a daily Bible verse."><link rel="canonical" href="https://themannaapp.vercel.app/">
-<link rel="manifest" href="manifest.webmanifest?v=307">
+<link rel="manifest" href="manifest.webmanifest?v=308">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Manna">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="favicon.ico?v=307" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=307"><link rel="icon" type="image/png" sizes="32x32" href="icons/manna-icon-32.png?v=307"><link rel="icon" type="image/png" sizes="192x192" href="icons/manna-icon-192.png?v=307"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=307"><link rel="mask-icon" href="safari-pinned-tab.svg?v=307" color="#52101A"><meta property="og:type" content="website"><meta property="og:title" content="Manna"><meta property="og:description" content="Track food and workouts with personalized targets and a daily Bible verse."><meta property="og:url" content="https://themannaapp.vercel.app/"><meta property="og:image" content="https://themannaapp.vercel.app/img/og-image.png?v=307"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Manna: faith, fitness and food"><meta name="twitter:card" content="summary_large_image"><style>@layer old{[hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="favicon.ico?v=308" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=308"><link rel="icon" type="image/png" sizes="32x32" href="icons/manna-icon-32.png?v=308"><link rel="icon" type="image/png" sizes="192x192" href="icons/manna-icon-192.png?v=308"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=308"><link rel="mask-icon" href="safari-pinned-tab.svg?v=308" color="#52101A"><meta property="og:type" content="website"><meta property="og:title" content="Manna"><meta property="og:description" content="Track food and workouts with personalized targets and a daily Bible verse."><meta property="og:url" content="https://themannaapp.vercel.app/"><meta property="og:image" content="https://themannaapp.vercel.app/img/og-image.png?v=308"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Manna: faith, fitness and food"><meta name="twitter:card" content="summary_large_image"><style>@layer old{[hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}
 }</style><style id="ui">/* Manna 2: the one design system. Everything older sits in @layer old, so plain rules here win.
    World: morning bread. Paper-white page, crust-brown ink, one wheat accent. The scene on Home is the bright thing.
    Serif is only ever Scripture. Lists and hairlines, not boxes in boxes. */
@@ -7801,6 +7801,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+{v:308,name:'1.1.81',d:'Dec 31, 2026',t:'Turn your phone, keep your place',s:['Turning your phone keeps your place.']},
 {v:307,name:'1.1.80',d:'Dec 30, 2026',t:'Fixes on every page',s:['Page titles stay at the top right, on a strip of their own, so they never sit on top of a button while you scroll.','The workout screen is black to the edges again, so the timer is easy to read in every theme.','Every page starts at the same height, and the spacing inside cards is even.','Words that broke onto a second line now fit, like the sodium limit and the labels in Food trends.','The History chart shows its whole scale, and Make it my own, Saved and Share have room to breathe.']},
 {v:306,name:'1.1.79',d:'Dec 30, 2026',t:'Titles that stay, and an easier menu',s:['Page titles sit at the top right on phones and stay there while you scroll. The Manna name on Home does too.','A short swipe right almost anywhere opens the menu. A swipe left still goes to the next page.','Tap a workout or a food and its card grows into the page. Going back folds it into the same card.','Moving between pages is one smooth motion, and swipes keep the speed of your finger.','Foods are back on their round plates, and the small pictures are back in Fuel, Friends, Faith, Coach and Settings.','Buttons and menus answer the moment you touch them. A save shows a tick, a like gives a small burst, and a delete is a press and hold.','The Manna Pro screen says what Pro does for you, answers common questions, and keeps the price, the renewal terms and the button in view.','Small repairs on Home, in the workout setup and on Plan your week.','Some phones had lost their movement for good after one slow start. That is fixed.','Every page answers a touch the same way now: buttons, rows, tabs and switches match, and almost anything you remove can be undone.','Every theme has a pixel background of its own.']},
 {v:305,name:'1.1.78',d:'Dec 28, 2026',t:'Refined motion, focus and offline polish',s:['Button presses and card hover lifts now stay still when your device is set to reduce motion, so the app feels calm on every setting.','The home icon loads without blocking the first paint, keeping the opening screen snappy.','Focus rings stay clear and consistent on phones and computers, including the new reduced-motion rules.']},
@@ -8298,7 +8299,7 @@ function onbInput(e){
     if(t===o||(t.closest&&t.closest('#onb-body'))){e.preventDefault();ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='307',APPNAME='1.1.80';
+var heroLast='',APPV='308',APPNAME='1.1.81';
 /* APPV is the build number (used for update checks). APPNAME is the version people see. Builds 222 and older were the beta. */
 function vName(n){n=+n;if(String(n)===String(APPV))return APPNAME;for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].v===n&&CHANGES[i].name)return CHANGES[i].name;return n&&n<=222?'Beta '+n:String(n)}
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'||id==='veil'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
@@ -9101,7 +9102,7 @@ var A2BR={safari:'Safari',chrome:'Chrome',firefox:'Firefox',edge:'Edge'};
 /* small drawings of the screens people will see */
 var A2SHARE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10.5H6.5A1.5 1.5 0 0 0 5 12v7.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V12a1.5 1.5 0 0 0-1.5-1.5H16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
 var A2PLUS='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8.5v7M8.5 12h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
-var A2ICON='<span class="a2app"><img src="icons/manna-icon-180.png?v=307" alt="" loading="lazy" decoding="async"></span>';
+var A2ICON='<span class="a2app"><img src="icons/manna-icon-180.png?v=308" alt="" loading="lazy" decoding="async"></span>';
 function a2Steps(E){
   var br=E.br,bn=A2BR[br]||'Safari',top=E.ipad||br==='chrome'||br==='edge',S2=[];
   S2.push({t:'Get the Manna app',h:'<div class="a2home"><div class="a2grid">'+'<i></i><i></i><i></i>'+A2ICON+'<i></i><i></i><i></i><i></i></div></div>',
@@ -9877,7 +9878,7 @@ function vfBuild(){
     items=items.concat(vfBatch(14).filter(function(x){var k=refKey(x.ref);if(have[k])return false;have[k]=1;return true}));
   }
   VF.list=items;
-  f.innerHTML=items.map(vfSlide).join('');f.scrollTop=0;VF.built=1;
+  f.innerHTML=items.map(vfSlide).join('');f.scrollTop=0;VF.at=0;VF.built=1;
 }
 function vfMore(){
   var f=$('#sc-feed');if(!f||VF.mode!=='feed'||!VF.built||!WEBB)return;
@@ -9918,7 +9919,7 @@ function renderScripture(){renderPNotes();
 }
 function vfWire(){
   var f=$('#sc-feed');if(!f||f._wired)return;f._wired=1;
-  var tick=0;f.addEventListener('scroll',function(){if(tick)return;tick=requestAnimationFrame(function(){tick=0;vfMore()})},{passive:true});
+  var tick=0;f.addEventListener('scroll',function(){if(tick)return;tick=requestAnimationFrame(function(){tick=0;if(turning())return;if(VF.mode==='feed'&&f.children.length&&f.children[0].offsetHeight)VF.at=Math.round(f.scrollTop/f.children[0].offsetHeight);vfMore()})},{passive:true});
   window.addEventListener('resize',function(){if(curId==='scripture')vfSize()});
   var last=0,lx=0,ly=0;
   function dbl(e,x,y){
@@ -10747,7 +10748,7 @@ function histPeriods(H){
 }
 window.addEventListener('hashchange',function(){if(/history/.test(location.hash)){[30,200].forEach(function(t){setTimeout(function(){try{hperBind()}catch(e){}},t)})}});
 function hperFit(){var sc=$('#hpscroll'),p=sc&&sc.children[HPER_I];if(p&&p.offsetHeight)sc.style.height=p.offsetHeight+'px'}
-function hperBind(){var sc=$('#hpscroll');if(!sc)return;if(!sc._b){sc._b=1;var tk=0;sc.addEventListener('scroll',function(){if(tk)return;tk=requestAnimationFrame(function(){tk=0;var i=Math.round(sc.scrollLeft/Math.max(1,sc.clientWidth));if(i!==HPER_I){HPER_I=i;$$('.hptabs [data-act=hper]').forEach(function(b,j){b.setAttribute('aria-selected',String(j===i))});hperFit()}})},{passive:true})}
+function hperBind(){var sc=$('#hpscroll');if(!sc)return;if(!sc._b){sc._b=1;var tk=0;sc.addEventListener('scroll',function(){if(tk)return;tk=requestAnimationFrame(function(){tk=0;if(turning())return;var i=Math.round(sc.scrollLeft/Math.max(1,sc.clientWidth));if(i!==HPER_I){HPER_I=i;$$('.hptabs [data-act=hper]').forEach(function(b,j){b.setAttribute('aria-selected',String(j===i))});hperFit()}})},{passive:true})}
   if(!sc._pos&&sc.clientWidth>0){var want=HPER_I*sc.clientWidth;sc.scrollLeft=want;if(Math.abs(sc.scrollLeft-want)<2)sc._pos=1}hperFit()}
 /* 1.1 history: friendly day labels, minutes label, inline edit state */
 var HED=null,HOPEN=null;
@@ -10955,6 +10956,49 @@ function domMorph(a,b){
     domMorph(x,y)}
   while(a.childNodes.length>bc.length)a.removeChild(a.lastChild);
 }
+/* 1.1.81: turning the phone keeps your place. A turn changes the size of every page, and the browser keeps the old
+   scroll distance, which then belongs to another exercise, tab or line. So: remember what was on screen, ignore
+   scrolling that the turn itself causes, and put the same thing back while the new size settles. */
+function turnW(){return document.documentElement.clientWidth}
+var TURN={w:turnW(),until:0,a:[],raf:0,pane:1};
+function turning(){return TURN.until>Date.now()||Math.abs(turnW()-TURN.w)>40}
+function turnBoxes(){var L=[null];
+  $$('.modal:not([hidden]) *,#drawer *,#ss-body .fi-up,#ss-body .lw-c,.view:not([hidden]) .vsec').forEach(function(e){if(e.offsetWidth&&e.scrollHeight>e.clientHeight+4&&e.scrollTop>3)L.push(e)});return L}
+function turnMark(box){var e=box||$('.view:not([hidden])')||document.body,r,top=70,end;
+  if(box){r=box.getBoundingClientRect();top=Math.max(0,r.top)+2}
+  if((box?box.scrollTop:window.scrollY)<4)return {box:box,top:1};
+  for(var d=0;d<9;d++){var kids=e.children,hit=null;
+    for(var i=0;i<kids.length&&!hit;i++){var k=kids[i];if(!k.getClientRects().length||/^(fixed|sticky|absolute)$/.test(getComputedStyle(k).position))continue;var kr=k.getBoundingClientRect();if(kr.height>=1&&kr.bottom>top+1)hit=k}
+    if(!hit)break;e=hit;if(e.getBoundingClientRect().height<64)break}
+  if(!e||e===box||e===document.body)return null;r=e.getBoundingClientRect();
+  return {box:box,el:e,off:r.top>=top?r.top-top:null,f:r.top<top?(top-r.top)/Math.max(1,r.height):0}}
+function turnNote(){if(turning())return;try{TURN.a=turnBoxes().map(turnMark).filter(Boolean)}catch(e){TURN.a=[]}}
+function turnPut(){
+  try{var h=$('#fxh');if(h&&h.clientWidth){var hx=TURN.pane?h.scrollWidth-h.clientWidth:0;if(Math.abs(h.scrollLeft-hx)>1)h.scrollLeft=hx}
+    var f=$('#wfeed');if(f&&f.clientHeight){var wi=WFI!=null?WFI:(f._k||0);f._h=f.clientHeight;var sl=f.querySelector('.fi-sl[data-i="'+wi+'"]');if(sl&&Math.abs(f.scrollTop-sl.offsetTop)>1)f.scrollTop=sl.offsetTop}
+    var v=$('#sc-feed');if(v&&!v.hidden&&VF.mode==='feed'&&VF.at!=null&&v.children[VF.at]){var vy=v.children[VF.at].offsetTop-v.children[0].offsetTop;if(Math.abs(v.scrollTop-vy)>1)v.scrollTop=vy}
+    var p=$('#hpscroll');if(p&&p.clientWidth&&Math.abs(p.scrollLeft-HPER_I*p.clientWidth)>1){p.scrollLeft=HPER_I*p.clientWidth;hperFit()}
+    Object.keys(SWP).forEach(function(k){var st=SWP[k],w=swW(st);if(w&&Math.abs(st.tr.scrollLeft-st.i*w)>1)st.tr.scrollLeft=st.i*w})}catch(e){}
+  var fit=document.body.classList.contains('fitmode');
+  TURN.a.forEach(function(m){try{if((!m.box&&fit)||(m.box&&!m.box.isConnected))return;var t=0;
+    if(!m.top){if(!m.el.isConnected||!m.el.getClientRects().length)return;var r=m.el.getBoundingClientRect(),line=m.box?Math.max(0,m.box.getBoundingClientRect().top)+2:70;
+      t=(m.box?m.box.scrollTop:window.scrollY)+(m.off!=null?r.top-line-Math.min(m.off,40):r.top+r.height*m.f-line)}
+    if(m.box){if(Math.abs(m.box.scrollTop-t)>1)m.box.scrollTop=Math.max(0,t)}else if(Math.abs(window.scrollY-t)>1)window.scrollTo({top:Math.max(0,t),behavior:'instant'})}catch(e){}});
+  /* the box you are typing in stays on screen */
+  var ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.nodeName)&&!/^(checkbox|radio|range)$/.test(ae.type)){try{var q=ae.getBoundingClientRect(),vh=window.visualViewport?visualViewport.height:innerHeight;if(q.height&&(q.bottom>vh-8||q.top<8))ae.scrollIntoView({block:'center',behavior:'instant'})}catch(e){}}}
+(function(){var own=0,t=0,user=1;
+  function loop(){TURN.raf=0;if(own||Date.now()>TURN.until){TURN.until=0;return}turnPut();TURN.raf=requestAnimationFrame(loop)}
+  function turn(){var n=turnW(),d=Math.abs(n-TURN.w);TURN.w=n;if(d<=40)return;own=0;TURN.until=Date.now()+1100;if(!TURN.raf)TURN.raf=requestAnimationFrame(loop)}
+  window.addEventListener('resize',turn,{passive:true,capture:true});
+  window.addEventListener('orientationchange',function(){turn();setTimeout(turn,60);setTimeout(turn,300)},{passive:true});
+  /* A touch or a key takes over straight away */
+  ['touchstart','pointerdown','wheel','keydown'].forEach(function(n){document.addEventListener(n,function(){if(TURN.until){own=1;TURN.until=0}},{passive:true,capture:true})});
+  /* What is on screen is noted when you stop scrolling or tap something. After a turn the note stays as it was
+     until you move again, so turning back lands on the same line. */
+  function soon(ms){clearTimeout(t);t=setTimeout(function(){if(user&&!turning()){turnNote();user=0}},ms)}
+  ['touchmove','wheel','keydown','click','pointerdown'].forEach(function(n){document.addEventListener(n,function(){user=1;soon(420)},{passive:true,capture:true})});
+  document.addEventListener('scroll',function(e){if(turning())return;var h=e.target;if(h&&h.id==='fxh'&&h.clientWidth)TURN.pane=h.scrollLeft>(h.scrollWidth-h.clientWidth)/2?1:0;soon(180)},{passive:true,capture:true});
+  window.addEventListener('hashchange',function(){user=1;TURN.a=[];soon(700)});soon(1500)})();
 /* Make the workout screen fit the phone exactly, so you never scroll the page to line it up */
 function fxFit(){if(window.visualViewport&&visualViewport.scale>1.01)return;var f=$('#wfeed'),de=document.documentElement;if(!f||!document.body.classList.contains('fitmode')){de.style.removeProperty('--wfh');return}
   var vh=(window.visualViewport&&window.visualViewport.height)||window.innerHeight,top=f.getBoundingClientRect().top+(window.scrollY||0),
@@ -11025,8 +11069,8 @@ function dlFile(name,text,type){var C=window.claude;
 function dlCopy(name,text){var no=function(){toast('Couldn\'t save the file here. Open Manna in your browser to download it.',{kind:'warn'})};if(!(navigator.clipboard&&navigator.clipboard.writeText)){no();return}navigator.clipboard.writeText(text).then(function(){toast('Downloads are blocked here, so Manna copied your data instead. Paste it into a note or file and save it as '+name+'.',{title:'Copied',icon:'📋'})},no)}
 function dlPlain(name,text,type){try{var b=new Blob([text],{type:type+';charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove()},1500)}catch(e){toast('Couldn\'t download that here.')}}
 function wfIdx(){var f=$('#wfeed');return f&&f.clientHeight?Math.round(f.scrollTop/f.clientHeight):0}
-function wfBind(){var f=$('#wfeed');if(!f||f._b)return;f._b=1;var tk=0;
-  f.addEventListener('scroll',function(){if(tk)return;tk=requestAnimationFrame(function(){tk=0;var k=wfIdx();if(k===f._k)return;f._k=k;WFI=k;$$('#wrail button').forEach(function(d,j){var on=j===k;d.classList.toggle('on',on);if(on)d.setAttribute('aria-current','step');else d.removeAttribute('aria-current')});})},{passive:true});
+function wfBind(){var f=$('#wfeed');if(!f||f._b)return;f._b=1;f._h=f.clientHeight;var tk=0;
+  f.addEventListener('scroll',function(){if(tk)return;tk=requestAnimationFrame(function(){tk=0;if(turning())return;if(f._h!==f.clientHeight){f._h=f.clientHeight;if(WFI!=null){wfGo(WFI);return}}var k=wfIdx();if(k===f._k)return;f._k=k;WFI=k;$$('#wrail button').forEach(function(d,j){var on=j===k;d.classList.toggle('on',on);if(on)d.setAttribute('aria-current','step');else d.removeAttribute('aria-current')});})},{passive:true});
   var k0=wfIdx();$$('#wrail button').forEach(function(d,j){d.classList.toggle('on',j===k0)});
 }
 /* The rest countdown between sets, as it was before 1.1.71: a small card with a ring that empties once a second */
@@ -13852,7 +13896,7 @@ function swInit(root){
   bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
     if(b.dataset.swi!=null)swGo(st,+b.dataset.swi);else if(b.dataset.sw)swGo(st,st.i+(+b.dataset.sw))});
   bar.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();swGo(st,st.i+(e.key==='ArrowRight'?1:-1));var d=st.dots[st.i];if(d)d.focus()}});
-  tr.addEventListener('scroll',function(){
+  tr.addEventListener('scroll',function(){if(turning())return;
     if(!st.raf)st.raf=requestAnimationFrame(function(){st.raf=0;swFrame(st)});
     clearTimeout(st.t);if(!st.animating&&!st.drag)st.t=setTimeout(function(){if(!st.drag&&!st.animating)swSettle(st,true)},110)},{passive:true});
   /* Tabbing or jumping to something on another page moves to that page */
@@ -19963,6 +20007,9 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):has(body.fitmode){background-color:#000}
 /* ---- Your week: a tile left alone on its row takes the whole row ---- */
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #wkr-card .fd-stats>div:last-child:nth-child(odd){grid-column:1/-1}
+</style>
+<style id="ui-v1181">
+
 </style>
 <script id="v1170js">
 /* 1.1.70: the section name on phones, beside the menu button */
