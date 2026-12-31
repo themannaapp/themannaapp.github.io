@@ -4,11 +4,11 @@
 var API=/\.github\.io$/i.test(location.hostname)?'https://themannaapp.vercel.app':'';
 /* Style and font before first paint, so the page doesn't flash */try{var pp0=JSON.parse(localStorage.getItem('manna.prefs.v1')||'{}')||{},st0=false;if(st0)document.documentElement.classList.add('toon');document.documentElement.classList.add('fclassic')}catch(e){}try{var sa0=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);if(location.hash==='#welcome'||(!pp0.onboarded&&!sa0&&!localStorage.getItem('manna.landed')))document.documentElement.classList.add('landing')}catch(e){}
 /* Email sign-in links */try{var hh=location.hash||'';if(/(^#|&)(access_token|error_description)=/.test(hh)){var q={};hh.slice(1).split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0)q[decodeURIComponent(kv.slice(0,i))]=decodeURIComponent(kv.slice(i+1).replace(/\+/g,' '))});localStorage.setItem('manna.auth.pending',JSON.stringify({access_token:q.access_token,refresh_token:q.refresh_token,expires_in:q.expires_in,type:q.type,error:q.error_description}));history.replaceState(null,'',location.pathname+location.search+'#settings')}}catch(e){}/* Apply the last-used theme before first paint so the default red never flashes */var de=document.documentElement;var dk0=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'ink':'paper';de.setAttribute('data-vtheme',dk0);try{var mt=JSON.parse(localStorage.getItem('manna.theme.v1')||'null');if(mt&&/^[a-z]+$/.test(mt.id)){if(mt.id==='linen'||mt.id==='plain')mt.id=dk0;de.setAttribute('data-vtheme',mt.id);var fsx=(window.matchMedia?matchMedia('(max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px)').matches:innerWidth<=899)?mt.fsP:mt.fsD;if(fsx||mt.fs)de.style.fontSize=(fsx||mt.fs)+'px';if(mt.hc)de.classList.add('hc');if(mt.rm)de.classList.add('rm');if(mt.ng)de.classList.add('noglass')}}catch(e){}/* 1.1.29: hide the plain opening until the theme's own one is ready, so it never flashes */try{if(localStorage.getItem('manna.pro.v1')==='1'&&localStorage.getItem('manna.auth.v1'))de.classList.add('sp-pro');else de.classList.add('sp-wait')}catch(e){}try{if(!localStorage.getItem('manna.lite.v2')){localStorage.removeItem('manna.lite.v1');localStorage.setItem('manna.lite.v2','1')}var nv=navigator,lvs=localStorage.getItem('manna.lite.v1')||'',gfx=localStorage.getItem('manna.gfx.v1')||'auto',slowHint=!!((nv.connection&&nv.connection.saveData)||(nv.deviceMemory&&nv.deviceMemory<=2)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=2)||(window.matchMedia&&matchMedia('(prefers-reduced-transparency: reduce)').matches)),midHint=!!((nv.deviceMemory&&nv.deviceMemory<=4)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=4)),lite=gfx==='low'||(gfx==='auto'&&(lvs==='1'||(lvs.indexOf('0')!==0&&slowHint)));if(lite)de.classList.add('lite');else if(gfx==='med'||(gfx==='auto'&&lvs.indexOf('0')!==0&&midHint))de.classList.add('gfx-med')}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Manna</title><meta name="description" content="Manna is a free food, calorie and workout tracker with personalized targets and a daily Bible verse."><link rel="canonical" href="https://themannaapp.vercel.app/">
-<link rel="manifest" href="manifest.webmanifest?v=309">
+<link rel="manifest" href="manifest.webmanifest?v=310">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Manna">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="favicon.ico?v=309" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=309"><link rel="icon" type="image/png" sizes="32x32" href="icons/manna-icon-32.png?v=309"><link rel="icon" type="image/png" sizes="192x192" href="icons/manna-icon-192.png?v=309"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=309"><link rel="mask-icon" href="safari-pinned-tab.svg?v=309" color="#52101A"><meta property="og:type" content="website"><meta property="og:title" content="Manna"><meta property="og:description" content="Track food and workouts with personalized targets and a daily Bible verse."><meta property="og:url" content="https://themannaapp.vercel.app/"><meta property="og:image" content="https://themannaapp.vercel.app/img/og-image.png?v=309"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Manna: faith, fitness and food"><meta name="twitter:card" content="summary_large_image"><style>@layer old{[hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="favicon.ico?v=310" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=310"><link rel="icon" type="image/png" sizes="32x32" href="icons/manna-icon-32.png?v=310"><link rel="icon" type="image/png" sizes="192x192" href="icons/manna-icon-192.png?v=310"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=310"><link rel="mask-icon" href="safari-pinned-tab.svg?v=310" color="#52101A"><meta property="og:type" content="website"><meta property="og:title" content="Manna"><meta property="og:description" content="Track food and workouts with personalized targets and a daily Bible verse."><meta property="og:url" content="https://themannaapp.vercel.app/"><meta property="og:image" content="https://themannaapp.vercel.app/img/og-image.png?v=310"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Manna: faith, fitness and food"><meta name="twitter:card" content="summary_large_image"><style>@layer old{[hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}
 }</style><style id="ui">/* Manna 2: the one design system. Everything older sits in @layer old, so plain rules here win.
    World: morning bread. Paper-white page, crust-brown ink, one wheat accent. The scene on Home is the bright thing.
    Serif is only ever Scripture. Lists and hairlines, not boxes in boxes. */
@@ -6461,8 +6461,8 @@ html.sp-pro #splash.out .sp-in,html.sp-pro #splash.out .sp-art{visibility:hidden
       <header class="vh"><h2>Drink</h2></header>
       <div class="card" id="e-water" hidden>
         <div id="e-water-body"></div><div class="mv-sea" aria-hidden="true"><i></i><i></i></div>
-        <div class="fd-inline"><label for="wo-amt" id="wo-lab">Other amount (oz)</label><input type="number" id="wo-amt" min="1" step="1" inputmode="decimal" placeholder="10"><button type="button" class="btn" data-act="wcust">Add</button></div>
-        <p class="fd-note" id="e-wnote"></p>
+        <div class="fd-inline"><label for="wo-amt" id="wo-lab">Other amount (oz)</label><input type="number" id="wo-amt" min="1" step="1" inputmode="decimal" placeholder="0" autocomplete="off"><button type="button" class="btn" data-act="wcust">Add</button></div>
+        <div id="e-wacts"></div>
       </div>
       <div class="card stack" id="d-off" hidden><p>Water tracking is off.</p><div><a class="btn" href="#settings">Open Settings</a></div></div>
     </section>
@@ -6500,7 +6500,7 @@ html.sp-pro #splash.out .sp-in,html.sp-pro #splash.out .sp-art{visibility:hidden
         <button class="btn" data-act="eestimate">Estimate and add</button>
         </div></details>
         <details class="msec" id="em-cal"><summary><span class="msi" aria-hidden="true">🔢</span><span class="mst"><b>Add calories only</b><span>Just the number</span></span></summary><div class="msb">
-        <div class="fd-inline"><label for="t-cal">Calories</label><input type="number" id="t-cal" min="1" max="5000" step="10" inputmode="numeric" placeholder="450"><button type="button" class="btn" data-act="caladd">Add</button></div>
+        <div class="fd-inline"><label for="t-cal">Calories</label><input type="number" id="t-cal" min="1" max="5000" step="10" inputmode="numeric" placeholder="0" autocomplete="off"><button type="button" class="btn" data-act="caladd">Add</button></div>
         <div class="fd-seg" role="group" aria-label="Quick amounts"><button type="button" class="chip" data-act="calpick" data-k="100">100</button><button type="button" class="chip" data-act="calpick" data-k="250">250</button><button type="button" class="chip" data-act="calpick" data-k="500">500</button><button type="button" class="chip" data-act="calpick" data-k="750">750</button></div>
         </div></details>
         <details class="msec" id="em-browse"><summary><span class="msi" aria-hidden="true">🗂️</span><span class="mst"><b>Browse all foods</b><span>Favorites, protein, calories, rating</span></span></summary><div class="msb">
@@ -7801,6 +7801,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+{v:310,name:'1.1.83',d:'Dec 31, 2026',t:'Tidier numbers and buttons',s:['Big numbers always fit their tile.','Stats tiles line up, two by two.','Bar labels never sit across a bar.','Drink has one clear button, and tidier extras.','Facts on one line have a divider.']},
 {v:309,name:'1.1.82',d:'Dec 31, 2026',t:'Less reading, more doing',s:['Way fewer words on every page.','Settings are short labels now.','Pop-ups, errors and tips fit on one line.','New welcome page: icons, not paragraphs.','Setup and the tour are quicker to get through.']},
 {v:308,name:'1.1.81',d:'Dec 31, 2026',t:'Turn your phone, keep your place',s:['Turn your phone and stay on the same exercise, form or page.','Sideways screens use the whole width.','Fix any food\'s numbers. Manna remembers.','Barcode not found? Add it from the label.','Bible help is free. 1 credit each time.','A heads-up a week before Pro renews.']},
 {v:307,name:'1.1.80',d:'Dec 30, 2026',t:'Fixes on every page',s:['Titles never cover a button.','The workout screen is black again, so the timer is easy to read.','Even spacing on every card.','The History chart shows its whole scale.']},
@@ -8300,7 +8301,7 @@ function onbInput(e){
     if(t===o||(t.closest&&t.closest('#onb-body'))){e.preventDefault();ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='309',APPNAME='1.1.82';
+var heroLast='',APPV='310',APPNAME='1.1.83';
 /* APPV is the build number (used for update checks). APPNAME is the version people see. Builds 222 and older were the beta. */
 function vName(n){n=+n;if(String(n)===String(APPV))return APPNAME;for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].v===n&&CHANGES[i].name)return CHANGES[i].name;return n&&n<=222?'Beta '+n:String(n)}
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'||id==='veil'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
@@ -9103,7 +9104,7 @@ var A2BR={safari:'Safari',chrome:'Chrome',firefox:'Firefox',edge:'Edge'};
 /* small drawings of the screens people will see */
 var A2SHARE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10.5H6.5A1.5 1.5 0 0 0 5 12v7.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V12a1.5 1.5 0 0 0-1.5-1.5H16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
 var A2PLUS='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8.5v7M8.5 12h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
-var A2ICON='<span class="a2app"><img src="icons/manna-icon-180.png?v=309" alt="" loading="lazy" decoding="async"></span>';
+var A2ICON='<span class="a2app"><img src="icons/manna-icon-180.png?v=310" alt="" loading="lazy" decoding="async"></span>';
 function a2Steps(E){
   var br=E.br,bn=A2BR[br]||'Safari',top=E.ipad||br==='chrome'||br==='edge',S2=[];
   S2.push({t:'Get the Manna app',h:'<div class="a2home"><div class="a2grid">'+'<i></i><i></i><i></i>'+A2ICON+'<i></i><i></i><i></i><i></i></div></div>',
@@ -10220,7 +10221,7 @@ function fdFood(f){return fdRow({act:'fopen',id:f.id,em:femo(f),name:f.name,meta
 function fdFold(rows,n){return rows.slice(0,n).join('')+(rows.length>n?'<details class="fd-fold"><summary>Show '+(rows.length-n)+' more</summary>'+rows.slice(n).join('')+'</details>':'')}
 /* the share a stat tile draws as a bar: '30% of goal', or 'of 34 g' / 'max 60 g' against its value; null draws none */
 function fdPct(v,s){s=String(s||'');var n=function(x){return parseFloat(String(x).replace(/,/g,''))},a=/^(\d+)% of (?:goal|max)$/.exec(s),b=/^(?:of|max) ([\d.,]+)/.exec(s),p=a?+a[1]:b&&n(b[1])>0?n(v)/n(b[1])*100:NaN;return isFinite(p)?Math.max(0,Math.min(100,Math.round(p))):null}
-function fdStats(L){return '<dl class="fd-stats n'+L.length+'">'+L.map(function(x){var p=fdPct(x[1],x[2]);return '<div'+(x[3]?' class="over"':'')+'><dt>'+esc(x[0])+'</dt><dd><b>'+esc(x[1])+'</b>'+(p==null?'':'<i class="fd-pc" aria-hidden="true"><i style="width:'+p+'%"></i></i>')+(x[2]?'<span'+(/^\d+% of/.test(x[2])?' class="vh-only"':'')+'>'+esc(x[2])+'</span>':'')+'</dd></div>'}).join('')+'</dl>'}
+function fdStats(L){return '<dl class="fd-stats n'+L.length+'">'+L.map(function(x){var p=fdPct(x[1],x[2]);return '<div'+(x[3]?' class="over"':'')+'><dt>'+esc(x[0])+'</dt><dd><b>'+unH(esc(x[1]))+'</b>'+(p==null?'':'<i class="fd-pc" aria-hidden="true"><i style="width:'+p+'%"></i></i>')+(x[2]?'<span'+(/^\d+% of/.test(x[2])?' class="vh-only"':'')+'>'+esc(x[2])+'</span>':'')+'</dd></div>'}).join('')+'</dl>'}
 /* One food's numbers, each with its share of the day */
 function fdFacts(n,T){if(S.hideNums)return '';var f=function(v){return fmt(Math.round(+v||0))},sh=function(v,g){return g?Math.round((+v||0)/g*100)+'% of goal':''},mx=function(v,g){return g?Math.round((+v||0)/g*100)+'% of max':''};
   return fdStats([[L('protein'),f(n.p)+' g',sh(n.p,T.protein)],['Carbs',f(n.c)+' g',sh(n.c,T.carb)],['Fat',f(n.f)+' g',sh(n.f,T.fat)],[L('fiber'),f(n.fib)+' g',sh(n.fib,T.fiber)],[L('sodium'),f(n.na)+' mg',mx(n.na,T.sodium)],['Sugar',n.sug==null?'Not listed':f(n.sug)+' g',n.sug==null?'':mx(n.sug,T.sugar)]])}
@@ -11518,17 +11519,18 @@ function renderExtras(){
   if(X('greet'))$('#t-glory').textContent=greeting();
   var ew=$('#e-water');
   if(ew){
-    var wnt=$('#e-wnote');if(!wnt.firstElementChild)wnt.innerHTML='<a class="seelink" href="#settings" data-act="gobody">Change your daily goal</a>';$('#wo-lab').textContent='Other amount ('+wU()+')';
+    $('#wo-lab').textContent='Other amount ('+wU()+')';
     ew.hidden=!X('water');var doff=$('#d-off');if(doff)doff.hidden=X('water');
     if(X('water')){
       var G=wGoalOz(),p=Math.min(100,Math.round(wn/G*100));
       var A=wMl()?[[250,'Glass'],[330,'Can'],[500,'Bottle'],[750,'Big bottle']]:[[8,'Glass'],[12,'Can'],[16,'Bottle'],[20,'Big bottle']],u=wU(),wd=function(v){return wMl()?Math.round(v/29.5735*100)/100:v};
       var wb=$('#e-water-body'),wh='<div class="fd-wat"><i class="fd-dove" aria-hidden="true"></i>'
-        +'<div class="fd-wn"><p class="fd-big"><b>'+wNum(wn)+'</b> <span>of '+wQ(G)+'</span></p><div class="fd-bar" role="img" aria-label="'+p+'% of your goal"><i style="width:'+p+'%"></i></div><p class="fd-of">'+(wn>=G?'Goal met':wQ(G-wn)+' to go')+'</p></div></div>'
+        +'<div class="fd-wn"><p class="fd-big"><b>'+wNum(wn)+'</b> <span>of '+wQ(G)+'</span></p><div class="fd-bar" role="img" aria-label="'+p+'% of your goal"><i style="width:'+p+'%"></i></div><div class="fd-tg"><p class="fd-of">'+(wn>=G?'Goal met':wQ(G-wn)+' to go')+'</p><a class="seelink" href="#settings" data-act="gobody">Change goal</a></div></div></div>'
         +'<button class="btn primary fd-wide" data-act="wadd" data-d="'+wd(A[0][0])+'">Add a glass, '+A[0][0]+' '+u+'</button>'
-        +'<div class="fd-tools three">'+A.slice(1).map(function(x){return '<button type="button" data-act="wadd" data-d="'+wd(x[0])+'" aria-label="'+x[0]+' '+u+' '+x[1]+', add"><b>'+x[0]+' '+u+'</b> <span>'+x[1]+'</span></button>'}).join('')+'</div>'
-        +(S.wedit?'<div class="fd-inline"><label for="wo-set">Total today ('+u+')</label><input type="number" id="wo-set" min="0" step="1" inputmode="decimal" value="'+wNum(wn).replace(/,/g,'')+'"><button type="button" class="btn" data-act="wtsave">Save</button></div>':'')
-        +'<div class="fd-links"><button type="button" class="seelink" data-act="wadd" data-d="'+(-wd(A[0][0]))+'"'+(wn>0?'':' disabled')+'>Take away '+A[0][0]+' '+u+'</button><button type="button" class="seelink" data-act="wtotal" aria-expanded="'+!!S.wedit+'">'+(S.wedit?'Cancel':'Change the total')+'</button></div>';
+        +'<div class="fd-tools three">'+A.slice(1).map(function(x){return '<button type="button" data-act="wadd" data-d="'+wd(x[0])+'" aria-label="'+x[0]+' '+u+' '+x[1]+', add"><b>'+x[0]+' '+u+'</b> <span>'+x[1]+'</span></button>'}).join('')+'</div>';
+      var wa=$('#e-wacts'),ah=S.wedit?'<div class="fd-inline"><label for="wo-set">Total today ('+u+')</label><input type="number" id="wo-set" min="0" step="1" inputmode="decimal" autocomplete="off" value="'+wNum(wn).replace(/,/g,'')+'"><button type="button" class="btn" data-act="wtsave">Save</button></div><div class="fd-quiet"><button type="button" data-act="wtotal" aria-expanded="true">Cancel</button></div>'
+        :'<div class="fd-quiet">'+(wn>0?'<button type="button" data-act="wadd" data-d="'+(-wd(A[0][0]))+'">Take away '+A[0][0]+' '+u+'</button>':'')+'<button type="button" data-act="wtotal" aria-expanded="false">Change the total</button></div>';
+      if(wa&&wa.dataset.h!==ah){wa.dataset.h=ah;wa.innerHTML=ah}
       if(wb.dataset.h!==wh){wb.dataset.h=wh;wb.innerHTML=wh;if(WPREV!=null&&p>WPREV)try{doveSet('drink')}catch(e){}}WPREV=p;
     }
   }
@@ -11588,7 +11590,8 @@ document.addEventListener('change',function(e){if(e.target&&/^g-(age|sex|cm|ft|i
 function fx(L,pill){return '<span class="fx'+(pill?' fxq':'')+'">'+L.filter(Boolean).map(function(x){return '<span>'+x+'</span>'}).join('<i class="vh-only">, </i>')+'</span>'}
 function fxB(v,u){return '<b>'+v+'</b> '+u}
 function tickList(L){return '<ul class="tickl">'+L.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'}
-function fRow(l,v,s){return '<div class="fi-r"><span>'+l+(s?'<small>'+s+'</small>':'')+'</span><b>'+v+'</b></div>'}
+function unH(v){return String(v).replace(/(\d) (kcal|min|h|lb|kg|mi|km|bpm|g|mg|oz|mL|days?)(?![\w<])/g,'$1<i class="un"> $2</i>')}
+function fRow(l,v,s){return '<div class="fi-r"><span>'+l+(s?'<small>'+s+'</small>':'')+'</span><b>'+unH(v)+'</b></div>'}
 function wlT(x){return x.t||Date.parse(x.d+'T12:00')}
 function stRender(){var c=$('#st-body');if(!c)return;var B=bodyStats(),hid=S.hideNums,N=function(n){return hid?'•••':fmt(n)},put=function(id,h){var e=$('#'+id);if(e&&e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h}},
   head=function(t,l){return '<div class="fi-sh"><h3>'+t+'</h3>'+(l||'')+'</div>'},edit='<a class="seelink" href="#settings" data-act="gobody">Edit</a>';
@@ -11608,10 +11611,10 @@ function stRender(){var c=$('#st-body');if(!c)return;var B=bodyStats(),hid=S.hid
     lab=function(k){return k===7?'This week':k%2?new Date(w0-(7-k)*7*864e5+432e5).toLocaleDateString('en-US',{month:'short',day:'numeric'}):''};
   put('st-train',!H.length?'<h3>Your training</h3><p class="muted">Finish a workout to start this.</p><div class="row"><a class="btn primary" href="#workouts">Choose a workout</a></div>':
     '<div class="fi-main"><p class="fi-big"><b>'+wk.length+'</b><span>'+(wk.length===1?'workout':'workouts')+' this week</span></p><p class="muted">'+(wk.length>=goal?'Your goal of '+goal+' is met.':(goal-wk.length)+' more to reach your goal of '+goal+'.')+'</p>'
-    +'<div class="fi-wk" role="img" aria-label="Workouts a week for the last 8 weeks: '+ws.join(', ')+'. Goal '+goal+'"><div class="fi-wp"><div class="fi-goal" style="bottom:'+(goal/top*100).toFixed(1)+'%"><span>Goal</span></div>'
-    +ws.map(function(v,k){return '<div class="'+(v>=goal?'hit':'')+(k===7?' now':'')+'"><i style="height:'+(v/top*100).toFixed(1)+'%"><em>'+v+'</em></i></div>'}).join('')+'</div><div class="fi-wx">'+ws.map(function(v,k){return '<span>'+lab(k)+'</span>'}).join('')+'</div></div></div>'
-    +'<div class="fi-nums">'+fRow('Time this week',hid?'•••':durTxt(mins(wk)))+fRow('Time, 30 days',hid?'•••':durTxt(mins(mo)))+(kc?fRow('Burned, 30 days',N(kc)+' kcal','Estimated'):'')+fRow('Days in a row',String(sd))+fRow('Personal bests',String(pr))+fRow('Workouts so far',String(H.length))+'</div>');
-  put('st-mix',ck.length>1?'<h3>What you train</h3><div class="fi-mix">'+ck.map(function(k){var p=Math.round(cats[k]/H.length*100);return '<div><span>'+esc(CATS[k]||k)+'</span><i aria-hidden="true"><i style="width:'+p+'%"></i></i><b>'+p+'%</b></div>'}).join('')+'</div>':'');
+    +'<p class="fi-lg" aria-hidden="true"><i></i>Goal</p><div class="fi-wk" role="img" aria-label="Workouts a week for the last 8 weeks: '+ws.join(', ')+'. Goal '+goal+'"><div class="fi-wp"><div class="fi-goal" style="bottom:'+(goal/top*100).toFixed(1)+'%"></div>'
+    +ws.map(function(v,k){return '<div class="'+(v>=goal?'hit':'')+(k===7?' now':'')+(v/top<.18?' lo':'')+'"><i style="height:'+(v/top*100).toFixed(1)+'%"><em>'+v+'</em></i></div>'}).join('')+'</div><div class="fi-wx">'+ws.map(function(v,k){return '<span>'+lab(k)+'</span>'}).join('')+'</div></div></div>'
+    +'<div class="fi-nums">'+fRow('Time this week',hid?'•••':durTxt(mins(wk)))+fRow('Time, 30 days',hid?'•••':durTxt(mins(mo)))+(kc?fRow('Est. burn, 30 days',N(kc)+' kcal'):'')+fRow('Days in a row',String(sd))+fRow('Personal bests',fmt(pr))+fRow('All workouts',fmt(H.length))+'</div>');
+  put('st-mix',ck.length>1?'<h3>What you train</h3><div class="fi-mix">'+ck.map(function(k){var p=Math.round(cats[k]/H.length*100);return '<div><span>'+esc(CATS[k]||k)+'</span><i aria-hidden="true"><i style="width:'+p+'%"></i></i><b>'+(p<1?'&lt;1':p)+'%</b></div>'}).join('')+'</div>':'');
   var mx=$('#st-mix');if(mx)mx.hidden=ck.length<2;
   try{ghStatsPaint()}catch(e){try{console.warn('gh stats',e)}catch(_){}}
   try{stTodayPaint()}catch(e){try{console.warn('today stats',e)}catch(_){}}
@@ -11656,7 +11659,7 @@ function ghStatsPaint(){var e=$('#st-gh');if(!e)return;var g=S.gh,G=S.hist.filte
   var sv=days.filter(function(x){return x[1]!=null}),avg=sv.length?Math.round(sv.reduce(function(a,x){return a+x[1]},0)/sv.length):0,
     best=sv.reduce(function(a,x){return x[1]>(a?a[1]:-1)?x:a},null),hide=S.hideNums;
   var h='<div class="fi-sh"><h3>Google Health</h3><a class="seelink" href="#settings" data-act="gogh">Manage</a></div>';
-  h+='<p class="muted">'+fx(['Last 14 days',g&&g.linked?'Syncs by itself':'Not syncing by itself',g&&g.at?'Last '+new Date(g.at).toLocaleString([],S.h24?{weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}:{weekday:'short',hour:'numeric',minute:'2-digit',hourCycle:'h12'}):''])+'</p>';
+  h+='<p class="muted">'+fx(['Last 14 days',g&&g.linked?'Auto-sync on':'Auto-sync off',g&&g.at?'Synced '+new Date(g.at).toLocaleString([],S.h24?{weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}:{weekday:'short',hour:'numeric',minute:'2-digit',hourCycle:'h12'}):''])+'</p>';
   h+=(g&&g.needHr?'<div class="gh-hrnote"><p>Reconnect once for heart rate graphs.</p><button type="button" class="btn sm" data-act="ghrelink">Reconnect</button></div>':'');
   h+=(avg?fRow('Steps a day',avg.toLocaleString('en-US'),best?'Best: '+best[1].toLocaleString('en-US')+' on '+best[0].toLocaleDateString('en-US',{weekday:'long'}):''):'')
     +(r.length?fRow('Workouts',String(r.length))+fRow('Active time',hide?'•••':durTxt(mins)):'')+(km?fRow('Distance',dist(km)):'')+(kcal?fRow('Calories burned',hide?'•••':kcal.toLocaleString('en-US')+' kcal'):'')+(hr?fRow('Average heart rate',hr+' bpm'):'');
@@ -15887,7 +15890,7 @@ function x41items(d,f){var L=[],me=FR&&FR.handle&&FR.handle.username;
   L.sort(function(a,b){return b.w.ts-a.w.ts});return f==='any'?L:L.slice(0,f==='me'?40:30)}
 x40feedItems=function(d){return x41items(d,S.x41ff==='me'?'me':'all')};
 
-function x41stat(lb,v){return '<div><small>'+lb+'</small><b>'+v+'</b></div>'}
+function x41stat(lb,v){return '<div><small>'+lb+'</small><b>'+unH(v)+'</b></div>'}
 function x41pace(w){var mi=S.units==='lb',dd=mi?w.km*0.621371:w.km;if(!(dd>0)||!w.min)return '';var s=Math.round(w.min*60/dd);if(s>=3600)return '';return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)+(mi?' /mi':' /km')}
 function x41stats(w,all){var a=[],kd=x41kind(w);if(w.km)a.push(x41stat('Distance',x41dist(w.km)));
   if(w.km&&w.min&&(kd==='run'||kd==='walk')){var p=x41pace(w);if(p)a.push(x41stat('Pace',p))}
@@ -20112,6 +20115,55 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .aglist{margin:0 0 14px;padding:0 0 0 1.1rem;display:grid;gap:8px;line-height:1.4}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .aglist li::marker{color:var(--muted)}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .a2why li b{display:inline}
+</style>
+<style id="ui-v1183">
+/* ==== 1.1.83: tiles, charts, fields and quiet actions ==== */
+/* a unit is quieter than its number, and never leaves it */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(main,.modal) b .un{font-size:.64em;font-weight:500;font-style:normal;letter-spacing:0}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(main,.modal) :is(.fi-r,.x41st>div,.fd-stats>div)>b,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(main,.modal) .fd-stats dd b{white-space:nowrap}
+/* Stats: number, then label, one line each, so every tile is the same height */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-stats #st-train .fi-nums,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-stats #st-body{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #st-train .fi-nums>.fi-r:last-child:nth-child(odd){grid-column:1/-1}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-stats :is(#st-body,#st-train .fi-nums)>.fi-r{container-type:inline-size;justify-content:flex-end;padding:14px 14px 13px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-stats :is(#st-body,#st-train .fi-nums)>.fi-r>b{font-size:1.5rem;font-size:min(1.5rem,17cqi);line-height:1.2}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-stats :is(#st-body,#st-train .fi-nums)>.fi-r>span{overflow-wrap:break-word;text-wrap:pretty}
+@media (min-width:700px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-stats #st-train .fi-nums{grid-template-columns:repeat(3,minmax(0,1fr))}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #st-train .fi-nums>.fi-r:last-child:nth-child(odd){grid-column:auto}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #st-train .fi-nums>.fi-r:last-child:nth-child(3n+2){grid-column:span 2}}
+/* the chart: a short bar carries its number above it, and the goal line has its own key */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .fi-wp .lo em{bottom:calc(100% + 5px);color:var(--ink);z-index:2}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .fi-lg{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:14px 0 -14px;font:500 .8125rem/1.3 var(--f-body);color:var(--ink)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .fi-lg i{width:22px;border-top:2px dashed color-mix(in srgb,var(--ink) 60%,transparent)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #v-stats .fi-wp{margin-top:28px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .fi-goal{border-top-color:color-mix(in srgb,var(--ink) 55%,transparent)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #st-mix .fi-mix i i{min-width:10px}
+/* facts on one line: a hairline between them, never at the start of a line */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .fx.fx.fx.fx:not(.fxq):not(.fi-eq *){gap:2px 0;margin-inline-start:-19px;clip-path:inset(-2px -2px -2px 10px)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .fx.fx.fx.fx:not(.fxq):not(.fi-eq *)>span{padding-inline-start:19px;background:linear-gradient(color-mix(in srgb,currentColor 38%,transparent) 0 0) 9px 55%/1px .82em no-repeat}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .fx.fx.fx.fx:not(.fxq):not(.fi-eq *)>span:first-child{background:none}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .fx.fx.fx.fx:not(.fxq):not(.fi-eq *)>span:first-of-type{background:none}
+/* a label, a number and its button are one field */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .fd-inline.fd-inline:not(.wide){min-height:56px;gap:4px 8px;padding:4px 4px 4px 20px;box-sizing:border-box;border:0;border-radius:28px;background:var(--fill)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .fd-inline.fd-inline:not(.wide)>input{width:5.5rem;min-height:48px;padding:0 8px;border:0;border-radius:22px;background:none;box-shadow:none;text-align:right;font:600 max(1.125rem,16px)/1.2 var(--f-body);font-variant-numeric:tabular-nums;outline:0;-moz-appearance:textfield;appearance:textfield}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .fd-inline.fd-inline:not(.wide)>input::-webkit-inner-spin-button{display:none}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .fd-inline.fd-inline:not(.wide)>input::placeholder{font-weight:500;opacity:.7}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .fd-inline.fd-inline:not(.wide)>.btn:not(.primary){min-height:48px;padding:0 20px;border-radius:24px;background:var(--fill2);box-shadow:none}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main .fd-inline.fd-inline:not(.wide):has(input:focus){box-shadow:0 0 0 2px var(--ink)}
+/* Drink */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #e-water .fd-inline.fd-inline{background:#fff;margin-top:8px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #e-water .fd-inline.fd-inline>.btn:not(.primary){background:color-mix(in srgb,var(--k) 9%,#fff)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #e-water .fd-tg{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px;min-height:44px;margin:-4px 0 0}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #e-water .fd-bar{margin-bottom:6px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #e-water .fd-wat{margin-bottom:10px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #e-water .fd-wide.btn{margin-top:0}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #e-water .fd-tools{margin-top:8px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #e-water .fd-quiet{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #e-water .fd-quiet button{flex:1 1 9rem;min-height:44px;padding:0 14px;border:1.5px solid color-mix(in srgb,var(--k) 26%,transparent);border-radius:99px;background:none;color:var(--k);font:600 var(--t14)/1.2 var(--f-body);cursor:pointer}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #e-water .fd-quiet button:active{background:color-mix(in srgb,var(--k) 8%,transparent)}
+/* food tiles: the number shrinks to its tile before it can leave it */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(main,.modal) .fd-stats>div{container-type:inline-size}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(main,.modal) .fd-stats dd b{font-size:min(1.0625rem,21cqi)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(main,.modal) .fd-stats.n5>div:nth-child(4){grid-column:span 1}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #m-trend .ftt b{white-space:nowrap}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #t-week .wk2-s{min-width:0}
 </style>
 <script id="v1170js">
 /* 1.1.70: the section name on phones, beside the menu button */
