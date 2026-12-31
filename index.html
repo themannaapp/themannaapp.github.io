@@ -11474,7 +11474,7 @@ function syncBody(){
 }
 function setGoal(v){
   if(!isFinite(v)||v<=0)return;
-  if(v<1200){S.goalKcal=1200;S.goalMsg=['warn',S.hideNums?'That\'s below the safe minimum, so it\'s set to the minimum.':'That\'s below 1,200, the safe minimum, so it\'s set to 1,200. Ask a clinician or dietitian before eating less.']}
+  if(v<1200){S.goalKcal=1200;S.goalMsg=['warn',S.hideNums?'That\'s below Manna\'s minimum, so it\'s set to the minimum.':'That\'s below 1,200, Manna\'s minimum, so it\'s set to 1,200. Ask a clinician or dietitian before eating less.']}
   else{S.goalKcal=Math.min(v,5000);S.goalMsg=['ok','Goal set.']}
 }
 var XP=[['water','Water tracker',''],['streak','Workout streak',''],['macros','Macro bars','Protein, carbs and fat on Home'],['check','Daily checklist','Train, eat, drink, read'],['greet','Time-of-day greeting',''],['wake','Keep screen on in workouts',''],['favs','Favorite foods',''],['resume','Continue reading','Back to your last chapter'],['top','Back to top button','']];
@@ -12059,7 +12059,7 @@ var ACT={
   },
   goalapply:function(){
     var v=parseFloat($('#sg-goal').value);if(isNaN(v))return;
-    if(v<1200){S.goalKcal=1200;S.goalMsg=['warn',S.hideNums?'That\'s below the safe minimum, so it\'s set to the minimum. Ask a clinician or dietitian before eating less.':'That\'s below 1,200, the safe minimum, so it\'s set to 1,200. Ask a clinician or dietitian before eating less.']}
+    if(v<1200){S.goalKcal=1200;S.goalMsg=['warn',S.hideNums?'That\'s below Manna\'s minimum, so it\'s set to the minimum. Ask a clinician or dietitian before eating less.':'That\'s below 1,200, Manna\'s minimum, so it\'s set to 1,200. Ask a clinician or dietitian before eating less.']}
     else{S.goalKcal=v;S.goalMsg=['ok','Goal set.']}
     $('#sg-goal').value=S.goalKcal;
   },
@@ -12637,7 +12637,7 @@ function billGo(action,plan){
   if(BILL.busy)return;
   if(location.protocol==='file:'||/claudeusercontent|claude\.ai|claude\.site/.test(location.hostname)){toast('Open Manna at themannaapp.github.io to get Pro. Payments can\'t open inside this preview.',{title:'Manna Pro'});return}
   if(!billOn()){toast('Checkout is coming soon!',{title:'Manna Pro'});return}
-  if(!signedIn()){S.proAfterLogin=plan||'y';toast('Sign in first, so Pro is on all your devices.',{title:'Manna Pro'});modalHide($('#prom'));setTimeout(function(){signInOpen()},250);return}
+  if(!signedIn()){S.proAfterLogin=plan||'y';toast('Sign in or sign up first, so Pro is on all your devices.',{title:'Manna Pro'});modalHide($('#prom'));setTimeout(function(){signInOpen()},250);return}
   BILL.busy=true;proRender();
   authToken().then(function(tok){if(!tok)throw {code:'login'};return fetch(API+'/api/billing',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+tok},body:JSON.stringify({action:action,plan:plan==='m'?'month':plan==='l'?'lifetime':'year'})})})
   .then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok||!j.url)throw j||{};return j})})
@@ -15220,7 +15220,7 @@ function wePaint(){var h='<div class="we">',C=weNow();
       +'<div class="chips" role="group" aria-label="Common reasons">'+WEQ.map(function(q,i){return '<button type="button" class="chip" data-act="wepick" data-i="'+i+'">'+q[0]+'</button>'}).join('')+'</div>'
       +'<label class="vh-only" for="wed-in">What isn\'t working?</label><textarea id="wed-in" rows="3" maxlength="300" placeholder="The bench is taken and I only have dumbbells">'+esc(WE.why)+'</textarea>'
       +'<button type="button" class="btn primary" data-act="wego">Change the workout</button>'
-      +'<p class="small muted">'+(off?(aiLoginNeeded()?'You\'re signed out':'You\'ve used today\'s AI credits')+', so you get free built-in swaps.':aiPro()?'Only today\'s workout changes.':'1 credit. Only changes today.')+'</p>'}
+      +'<p class="small muted">'+(off?(aiLoginNeeded()?'You\'re signed out':'You\'ve used today\'s AI credits')+', so you get free built-in swaps.':aiPro()?'Only today\'s workout changes.':'1 AI credit. Only changes today.')+'</p>'}
   else if(WE.st==='busy')h+='<h3 id="x7m-t">Changing your workout</h3><p role="status">Your timer keeps running.</p><div class="we-bar" role="progressbar" aria-label="Working"><i></i></div><button type="button" class="btn" data-act="x7close">Cancel</button>';
   else if(WE.st==='stop')h+='<h3 id="x7m-t">Stop here for now</h3><p>Chest pain, trouble breathing, feeling faint, numbness or a sudden pop can be serious. Sit down and rest.</p><p><b>If it\'s bad, or it isn\'t gone in a few minutes, call your local emergency number.</b></p><button type="button" class="btn primary" data-act="weend">End and save the workout</button><button type="button" class="linkbtn" data-act="weback">That\'s not what I meant</button>';
   else if(WE.st==='show'&&WE.res){var R=WE.res,had={},dn=C.filter(function(x){return x.L});C.forEach(function(x){had[x.n.toLowerCase()]=1});
@@ -15384,7 +15384,7 @@ Object.assign(ACT,{
   x7pans:function(b){var p=(S.prl||[]).filter(function(x){return x.id===b.dataset.id})[0];if(!p)return;p.ans=p.ans?null:todayStamp();if(p.ans)toast('Praise God! Moved to Answered.',{icon:'🙌',kind:'ok'})},
   x7pdel:function(b){var id=b.dataset.id,at=(S.prl||[]).map(function(x){return x.id}).indexOf(id),gone=(S.prl||[])[at];S.prl=(S.prl||[]).filter(function(x){return x.id!==id});if(gone)toast('Prayer removed.',{action:{label:'Undo',fn:function(){S.prl=Array.isArray(S.prl)?S.prl:[];if(S.prl.some(function(x){return x.id===id}))return;S.prl.splice(Math.min(at,S.prl.length),0,gone);refresh();prefSave()}}})},
   x7trial:function(){if(x7preview()){toast('Open Manna at themannaapp.vercel.app to start your free week. It can\'t start inside this preview.',{title:'Manna Pro'});return}
-    if(!signedIn()){toast('Sign in first, so your Pro week is saved.',{title:'Manna Pro'});var pm=$('#prom');if(pm&&!pm.hidden)modalHide(pm);setTimeout(function(){try{signInOpen()}catch(e){}},250);return}
+    if(!signedIn()){toast('Sign in or sign up first, so your Pro week is saved.',{title:'Manna Pro'});var pm=$('#prom');if(pm&&!pm.hidden)modalHide(pm);setTimeout(function(){try{signInOpen()}catch(e){}},250);return}
     if(X7.trialBusy)return;X7.trialBusy=true;try{proRender()}catch(e){}
     authToken().then(function(tok){if(!tok)throw {code:'login'};return fetch(API+'/api/perks',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+tok},body:JSON.stringify({action:'trial'})})}).then(function(r){return r.json().catch(function(){return {ok:false,code:'failed'}})}).then(function(j){X7.trialBusy=false;
       if(j&&j.ok){X7.perk=Object.assign({},X7.perk||{},j);toast('Your free Pro week has started. It ends on '+new Date(j.proUntil).toLocaleDateString('en-US',{month:'long',day:'numeric'})+'.',{title:'Manna Pro',icon:'✨',kind:'ok'});var pm=$('#prom');if(pm&&!pm.hidden)modalHide(pm);usageLoad(true)}
