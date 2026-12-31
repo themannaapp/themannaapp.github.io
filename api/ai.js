@@ -322,6 +322,20 @@ async function askClaude(key, prompt, img, opt) {
   return (j.content || []).map(c => c.text || '').join('');
 }
 
+// Free accounts get 5 credits a day. The database counts 3, plus up to 2 more it was asked to open (ai_bonus, from the
+// time those 2 came from a video). So the server opens the other 2 itself, only when someone reaches them.
+const FREE_DAY = 5;
+export function freeDay(u) { return u && u.plan !== 'paid' && u.limit < FREE_DAY ? { ...u, limit: FREE_DAY } : u; }
+export async function takeCredit(env, id, call = rpc) {
+  let u = await call(env, 'use_ai', { p_user: id });
+  for (let i = 0; i < 2 && u && !u.allowed && u.plan !== 'paid' && u.limit < FREE_DAY; i++) {
+    const more = await call(env, 'ai_bonus', { p_user: id }).catch(() => null);
+    if (!more || !more.ok) return u;
+    u = await call(env, 'use_ai', { p_user: id });
+  }
+  return freeDay(u);
+}
+
 export default async function handler(req, res) {
   if (cors(req, res)) return;
   res.setHeader('cache-control', 'no-store');
@@ -331,7 +345,7 @@ export default async function handler(req, res) {
   if (req.method === 'GET') {
     // Whether AI is switched on, and for a signed-in person, today's uses.
     let usage = null;
-    if (user) usage = (await isPro(env, user)) ? PRO_USAGE : await rpc(env, 'ai_today', { p_user: user.id }).catch(() => null);
+    if (user) usage = (await isPro(env, user)) ? PRO_USAGE : freeDay(await rpc(env, 'ai_today', { p_user: user.id }).catch(() => null));
     return res.status(200).json({ ok: true, ready: !!(process.env.GEMINI_API_KEY || process.env.ANTHROPIC_API_KEY), usage });
   }
   if (req.method !== 'POST') return res.status(405).json({ ok: false, code: 'method' });
@@ -348,22 +362,9 @@ export default async function handler(req, res) {
   let body = req.body;
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch { body = {}; } }
 
-  // 1.1.40: one more credit after a short video, at most 2 a day (counted in the database by ai_bonus).
-  // The video is a stand-in until a rewarded-ad network is set up; when it is, check its server-side reward callback here.
-  if (body?.action === 'adbonus') {
-    if (!user) return res.status(401).json({ ok: false, code: 'login' });
-    if (pro) return res.status(200).json({ ok: true, usage: PRO_USAGE });
-    if (await overRate(env, 'adbonus', user.id, 4, 86400)) return res.status(429).json({ ok: false, code: 'bonus_max' });
-    try {
-      const r = await rpc(env, 'ai_bonus', { p_user: user.id });
-      if (!r || !r.ok) return res.status(200).json({ ok: false, code: (r && r.error) || 'bonus_max' });
-      const usage = await rpc(env, 'ai_today', { p_user: user.id }).catch(() => null);
-      return res.status(200).json({ ok: true, usage });
-    } catch (e) {
-      // 404: supabase/v265-social.sql hasn't been run yet
-      return res.status(503).json({ ok: false, code: e.status === 404 ? 'bonus_off' : 'failed' });
-    }
-  }
+  // 1.1.81: the pretend video is gone and free accounts simply get FREE_DAY credits. A tab still open on an older
+  // version may ask for a video credit: there is nothing left to give, because all 5 are already there.
+  if (body?.action === 'adbonus') return res.status(200).json({ ok: false, code: 'bonus_max' });
 
   // Everyone, Pro included: a burst this fast is a loop or a script, not a person.
   if (body?.kind !== 'ui' && await overRate(env, 'aiburst', user ? user.id : ip, user ? BURST_PER_MIN : BURST_PER_MIN * 2, 60)) return res.status(429).json({ ok: false, code: 'rate_limited' });
@@ -482,7 +483,7 @@ export default async function handler(req, res) {
   let usage = null;
   if (pro) usage = PRO_USAGE;
   else if (user) {
-    try { usage = await rpc(env, 'use_ai', { p_user: user.id }); }
+    try { usage = await takeCredit(env, user.id); }
     catch (e) { console.error('ai usage counter unavailable (run supabase/schema.sql?)', e.status || '', e.message); return res.status(503).json({ ok: false, code: 'failed' }); }
     if (!usage || !usage.allowed) return res.status(429).json({ ok: false, code: 'limit', usage });
   }
