@@ -6403,7 +6403,7 @@ html.sp-pro #splash.out .sp-in,html.sp-pro #splash.out .sp-art{visibility:hidden
     <!-- SCHEDULE -->
     <section class="view" id="v-schedule" hidden>
       <header class="vh"><p class="eyebrow">Fitness</p><h2>Schedule</h2>
-        <p class="lede">Your weekly plan. Home follows it.</p></header>
+        <p class="lede">Home follows this.</p></header>
       <div class="scards" id="sh-plans"></div>
       <div class="card stack" id="sh-week"></div>
       <div class="card stack" id="sh-ai"></div>
@@ -6488,7 +6488,7 @@ html.sp-pro #splash.out .sp-in,html.sp-pro #splash.out .sp-art{visibility:hidden
       <div class="card" id="t-targets"></div>
       <div class="card" id="e-qadd"><h3>Quick add</h3><div id="l-freq"></div><div id="l-saved"></div></div>
       <div class="card" id="e-more"><h3>More ways to log</h3>
-        <details class="msec" id="em-find"><summary><span class="msi" aria-hidden="true">🔎</span><span class="mst"><b>Search the food list</b><span>Thousands of foods and restaurant meals</span></span></summary><div class="msb">
+        <details class="msec" id="em-find"><summary><span class="msi" aria-hidden="true">🔎</span><span class="mst"><b>Search the food list</b><span>Foods and restaurants</span></span></summary><div class="msb">
         <input type="text" id="f-q" placeholder="Salmon, or Big Mac" aria-label="Search the food list" enterkeyhint="search" autocomplete="off" spellcheck="false">
         <input type="file" id="f-cam" accept="image/*" capture="environment" hidden><input type="file" id="f-up" accept="image/*" hidden>
         <div id="f-ask-out" aria-live="polite"></div>
@@ -6499,11 +6499,11 @@ html.sp-pro #splash.out .sp-in,html.sp-pro #splash.out .sp-art{visibility:hidden
         <label class="f" for="e-amt"><span>Amount, if you know it</span><input type="number" id="e-amt" min="0" step="any" inputmode="decimal" placeholder="Optional"></label><div class="fd-seg" id="e-unit" role="group" aria-label="Amount units"></div>
         <button class="btn" data-act="eestimate">Estimate and add</button>
         </div></details>
-        <details class="msec" id="em-cal"><summary><span class="msi" aria-hidden="true">🔢</span><span class="mst"><b>Add calories only</b><span>When the number is all you have</span></span></summary><div class="msb">
+        <details class="msec" id="em-cal"><summary><span class="msi" aria-hidden="true">🔢</span><span class="mst"><b>Add calories only</b><span>Just the number</span></span></summary><div class="msb">
         <div class="fd-inline"><label for="t-cal">Calories</label><input type="number" id="t-cal" min="1" max="5000" step="10" inputmode="numeric" placeholder="450"><button type="button" class="btn" data-act="caladd">Add</button></div>
         <div class="fd-seg" role="group" aria-label="Quick amounts"><button type="button" class="chip" data-act="calpick" data-k="100">100</button><button type="button" class="chip" data-act="calpick" data-k="250">250</button><button type="button" class="chip" data-act="calpick" data-k="500">500</button><button type="button" class="chip" data-act="calpick" data-k="750">750</button></div>
         </div></details>
-        <details class="msec" id="em-browse"><summary><span class="msi" aria-hidden="true">🗂️</span><span class="mst"><b>Browse all foods</b><span>By favorites, protein, calories or rating</span></span></summary><div class="msb">
+        <details class="msec" id="em-browse"><summary><span class="msi" aria-hidden="true">🗂️</span><span class="mst"><b>Browse all foods</b><span>Favorites, protein, calories, rating</span></span></summary><div class="msb">
         <input type="text" id="b-q" placeholder="Filter by name" aria-label="Filter the food list" enterkeyhint="search" autocomplete="off" spellcheck="false">
         <div class="chips" id="f-cats"></div>
         <p class="fd-note" id="f-meta" aria-live="polite"></p>
@@ -6520,7 +6520,7 @@ html.sp-pro #splash.out .sp-in,html.sp-pro #splash.out .sp-art{visibility:hidden
         <textarea id="ra-text" rows="4" aria-label="Describe your recipe" placeholder="1 lb chicken, 2 cups rice, broccoli, soy sauce. Serves 4."></textarea>
         <div class="row"><button class="btn primary" data-act="ramake">Work out the nutrition</button><span class="small muted aicost">1 credit</span></div>
         <div id="ra-out"></div>
-        <details class="msec rbyhand"><summary><span class="mst"><b>Build it by hand</b><span>Pick each ingredient yourself</span></span></summary><div class="msb">
+        <details class="msec rbyhand"><summary><span class="mst"><b>Build it by hand</b><span>Ingredient by ingredient</span></span></summary><div class="msb">
         <label class="f" for="r-ing"><span>Ingredient</span><select id="r-ing"></select></label>
         <div class="fd-inline"><label for="r-qty">Servings of it</label><input type="number" id="r-qty" min="0.25" step="0.25" value="1" inputmode="decimal"><button type="button" class="btn" data-act="recipeadd">Add</button></div>
         <ul class="fd-list" id="r-list"></ul>
@@ -7270,7 +7270,7 @@ var PROF=[
   ['Barcode scanning and saved meals','✓','✓'],
   ['Verse of the day and the full Bible','✓','✓'],
   ['Bible help: explain, devotionals, plans','✓ uses credits','✓'],
-  ['Coach as your accountability partner','—','✓'],
+  ['Accountability coach','—','✓'],
   ['Deeper stats, 12 weeks back','—','✓'],
   ['Pro tick on your profile','—','✓'],
   ['Streak freezes','Up to 2','Up to 3'],
@@ -7279,9 +7279,9 @@ var PROF=[
   ['Friends, cheers and sharing','✓','✓'],
   ['Workout timer and rest timer','✓','✓'],
   ['Your whole workout history','✓','✓']];
-var PROWHY={multi:'Planning more than one workout a day',prog:'Seeing your progress charts',recap:'The weekly recap',trend:'Seeing your food trends',mplan:'Making meal plans',rlink:'Importing recipes from a link',daytgt:'Setting training-day and rest-day targets',photo:'More food photos today',wai:'Making workouts for you',sched:'Making schedules for you',goal:'Making goal plans',fix:'Fixing a food in a sentence',theme:'This theme',sty:'This sound style',cmp:'Comparing workouts',routine:'Saving more than '+FREE_ROUTINES+' routines',labs:'Bloodwork and nutrients',partner:'Coach as your accountability partner',ana:'Deeper stats'};
+var PROWHY={multi:'Planning more than one workout a day',prog:'Seeing your progress charts',recap:'The weekly recap',trend:'Seeing your food trends',mplan:'Making meal plans',rlink:'Importing recipes from a link',daytgt:'Setting training-day and rest-day targets',photo:'More food photos today',wai:'Making workouts for you',sched:'Making schedules for you',goal:'Making goal plans',fix:'Fixing a food in a sentence',theme:'This theme',sty:'This sound style',cmp:'Comparing workouts',routine:'Saving more than '+FREE_ROUTINES+' routines',labs:'Bloodwork and nutrients',partner:'Accountability coach',ana:'Deeper stats'};
 var PROUI={why:'',yr:true,plan:'y'};
-var X40PRO=["Coach as your accountability partner", "A plan for your day from Coach", "Morning check-in with Coach", "Evening review with Coach", "Coach follows up when you miss a workout", "Coach follows up on missed days", "Coach knows your streak and today's plan", "Coach check-in notifications", "Unlimited credits", "Unlimited food photos", "Unlimited Coach messages", "Unlimited weekly schedules made for you", "Up to 3 schedules", "More than one workout a day in a schedule", "Unlimited saved routines", "Goal plans made for you", "Refine your goals in a sentence", "Fix any food in a sentence", "12 weeks of training minutes at a glance", "84 days of showing up on one map", "Average calories against your target", "How often you hit your protein", "The time of day you train best", "Strength progress charts", "Weight progress charts", "Food trends", "Compare workouts side by side", "Bloodwork and nutrients", "Weekly recap of your training and food", "Meal plans for a whole day", "Grocery lists from your meal plan", "Training-day and rest-day targets", "Import recipes from a link", "All 16 themes", "Pro theme openings", "All 6 music moods", "3 streak freezes instead of 2", "The Pro tick on your profile"];
+var X40PRO=["Accountability coach", "A plan for your day from Coach", "Morning check-in with Coach", "Evening review with Coach", "Coach follows up when you miss a workout", "Coach follows up on missed days", "Coach knows your streak and today's plan", "Coach check-in notifications", "Unlimited credits", "Unlimited food photos", "Unlimited Coach messages", "Unlimited weekly schedules made for you", "Up to 3 schedules", "More than one workout a day in a schedule", "Unlimited saved routines", "Goal plans made for you", "Refine your goals in a sentence", "Fix any food in a sentence", "12 weeks of training minutes at a glance", "84 days of showing up on one map", "Average calories against your target", "How often you hit your protein", "Your best time to train", "Strength progress charts", "Weight progress charts", "Food trends", "Compare workouts side by side", "Bloodwork and nutrients", "Weekly recap of your training and food", "Meal plans for a whole day", "Grocery lists from your meal plan", "Training-day and rest-day targets", "Import recipes from a link", "All 16 themes", "Pro theme openings", "All 6 music moods", "3 streak freezes instead of 2", "The Pro tick on your profile"];
 /* v217: Lifetime Pro, a one-time payment. Shown while checkout is off (as a preview) and once the server offers it */
 function lifeOn(){return typeof billOn!=='function'||!billOn()||!!(ACC.cfg&&ACC.cfg.lifetime)}
 function proPlan(){var k=PROUI.plan||'y';if(k==='l'&&!lifeOn())k='y';PROUI.yr=k==='y';return k}
@@ -7289,7 +7289,7 @@ function proNeed(why){if(isPro())return true;proOpen(why);return false}
 function proOpen(why){PROUI.why=why||'';proRender();modalOpen($('#prom'))}
 /* v218: a calmer Pro screen. Plans are three clear rows with the price on the right, a short list of what Pro adds, and the full Free vs Pro table folds away */
 var MPRO_HTML='<span class="mpro" role="img" aria-label="Manna Pro"><svg class="mpro-i" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="url(#mpro-g)" fill-rule="evenodd" d="M13 40.5V27.6C8.4 25.9 5.6 22.3 5.6 18.1 5.6 11.7 11.7 7 19.1 7h9.8c7.4 0 13.5 4.7 13.5 11.1 0 4.2-2.8 7.8-7.4 9.5v12.9a3.5 3.5 0 0 1-3.5 3.5H16.5a3.5 3.5 0 0 1-3.5-3.5zM22.25 14.6a1.75 1.75 0 0 1 3.5 0v3.9h3.9a1.75 1.75 0 0 1 0 3.5h-3.9v9.4a1.75 1.75 0 0 1-3.5 0V22h-3.9a1.75 1.75 0 0 1 0-3.5h3.9z"/></svg><i class="mpro-w">Manna</i><span class="mpro-p">Pro</span></span>';
-var PRO_HI=[['<path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/>','Coach, your accountability partner','Daily plan, check-ins, nudges'],['<path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15v-4M12 15V8M16 15v-6"/>','Deeper stats','12 weeks of training, and your best time'],['<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/>','Unlimited credits','Text, voice or photo, no limit'],['<path d="M4 19h16"/><path d="M5 15l4-4 3.5 3L19 7"/><path d="M15 7h4v4"/>','Progress charts','Strength, weight and food trends over time'],['<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>','Plans made for you','Meals, groceries, schedules, goals'],['<path d="M7 4h7l4 4v12H7z"/><path d="M14 4v4h4M10 12h5M10 16h5"/>','Weekly recap','A short summary of your week'],['<path d="M12 4a8 8 0 1 0 0 16c1.2 0 1.6-.8 1.3-1.7-.4-1.1.3-2.3 1.5-2.3H17a3 3 0 0 0 3-3c0-5-3.6-9-8-9z"/><circle cx="8" cy="11" r="1"/><circle cx="12" cy="8" r="1"/><circle cx="16" cy="11" r="1"/>','Every theme and mood','All 16 themes and 6 music moods']];
+var PRO_HI=[['<path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/>','Your accountability coach','Daily plan, check-ins, nudges'],['<path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15v-4M12 15V8M16 15v-6"/>','Deeper stats','12 weeks of training, and your best time'],['<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/>','Unlimited credits','Text, voice or photo, no limit'],['<path d="M4 19h16"/><path d="M5 15l4-4 3.5 3L19 7"/><path d="M15 7h4v4"/>','Progress charts','Strength, weight and food trends over time'],['<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>','Plans made for you','Meals, groceries, schedules, goals'],['<path d="M7 4h7l4 4v12H7z"/><path d="M14 4v4h4M10 12h5M10 16h5"/>','Weekly recap','A short summary of your week'],['<path d="M12 4a8 8 0 1 0 0 16c1.2 0 1.6-.8 1.3-1.7-.4-1.1.3-2.3 1.5-2.3H17a3 3 0 0 0 3-3c0-5-3.6-9-8-9z"/><circle cx="8" cy="11" r="1"/><circle cx="12" cy="8" r="1"/><circle cx="16" cy="11" r="1"/>','Every theme and mood','All 16 themes and 6 music moods']];
 function proRender(){var c=$('#prom-card');if(!c)return;var k=proPlan(),yr=k==='y',lf=k==='l',mo=(PRO_PRICE.y/12).toFixed(2),save=Math.round((1-PRO_PRICE.y/(PRO_PRICE.m*12))*100);
   var opt=function(key,name,sub,price,per,tag){var on=k===key;return '<button type="button" class="proopt'+(on?' on':'')+'" role="radio" aria-checked="'+on+'" data-act="proplan" data-k="'+key+'"><span class="proradio" aria-hidden="true"></span><span class="proname"><b>'+name+(tag?' <i class="prosave">'+tag+'</i>':'')+'</b><small>'+sub+'</small></span><span class="proamt"><b>$'+price+'</b><small>'+per+'</small></span></button>'};
   c.innerHTML='<button type="button" class="proclose" data-act="proclose" aria-label="Close">✕</button>'
@@ -7671,7 +7671,7 @@ function fw(kg){return S.hideNums?'•••':(S.units==='kg'?kg.toFixed(1)+' kg
 function totals(){var t={};KEYS.forEach(function(k){t[k]=0});t.sug=0;t.sugU=0;S.meals.forEach(function(m){if(!m||!m.n)return;KEYS.forEach(function(k){t[k]+=nnum(m.n[k])});if(m.n.sug!=null)t.sug+=nnum(m.n.sug);else t.sugU++});return t}
 function nnum(v){v=+v;return v>0&&isFinite(v)?v:0}
 var GOALIC={cut:'<svg viewBox="0 0 24 24"><path d="M4 6l6 6 4-4 6 6"/><path d="M14 14h6v-6" transform="translate(0 0)"/></svg>',lean:'<svg viewBox="0 0 24 24"><path d="M12 21v-8"/><path d="M12 13c0-4 3-7 8-7 0 4-3 7-8 7z"/><path d="M12 15c0-3-2.5-5.5-7-5.5 0 3.2 2.5 5.5 7 5.5z"/></svg>',bulk:'<svg viewBox="0 0 24 24"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg>',recomp:'<svg viewBox="0 0 24 24"><path d="M7 20V5"/><path d="M3.5 8.5L7 5l3.5 3.5"/><path d="M17 4v15"/><path d="M13.5 15.5L17 19l3.5-3.5"/></svg>',maintain:'<svg viewBox="0 0 24 24"><path d="M12 4v16M7 20h10"/><path d="M5 7h14"/><path d="M5 7l-2.5 6a2.5 2.5 0 0 0 5 0z"/><path d="M19 7l-2.5 6a2.5 2.5 0 0 0 5 0z"/></svg>',endurance:'<svg viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>',health:'<svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/></svg>'};
-var GOALS=[['cut','Cut weight','Lose fat and keep your muscle',-.20,2.2,.25],['lean','Gain lean muscle','Slow, clean muscle gain',.07,2.0,.27],['bulk','Bulk','Gain size and strength faster',.15,1.8,.25],['recomp','Body recomposition','Lose fat and build muscle together',-.05,2.2,.27],['maintain','Maintain weight','Stay where you are',0,1.6,.28],['endurance','Endurance','Fuel long training and recovery',.05,1.5,.22],['health','General health','Eat well and feel better',0,1.4,.30]];
+var GOALS=[['cut','Cut weight','Lose fat, keep muscle',-.20,2.2,.25],['lean','Gain lean muscle','Slow and clean',.07,2.0,.27],['bulk','Bulk','Size and strength faster',.15,1.8,.25],['recomp','Body recomposition','Lose fat, build muscle',-.05,2.2,.27],['maintain','Maintain weight','Stay where you are',0,1.6,.28],['endurance','Endurance','Fuel long training and recovery',.05,1.5,.22],['health','General health','Eat well and feel better',0,1.4,.30]];
 var ACTS=[['low','Mostly seated','Little or no exercise',1.2],['light','Lightly active','1 to 3 workouts a week',1.375],['moderate','Moderately active','3 to 5 workouts a week',1.55],['high','Very active','6 to 7 workouts a week or a physical job',1.725]];
 function goalSet(){var g=(S.goals||[]).filter(function(k){return GOALS.some(function(x){return x[0]===k})});return g.length?g:['maintain']}
 function legacyGoal(){var g=goalSet(),c=g.indexOf('cut')>-1,m=g.indexOf('lean')>-1||g.indexOf('bulk')>-1;S.goal=c&&!m?'lose':(m&&!c?'gain':'maintain')}
@@ -8339,7 +8339,7 @@ function renderToday(){
   $('#t-energy').innerHTML='<div class="row spread"><h3>'+L('progress')+'</h3><span class="row" style="gap:.6rem"><button class="seelink" data-act="pedit" style="background:none;border:0;cursor:pointer;font:inherit;color:inherit;text-decoration:underline;opacity:.8" aria-expanded="'+S.pedit+'">'+(S.pedit?'Close':'Edit')+'</button></span></div>'+
     '<div class="prog"><div class="ringwrap">'+ring+'</div><i></i><div class="pstats">'+(ps.length?ps.map(function(o){return stat(o[2],o[3](),o[0])}).join(''):'<p class="muted small">Nothing picked. Tap Edit.</p>')+'</div></div>'+(pNew&&!S.pedit?'<div class="pg-new"><p class="small">Log something to fill this in.</p><a class="btn sm primary" href="#eat" data-act="logfood" style="text-decoration:none">Log a meal</a></div>':'')+pedit;
   $('#t-targets').innerHTML='<h3>'+(S.lang==='en'?'Today':L('targets'))+'</h3>'+fdDay(tot,T)+
-    (T.notes.length||(tot.sugU&&S.meals.length)?'<p class="fd-note">'+T.notes.map(esc).join(' ')+(tot.sugU&&S.meals.length?' Sugar only counts foods that list it.':'')+'</p>':'')+(bodyTyp()&&S.goalKcal==null&&!S.hideNums?'<p class="fd-note">These goals fit a typical adult. <button type="button" class="linkbtn" data-act="gobody">Add your details</button></p>':'');
+    (T.notes.length||(tot.sugU&&S.meals.length)?'<p class="fd-note">'+T.notes.map(esc).join(' ')+(tot.sugU&&S.meals.length?' Sugar: only if listed.':'')+'</p>':'')+(bodyTyp()&&S.goalKcal==null&&!S.hideNums?'<p class="fd-note">These goals fit a typical adult. <button type="button" class="linkbtn" data-act="gobody">Add your details</button></p>':'');
   var et=$('#e-today'),em=S.meals.slice().sort(function(a,b){return a.t<b.t?1:(a.t>b.t?-1:b.id-a.id)}),eh=em.length?'<div class="fd-h"><h3>Eaten today</h3><a class="seelink" href="#meals">'+(em.length>4?'All '+em.length:'Diary')+'</a></div>'+em.slice(0,4).map(fdMeal).join(''):'';et.hidden=!em.length;if(et.dataset.h!==eh){et.dataset.h=eh;et.innerHTML=eh}
   $('#t-flags').parentNode.classList.toggle('noflag',!fl.length);$('#t-flags').innerHTML='<h3>'+L('flags')+'</h3>'+(fl.length?'<ul class="list">'+fl.map(function(f){return '<li><div>'+f[2]+'</div><span class="badge '+f[0]+'">'+f[1]+'</span></li>'}).join('')+'</ul>':'<p class="muted">Nothing to flag.</p>');
   var s=sessionView(0),rows='';
@@ -8643,7 +8643,7 @@ function renderPlan(){
   var th='';
   if(S.ill)th='<span class="small muted">You\'re ill. Today\'s plan: rest.</span>';
   else if(!s&&!hasSchedule()){th='<span class="small">'+esc(trainNudge())+'</span>';if(!trainDone){var sw0=shortW();th+='<div class="row"><a class="btn sm primary" href="#workouts">Pick a workout</a>'+(sw0?'<span class="qwpair"><button class="btn sm qwgo" data-act="wstart" data-id="'+sw0.id+'" title="'+esc(sw0.name)+' ('+sw0.mins+' min)"><span class="qwn-t">Quick: '+esc(sw0.name)+'</span><span class="qwn-m">'+sw0.mins+' min</span></button><button class="btn sm qwn" data-act="qwnext" aria-label="Show another quick workout" title="Another quick workout">↻</button></span>':'')+'</div>'}}
-  else if(!s)th='<span class="small muted">Rest day. It\'s part of training.</span>';
+  else if(!s)th='<span class="small muted">Rest day. Recharge.</span>';
   else{var twid=s.w===s.orig?S.sched[0].wid:null,tw=twid&&wById(twid);
     th='<span>'+esc(s.w)+(tw?' <span class="small muted">· '+tw.mins+' min</span>':'')+'</span>';
     if(!trainDone){var sw=shortW();th+='<div class="row">'+(tw?'<button class="btn sm primary" data-act="wstart" data-id="'+tw.id+'">Start</button>':'<a class="btn sm" href="#workouts">Open workouts</a>')+(sw&&(!tw||tw.mins>20)?'<button class="btn sm" data-act="wstart" data-id="'+sw.id+'">Short on time: '+esc(sw.name)+' ('+sw.mins+' min)</button><button class="btn sm qwn" data-act="qwnext" aria-label="Show another quick workout" title="Another quick workout">↻</button>':'')+'</div>'}var MX=(S.sched[0]&&S.sched[0].more)||[];if(MX.length)th+='<ul class="dayx">'+MX.map(function(id){var w=wById(id),dn=doneToday(id);return '<li><span>＋ '+esc(w.name)+' <span class="small muted">· '+w.mins+' min</span></span>'+(dn?'<span class="pill done">Done</span>':(!S.sess?'<button class="btn sm" data-act="wstart" data-id="'+id+'">Start</button>':''))+'</li>'}).join('')+'</ul>';}
@@ -8989,7 +8989,7 @@ function gSchApply(){var A=S.schAdj,R=S.schRes;if(!A||!R)return;var pid=A.pid,cu
   S.plans[pid]=cur;syncSched();var nm=schedName(pid);S.schAdj=null;S.schRes=null;toast('“'+nm+'” now fits your new goal.',{title:'Schedule updated',kind:'ok'})}
 /* Settings › Body › Goals: step 1 picks the goal, step 2 shows the options that fit it */
 var GPE={cut:'📉',bulk:'💪',maintain:'⚖️',recomp:'✨',lean:'🌱',endurance:'🏃',health:'🍎'};
-var GPICK=[['cut','Cut weight','Lose fat and keep your muscle'],['bulk','Bulk','Gain size and strength'],['maintain','Maintain weight','Stay at the weight you are'],['recomp','Body recomposition','Lose fat and build muscle together'],['lean','Gain lean muscle','Slow, clean muscle gain'],['endurance','Endurance','Go longer and get fitter'],['health','General health','Feel better day to day']],GMORE=[];
+var GPICK=[['cut','Cut weight','Lose fat, keep muscle'],['bulk','Bulk','Size and strength'],['maintain','Maintain weight','Stay where you are'],['recomp','Body recomposition','Lose fat, build muscle'],['lean','Gain lean muscle','Slow and clean'],['endurance','Endurance','Go longer'],['health','General health','Feel better daily']],GMORE=[];
 function gPickPaint(){var pk=$('#g-pick'),op=$('#g-opts');if(!pk||!op)return;var g=goalSet(),chosen=(S.goals||[]).length>0,step=S.gStep||(chosen?'opts':'pick'),cur=g[0],h;
   pk.hidden=step!=='pick';op.hidden=step==='pick';var hh=$('#g-h');if(hh)hh.textContent=step==='pick'?'What is your goal?':'Goals';
   if(step==='pick'){var sel=Array.isArray(S.gSel)?S.gSel:(chosen?g.slice(0,3):[]);
@@ -11423,7 +11423,7 @@ function renderDayScore(){
     +'<h3 class="da-m">'+(done?'Full day. Everything counted.':d.score===0?'Start anywhere.':d.score<50?'Good start.':'Over halfway.')+'</h3>'
     +'<ul class="drs">'
     +row('eat','apple',eat&&food.got>=food.max-.5,'Eat',hid?(eat?'Protein goal met':'Log what you eat'):'<span class="dr-2"><span><b>'+n0(kc)+'</b><span class="vh-only"> of '+n0(T.kcal)+'</span> kcal<i aria-hidden="true"><i style="width:'+Math.min(100,Math.round(kc/(T.kcal||1)*100))+'%"></i></i></span><span class="vh-only">, </span><span><b>'+n0(pt)+'<span class="vh-only"> of '+n0(T.protein)+'</span> g</b> protein<i aria-hidden="true"><i style="width:'+Math.min(100,Math.round(pt/(T.protein||1)*100))+'%"></i></i></span></span>',hid?food.got/food.max*100:null,'<a class="btn sm" href="#eat" data-act="logfood">Log food</a>')
-    +row('move','dumb',did||rest,'Move',did?'Workout finished':rest?'Rest day, so this one counts':mv?esc(mv.name)+', '+mv.mins+' min':'Pick any workout',null,did||rest?tick:mv?'<button type="button" class="btn sm" data-act="wstart" data-id="'+esc(mv.id)+'">Start</button>':'<a class="btn sm" href="#workouts">Choose</a>')
+    +row('move','dumb',did||rest,'Move',did?'Workout finished':rest?'Rest day. Counts!':mv?esc(mv.name)+', '+mv.mins+' min':'Pick any workout',null,did||rest?tick:mv?'<button type="button" class="btn sm" data-act="wstart" data-id="'+esc(mv.id)+'">Start</button>':'<a class="btn sm" href="#workouts">Choose</a>')
     +row('read','book',read,'Read',esc(v.ref),null,read?tick:'<a class="btn sm" href="#scripture">Open</a>')
     +(wat?row('water','cup',wat.got>=wat.max-.01,'Water',wNum(waterN())+' of '+wQ(wGoalOz()),wat.got/wat.max*100,wat.got>=wat.max-.01?tick:'<button type="button" class="btn sm" data-act="wadd" data-d="'+wg+'" aria-label="Add '+(wml?'250 mL':'8 oz')+' of water">+ '+(wml?'250 mL':'8 oz')+'</button>'):'')
     +'</ul>';
@@ -11539,7 +11539,7 @@ function renderExtras(){
   if(X('check')||X('streak')){
     var items=[['Do a workout',done],['Log a meal',S.meals.length>0]];
     if(X('water'))items.push(['Drink '+wQ(wGoalOz())+' of water',wn>=(wGoalOz())]);
-    items.push(['Read the verse of the day',S.readD===todayStamp()]);
+    items.push(['Read today\'s verse',S.readD===todayStamp()]);
     S.cl.items.forEach(function(c){items.push([c.t,S.cl.done[c.id]===todayStamp(),c.id])});
     var dn=items.filter(function(i){return i[1]}).length;
     hc='<div class="card stack"><div class="row spread"><h3>Today\'s checklist</h3>'+''+'</div>'+(X('check')?'<ul class="list">'+items.map(function(i){return i[2]?'<li><div>'+esc(i[0])+'</div><span class="row" style="gap:.35rem"><button class="badge '+(i[1]?'ok':'')+'" style="cursor:pointer" data-act="cltog" data-id="'+i[2]+'" aria-label="Mark '+esc(i[0])+(i[1]?' as to do':' as done')+'">'+(i[1]?'Done':'To do')+'</button><button class="btn sm" data-act="cldel" data-id="'+i[2]+'" aria-label="Remove '+esc(i[0])+'">Remove</button></span></li>':'<li><div>'+esc(i[0])+'</div><span class="badge '+(i[1]?'ok':'')+'">'+(i[1]?'Done':'To do')+'</span></li>'}).join('')+'</ul><div class="row"><label class="vh-only" for="cl-in">Add a checklist item</label><input type="text" id="cl-in" maxlength="60" placeholder="Add your own item" style="flex:1;min-width:min(10rem,100%)" enterkeyhint="done" autocomplete="off"><button class="btn sm" data-act="cladd">Add</button></div><p class="small muted">'+(dn?dn+' of '+items.length+' done.':'Start with the easiest one.')+'</p>':'')+'</div>';
@@ -11595,8 +11595,8 @@ function stRender(){var c=$('#st-body');if(!c)return;var B=bodyStats(),hid=S.hid
   if(!B.ok||bodyTyp())put('st-body',head('Your body')+'<p class="muted">Add age, height and weight to see your numbers.</p><div class="row"><a class="btn" href="#settings" data-act="gobody">Add your details</a>'+(B.ok?'<button type="button" class="linkbtn" data-act="bodyok">I am 30, '+htFmt(B.cm)+(hid?'':' and '+fw(B.kg).replace('.0 ',' '))+'</button>':'')+'</div>');
   else{var act=B.tdee-B.bmr,adj=B.tgt-B.tdee;
     put('st-body',head('Your body',edit)+'<p class="fxp"><span class="muted">Estimated from</span>'+fx([{male:'Male',female:'Female'}[S.sex],'Age '+B.age,htFmt(B.cm),hid?'':fw(B.kg).replace('.0 ',' ')],1)+'</p>'
-      +fRow('Burned at rest',N(B.bmr)+' kcal','Basal metabolic rate (BMR)')+fRow('Burned by moving',N(act)+' kcal',esc(B.act[1]))+fRow('Burned in a day',N(B.tdee)+' kcal')
-      +fRow('Your daily target',N(B.tgt)+' kcal',Math.abs(adj)<25?'Keeps your weight steady':N(Math.abs(adj))+' kcal '+(adj<0?'less than you burn':'more than you burn'))
+      +fRow('Burned at rest',N(B.bmr)+' kcal','Your BMR')+fRow('Burned by moving',N(act)+' kcal',esc(B.act[1]))+fRow('Burned in a day',N(B.tdee)+' kcal')
+      +fRow('Your daily target',N(B.tgt)+' kcal',Math.abs(adj)<25?'Holds your weight':N(Math.abs(adj))+' kcal '+(adj<0?'less than you burn':'more than you burn'))
       +fRow('BMI',hid?'•••':B.bmi.toFixed(1),hid?'':bmiBand(B.bmi)[0]+'. Reads high if you are muscular')
       +(hid?'':'<div aria-hidden="true"><div class="st-sc"><i style="left:'+Math.max(2,Math.min(98,(B.bmi-15)/25*100)).toFixed(1)+'%"></i></div><div class="st-sl">'+[18.5,25,30].map(function(n){return '<span style="left:'+(n-15)*4+'%">'+n+'</span>'}).join('')+'</div></div>'))}
   var H=S.hist.filter(function(x){return x&&!x.sample&&x.ts}),now=Date.now(),w0=weekStart().getTime(),wk=H.filter(function(x){return x.ts>=w0}),mo=H.filter(function(x){return x.ts>now-30*864e5}),
@@ -11610,7 +11610,7 @@ function stRender(){var c=$('#st-body');if(!c)return;var B=bodyStats(),hid=S.hid
     '<div class="fi-main"><p class="fi-big"><b>'+wk.length+'</b><span>'+(wk.length===1?'workout':'workouts')+' this week</span></p><p class="muted">'+(wk.length>=goal?'Your goal of '+goal+' is met.':(goal-wk.length)+' more to reach your goal of '+goal+'.')+'</p>'
     +'<div class="fi-wk" role="img" aria-label="Workouts a week for the last 8 weeks: '+ws.join(', ')+'. Goal '+goal+'"><div class="fi-wp"><div class="fi-goal" style="bottom:'+(goal/top*100).toFixed(1)+'%"><span>Goal</span></div>'
     +ws.map(function(v,k){return '<div class="'+(v>=goal?'hit':'')+(k===7?' now':'')+'"><i style="height:'+(v/top*100).toFixed(1)+'%"><em>'+v+'</em></i></div>'}).join('')+'</div><div class="fi-wx">'+ws.map(function(v,k){return '<span>'+lab(k)+'</span>'}).join('')+'</div></div></div>'
-    +'<div class="fi-nums">'+fRow('Time this week',hid?'•••':durTxt(mins(wk)))+fRow('Time in the last 30 days',hid?'•••':durTxt(mins(mo)))+(kc?fRow('Calories burned in the last 30 days',N(kc)+' kcal','Estimated'):'')+fRow('Days in a row',String(sd))+fRow('Personal bests',String(pr))+fRow('Workouts so far',String(H.length))+'</div>');
+    +'<div class="fi-nums">'+fRow('Time this week',hid?'•••':durTxt(mins(wk)))+fRow('Time, 30 days',hid?'•••':durTxt(mins(mo)))+(kc?fRow('Burned, 30 days',N(kc)+' kcal','Estimated'):'')+fRow('Days in a row',String(sd))+fRow('Personal bests',String(pr))+fRow('Workouts so far',String(H.length))+'</div>');
   put('st-mix',ck.length>1?'<h3>What you train</h3><div class="fi-mix">'+ck.map(function(k){var p=Math.round(cats[k]/H.length*100);return '<div><span>'+esc(CATS[k]||k)+'</span><i aria-hidden="true"><i style="width:'+p+'%"></i></i><b>'+p+'%</b></div>'}).join('')+'</div>':'');
   var mx=$('#st-mix');if(mx)mx.hidden=ck.length<2;
   try{ghStatsPaint()}catch(e){try{console.warn('gh stats',e)}catch(_){}}
@@ -13369,7 +13369,7 @@ var FTM={
   s:{l:'Sugar',u:'g',t:function(T){return T.sugar},ok:function(v,t){return v<=t},over:function(v,t){return v>t},good:function(c){return c<0},okL:'days under max',tL:'your daily max',tS:'max',kOk:'Under max',kUnder:'—',kOver:'Over max'}};
 var FTKEY='';
 function renderTrend(){var el=$('#m-trend');if(!el)return;var h,T=targets();
-  if(!isPro()){h=proLock('Food trends','Calories and macros vs your goals','trend')}
+  if(!isPro()){h=proLock('Food trends','You vs your goals','trend')}
   else{
     /* Version 164: pick what to look at (calories, protein, carbs, fat, sugar) and how far back (7, 14 or 30 days).
        Bars are coloured by how the day went, and tapping a day opens it in the food diary. */
@@ -14180,7 +14180,7 @@ var GH={busy:false};
 function ghReady(){return !!(typeof ACC!=='undefined'&&ACC.cfg&&ACC.cfg.ghealth)}
 function ghYmd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function intPaint(){var e=$('#gh-box');if(!e)return;var g=S.gh,h='<b>Google Health</b>';
-  if(!ghReady()){h+='<p class="small muted" style="margin:0">'+(typeof ACC!=='undefined'&&ACC.cfg?'Not switched on for this site yet.':'Checking…')+'</p>'}
+  if(!ghReady()){h+='<p class="small muted" style="margin:0">'+(typeof ACC!=='undefined'&&ACC.cfg?'Not on yet.':'Checking…')+'</p>'}
   else{if(!(g&&g.at))h+='<p class="small muted" style="margin:0">Fitbit, Pixel Watch and more. Read-only.</p>';
     if(g&&g.at){var days=[],mx=1,t=new Date();for(var i=6;i>=0;i--){var d=new Date(t.getFullYear(),t.getMonth(),t.getDate()-i),k=ghYmd(d),n=(g.steps||{})[k];days.push([d,n]);if(n>mx)mx=n}
       h+='<p class="small gh-stat" style="margin:0">'+fx([g.linked?'Auto-sync on':'Synced',new Date(g.at).toLocaleString([],S.h24?{weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}:{weekday:'short',hour:'numeric',minute:'2-digit',hourCycle:'h12'}),fxB(g.tot||0,(g.tot||0)===1?'workout':'workouts')])+'</p>'+(g&&g.needHr?'<div class="gh-hrnote"><p>Reconnect once for heart rate graphs.</p><button type="button" class="btn sm" data-act="ghrelink">Reconnect</button></div>':'')+(!g.linked&&!ghAcct()&&!ghTok()?'<p class="small muted" style="margin:0">Sign in to sync automatically.</p>':'');
@@ -15040,7 +15040,7 @@ function x7tdee(){var D=864e5,now=Date.now(),from=x7ymd(new Date(now-28*D)),td=t
   var slope=(n*sxy-sx*sy)/Math.max(1e-9,n*sxx-sx*sx),avg=days.reduce(function(a,k){return a+FD[k].k},0)/days.length;
   return {tdee:Math.round((avg-slope*7700)/10)*10,avg:Math.round(avg),wk:Math.round(slope*7*100)/100,f:days.length,w:n}}
 function x7targetHtml(){if(S.hideNums)return '';var r=x7tdee(),T=targets(),R=rec(),lb=S.units==='lb';
-  var h='<h3>A target from your own numbers</h3>';
+  var h='<h3>Your real target</h3>';
   if(r.need)return h+'<p class="muted">Keep logging to unlock your real number.</p>'+fdStats([['Weigh-ins',Math.min(r.w,3)+' of 3','Over 10 days'],['Days of food',Math.min(r.f,10)+' of 10','In 4 weeks']]);
   var gap=(T.kcal||0)-(R.tdee||0),sug=Math.round((r.tdee+gap)/10)*10;if(S.age>0&&S.age<18)sug=Math.max(sug,r.tdee);sug=Math.max(1200,Math.min((T.kcal||sug)+500,Math.max((T.kcal||sug)-500,sug)));
   var wk=lb?Math.round(r.wk*2.20462*10)/10:Math.round(r.wk*10)/10,u=lb?' lb':' kg';
@@ -15538,7 +15538,7 @@ function x40streakHtml(){var o=x40st(),n=x40streak(),t=x40active(todayStamp()),n
   for(var i=0;i<slots;i++)ice+='<i class="'+(i<o.frz?'on':'')+'">'+ICE+'</i>';
   var h='<div class="row spread x40hd"><h3>Daily streak</h3>'+(t?'<span class="x40ok"><i aria-hidden="true">✓</i>Today counts</span>':'')+'</div>'
     +'<div class="x40sk'+(t?' done':'')+'"><div class="x40fl" aria-hidden="true"></div><div class="x40sn"><b>'+n+'</b><span>'+(n===1?'day':'days')+' in a row</span></div></div>'+x40weekRow();
-  if(!t)h+='<div class="x40go"><p class="small'+(hr>=18&&n>0?' x40risk':'')+'">'+(hr>=18&&n>0?'Log anything before midnight to keep it.':'Log anything today and it counts.')+'</p><button class="btn sm primary" data-act="x40checkin">Read and check in</button></div>';
+  if(!t)h+='<div class="x40go"><p class="small'+(hr>=18&&n>0?' x40risk':'')+'">'+(hr>=18&&n>0?'Log anything before midnight to keep it.':'Log anything. It counts.')+'</p><button class="btn sm primary" data-act="x40checkin">Read and check in</button></div>';
   h+='<div class="x40nb"><div class="x40nl"><b>'+nx+'-day badge</b><span>'+n+' of '+nx+'</span></div><div class="x40bar" role="progressbar" aria-label="Progress to your '+nx+'-day badge" aria-valuemin="0" aria-valuemax="'+nx+'" aria-valuenow="'+n+'"><i style="width:'+Math.min(100,Math.round(n/nx*100))+'%"></i></div></div>'
     +'<dl class="x40t"><div><dt>Best</dt><dd><b>'+x40best()+'</b> '+(x40best()===1?'day':'days')+'</dd></div><div><dt>Freezes</dt><dd><span role="img" aria-label="'+o.frz+' of '+slots+'" style="display:contents">'+ice+'</span></dd></div><div><dt>Badges</dt><dd><b>'+o.badges.length+'</b>'+(lb?' <span class="x40lb">'+lb+' days</span>':'')+'</dd></div></dl>';
   var fs=x40friendStreaks().filter(function(f){return f.n>0}).slice(0,3);
@@ -15609,14 +15609,14 @@ function x40ftabsPaint(){var body=$('#fr-body');if(!body)return;var v=$('#v-frie
   /* friend cards: streak together and the Pro tick */
   $$('#fr-body .frc').forEach(function(card){var b=card.querySelector('[data-u]'),u=b&&b.dataset.u;if(!u||card.dataset.x40==='1')return;card.dataset.x40='1';
     var nm=card.querySelector('.nm b');if(nm&&x40isProU(u))nm.insertAdjacentHTML('afterend',x40tick());
-    var fs=x40friendStreaks().filter(function(f){return f.u===u})[0];if(fs&&fs.n>1){var fh=card.querySelector('.nm');if(fh)fh.insertAdjacentHTML('beforeend','<span class="small muted">'+fs.n+' days in a row together</span>')}});
+    var fs=x40friendStreaks().filter(function(f){return f.u===u})[0];if(fs&&fs.n>1){var fh=card.querySelector('.nm');if(fh)fh.insertAdjacentHTML('beforeend','<span class="small muted">'+fs.n+' days together</span>')}});
   var me=$('#fr-body .frme h3');if(me&&isPro()&&!me.querySelector('.x40tick'))me.insertAdjacentHTML('beforeend',x40tick())}
 
 /* ---------- 8. Coach as an accountability partner (Pro) ---------- */
 function x40plan(){var o={w:null,done:{}},t=todayStamp();try{var P=remPlan();o.w=P&&P[todayIdx()]||null;var yi=(todayIdx()+6)%7;o.yw=P&&P[yi]||null}catch(e){}
   o.done.w=S.hist.some(function(h){return h&&!h.sample&&dk(h.ts)===t});o.done.f=S.meals&&S.meals.length>=2;o.done.v=!!x40st().days[t];
   var y=x40ymd(x40back(1));o.yDone=S.hist.some(function(h){return h&&!h.sample&&dk(h.ts)===y});o.yFood=!!((S.foodDays&&S.foodDays[y])||(S.dayLogs&&S.dayLogs[y]&&S.dayLogs[y].length));return o}
-function x40partnerHtml(){if(!isPro())return proLock('Coach, your accountability partner',['A plan for each day','A check-in every morning and evening','When you miss a workout or a day'],'partner','','Coach partner');
+function x40partnerHtml(){if(!isPro())return proLock('Your accountability coach',['A plan for each day','Morning and evening check-ins','When you miss a workout or a day'],'partner','','Coach partner');
   var p=x40plan(),o=x40st(),items=[];
   items.push([p.done.w,p.w?esc(p.w):'Rest day, or a short walk','w']);items.push([p.done.f,'Log at least two meals','f']);items.push([p.done.v,'Read and check in','v']);
   var h='<div class="row spread"><h3 style="margin:0">Coach</h3>'+proBadge()+'</div><p class="small muted" style="margin:0">Your plan, with check-ins</p>'
@@ -15636,10 +15636,10 @@ function x40CoachCtx(){try{if(!isPro())return '';var p=x40plan();return 'You are
 function x40nudgeHtml(){try{if(isPro())return '';var o=x40st(),n=x40streak(),ds=Object.keys(o.days).length+Object.keys(S.foodDays||{}).length;
   if(ds<3||o.nudgeOff||(o.nudgeAt&&Date.now()-o.nudgeAt<7*864e5&&o.nudgeD!==todayStamp()))return '';
   if(o.nudgeD!==todayStamp()){o.nudgeD=todayStamp();o.nudgeAt=Date.now()}
-  return '<div class="row spread"><h3 style="margin:0">Go further with Pro</h3>'+proBadge()+'</div>'+tickList(['Coach as your accountability partner','Deeper stats','Progress charts','Unlimited credits'])+'<div class="row"><button class="btn sm primary" data-act="proopen" data-why="">See everything in Pro</button><button class="btn sm" data-act="x40nudgeoff">Not now</button></div>'}catch(e){return ''}}
+  return '<div class="row spread"><h3 style="margin:0">Go further with Pro</h3>'+proBadge()+'</div>'+tickList(['Accountability coach','Deeper stats','Progress charts','Unlimited credits'])+'<div class="row"><button class="btn sm primary" data-act="proopen" data-why="">See everything in Pro</button><button class="btn sm" data-act="x40nudgeoff">Not now</button></div>'}catch(e){return ''}}
 
 /* ---------- 10. Pro stats: 12 weeks of training, consistency, food and best time to train ---------- */
-function x40anaHtml(){if(!isPro())return proLock('Deeper stats',['12 weeks of training at a glance','How often you show up','How close you get to your targets','The time of day you train best'],'ana');
+function x40anaHtml(){if(!isPro())return proLock('Deeper stats',['12 weeks at a glance','Consistency','Hitting your targets','Your best time to train'],'ana');
   var ws=weekStart().getTime(),W=[],h='<h3>Deeper stats</h3>';
   for(var i=11;i>=0;i--){var a=ws-i*7*864e5,b=a+7*864e5,L=S.hist.filter(function(x){return x&&!x.sample&&x.ts>=a&&x.ts<b});W.push({n:L.length,m:L.reduce(function(s,x){return s+Math.round(x.ms?x.ms/60000:(+x.min||0))},0),a:a})}
   var mx=Math.max.apply(null,W.map(function(w){return w.m}).concat([30]));
@@ -15660,7 +15660,7 @@ function x40wgHtml(){var o=x40st(),g=o.wg||{},lb=S.units==='lb',U=function(kg){r
   var h='<h3>Is your goal realistic?</h3>';
   if(S.age>0&&S.age<18)return h+'<p class="small muted" style="margin:0">Plan weight changes with a parent or your doctor.</p>';
   h+='<p class="small muted" style="margin:0">Pick a goal weight and date.</p><div class="row x40wgin"><label class="f" for="x40wg-w"><span class="small">Goal ('+u.trim()+')</span><input type="number" inputmode="decimal" id="x40wg-w" min="20" max="900" step="0.1" value="'+(g.kg?U(g.kg):'')+'"></label><label class="f" for="x40wg-d"><span class="small">By</span><input type="date" id="x40wg-d" value="'+esc(g.d||'')+'"></label><button class="btn" data-act="x40wgset">Check</button></div>';
-  if(!g.kg||!g.d||!cur)return h+(cur?'':'<p class="small muted" style="margin:0">Log your weight first, under Weight above.</p>');
+  if(!g.kg||!g.d||!cur)return h+(cur?'':'<p class="small muted" style="margin:0">Log your weight first.</p>');
   var days=Math.round((Date.parse(g.d+'T12:00')-Date.now())/864e5);if(days<1)return h+'<p class="note warn small">Pick a date in the future.</p>';
   var diff=g.kg-cur,wk=diff/(days/7),pct=Math.abs(wk)/cur*100,loss=diff<0,v,cls;
   if(Math.abs(diff)<0.3){v='You\'re there. Keep it up.';cls='ok'}
@@ -15777,8 +15777,8 @@ function x40remHtml(){var o=x40st(),A=o.alarm,P=[];try{P=remPlan()||[]}catch(e){
   D.forEach(function(d,i){var a=A[i]||{};h+='<div class="yr remrow'+(a.on?'':' off')+'"><label for="x40al-'+i+'">'+d+'<small>'+esc(P[i]||'Rest day')+'</small></label><input type="time" class="remt" id="x40at-'+i+'" aria-label="'+d+' time" data-x40at="'+i+'" value="'+esc(a.t||'06:30')+'"><input type="checkbox" class="yck" id="x40al-'+i+'" data-x40al="'+i+'"'+(a.on?' checked':'')+'></div>'});
   h+='<h3 class="yh2">More reminders</h3>'+ck('x40-strk','data-x40p="strk"',o.remStrk!==false,'Streak saver',(S.h24?'At 20:00':'At 8 PM')+', if nothing is logged yet')
     +(isPro()?ck('x40-coach','data-x40p="coach"',o.remCoach,'Coach check-ins','Morning plan, evening review')
-      :ck('x40-tips','data-x40p="tips"',o.remTips!==false,'Tips about Pro','At most once a week.'));
-  return h+(S.push&&S.push.on?'':'<p class="small muted yn">These need reminders switched on above.</p>')}
+      :ck('x40-tips','data-x40p="tips"',o.remTips!==false,'Tips about Pro','Once a week, max'));
+  return h+(S.push&&S.push.on?'':'<p class="small muted yn">Needs reminders on.</p>')}
 (function(){if(typeof remPrefs!=='function')return;var rp=remPrefs;remPrefs=function(){var o=rp.apply(this,arguments);try{var x=x40st(),P=remPlan()||[];
   o.wake=[0,1,2,3,4,5,6].map(function(i){var a=x.alarm[i];return a&&a.on&&/^\d\d:\d\d$/.test(a.t||'')?{t:a.t,w:P[i]||null}:null});
   o.streak=x.remStrk!==false;o.coach=isPro()&&!!x.remCoach;o.pro=!isPro()&&x.remTips!==false;
