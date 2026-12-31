@@ -10980,7 +10980,7 @@ function turnPut(){
     var p=$('#hpscroll');if(p&&p.clientWidth&&Math.abs(p.scrollLeft-HPER_I*p.clientWidth)>1){p.scrollLeft=HPER_I*p.clientWidth;hperFit()}
     Object.keys(SWP).forEach(function(k){var st=SWP[k],w=swW(st);if(w&&Math.abs(st.tr.scrollLeft-st.i*w)>1)st.tr.scrollLeft=st.i*w})}catch(e){}
   var fit=document.body.classList.contains('fitmode');
-  TURN.a.forEach(function(m){try{if((!m.box&&fit)||(m.box&&!m.box.isConnected))return;var t=0;
+  TURN.a.forEach(function(m){try{if((!m.box&&fit&&!m.top)||(m.box&&!m.box.isConnected))return;var t=0;
     if(!m.top){if(!m.el.isConnected||!m.el.getClientRects().length)return;var r=m.el.getBoundingClientRect(),line=m.box?Math.max(0,m.box.getBoundingClientRect().top)+2:70;
       t=(m.box?m.box.scrollTop:window.scrollY)+(m.off!=null?r.top-line-Math.min(m.off,40):r.top+r.height*m.f-line)}
     if(m.box){if(Math.abs(m.box.scrollTop-t)>1)m.box.scrollTop=Math.max(0,t)}else if(Math.abs(window.scrollY-t)>1)window.scrollTo({top:Math.max(0,t),behavior:'instant'})}catch(e){}});
