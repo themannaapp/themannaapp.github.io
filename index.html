@@ -15707,7 +15707,7 @@ ACT.x40co=function(b){if(!proNeed('partner'))return;var k=b.dataset.k;if(k==='fu
 ACT.x40fuskip=function(){x40st().fuSkip=todayStamp();prefSave()};
 ACT.x40nudgeoff=function(){var o=x40st();o.nudgeD='';o.nudgeAt=Date.now();prefSave()};
 ACT.x40wgset=function(){var w=parseFloat(($('#x40wg-w')||{}).value),d=($('#x40wg-d')||{}).value;if(!(w>0)||!/^\d{4}-\d\d-\d\d$/.test(d||'')){badIn(w>0?'#x40wg-d':'#x40wg-w','Enter a goal weight and a date.');return}var kg=S.units==='lb'?w/2.20462:w;if(kg<25||kg>400){toast('Enter a weight between '+(S.units==='lb'?'55 and 880 lb':'25 and 400 kg')+'.');return}x40st().wg={kg:Math.round(kg*10)/10,d:d};prefSave()};
-ACT.x40memadd=function(b){var r=b.dataset.ref||($('#x40m-ref')&&$('#x40m-ref').value);if(!b.dataset.ref&&$('#x40m-ref'))$('#x40m-ref').value='';x40memAdd(r)};
+ACT.x40memadd=function(b){var r=b.dataset.ref||($('#x40m-ref')&&$('#x40m-ref').value);if(!String(r||'').trim()){toast('Type a verse first, like John 3:16.');var ri=$('#x40m-ref');if(ri)ri.focus();return}if(!b.dataset.ref&&$('#x40m-ref'))$('#x40m-ref').value='';x40memAdd(r)};
 ACT.x40memrm=function(b){var o=x40st(),i=+b.dataset.i,m=o.mem[i];if(!m)return;o.mem.splice(i,1);prefSave();toast(m.ref+' removed from your memory verses.',{kind:'del',action:{label:'Undo',fn:function(){o.mem.splice(i,0,m);prefSave();refresh()}}})};
 ACT.x40memgo=function(){var o=x40st(),d=x40memDue();if(!d.length)return;try{webLoad()}catch(e){}X40.memI=o.mem.indexOf(d[0]);X40.memStep=0;x7open(x40memStage())};
 ACT.x40memone=function(b){try{webLoad()}catch(e){}X40.memI=+b.dataset.i;X40.memStep=0;x7open(x40memStage())};
