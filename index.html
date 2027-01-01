@@ -15671,7 +15671,7 @@ function x40remHtml(){var o=x40st(),A=o.alarm,P=[];try{P=remPlan()||[]}catch(e){
   h+='<h3 class="yh2">More reminders</h3>'+ck('x40-strk','data-x40p="strk"',o.remStrk!==false,'Streak saver',(S.h24?'At 20:00':'At 8 PM')+', if nothing is logged yet')
     +(isPro()?ck('x40-coach','data-x40p="coach"',o.remCoach,'Coach check-ins','Morning plan, evening review')
       :ck('x40-tips','data-x40p="tips"',o.remTips!==false,'Tips about Pro','Once a week, max'));
-  return h+(S.push&&S.push.on?'':'<p class="small muted yn">Needs reminders on.</p>')}
+  return h+'<p class="small muted yn">'+(S.push&&S.push.on?'':'Needs reminders on. ')+'Focus mode mutes these.</p>'}
 (function(){if(typeof remPrefs!=='function')return;var rp=remPrefs;remPrefs=function(){var o=rp.apply(this,arguments);try{var x=x40st(),P=remPlan()||[];
   o.wake=[0,1,2,3,4,5,6].map(function(i){var a=x.alarm[i];return a&&a.on&&/^\d\d:\d\d$/.test(a.t||'')?{t:a.t,w:P[i]||null}:null});
   o.streak=x.remStrk!==false;o.coach=isPro()&&!!x.remCoach;o.pro=!isPro()&&x.remTips!==false;
