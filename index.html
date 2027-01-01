@@ -12235,7 +12235,7 @@ var ACT={
   wecancel:function(){syncEdit();var ed=S.edit,b=ed&&ed.back,z=S.wz,dirty=ed&&ed._o&&edSig(ed)!==ed._o;S.edit=null;if(b!==undefined&&b!==4)S.wz=b;
     if(dirty)toast('Changes discarded.',{action:{label:'Undo',fn:function(){if(S.edit)return;S.edit=ed;S.wz=z;refresh();window.scrollTo(0,0)}}})},
   wnew:function(){S.edit={blank:true,id:null,name:'',mins:30,level:'Intermediate',focus:'',cat:'custom',pl:'strength',eq:['bodyweight'],ex:[],back:S.wz};S.wz=4;window.scrollTo(0,0)},
-  wcopy:function(){var id=$('#w-copyfrom')&&$('#w-copyfrom').value;if(!id)return;var back=S.wz;ACT.wedit({dataset:{id:id}});S.selW=id;S.wz=4;S.edit.back=back},
+  wcopy:function(){var id=$('#w-copyfrom')&&$('#w-copyfrom').value;if(!id){toast('Pick a workout to copy first.');return}var back=S.wz;ACT.wedit({dataset:{id:id}});S.selW=id;S.wz=4;S.edit.back=back},
   wbuildhand:function(){var ml=muList(S.wf.mu),nm=!ml.length?'My workout':ml.length<3?muNames(S.wf.mu)+' workout':MUS[ml[0]]+', '+MUS[ml[1]]+' and more';S.edit={blank:true,id:null,name:nm.slice(0,40),mins:30,level:'Intermediate',focus:S.wf.mu!=='all'?muNames(S.wf.mu):'',cat:'custom',pl:'strength',eq:['bodyweight'],ex:[],back:S.wz};S.wz=4;window.scrollTo(0,0)},
   wbuildai:function(){var acc=ACCESS.filter(function(a){return a[0]===S.wf.access})[0],parts=['30 minutes'];
     if(S.wf.mu!=='all')parts.push(muNames(S.wf.mu).toLowerCase());var AW={gym:'gym equipment',body:'bodyweight only',cali:'calisthenics, bodyweight'};if(AW[S.wf.access])parts.push(AW[S.wf.access]);else if(S.wf.access==='pick'&&S.have.length)parts.push(S.have.map(function(k){return (EQ[k]||k).toLowerCase()}).join(', '));
@@ -12270,7 +12270,7 @@ var ACT={
   },
   splan:function(b){if(S.planId!==b.dataset.id)SCH_EDIT=false;S.planId=b.dataset.id;syncSched()},
   siread:function(){S.siMsg='';S.siRes=siParse($('#si-text').value);siAuto()},
-  siai:function(){var txt=$('#si-text').value||'';if(!txt.trim())return;S.siBusy=true;S.siMsg='';mkOpen('readsched','Your schedule',function(){return {done:!S.siBusy,err:S.siMsg}});
+  siai:function(){var txt=$('#si-text').value||'';if(!txt.trim()){$('#si-text').focus();toast('Paste or type your week first.');return}S.siBusy=true;S.siMsg='';mkOpen('readsched','Your schedule',function(){return {done:!S.siBusy,err:S.siMsg}});
     aiReadText('sched',txt,function(r,err){siFromAI(r,err)})},
   impcam:function(b){var c=$('#'+b.dataset.k+'-cam');if(c){c.value='';c.click()}},
   impup:function(b){var c=$('#'+b.dataset.k+'-up');if(c){c.value='';c.click()}},
@@ -12490,7 +12490,7 @@ var ACT={
   aidel:function(){var x=S.ai;S.ai=null;S.aiMsg='';if(x)goneT('Workout deleted.',function(){if(S.ai)return false;S.ai=x})},
   aisave:function(){var o=S.ai;if(!o)return;if(!proRoutineOk())return;if(!S.howC||typeof S.howC!=='object')S.howC={};o.items.forEach(function(i){var l=i.name.toLowerCase();if(i.how&&!HOWL[l])S.howC[l]=i.how});S.howC=Object.assign({},S.howC);var id='c'+(uid++);S.customW.push({id:id,name:o.name,mins:o.mins,level:LVLNAME[o.lvl]||'Custom',cat:'custom',eq:['bodyweight'],focus:o.focus,pl:o.pl,ex:o.items.map(function(i){return [i.name,i.rx]})});S.selW=id;toast('Saved to your workouts.')},
   ntparse:function(){S.ntMsg='';S.notes=parseNotes($('#nt-text').value||'');ntAuto()},
-  ntai:function(){var txt=$('#nt-text').value||'';if(!txt.trim())return;S.ntBusy=true;S.ntMsg='';mkOpen('read','Your workout',function(){return {done:!S.ntBusy,err:S.ntMsg}});
+  ntai:function(){var txt=$('#nt-text').value||'';if(!txt.trim()){$('#nt-text').focus();toast('Paste or type a workout first.');return}S.ntBusy=true;S.ntMsg='';mkOpen('read','Your workout',function(){return {done:!S.ntBusy,err:S.ntMsg}});
     aiReadText('routine',txt,function(r,err){ntFromAI(r,err)})},
   pbwall:function(){var cs=$$('#ss-body input[id^="pb-"]');if(!cs.length)return;var on=!cs.every(function(c){return c.checked});
     cs.forEach(function(c){c.checked=on;var i=+c.id.slice(3);S.pd[i]=Object.assign(S.pd[i]||{},{b:on})});
@@ -15699,7 +15699,7 @@ ACT.x40kudo=function(b){var k=b.dataset.k,i=k.lastIndexOf(':'),u=k.slice(0,i),ts
   x40socPatch(k,function(x){x.mine=on;x.kudos=Math.max(0,(+x.kudos||0)+(on?1:-1))});
   rpc('kudos_toggle',{p_owner:u,p_ts:ts}).then(function(r){if(r&&r.ok===false)throw r;if(on)frNotify('kudos',u)}).catch(function(){x40socPatch(k,function(x){x.mine=!on;x.kudos=Math.max(0,(+x.kudos||0)+(on?-1:1))});toast('Kudos couldn\'t be sent. Try again.',{kind:'warn'})})};
 ACT.x40cmt=function(b){var k=b.dataset.k;X40.cmtOpen[k]=!X40.cmtOpen[k];if(X40.cmtOpen[k])setTimeout(function(){var e=document.getElementById('x40c-'+k);if(e)e.focus()},50)};
-ACT.x40cmtsend=function(b){var k=b.dataset.k,e=document.getElementById('x40c-'+k),t=e&&e.value.trim();if(!t)return;var i=k.lastIndexOf(':'),u=k.slice(0,i),ts=+k.slice(i+1),me=FR.handle&&FR.handle.username;e.value='';
+ACT.x40cmtsend=function(b){var k=b.dataset.k,e=document.getElementById('x40c-'+k),t=e&&e.value.trim();if(!t){if(e)e.focus();return}var i=k.lastIndexOf(':'),u=k.slice(0,i),ts=+k.slice(i+1),me=FR.handle&&FR.handle.username;e.value='';
   x40socPatch(k,function(x){x.comments=(x.comments||[]).concat([{u:me,t:t.slice(0,200)}])});
   rpc('comment_add',{p_owner:u,p_ts:ts,p_body:t.slice(0,200)}).then(function(r){if(r&&r.ok===false)throw r;if(u!==me)frNotify('comment',u)}).catch(function(){try{x40socPatch(k,function(x){var a=x.comments||[];for(var j=a.length-1;j>=0;j--)if(a[j].u===me&&a[j].t===t.slice(0,200)){a.splice(j,1);break}});var e2=document.getElementById('x40c-'+k);if(e2&&!e2.value)e2.value=t}catch(_){}toast('Not posted. It\'s back in the box.',{kind:'warn'})})};
 ACT.x40join=function(b){var x=x40st(),mk=todayStamp().slice(0,7);x.chal[mk]=(x.chal[mk]||[]).concat([b.dataset.k]);Object.keys(x.chal).sort().slice(0,-3).forEach(function(k){delete x.chal[k]});prefSave();toast('You joined the challenge. Good luck!',{title:'Challenge',icon:'🏁',kind:'ok'})};
