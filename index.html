@@ -9677,7 +9677,7 @@ function renderFoodModal(){
   if(hit.length)h+='<p class="note fd-warn">Contains '+esc(hit.join(', '))+', which you marked as an allergy.</p>';
   h+='<p class="fd-big"><b>'+kc(f.kcal*q)+'</b> <span>kcal'+(S.hideNums?'':', '+Math.round(f.kcal*q/T.kcal*100)+'% of your day')+'</span></p>'
     +fdStats([['Protein',H(f.p),sh(f.p,T.protein)],['Carbs',H(f.c),sh(f.c,T.carb)],['Fat',H(f.f),sh(f.f,T.fat)]]);
-  h+='<div class="fd-amt"><div class="fd-step" role="group" aria-label="Servings"><button data-act="fqty" data-k="-" aria-label="Fewer servings">−</button><span aria-live="polite">'+(Math.round(q*100)/100)+' serving'+(q===1?'':'s')+'</span><button data-act="fqty" data-k="+" aria-label="More servings">+</button></div><label class="fd-inline" for="fm-amt"><span>or in '+uName(S.fu)+'</span><input type="number" id="fm-amt" data-chg="1" min="0" step="any" inputmode="decimal" value="'+amt+'"></label></div><div class="fd-seg" role="group" aria-label="Amount units">'+UNITS.map(function(a){return a[0]}).map(function(u){return '<button class="chip" data-act="fu" data-k="'+u+'" aria-pressed="'+(S.fu===u?'true':'false')+'">'+u+'</button>'}).join('')+'</div>'
+  h+='<div class="fd-amt"><div class="fd-step" role="group" aria-label="Servings"><button data-act="fqty" data-k="-" aria-label="Fewer servings"'+(q<=.25?' disabled':'')+'>−</button><span aria-live="polite">'+(Math.round(q*100)/100)+' serving'+(q===1?'':'s')+'</span><button data-act="fqty" data-k="+" aria-label="More servings">+</button></div><label class="fd-inline" for="fm-amt"><span>or in '+uName(S.fu)+'</span><input type="number" id="fm-amt" data-chg="1" min="0" step="any" inputmode="decimal" value="'+amt+'"></label></div><div class="fd-seg" role="group" aria-label="Amount units">'+UNITS.map(function(a){return a[0]}).map(function(u){return '<button class="chip" data-act="fu" data-k="'+u+'" aria-pressed="'+(S.fu===u?'true':'false')+'">'+u+'</button>'}).join('')+'</div>'
     +'<button class="btn primary fd-wide" data-act="fadd">Add to today</button>';
   if(sg.approx||UML[S.fu])h+='<p class="fd-note">'+(sg.approx?'The weight of a serving, '+sg.g+' g, is estimated from its calories. ':'')+(UML[S.fu]?'Cups and spoons are close, not exact.':'')+'</p>';
   if(f.src==='recipe'&&f.region==='My meals')h+=smEdit(f);
@@ -11874,7 +11874,7 @@ var ACT={
   festimate:function(){var q=($('#f-q').value||'').trim();if(q)askFood(q,null)},
   fopen:function(b){S.fsel=b.dataset.id;S.fq=1},
   fclose:function(){S.fsel=null},
-  fqty:function(b){var q=+S.fq||1;S.fq=Math.min(30,Math.max(1,b.dataset.k==='+'?Math.floor(q+1e-9)+1:Math.ceil(q-1e-9)-1))},
+  fqty:function(b){var q=+S.fq||1;S.fq=b.dataset.k==='+'?(q<.5?.5:q<1?1:Math.min(30,Math.floor(q+1e-9)+1)):(q<=.5?Math.min(q,.25):q<=1?.5:Math.ceil(q-1e-9)-1)},
   fu:function(b){var k=b.dataset.k,e=$('#e-amt'),v=e&&parseFloat(e.value);if(k!==S.fu&&isFinite(v)&&v>0)e.value=uFmt(v*uG(S.fu,null)/uG(k,null),k);var mm=$('#fm-amt'),fx=S.fsel&&find(S.fsel),mv=mm&&parseFloat(mm.value);S.fu=k;if(mm&&fx&&isFinite(mv))mm.value=uFmt(servG(fx).g*S.fq/uG(k,fx),k)},
   tunit:function(b){S.units=b.dataset.k},
   caladd:function(){
@@ -13774,7 +13774,7 @@ $('#l-text').addEventListener('input',function(){if(!t0)t0=performance.now()});
 if($('#l-cam'))$('#l-cam').addEventListener('change',function(){var f=this.files&&this.files[0];if(f)askFood('',f)});
 if($('#l-up'))$('#l-up').addEventListener('change',function(){var f=this.files&&this.files[0];if(f)askFood('',f)});
 if($('#l-wfile'))$('#l-wfile').addEventListener('change',function(){var f=this.files&&this.files[0];if(f)wfImport(f)});
-$('#l-form').addEventListener('submit',function(e){e.preventDefault();var v=$('#l-text').value.trim();if(!v)return;if(!t0)t0=performance.now();$('#l-text').value='';if(location.protocol!=='file:'&&!ASK.busy){askFood(v,null,{noAmt:true,fallback:'typed'});return}doLog(v,'typed');refresh()});
+$('#l-form').addEventListener('submit',function(e){e.preventDefault();var v=$('#l-text').value.trim();if(!v){$('#l-text').focus();toast('Type what you ate first.');return}if(!t0)t0=performance.now();$('#l-text').value='';if(location.protocol!=='file:'&&!ASK.busy){askFood(v,null,{noAmt:true,fallback:'typed'});return}doLog(v,'typed');refresh()});
 if($('#cm-form'))$('#cm-form').addEventListener('submit',function(e){
   e.preventDefault();var v=$('#cm-msg').value.trim();if(!v)return;
   S.thread.push({me:true,text:v});$('#cm-msg').value='';refresh();toast('Sent. A coach replies within 24 hours in a real app.');
