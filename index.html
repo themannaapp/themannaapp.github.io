@@ -8732,7 +8732,7 @@ function pxDev(cv,src,ms,rev,done){var W=src.width,H=src.height,sx=src.getContex
   var t0=0;at(0);requestAnimationFrame(function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/ms);at(1-Math.pow(1-p,2));if(p<1&&cv.isConnected)requestAnimationFrame(f);else if(done)done()});return {at:at}}
 /* Themes: the card for your own photo */
 function pxCard(){var e=$('#th-photo');if(!e)return;var d=PX.d,pro=isPro(),pic=function(t){return '<label class="btn'+(d?'':' primary')+' px-pick">'+t+'<input type="file" id="px-file" accept="image/*" class="px-in"'+(PX.busy?' disabled':'')+'></label>'},
-  h='<div class="px-top">'+(d?'<canvas class="px-shot" id="px-shot" role="img" aria-label="Your photo as pixels"></canvas>':'<i class="px-shot px-none'+(pro?'':' px-sam thp-px')+'"'+(pro?'':' data-k="garden"')+' aria-hidden="true"></i>')+'<div><h3>Your photo</h3><p class="muted">'+(!d?'Any photo, as your pixel background':pro?'Behind every page, in pixels.':'Still saved. Back with Pro.')+'</p></div></div>';
+  h='<div class="px-top">'+(d?'<canvas class="px-shot" id="px-shot" role="img" aria-label="Your photo as pixels"></canvas>':'<i class="px-shot '+(pro?'px-none':'px-sam thp-px')+'"'+(pro?'':' data-k="garden"')+' aria-hidden="true"></i>')+'<div><h3>Your photo</h3><p class="muted">'+(!d?'Any photo, as your pixel background':pro?'Behind every page, in pixels.':'Still saved. Back with Pro.')+'</p></div></div>';
   if(!d)h+=pro?pic(PX.busy?'Opening…':'Choose a photo'):'<button type="button" class="btn primary" data-act="pxpro">Get it with Pro</button>';
   else h+=(pro?'<div class="yr"><span id="px-onl">Show my photo</span><button type="button" class="ysw" role="switch" aria-labelledby="px-onl" aria-checked="'+!!d.on+'" data-act="pxon"></button></div><div class="px-szr"><span id="px-szl">Pixels</span><div class="seg" role="group" aria-labelledby="px-szl">'+[['s','Small'],['m','Medium'],['l','Big']].map(function(k){return '<button type="button" data-act="pxsz" data-k="'+k[0]+'" aria-pressed="'+(d.sz===k[0])+'">'+k[1]+'</button>'}).join('')+'</div></div>':'')
     +'<div class="px-acts">'+(pro?pic(PX.busy?'Opening…':'Change photo'):'<button type="button" class="btn primary" data-act="pxpro">See Pro</button>')+'<button type="button" class="btn" data-act="pxdel">Remove photo</button></div>';
@@ -9379,7 +9379,7 @@ function frConfirmHtml(u,cf){if(cf==='report')return '<div class="stack frrep" s
 function renderFriends(){
   var el=$('#fr-body');if(!el||curId!=='friends')return;var h='';if(FR.msg&&Date.now()-(FR.msgAt||0)>10000)FR.msg='';
   if(!ACC.cfg||!ACC.cfg.accounts)h='<div class="fr-scene" aria-hidden="true"></div><h3>Friends isn\'t available here</h3><p class="muted">Friends needs accounts, which aren\'t available on this copy of Manna.</p>';
-  else if(!frOn())h='<div class="fr-out"><div class="fr-scene" aria-hidden="true"></div><h3>Train, read and pray together</h3><p class="muted">You choose what each friend sees.</p><a class="btn primary" href="#settings">Sign in or sign up</a></div>';
+  else if(!frOn())h='<div class="card fr-out"><div class="fr-scene" aria-hidden="true"></div><h3>Train, read and pray together</h3><p class="muted">You choose what each friend sees.</p><a class="btn primary" href="#settings">Sign in or sign up</a></div>';
   else if(FR.handle===undefined||(FR.busy&&!FR.data&&FR.handle===undefined))h=FR.err?'<p>'+esc(FR.err)+'</p><button class="btn" data-act="frrefresh">Try again</button>':frSkel();
   else if(!FR.handle||S.frEditName){
     h='<div class="card stack"><h3>'+(FR.handle?'Change your username':'Pick a username')+'</h3><p class="muted">3 to 20 lowercase letters, numbers or _. Only people you tell can find you.</p>'
@@ -13608,7 +13608,7 @@ function remIOSBrowser(){return /iP(hone|ad|od)/.test(navigator.userAgent)&&!(na
 function remKey(){if(REM.key)return Promise.resolve(REM.key);if(REM.kp&&Date.now()-REM.kt<600000)return REM.kp;REM.kt=Date.now();REM.kp=fetch(API+'/api/push').then(function(r){return r.json()}).then(function(j){REM.ready=!!(j&&j.ready);REM.key=j&&j.key||null;return REM.key},function(){REM.ready=false;return null});return REM.kp}
 function remB64(k){var p='='.repeat((4-k.length%4)%4),b=atob((k+p).replace(/-/g,'+').replace(/_/g,'/')),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
 var REME={verse:'📖',workout:'💪',breakfast:'🍳',lunch:'🥗',water:'💧',dinner:'🍝',log:'🌙'};
-var REMK=[['verse','Morning verse',''],['workout','Workout','Quiet on rest days'],['breakfast','Breakfast',''],['lunch','Lunch',''],['water','Water',''],['dinner','Dinner',''],['log','Evening check-in','Log what you missed']];
+var REMK=[['verse','Morning verse',''],['workout','Workout','Quiet on rest days'],['breakfast','Breakfast',''],['lunch','Lunch',''],['water','Water',''],['dinner','Dinner',''],['log','Evening','Log what you missed']];
 function remS(){var d={workout:{on:true,t:'17:00'},water:{on:false,t:'15:00'},verse:{on:true,t:'07:00'},breakfast:{on:false,t:'08:00'},lunch:{on:false,t:'12:30'},dinner:{on:false,t:'18:30'},log:{on:true,t:'20:00'}};if(!S.rem||typeof S.rem!=='object')S.rem={};REMK.forEach(function(k){var x=S.rem[k[0]];if(!x||typeof x!=='object'||!/^\d\d:\d\d$/.test(x.t||''))S.rem[k[0]]=d[k[0]]});return S.rem}
 function remPlan(){try{var P=(S.plans&&S.plans[S.planId])||[];return [0,1,2,3,4,5,6].map(function(i){var w=P[i]&&wById(P[i]);return w?String(w.name).slice(0,40):null})}catch(e){return null}}
 function remPrefs(){var R=remS(),o={};REMK.forEach(function(k){o[k[0]]=R[k[0]].on?R[k[0]].t:null});o.plan=remPlan();o.friends=S.remFr!==false;var nm=S.name&&S.name!=='Friend'?String(S.name).trim().split(/\s+/)[0].slice(0,20):'';if(nm)o.name=nm;return o}
@@ -20043,8 +20043,10 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-settings .remrest>summary small{font-size:.875rem;color:var(--muted);text-align:right}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-settings .remrest[open]>summary{margin-bottom:6px}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #th-photo .px-sam{background-color:transparent;background-size:cover;background-position:50% 50%;background-repeat:no-repeat;position:static;aspect-ratio:3/2;height:auto}
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-friends .fr-out{overflow:hidden;border-radius:24px;background:var(--surface);padding:0 16px 20px}
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-friends .fr-out .fr-scene{margin:0 -16px 20px;border-radius:0}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-friends .fr-out.card{display:grid;justify-items:start;gap:8px;overflow:hidden;padding:0 16px 20px;margin:0}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-friends .fr-out.card>*{margin:0}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-friends .fr-out.card .fr-scene{justify-self:stretch;margin:0 -16px 12px;border-radius:0}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-friends .fr-out.card>.btn{margin-top:8px}
 </style>
 <script id="v1170js">
 /* 1.1.70: the section name on phones, beside the menu button */
