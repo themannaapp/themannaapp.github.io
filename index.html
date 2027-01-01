@@ -8706,7 +8706,7 @@ function pxPal(P,n){var B=[P];while(B.length<n){var bi=-1,bs=0,bc=0;B.forEach(fu
 function pxArt(im,w,h,T){var c=pxFit(im,w,h),x=c.getContext('2d',{willReadFrequently:true}),I=x.getImageData(0,0,c.width,c.height),d=I.data,W=c.width,n=d.length/4,ys=[],i,k;
   for(i=0;i<n;i++)ys.push((d[i*4]*.299+d[i*4+1]*.587+d[i*4+2]*.114)/255);
   var so=ys.slice().sort(function(a,b){return a-b}),lo=so[n*.03|0],hi=so[Math.min(n-1,n*.97|0)];if(hi-lo<.2){var mid=(hi+lo)/2;lo=Math.max(0,mid-.1);hi=lo+.2}
-  var a=T?pxGam(T.lo)/255:Math.max(0,lo-.03),b=T?pxGam(T.hi)/255:Math.min(1,hi+.03),s=(b-a)/(hi-lo),ch=T?Math.min(1.15,Math.max(.5,s*1.7)):1.15,P=[];
+  var a=T?pxGam(T.lo)/255:Math.max(0,lo-.03),b=T?pxGam(T.hi)/255:Math.min(1,hi+.03),s=(b-a)/(hi-lo),ch=T?Math.min(T.dark?.85:1.15,Math.max(.5,s*1.7)):1.15,P=[];
   for(i=0;i<n;i++){var y=ys[i],t=Math.max(0,Math.min(1,(y-lo)/(hi-lo))),ny=a+t*(b-a);for(k=0;k<3;k++)d[i*4+k]=Math.max(0,Math.min(255,255*(ny+(d[i*4+k]/255-y)*ch)))}
   for(i=0;i<n;i+=Math.max(1,n/6000|0))P.push([d[i*4],d[i*4+1],d[i*4+2]]);
   var C=pxPal(P,T?20:28);if(T)C=C.map(function(q){return pxFix(q,T)});
@@ -19933,6 +19933,7 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #e-water .fd-quiet{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #e-water .fd-quiet button{flex:1 1 9rem;min-height:44px;padding:0 14px;border:1.5px solid color-mix(in srgb,var(--k) 26%,transparent);border-radius:99px;background:none;color:var(--k);font:600 var(--t14)/1.2 var(--f-body);cursor:pointer}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) main #e-water .fd-quiet button:active{background:color-mix(in srgb,var(--k) 8%,transparent)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(main,.modal) .fd-stats b .un{font-size:.78em}
 /* food tiles: the number shrinks to its tile before it can leave it */
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(main,.modal) .fd-stats>div{container-type:inline-size}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(main,.modal) .fd-stats dd b{font-size:min(1.0625rem,21cqi)}
@@ -19967,7 +19968,7 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #mk .mkw-p{position:relative;display:grid;place-items:center;width:132px;height:132px;margin:0 0 16px}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #mk .mkw-p>*{grid-area:1/1}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #mk .mkw-s{width:132px;height:132px;margin:0}
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #mk .mkw.has-em .mkw-p{height:auto}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #mk .mkw.has-em .mkw-p{width:auto;height:auto}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #mk .mkw-e{grid-area:2/1;display:flex;gap:8px;justify-content:center;margin-top:8px}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #mk .mkw-e b{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--fill);font-size:24px;line-height:1;font-weight:400}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #mk .mkw-p canvas{width:112px;height:112px;border-radius:24px;image-rendering:pixelated;opacity:0}
