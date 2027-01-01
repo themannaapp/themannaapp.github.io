@@ -14215,7 +14215,7 @@ function weekRender(){var e=$('#t-week');if(!e)return;var now=Date.now(),D=864e5
   else if(food&&wf.foodDaysLogged<3){tip=''}
   else if(food&&!S.hideNums&&wf.foodDaysLogged&&wf.avgProtein<T.protein*.75){tip='Low on protein. Try eggs or yogurt.'}
   else if(fit&&wk.length>=5){tip='Strong week. Plan a rest day.'}
-  else tip='Steady week. Keep going.';
+  else tip='';
   var shr=(fit&&wk.length)||(food&&fdays)?'<button type="button" class="seelink wk2-share" data-act="wkshare" aria-label="Share your week" title="Share your week"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span class="wk2-shl">Share</span></button>':'';
   var h='<div class="row spread wk2-head"><div><h3>This week</h3><span class="wk2-range">Last 7 days</span></div><div class="wk2-hb">'+shr+'<button type="button" class="seelink wkr-open" data-act="wkropen" aria-label="'+([0,1].indexOf(new Date().getDay())>-1?'Review':'Recap')+' of your week">'+([0,1].indexOf(new Date().getDay())>-1?'Review':'Recap')+' ›</button></div></div>'+strip+(t?'<div class="wk2-stats">'+t+'</div>':'')+ged+''+(tip?'<div class="wk-tip wk2-tip"><span class="wk2-tipic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span><div><p>'+esc(tip)+'</p></div></div>':'');
   if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h}}
@@ -14930,7 +14930,7 @@ function x7tdee(){var D=864e5,now=Date.now(),from=x7ymd(new Date(now-28*D)),td=t
   return {tdee:Math.round((avg-slope*7700)/10)*10,avg:Math.round(avg),wk:Math.round(slope*7*100)/100,f:days.length,w:n}}
 function x7targetHtml(){if(S.hideNums)return '';var r=x7tdee(),T=targets(),R=rec(),lb=S.units==='lb';
   var h='<h3>Your real target</h3>';
-  if(r.need)return h+'<p class="muted">Keep logging for your real number.</p>'+fdStats([['Weigh-ins',Math.min(r.w,3)+' of 3','Over 10 days'],['Days of food',Math.min(r.f,10)+' of 10','In 4 weeks']]);
+  if(r.need)return h+'<p class="muted">Keep logging for your real number.</p>'+fdStats([r.w>2&&r.span<10?['Weigh-ins',r.span+' of 10 days','First to last']:['Weigh-ins',Math.min(r.w,3)+' of 3','Over 10 days'],['Days of food',Math.min(r.f,10)+' of 10','In 4 weeks']]);
   var gap=(T.kcal||0)-(R.tdee||0),sug=Math.round((r.tdee+gap)/10)*10;if(S.age>0&&S.age<18)sug=Math.max(sug,r.tdee);sug=Math.max(1200,Math.min((T.kcal||sug)+500,Math.max((T.kcal||sug)-500,sug)));
   var wk=lb?Math.round(r.wk*2.20462*10)/10:Math.round(r.wk*10)/10,u=lb?' lb':' kg';
   h+='<p class="muted">Last 4 weeks. All estimates.</p>'+fdStats([['You ate',kc(r.avg)+' kcal','a day'],['Your weight',wk===0?'Steady':(wk>0?'+':'−')+Math.abs(wk)+u,wk===0?'':'a week'],['Your body uses',kc(r.tdee)+' kcal','a day']]);
@@ -15506,7 +15506,7 @@ function x40ftabsPaint(){var body=$('#fr-body');if(!body)return;var v=$('#v-frie
 function x40plan(){var o={w:null,done:{}},t=todayStamp();try{var P=remPlan();o.w=P&&P[todayIdx()]||null;var yi=(todayIdx()+6)%7;o.yw=P&&P[yi]||null}catch(e){}
   o.done.w=S.hist.some(function(h){return h&&!h.sample&&dk(h.ts)===t});o.done.f=S.meals&&S.meals.length>=2;o.done.v=!!x40st().days[t];
   var y=x40ymd(x40back(1));o.yDone=S.hist.some(function(h){return h&&!h.sample&&dk(h.ts)===y});o.yFood=!!((S.foodDays&&S.foodDays[y])||(S.dayLogs&&S.dayLogs[y]&&S.dayLogs[y].length));return o}
-function x40partnerHtml(){if(!isPro())return proLock('Your accountability coach',['A plan for each day','Morning and evening check-ins','A nudge when you miss a day'],'partner','','Coach');
+function x40partnerHtml(){if(!isPro())return x40nudgeHtml()?'':proLock('Your accountability coach',['A plan for each day','Morning and evening check-ins','A nudge when you miss a day'],'partner','','Coach');
   var p=x40plan(),o=x40st(),items=[];
   items.push([p.done.w,p.w?esc(p.w):'Rest day, or a short walk','w']);items.push([p.done.f,'Log at least two meals','f']);items.push([p.done.v,'Read and check in','v']);
   var h='<div class="row spread"><h3 style="margin:0">Coach</h3>'+proBadge()+'</div><p class="small muted" style="margin:0">Your plan, with check-ins</p>'
@@ -20038,7 +20038,7 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
 /* 1.1.84: one look from ten guides */
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-session .fi-fin>.card.fi-fnote{box-shadow:none;background:none;border-radius:0;padding:0}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-stats .fi-wp.few{height:104px}
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-settings .remrest>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:8px 14px;border-radius:16px;background:var(--in);list-style:none;cursor:pointer;font:var(--row)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-settings .remrest>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:8px 14px;border-radius:16px;background:var(--fill);margin-top:6px;list-style:none;cursor:pointer;font:var(--row)}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-settings .remrest>summary::-webkit-details-marker{display:none}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-settings .remrest>summary small{font-size:.875rem;color:var(--muted);text-align:right}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-settings .remrest[open]>summary{margin-bottom:6px}
