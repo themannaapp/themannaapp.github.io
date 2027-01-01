@@ -11551,7 +11551,7 @@ function syncBody(){
   set('g-age',S.age);set('g-sex',S.sex);set('g-act',S.activity);set('g-cm',Math.round(S.height));var inch=Math.round(S.height/2.54);set('g-ft',Math.floor(inch/12));set('g-in',inch%12);
   var lb=S.units==='lb';$('#g-cmw').hidden=lb;$('#g-ftw').hidden=!lb;
   set('fv-ref',S.favVerse||'');
-  var RR=TT.rec;$('#g-rec').innerHTML=(S.hideNums?'<p class="small muted">Recommended numbers are hidden.</p>':'<h4>Recommended for you</h4>'+fdStats([['Calories',fmt(RR.kcal)],['Protein',RR.protein+' g'],['Carbs',RR.carb+' g'],['Fat',RR.fat+' g']]))+'<p class="small muted">'+(S.hideNums?'':'You burn about '+fmt(Math.round(RR.tdee/10)*10)+' kcal a day. ')+'An estimate, not medical advice.</p>';
+  var RR=TT.rec;$('#g-rec').innerHTML=(S.hideNums?'<p class="small muted">Recommended numbers are hidden.</p>':!TT.custom?'':'<h4>Recommended for you</h4>'+fdStats([['Calories',fmt(RR.kcal)],['Protein',RR.protein+' g'],['Carbs',RR.carb+' g'],['Fat',RR.fat+' g']]))+'<p class="small muted">'+(S.hideNums?'':'You burn about '+fmt(Math.round(RR.tdee/10)*10)+' kcal a day. ')+'An estimate, not medical advice.</p>';
   var u=$('#t-wl');if(u)u.textContent='Weight ('+S.units+')';
   var m=$('#t-bmsg');if(m)m.textContent=S.goalMsg?S.goalMsg[1]:(TT.custom?'You changed these. Reset any time.':'Recommended for you. Type to change.');
 }
@@ -20050,6 +20050,7 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-settings .hsl>.yr>span:not(.mv-grip){flex:1 1 auto;min-width:0}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body #t-week .wk2-pb{color:var(--ink)}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #coach .co-hd h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #g-rec .fd-stats+p{margin-top:10px}
 </style>
 <script id="v1170js">
 /* 1.1.70: the section name on phones, beside the menu button */
