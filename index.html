@@ -8765,16 +8765,17 @@ var MKDV={workout:'lift',food:'cook',photo:'cook',recipe:'cook',mplan:'cook',goa
 function mkEm(t){var o=[];String(t||'').split(/\s+and\s+|,|\+|\s+with\s+|\s*&\s*|\s+plus\s+/i).forEach(function(x){x=x.trim();if(x.length<2||o.length>4)return;var e=emojiFor(x);if(e&&o.indexOf(e)<0)o.push(e)});return o}
 function mkDove(){var k=MK&&MKDV[MK.kind];if(k&&window.doveSet&&!swCalm())doveSet(k)}
 function mkOpen(kind,title,watch,txt){
-  MK={kind:kind,title:title,phase:'busy',watch:watch||null,t0:Date.now(),step:0,em:kind==='food'?mkEm(txt):[]};
-  var c=$('#mk-card');c.dataset.h='';mkDove();mkRender();modalOpen($('#mk'));document.body.classList.add('modal-open');
-  clearInterval(mkOpen.iv);mkOpen.iv=setInterval(function(){if(!MK||MK.phase!=='busy'){clearInterval(mkOpen.iv);return}
+  MK={kind:kind,title:title,phase:'busy',watch:watch||null,t0:Date.now(),o:Date.now(),step:0,em:kind==='food'?mkEm(txt):[]};
+  var c=$('#mk-card');c.dataset.h='';mkDove();mkRender();if(!S.aiOk)$('#mk').classList.add('ask');else $('#mk').classList.remove('ask');modalOpen($('#mk'));document.body.classList.add('modal-open');
+  clearInterval(mkOpen.iv);mkOpen.iv=setInterval(function(){if(!MK||MK.phase!=='busy'){clearInterval(mkOpen.iv);return}if(AIASK.p)return;
     MK.step=Math.min(MK.step+1,MKSTEPS[MK.kind].length-1);var e=$('#mk-step');if(e){e.style.opacity=0;setTimeout(function(){if(e&&MK){e.textContent=MKSTEPS[MK.kind][MK.step]+'…';e.style.opacity=1}},180)}if(MK.step===3)mkDove();
     if(Date.now()-MK.t0>45000){MK.phase='err';MK.msg='Took too long. Try again.';refresh()}},1700);
 }
 var MKTAU={workout:5.5,food:4.5,read:5,goal:5,photo:6,recipe:7,mplan:6,sched:6,recap:5,bexplain:5,bdev:5,bplan:5,readsched:5};
 function mkPct(){if(!MK)return 0;if(MK.fin)return 100;var t=(Date.now()-MK.t0)/1000;return Math.min(95,Math.round(95*(1-Math.exp(-t/(MKTAU[MK.kind]||5)))))}
 function mkBar(v){var b=$('#mk-bar'),p=$('#mk-pct'),w=$('#mk-barw');if(b)b.style.transform='scaleX('+v/100+')';if(p)p.textContent=v+'%';if(w)w.setAttribute('aria-valuenow',v)}
-setInterval(function(){if(MK&&MK.phase==='busy'){mkBar(mkPct());mkPhoto()}},180);
+function mkHold(){var w=MK&&MK.phase==='busy'&&!S.aiOk&&(AIASK.p||Date.now()-MK.o<900),m=$('#mk');if(m)m.classList.toggle('ask',!!w);if(w)MK.t0=Date.now();return w}
+setInterval(function(){if(MK&&MK.phase==='busy'){if(mkHold())return;mkBar(mkPct());mkPhoto()}else if(!S.aiOk){var m=$('#mk');if(m)m.classList.remove('ask')}},180);
 /* a food photo starts as a few big blocks and gets clearer as the work goes on */
 function mkPhoto(){if(MK.kind!=='photo'||!ASK.img)return;if(MK.ph){if(MK.ph.at)MK.ph.at(.16+.84*mkPct()/100);return}MK.ph={};var m=MK,im=new Image();im.onload=function(){var cv=$('#mk-ph');if(!cv||MK!==m)return;m.ph=pxDev(cv,pxFit(im,56,56),0);m.ph.at(.16+.84*mkPct()/100);cv.parentNode.classList.add('has')};im.src=ASK.img}
 function mkClose(){clearInterval(mkOpen.iv);MK=null;var m=$('#mk');if(m&&!m.hidden){modalHide(m);document.body.classList.remove('modal-open')}}
@@ -8792,8 +8793,8 @@ function mkTick(){
 }
 function mkRender(){
   var c=$('#mk-card');if(!c||!MK)return;var h;
-  if(MK.phase==='busy'){if(c.dataset.h==='b'+MK.t0)return;
-    c.innerHTML='<div class="mkw'+(MK.em.length?' has-em':'')+'"><div class="mkw-p" aria-hidden="true"><i class="mkw-s" style="background-image:var(--dv-'+(MKDV[MK.kind]||'hi')+')"></i>'+(MK.kind==='photo'?'<canvas id="mk-ph"></canvas>':'')+(MK.em.length?'<span class="mkw-e">'+MK.em.map(function(e,i){return '<b style="--i:'+i+'">'+esc(e)+'</b>'}).join('')+'</span>':'')+'</div><h3 id="mk-t">'+esc(MK.title)+'</h3><p class="muted" id="mk-step" role="status" aria-live="polite">'+MKSTEPS[MK.kind][MK.step]+'…</p><div class="mkbar" id="mk-barw" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="mk-bar"></i></div><button class="btn" data-act="mkclose">Cancel</button></div>';c.dataset.h='b'+MK.t0;mkBar(mkPct());return}
+  if(MK.phase==='busy'){if(c.dataset.h==='b'+MK.o)return;
+    c.innerHTML='<div class="mkw'+(MK.em.length?' has-em':'')+'"><div class="mkw-p" aria-hidden="true"><i class="mkw-s" style="background-image:var(--dv-'+(MKDV[MK.kind]||'hi')+')"></i>'+(MK.kind==='photo'?'<canvas id="mk-ph"></canvas>':'')+(MK.em.length?'<span class="mkw-e">'+MK.em.map(function(e,i){return '<b style="--i:'+i+'">'+esc(e)+'</b>'}).join('')+'</span>':'')+'</div><h3 id="mk-t">'+esc(MK.title)+'</h3><p class="muted" id="mk-step" role="status" aria-live="polite">'+MKSTEPS[MK.kind][MK.step]+'…</p><div class="mkbar" id="mk-barw" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="mk-bar"></i></div><button class="btn" data-act="mkclose">Cancel</button></div>';c.dataset.h='b'+MK.o;mkBar(mkPct());return}
   if(MK.phase==='err'){h='<div class="mkres stack"><h3 id="mk-t">That didn\'t work</h3><p class="muted">'+esc(MK.msg||'Couldn\'t open it. Check your connection, then open the link again.')+'</p><div class="row" style="justify-content:center">'+(MK.kind==='workout'&&MK.ask?'<button class="btn primary" data-act="mkagain">Try again</button>':'')+'<button class="btn" data-act="mkclose">Close</button></div></div>'}
   else{var o=S.ai;if(!o){mkClose();return}
     h='<div class="mkres stack"><p class="eyebrow" style="margin:0">Made for you</p><h3 id="mk-t" style="margin:0">'+esc(o.name)+'</h3><div class="stack" style="gap:.3rem"><span class="small muted">Make it again as:</span><div class="seg" role="group" aria-label="Difficulty">'+['easy','mid','hard'].map(function(k){return '<button type="button" data-act="mklvl" data-k="'+k+'" aria-pressed="'+(o.lvl===k)+'"'+(o.lvl===k?' disabled':'')+'>'+AILVL[k][0]+'</button>'}).join('')+'</div><span class="small muted">Remaking uses 1 credit.</span></div><div>'+o.items.map(function(e){return '<div class="ex"><div><b>'+esc(e.name)+'</b>'+howI(e.name)+' '+exBadge(e.state)+howHtml(e.name,e.how)+'</div><span class="mono">'+esc(e.rx)+'</span></div>'}).join('')+'</div>'+muPreview(o.items)
@@ -9490,7 +9491,7 @@ function fpRender(){
     pages.push('<div class="swpage" data-name="'+esc(m.name.split(',')[0].slice(0,40))+'" data-ic="food" data-em="'+esc(mealEmoji(m))+'"><div class="fpg fpfood">'
       +'<div class="fd-top">'+fdPic(mealEmoji(m),true)+'<div>'+renBox('m',m.k||m.id,m.name,'<h4>'+esc(m.name)+'</h4>')+(function(){var P=m.parts||((find(m.fid)||{}).parts),N=(P||[]).map(partName).filter(Boolean);return N.length?'<p>'+N.slice(0,8).map(esc).join(', ')+'</p>':''})()+'</div></div>'
       +'<p class="fd-big"><b>'+kc(Math.round(m.n.kcal))+'</b> <span>kcal'+(S.hideNums?'':', '+pct+'% of your day')+'</span></p>'
-      +'<div class="fd-step" role="group" aria-label="How much"><button data-act="fpq" data-id="'+esc(m.k||m.id)+'" data-d="-1" aria-label="Less">−</button><span aria-live="polite">'+fdQty(m)+'</span><button data-act="fpq" data-id="'+esc(m.k||m.id)+'" data-d="1" aria-label="More">+</button></div>'
+      +'<div class="fd-step" role="group" aria-label="How much"><button data-act="fpq" data-id="'+esc(m.k||m.id)+'" data-d="-1" aria-label="Less"'+((+m.q||1)<=.25?' disabled':'')+'>−</button><span aria-live="polite">'+fdQty(m)+'</span><button data-act="fpq" data-id="'+esc(m.k||m.id)+'" data-d="1" aria-label="More">+</button></div>'
       +fdFacts(m.n,T)
       +(m.via==='AI'?(function(){var id=esc(m.k||m.id),busy=FPFIX[m.k||m.id];return '<div class="fd-fix"><h4>Not quite right?</h4>'
         +'<div class="fd-inline wide"><input type="text" id="fpx-'+id+'" aria-label="What should Manna fix?" maxlength="200" placeholder="Big bowl, no cheese"'+(busy?' disabled':'')+' enterkeyhint="done" autocomplete="off"><button class="btn" data-act="fpfix" data-id="'+id+'"'+(busy?' disabled':'')+'>'+(busy?'Fixing…':'Fix')+'</button></div>'
@@ -10292,7 +10293,7 @@ var GT_IC={time:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5
 /* Fuel's shared pieces: a food row, the day's numbers, and a small row of facts */
 var FD_PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',FD_X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>',FD_GO='<svg class="fd-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
 function fdPic(e,big){return '<span class="fd-pic'+(big?' big':'')+'" aria-hidden="true">'+esc(emoParts(String(e||'')).filter(function(x){return x.trim()})[0]||'')+'</span>'}
-function fdQty(m){var sv=(find(m.fid)||{}).serv||'1 serving',q=Math.round((+m.q||1)*100)/100;return esc(q===1?sv:q+' × '+sv)}
+function fdQty(m){var sv=(find(m.fid)||{}).serv||'1 serving',q=Math.round((+m.q||1)*100)/100;return esc(q===1?sv:(q===.5?'½':q===.25?'¼':q===.75?'¾':q)+' × '+sv)}
 function fdRow(o){return '<div class="fd-row"><button type="button" class="fd-main" data-act="'+o.act+'" '+(o.k?'data-k="'+esc(o.k)+'"':'data-id="'+esc(o.id)+'"')+(o.aria?' aria-label="'+esc(o.aria)+'"':'')+'>'+fdPic(o.em)+'<span class="fd-t"><b>'+esc(o.name)+'</b><span>'+(o.metaH||esc(o.meta))+'</span>'+(o.warn?'<span class="fd-warn">'+esc(o.warn)+'</span>':'')+'</span>'+(o.go?FD_GO:'')+'</button>'+(o.plus?'<button type="button" class="fd-add" data-act="addfood" data-id="'+esc(o.id)+'" aria-label="Log '+esc(o.name)+'">'+FD_PLUS+'</button>':'')+'</div>'}
 /* What a food row says: the serving, then the numbers picked in Settings, calories first */
 function fdMetaH(f){var m=cardMetrics(f);m.sort(function(a,b){return (/kcal$/.test(b)?1:0)-(/kcal$/.test(a)?1:0)});return fx([esc(f.serv||'1 serving')].concat(m.slice(0,2).map(function(x){return x.replace(/^([\d.,]+(?: m?g)?) (.+)$/,function(z,a,b){return fxB(a,b)})})))}
@@ -12099,7 +12100,9 @@ var ACT={
   mealinfo:function(b){var m=fpFind(b.dataset.id);if(m)fpOpen([m],'view')},
   fpclose:function(){modalHide($('#fp'))},
   fpdel:function(b){var id=b.dataset.id,m=fpFind(id);if(S.mday&&!S.meals.some(function(x){return String(x.k||x.id)===id})){ACT.daydel(b);FP.list=FP.list.filter(function(x){return String(x)!==id});setTimeout(fpRender,0);return}var at=S.meals.findIndex(function(x){return String(x.k||x.id)===id});S.meals=S.meals.filter(function(x){return String(x.k||x.id)!==id});FP.list=FP.list.filter(function(x){return String(x)!==id});if(m)mealGone(m,at);setTimeout(fpRender,0)},
-  fpq:function(b){var m=fpFind(b.dataset.id),f=m&&find(m.fid);if(!m||!f)return;var dd=parseFloat(b.dataset.d),q=Math.max(1,Math.min(30,dd>0?Math.floor(m.q+1e-9)+1:Math.ceil(m.q-1e-9)-1)),o0=m.q*(m.sc||1);m.q=q;var sc=m.sc||1;KEYS.forEach(function(k){m.n[k]=+((+f[k]||0)*q*sc).toFixed(2)});if(m.n.sug!=null&&o0>0)m.n.sug=+(m.n.sug*q*sc/o0).toFixed(1);fpPartApply(m);if(m.fx)nfApply(m,f);fpDaySum(m);setTimeout(fpRender,0)},
+  fpq:function(b){var m=fpFind(b.dataset.id),f=m&&find(m.fid);if(!m)return;var dd=parseFloat(b.dataset.d),was=+m.q||1,q=dd>0?(was<.5?.5:was<1?1:Math.floor(was+1e-9)+1):(was<=.5?.25:was<=1?.5:Math.ceil(was-1e-9)-1),sc=m.sc||1;q=Math.max(.25,Math.min(30,q));if(q===was)return;m.q=q;
+    /* a food you typed the calories for, or one that left the list, scales from its own numbers */
+    KEYS.forEach(function(k){m.n[k]=f?+((+f[k]||0)*q*sc).toFixed(2):+((+m.n[k]||0)*q/was).toFixed(2)});if(m.n.sug!=null)m.n.sug=+(m.n.sug*q/was).toFixed(1);if(f){fpPartApply(m);if(m.fx)nfApply(m,f)}fpDaySum(m);setTimeout(fpRender,0)},
   fppq:function(b){var m=fpFind(b.dataset.id);if(!m)return;var src=m.parts||((find(m.fid)||{}).parts);if(!Array.isArray(src))return;
     if(!m.pown){m.parts=JSON.parse(JSON.stringify(src));m.pown=1}var i=+b.dataset.p,x=m.parts[i];if(!x||typeof x!=='object'||!x.n)return;
     var a=x.pq!=null?+x.pq:1,st=a<1||(a===1&&+b.dataset.d<0)?.25:.5,nb=Math.max(0,Math.min(5,Math.round((a+(+b.dataset.d)*st)*100)/100)),q=+m.q||1;if(nb===a)return;
@@ -20015,6 +20018,9 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
 @keyframes pxIn{from{opacity:0;transform:scale(.9)}}
 @keyframes pxGrow{from{transform:scaleX(0)}}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.24s}
+/* the AI question comes first; the working pop-up waits behind it, out of sight */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #mk.ask{visibility:hidden;pointer-events:none}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .fd-step button:disabled{opacity:.4}
 </style>
 <script id="v1170js">
 /* 1.1.70: the section name on phones, beside the menu button */
