@@ -8007,7 +8007,7 @@ function wnCheck(){
   if(String(S.seenV)===String(APPV))return;
   if(!S.onboarded){S.seenV=String(APPV);prefSave();return}
   var busy=function(id){var e=document.getElementById(id);return e&&!e.hidden&&!(id==='splash'&&e.classList.contains('out'))};
-  if(busy('splash')||busy('prointro')||busy('onb')||busy('wel')||busy('tour')||busy('fm')||document.hidden||(S.sess&&S.sess.autoP)||document.querySelector('.modal:not([hidden])')){setTimeout(wnCheck,700);return}
+  if(busy('splash')||busy('prointro')||busy('onb')||busy('wel')||busy('tour')||busy('fm')||document.hidden||(S.sess&&S.sess.paused&&S.sess.autoP&&sessW()&&!rsOpen.done)||document.querySelector('.modal:not([hidden])')){setTimeout(wnCheck,700);return}
   wnOpen();
 }
 /* One update row. Releases from 1.0 on show their version name; the beta builds before it sit in a Beta updates group. */
@@ -10182,7 +10182,7 @@ function sessPause(auto){var a=S.sess;if(!a||a.paused)return false;var now=Date.
   if(S.rest&&S.rest.until>now){a.restLeft=S.rest.until-now;a.restTot=S.rest.tot;a.restI=S.rest.i}else a.restLeft=0;S.rest=null;return true}
 function sessResume(){var a=S.sess;if(!a)return;var now=Date.now();if(a.paused){a.paused=false;a.last=now}a.autoP=false;
   if(a.restLeft>0){S.rest={until:now+a.restLeft,tot:a.restTot||Math.ceil(a.restLeft/1000),i:a.restI};a.mark=now+a.restLeft}a.restLeft=0}
-function rsOpen(){var a=S.sess,w=a&&sessW();if(!a||!a.paused||!a.autoP||!w)return;if(document.querySelector('.modal:not([hidden]):not(#rs)')){clearTimeout(rsOpen.t);rsOpen.t=setTimeout(rsOpen,700);return}var m=$('#rs');rsRender();if(m.hidden){modalOpen(m);document.body.classList.add('modal-open')}}
+function rsOpen(){var a=S.sess,w=a&&sessW();if(!a||!a.paused||!a.autoP||!w)return;if(document.querySelector('.modal:not([hidden]):not(#rs)')){clearTimeout(rsOpen.t);rsOpen.t=setTimeout(rsOpen,700);return}rsOpen.done=1;var m=$('#rs');rsRender();if(m.hidden){modalOpen(m);document.body.classList.add('modal-open')}}
 function rsClose(){var m=$('#rs');if(m&&!m.hidden){modalHide(m);document.body.classList.remove('modal-open')}}
 function rsRender(){var a=S.sess,w=a&&sessW(),c=$('#rs-card');if(!c)return;if(!a||!w){c.innerHTML='';return}
   var when=a.pAt?new Date(a.pAt).toLocaleTimeString([],S.h24?{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}:{hour:'numeric',minute:'2-digit',hourCycle:'h12'}):'';
