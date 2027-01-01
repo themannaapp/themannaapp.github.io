@@ -1,0 +1,7 @@
+<!doctype html><meta name="robots" content="noindex"><title>check</title><pre id="o">loading</pre><iframe id="f" style="width:390px;height:700px"></iframe><script>
+var o=document.getElementById('o'),f=document.getElementById('f');function w(n){return new Promise(function(r){setTimeout(r,n)})}
+function db(m,fn){return new Promise(function(ok,no){var r=indexedDB.open('manna-photos',1);r.onupgradeneeded=function(){r.result.createObjectStore('p',{keyPath:'id'})};r.onerror=no;r.onsuccess=function(){var d=r.result,t=d.transaction('p',m),q=fn(t.objectStore('p'));t.oncomplete=function(){d.close();ok(q.result)}}})}
+(async function(){try{await db('readwrite',function(s){return s.put({id:'t1',d:'2026-12-30',at:1,blob:new Blob(['x'])})});o.textContent='before '+await db('readonly',function(s){return s.count()});
+f.src='/#settings';await w(5000);var b=f.contentDocument.getElementById('p-reset');b.click();await w(300);o.textContent+=' | after one tap '+await db('readonly',function(s){return s.count()})+' "'+b.textContent+'"';f.contentDocument.getElementById('p-reset').click();await w(900);
+o.textContent+=' | after two taps '+await db('readonly',function(s){return s.count()})+' | done'}catch(e){o.textContent+=' | error '+e}})()
+</script>
