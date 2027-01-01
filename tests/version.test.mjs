@@ -134,7 +134,25 @@ test('the phone layout has one breakpoint (899px and below, or a big phone held 
 });
 
 test('every inline script in index.html parses', () => {
-  const codes = [...index.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)].map((m) => m[1]).filter((c) => c.trim());
+  const codes = [...index.matchAll(/<script(?:\s(?![^>]*ld\+json)[^>]*)?>([\s\S]*?)<\/script>/gi)].map((m) => m[1]).filter((c) => c.trim());
   assert.ok(codes.length > 20, 'expected the app scripts');
   for (const code of codes) assert.doesNotThrow(() => new Function(code), 'an inline script has a syntax error');
+});
+
+test('what Google reads parses, and its questions are the ones on the welcome page', () => {
+  const ld = JSON.parse(index.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const text = index.replace(/&#39;|&apos;/g, "'").replace(/&amp;/g, '&');
+  const faq = ld['@graph'].find((x) => x['@type'] === 'FAQPage').mainEntity;
+  assert.equal(faq.length, 6);
+  for (const q of faq) { assert.ok(text.includes('<summary>' + q.name) || text.includes(q.name + '</summary>'), q.name); assert.ok(q.acceptedAnswer.text.length > 20); }
+  const title = index.match(/<title>([^<]*)/)[1];
+  assert.ok(title.length >= 50 && title.length <= 60);
+});
+
+test('a background photo stays on the device: it is not synced, and deleting your data removes it', () => {
+  const key = index.match(/var PXK='([^']+)'/)[1];
+  assert.ok(!index.match(/var SYNC_KEYS=\[[^\]]*\]/)[0].includes(key));
+  const block = index.slice(index.indexOf("var PXK='"), index.indexOf('/* ----- Creating: one pop-up'));
+  assert.ok(block.length > 4000 && !/fetch\(|XMLHttpRequest|sendBeacon|WebSocket/.test(block), 'the photo code makes no request');
+  assert.match(index, /'manna\.cl\.v1',PXK\]\.forEach\(function\(k\)\{localStorage\.removeItem/);
 });
