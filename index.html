@@ -3,13 +3,13 @@
 <script>
 var API=/\.github\.io$/i.test(location.hostname)?'https://themannaapp.vercel.app':'';
 /* Style and font before first paint, so the page doesn't flash */try{var pp0=JSON.parse(localStorage.getItem('manna.prefs.v1')||'{}')||{},st0=false;if(st0)document.documentElement.classList.add('toon');document.documentElement.classList.add('fclassic')}catch(e){}try{var sa0=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);if(location.hash==='#welcome'||(!pp0.onboarded&&!sa0&&!localStorage.getItem('manna.landed')))document.documentElement.classList.add('landing')}catch(e){}
-/* Email sign-in links */try{var hh=location.hash||'';if(/(^#|&)(access_token|error_description)=/.test(hh)){var q={};hh.slice(1).split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0)q[decodeURIComponent(kv.slice(0,i))]=decodeURIComponent(kv.slice(i+1).replace(/\+/g,' '))});localStorage.setItem('manna.auth.pending',JSON.stringify({access_token:q.access_token,refresh_token:q.refresh_token,expires_in:q.expires_in,type:q.type,error:q.error_description}));history.replaceState(null,'',location.pathname+location.search+'#settings')}}catch(e){}/* Apply the last-used theme before first paint so the default red never flashes */var de=document.documentElement;var dk0=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'ink':'paper';de.setAttribute('data-vtheme',dk0);try{var mt=JSON.parse(localStorage.getItem('manna.theme.v1')||'null');if(mt&&/^[a-z]+$/.test(mt.id)){if(mt.id==='linen'||mt.id==='plain')mt.id=dk0;de.setAttribute('data-vtheme',mt.id);var fsx=(window.matchMedia?matchMedia('(max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px)').matches:innerWidth<=899)?mt.fsP:mt.fsD;if(fsx||mt.fs)de.style.fontSize=(fsx||mt.fs)+'px';if(mt.hc)de.classList.add('hc');if(mt.rm)de.classList.add('rm');if(mt.ng)de.classList.add('noglass')}}catch(e){}/* 1.1.29: hide the plain opening until the theme's own one is ready, so it never flashes */try{if(localStorage.getItem('manna.pro.v1')==='1'&&localStorage.getItem('manna.auth.v1'))de.classList.add('sp-pro');else de.classList.add('sp-wait')}catch(e){}try{if(!localStorage.getItem('manna.lite.v2')){localStorage.removeItem('manna.lite.v1');localStorage.setItem('manna.lite.v2','1')}var nv=navigator,lvs=localStorage.getItem('manna.lite.v1')||'',gfx=localStorage.getItem('manna.gfx.v1')||'auto',slowHint=!!((nv.connection&&nv.connection.saveData)||(nv.deviceMemory&&nv.deviceMemory<=2)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=2)||(window.matchMedia&&matchMedia('(prefers-reduced-transparency: reduce)').matches)),midHint=!!((nv.deviceMemory&&nv.deviceMemory<=4)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=4)),lite=gfx==='low'||(gfx==='auto'&&(lvs==='1'||(lvs.indexOf('0')!==0&&slowHint)));if(lite)de.classList.add('lite');else if(gfx==='med'||(gfx==='auto'&&lvs.indexOf('0')!==0&&midHint))de.classList.add('gfx-med')}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Manna: Free Calorie Counter, Workout Tracker and Bible App</title><meta name="description" content="Track calories, macros, water and workouts, and read the Bible every day. Manna is one calm, free app for food, fitness and faith. No account needed."><link rel="canonical" href="https://themannaapp.vercel.app/">
-<link rel="manifest" href="manifest.webmanifest?v=311">
+/* Sign-in links. 1.1.85: errors can also come back in the address (?error=...), and you return to the page you left */try{var hh=location.hash||'',qe=/[?&]error(_description|_code)?=/.test(location.search);if(qe&&!/(^#|&)(access_token|error_description)=/.test(hh))hh='#'+location.search.slice(1);if(/(^#|&)(access_token|error_description|error)=/.test(hh)){var q={};hh.slice(1).split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0)q[decodeURIComponent(kv.slice(0,i))]=decodeURIComponent(kv.slice(i+1).replace(/\+/g,' '))});localStorage.setItem('manna.auth.pending',JSON.stringify({access_token:q.access_token,refresh_token:q.refresh_token,expires_in:q.expires_in,type:q.type,error:q.error_description||q.error}));var bk='';try{var b0=JSON.parse(localStorage.getItem('manna.auth.back')||'null');if(b0&&Date.now()-b0.t<36e5&&/^#[a-z0-9-]{1,40}$/i.test(b0.h)&&q.access_token&&q.type!=='recovery')bk=b0.h;localStorage.removeItem('manna.auth.back')}catch(e){}history.replaceState(null,'',location.pathname+(qe?'':location.search)+(bk||'#settings'))}}catch(e){}/* Apply the last-used theme before first paint so the default red never flashes */var de=document.documentElement;var dk0=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'ink':'paper';de.setAttribute('data-vtheme',dk0);try{var mt=JSON.parse(localStorage.getItem('manna.theme.v1')||'null');if(mt&&/^[a-z]+$/.test(mt.id)){if(mt.id==='linen'||mt.id==='plain')mt.id=dk0;de.setAttribute('data-vtheme',mt.id);var fsx=(window.matchMedia?matchMedia('(max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px)').matches:innerWidth<=899)?mt.fsP:mt.fsD;if(fsx||mt.fs)de.style.fontSize=(fsx||mt.fs)+'px';if(mt.hc)de.classList.add('hc');if(mt.rm)de.classList.add('rm');if(mt.ng)de.classList.add('noglass')}}catch(e){}/* 1.1.29: hide the plain opening until the theme's own one is ready, so it never flashes */try{if(localStorage.getItem('manna.pro.v1')==='1'&&localStorage.getItem('manna.auth.v1'))de.classList.add('sp-pro');else de.classList.add('sp-wait')}catch(e){}try{if(!localStorage.getItem('manna.lite.v2')){localStorage.removeItem('manna.lite.v1');localStorage.setItem('manna.lite.v2','1')}var nv=navigator,lvs=localStorage.getItem('manna.lite.v1')||'',gfx=localStorage.getItem('manna.gfx.v1')||'auto',slowHint=!!((nv.connection&&nv.connection.saveData)||(nv.deviceMemory&&nv.deviceMemory<=2)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=2)||(window.matchMedia&&matchMedia('(prefers-reduced-transparency: reduce)').matches)),midHint=!!((nv.deviceMemory&&nv.deviceMemory<=4)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=4)),lite=gfx==='low'||(gfx==='auto'&&(lvs==='1'||(lvs.indexOf('0')!==0&&slowHint)));if(lite)de.classList.add('lite');else if(gfx==='med'||(gfx==='auto'&&lvs.indexOf('0')!==0&&midHint))de.classList.add('gfx-med')}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Manna: Free Calorie Counter, Workout Tracker and Bible App</title><meta name="description" content="Track calories, macros, water and workouts, and read the Bible every day. Manna is one calm, free app for food, fitness and faith. No account needed."><link rel="canonical" href="https://themannaapp.vercel.app/">
+<link rel="manifest" href="manifest.webmanifest?v=312">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Manna">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="favicon.ico?v=311" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=311"><link rel="icon" type="image/png" sizes="32x32" href="icons/manna-icon-32.png?v=311"><link rel="icon" type="image/png" sizes="192x192" href="icons/manna-icon-192.png?v=311"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=311"><link rel="mask-icon" href="safari-pinned-tab.svg?v=311" color="#52101A"><meta property="og:type" content="website"><meta property="og:site_name" content="Manna">
-<meta property="og:title" content="Manna: Free Calorie Counter, Workout Tracker and Bible App"><meta property="og:description" content="Track calories, macros, water and workouts, and read the Bible every day. Manna is one calm, free app for food, fitness and faith. No account needed."><meta property="og:url" content="https://themannaapp.vercel.app/"><meta property="og:image" content="https://themannaapp.vercel.app/img/og-image.png?v=311"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Manna: faith, fitness and food"><meta name="twitter:card" content="summary_large_image">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="favicon.ico?v=312" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=312"><link rel="icon" type="image/png" sizes="32x32" href="icons/manna-icon-32.png?v=312"><link rel="icon" type="image/png" sizes="192x192" href="icons/manna-icon-192.png?v=312"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=312"><link rel="mask-icon" href="safari-pinned-tab.svg?v=312" color="#52101A"><meta property="og:type" content="website"><meta property="og:site_name" content="Manna">
+<meta property="og:title" content="Manna: Free Calorie Counter, Workout Tracker and Bible App"><meta property="og:description" content="Track calories, macros, water and workouts, and read the Bible every day. Manna is one calm, free app for food, fitness and faith. No account needed."><meta property="og:url" content="https://themannaapp.vercel.app/"><meta property="og:image" content="https://themannaapp.vercel.app/img/og-image.png?v=312"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Manna: faith, fitness and food"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://themannaapp.vercel.app/#org","name":"Morningfall Corp.","url":"https://themannaapp.vercel.app/","logo":"https://themannaapp.vercel.app/icons/manna-icon-512.png"},{"@type":"WebSite","@id":"https://themannaapp.vercel.app/#site","name":"Manna","url":"https://themannaapp.vercel.app/","publisher":{"@id":"https://themannaapp.vercel.app/#org"},"inLanguage":"en"},{"@type":"WebApplication","name":"Manna","url":"https://themannaapp.vercel.app/","description":"Track calories, macros, water and workouts, and read the Bible every day. Manna is one calm, free app for food, fitness and faith. No account needed.","applicationCategory":"HealthApplication","operatingSystem":"Any, in a web browser","image":"https://themannaapp.vercel.app/img/og-image.png","publisher":{"@id":"https://themannaapp.vercel.app/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Manna free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Food, workouts, the Bible and memorizing verses are free, with no time limit. Pro adds extras."}},{"@type":"Question","name":"Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"No. Everything saves on your device. Sign in for backup and to use more than one device."}},{"@type":"Question","name":"How do I put Manna on my phone?","acceptedAnswer":{"@type":"Answer","text":"Open Manna in Safari (iPhone) or Chrome (Android), then choose Add to Home Screen."}},{"@type":"Question","name":"Is Manna medical or nutrition advice?","acceptedAnswer":{"@type":"Answer","text":"No. The numbers are estimates. Talk to a doctor or dietitian about medical conditions, pregnancy or big changes to how you eat or train."}},{"@type":"Question","name":"Which Bible does Manna use?","acceptedAnswer":{"@type":"Answer","text":"The Berean Standard Bible. Modern, and free for anyone to use."}},{"@type":"Question","name":"Who can see my data?","acceptedAnswer":{"@type":"Answer","text":"Only you, unless you add friends. They see only what you share."}}]}]}</script><style>@layer old{[hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}
 }</style><style id="ui">/* Manna 2: the one design system. Everything older sits in @layer old, so plain rules here win.
    World: morning bread. Paper-white page, crust-brown ink, one wheat accent. The scene on Home is the bright thing.
@@ -6351,6 +6351,7 @@ html.sp-pro #splash.out .sp-in,html.sp-pro #splash.out .sp-art{visibility:hidden
           <p class="small muted aicost">1 credit per build.</p>
           <textarea id="ai-text" aria-label="Describe the workout you want" placeholder="30 min, dumbbells, easy on my knee"></textarea>
           <div class="stack" style="gap:.35rem"><b class="small">Difficulty</b><div class="seg" role="radiogroup" aria-label="Difficulty" id="ai-lvl"><button type="button" role="radio" data-act="ailvl" data-k="easy">Beginner</button><button type="button" role="radio" data-act="ailvl" data-k="mid">Intermediate</button><button type="button" role="radio" data-act="ailvl" data-k="hard">Advanced</button></div></div>
+          <div class="stack" style="gap:.35rem"><b class="small">Minutes</b><div class="seg" role="radiogroup" aria-label="Minutes" id="ai-mins"><button type="button" role="radio" data-act="aimins" data-m="15">15</button><button type="button" role="radio" data-act="aimins" data-m="30">30</button><button type="button" role="radio" data-act="aimins" data-m="45">45</button><button type="button" role="radio" data-act="aimins" data-m="60">60</button></div></div>
           
           <div class="chips" id="ai-ex"></div>
           <div class="row"><button class="btn primary" data-act="aigen">Build workout</button></div>
@@ -7803,6 +7804,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+{v:312,name:'1.1.85',d:'Jan 1, 2027',t:'Smarter workouts, smoother sign in',s:['Workouts Manna builds now use your recent lifts and your equipment.','Pick 15, 30, 45 or 60 minutes before you build.','After you sign in, you come back to the page you were on.','If you cancel sign in, Manna says so.']},
 {v:311,name:'1.1.84',d:'Jan 1, 2027',t:'Shorter, clearer, calmer',s:['Messages and pop-ups say it in a few words.','This list is short now, all the way back.','Pop-ups open one at a time.','Wake-ups show your training days first.','Fewer empty cards when you’re new.']},
 {v:310,name:'1.1.83',d:'Dec 31, 2026',t:'Your photo as a pixel background',s:['Pro: turn a photo into your background, in Themes. It stays on your device.','Logging a food now looks like making a workout.','Today\'s bar grows by what you just ate.','A new Pro opening, with your theme in pixels.','Big numbers fit their tile, and Stats lines up.','Drink has one clear button.','Log half a serving, or a quarter.','Buttons say what\'s missing, instead of doing nothing.','Delete all my data now clears progress photos too.']},
 {v:309,name:'1.1.82',d:'Dec 31, 2026',t:'Less reading, more doing',s:['Way fewer words on every page.','Settings are short labels now.','Pop-ups, errors and tips fit on one line.','New welcome page: icons, not paragraphs.','Setup and the tour are quicker to get through.']},
@@ -8304,7 +8306,7 @@ function onbInput(e){
     if(t===o||(t.closest&&t.closest('#onb-body'))){e.preventDefault();ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='311',APPNAME='1.1.84';
+var heroLast='',APPV='312',APPNAME='1.1.85';
 /* APPV is the build number (used for update checks). APPNAME is the version people see. Builds 222 and older were the beta. */
 function vName(n){n=+n;if(String(n)===String(APPV))return APPNAME;for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].v===n&&CHANGES[i].name)return CHANGES[i].name;return n&&n<=222?'Beta '+n:String(n)}
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'||id==='veil'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
@@ -9180,7 +9182,7 @@ var A2BR={safari:'Safari',chrome:'Chrome',firefox:'Firefox',edge:'Edge'};
 /* small drawings of the screens people will see */
 var A2SHARE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10.5H6.5A1.5 1.5 0 0 0 5 12v7.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V12a1.5 1.5 0 0 0-1.5-1.5H16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
 var A2PLUS='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8.5v7M8.5 12h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
-var A2ICON='<span class="a2app"><img src="icons/manna-icon-180.png?v=311" alt="" loading="lazy" decoding="async"></span>';
+var A2ICON='<span class="a2app"><img src="icons/manna-icon-180.png?v=312" alt="" loading="lazy" decoding="async"></span>';
 function a2Steps(E){
   var br=E.br,bn=A2BR[br]||'Safari',top=E.ipad||br==='chrome'||br==='edge',S2=[];
   S2.push({t:'Get the Manna app',h:'<div class="a2home"><div class="a2grid">'+'<i></i><i></i><i></i>'+A2ICON+'<i></i><i></i><i></i><i></i></div></div>',
@@ -11187,6 +11189,15 @@ function rxFor(name,sets,focus){
   if(name==='Hip flexor stretch')return '30 s per side';
   return sets+'×'+(S.goal==='gain'?'6 to 8':'10 to 12');
 }
+/* 1.1.85: what you did lately, so a new workout builds on it instead of starting from nothing */
+function aiPast(){
+  var h=(S.hist||[]).filter(function(x){return x&&!x.sample&&x.ts&&Date.now()-x.ts<21*864e5}).slice(-6).reverse();
+  if(!h.length)return '- Recent workouts: none logged. Start with moderate sets.';
+  var seen={},best=[];
+  h.forEach(function(x){(x.log||[]).forEach(function(l){var k=String(l.n||'');if(!k||seen[k]||best.length>=10)return;var t=(l.s||[]).reduce(function(m,a){return !m||(+a.w||0)>(+m.w||0)||((+a.w||0)===(+m.w||0)&&(+a.r||0)>(+m.r||0))?a:m},null);if(t&&(+t.r||+t.w)){seen[k]=1;best.push(k.slice(0,40)+' '+(+t.w?t.w+' '+(x.unit||S.units)+' x ':'')+(+t.r||0))}})});
+  return '- Recent workouts, newest first: '+h.map(function(x){var d=Math.floor((Date.now()-x.ts)/864e5);return String(x.name||'Workout').slice(0,40)+' ('+(d<1?'today':d===1?'yesterday':d+' days ago')+')'}).join('; ')+'.'+(best.length?'\n- Best recent sets: '+best.join('; ')+'.':'')
+    +'\n- Go easy on muscles trained hard today or yesterday unless the request asks for them. When a lift above comes up again, ask for slightly more than last time and say so in the notes.';
+}
 function buildPrompt(txt){
   var rd=readiness(),st=stageCalc(),cond=COND.filter(function(c){return S.cond[c[0]]}).map(function(c){return c[1]});
   var inj=S.area==='none'?'none':AREAS.filter(function(a){return a[0]===S.area})[0][1]+', stage '+st+' ('+STAGES[st][0]+'), pain '+S.pain+'/10';
@@ -11196,15 +11207,20 @@ function buildPrompt(txt){
    '- Goal: '+{lose:'lose fat',maintain:'maintain',gain:'build muscle'}[S.goal],
    '- Injury: '+inj,
    '- Conditions and medicines: '+(cond.length?cond.join(', '):'none'),
-   '- Ill today: '+(S.ill?'yes':'no'),'',
+   '- Ill today: '+(S.ill?'yes':'no'),
+   '- Equipment they have: '+((S.have||[]).map(function(k){return EQ[k]||k}).join(', ')||'bodyweight only'),
+   aiPast(),'',
    'Rules',
    '- Never include an exercise the injury stage marks as avoid. Modify or swap it and say why.',
    '- If a beta blocker is listed, prescribe effort (RPE), not heart-rate zones.',
    '- If insulin is listed, add a reminder to check glucose before and after. Never suggest doses.',
    '- If the athlete is ill or the recovery score is under 50, keep it light or choose mobility.',
    '- Never mention calories burned, earning food, or making up for eating.',
-   '- Include a 5 minute warm-up and a 3 minute cool-down.','',
-   'Return JSON: {"name": string, "minutes": number, "blocks": [{"exercise": string, "sets": number, "reps": string, "rest_seconds": number, "notes": string}]}'].join('\n');
+   '- Leave time for a 5 minute warm-up and a 3 minute cool-down. Manna shows those itself, so don\'t list them as exercises.',
+   '- Order it like a real session: the hardest multi-joint lift first, then supporting lifts, then smaller muscles or a finisher.',
+   '- Use only the equipment listed, unless the request names something else.',
+   '- Don\'t repeat the same movement pattern back to back, and balance pushing with pulling.',
+   '- Use common exercise names, one exercise per item.'].join('\n');
 }
 function buildAI(text){
   var t=text.toLowerCase(),notes=[],rd=readiness(),st=stageCalc(),area=S.area;
@@ -11274,7 +11290,7 @@ function aiWorkout(t,lvlOver){
     if(sm===SERVER_AI&&aiLeft()<=0){S.ai=null;S.aiMsg=aiErr('limit');refresh();return}
     S.aiBusy=true;S.aiMsg='';refresh();
     var lk=lvlOver&&AILVL[lvlOver]?lvlOver:S.aiLvl,LV=AILVL[lk]||AILVL.mid,lvlKey=lk in AILVL?lk:'mid';
-    var pr=buildPrompt(t)+'\n\nDifficulty: '+LV[0]+'. '+LV[1]+'\nLength: if the request above names a length, make the whole workout fit it, including the warm-up and cool-down. If it doesn\'t, pick a sensible length for the request (usually 30 to 45 minutes).\nIf the request above names its own difficulty, follow the request instead.'+'\n\nReply with JSON only, in this shape: {"name": "short workout name", "mins": 30, "items": [{"name": "exercise name", "rx": "3×10" or "30 s" or "10 min", "how": "2 short plain sentences: how to set up and do it, with one form tip"}], "notes": ["short note"]}. Use 3 to 5 items for 20 minutes or less, 4 to 8 for up to 45 minutes, and 6 to 10 for longer.';
+    var pr=buildPrompt(t)+'\n\nDifficulty: '+LV[0]+'. '+LV[1]+'\nLength: if the request above names a length, make the whole workout fit it, including the warm-up and cool-down. If it doesn\'t, make it '+(+S.aiMins||30)+' minutes.\nIf the request above names its own difficulty, follow the request instead.'+'\n\nReply with JSON only, in this shape: {"name": "short workout name", "mins": 30, "items": [{"name": "exercise name", "rx": "3×10" or "30 s" or "10 min", "how": "2 short plain sentences: how to set up and do it, with one form tip"}], "notes": ["short note"]}. Use 3 to 5 items for 20 minutes or less, 4 to 8 for up to 45 minutes, and 6 to 10 for longer.';
     return sm.json(pr,{modelTier:'quick'}).then(function(r){
       if(!r||!Array.isArray(r.items)||!r.items.length)throw {code:'failed'};
       var st=stageCalc(),items=r.items.slice(0,12).map(function(i){var n=String(i&&i.name||'').trim().slice(0,50);return {name:n,rx:String(i&&i.rx||'3×10').slice(0,20),how:String(i&&i.how||'').trim().slice(0,400),state:exState(n,S.area,st)}}).filter(function(x){return x.name&&x.state!=='avoid'});
@@ -12560,6 +12576,9 @@ function authToken(){
     .then(function(j){var s=sessionFrom(j,a);authSet(s);return s.at})
     .catch(function(e){if(e&&e.status&&e.status<500){authSet(null);ACC.usage=null;refresh()}return null});
 }
+/* 1.1.85: where people come back to after signing in. Always the plain home address, so it matches the one the server allows */
+function authBack(){return location.origin+location.pathname.replace(/index\.html$/,'')}
+function authMark(){try{localStorage.setItem('manna.auth.back',JSON.stringify({h:location.hash||'#today',t:Date.now()}))}catch(e){}}
 function authErr(e){
   var m=String(e&&e.msg||'').toLowerCase();
   if(!e||e instanceof TypeError)return 'No connection. Try again.';
@@ -12758,7 +12777,7 @@ function accInit(){
     fetch(ACC.cfg.url+'/auth/v1/settings',{headers:{apikey:ACC.cfg.anonKey}}).then(function(r){return r.json()}).then(function(st){ACC.prov=st&&st.external||{};ACC.sig='';ACC.obsig='';refresh()}).catch(function(){ACC.prov={}});
     setTimeout(apCheck,1500);
     var p=null;try{p=JSON.parse(lsGet('manna.auth.pending')||'null')}catch(e){}lsSet('manna.auth.pending',null);
-    if(p&&p.error){ACC.mode='login';accSay(p.error.indexOf('expired')>-1?'Link expired. Ask for a new one.':'That link didn\'t work. Try again.',true);return}
+    if(p&&p.error){ACC.mode='login';accSay(p.error.indexOf('expired')>-1?'Link expired. Ask for a new one.':/denied|cancel/i.test(p.error)?'Sign in canceled.':'That link didn\'t work. Try again.',true);return}
     if(ageCheck()){if(p&&p.access_token)ageSorry();refresh();return}
     if(p&&p.access_token){
       fetch(ACC.cfg.url+'/auth/v1/user',{headers:sbHeaders(p.access_token)}).then(sbJson).then(function(u){
@@ -12827,18 +12846,18 @@ Object.assign(ACT,{
   acsignup0:function(f){ACC.busy=true;ACC.msg='';ACC.pend='';refresh();
     /* Version 234: accounts are made with Supabase's own sign-up, which emails a link to confirm the address. If confirmation is off, it signs in at once. */
     var done=function(j){authSet(sessionFrom(j));ACC.mode='login';S.acctAsked=true;accSay('Account created. You\'re signed in.');toast('Welcome! Your data is backed up now.',{title:'Account created',icon:'🎉',kind:'ok'});syncStart(true);usageLoad()};
-    fetch(ACC.cfg.url+'/auth/v1/signup?redirect_to='+encodeURIComponent(location.origin+location.pathname),{method:'POST',headers:sbHeaders(),body:JSON.stringify({email:f.email,password:f.pass})}).then(sbJson)
+    fetch(ACC.cfg.url+'/auth/v1/signup?redirect_to='+encodeURIComponent(authBack()),{method:'POST',headers:sbHeaders(),body:JSON.stringify({email:f.email,password:f.pass})}).then(sbJson)
       .then(function(k){if(k&&k.access_token)return done(k);var u=k&&(k.user||k);
         /* Supabase answers a sign-up for an email that already has an account with a user that has no sign-in methods */
         if(u&&Array.isArray(u.identities)&&!u.identities.length){ACC.mode='login';throw {msg:'You have an account. Sign in.'}}
         ACC.mode='login';ACC.pend=f.email;accSay('Check your email. We sent a link to '+f.email+'. Tap it, then come back.')})
       .catch(function(e){accSay(authErr(e),true)})},
   acresend:function(){var em=ACC.pend||accFields().email;if(!em)return;ACC.busy=true;
-    fetch(ACC.cfg.url+'/auth/v1/resend?redirect_to='+encodeURIComponent(location.origin+location.pathname),{method:'POST',headers:sbHeaders(),body:JSON.stringify({type:'signup',email:em})}).then(sbJson)
+    fetch(ACC.cfg.url+'/auth/v1/resend?redirect_to='+encodeURIComponent(authBack()),{method:'POST',headers:sbHeaders(),body:JSON.stringify({type:'signup',email:em})}).then(sbJson)
       .then(function(){ACC.pend=em;accSay('Sent again to '+em+', and check spam too.')},function(e){accSay(authErr(e),true)})},
   acreset:function(){var f=accFields();if(!f.email){ACC.msg='Enter your email.';ACC.err=true;return}
     ACC.busy=true;
-    fetch(ACC.cfg.url+'/auth/v1/recover?redirect_to='+encodeURIComponent(location.origin+location.pathname),{method:'POST',headers:sbHeaders(),body:JSON.stringify({email:f.email})}).then(sbJson)
+    fetch(ACC.cfg.url+'/auth/v1/recover?redirect_to='+encodeURIComponent(authBack()),{method:'POST',headers:sbHeaders(),body:JSON.stringify({email:f.email})}).then(sbJson)
       .then(function(){ACC.mode='login';accSay('If that email has an account, a link is on its way.')})
       .catch(function(e){accSay(authErr(e),true)})},
   acnewpass:function(){var f=accFields();if(f.pass.length<8){ACC.msg='Use a password of at least 8 characters.';ACC.err=true;return}
@@ -12980,8 +12999,8 @@ Object.assign(ACT,{
   uplater:function(){UPV.later=UPV.shown;modalHide($('#up'))},
   apclose:function(){apHide()},
   apemail:function(){var lg=AP.login;apHide();ACC.formOpen=true;ACC.mode=lg?'login':'signup';ACC.msg='';ACC.sig='';location.hash='settings';setTimeout(function(){var c=$('#acct-card');if(c)c.scrollIntoView({block:'start'});var e=$('#ac-email');if(e)e.focus()},350)},
-  acoauth:function(b){var k=b.dataset.k;if(!ACC.cfg||!ACC.cfg.accounts)return;ageGate(function(){S.acctAsked=true;prefSave();
-    location.href=ACC.cfg.url+'/auth/v1/authorize?provider='+encodeURIComponent(k)+'&redirect_to='+encodeURIComponent(location.origin+location.pathname)})}
+  acoauth:function(b){var k=b.dataset.k;if(!ACC.cfg||!ACC.cfg.accounts)return;ageGate(function(){S.acctAsked=true;prefSave();authMark();
+    location.href=ACC.cfg.url+'/auth/v1/authorize?provider='+encodeURIComponent(k)+'&redirect_to='+encodeURIComponent(authBack())})}
 });
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('#ap').hidden)apHide()});
 /* 1.1.72: Bible verses work with a keyboard. Tab reaches the chapter, arrows move between verses, Enter or Space picks one */
