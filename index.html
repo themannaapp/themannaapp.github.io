@@ -4,12 +4,12 @@
 var API=/\.github\.io$/i.test(location.hostname)?'https://themannaapp.vercel.app':'';
 /* Style and font before first paint, so the page doesn't flash */try{var pp0=JSON.parse(localStorage.getItem('manna.prefs.v1')||'{}')||{},st0=false;if(st0)document.documentElement.classList.add('toon');document.documentElement.classList.add('fclassic')}catch(e){}try{var sa0=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);if(location.hash==='#welcome'||(!pp0.onboarded&&!sa0&&!localStorage.getItem('manna.landed')))document.documentElement.classList.add('landing')}catch(e){}
 /* Sign-in links that were meant for the new address but landed on the old one: pass them on. Nothing is sent when sign in started here, before the old address closes */try{if(location.hostname==='themannaapp.vercel.app'&&/(^#|&)(access_token|error_description)=/.test(location.hash||'')){var sh0=+localStorage.getItem('manna.auth.here')||0;localStorage.removeItem('manna.auth.here');if(Date.now()>=Date.parse('2027-01-08T00:00:00-05:00')||Date.now()-sh0>36e5)location.replace('https://themannaapp.github.io/'+location.hash)}}catch(e){}/* Sign-in links. 1.1.85: errors can also come back in the address (?error=...), and you return to the page you left */try{var hh=location.hash||'',qe=/[?&]error(_description|_code)?=/.test(location.search);if(qe&&!/(^#|&)(access_token|error_description)=/.test(hh))hh='#'+location.search.slice(1);if(/(^#|&)(access_token|error_description|error)=/.test(hh)){var q={};hh.slice(1).split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0)q[decodeURIComponent(kv.slice(0,i))]=decodeURIComponent(kv.slice(i+1).replace(/\+/g,' '))});localStorage.setItem('manna.auth.pending',JSON.stringify({access_token:q.access_token,refresh_token:q.refresh_token,expires_in:q.expires_in,type:q.type,error:q.error_description||q.error}));var bk='';try{var b0=JSON.parse(localStorage.getItem('manna.auth.back')||'null');if(b0&&Date.now()-b0.t<36e5&&/^#[a-z0-9-]{1,40}$/i.test(b0.h)&&q.access_token&&q.type!=='recovery')bk=b0.h;localStorage.removeItem('manna.auth.back')}catch(e){}history.replaceState(null,'',location.pathname+(qe?'':location.search)+(bk||'#settings'))}}catch(e){}/* Apply the last-used theme before first paint so the default red never flashes */var de=document.documentElement;var dk0=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'ink':'paper';de.setAttribute('data-vtheme',dk0);try{var mt=JSON.parse(localStorage.getItem('manna.theme.v1')||'null');if(mt&&/^[a-z]+$/.test(mt.id)){if(mt.id==='linen'||mt.id==='plain')mt.id=dk0;de.setAttribute('data-vtheme',mt.id);var fsx=(window.matchMedia?matchMedia('(max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px)').matches:innerWidth<=899)?mt.fsP:mt.fsD;if(fsx||mt.fs)de.style.fontSize=(fsx||mt.fs)+'px';if(mt.hc)de.classList.add('hc');if(mt.rm)de.classList.add('rm');if(mt.ng)de.classList.add('noglass')}}catch(e){}/* 1.1.29: hide the plain opening until the theme's own one is ready, so it never flashes */try{if(localStorage.getItem('manna.pro.v1')==='1'&&localStorage.getItem('manna.auth.v1'))de.classList.add('sp-pro');else de.classList.add('sp-wait')}catch(e){}try{if(!localStorage.getItem('manna.lite.v3')){localStorage.removeItem('manna.lite.v1');localStorage.setItem('manna.lite.v3','1')}var nv=navigator,lvs=localStorage.getItem('manna.lite.v1')||'',gfx=localStorage.getItem('manna.gfx.v1')||'auto',slowHint=!!((nv.connection&&nv.connection.saveData)||(nv.deviceMemory&&nv.deviceMemory<=2)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=2)||(window.matchMedia&&matchMedia('(prefers-reduced-transparency: reduce)').matches)),midHint=!!((nv.deviceMemory&&nv.deviceMemory<=4)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=4)),lite=gfx==='low'||(gfx==='auto'&&(lvs==='1'||(lvs.indexOf('0')!==0&&slowHint)));if(lite)de.classList.add('lite');else if(gfx==='med'||(gfx==='auto'&&lvs.indexOf('0')!==0&&midHint))de.classList.add('gfx-med')}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Manna: Free Calorie Counter, Workout Tracker and Bible App</title><meta name="description" content="Track calories, macros, water and workouts, and read the Bible every day. Manna is one calm, free app for food, fitness and faith. No account needed."><link rel="canonical" href="https://themannaapp.vercel.app/">
-<link rel="manifest" href="manifest.webmanifest?v=315">
+<link rel="manifest" href="manifest.webmanifest?v=316">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Manna">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="favicon.ico?v=315" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=315"><link rel="icon" type="image/png" sizes="32x32" href="icons/manna-icon-32.png?v=315"><link rel="icon" type="image/png" sizes="192x192" href="icons/manna-icon-192.png?v=315"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=315"><link rel="mask-icon" href="safari-pinned-tab.svg?v=315" color="#52101A"><meta property="og:type" content="website"><meta property="og:site_name" content="Manna">
-<meta property="og:title" content="Manna: Free Calorie Counter, Workout Tracker and Bible App"><meta property="og:description" content="Track calories, macros, water and workouts, and read the Bible every day. Manna is one calm, free app for food, fitness and faith. No account needed."><meta property="og:url" content="https://themannaapp.github.io/"><meta property="og:image" content="https://themannaapp.github.io/img/og-image.png?v=315"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Manna: faith, fitness and food"><meta name="twitter:card" content="summary_large_image">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="favicon.ico?v=316" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=316"><link rel="icon" type="image/png" sizes="32x32" href="icons/manna-icon-32.png?v=316"><link rel="icon" type="image/png" sizes="192x192" href="icons/manna-icon-192.png?v=316"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=316"><link rel="mask-icon" href="safari-pinned-tab.svg?v=316" color="#52101A"><meta property="og:type" content="website"><meta property="og:site_name" content="Manna">
+<meta property="og:title" content="Manna: Free Calorie Counter, Workout Tracker and Bible App"><meta property="og:description" content="Track calories, macros, water and workouts, and read the Bible every day. Manna is one calm, free app for food, fitness and faith. No account needed."><meta property="og:url" content="https://themannaapp.github.io/"><meta property="og:image" content="https://themannaapp.github.io/img/og-image.png?v=316"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Manna: faith, fitness and food"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://themannaapp.github.io/#org","name":"Morningfall Corp.","url":"https://themannaapp.github.io/","logo":"https://themannaapp.github.io/icons/manna-icon-512.png"},{"@type":"WebSite","@id":"https://themannaapp.github.io/#site","name":"Manna","url":"https://themannaapp.github.io/","publisher":{"@id":"https://themannaapp.github.io/#org"},"inLanguage":"en"},{"@type":"WebApplication","name":"Manna","url":"https://themannaapp.github.io/","description":"Track calories, macros, water and workouts, and read the Bible every day. Manna is one calm, free app for food, fitness and faith. No account needed.","applicationCategory":"HealthApplication","operatingSystem":"Any, in a web browser","image":"https://themannaapp.github.io/img/og-image.png","publisher":{"@id":"https://themannaapp.github.io/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Manna free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Food, workouts, the Bible and memorizing verses are free, with no time limit. Pro adds extras."}},{"@type":"Question","name":"Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"No. Everything saves on your device. Sign in for backup and to use more than one device."}},{"@type":"Question","name":"How do I put Manna on my phone?","acceptedAnswer":{"@type":"Answer","text":"Open Manna in Safari (iPhone) or Chrome (Android), then choose Add to Home Screen."}},{"@type":"Question","name":"Is Manna medical or nutrition advice?","acceptedAnswer":{"@type":"Answer","text":"No. The numbers are estimates. Talk to a doctor or dietitian about medical conditions, pregnancy or big changes to how you eat or train."}},{"@type":"Question","name":"Which Bible does Manna use?","acceptedAnswer":{"@type":"Answer","text":"The Berean Standard Bible. Modern, and free for anyone to use."}},{"@type":"Question","name":"Who can see my data?","acceptedAnswer":{"@type":"Answer","text":"Only you, unless you add friends. They see only what you share."}}]}]}</script><style>@layer old{[hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}
 }</style><style id="ui">/* Manna 2: the one design system. Everything older sits in @layer old, so plain rules here win.
    World: morning bread. Paper-white page, crust-brown ink, one wheat accent. The scene on Home is the bright thing.
@@ -1397,11 +1397,9 @@ html.rm .onb-sun{transition:none}@media (prefers-reduced-motion:reduce){.onb-sun
 #wel{position:fixed;inset:0;z-index:9500;display:block;padding:0;background:var(--sky0);color:var(--sky-ink);text-align:left;transition:opacity .25s ease-out}
 #wel[hidden]{display:none}#wel.out{opacity:0}
 #wel::before{content:"";display:block;opacity:1;width:auto;z-index:0;clip-path:none;transform:none;position:absolute;inset:auto 0 0;height:clamp(150px,26vh,240px);background:var(--s-scene) 50% 100%/max(100%,1000px) auto no-repeat}
-/* the pixel wheat field: img/land-day.png and land-eve.png, drawn by scripts/draw-landing.py. 640 by 200, shown at whole multiples so the pixels stay square */
-#land{--ld-pic:url(img/land-day.png);--ld-sky:#C4DDEE;--ld-ink:#221A12;--ld-px:2}
-html:is([data-vtheme=ink],[data-vtheme=fitness],[data-vtheme=veil]) #land{--ld-pic:url(img/land-eve.png);--ld-sky:#1F2943;--ld-ink:#fff}
-@media (min-width:700px){#land{--ld-px:3}}@media (min-width:1921px){#land{--ld-px:4}}@media (min-width:2561px){#land{--ld-px:6}}
-#land :is(.ld-hero,.ld-end)::before{content:"";display:block;opacity:1;width:auto;z-index:0;clip-path:none;transform:none;position:absolute;inset:auto 0 0;height:calc(200px*var(--ld-px));background:var(--ld-pic) 62% 100%/auto 100% no-repeat;image-rendering:pixelated}
+/* the front page shows the theme's own map: see ui-v1187 and mapLand() */
+#land{--ld-ink:#221A12}
+html:is([data-vtheme=ink],[data-vtheme=fitness],[data-vtheme=veil]) #land{--ld-ink:#fff}
 #wel::after,#land .ld-hero::after{content:"";display:block;position:absolute;right:clamp(20px,8vw,140px);bottom:28px;width:140px;height:140px;background:var(--s-loaf) center/contain no-repeat}
 #wel .wel-in{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 13vh) var(--gut) 0;animation:none}
 #wel h2{font:600 clamp(2.25rem,9vw,3.25rem)/1.08 var(--f-display);margin:0 0 var(--s4);color:inherit}
@@ -1428,7 +1426,7 @@ html:is([data-vtheme=ink],[data-vtheme=fitness],[data-vtheme=veil]) #land{--ld-p
 #land .ld-links{display:flex;gap:var(--s6);align-items:center}
 #land :is(.lk,.ld-foot button,.ld-foot a){appearance:none;min-height:44px;padding:0;border:0;background:none;color:inherit;font:600 var(--t16)/1 var(--f-body);cursor:pointer;border-radius:0}
 #land .lk:hover{text-decoration:underline;text-underline-offset:4px}#land .lk svg{display:none}
-#land .ld-hero{position:relative;display:block;overflow:hidden;box-sizing:border-box;width:100%;max-width:none;min-height:min(92svh,860px);margin:0;padding:calc(env(safe-area-inset-top,0px) + clamp(96px,17vh,190px)) 0 clamp(210px,32vh,300px);border:0;border-radius:0;background:var(--ld-sky);color:var(--ld-ink)}
+#land .ld-hero{position:relative;display:block;overflow:hidden;box-sizing:border-box;width:100%;max-width:none;min-height:min(92svh,860px);margin:0;padding:calc(env(safe-area-inset-top,0px) + clamp(96px,17vh,190px)) 0 clamp(210px,32vh,300px);border:0;border-radius:0;background:var(--sky0);color:var(--ld-ink)}
 #land .ld-hero .ld-w{position:relative;z-index:1}
 #land .ld-hero h1{max-width:12em;margin:0 0 var(--s4);font:600 clamp(2.5rem,7.2vw,4.75rem)/1.04 var(--f-display);letter-spacing:-.02em;color:inherit;text-wrap:balance;outline:0}
 #land .ld-hero h1 span{display:block}
@@ -1456,7 +1454,7 @@ html:is([data-vtheme=ink],[data-vtheme=fitness],[data-vtheme=veil]) #land{--ld-p
 #land .ld-priv{display:block;margin-top:var(--s4);padding:0;border:0;background:none}
 #land .ld-priv h3{margin:var(--s5) 0 var(--s1);font:600 var(--t16)/1.4 var(--f-body)}#land .ld-priv p{margin:0;max-width:44rem}#land .ld-policy{margin-top:var(--s5)}
 #land :is(.ld-policy a,.ld-mail){color:inherit;font-weight:600;overflow-wrap:anywhere}
-#land .ld-end{position:relative;overflow:hidden;margin:clamp(56px,9vw,104px) 0 0;padding:clamp(56px,9vw,96px) 0 clamp(210px,30vh,280px);border-radius:0;background:var(--ld-sky);color:var(--ld-ink);text-align:left}
+#land .ld-end{position:relative;overflow:hidden;margin:clamp(56px,9vw,104px) 0 0;padding:clamp(56px,9vw,96px) 0 clamp(210px,30vh,280px);border-radius:0;background:var(--sky0);color:var(--ld-ink);text-align:left}
 #land .ld-end .ld-w{position:relative;z-index:1}#land .ld-end h2{color:inherit;font-size:clamp(2.25rem,6vw,3.5rem)}#land .ld-end p{margin:0 0 var(--s5);color:inherit;font-size:var(--t18)}
 #land .ld-foot{padding:var(--s6) 0 calc(env(safe-area-inset-bottom,0px) + var(--s8));border:0;background:var(--bg);color:var(--muted);font-size:var(--t14)}
 #land .ld-foot .ld-w{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s6);justify-content:space-between;align-items:baseline}#land .ld-foot button{font-size:var(--t14);text-decoration:underline;text-underline-offset:3px}
@@ -6255,7 +6253,7 @@ html.sp-pro #splash.out .sp-in,html.sp-pro #splash.out .sp-art{visibility:hidden
       <button type="button" class="updchip" id="t-upd" data-act="uprelaunch" hidden></button>
       <header class="mhead"><div class="mh-l"><p class="mh-word"><svg class="mh-logo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M13 40.5V27.6C8.4 25.9 5.6 22.3 5.6 18.1 5.6 11.7 11.7 7 19.1 7h9.8c7.4 0 13.5 4.7 13.5 11.1 0 4.2-2.8 7.8-7.4 9.5v12.9a3.5 3.5 0 0 1-3.5 3.5H16.5a3.5 3.5 0 0 1-3.5-3.5zM22.25 14.6a1.75 1.75 0 0 1 3.5 0v3.9h3.9a1.75 1.75 0 0 1 0 3.5h-3.9v9.4a1.75 1.75 0 0 1-3.5 0V22h-3.9a1.75 1.75 0 0 1 0-3.5h3.9z"/></svg>Manna<span>.</span><span class="mpro mh-pro" role="img" aria-label="Manna Pro"><svg class="mpro-i" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="url(#mpro-g)" fill-rule="evenodd" d="M13 40.5V27.6C8.4 25.9 5.6 22.3 5.6 18.1 5.6 11.7 11.7 7 19.1 7h9.8c7.4 0 13.5 4.7 13.5 11.1 0 4.2-2.8 7.8-7.4 9.5v12.9a3.5 3.5 0 0 1-3.5 3.5H16.5a3.5 3.5 0 0 1-3.5-3.5zM22.25 14.6a1.75 1.75 0 0 1 3.5 0v3.9h3.9a1.75 1.75 0 0 1 0 3.5h-3.9v9.4a1.75 1.75 0 0 1-3.5 0V22h-3.9a1.75 1.75 0 0 1 0-3.5h3.9z"/></svg><i class="mpro-w">Manna</i><span class="mpro-p">Pro</span></span></p><p class="mh-greet" id="mh-greet"></p></div></header>
       <div class="hero">
-        <div class="hsc" id="t-hsc" aria-hidden="true"><div class="hsc-f"></div></div>
+        <div class="hsc" id="t-hsc" aria-hidden="true"></div>
         <div class="heart" id="hero-art"></div>
         <i class="ds-dawn" aria-hidden="true"></i><i class="ds-sun" aria-hidden="true"></i>
         <div class="scrap" aria-hidden="true"></div>
@@ -6994,45 +6992,50 @@ function currentTheme(){
   var c=classify(),id=S.themeMode==='auto'?c.id:S.themeMode;if(id==='plain'||id==='linen')id=sysTheme();if(!isPro()&&FREE_THEMES.indexOf(id)<0)id='devotion';if(S.thPrev&&THEMES.some(function(t){return t.id===S.thPrev})){var pt=THEMES.filter(function(t){return t.id===S.thPrev})[0];return {id:pt.id,name:pt.name,mood:pt.mood,why:'Preview only.',auto:false,prev:true}}var th=THEMES.filter(function(t){return t.id===id})[0]||THEMES[0];
   return {id:th.id,name:th.name,mood:th.mood,why:S.themeMode==='auto'?c.why:'',auto:S.themeMode==='auto'};
 }
-/* ---------- the place behind the verse of the day ----------
-   One line a scene: sky is the top and the horizon by day, eve the same in the evening (dark themes), ink the words by day and in the evening.
-   p is the dove's pose, x and y where its feet stand in the 390 by 260 drawing, s its size.
-   To add one: draw it in handover/scenes/draw.py, run that, add its line here, run tests/scenes.test.mjs. Raise HSCV when a drawing changes: saved copies are kept for good. */
-var HSC=[
- {id:'wheat',f:'01',sky:['#C4DDEE','#FBE6C4'],eve:['#1F2943','#6E5670'],ink:['#1B1712','#FFFFFF'],p:'hi',x:312,y:227,s:98},
- {id:'lake',f:'03',sky:['#C9D0E6','#F7D3BC'],eve:['#1A2340','#6E5470'],ink:['#1B1712','#FFFFFF'],p:'drink',x:330,y:232,s:104},
- {id:'gym',f:'04',sky:['#EEE8DD','#EAE0D0'],eve:['#262C38','#333947'],ink:['#1B1712','#FFFFFF'],p:'lift',x:300,y:236,s:104}
-];
-var HSCV=1,HSCK='manna.hsc.v1',hscNow=null,hscLeft=0,hscT='',hscN=0;
-/* every scene once, in a mixed order, before any comes back. next is known early, so it can be fetched ahead */
-function hscStep(st,ids,rnd){
-  var pick=function(a){return a[Math.floor((rnd||Math.random)()*a.length)]},not=function(a){return ids.filter(function(i){return a.indexOf(i)<0})};
-  var done=((st&&st.done)||[]).filter(function(i){return ids.indexOf(i)>-1}),left=not(done),cur=left.indexOf(st&&st.next)>-1?st.next:pick(left.length?left:ids);
-  done=done.concat(cur);if(!not(done).length)done=[cur];
-  return {cur:cur,done:done,next:pick(not(done))||cur}}
-function hscUrl(c){return 'img/scenes/'+c.f+'.svg?v='+HSCV}
-function hscBy(id){return HSC.filter(function(c){return c.id===id})[0]}
-/* a new place per visit: a new opening, or half an hour away. Never while someone is reading */
-function hscGo(){
-  var h=$('#t-hsc');if(!h||$('#v-today').hidden)return;
-  if(hscNow){hscDove();return}
-  var st=null;try{st=JSON.parse(localStorage.getItem(HSCK))}catch(e){}
-  st=hscStep(st,HSC.map(function(c){return c.id}));lsSet(HSCK,JSON.stringify(st));
-  var c=hscNow=hscBy(st.cur),f=h.firstElementChild;f.innerHTML='';f.classList.remove('in');h.dataset.s=c.id;hscT='';hscTone();
-  fetch(hscUrl(c)).then(function(r){return r.ok?r.text():''}).then(function(t){
-    if(hscNow!==c||t.slice(0,4)!=='<svg')return;f.innerHTML=t+'<img alt="">';hscDove();requestAnimationFrame(function(){f.classList.add('in')});
-    if(st.next!==c.id)setTimeout(function(){fetch(hscUrl(hscBy(st.next))).catch(function(){})},4000)}).catch(function(){})}
-/* the dove stands in the scene: it is only there once the scene is */
-function hscDove(){
-  var c=hscNow,g=c&&$('#t-hsc img');if(!g)return;var w=c.p==='drink'||c.p==='eat'?.68:.531;
-  g.style.cssText='width:'+c.s/3.9+'%;left:'+(c.x-c.s*w)/3.9+'%;top:'+(c.y-c.s*.914)/2.6+'%';
-  g.src='data:image/svg+xml,'+encodeURIComponent(DOVE(c.p,swCalm(),1)+'<!--'+(++hscN)+'-->')}
-/* evening colors on a dark page */
-function hscTone(){
-  var c=hscNow,h=$('#t-hsc');if(!c||!h)return;var cs=getComputedStyle(document.documentElement),m=/^#(..)(..)(..)$/.exec(cs.getPropertyValue('--bg').trim()),ev=!!m&&parseInt(m[1],16)*3+parseInt(m[2],16)*6+parseInt(m[3],16)<1280,k=c.id+ev;
-  if(k===hscT)return;hscT=k;var b=h.parentNode,s=ev?c.eve:c.sky;h.classList.toggle('ev',ev);b.classList.toggle('hev',ev);
-  h.style.setProperty('--s1',s[0]);h.style.setProperty('--s2',s[1]);b.style.setProperty('--hk',c.ink[ev?1:0])}
-document.addEventListener('visibilitychange',function(){if(document.hidden){hscLeft=Date.now();return}if(hscLeft&&Date.now()-hscLeft>18e5){hscNow=null;hscGo()}});
+/* ---------- a place for every theme ----------
+   img/maps/<theme>.png, 560 by 248, drawn by scripts/maps/maps.py. x and y are where the dove's feet stand in it; k is 1 when the sky is dark and the words on it are white.
+   Raise MAPV when a drawing changes: saved copies are kept for good. */
+var MAPS={
+ paper:{x:392,y:207,k:0},
+ ink:{x:398,y:212,k:1},
+ devotion:{x:404,y:214,k:1},
+ dawn:{x:396,y:214,k:0},
+ still:{x:376,y:211,k:1},
+ garden:{x:402,y:212,k:0},
+ counsel:{x:392,y:214,k:1},
+ harvest:{x:398,y:212,k:1},
+ grace:{x:398,y:213,k:0},
+ vigil:{x:386,y:215,k:1},
+ stone:{x:396,y:211,k:1},
+ olive:{x:396,y:212,k:0},
+ sky:{x:394,y:209,k:0},
+ ember:{x:398,y:215,k:1},
+ fitness:{x:396,y:211,k:1},
+ veil:{x:392,y:214,k:1}
+},MAPV=1;
+function mapUrl(id){return 'img/maps/'+id+'.png?v='+MAPV}
+/* fills the box like a cover picture, with the dove's spot kept in view. f: how far across the box the dove stands */
+function mapFit(h,id,f){
+  var m=MAPS[id]||MAPS.paper,w=h.clientWidth,t=h.clientHeight;if(!w||!t)return;
+  var z=Math.max(w/560,t/248),x=Math.round(Math.max(w-560*z,Math.min(0,f*w-m.x*z))),y=t-248*z,d=h.querySelector(':scope>.dvp');
+  h.style.backgroundImage='url("'+mapUrl(id)+'")';h.style.backgroundSize=560*z+'px '+248*z+'px';h.style.backgroundPosition=x+'px '+y+'px';
+  if(!d){d=document.createElement('i');d.className='dvp';d.setAttribute('aria-hidden','true');h.appendChild(d)}
+  d.style.width=d.style.height=52*z+'px';d.style.left=x+(m.x-28)*z+'px';d.style.top=y+(m.y-47)*z+'px';d.classList.toggle('dim',!!m.k);return d}
+function dvFr(d,n){d.style.backgroundPosition=n*25+'% 0'}
+/* Home's card */
+var mapT='';
+function mapTone(){
+  var h=$('#t-hsc');if(!h)return;var id=currentTheme().id,m=MAPS[id]||MAPS.paper,b=h.parentNode;
+  if(mapT!==id){mapT=id;b.classList.toggle('hev',!!m.k);b.style.setProperty('--hk',m.k?'#FFFFFF':'#1B1712')}
+  mapFit(h,id,h.clientWidth>640?m.x/560:.8)}
+function mapGo(){mapTone();var d=$('#t-hsc>.dvp');if(!d||swCalm()||document.getElementById('prointro'))return;dvWave(d)}
+function dvWave(d){var n=0;clearInterval(d._w);d._w=setInterval(function(){n++;dvFr(d,n%2);if(n>5){clearInterval(d._w);dvFr(d,0)}},170)}
+/* the front page: paper and ink have whole pictures of their own in the styles */
+function mapLand(){
+  var L=$('#land'),h=L&&L.querySelector('.ld-hero');if(!h)return;var id=currentTheme().id,m=MAPS[id];
+  if(!m||id==='paper'||id==='ink'){h.style.background='';var d=h.querySelector(':scope>.dvp');if(d)d.remove();L.style.removeProperty('--ld-ink');L.classList.toggle('ld-dark',id==='ink');return}
+  L.style.setProperty('--ld-ink',m.k?'#fff':'#221A12');L.classList.toggle('ld-dark',!!m.k);mapFit(h,id,h.clientWidth>640?.72:.74)}
+(function(){if(!window.ResizeObserver)return;var on=function(){var h=$('#t-hsc');if(!h)return;new ResizeObserver(function(){if(h.clientWidth)mapTone()}).observe(h);var l=$('#land .ld-hero');if(l)new ResizeObserver(function(){if(l.clientWidth)mapLand()}).observe(l)};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',on);else on()})();
 /* the round Share button opens for a moment to say what happened; everywhere else a short message does */
 var shT=0;
 function shSay(b,i,msg){
@@ -7045,7 +7048,7 @@ function renderHeroVerse(){
   /* 1.1: no BSB file on this device (offline first run or an older browser), so show the King James text we carry for the fallback verses */
   if(!vt&&!WEBB&&(webLoad.bad||typeof DecompressionStream==='undefined')&&KJV[refKey(v.ref)])vt={text:KJV[refKey(v.ref)],label:'KJV'};
   var shb=$('#t-share');if(shb){shb.dataset.ref=v.ref;shb.hidden=!vt}
-  hscTone();
+  mapTone();
   var vh=vt?(vt.label+'|'+vt.text):'';if(verse.dataset.vh===v.ref+'|'+vh){}else{verse.dataset.vh=v.ref+'|'+vh;
   if(vt){var n=vt.text.length;verse.textContent=qt(vt.text);verse.className='verse q'+(n>110?' long':'')+(n>220?' xlong':'');ref.innerHTML='<cite class="tw-cite">'+esc(v.ref)+'</cite><abbr class="tw-tr" title="'+(vt.label==='KJV'?'King James Version':'Berean Standard Bible')+'">'+esc(vt.label)+'</abbr>'}
   else{verse.textContent=v.ref;verse.className='verse ref-only';ref.innerHTML='<span class="tw-cite">Verse of the day</span>'}}
@@ -7808,6 +7811,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+{v:316,name:'1.1.89',d:'Jan 2, 2027',t:'A place for every theme',s:['Every theme has its own map on Home, 16 in all.','Opening Manna: the name fills up while the dove flaps in place.','When Manna is ready, the dove flies to its spot on your map.','Tap to skip it. Reduce Motion turns it off.']},
 {v:315,name:'1.1.88',d:'Jan 2, 2027',t:'Pixels, coming into focus',s:['The front page has a new pixel sunrise, and a night version for dark themes.','Manna opens in big pixels that slowly sharpen.','The pop-up that finds your foods does the same while it works.','Exercise names and the set ring are no longer cut off when you turn your phone, or on shorter phones.','The pixels no longer switch themselves off.']},
 {v:314,name:'1.1.87',d:'Jan 1, 2027',t:'A pixel welcome',s:['The welcome page has a pixel wheat field, by day or at dusk.','The opening, Home and food pop-ups sharpen from pixels.','Scroll to skip it. Reduce motion turns it off.']},
 {v:313,name:'1.1.86',d:'Jan 1, 2027',t:'Smarter workouts, smoother sign in',s:['Turn your phone sideways: nothing hides under the notch, and Log set always fits.','Workouts Manna builds now use your recent lifts and your equipment.','Pick 15, 30, 45 or 60 minutes before you build.','After you sign in, you come back to the page you were on.','If you cancel sign in, Manna says so.']},
@@ -8091,7 +8095,7 @@ function tourShow(){
   setTimeout(function(){$('#tour-t').focus({preventScroll:true})},30);
 }
 /* Wait until the page stops moving (smooth scroll, page swipes), then call back */
-function tourSettle(el,cb){var last=null,same=0,t0=Date.now();(function f(){if(!TS.on)return;var r=el.getBoundingClientRect(),k=Math.round(r.top)+','+Math.round(r.left);if(k===last)same++;else{same=0;last=k}if(same>=3||Date.now()-t0>1200)cb();else requestAnimationFrame(f)})()}
+function tourSettle(el,cb){var last=null,same=0,t0=Date.now();(function f(){if(!TS.on)return;var r=el.getBoundingClientRect(),k=r.top.toFixed(1)+','+r.left.toFixed(1);if(k===last)same++;else{same=0;last=k}if(same>=4||Date.now()-t0>1200)cb();else requestAnimationFrame(f)})()}
 /* The part of a card worth lighting up: its real content (not empty space a tall card stretches into), and if that is taller
    than the room above the tutorial card, cut at the bottom of a whole item (a row of rings, a button) instead of through it */
 function tourFit(el,maxH){var R=el.getBoundingClientRect(),top=R.bottom,bot=R.top,kids=[].slice.call(el.children);
@@ -8313,7 +8317,7 @@ function onbInput(e){
     if(t===o||(t.closest&&t.closest('#onb-body'))){e.preventDefault();ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='315',APPNAME='1.1.88';
+var heroLast='',APPV='316',APPNAME='1.1.89';
 /* APPV is the build number (used for update checks). APPNAME is the version people see. Builds 222 and older were the beta. */
 function vName(n){n=+n;if(String(n)===String(APPV))return APPNAME;for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].v===n&&CHANGES[i].name)return CHANGES[i].name;return n&&n<=222?'Beta '+n:String(n)}
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'||id==='veil'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
@@ -9226,7 +9230,7 @@ var A2BR={safari:'Safari',chrome:'Chrome',firefox:'Firefox',edge:'Edge'};
 /* small drawings of the screens people will see */
 var A2SHARE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10.5H6.5A1.5 1.5 0 0 0 5 12v7.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V12a1.5 1.5 0 0 0-1.5-1.5H16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
 var A2PLUS='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8.5v7M8.5 12h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
-var A2ICON='<span class="a2app"><img src="icons/manna-icon-180.png?v=315" alt="" loading="lazy" decoding="async"></span>';
+var A2ICON='<span class="a2app"><img src="icons/manna-icon-180.png?v=316" alt="" loading="lazy" decoding="async"></span>';
 function a2Steps(E){
   var br=E.br,bn=A2BR[br]||'Safari',top=E.ipad||br==='chrome'||br==='edge',S2=[];
   S2.push({t:'Get the Manna app',h:'<div class="a2home"><div class="a2grid">'+'<i></i><i></i><i></i>'+A2ICON+'<i></i><i></i><i></i><i></i></div></div>',
@@ -14489,7 +14493,7 @@ function vEnter(id,prev){var el=document.getElementById('v-'+id);if(!el||!prev||
   if(VGROUP[id]!==VGROUP[prev])[$('#pgname'),$('#subnav')].forEach(function(x){if(!x)return;x.classList.remove('pgin');void x.offsetWidth;x.classList.add('pgin')});
   if(de.classList.contains('rm')||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;
   var o=vOrder(),a=o[prev],b=o[id],dir=(a==null||b==null)?0:(b>a?1:-1);
-  if((id==='today'||id==='eat')&&pxIn(el))return;
+  if((id==='today'||id==='eat')&&!document.getElementById('prointro')&&pxIn(el))return;
   el.dataset.dir=String(dir);el.classList.remove('vin');void el.offsetWidth;el.classList.add('vin');
   clearTimeout(el._vt);el._vt=setTimeout(function(){el.classList.remove('vin')},520)}
 /* ---------- Private usage counts: daily totals per page, nothing about the person ---------- */
@@ -14500,7 +14504,7 @@ function usage(it){try{if(S.usageOff||ageNo()||!/^https?:/.test(location.protoco
 function usageFlush(){if(!USG.q.length)return;var b=JSON.stringify({items:USG.q.splice(0,30)});try{if(navigator.sendBeacon&&navigator.sendBeacon(API+'/api/stats',new Blob([b],{type:'text/plain'})))return}catch(e){}try{fetch(API+'/api/stats',{method:'POST',body:b,keepalive:true,headers:{'content-type':'text/plain'}}).catch(function(){})}catch(e){}}
 addEventListener('pagehide',function(){usageFlush()});
 document.addEventListener('change',function(e){if(e.target&&e.target.id==='ah-file'&&e.target.files&&e.target.files[0])ahImport(e.target.files[0])});
-function landOpen(sec){var L=$('#land');if(!L)return;$$('#land .ld-st').forEach(function(x){x.textContent=S.onboarded?'Open Manna':'Start free'});L.classList.remove('out');document.documentElement.classList.add('landing');L.scrollTop=0;if(sec)setTimeout(function(){ACT.landgo({dataset:{k:sec}})},60);try{$('#ld-h').focus({preventScroll:true})}catch(e){}}
+function landOpen(sec){var L=$('#land');if(!L)return;$$('#land .ld-st').forEach(function(x){x.textContent=S.onboarded?'Open Manna':'Start free'});L.classList.remove('out');document.documentElement.classList.add('landing');setTimeout(mapLand,0);L.scrollTop=0;if(sec)setTimeout(function(){ACT.landgo({dataset:{k:sec}})},60);try{$('#ld-h').focus({preventScroll:true})}catch(e){}}
 function landClose(started){var L=$('#land');try{localStorage.setItem('manna.landed','1')}catch(e){}if(location.hash==='#welcome'){try{history.replaceState(null,'',location.pathname+location.search+'#today')}catch(e){}}if(!L||!document.documentElement.classList.contains('landing'))return;L.classList.add('out');setTimeout(function(){document.documentElement.classList.remove('landing');L.classList.remove('out');if(!S.onboarded){var o=$('#onb');if(o&&o.hidden)onbOpen(0)}else pxNow()},matchMedia('(prefers-reduced-motion: reduce)').matches?0:330)}
 function show(){
   var id=(location.hash||'').replace('#','');
@@ -14517,7 +14521,7 @@ function show(){
   var prevId=curId;pageWay(prevId,id);$$('.view').forEach(function(s){s.hidden=s.id!=='v-'+id});
   try{vEnter(id,prevId)}catch(e){}
   if(id!=='scripture'){if(S.rplay)bStop();S.bsel=[];if(prevId==='scripture'){S.bpAsk=false;if(S.bai&&S.bai.kind==='plan'&&!S.bai.started&&!(S.bai.done||[]).length&&('q' in S.bai)){S.bai=null;setTimeout(function(){refresh();prefSave()},0)}}}
-  curId=id;try{doveGo(id);if(id==='today')hscGo()}catch(e){}document.body.classList.toggle('fitmode',!!(S.sess&&id==='session'));try{if(AMB.ctx&&ambPref().on)ambSetMood(ambMoodFor(id));setTimeout(ambPaint,0)}catch(e){}document.body.classList.remove('sheet');updateTabs();
+  curId=id;try{doveGo(id);if(id==='today')mapGo()}catch(e){}document.body.classList.toggle('fitmode',!!(S.sess&&id==='session'));try{if(AMB.ctx&&ambPref().on)ambSetMood(ambMoodFor(id));setTimeout(ambPaint,0)}catch(e){}document.body.classList.remove('sheet');updateTabs();
   var g=VGROUP[id],gg=GROUPS.filter(function(x){return x[0]===g})[0],gv=gg?gg[2].filter(function(v){return v!=='session'&&v!=='settings'&&!(v==='schedule'&&S.useSched===false)}):[],sn=$('#subnav');
   var snOff=sn.hidden;sn.hidden=id==='session'||gv.length<2;
   var snPrev=null;try{var oa=sn.querySelector('a[aria-current=page]');if(oa&&!snOff&&!sn.hidden){var r0=oa.getBoundingClientRect(),rs=sn.getBoundingClientRect();snPrev={x:r0.left-rs.left,w:r0.width,t:oa.textContent}}}catch(e){}
@@ -14792,21 +14796,55 @@ function spTheme(sp,rm){try{var id=currentTheme().id,art=SPART[id]||HEROART[id];
     var g=greet(nm);
     var hi=kind==='open'?'<span class="pi-g">'+g.ic+words(g.h)+'</span><span class="pi-sub">'+esc(g.s)+'</span>':'<span class="pi-g">'+words('You\'re all set'+(nm?', '+nm:''))+'</span><span class="pi-sub">Manna Pro is on for your account</span>';
     var el=document.createElement('div');el.id='prointro';el.setAttribute('role','status');el.setAttribute('aria-live','polite');
-    var th='paper';try{th=currentTheme().id||th}catch(e){}
-    el.className=r||root.classList.contains('rm')||root.classList.contains('lite')?'pi-calm':'';
-    el.innerHTML='<div class="pi-stage"><canvas class="pi-pic" width="36" height="24" aria-hidden="true"></canvas><div class="pi-tx"><div class="pi-word">'+(kind==='open'&&!wasPro?'<span class="mpro"><i class="mpro-w">Manna</i></span>':typeof MPRO_HTML==='string'?MPRO_HTML:'<b>Manna Pro</b>')+'</div><p class="pi-hi">'+hi+'</p></div></div>';
-    /* your own photo, or the theme's picture from Themes */
-    function pic(ok){var use=function(im,w,h,raw){var c;try{c=raw?pxFit(im,w,h):pxArt(im,w,h,null)}catch(e){}ok(c)};
-      if(pxOn()){pxReady(function(im){use(im,72,48)});return}
-      var i=document.createElement('i');i.className='thp-px';i.dataset.k=th;i.style.cssText='position:absolute;visibility:hidden';el.appendChild(i);var m=/url\("?(data:[^")]+)/.exec(getComputedStyle(i).backgroundImage||'');el.removeChild(i);if(!m){ok();return}
-      var im=new Image();im.onload=function(){use(im,36,24,1)};im.onerror=function(){ok()};im.src=m[1]}
+    var th='paper',tn='';try{var ct=currentTheme();th=ct.id||th;tn=ct.name||''}catch(e){}
+    var still=r||swCalm();el.className=still?'pi-calm':'';
+    /* 1.1.88: MANNA fills up while the app gets ready, with the dove flapping in front. Then the words go, and it flies to its spot on Home's map. */
+    el.innerHTML='<div class="pi-stage"><p class="pi-hi">'+hi+'</p><canvas class="pi-big" role="img" aria-label="Manna"></canvas><p class="pi-at">'+(wasPro||kind!=='open'?'<b>Pro</b> ':'')+esc(tn)+'</p></div><i class="dvp pi-dv" aria-hidden="true"></i>';
     document.body.appendChild(el);
-    var done=false,t;
-    function end(){if(done)return;done=true;clearTimeout(t);document.removeEventListener('keydown',end,true);el.classList.add('out');if(onEnd)try{onEnd()}catch(e){}setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},500)}
-    el.addEventListener('click',end);document.addEventListener('keydown',end,true);
-    /* 1.1.31: count the 2.5 s from when the page has been read, so the theme's opening plays in full */
-    var went=false,start=function(c){if(went||done)return;went=true;el.classList.add('go');var cv=el.querySelector('.pi-pic');if(c)pxDev(cv,c,0);else cv.parentNode.removeChild(cv);t=setTimeout(end,swCalm()?1100:2800)},
-      go=function(){if(done)return;pxFocus(el,2200,{hold:function(){return !went}});pic(start);setTimeout(start,700)};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+    var done=false,cv=el.querySelector('.pi-big'),dv=el.querySelector('.pi-dv'),K=7,sz=208,p=0,t0=0,raf=0,pic=0,fin=0,out=0,GW=51,GH=29;
+    /* the letters, 29 squares tall */
+    function lit(c,y){
+      var st=[0,12,22,32,42],L='MANNA',i=c<12?0:c<22?1:c<32?2:c<42?3:4,q=c-st[i],w=i?9:11,l=L[i];if(q>=w)return 0;
+      if(l==='A')return y===0?(q>0&&q<8?1:0):q<3||q>5||y<3||(y>15&&y<19)?1:0;
+      if(q<3||q>w-4)return 1;
+      if(l==='N'){var d=2.4+(y-5)*3.2/18;return y>4&&y<24&&q>=d-1&&q<=d+1?1:0}
+      var a=2.5+Math.max(0,y-3)*.2,m=Math.min(q,w-1-q);return y>2&&y<20&&m>=a-1&&m<=a+.8+(y>13?1:0)?1:0}
+    function paint(){
+      var x=cv.getContext('2d'),cs=getComputedStyle(cv),on=cs.color,lo=cs.getPropertyValue('--pi-lo').trim(),of=cs.getPropertyValue('--pi-off').trim(),e=p*(GW+3);x.clearRect(0,0,cv.width,cv.height);
+      for(var c=0;c<GW;c++)for(var y=0;y<GH;y++){if(!lit(c,y))continue;var f=(e-c)/3,ok=f>=1||f>(B4[(y&3)*4+(c&3)]+.5)/16;x.fillStyle=ok?(y>24||(y>22&&(c+y)%2)?lo:on):of;x.fillRect(c*K,y*K,K,K)}}
+    function size(){
+      K=Math.max(3,Math.floor(Math.min(innerWidth*.92/GW,innerHeight*.42/GH)));cv.width=GW*K;cv.height=GH*K;cv.style.width=GW*K+'px';
+      sz=52*Math.max(2,Math.round(K*.62));dv.style.width=dv.style.height=sz+'px';paint()}
+    function rest(){return [innerWidth/2-sz*.52,cv.getBoundingClientRect().top+GH*K*.46-sz*.56]}
+    function gone(){cancelAnimationFrame(raf);removeEventListener('resize',size);if(el.parentNode)el.parentNode.removeChild(el)}
+    function tgt(){var d=curId==='today'&&$('#t-hsc>.dvp'),b=d&&d.getBoundingClientRect();return b&&b.width&&b.bottom>0&&b.bottom<innerHeight+40?{d:d,b:b}:null}
+    function end(skip){
+      if(done)return;done=true;document.removeEventListener('keydown',key,true);if(onEnd)try{onEnd()}catch(e){}
+      var g=tgt();if(skip===1||still||!went){if(g)g.d.style.visibility='';el.classList.add('out');setTimeout(gone,300);return}
+      if(g)g.d.style.visibility='hidden';el.classList.add('fly');try{if(typeof pxNow==='function'&&g&&!root.classList.contains('lite'))pxNow()}catch(e){}
+      var a=rest(),w=innerWidth,T=g?1250:900,s0=0,pf=-1;
+      raf=requestAnimationFrame(function f(t){
+        if(!s0)s0=t;var u=Math.min(1,(t-s0)/T),k=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2,G=g&&tgt(),b=G?G.b:{left:w*1.1,top:-sz*1.2,width:sz*.8},z0=1,z1=b.width/sz,z=z0+(z1-z0)*k,v=1-k;
+        var bx=a[0]+(b.left-a[0])*k+Math.sin(k*Math.PI)*w*(b.left>a[0]?-.10:.10),by=v*v*v*a[1]+3*v*v*k*(a[1]-innerHeight*.16)+3*v*k*k*(G?b.top-innerHeight*.12:b.top)+k*k*k*b.top;
+        var rt=b.left+b.width/2>a[0]+sz/2&&u>.08&&u<(G?.84:2),n=G&&u>.9?1:[2,3,4,3][Math.floor((t-s0)/(u<.75?62:84))%4];
+        dv.style.transform='translate('+bx+'px,'+by+'px) scale('+z*(rt?-1:1)+','+z+')'+(rt?' translateX(-100%)':'');if(n!==pf){pf=n;dvFr(dv,n)}
+        if(u<1){raf=requestAnimationFrame(f);return}
+        if(G){G.d.style.visibility='';dvFr(G.d,1);setTimeout(function(){dvFr(G.d,0)},170)}gone()})}
+    function key(){end(1)}
+    el.addEventListener('click',key);document.addEventListener('keydown',key,true);addEventListener('resize',size);
+    var went=false,go=function(){
+      if(done||went)return;went=true;size();el.classList.add('go');
+      var im=new Image();im.onload=im.onerror=function(){pic=1};im.src=mapUrl(MAPS[th]?th:'paper');
+      if(still){p=1;paint();dvFr(dv,0);var q=rest();dv.style.transform='translate('+q[0]+'px,'+q[1]+'px)';setTimeout(end,1000);return}
+      raf=requestAnimationFrame(function f(t){
+        if(done)return;if(!t0)t0=t;var e=t-t0,q=rest();
+        /* four fifths by the clock; the rest when the map, the letters and the page are here */
+        if(!fin&&(e>1150&&pic&&(!document.fonts||document.fonts.status==='loaded')&&document.readyState!=='loading'||e>4000))fin=t;
+        var pp=fin?Math.min(1,.8+.2*(t-fin)/380):.8*(1-Math.pow(1-Math.min(1,e/1100),2));if(pp!==p){p=pp;paint()}
+        dvFr(dv,[2,3,4,3][Math.floor(e/78)%4]);dv.style.transform='translate('+q[0]+'px,'+Math.round(q[1]+Math.sin(e/240)*K)+'px)';
+        if(p>=1&&!out)out=t;if(out&&t-out>360){end();return}
+        raf=requestAnimationFrame(f)})};
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
     if(kind!=='open'&&!r&&navigator.vibrate)try{setTimeout(function(){navigator.vibrate(14)},470)}catch(e){}
     return true;
   }
@@ -14834,7 +14872,7 @@ function spTheme(sp,rm){try{var id=currentTheme().id,art=SPART[id]||HEROART[id];
   if(n){if(S.onboarded&&window.mannaGreet){var nm0=String(S.name||'').trim();nm0=nm0&&nm0!=='Friend'?nm0.split(/\s+/)[0]:'';var g0=mannaGreet(nm0);n.innerHTML='';var a0=document.createElement('span');a0.className='sp-gh';a0.textContent=g0.h;var b0=document.createElement('span');b0.className='sp-gs';b0.textContent=g0.s;n.appendChild(a0);n.appendChild(b0)}else n.textContent=S.onboarded?gw+', '+(S.name||'friend'):'Welcome'}
   var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,done=false,th=spTheme(sp,rm);try{var dE=document.documentElement;dE.classList.remove('sp-wait');if(!document.getElementById('prointro'))dE.classList.remove('sp-pro')}catch(e){}
   function end(){if(done)return;done=true;sp.classList.add('out');setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp)},900)}
-  if(!document.getElementById('prointro')&&!document.documentElement.classList.contains('landing'))pxIn(sp);
+  
   sp.addEventListener('click',end);setTimeout(end,rm?700:th?3000:2600)})();setInterval(tickClock,15000);setInterval(function(){try{yvSync()}catch(e){}},60000);
 
 /* ---------- 1.1.12: Worked out with (tag friends, like Strava) ---------- */
@@ -20377,14 +20415,15 @@ try{set();new MutationObserver(function(){try{set()}catch(e){}}).observe(R0,{att
 })();
 </script>
 <style id="ui-v1187">
-/* ==== the front page: one pixel sunrise, drawn for tall and for wide screens, and the same place at night for the dark themes ==== */
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #land .ld-hero{--ldp:url("img/land-wide.png");background:#A6D2E8 var(--ldp) 62% 100%/cover no-repeat;image-rendering:pixelated;color:#221A12;padding-top:calc(env(safe-area-inset-top,0px) + clamp(84px,12vh,132px))}
+/* ==== the front page: the theme's own map. Paper and ink are whole pictures, so they are there before any script runs ==== */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #land .ld-hero{--ldp:url("img/land-wide.png");background:#A6D2E8 var(--ldp) 62% 100%/cover no-repeat;image-rendering:pixelated;color:var(--ld-ink);padding-top:calc(env(safe-area-inset-top,0px) + clamp(84px,12vh,132px))}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #land .ld-hero :is(h1,h1 em,p,.ld-fine){color:inherit}
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #land :is(.ld-hero,.ld-end)::before,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #land :is(.ld-hero,.ld-end)::after,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #land .ld-sun{content:none;display:none}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #land :is(.ld-hero,.ld-end)::before,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #land :is(.ld-hero,.ld-end)::after{content:none;display:none}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #land .ld-end{background:#F8DDBB url("img/land-foot.png") 50% 100%/auto 214px repeat-x;image-rendering:pixelated;color:#221A12}
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):is([data-vtheme=ink],[data-vtheme=fitness],[data-vtheme=veil]) #land .ld-hero{--ldp:url("img/land-wide-night.png");background-color:#0E1226;color:#fff}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):is([data-vtheme=ink],[data-vtheme=fitness],[data-vtheme=veil]) #land .ld-hero{--ldp:url("img/land-wide-night.png");background-color:#0B1020;background-position:60% 100%}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):is([data-vtheme=ink],[data-vtheme=fitness],[data-vtheme=veil]) #land .ld-end{background-color:#352F58;background-image:url("img/land-foot-night.png");color:#fff}
-@media (max-aspect-ratio:3/5){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #land .ld-hero{--ldp:url("img/land-tall.png")}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):is([data-vtheme=ink],[data-vtheme=fitness],[data-vtheme=veil]) #land .ld-hero{--ldp:url("img/land-tall-night.png")}}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #land.ld-dark .ld-hero{text-shadow:0 0 2px rgba(8,6,14,.7),0 1px 10px rgba(8,6,14,.55)}
+@media (max-aspect-ratio:3/5){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #land .ld-hero{--ldp:url("img/land-tall.png")}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):is([data-vtheme=ink],[data-vtheme=fitness],[data-vtheme=veil]) #land .ld-hero{--ldp:url("img/land-wide-night.png");background-position:70.6% 100%}}
 @media (max-height:700px) and (orientation:portrait){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #land .ld-hero{min-height:720px}}
 @media (max-height:500px) and (orientation:landscape){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #land .ld-hero{min-height:600px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(.fitmode) #land main{padding-left:0;padding-right:0}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #land .ld-w{padding-left:calc(24px + env(safe-area-inset-left,0px));padding-right:calc(24px + env(safe-area-inset-right,0px))}}
 /* ==== a whole pop-up comes into focus ==== */
@@ -20393,6 +20432,33 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .px-on>:not(.px-foc),html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .px-on::before{opacity:0!important}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #mk .mcard:has(>.px-foc){position:relative;overflow:hidden}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .px-was :is(.pi-word,.pi-hi,.mkw-e b){animation:none!important}
+</style>
+<style id="ui-v1188">
+/* ==== a place for every theme, and the dove that lives in it ==== */
+.dvp{position:absolute;display:block;background:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQQAAAA0BAMAAACeK1sgAAAAGFBMVEUrNUP////Z4eq0wc9KWnDdilUrNUMAAAB7KrQZAAAACHRSTlMA////////APjIu78AAAVpSURBVHja7ZjNjxtFGoeft6cRMUrcb5mVVkgkY084J5lMpD3tYIK5c+AP3TtBGnJeYEBc19PLRAgEcb2NLDEI28Wh7Ul/VFk7EqxWWvr6dFX96lfvR3XDn8+fz//Mc3CTl99/89s/QEJ2g3fzRZmGs3z633DM/WWWNMg9facjOD3RNOXCLDn/ljxg80V35ccn09ogCG0FD+4nbMkff/MktQ+3n+TOTVx72vx4O+ipG52ctIYfO/dOcrrRNOrCAi7iurfkFEHa5N0SLoD8AubBN40rYRGbLp8thGAxCbNyxMaix7AlHozLJvmg4DGbKZwaBR1yv73Q7nnPldkjXkQkzArehNiYHTkoKSh8Y2e5BgAj94jhZNohqcdi4Zg7eBmN4mtyipggZ+2pPkcglBTI+XC5Aytv/Cu+o48967Ll2c4FD4u45B0xQK0ZDKuPt2s8QKDYNJZ8ls7Ls94mt7M9OxjGFexIXlJY4M7b532jStSLtarcWQHozaqjJF+pySmCmFjE3L9DoED+syVDd7Wsj+MDPZiikWXyEjEx7jjfIT/+rj1CSgqChKwvIRgFBc58sgbfRMJ0n31iakUfDesjCqLSeT8aju/ulxBepCQMwZQQSTQpCaaojcq3O7I301QsNElbgr18si+QxDohVycqEMRLcMtO9Qlfw8nR+yf9uhS+Th6EzuNHkRlgBdoqTbkBBSBWtLXlBiDr2eO5N04i5FFfwmkdWZGjON1pFxNcixhI2Pkj3G4R8KOXF6Jza1b1mlijS2SvimAd7P325ndFJqCNVbZEDKBAOWwUvjo5smEphbngLumQ0IiGrOGPRSPy2m0Qst451KNMyBrFuybZvZLCnLdGpuXWi/ys1718rK/VNatjAgaMt0FE0YQGcFiCOe+KstG2++tkvbrYzaRXxCHaT68dajbRAJB5QLzz1fjVuHq20dGEME1XxxeJNuHAncXT1fUdgkMDgnrXq+qjzbyaXDvTlKB12Plkt5LbUXHiIGvfJNimClQOx502GxqLarLsS9goVMorh2KbTbWQQ/lnrKQ7p9JTIICEqnjSd0FUg0TbZQACsk6UW3DWN+ibCQFx4/VnZ/Fau91rU8JPIngXvW9lgByWcRIYrSNRsimdc5v5+jy6IcPrsiVBAK84vGPZD8VygugXUTIGty5XkVtO8H5u0fsPEAhVbUPWiMWNgMO7zjAFNtXRZNHzZwJsfjo62pQxEr0uM9np8DsbdhJWDiiV4PDtyrByAIv53LphslJXk97Xbk2iV1F1UNXagoVp0wXnlI0g3rnOJ4hzqTvhp8kc2U9sm7TGsinhU8RxMcF5c8vOINnN18lX0euVOnbvJ2EMEtQCYdqQsBqD03KCU9/ulqsxuHrCcEn3jLYWde5o+4mCBK0CFdb8y3J5eAVUE2Nw66D1N+Xy8AoGg8FgMOB+j8jg1hX88rd2QOwnb3hh8LNWt24dfNuoC6uRAqEcOcXaNoz0OqV8m3yldQ10xbKz2b3ENKhRBbXbrX9N8x8eyeAt//Mge0uzeXNUTQy90qu2QZsfjhlcgXD1sL3Z/eSv3/0S9Eq/fz181/6Ieu1XPlqUqGl1t13t0gR4WkpQG/a/9NLkYChBgsjh5rzXrFfPFdMqLPsZnSTPNaixjGRgkqw1aFCOs/PIfWH1lVKFzpnvJyuHKbGPhjSZUFGFTdG9snxYrzQJ0m2XaQLwyYQqetVJk+cE5cj+3f7Efe1DgF//AbMFWbP9p8n17zVTk7tnNyDvnasdl3L3LPFNP2OVuKIlSP7QAvduQg6G2RjPvbPED8pnyetRgqy+fBjkRmQ9vgSV3/PXbD6b3ozk0zw95v/v+Q2RJ2eeVcow6wAAAABJRU5ErkJggg==") 0 0/500% 100% no-repeat;image-rendering:pixelated;pointer-events:none}
+.dvp.dim{filter:brightness(.93)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #t-hsc{background-color:transparent;background-repeat:no-repeat;image-rendering:pixelated}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .hero.hev .hsc::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,6,14,.34),rgba(8,6,14,.4) 44%,rgba(8,6,14,0) 72%)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .hero.hev .hero-text :is(.tw-eye,.verse,.ref){text-shadow:0 0 2px rgba(8,6,14,.75),0 1px 8px rgba(8,6,14,.6)}
+@media (min-width:1000px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-today .hero.hev .hsc::before{background:linear-gradient(90deg,rgba(8,6,14,.44),rgba(8,6,14,.4) 44%,rgba(8,6,14,0) 70%)}}
+/* ==== opening Manna ==== */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #prointro{display:block;padding:0;overflow:hidden;background:none}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #prointro::before{z-index:0}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #prointro::after{content:"";position:absolute;inset:0;z-index:-2;background:var(--bg)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #prointro .pi-stage{position:absolute;z-index:1;left:0;right:0;top:50%;display:grid;justify-items:stretch;gap:12px;width:max-content;margin:auto;transform:translateY(-50%);text-align:left;visibility:hidden}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #prointro.go .pi-stage{visibility:visible}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #prointro .pi-big{--pi-lo:color-mix(in srgb,var(--ink) 80%,var(--bg));--pi-off:color-mix(in srgb,var(--ink) 11%,var(--bg));display:block;color:var(--ink);image-rendering:pixelated}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #prointro .pi-hi{max-width:none;margin:0;color:var(--ink)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #prointro .pi-hi .pi-g{justify-content:flex-start}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #prointro .pi-at{margin:0;text-align:right;color:var(--ink);font:600 clamp(1.05rem,4.4vw,1.4rem)/1.2 var(--f-display)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #prointro .pi-at b{display:inline-block;margin-right:6px;padding:3px 9px;border-radius:99px;background:color-mix(in srgb,var(--ink) 14%,transparent);font:inherit;font-size:.72em}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #prointro .pi-dv{left:0;top:0;z-index:2;visibility:hidden;transform-origin:0 0;will-change:transform}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #prointro.go .pi-dv{visibility:visible}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #prointro.go :is(.pi-word,.pi-hi){animation:none}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #prointro.fly{pointer-events:none}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #prointro.fly .pi-stage{opacity:0;transition:opacity .24s linear}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #prointro.fly::before,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #prointro.fly::after{opacity:0;transition:opacity .5s linear .12s}
+@media (orientation:landscape) and (max-height:500px){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #prointro .pi-stage{grid-template-columns:none;gap:6px}}
 </style>
 <!-- The old address, themannaapp.vercel.app, closes on January 8, 2027. Only its pages close: /api stays, because the new address uses it. -->
 <style>

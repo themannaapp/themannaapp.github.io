@@ -38,7 +38,8 @@ async function open(calm) {
   page.on('pageerror', (e) => errs.push(e.message));
   await page.goto(site.url + '/#eat', { waitUntil: 'load', timeout: 30000 });
   await page.waitForFunction(() => window.mannaToast && document.querySelector('#v-eat:not([hidden]) .fd-ring b'), null, { timeout: 30000 });
-  await sleep(1200);
+  await page.waitForFunction(() => !document.getElementById('prointro'), null, { timeout: 9000 }); // the opening has played
+  await sleep(600);
   return { ctx, page, errs };
 }
 const go = async (page, v) => { await page.evaluate((x) => { location.hash = x; }, v); await sleep(900); };
@@ -122,4 +123,28 @@ test('Home and the food diary open as squares that sharpen; scrolling ends it an
   await calm.page.waitForFunction(() => !document.getElementById('v-today').hidden);
   assert.equal(await filt(calm.page, 'today'), '');
   await calm.ctx.close();
+});
+
+test('Manna opens with the dove, and it lands on its spot on Home; a tap skips it', { skip }, async () => {
+  const start = async (calm, tap, hash) => {
+    const ctx = await env.browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: calm ? 'reduce' : 'no-preference' });
+    await ctx.addInitScript((v) => {
+      localStorage.setItem('manna.prefs.v1', JSON.stringify({ onboarded: true, toured: true, name: 'Sam', age: 31, themeMode: 'paper', seenV: v }));
+      localStorage.setItem('manna.landed', '1'); localStorage.setItem('manna.gfx.v1', 'high'); localStorage.setItem('manna.a2hs.v1', '{"never":true}');
+    }, seenV);
+    const page = await ctx.newPage(), errs = []; page.on('pageerror', (e) => errs.push(e.message));
+    await page.goto(site.url + '/' + hash, { waitUntil: 'load', timeout: 30000 });
+    await page.waitForSelector('#prointro.go .pi-dv', { timeout: 8000 });
+    const t = Date.now(); if (tap) await page.evaluate(() => document.getElementById('prointro').click());
+    await page.waitForFunction(() => !document.getElementById('prointro'), null, { timeout: 9000 });
+    const ms = Date.now() - t, d = await page.evaluate(() => { const e = document.querySelector('#t-hsc>.dvp'), b = e && e.getBoundingClientRect(), c = document.getElementById('t-hsc').getBoundingClientRect(); return b && { v: getComputedStyle(e).visibility, in: b.width > 20 && b.left >= c.left && b.right <= c.right && b.bottom <= c.bottom }; });
+    await ctx.close(); return { ms, d, errs };
+  };
+  const a = await start(false, false, '#today');
+  assert.deepEqual([a.d, a.errs], [{ v: 'visible', in: true }, []]);
+  const b = await start(false, true, '#today');
+  assert.ok(b.ms < 1500, 'a tap skips it: ' + b.ms); assert.deepEqual([b.d, b.errs], [{ v: 'visible', in: true }, []]);
+  const c = await start(true, false, '#today');
+  assert.deepEqual([c.d, c.errs], [{ v: 'visible', in: true }, []]);
+  assert.deepEqual((await start(false, false, '#eat')).errs, []);
 });

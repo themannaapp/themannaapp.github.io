@@ -1,54 +1,49 @@
-/* The places behind the verse of the day: every scene in the list has its drawing, the drawing is small and safe, and the words can be read on it in all 16 themes. */
+/* The place behind the verse of the day: every theme has its own map, the map is small, the dove has a spot in it, and the words can be read on it. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import zlib from 'node:zlib';
 const root = new URL('../', import.meta.url);
 const html = fs.readFileSync(new URL('index.html', root), 'utf8');
 const cut = (a, b) => { const i = html.indexOf(a); assert.ok(i > -1, 'missing: ' + a); return html.slice(i, html.indexOf(b, i)) };
-const HSC = new Function(cut('var HSC=[', '\nvar HSCV') + ';return HSC')();
-const step = new Function(cut('function hscStep(', '\nfunction hscUrl') + ';return hscStep')();
-const POSES = new Function(cut('var DOVE=(function(){', '\n/* The dove on the page.') + ';return DOVE')();
+const MAPS = new Function(cut('var MAPS={', ',MAPV=') + ';return MAPS')();
+const themes = [...new Set([...html.matchAll(/html:root\[data-vtheme=(\w+)\]:not\(#_\)\{[^}]*--sky:#\w{6}/g)].map(m => m[1]))];
 
-const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
-const mix = (a, b, t) => a.map((v, i) => v * t + b[i] * (1 - t));
+/* an 8 bit picture with a list of colors, which is how the maps are saved */
+function png(f) {
+  const b = fs.readFileSync(f); let i = 8, w, h, pal; const d = [];
+  while (i < b.length) { const n = b.readUInt32BE(i), t = b.toString('latin1', i + 4, i + 8), c = b.subarray(i + 8, i + 8 + n); i += n + 12;
+    if (t === 'IHDR') { w = c.readUInt32BE(0); h = c.readUInt32BE(4); assert.deepEqual([c[8], c[9]], [8, 3], f + ' is not an 8 bit picture with a list of colors'); } else if (t === 'PLTE') pal = c; else if (t === 'IDAT') d.push(c); }
+  const r = zlib.inflateSync(Buffer.concat(d)), o = Buffer.alloc(w * h);
+  for (let y = 0; y < h; y++) { const k = r[y * (w + 1)]; for (let x = 0; x < w; x++) { const A = x ? o[y * w + x - 1] : 0, B = y ? o[(y - 1) * w + x] : 0, C = x && y ? o[(y - 1) * w + x - 1] : 0, p = A + B - C, pa = Math.abs(p - A), pb = Math.abs(p - B), pc = Math.abs(p - C);
+    o[y * w + x] = r[y * (w + 1) + 1 + x] + [0, A, B, (A + B) >> 1, pa <= pb && pa <= pc ? A : pb <= pc ? B : C][k]; } }
+  return { w, h, at: (x, y) => [0, 1, 2].map(q => pal[o[y * w + x] * 3 + q]) };
+}
 const lum = c => c.map(v => v / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((s, v, i) => s + v * [.2126, .7152, .0722][i], 0);
-const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05) };
 
-test('every scene has a small drawing of its own', () => {
-  assert.equal(new Set(HSC.map(c => c.id)).size, HSC.length);
-  for (const c of HSC) {
-    const t = fs.readFileSync(new URL(`img/scenes/${c.f}.svg`, root), 'utf8');
-    assert.ok(t.startsWith('<svg') && t.includes('viewBox="0 0 390 260"'), c.id + ' is not a 390 by 260 drawing');
-    assert.ok(t.length > 5000 && t.length < 13000, `${c.id} is ${t.length} bytes`);
-    assert.ok(!/<script|<image|<foreignObject|\son\w+=|href="(?!#)|url\((?!#)/i.test(t), c.id + ' may only draw');
-    assert.ok((t.match(/class="mv"/g) || []).length <= 1, c.id + ' moves more than one thing');
-    assert.ok(POSES(c.p, 1, 1).includes('<svg'), c.id + ' has no such dove');
-    assert.ok(c.x > 200 && c.x < 370 && c.y > 200 && c.y < 260 && c.y - c.s * .914 > 125, c.id + ' dove is out of place');
+test('every theme has a map of its own, and the dove has a spot in it', () => {
+  assert.equal(themes.length, 16);
+  assert.deepEqual(Object.keys(MAPS).sort(), [...themes].sort());
+  for (const [id, m] of Object.entries(MAPS)) {
+    const f = new URL(`img/maps/${id}.png`, root), p = png(f);
+    assert.deepEqual([p.w, p.h], [560, 248], id);
+    assert.ok(fs.statSync(f).size < 24000, id + ' is ' + fs.statSync(f).size + ' bytes');
+    assert.ok(m.x > 340 && m.x < 440 && m.y > 180 && m.y < 232, id + ' dove is out of place');
   }
 });
 
-test('the words can be read on every sky, in every theme', () => {
-  const skies = [...html.matchAll(/html:root\[data-vtheme=(\w+)\]:not\(#_\)\{[^}]*--sky:(#\w{6})/g)].map(m => [m[1], rgb(m[2])]);
-  assert.equal(skies.length, 16);
-  for (const c of HSC) for (const [th, sky] of skies) for (const i of [0, 1]) {
-    const tint = i ? mix(sky, rgb('#10141F'), .34) : sky;
-    for (const s of i ? c.eve : c.sky) {
-      const r = ratio(rgb(c.ink[i]), mix(rgb(s), tint, .85));
-      assert.ok(r >= 4.5, `${c.id} ${i ? 'evening' : 'day'} on ${th}: ${r.toFixed(2)}`);
+test('the words can be read on every map', () => {
+  for (const [id, m] of Object.entries(MAPS)) {
+    const p = png(new URL(`img/maps/${id}.png`, root)), ink = m.k ? 1 : lum([0x1B, 0x17, 0x12]);
+    /* the verse on a phone and on a computer, in pieces the size of a letter. Dark maps lie under a shade: see ui-v1188 */
+    for (const [x0, x1, y0, y1, s] of [[200, 430, 14, 116, .36], [20, 320, 14, 104, .4]]) {
+      let n = 0, bad = 0;
+      for (let y = y0; y + 8 <= y1; y += 8) for (let x = x0; x + 8 <= x1; x += 8) {
+        let c = [0, 0, 0]; for (let a = 0; a < 64; a++) c = p.at(x + a % 8, y + (a >> 3)).map((v, i) => c[i] + v / 64);
+        if (m.k) c = c.map((v, i) => v * (1 - s) + [8, 6, 14][i] * s);
+        const l = lum(c), r = (Math.max(l, ink) + .05) / (Math.min(l, ink) + .05); n++; if (r < 4.5) bad++;
+      }
+      assert.ok(bad / n < .06, `${id}: ${bad} of ${n} pieces are too close to the words`);
     }
   }
-});
-
-test('all scenes are shown before one comes back, and never twice in a row', () => {
-  const ids = Array.from({ length: 29 }, (_, i) => 's' + i);
-  let st = null, last = '', next = '', seen = [];
-  for (let n = 0; n < 29 * 6; n++) {
-    st = step(st, ids);
-    assert.notEqual(st.cur, last);
-    if (next) assert.equal(st.cur, next, 'the scene fetched ahead is the one shown');
-    last = st.cur; next = st.next; seen.push(last);
-  }
-  assert.equal(new Set(seen.slice(0, 29)).size, 29);
-  for (let k = 1; k < 6; k++) assert.equal(new Set(seen.slice(k * 28 + 1, k * 28 + 29)).size, 28);
-  assert.deepEqual(step({ done: ['gone'], next: 'gone' }, ['a']), { cur: 'a', done: ['a'], next: 'a' });
 });
