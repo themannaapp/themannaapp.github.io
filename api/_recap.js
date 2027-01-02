@@ -24,7 +24,7 @@ export function buildRecap(s = {}, opts = {}) {
   const unsub = String(opts.unsub || ''), address = String(opts.address || '').trim();
   if (!/^https:\/\/\S+$/.test(unsub)) throw new Error('recap: needs an unsubscribe link');
   if (address.length < 10) throw new Error('recap: needs a postal address');
-  const site = opts.site || 'https://themannaapp.vercel.app';
+  const site = opts.site || 'https://themannaapp.github.io';
   const name = (s.name || '').trim().split(/\s+/)[0] || 'there';
   const lines = [];
   if (s.workouts > 0) lines.push('You did ' + plu(s.workouts, 'workout') + (s.minutes > 0 ? ' (' + s.minutes + ' min)' : '') + ' in your last active week.');
