@@ -4,12 +4,12 @@
 var API=/\.github\.io$/i.test(location.hostname)?'https://themannaapp.vercel.app':'';
 /* Style and font before first paint, so the page doesn't flash */try{var pp0=JSON.parse(localStorage.getItem('manna.prefs.v1')||'{}')||{},st0=false;if(st0)document.documentElement.classList.add('toon');document.documentElement.classList.add('fclassic')}catch(e){}try{var sa0=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);if(location.hash==='#welcome'||(!pp0.onboarded&&!sa0&&!localStorage.getItem('manna.landed')))document.documentElement.classList.add('landing')}catch(e){}
 /* Sign-in links that were meant for the new address but landed on the old one: pass them on. Nothing is sent when sign in started here, before the old address closes */try{if(location.hostname==='themannaapp.vercel.app'&&/(^#|&)(access_token|error_description)=/.test(location.hash||'')){var sh0=+localStorage.getItem('manna.auth.here')||0;localStorage.removeItem('manna.auth.here');if(Date.now()>=Date.parse('2027-01-08T00:00:00-05:00')||Date.now()-sh0>36e5)location.replace('https://themannaapp.github.io/'+location.hash)}}catch(e){}/* Sign-in links. 1.1.85: errors can also come back in the address (?error=...), and you return to the page you left */try{var hh=location.hash||'',qe=/[?&]error(_description|_code)?=/.test(location.search);if(qe&&!/(^#|&)(access_token|error_description)=/.test(hh))hh='#'+location.search.slice(1);if(/(^#|&)(access_token|error_description|error)=/.test(hh)){var q={};hh.slice(1).split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0)q[decodeURIComponent(kv.slice(0,i))]=decodeURIComponent(kv.slice(i+1).replace(/\+/g,' '))});localStorage.setItem('manna.auth.pending',JSON.stringify({access_token:q.access_token,refresh_token:q.refresh_token,expires_in:q.expires_in,type:q.type,error:q.error_description||q.error}));var bk='';try{var b0=JSON.parse(localStorage.getItem('manna.auth.back')||'null');if(b0&&Date.now()-b0.t<36e5&&/^#[a-z0-9-]{1,40}$/i.test(b0.h)&&q.access_token&&q.type!=='recovery')bk=b0.h;localStorage.removeItem('manna.auth.back')}catch(e){}history.replaceState(null,'',location.pathname+(qe?'':location.search)+(bk||'#settings'))}}catch(e){}/* Apply the last-used theme before first paint so the default red never flashes */var de=document.documentElement;var dk0=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'ink':'paper';de.setAttribute('data-vtheme',dk0);try{var mt=JSON.parse(localStorage.getItem('manna.theme.v1')||'null');if(mt&&/^[a-z]+$/.test(mt.id)){if(mt.id==='linen'||mt.id==='plain')mt.id=dk0;de.setAttribute('data-vtheme',mt.id);var fsx=(window.matchMedia?matchMedia('(max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px)').matches:innerWidth<=899)?mt.fsP:mt.fsD;if(fsx||mt.fs)de.style.fontSize=(fsx||mt.fs)+'px';if(mt.hc)de.classList.add('hc');if(mt.rm)de.classList.add('rm');if(mt.ng)de.classList.add('noglass')}}catch(e){}/* 1.1.29: hide the plain opening until the theme's own one is ready, so it never flashes */try{if(localStorage.getItem('manna.pro.v1')==='1'&&localStorage.getItem('manna.auth.v1'))de.classList.add('sp-pro');else de.classList.add('sp-wait')}catch(e){}try{if(!localStorage.getItem('manna.lite.v2')){localStorage.removeItem('manna.lite.v1');localStorage.setItem('manna.lite.v2','1')}var nv=navigator,lvs=localStorage.getItem('manna.lite.v1')||'',gfx=localStorage.getItem('manna.gfx.v1')||'auto',slowHint=!!((nv.connection&&nv.connection.saveData)||(nv.deviceMemory&&nv.deviceMemory<=2)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=2)||(window.matchMedia&&matchMedia('(prefers-reduced-transparency: reduce)').matches)),midHint=!!((nv.deviceMemory&&nv.deviceMemory<=4)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=4)),lite=gfx==='low'||(gfx==='auto'&&(lvs==='1'||(lvs.indexOf('0')!==0&&slowHint)));if(lite)de.classList.add('lite');else if(gfx==='med'||(gfx==='auto'&&lvs.indexOf('0')!==0&&midHint))de.classList.add('gfx-med')}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Manna: Free Calorie Counter, Workout Tracker and Bible App</title><meta name="description" content="Track calories, macros, water and workouts, and read the Bible every day. Manna is one calm, free app for food, fitness and faith. No account needed."><link rel="canonical" href="https://themannaapp.vercel.app/">
-<link rel="manifest" href="manifest.webmanifest?v=313">
+<link rel="manifest" href="manifest.webmanifest?v=314">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Manna">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="favicon.ico?v=313" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=313"><link rel="icon" type="image/png" sizes="32x32" href="icons/manna-icon-32.png?v=313"><link rel="icon" type="image/png" sizes="192x192" href="icons/manna-icon-192.png?v=313"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=313"><link rel="mask-icon" href="safari-pinned-tab.svg?v=313" color="#52101A"><meta property="og:type" content="website"><meta property="og:site_name" content="Manna">
-<meta property="og:title" content="Manna: Free Calorie Counter, Workout Tracker and Bible App"><meta property="og:description" content="Track calories, macros, water and workouts, and read the Bible every day. Manna is one calm, free app for food, fitness and faith. No account needed."><meta property="og:url" content="https://themannaapp.github.io/"><meta property="og:image" content="https://themannaapp.github.io/img/og-image.png?v=313"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Manna: faith, fitness and food"><meta name="twitter:card" content="summary_large_image">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="favicon.ico?v=314" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=314"><link rel="icon" type="image/png" sizes="32x32" href="icons/manna-icon-32.png?v=314"><link rel="icon" type="image/png" sizes="192x192" href="icons/manna-icon-192.png?v=314"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=314"><link rel="mask-icon" href="safari-pinned-tab.svg?v=314" color="#52101A"><meta property="og:type" content="website"><meta property="og:site_name" content="Manna">
+<meta property="og:title" content="Manna: Free Calorie Counter, Workout Tracker and Bible App"><meta property="og:description" content="Track calories, macros, water and workouts, and read the Bible every day. Manna is one calm, free app for food, fitness and faith. No account needed."><meta property="og:url" content="https://themannaapp.github.io/"><meta property="og:image" content="https://themannaapp.github.io/img/og-image.png?v=314"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Manna: faith, fitness and food"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://themannaapp.github.io/#org","name":"Morningfall Corp.","url":"https://themannaapp.github.io/","logo":"https://themannaapp.github.io/icons/manna-icon-512.png"},{"@type":"WebSite","@id":"https://themannaapp.github.io/#site","name":"Manna","url":"https://themannaapp.github.io/","publisher":{"@id":"https://themannaapp.github.io/#org"},"inLanguage":"en"},{"@type":"WebApplication","name":"Manna","url":"https://themannaapp.github.io/","description":"Track calories, macros, water and workouts, and read the Bible every day. Manna is one calm, free app for food, fitness and faith. No account needed.","applicationCategory":"HealthApplication","operatingSystem":"Any, in a web browser","image":"https://themannaapp.github.io/img/og-image.png","publisher":{"@id":"https://themannaapp.github.io/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Manna free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Food, workouts, the Bible and memorizing verses are free, with no time limit. Pro adds extras."}},{"@type":"Question","name":"Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"No. Everything saves on your device. Sign in for backup and to use more than one device."}},{"@type":"Question","name":"How do I put Manna on my phone?","acceptedAnswer":{"@type":"Answer","text":"Open Manna in Safari (iPhone) or Chrome (Android), then choose Add to Home Screen."}},{"@type":"Question","name":"Is Manna medical or nutrition advice?","acceptedAnswer":{"@type":"Answer","text":"No. The numbers are estimates. Talk to a doctor or dietitian about medical conditions, pregnancy or big changes to how you eat or train."}},{"@type":"Question","name":"Which Bible does Manna use?","acceptedAnswer":{"@type":"Answer","text":"The Berean Standard Bible. Modern, and free for anyone to use."}},{"@type":"Question","name":"Who can see my data?","acceptedAnswer":{"@type":"Answer","text":"Only you, unless you add friends. They see only what you share."}}]}]}</script><style>@layer old{[hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}
 }</style><style id="ui">/* Manna 2: the one design system. Everything older sits in @layer old, so plain rules here win.
    World: morning bread. Paper-white page, crust-brown ink, one wheat accent. The scene on Home is the bright thing.
@@ -1396,7 +1396,12 @@ html.rm .onb-sun{transition:none}@media (prefers-reduced-motion:reduce){.onb-sun
 /* ---- welcome after setup ---- */
 #wel{position:fixed;inset:0;z-index:9500;display:block;padding:0;background:var(--sky0);color:var(--sky-ink);text-align:left;transition:opacity .25s ease-out}
 #wel[hidden]{display:none}#wel.out{opacity:0}
-#wel::before,#land .ld-hero::before,#land .ld-end::before{content:"";display:block;opacity:1;width:auto;z-index:0;clip-path:none;transform:none;position:absolute;inset:auto 0 0;height:clamp(150px,26vh,240px);background:var(--s-scene) 50% 100%/max(100%,1000px) auto no-repeat}
+#wel::before{content:"";display:block;opacity:1;width:auto;z-index:0;clip-path:none;transform:none;position:absolute;inset:auto 0 0;height:clamp(150px,26vh,240px);background:var(--s-scene) 50% 100%/max(100%,1000px) auto no-repeat}
+/* the pixel wheat field: img/land-day.png and land-eve.png, drawn by scripts/draw-landing.py. 640 by 200, shown at whole multiples so the pixels stay square */
+#land{--ld-pic:url(img/land-day.png);--ld-sky:#C4DDEE;--ld-ink:#221A12;--ld-px:2}
+html:is([data-vtheme=ink],[data-vtheme=fitness],[data-vtheme=veil]) #land{--ld-pic:url(img/land-eve.png);--ld-sky:#1F2943;--ld-ink:#fff}
+@media (min-width:700px){#land{--ld-px:3}}@media (min-width:1921px){#land{--ld-px:4}}@media (min-width:2561px){#land{--ld-px:6}}
+#land :is(.ld-hero,.ld-end)::before{content:"";display:block;opacity:1;width:auto;z-index:0;clip-path:none;transform:none;position:absolute;inset:auto 0 0;height:calc(200px*var(--ld-px));background:var(--ld-pic) 62% 100%/auto 100% no-repeat;image-rendering:pixelated}
 #wel::after,#land .ld-hero::after{content:"";display:block;position:absolute;right:clamp(20px,8vw,140px);bottom:28px;width:140px;height:140px;background:var(--s-loaf) center/contain no-repeat}
 #wel .wel-in{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 13vh) var(--gut) 0;animation:none}
 #wel h2{font:600 clamp(2.25rem,9vw,3.25rem)/1.08 var(--f-display);margin:0 0 var(--s4);color:inherit}
@@ -1417,19 +1422,18 @@ html.rm .onb-sun{transition:none}@media (prefers-reduced-motion:reduce){.onb-sun
 #land{color:var(--ink);background:var(--bg);font:400 var(--t16)/1.5 var(--f-body);transition:opacity .25s ease-out}
 #land main{display:block;max-width:none;margin:0;padding:0}
 #land .ld-w{box-sizing:border-box;width:100%;max-width:1080px;margin:0 auto;padding:0 var(--gut)}
-#land .ld-top{position:absolute;z-index:3;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top,0px) + 8px) 0 0;background:none;border:0;color:var(--sky-ink);backdrop-filter:none}
+#land .ld-top{position:absolute;z-index:3;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top,0px) + 8px) 0 0;background:none;border:0;color:var(--ld-ink);backdrop-filter:none}
 #land .ld-top .ld-w{display:flex;align-items:center;justify-content:space-between;min-height:48px}
 #land .ld-brand{display:flex;align-items:center;gap:var(--s2);font:700 var(--t22)/1 var(--f-display);color:inherit}#land .ld-brand svg{width:26px;height:26px}
 #land .ld-links{display:flex;gap:var(--s6);align-items:center}
 #land :is(.lk,.ld-foot button,.ld-foot a){appearance:none;min-height:44px;padding:0;border:0;background:none;color:inherit;font:600 var(--t16)/1 var(--f-body);cursor:pointer;border-radius:0}
 #land .lk:hover{text-decoration:underline;text-underline-offset:4px}#land .lk svg{display:none}
-#land .ld-hero{position:relative;display:block;overflow:hidden;box-sizing:border-box;width:100%;max-width:none;min-height:min(92svh,860px);margin:0;padding:calc(env(safe-area-inset-top,0px) + clamp(96px,17vh,190px)) 0 clamp(210px,32vh,300px);border:0;border-radius:0;background:var(--sky0);color:var(--sky-ink)}
+#land .ld-hero{position:relative;display:block;overflow:hidden;box-sizing:border-box;width:100%;max-width:none;min-height:min(92svh,860px);margin:0;padding:calc(env(safe-area-inset-top,0px) + clamp(96px,17vh,190px)) 0 clamp(210px,32vh,300px);border:0;border-radius:0;background:var(--ld-sky);color:var(--ld-ink)}
 #land .ld-hero .ld-w{position:relative;z-index:1}
 #land .ld-hero h1{max-width:12em;margin:0 0 var(--s4);font:600 clamp(2.5rem,7.2vw,4.75rem)/1.04 var(--f-display);letter-spacing:-.02em;color:inherit;text-wrap:balance;outline:0}
 #land .ld-hero h1 span{display:block}
 #land .ld-hero p{max-width:31rem;margin:0 0 var(--s6);font-size:var(--t18);line-height:1.5;color:inherit;text-wrap:pretty}
 #land .ld-hero .ld-fine{margin:var(--s3) 0 0;font-size:var(--t14)}
-.ld-sun{position:absolute;left:clamp(40px,46vw,62vw);bottom:clamp(84px,14vh,150px);width:clamp(110px,15vw,190px);aspect-ratio:1;border-radius:50%;background:#FFC22E}
 #land .ld-sec{margin:0;padding:clamp(48px,8vw,88px) 0 0;border:0;background:none}
 #land h2{max-width:16em;margin:0 0 var(--s3);font:600 clamp(1.75rem,4vw,2.5rem)/1.12 var(--f-display);letter-spacing:-.01em;color:var(--ink);text-wrap:balance}
 #land .ld-sec p{max-width:34rem;margin:0 0 var(--s4);color:var(--ink);font-size:var(--t16);line-height:1.55}
@@ -1452,7 +1456,7 @@ html.rm .onb-sun{transition:none}@media (prefers-reduced-motion:reduce){.onb-sun
 #land .ld-priv{display:block;margin-top:var(--s4);padding:0;border:0;background:none}
 #land .ld-priv h3{margin:var(--s5) 0 var(--s1);font:600 var(--t16)/1.4 var(--f-body)}#land .ld-priv p{margin:0;max-width:44rem}#land .ld-policy{margin-top:var(--s5)}
 #land :is(.ld-policy a,.ld-mail){color:inherit;font-weight:600;overflow-wrap:anywhere}
-#land .ld-end{position:relative;overflow:hidden;margin:clamp(56px,9vw,104px) 0 0;padding:clamp(56px,9vw,96px) 0 clamp(210px,30vh,280px);border-radius:0;background:var(--sky0);color:var(--sky-ink);text-align:left}
+#land .ld-end{position:relative;overflow:hidden;margin:clamp(56px,9vw,104px) 0 0;padding:clamp(56px,9vw,96px) 0 clamp(210px,30vh,280px);border-radius:0;background:var(--ld-sky);color:var(--ld-ink);text-align:left}
 #land .ld-end .ld-w{position:relative;z-index:1}#land .ld-end h2{color:inherit;font-size:clamp(2.25rem,6vw,3.5rem)}#land .ld-end p{margin:0 0 var(--s5);color:inherit;font-size:var(--t18)}
 #land .ld-foot{padding:var(--s6) 0 calc(env(safe-area-inset-bottom,0px) + var(--s8));border:0;background:var(--bg);color:var(--muted);font-size:var(--t14)}
 #land .ld-foot .ld-w{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s6);justify-content:space-between;align-items:baseline}#land .ld-foot button{font-size:var(--t14);text-decoration:underline;text-underline-offset:3px}
@@ -1486,7 +1490,7 @@ html.rm .onb-sun{transition:none}@media (prefers-reduced-motion:reduce){.onb-sun
 #acct-card .acwho{display:flex;align-items:center;gap:var(--s3);padding:var(--s2) 0 var(--s3);border:0;border-bottom:1px solid var(--hair);border-radius:0;background:none}
 .note .btn:not(.primary){background:var(--fill2)}
 #v-themes{padding-bottom:56px}
-#land .ld-brand svg,#land .ld-brand svg path{color:var(--sky-ink);fill:var(--sky-ink)}
+#land .ld-brand svg,#land .ld-brand svg path{color:var(--ld-ink);fill:var(--ld-ink)}
 #land .ld-hero p:not(.ld-fine){max-width:35rem}
 </style>
 <!-- end ui-you -->
@@ -6203,7 +6207,7 @@ html body:not(#_) #e-quick #l-voice.btn{background:color-mix(in srgb,var(--accen
     <div id="land" role="region" aria-label="About Manna">
 <header class="ld-top"><div class="ld-w"><div class="ld-brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M13 40.5V27.6C8.4 25.9 5.6 22.3 5.6 18.1 5.6 11.7 11.7 7 19.1 7h9.8c7.4 0 13.5 4.7 13.5 11.1 0 4.2-2.8 7.8-7.4 9.5v12.9a3.5 3.5 0 0 1-3.5 3.5H16.5a3.5 3.5 0 0 1-3.5-3.5zM22.25 14.6a1.75 1.75 0 0 1 3.5 0v3.9h3.9a1.75 1.75 0 0 1 0 3.5h-3.9v9.4a1.75 1.75 0 0 1-3.5 0V22h-3.9a1.75 1.75 0 0 1 0-3.5h3.9z"/></svg>Manna</div><nav class="ld-links" aria-label="About Manna"><button type="button" class="lk" data-act="landgo" data-k="ld-fit">Fitness</button><button type="button" class="lk" data-act="landgo" data-k="ld-fuel">Fuel</button><button type="button" class="lk" data-act="landgo" data-k="ld-faith">Faith</button><button type="button" class="lk" data-act="landgo" data-k="ld-plans">Free and Pro</button><button type="button" class="lk" data-act="landgo" data-k="ld-faq">FAQ</button><button type="button" class="lk ld-login" data-act="landlogin">Sign in</button></nav></div></header>
 <main>
-<section class="ld-hero"><i class="ld-sun" aria-hidden="true"></i><div class="ld-w"><h1 id="ld-h" tabindex="-1"><span>Nourish your body.</span> <span>Strengthen your faith.</span></h1><p>Food, workouts and Scripture. One calm, free app.</p><button type="button" class="skbtn" data-act="landstart"><span class="ld-st">Start free</span></button><p class="ld-fine">No account needed.</p></div></section>
+<section class="ld-hero"><div class="ld-w"><h1 id="ld-h" tabindex="-1"><span>Nourish your body.</span> <span>Strengthen your faith.</span></h1><p>Food, workouts and Scripture. One calm, free app.</p><button type="button" class="skbtn" data-act="landstart"><span class="ld-st">Start free</span></button><p class="ld-fine">No account needed.</p></div></section>
 <section class="ld-sec" id="ld-fit"><div class="ld-w ld-feat"><div><i class="ld-stk" style="background-image:var(--s-lift)" aria-hidden="true"></i><h2>Train with a plan</h2><p>Pick one or build your own. Go set by set.</p></div><ul class="ld-list ld-tiles"><li><i aria-hidden="true">🏋️</i>Gym, home or a run</li><li><i aria-hidden="true">📅</i>A plan for every day</li><li><i aria-hidden="true">⏱️</i>Rest timer built in</li><li><i aria-hidden="true">📈</i>Your whole history</li></ul></div></section>
 <section class="ld-sec" id="ld-fuel"><div class="ld-w ld-feat"><div><i class="ld-stk" style="background-image:var(--s-apple)" aria-hidden="true"></i><h2>Eat well, minus the busywork</h2><p>Say what you ate. Manna does the math.</p><p class="ld-fine">Nutrition numbers are estimates. Manna isn't medical advice.</p></div><ul class="ld-list ld-tiles"><li><i aria-hidden="true">💬</i>Type it or say it</li><li><i aria-hidden="true">📷</i>Barcode or photo</li><li><i aria-hidden="true">💧</i>Water, your units</li><li><i aria-hidden="true">🥜</i>Allergy alerts</li></ul></div></section>
 <section class="ld-sec" id="ld-faith"><div class="ld-w ld-feat"><div><i class="ld-stk" style="background-image:var(--s-book)" aria-hidden="true"></i><h2>Time with God, every day</h2><p>A new verse each morning. The whole Bible when you want more.</p></div><ul class="ld-list ld-tiles"><li><i aria-hidden="true">🌅</i>Verse of the day</li><li><i aria-hidden="true">📖</i>The full Bible</li><li><i aria-hidden="true">🖍️</i>Highlights and notes</li><li><i aria-hidden="true">💌</i>Share in a tap</li></ul></div></section>
@@ -7804,6 +7808,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+{v:314,name:'1.1.87',d:'Jan 1, 2027',t:'A pixel welcome',s:['The welcome page has a pixel wheat field, by day or at dusk.','The opening, Home and food pop-ups sharpen from pixels.','Scroll to skip it. Reduce motion turns it off.']},
 {v:313,name:'1.1.86',d:'Jan 1, 2027',t:'Smarter workouts, smoother sign in',s:['Turn your phone sideways: nothing hides under the notch, and Log set always fits.','Workouts Manna builds now use your recent lifts and your equipment.','Pick 15, 30, 45 or 60 minutes before you build.','After you sign in, you come back to the page you were on.','If you cancel sign in, Manna says so.']},
 {v:312,name:'1.1.85',d:'Jan 1, 2027',t:'Manna has a new address',s:['Manna now lives at themannaapp.github.io.','The old address, themannaapp.vercel.app, stops working on January 8.','Sign in, or restore a backup file, to bring your data with you.']},
 {v:311,name:'1.1.84',d:'Jan 1, 2027',t:'Shorter, clearer, calmer',s:['Messages and pop-ups say it in a few words.','This list is short now, all the way back.','Pop-ups open one at a time.','Wake-ups show your training days first.','Fewer empty cards when you’re new.']},
@@ -7983,7 +7988,7 @@ function modalHide(el,then){if(!el||el.hidden){if(then)then();return}
 /* While a pop-up animates, watch for dropped frames; if a device struggles, switch it to the lighter animations */
 var MW={bad:0,busy:false};
 function mWatch(){if(MW.busy||document.documentElement.classList.contains('lite')||gfxGet()!=='auto')return;MW.busy=true;var last=0,n=0,slow=0,end=performance.now()+550;
-  requestAnimationFrame(function f(ts){if(last){n++;if(ts-last>50)slow++}last=ts;if(ts<end)requestAnimationFrame(f);else{MW.busy=false;if(n>=8&&slow/n>.4){MW.bad++;if(MW.bad>=2){document.documentElement.classList.add('lite');try{localStorage.setItem('manna.lite.v1','1')}catch(e){}}}else MW.bad=Math.max(0,MW.bad-1)}})}
+  requestAnimationFrame(function f(ts){if(last){n++;if(ts-last>50)slow++}last=ts;if(ts<end)requestAnimationFrame(f);else{MW.busy=false;if(pxStop)return;/* the squares are slow to draw on purpose: not a slow phone */if(n>=8&&slow/n>.4){MW.bad++;if(MW.bad>=2){document.documentElement.classList.add('lite');try{localStorage.setItem('manna.lite.v1','1')}catch(e){}}}else MW.bad=Math.max(0,MW.bad-1)}})}
 
 /* ---------- Animations: Auto, Low, Medium, High (this device only) ---------- */
 var GFXD={low:'Low: best for older phones.',med:'Medium: smooth, no extras.',high:'High: everything on.'};
@@ -8307,7 +8312,7 @@ function onbInput(e){
     if(t===o||(t.closest&&t.closest('#onb-body'))){e.preventDefault();ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='313',APPNAME='1.1.86';
+var heroLast='',APPV='314',APPNAME='1.1.87';
 /* APPV is the build number (used for update checks). APPNAME is the version people see. Builds 222 and older were the beta. */
 function vName(n){n=+n;if(String(n)===String(APPV))return APPNAME;for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].v===n&&CHANGES[i].name)return CHANGES[i].name;return n&&n<=222?'Beta '+n:String(n)}
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'||id==='veil'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
@@ -8770,7 +8775,7 @@ function mkEm(t){var o=[];String(t||'').split(/\s+and\s+|,|\+|\s+with\s+|\s*&\s*
 function mkDove(){var k=MK&&MKDV[MK.kind];if(k&&window.doveSet&&!swCalm())doveSet(k)}
 function mkOpen(kind,title,watch,txt){
   MK={kind:kind,title:title,phase:'busy',watch:watch||null,t0:Date.now(),o:Date.now(),step:0,em:kind==='food'?mkEm(txt):[]};
-  var c=$('#mk-card');c.dataset.h='';mkDove();mkRender();if(!S.aiOk)$('#mk').classList.add('ask');else $('#mk').classList.remove('ask');modalOpen($('#mk'));document.body.classList.add('modal-open');
+  var c=$('#mk-card');c.dataset.h='';mkDove();mkRender();if(!S.aiOk)$('#mk').classList.add('ask');else $('#mk').classList.remove('ask');modalOpen($('#mk'));pxIn($('#mk-card'));document.body.classList.add('modal-open');
   clearInterval(mkOpen.iv);mkOpen.iv=setInterval(function(){if(!MK||MK.phase!=='busy'){clearInterval(mkOpen.iv);return}if(AIASK.p)return;
     MK.step=Math.min(MK.step+1,MKSTEPS[MK.kind].length-1);var e=$('#mk-step');if(e){e.style.opacity=0;setTimeout(function(){if(e&&MK){e.textContent=MKSTEPS[MK.kind][MK.step]+'…';e.style.opacity=1}},180)}if(MK.step===3)mkDove();
     if(Date.now()-MK.t0>45000){MK.phase='err';MK.msg='Took too long. Try again.';refresh()}},1700);
@@ -9183,7 +9188,7 @@ var A2BR={safari:'Safari',chrome:'Chrome',firefox:'Firefox',edge:'Edge'};
 /* small drawings of the screens people will see */
 var A2SHARE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10.5H6.5A1.5 1.5 0 0 0 5 12v7.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V12a1.5 1.5 0 0 0-1.5-1.5H16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
 var A2PLUS='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8.5v7M8.5 12h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
-var A2ICON='<span class="a2app"><img src="icons/manna-icon-180.png?v=313" alt="" loading="lazy" decoding="async"></span>';
+var A2ICON='<span class="a2app"><img src="icons/manna-icon-180.png?v=314" alt="" loading="lazy" decoding="async"></span>';
 function a2Steps(E){
   var br=E.br,bn=A2BR[br]||'Safari',top=E.ipad||br==='chrome'||br==='edge',S2=[];
   S2.push({t:'Get the Manna app',h:'<div class="a2home"><div class="a2grid">'+'<i></i><i></i><i></i>'+A2ICON+'<i></i><i></i><i></i><i></i></div></div>',
@@ -9482,7 +9487,7 @@ function cntUp(e,a,b,ms,wait){if(!e||a===b||swCalm())return;var t0=0;e.textConte
 /* ---------- Pop-up: the foods just logged (or one food from Today's meals) ---------- */
 var FP={list:[],mode:''};
 function fpFind(id){var L=S.meals.concat(S.mday&&S.dayLogs&&S.dayLogs[S.mday]||[]);for(var i=0;i<L.length;i++){var m=L[i];if(String(m.k||m.id)===String(id))return m}return null}
-function fpOpen(list,mode){if(MK&&MK.phase==='busy'&&(MK.kind==='food'||MK.kind==='photo')&&mode==='logged'){MK.next=function(){fpOpen(list,mode)};return}FP.saved=false;FP.fresh=mode==='logged';FP.list=list.map(function(m){return m.k||m.id});FP.mode=mode;SWMEM['fp-sw']=0;fpRender();modalOpen($('#fp'))}
+function fpOpen(list,mode){if(MK&&MK.phase==='busy'&&(MK.kind==='food'||MK.kind==='photo')&&mode==='logged'){MK.next=function(){fpOpen(list,mode)};return}FP.saved=false;FP.fresh=mode==='logged';FP.list=list.map(function(m){return m.k||m.id});FP.mode=mode;SWMEM['fp-sw']=0;fpRender();modalOpen($('#fp'));pxIn($('#fp-card'))}
 /* 1.1.33: add the parts you changed on top of the whole dish's numbers */
 function fpPartApply(m){if(!m||!Array.isArray(m.parts))return;var q=+m.q||1;m.parts.forEach(function(x){if(!x||typeof x!=='object'||!x.n||x.pq==null)return;var d=+x.pq-1;
   KEYS.forEach(function(k){m.n[k]=Math.max(0,+((+m.n[k]||0)+d*(+x.n[k]||0)*q).toFixed(2))});if(m.n.sug!=null&&x.n.sug!=null)m.n.sug=Math.max(0,+(m.n.sug+d*(+x.n.sug)*q).toFixed(1))})}
@@ -14426,12 +14431,27 @@ function wfImport(file){
    Light on slow phones: lite = quick fade, gfx-med = slide only, full = slide plus a soft stagger. */
 var VORD=null;
 function vOrder(){if(VORD)return VORD;VORD={};var n=0;GROUPS.forEach(function(g){g[2].forEach(function(v){if(VORD[v]==null)VORD[v]=n++})});return VORD}
+/* The opening, Home, the food diary and the food popups start as big squares that get smaller until the page is sharp.
+   Only what is on screen is drawn in squares, so scrolling ends it at once. */
+var PXS=[30,22,16,12,9,6,4],PXT=140,pxStop=null;
+function pxIn(el){
+  if(!el||swCalm())return false;if(pxStop)pxStop();
+  var i=0,t=0,w=el.offsetWidth,h=window.innerHeight,s=document.createElement('div');if(!w)return false;
+  s.setAttribute('aria-hidden','true');s.style.cssText='position:absolute;width:0;height:0;overflow:hidden';document.body.appendChild(s);
+  function moved(e){if((e.target.scrollingElement||e.target).scrollTop>4)end()} /* not the jump to the top on a new page */
+  function end(){clearTimeout(t);removeEventListener('scroll',moved,true);el.style.filter='';s.remove();pxStop=null}
+  function step(){var n=PXS[i],id='px-in'+i;if(!n)return end();i++;
+    s.innerHTML='<svg width="0" height="0"><filter id="'+id+'" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" x="0" y="0" width="'+w+'" height="'+h+'" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="'+n/4+'" result="b"/><feFlood x="'+(n/2-1)+'" y="'+(n/2-1)+'" width="2" height="2"/><feComposite x="0" y="0" width="'+n+'" height="'+n+'"/><feTile result="t"/><feComposite in="b" in2="t" operator="in"/><feMorphology operator="dilate" radius="'+(n-1)/2+'"/></filter></svg>';
+    el.style.filter='url(#'+id+')';t=setTimeout(step,PXT)}
+  pxStop=end;step();addEventListener('scroll',moved,true);return true}
+function pxNow(){if(curId==='today'||curId==='eat')pxIn(document.getElementById('v-'+curId))}
 function vEnter(id,prev){var el=document.getElementById('v-'+id);if(!el||!prev||prev===id)return;
   var de=document.documentElement;el.classList.remove('vin');
   if(de.classList.contains('dw'))return; /* from the menu: the page itself is moving, so nothing on it does */
   if(VGROUP[id]!==VGROUP[prev])[$('#pgname'),$('#subnav')].forEach(function(x){if(!x)return;x.classList.remove('pgin');void x.offsetWidth;x.classList.add('pgin')});
   if(de.classList.contains('rm')||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;
   var o=vOrder(),a=o[prev],b=o[id],dir=(a==null||b==null)?0:(b>a?1:-1);
+  if((id==='today'||id==='eat')&&pxIn(el))return;
   el.dataset.dir=String(dir);el.classList.remove('vin');void el.offsetWidth;el.classList.add('vin');
   clearTimeout(el._vt);el._vt=setTimeout(function(){el.classList.remove('vin')},520)}
 /* ---------- Private usage counts: daily totals per page, nothing about the person ---------- */
@@ -14443,7 +14463,7 @@ function usageFlush(){if(!USG.q.length)return;var b=JSON.stringify({items:USG.q.
 addEventListener('pagehide',function(){usageFlush()});
 document.addEventListener('change',function(e){if(e.target&&e.target.id==='ah-file'&&e.target.files&&e.target.files[0])ahImport(e.target.files[0])});
 function landOpen(sec){var L=$('#land');if(!L)return;$$('#land .ld-st').forEach(function(x){x.textContent=S.onboarded?'Open Manna':'Start free'});L.classList.remove('out');document.documentElement.classList.add('landing');L.scrollTop=0;if(sec)setTimeout(function(){ACT.landgo({dataset:{k:sec}})},60);try{$('#ld-h').focus({preventScroll:true})}catch(e){}}
-function landClose(started){var L=$('#land');try{localStorage.setItem('manna.landed','1')}catch(e){}if(location.hash==='#welcome'){try{history.replaceState(null,'',location.pathname+location.search+'#today')}catch(e){}}if(!L||!document.documentElement.classList.contains('landing'))return;L.classList.add('out');setTimeout(function(){document.documentElement.classList.remove('landing');L.classList.remove('out');if(!S.onboarded){var o=$('#onb');if(o&&o.hidden)onbOpen(0)}},matchMedia('(prefers-reduced-motion: reduce)').matches?0:330)}
+function landClose(started){var L=$('#land');try{localStorage.setItem('manna.landed','1')}catch(e){}if(location.hash==='#welcome'){try{history.replaceState(null,'',location.pathname+location.search+'#today')}catch(e){}}if(!L||!document.documentElement.classList.contains('landing'))return;L.classList.add('out');setTimeout(function(){document.documentElement.classList.remove('landing');L.classList.remove('out');if(!S.onboarded){var o=$('#onb');if(o&&o.hidden)onbOpen(0)}else pxNow()},matchMedia('(prefers-reduced-motion: reduce)').matches?0:330)}
 function show(){
   var id=(location.hash||'').replace('#','');
   if(id.indexOf('ghealth=')===0){var gr=id.slice(8);try{history.replaceState(null,'',location.pathname+location.search+'#settings')}catch(e){}id='settings';setTimeout(function(){ghReturn(gr)},400)}
@@ -14747,7 +14767,7 @@ function spTheme(sp,rm){try{var id=currentTheme().id,art=SPART[id]||HEROART[id];
     function end(){if(done)return;done=true;clearTimeout(t);document.removeEventListener('keydown',end,true);el.classList.add('out');if(onEnd)try{onEnd()}catch(e){}setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},500)}
     el.addEventListener('click',end);document.addEventListener('keydown',end,true);
     /* 1.1.31: count the 2.5 s from when the page has been read, so the theme's opening plays in full */
-    var went=false,start=function(c){if(went||done)return;went=true;el.classList.add('go');var cv=el.querySelector('.pi-pic');if(c)pxDev(cv,c,640);else cv.parentNode.removeChild(cv);t=setTimeout(end,r?1100:1900)},
+    var went=false,start=function(c){if(went||done)return;went=true;el.classList.add('go');var cv=el.querySelector('.pi-pic');if(c)pxDev(cv,c,0);else cv.parentNode.removeChild(cv);pxIn(el);t=setTimeout(end,r?1100:1900)},
       go=function(){if(done)return;pic(start);setTimeout(start,700)};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
     if(kind!=='open'&&!r&&navigator.vibrate)try{setTimeout(function(){navigator.vibrate(14)},470)}catch(e){}
     return true;
@@ -14776,6 +14796,7 @@ function spTheme(sp,rm){try{var id=currentTheme().id,art=SPART[id]||HEROART[id];
   if(n){if(S.onboarded&&window.mannaGreet){var nm0=String(S.name||'').trim();nm0=nm0&&nm0!=='Friend'?nm0.split(/\s+/)[0]:'';var g0=mannaGreet(nm0);n.innerHTML='';var a0=document.createElement('span');a0.className='sp-gh';a0.textContent=g0.h;var b0=document.createElement('span');b0.className='sp-gs';b0.textContent=g0.s;n.appendChild(a0);n.appendChild(b0)}else n.textContent=S.onboarded?gw+', '+(S.name||'friend'):'Welcome'}
   var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,done=false,th=spTheme(sp,rm);try{var dE=document.documentElement;dE.classList.remove('sp-wait');if(!document.getElementById('prointro'))dE.classList.remove('sp-pro')}catch(e){}
   function end(){if(done)return;done=true;sp.classList.add('out');setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp)},900)}
+  if(!document.getElementById('prointro')&&!document.documentElement.classList.contains('landing'))pxIn(sp);
   sp.addEventListener('click',end);setTimeout(end,rm?700:th?3000:2600)})();setInterval(tickClock,15000);setInterval(function(){try{yvSync()}catch(e){}},60000);
 
 /* ---------- 1.1.12: Worked out with (tag friends, like Strava) ---------- */

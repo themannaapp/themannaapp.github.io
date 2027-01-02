@@ -96,3 +96,30 @@ test('with reduced motion nothing glides, and everything still works', { skip },
   assert.deepEqual(errs, []);
   await ctx.close();
 });
+
+test('Home and the food diary open as squares that sharpen; scrolling ends it and calm settings skip it', { skip }, async () => {
+  const filt = (page, v) => page.evaluate((x) => document.getElementById('v-' + x).style.filter, v);
+  const { ctx, page, errs } = await open(false);
+  for (const v of ['today', 'eat']) {
+    await page.evaluate((x) => { location.hash = x; }, v);
+    await page.waitForFunction((x) => document.getElementById('v-' + x).style.filter.includes('px-in'), v, { timeout: 3000 });
+    await page.waitForFunction((x) => !document.getElementById('v-' + x).style.filter, v, { timeout: 5000 });
+  }
+  assert.equal(await page.evaluate(() => document.querySelectorAll('[id^=px-in]').length), 0);
+  const left = await page.evaluate(async () => {
+    const el = document.getElementById('v-today');
+    location.hash = 'today'; await new Promise((r) => setTimeout(r, 150));
+    const on = el.style.filter.includes('px-in');
+    const hit = new Promise((r) => addEventListener('scroll', () => { if (scrollY > 4) setTimeout(() => r(el.style.filter), 0); }, true));
+    window.scrollTo({ top: 200, behavior: 'instant' });
+    return [on, await hit];
+  });
+  assert.deepEqual(left, [true, ''], 'the first scroll ends it');
+  assert.deepEqual(errs, []);
+  await ctx.close();
+  const calm = await open(true);
+  await calm.page.evaluate(() => { location.hash = 'today'; });
+  await calm.page.waitForFunction(() => !document.getElementById('v-today').hidden);
+  assert.equal(await filt(calm.page, 'today'), '');
+  await calm.ctx.close();
+});
