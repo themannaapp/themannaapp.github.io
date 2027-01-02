@@ -3,13 +3,13 @@
 <script>
 var API=/\.github\.io$/i.test(location.hostname)?'https://themannaapp.vercel.app':'';
 /* Style and font before first paint, so the page doesn't flash */try{var pp0=JSON.parse(localStorage.getItem('manna.prefs.v1')||'{}')||{},st0=false;if(st0)document.documentElement.classList.add('toon');document.documentElement.classList.add('fclassic')}catch(e){}try{var sa0=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);if(location.hash==='#welcome'||(!pp0.onboarded&&!sa0&&!localStorage.getItem('manna.landed')))document.documentElement.classList.add('landing')}catch(e){}
-/* Sign-in links that were meant for the new address but landed on the old one: pass them on. Nothing is sent when sign in started here, before the old address closes */try{if(location.hostname==='themannaapp.vercel.app'&&/(^#|&)(access_token|error_description)=/.test(location.hash||'')){var sh0=+localStorage.getItem('manna.auth.here')||0;localStorage.removeItem('manna.auth.here');if(Date.now()>=Date.parse('2027-01-08T00:00:00-05:00')||Date.now()-sh0>36e5)location.replace('https://themannaapp.github.io/'+location.hash)}}catch(e){}/* Sign-in links. 1.1.85: errors can also come back in the address (?error=...), and you return to the page you left */try{var hh=location.hash||'',qe=/[?&]error(_description|_code)?=/.test(location.search);if(qe&&!/(^#|&)(access_token|error_description)=/.test(hh))hh='#'+location.search.slice(1);if(/(^#|&)(access_token|error_description|error)=/.test(hh)){var q={};hh.slice(1).split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0)q[decodeURIComponent(kv.slice(0,i))]=decodeURIComponent(kv.slice(i+1).replace(/\+/g,' '))});localStorage.setItem('manna.auth.pending',JSON.stringify({access_token:q.access_token,refresh_token:q.refresh_token,expires_in:q.expires_in,type:q.type,error:q.error_description||q.error}));var bk='';try{var b0=JSON.parse(localStorage.getItem('manna.auth.back')||'null');if(b0&&Date.now()-b0.t<36e5&&/^#[a-z0-9-]{1,40}$/i.test(b0.h)&&q.access_token&&q.type!=='recovery')bk=b0.h;localStorage.removeItem('manna.auth.back')}catch(e){}history.replaceState(null,'',location.pathname+(qe?'':location.search)+(bk||'#settings'))}}catch(e){}/* Apply the last-used theme before first paint so the default red never flashes */var de=document.documentElement;var dk0=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'ink':'paper';de.setAttribute('data-vtheme',dk0);try{var mt=JSON.parse(localStorage.getItem('manna.theme.v1')||'null');if(mt&&/^[a-z]+$/.test(mt.id)){if(mt.id==='linen'||mt.id==='plain')mt.id=dk0;de.setAttribute('data-vtheme',mt.id);var fsx=(window.matchMedia?matchMedia('(max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px)').matches:innerWidth<=899)?mt.fsP:mt.fsD;if(fsx||mt.fs)de.style.fontSize=(fsx||mt.fs)+'px';if(mt.hc)de.classList.add('hc');if(mt.rm)de.classList.add('rm');if(mt.ng)de.classList.add('noglass')}}catch(e){}/* 1.1.29: hide the plain opening until the theme's own one is ready, so it never flashes */try{if(localStorage.getItem('manna.pro.v1')==='1'&&localStorage.getItem('manna.auth.v1'))de.classList.add('sp-pro');else de.classList.add('sp-wait')}catch(e){}try{if(!localStorage.getItem('manna.lite.v2')){localStorage.removeItem('manna.lite.v1');localStorage.setItem('manna.lite.v2','1')}var nv=navigator,lvs=localStorage.getItem('manna.lite.v1')||'',gfx=localStorage.getItem('manna.gfx.v1')||'auto',slowHint=!!((nv.connection&&nv.connection.saveData)||(nv.deviceMemory&&nv.deviceMemory<=2)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=2)||(window.matchMedia&&matchMedia('(prefers-reduced-transparency: reduce)').matches)),midHint=!!((nv.deviceMemory&&nv.deviceMemory<=4)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=4)),lite=gfx==='low'||(gfx==='auto'&&(lvs==='1'||(lvs.indexOf('0')!==0&&slowHint)));if(lite)de.classList.add('lite');else if(gfx==='med'||(gfx==='auto'&&lvs.indexOf('0')!==0&&midHint))de.classList.add('gfx-med')}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Manna: Free Calorie Counter, Workout Tracker and Bible App</title><meta name="description" content="Track calories, macros, water and workouts, and read the Bible every day. Manna is one calm, free app for food, fitness and faith. No account needed."><link rel="canonical" href="https://themannaapp.vercel.app/">
-<link rel="manifest" href="manifest.webmanifest?v=314">
+/* Sign-in links that were meant for the new address but landed on the old one: pass them on. Nothing is sent when sign in started here, before the old address closes */try{if(location.hostname==='themannaapp.vercel.app'&&/(^#|&)(access_token|error_description)=/.test(location.hash||'')){var sh0=+localStorage.getItem('manna.auth.here')||0;localStorage.removeItem('manna.auth.here');if(Date.now()>=Date.parse('2027-01-08T00:00:00-05:00')||Date.now()-sh0>36e5)location.replace('https://themannaapp.github.io/'+location.hash)}}catch(e){}/* Sign-in links. 1.1.85: errors can also come back in the address (?error=...), and you return to the page you left */try{var hh=location.hash||'',qe=/[?&]error(_description|_code)?=/.test(location.search);if(qe&&!/(^#|&)(access_token|error_description)=/.test(hh))hh='#'+location.search.slice(1);if(/(^#|&)(access_token|error_description|error)=/.test(hh)){var q={};hh.slice(1).split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0)q[decodeURIComponent(kv.slice(0,i))]=decodeURIComponent(kv.slice(i+1).replace(/\+/g,' '))});localStorage.setItem('manna.auth.pending',JSON.stringify({access_token:q.access_token,refresh_token:q.refresh_token,expires_in:q.expires_in,type:q.type,error:q.error_description||q.error}));var bk='';try{var b0=JSON.parse(localStorage.getItem('manna.auth.back')||'null');if(b0&&Date.now()-b0.t<36e5&&/^#[a-z0-9-]{1,40}$/i.test(b0.h)&&q.access_token&&q.type!=='recovery')bk=b0.h;localStorage.removeItem('manna.auth.back')}catch(e){}history.replaceState(null,'',location.pathname+(qe?'':location.search)+(bk||'#settings'))}}catch(e){}/* Apply the last-used theme before first paint so the default red never flashes */var de=document.documentElement;var dk0=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'ink':'paper';de.setAttribute('data-vtheme',dk0);try{var mt=JSON.parse(localStorage.getItem('manna.theme.v1')||'null');if(mt&&/^[a-z]+$/.test(mt.id)){if(mt.id==='linen'||mt.id==='plain')mt.id=dk0;de.setAttribute('data-vtheme',mt.id);var fsx=(window.matchMedia?matchMedia('(max-width:899px),(min-width:900px) and (max-width:999px) and (max-height:500px)').matches:innerWidth<=899)?mt.fsP:mt.fsD;if(fsx||mt.fs)de.style.fontSize=(fsx||mt.fs)+'px';if(mt.hc)de.classList.add('hc');if(mt.rm)de.classList.add('rm');if(mt.ng)de.classList.add('noglass')}}catch(e){}/* 1.1.29: hide the plain opening until the theme's own one is ready, so it never flashes */try{if(localStorage.getItem('manna.pro.v1')==='1'&&localStorage.getItem('manna.auth.v1'))de.classList.add('sp-pro');else de.classList.add('sp-wait')}catch(e){}try{if(!localStorage.getItem('manna.lite.v3')){localStorage.removeItem('manna.lite.v1');localStorage.setItem('manna.lite.v3','1')}var nv=navigator,lvs=localStorage.getItem('manna.lite.v1')||'',gfx=localStorage.getItem('manna.gfx.v1')||'auto',slowHint=!!((nv.connection&&nv.connection.saveData)||(nv.deviceMemory&&nv.deviceMemory<=2)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=2)||(window.matchMedia&&matchMedia('(prefers-reduced-transparency: reduce)').matches)),midHint=!!((nv.deviceMemory&&nv.deviceMemory<=4)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=4)),lite=gfx==='low'||(gfx==='auto'&&(lvs==='1'||(lvs.indexOf('0')!==0&&slowHint)));if(lite)de.classList.add('lite');else if(gfx==='med'||(gfx==='auto'&&lvs.indexOf('0')!==0&&midHint))de.classList.add('gfx-med')}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Manna: Free Calorie Counter, Workout Tracker and Bible App</title><meta name="description" content="Track calories, macros, water and workouts, and read the Bible every day. Manna is one calm, free app for food, fitness and faith. No account needed."><link rel="canonical" href="https://themannaapp.vercel.app/">
+<link rel="manifest" href="manifest.webmanifest?v=315">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Manna">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="favicon.ico?v=314" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=314"><link rel="icon" type="image/png" sizes="32x32" href="icons/manna-icon-32.png?v=314"><link rel="icon" type="image/png" sizes="192x192" href="icons/manna-icon-192.png?v=314"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=314"><link rel="mask-icon" href="safari-pinned-tab.svg?v=314" color="#52101A"><meta property="og:type" content="website"><meta property="og:site_name" content="Manna">
-<meta property="og:title" content="Manna: Free Calorie Counter, Workout Tracker and Bible App"><meta property="og:description" content="Track calories, macros, water and workouts, and read the Bible every day. Manna is one calm, free app for food, fitness and faith. No account needed."><meta property="og:url" content="https://themannaapp.github.io/"><meta property="og:image" content="https://themannaapp.github.io/img/og-image.png?v=314"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Manna: faith, fitness and food"><meta name="twitter:card" content="summary_large_image">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="favicon.ico?v=315" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=315"><link rel="icon" type="image/png" sizes="32x32" href="icons/manna-icon-32.png?v=315"><link rel="icon" type="image/png" sizes="192x192" href="icons/manna-icon-192.png?v=315"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=315"><link rel="mask-icon" href="safari-pinned-tab.svg?v=315" color="#52101A"><meta property="og:type" content="website"><meta property="og:site_name" content="Manna">
+<meta property="og:title" content="Manna: Free Calorie Counter, Workout Tracker and Bible App"><meta property="og:description" content="Track calories, macros, water and workouts, and read the Bible every day. Manna is one calm, free app for food, fitness and faith. No account needed."><meta property="og:url" content="https://themannaapp.github.io/"><meta property="og:image" content="https://themannaapp.github.io/img/og-image.png?v=315"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Manna: faith, fitness and food"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://themannaapp.github.io/#org","name":"Morningfall Corp.","url":"https://themannaapp.github.io/","logo":"https://themannaapp.github.io/icons/manna-icon-512.png"},{"@type":"WebSite","@id":"https://themannaapp.github.io/#site","name":"Manna","url":"https://themannaapp.github.io/","publisher":{"@id":"https://themannaapp.github.io/#org"},"inLanguage":"en"},{"@type":"WebApplication","name":"Manna","url":"https://themannaapp.github.io/","description":"Track calories, macros, water and workouts, and read the Bible every day. Manna is one calm, free app for food, fitness and faith. No account needed.","applicationCategory":"HealthApplication","operatingSystem":"Any, in a web browser","image":"https://themannaapp.github.io/img/og-image.png","publisher":{"@id":"https://themannaapp.github.io/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Manna free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Food, workouts, the Bible and memorizing verses are free, with no time limit. Pro adds extras."}},{"@type":"Question","name":"Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"No. Everything saves on your device. Sign in for backup and to use more than one device."}},{"@type":"Question","name":"How do I put Manna on my phone?","acceptedAnswer":{"@type":"Answer","text":"Open Manna in Safari (iPhone) or Chrome (Android), then choose Add to Home Screen."}},{"@type":"Question","name":"Is Manna medical or nutrition advice?","acceptedAnswer":{"@type":"Answer","text":"No. The numbers are estimates. Talk to a doctor or dietitian about medical conditions, pregnancy or big changes to how you eat or train."}},{"@type":"Question","name":"Which Bible does Manna use?","acceptedAnswer":{"@type":"Answer","text":"The Berean Standard Bible. Modern, and free for anyone to use."}},{"@type":"Question","name":"Who can see my data?","acceptedAnswer":{"@type":"Answer","text":"Only you, unless you add friends. They see only what you share."}}]}]}</script><style>@layer old{[hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}
 }</style><style id="ui">/* Manna 2: the one design system. Everything older sits in @layer old, so plain rules here win.
    World: morning bread. Paper-white page, crust-brown ink, one wheat accent. The scene on Home is the bright thing.
@@ -7808,6 +7808,7 @@ function haInit(){
 /* ---------- welcome and tutorial ---------- */
 /* ===== Update log: newest first. Add an entry with every version. ===== */
 var CHANGES=[
+{v:315,name:'1.1.88',d:'Jan 2, 2027',t:'Pixels, coming into focus',s:['The front page has a new pixel sunrise, and a night version for dark themes.','Manna opens in big pixels that slowly sharpen.','The pop-up that finds your foods does the same while it works.','Exercise names and the set ring are no longer cut off when you turn your phone, or on shorter phones.','The pixels no longer switch themselves off.']},
 {v:314,name:'1.1.87',d:'Jan 1, 2027',t:'A pixel welcome',s:['The welcome page has a pixel wheat field, by day or at dusk.','The opening, Home and food pop-ups sharpen from pixels.','Scroll to skip it. Reduce motion turns it off.']},
 {v:313,name:'1.1.86',d:'Jan 1, 2027',t:'Smarter workouts, smoother sign in',s:['Turn your phone sideways: nothing hides under the notch, and Log set always fits.','Workouts Manna builds now use your recent lifts and your equipment.','Pick 15, 30, 45 or 60 minutes before you build.','After you sign in, you come back to the page you were on.','If you cancel sign in, Manna says so.']},
 {v:312,name:'1.1.85',d:'Jan 1, 2027',t:'Manna has a new address',s:['Manna now lives at themannaapp.github.io.','The old address, themannaapp.vercel.app, stops working on January 8.','Sign in, or restore a backup file, to bring your data with you.']},
@@ -7988,7 +7989,7 @@ function modalHide(el,then){if(!el||el.hidden){if(then)then();return}
 /* While a pop-up animates, watch for dropped frames; if a device struggles, switch it to the lighter animations */
 var MW={bad:0,busy:false};
 function mWatch(){if(MW.busy||document.documentElement.classList.contains('lite')||gfxGet()!=='auto')return;MW.busy=true;var last=0,n=0,slow=0,end=performance.now()+550;
-  requestAnimationFrame(function f(ts){if(last){n++;if(ts-last>50)slow++}last=ts;if(ts<end)requestAnimationFrame(f);else{MW.busy=false;if(pxStop)return;/* the squares are slow to draw on purpose: not a slow phone */if(n>=8&&slow/n>.4){MW.bad++;if(MW.bad>=2){document.documentElement.classList.add('lite');try{localStorage.setItem('manna.lite.v1','1')}catch(e){}}}else MW.bad=Math.max(0,MW.bad-1)}})}
+  requestAnimationFrame(function f(ts){if(last){n++;if(ts-last>50)slow++}last=ts;if(ts<end)requestAnimationFrame(f);else{MW.busy=false;if(pxStop||document.querySelector('.px-foc'))return;/* the squares are slow to draw on purpose: not a slow phone */if(n>=8&&slow/n>.4){MW.bad++;if(MW.bad>=2){document.documentElement.classList.add('lite');try{localStorage.setItem('manna.lite.v1','1')}catch(e){}}}else MW.bad=Math.max(0,MW.bad-1)}})}
 
 /* ---------- Animations: Auto, Low, Medium, High (this device only) ---------- */
 var GFXD={low:'Low: best for older phones.',med:'Medium: smooth, no extras.',high:'High: everything on.'};
@@ -8312,7 +8313,7 @@ function onbInput(e){
     if(t===o||(t.closest&&t.closest('#onb-body'))){e.preventDefault();ONBACT.next()}})})();
 
 /* APPV: bump with every release, together with version.json (it drives the relaunch prompt) */
-var heroLast='',APPV='314',APPNAME='1.1.87';
+var heroLast='',APPV='315',APPNAME='1.1.88';
 /* APPV is the build number (used for update checks). APPNAME is the version people see. Builds 222 and older were the beta. */
 function vName(n){n=+n;if(String(n)===String(APPV))return APPNAME;for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].v===n&&CHANGES[i].name)return CHANGES[i].name;return n&&n<=222?'Beta '+n:String(n)}
 function renderHeroArt(){var id=currentTheme().id,o=$('#hero-art');if(!o||heroLast===id)return;heroLast=id;o.innerHTML=id==='plain'||id==='paper'||id==='ink'||id==='veil'?'':(SPART[id]||HEROART[id]||HEROART.devotion)}
@@ -8738,6 +8739,42 @@ function pxDev(cv,src,ms,rev,done){var W=src.width,H=src.height,sx=src.getContex
   var at=function(p){for(var y=0;y<H;y++)for(var q=0;q<W;q++){var th=B4[((y>>1)&3)*4+((q>>1)&3)]/15,z=Math.max(0,Math.min(1,p*1.5-.5*th)),L=LV[Math.min(4,z*5|0)],k=(y*W+q)*4;d[k]=L[k];d[k+1]=L[k+1];d[k+2]=L[k+2];d[k+3]=rev||z>0?255:0}x.putImageData(I,0,0)};
   if(ms<=0||swCalm()){at(1);if(done)done();return {at:at}}
   var t0=0;at(0);requestAnimationFrame(function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/ms);at(1-Math.pow(1-p,2));if(p<1&&cv.isConnected)requestAnimationFrame(f);else if(done)done()});return {at:at}}
+/* 1.1.87: a whole pop-up comes into focus, from big blocks to the real thing.
+   The words and pictures in it are drawn on a canvas that lies on top, in blocks of 64 or 32 down to 2, while the real ones wait out of sight. Then they swap. Nothing waits: every button works from the start. */
+var PXI={};
+function pxImg(u){var o=PXI[u];if(!o){o=PXI[u]=new Image();o.src=u}return o.complete&&o.naturalWidth?o:null}
+function pxRR(x,l,t,w,h,q){q=Math.min(q,w/2,h/2);x.beginPath();x.moveTo(l+q,t);x.arcTo(l+w,t,l+w,t+h,q);x.arcTo(l+w,t+h,l,t+h,q);x.arcTo(l,t+h,l,t,q);x.arcTo(l,t,l+w,t,q);x.closePath()}
+function pxBack(x,st,l,t,w,h){if(!(w>0&&h>0))return;var c=st.backgroundColor,im=st.backgroundImage,q=parseFloat(st.borderTopLeftRadius)||0;if(/%/.test(st.borderTopLeftRadius))q=q/100*w;
+  pxRR(x,l,t,w,h,q);if(c&&c!=='transparent'&&!/, 0\)$/.test(c)){x.fillStyle=c;x.fill()}
+  if(!im||im==='none'||im.indexOf('url(')<0)return;
+  var U=[],re=/url\("((?:[^"\\]|\\.)*)"\)/g,m;while((m=re.exec(im)))U.push(m[1].replace(/\\(.)/g,'$1'));var sz=st.backgroundSize.split(', '),po=st.backgroundPosition.split(', '),rp=st.backgroundRepeat.split(', ');
+  x.save();x.clip();x.imageSmoothingEnabled=st.imageRendering!=='pixelated';for(var i=U.length-1;i>=0;i--){var g=pxImg(U[i]);if(!g)continue;var z=sz[i%sz.length],a=g.naturalWidth,b=g.naturalHeight,k=z==='contain'?Math.min(w/a,h/b):z==='cover'?Math.max(w/a,h/b):0,W=a,Hh=b;
+    if(k){W=a*k;Hh=b*k}else{var v=z.split(' '),f=function(y,n){return !y||y==='auto'?0:/%/.test(y)?parseFloat(y)/100*n:parseFloat(y)};var A=f(v[0],w),B=f(v[1],h);W=A||(B?a*B/b:a);Hh=B||(A?b*A/a:b)}
+    var y=po[i%po.length].split(' '),e=function(j,n){var d=parseFloat(j)||0;return /%/.test(j)?d/100*n:d},X=l+e(y[0],w-W),Y=t+e(y[1]||'50%',h-Hh),R=/^(repeat|repeat-x)( |$)/.test(rp[i%rp.length]);
+    if(R)X-=Math.ceil((X-l)/W)*W;do{x.drawImage(g,X,Y,W,Hh);X+=W}while(R&&X<l+w)}x.restore()}
+function pxWalk(el,x,o,k,al,top){if(el.className==='px-foc')return;var st=getComputedStyle(el);if(st.display==='none')return;if(!(top>0))al*=parseFloat(st.opacity);if(!(al>0))return;
+  var b=el.getBoundingClientRect(),l=(b.left-o.left)*k,t=(b.top-o.top)*k,w=b.width*k,h=b.height*k,vis=st.visibility!=='hidden';x.globalAlpha=al;
+  if(vis){if(top!==2)pxBack(x,st,l,t,w,h);['::before','::after'].forEach(function(p){var q=getComputedStyle(el,p);if(q.content&&q.content!=='none'&&q.content!=='normal'&&q.position==='absolute')pxBack(x,q,l+(parseFloat(q.left)||0),t+(parseFloat(q.top)||0),parseFloat(q.width),parseFloat(q.height))});
+    if(el.tagName==='CANVAS'){x.save();x.imageSmoothingEnabled=false;pxRR(x,l,t,w,h,parseFloat(st.borderTopLeftRadius)||0);x.clip();try{x.drawImage(el,l,t,w,h)}catch(e){}x.restore();return}
+    if(el.tagName==='svg'){var c=el.cloneNode(true);c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.setAttribute('width',Math.round(w));c.setAttribute('height',Math.round(h));c.setAttribute('style','color:'+st.color);var g=w>1&&h>1&&pxImg('data:image/svg+xml,'+encodeURIComponent(c.outerHTML));if(g)x.drawImage(g,l,t,w,h);return}}
+  for(var n=el.firstChild;n;n=n.nextSibling){if(n.nodeType===1)pxWalk(n,x,o,k,al,top===2?1:0);else if(n.nodeType===3&&vis&&n.data.trim()){x.globalAlpha=al;x.font=st.fontStyle+' '+st.fontWeight+' '+parseFloat(st.fontSize)*k+'px '+st.fontFamily;x.fillStyle=st.color;x.textBaseline='middle';var rg=document.createRange(),wd=/\S+/g,m;
+      while((m=wd.exec(n.data))){rg.setStart(n,m.index);rg.setEnd(n,m.index+m[0].length);var q=rg.getBoundingClientRect();x.fillText(m[0],(q.left-o.left)*k,(q.top+q.height/2-o.top)*k)}}}}
+/* o.hold: wait on the first blocks. o.fast: the work is done, so finish now. */
+function pxFocus(root,ms,o){o=o||{};if(!root||swCalm()){if(o.done)o.done();return null}
+  var old=root.querySelector(':scope>.px-foc');if(old)old.remove();
+  var W=root.clientWidth,H=root.clientHeight;if(W<8||H<8){if(o.done)o.done();return null}
+  var big=H>560,N=big?6:5,Q=1<<N,cv=pxCv(W,H),x=cv.getContext('2d'),PW=Math.ceil(W/Q)*Q,PH=Math.ceil(H/Q)*Q,src=pxCv(PW,PH),sx=src.getContext('2d'),LV=[],p=0,last=0,shot=0,i;
+  for(i=1;i<=N;i++)LV.push(pxCv(PW>>i,PH>>i));
+  cv.className='px-foc';cv.setAttribute('aria-hidden','true');root.appendChild(cv);root.classList.add('px-on');root.classList.remove('px-was');
+  function shoot(){var b=root.getBoundingClientRect(),k=b.width?root.offsetWidth/b.width:1;sx.globalAlpha=1;sx.clearRect(0,0,PW,PH);try{pxWalk(root,sx,b,k,1,2)}catch(e){}
+    var c=src;LV.forEach(function(v){var q=v.getContext('2d');q.imageSmoothingEnabled=true;q.clearRect(0,0,v.width,v.height);q.drawImage(c,0,0,v.width,v.height);c=v})}
+  function at(){var s=p*(N-.7),i=Math.min(N-1,s|0),f=Math.max(0,Math.min(1,(s-i)*1.25-.1)),a=LV[N-1-i],b=i<N-1?LV[N-2-i]:null,T=Math.max(32,1<<(N-i));x.imageSmoothingEnabled=false;x.clearRect(0,0,W,H);x.drawImage(a,0,0,PW,PH);if(f<=0||!b)return;
+    for(var Y=0,r=0;Y<H;Y+=T,r++)for(var X=0,c=0;X<W;X+=T,c++)if(B4[(r&3)*4+(c&3)]/16<f){{var z=b.width/PW;x.clearRect(X,Y,T,T);x.drawImage(b,X*z,Y*z,T*z,T*z,X,Y,T,T)}}}
+  function stop(){cv.remove();root.classList.remove('px-on');root.classList.add('px-was');if(o.done)o.done()}
+  shoot();at();
+  requestAnimationFrame(function f(t){if(!cv.isConnected){root.classList.remove('px-on');return}var dt=last?Math.min(64,t-last):0;last=t;if(!(o.hold&&o.hold()))p+=dt/(o.fast&&o.fast()?Math.min(ms,420):ms);if(p>=1){stop();return}
+    if(t-shot>(p<.3?110:300)){shot=t;shoot()}at();requestAnimationFrame(f)});
+  return cv}
 /* Themes: the card for your own photo */
 function pxCard(){var e=$('#th-photo');if(!e)return;var d=PX.d,pro=isPro(),pic=function(t){return '<label class="btn'+(d?'':' primary')+' px-pick">'+t+'<input type="file" id="px-file" accept="image/*" class="px-in"'+(PX.busy?' disabled':'')+'></label>'},
   h='<div class="px-top">'+(d?'<canvas class="px-shot" id="px-shot" role="img" aria-label="Your photo as pixels"></canvas>':'<i class="px-shot '+(pro?'px-none':'px-sam thp-px')+'"'+(pro?'':' data-k="garden"')+' aria-hidden="true"></i>')+'<div><h3>Your photo</h3><p class="muted">'+(!d?'Any photo, as your pixel background':pro?'Behind every page, in pixels.':'Still saved. Back with Pro.')+'</p></div></div>';
@@ -8775,7 +8812,8 @@ function mkEm(t){var o=[];String(t||'').split(/\s+and\s+|,|\+|\s+with\s+|\s*&\s*
 function mkDove(){var k=MK&&MKDV[MK.kind];if(k&&window.doveSet&&!swCalm())doveSet(k)}
 function mkOpen(kind,title,watch,txt){
   MK={kind:kind,title:title,phase:'busy',watch:watch||null,t0:Date.now(),o:Date.now(),step:0,em:kind==='food'?mkEm(txt):[]};
-  var c=$('#mk-card');c.dataset.h='';mkDove();mkRender();if(!S.aiOk)$('#mk').classList.add('ask');else $('#mk').classList.remove('ask');modalOpen($('#mk'));pxIn($('#mk-card'));document.body.classList.add('modal-open');
+  var c=$('#mk-card');c.dataset.h='';mkDove();mkRender();if(!S.aiOk)$('#mk').classList.add('ask');else $('#mk').classList.remove('ask');modalOpen($('#mk'));document.body.classList.add('modal-open');
+  (function(m){pxFocus(c,3000,{hold:function(){return $('#mk').classList.contains('ask')},fast:function(){return MK!==m||!!m.fin}})})(MK);
   clearInterval(mkOpen.iv);mkOpen.iv=setInterval(function(){if(!MK||MK.phase!=='busy'){clearInterval(mkOpen.iv);return}if(AIASK.p)return;
     MK.step=Math.min(MK.step+1,MKSTEPS[MK.kind].length-1);var e=$('#mk-step');if(e){e.style.opacity=0;setTimeout(function(){if(e&&MK){e.textContent=MKSTEPS[MK.kind][MK.step]+'…';e.style.opacity=1}},180)}if(MK.step===3)mkDove();
     if(Date.now()-MK.t0>45000){MK.phase='err';MK.msg='Took too long. Try again.';refresh()}},1700);
@@ -9188,7 +9226,7 @@ var A2BR={safari:'Safari',chrome:'Chrome',firefox:'Firefox',edge:'Edge'};
 /* small drawings of the screens people will see */
 var A2SHARE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10.5H6.5A1.5 1.5 0 0 0 5 12v7.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V12a1.5 1.5 0 0 0-1.5-1.5H16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
 var A2PLUS='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8.5v7M8.5 12h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
-var A2ICON='<span class="a2app"><img src="icons/manna-icon-180.png?v=314" alt="" loading="lazy" decoding="async"></span>';
+var A2ICON='<span class="a2app"><img src="icons/manna-icon-180.png?v=315" alt="" loading="lazy" decoding="async"></span>';
 function a2Steps(E){
   var br=E.br,bn=A2BR[br]||'Safari',top=E.ipad||br==='chrome'||br==='edge',S2=[];
   S2.push({t:'Get the Manna app',h:'<div class="a2home"><div class="a2grid">'+'<i></i><i></i><i></i>'+A2ICON+'<i></i><i></i><i></i><i></i></div></div>',
@@ -14433,17 +14471,17 @@ var VORD=null;
 function vOrder(){if(VORD)return VORD;VORD={};var n=0;GROUPS.forEach(function(g){g[2].forEach(function(v){if(VORD[v]==null)VORD[v]=n++})});return VORD}
 /* The opening, Home, the food diary and the food popups start as big squares that get smaller until the page is sharp.
    Only what is on screen is drawn in squares, so scrolling ends it at once. */
-var PXS=[30,22,16,12,9,6,4],PXT=140,pxStop=null;
+var PXS=[30,22,16,12,9,6,4],PXT=180,pxStop=null;
 function pxIn(el){
   if(!el||swCalm())return false;if(pxStop)pxStop();
   var i=0,t=0,w=el.offsetWidth,h=window.innerHeight,s=document.createElement('div');if(!w)return false;
   s.setAttribute('aria-hidden','true');s.style.cssText='position:absolute;width:0;height:0;overflow:hidden';document.body.appendChild(s);
   function moved(e){if((e.target.scrollingElement||e.target).scrollTop>4)end()} /* not the jump to the top on a new page */
-  function end(){clearTimeout(t);removeEventListener('scroll',moved,true);el.style.filter='';s.remove();pxStop=null}
+  function end(){clearTimeout(t);removeEventListener('scroll',moved,true);el.style.filter='';s.remove();pxStop=null;window.mannaPx=performance.now()}
   function step(){var n=PXS[i],id='px-in'+i;if(!n)return end();i++;
     s.innerHTML='<svg width="0" height="0"><filter id="'+id+'" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" x="0" y="0" width="'+w+'" height="'+h+'" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="'+n/4+'" result="b"/><feFlood x="'+(n/2-1)+'" y="'+(n/2-1)+'" width="2" height="2"/><feComposite x="0" y="0" width="'+n+'" height="'+n+'"/><feTile result="t"/><feComposite in="b" in2="t" operator="in"/><feMorphology operator="dilate" radius="'+(n-1)/2+'"/></filter></svg>';
     el.style.filter='url(#'+id+')';t=setTimeout(step,PXT)}
-  pxStop=end;step();addEventListener('scroll',moved,true);return true}
+  pxStop=end;window.mannaPx=1/0;step();addEventListener('scroll',moved,true);return true}
 function pxNow(){if(curId==='today'||curId==='eat')pxIn(document.getElementById('v-'+curId))}
 function vEnter(id,prev){var el=document.getElementById('v-'+id);if(!el||!prev||prev===id)return;
   var de=document.documentElement;el.classList.remove('vin');
@@ -14749,14 +14787,14 @@ function spTheme(sp,rm){try{var id=currentTheme().id,art=SPART[id]||HEROART[id];
   function words(t){return String(t).split(' ').map(function(w,i){return '<span class="pw" style="--i:'+i+'">'+esc(w)+'</span>'}).join(' ')}
   window.mannaGreet=function(nm){var g=greet(nm);return g};
   function play(kind,onEnd){
-    if(played||document.getElementById('prointro'))return false;played=true;
+    if(played||document.getElementById('prointro'))return false;played=kind!=='open'||wasPro;
     var r=rm(),nm=first();
     var g=greet(nm);
     var hi=kind==='open'?'<span class="pi-g">'+g.ic+words(g.h)+'</span><span class="pi-sub">'+esc(g.s)+'</span>':'<span class="pi-g">'+words('You\'re all set'+(nm?', '+nm:''))+'</span><span class="pi-sub">Manna Pro is on for your account</span>';
     var el=document.createElement('div');el.id='prointro';el.setAttribute('role','status');el.setAttribute('aria-live','polite');
     var th='paper';try{th=currentTheme().id||th}catch(e){}
     el.className=r||root.classList.contains('rm')||root.classList.contains('lite')?'pi-calm':'';
-    el.innerHTML='<div class="pi-stage"><canvas class="pi-pic" width="36" height="24" aria-hidden="true"></canvas><div class="pi-tx"><div class="pi-word">'+(typeof MPRO_HTML==='string'?MPRO_HTML:'<b>Manna Pro</b>')+'</div><p class="pi-hi">'+hi+'</p></div></div>';
+    el.innerHTML='<div class="pi-stage"><canvas class="pi-pic" width="36" height="24" aria-hidden="true"></canvas><div class="pi-tx"><div class="pi-word">'+(kind==='open'&&!wasPro?'<span class="mpro"><i class="mpro-w">Manna</i></span>':typeof MPRO_HTML==='string'?MPRO_HTML:'<b>Manna Pro</b>')+'</div><p class="pi-hi">'+hi+'</p></div></div>';
     /* your own photo, or the theme's picture from Themes */
     function pic(ok){var use=function(im,w,h,raw){var c;try{c=raw?pxFit(im,w,h):pxArt(im,w,h,null)}catch(e){}ok(c)};
       if(pxOn()){pxReady(function(im){use(im,72,48)});return}
@@ -14767,8 +14805,8 @@ function spTheme(sp,rm){try{var id=currentTheme().id,art=SPART[id]||HEROART[id];
     function end(){if(done)return;done=true;clearTimeout(t);document.removeEventListener('keydown',end,true);el.classList.add('out');if(onEnd)try{onEnd()}catch(e){}setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},500)}
     el.addEventListener('click',end);document.addEventListener('keydown',end,true);
     /* 1.1.31: count the 2.5 s from when the page has been read, so the theme's opening plays in full */
-    var went=false,start=function(c){if(went||done)return;went=true;el.classList.add('go');var cv=el.querySelector('.pi-pic');if(c)pxDev(cv,c,0);else cv.parentNode.removeChild(cv);pxIn(el);t=setTimeout(end,r?1100:1900)},
-      go=function(){if(done)return;pic(start);setTimeout(start,700)};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+    var went=false,start=function(c){if(went||done)return;went=true;el.classList.add('go');var cv=el.querySelector('.pi-pic');if(c)pxDev(cv,c,0);else cv.parentNode.removeChild(cv);t=setTimeout(end,swCalm()?1100:2800)},
+      go=function(){if(done)return;pxFocus(el,2200,{hold:function(){return !went}});pic(start);setTimeout(start,700)};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
     if(kind!=='open'&&!r&&navigator.vibrate)try{setTimeout(function(){navigator.vibrate(14)},470)}catch(e){}
     return true;
   }
@@ -14777,7 +14815,7 @@ function spTheme(sp,rm){try{var id=currentTheme().id,art=SPART[id]||HEROART[id];
   function canPlay(){return !root.classList.contains('landing')&&!document.hidden}
   /* Opening the app: play over the splash, then let the splash go with it */
   try{if(typeof isPro==='function')wasPro=isPro()}catch(e){}
-  if(wasPro&&splashUp()&&canPlay()){var sp=document.getElementById('splash');play('open',function(){if(sp&&!sp.classList.contains('out'))sp.click()})}
+  if((wasPro||S.onboarded)&&splashUp()&&canPlay()){root.classList.add('sp-pro');var sp=document.getElementById('splash');play('open',function(){if(sp&&!sp.classList.contains('out'))sp.click()})}
   /* Becoming Pro after the page has loaded */
   function check(){
     var now=root.classList.contains('is-pro');
@@ -16132,7 +16170,7 @@ if(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches)doc
   setTimeout(function(){
     if(document.hidden)return;
     var last=0,slow=0,n=0,end=performance.now()+2000;
-    function f(ts){if(last){n++;if(ts-last>50)slow++}last=ts;if(ts<end)requestAnimationFrame(f);else done()}
+    /* 1.1.88: frames drawn while the page sharpens from squares don't count: they are slow on any phone */function f(ts){if((window.mannaPx||0)>ts-120||document.querySelector('.px-foc'))last=0;else{if(last){n++;if(ts-last>50)slow++}last=ts}if(ts<end)requestAnimationFrame(f);else done()}
     function done(){if(n<20)return;var lite=slow/n>0.3,mid=!lite&&slow/n>0.12;try{localStorage.setItem('manna.lite.v1',lite?'1':'0:'+Date.now())}catch(e){}if(lite){de.classList.add('lite');de.classList.remove('gfx-med')}else if(mid)de.classList.add('gfx-med');else de.classList.remove('gfx-med')}
     requestAnimationFrame(f);
   },4500);
@@ -19940,6 +19978,22 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
 }
 @media (max-width:999px) and (max-height:500px) and (orientation:landscape){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #prom .mscene:has(.prom-k){padding-bottom:40px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #prom .mscene:has(.prom-k) p:not(.prom-k){max-width:none}}
 @media (max-width:999px) and (max-height:500px) and (orientation:landscape){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-themes>*{max-width:none}}
+/* ==== 1.1.88: wide but short screens (a phone held sideways in a big view, a small laptop window). The name and ring get their own half, so nothing is cut off ==== */
+@media (min-width:760px) and (min-height:501px) and (max-height:800px) and (orientation:landscape){
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body.fitmode main{max-width:min(1040px,100vw)}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .lw .fi-sl:not(.fi-end){grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;padding:20px 40px 20px 24px}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .lw .fi-sl:not(.fi-end) .fi-up{max-height:100%;align-content:safe center}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .lw .fi-sl:not(.fi-end) .fi-down{border-top:0;padding:0;align-content:center}
+}
+/* short phones held upright (browser bars showing): the name fits above the buttons */
+@media (max-width:599px) and (max-height:740px) and (orientation:portrait){
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-session .lw .fi-en{font-size:1.625rem}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .lw .lw-r{width:56px;height:56px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .lw .lw-r span{font-size:1rem}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .lw .fi-down .lw-nx{display:none}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .lw .fi-down{gap:10px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-session .lw .x7tools{margin:0;gap:8px}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-session .lw .x7tools .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-34px;padding-right:34px}
+  html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #v-session .lw .x7tools .chips .chip{flex:none}
+}
 </style>
 <style id="ui-v1182">
 /* ==== 1.1.82: less reading ==== */
@@ -20322,6 +20376,24 @@ window.mannaScene=function(id){return field(F[id]||F.paper)};
 try{set();new MutationObserver(function(){try{set()}catch(e){}}).observe(R0,{attributes:true,attributeFilter:['data-vtheme']})}catch(e){}
 })();
 </script>
+<style id="ui-v1187">
+/* ==== the front page: one pixel sunrise, drawn for tall and for wide screens, and the same place at night for the dark themes ==== */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #land .ld-hero{--ldp:url("img/land-wide.png");background:#A6D2E8 var(--ldp) 62% 100%/cover no-repeat;image-rendering:pixelated;color:#221A12;padding-top:calc(env(safe-area-inset-top,0px) + clamp(84px,12vh,132px))}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #land .ld-hero :is(h1,h1 em,p,.ld-fine){color:inherit}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #land :is(.ld-hero,.ld-end)::before,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #land :is(.ld-hero,.ld-end)::after,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #land .ld-sun{content:none;display:none}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #land .ld-end{background:#F8DDBB url("img/land-foot.png") 50% 100%/auto 214px repeat-x;image-rendering:pixelated;color:#221A12}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):is([data-vtheme=ink],[data-vtheme=fitness],[data-vtheme=veil]) #land .ld-hero{--ldp:url("img/land-wide-night.png");background-color:#0E1226;color:#fff}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):is([data-vtheme=ink],[data-vtheme=fitness],[data-vtheme=veil]) #land .ld-end{background-color:#352F58;background-image:url("img/land-foot-night.png");color:#fff}
+@media (max-aspect-ratio:3/5){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #land .ld-hero{--ldp:url("img/land-tall.png")}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):is([data-vtheme=ink],[data-vtheme=fitness],[data-vtheme=veil]) #land .ld-hero{--ldp:url("img/land-tall-night.png")}}
+@media (max-height:700px) and (orientation:portrait){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #land .ld-hero{min-height:720px}}
+@media (max-height:500px) and (orientation:landscape){html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #land .ld-hero{min-height:600px}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body:not(.fitmode) #land main{padding-left:0;padding-right:0}html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #land .ld-w{padding-left:calc(24px + env(safe-area-inset-left,0px));padding-right:calc(24px + env(safe-area-inset-right,0px))}}
+/* ==== a whole pop-up comes into focus ==== */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .px-foc{position:absolute!important;inset:0!important;z-index:9!important;width:100%!important;height:100%!important;margin:0!important;border-radius:inherit!important;opacity:1!important;image-rendering:pixelated;pointer-events:none}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .px-on *{animation:none!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .px-on>:not(.px-foc),html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .px-on::before{opacity:0!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #mk .mcard:has(>.px-foc){position:relative;overflow:hidden}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .px-was :is(.pi-word,.pi-hi,.mkw-e b){animation:none!important}
+</style>
 <!-- The old address, themannaapp.vercel.app, closes on January 8, 2027. Only its pages close: /api stays, because the new address uses it. -->
 <style>
 #moved{box-sizing:border-box;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:24px;overflow:auto;border:0;border-radius:24px;background:#FFFDF7;color:#221A12;font:400 1.0625rem/1.45 Jost,system-ui,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.35)}
